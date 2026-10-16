@@ -223,14 +223,13 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
       simp only [sub_apply]; ring
     have h1 := hκu u
     have hu0 := norm_nonneg u
-    have h2 : ‖B - c z₀‖ * ‖u‖ * ‖u‖ ≤ κ / 2 * ‖u‖ * ‖u‖ := by
-      have := mul_nonneg hu0 hu0
-      nlinarith
+    have h2 : ‖B - c z₀‖ * ‖u‖ * ‖u‖ ≤ κ / 2 * ‖u‖ * ‖u‖ :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hn.le hu0) hu0
     have hsq : κ / 2 * (‖u‖ * ‖u‖) ≤ 1 := by
-      nlinarith [abs_le.mp hle]
+      nlinarith only [h1, h2, hsplit, hi, abs_le.mp hle]
     have hsq' : ‖u‖ * ‖u‖ ≤ 2 / κ := by
-      rw [le_div_iff₀ hκ]; nlinarith
-    nlinarith [sq_nonneg (‖u‖ - 1 / 2)]
+      rw [le_div_iff₀ hκ]; linarith only [hsq]
+    nlinarith only [hsq', sq_nonneg (‖u‖ - 1 / 2)]
   -- the tangent-chart readings and their extraction
   set v₀ : TangentBundle I N := ⟨xInf, 0⟩ with hv₀
   let e := (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ v₀).toOpenPartialHomeomorph
@@ -340,7 +339,7 @@ theorem dist_expMap_smul_eq_of_endpoint [CompleteSpace N] {r : ℕ∞} (hr : 1 �
     have htri := dist_triangle4 x (G.expMap (⟨x, a • u⟩ : TangentBundle I N))
       (G.expMap (⟨x, b • u⟩ : TangentBundle I N)) (G.expMap (⟨x, ℓ • u⟩ : TangentBundle I N))
     rw [hℓ] at htri
-    linarith
+    linarith only [h1, h2, h3, htri]
   rcases le_total s t with hst | hst
   · rw [key s t hs ht hst, abs_of_nonpos (sub_nonpos.mpr hst)]; ring
   · rw [dist_comm, key t s ht hs hst, abs_of_nonneg (sub_nonneg.mpr hst)]
@@ -403,7 +402,8 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
   set R₀ := dist q v.proj + dist q yInf + 2 with hR₀
   set bR := R₀ + T + 3 with hbR
   have hℓ0 : 0 ≤ ℓ := dist_nonneg
-  have hR₀pos : 0 < R₀ := by positivity
+  have hR₀pos : 0 < R₀ := by
+    linarith only [hR₀, dist_nonneg (x := q) (y := v.proj), dist_nonneg (x := q) (y := yInf)]
   have hTnonneg : 0 ≤ T := by
     dsimp only [T]
     exact add_nonneg hℓ0 zero_le_one
@@ -444,7 +444,7 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     linarith only [hR₀, dist_nonneg (x := q) (y := v.proj)]))
   obtain ⟨i₀, hi₀⟩ := eventually_atTop.1 (hxball.and (hyball.and
     ((hexh _ (isCompact_closedBall q bR)).and ((hdist bR 1 one_pos).and
-      (hcover (R₀ + T + 2) bR (by positivity) (by
+      (hcover (R₀ + T + 2) bR (by linarith only [hR₀pos, hTnonneg]) (by
         dsimp only [bR]
         linarith only))))))
   have hshift_le (i : ℕ) : i₀ ≤ i + i₀ := Nat.le_add_left i₀ i

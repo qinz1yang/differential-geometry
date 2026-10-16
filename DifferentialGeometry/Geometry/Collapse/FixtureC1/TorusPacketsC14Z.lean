@@ -78,7 +78,7 @@ def torPacketsC14D_FXC1 :
   toLocalChartPacketsC14 :=
     torPacketsC14_FXC1 Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3 hγ hb hs hbs
   weak_edge_density := fun p hp => absurd hp
-    (torNotMemStratum_FXC1 Λ hR hβ2 hβ2s hL2 hLp hβ3 (by decide) p)
+    (torNotMemStratum_FXC1 Λ hR hβ2 hβ2s hL2 hLp hβ3 (by decide : (1 : Fin 4) ≠ 2) p)
 
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor_FXC1 Λ) 3)
 

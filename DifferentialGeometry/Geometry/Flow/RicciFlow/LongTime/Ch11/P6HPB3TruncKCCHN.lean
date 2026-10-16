@@ -306,25 +306,15 @@ theorem outerTwoLevelTime_KC_CHN :
     hBounds.2.2.1, hBounds.2.2.2.1, hBounds.2.2.2.2.1, ?_⟩
   have hB := hBounds.2.2.2.2.2.2
   intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ
-  subst ε
-  intro hs hW
+  subst hΓ
+  intro hs hW F q hF hq C1 C2 Ctime hC1e hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
   have hJ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
-  have hBC := hB Γ.epsilon Γ.epsilon_pos hJ.2.1 hJ.2.2.1 hJ.2.2.2.1
-    hJ.2.2.2.2.1 hJ.2.2.2.2.2
-  intro F q hF hq C1 C2 Ctime hC1e
-  subst C1
-  intro hC2e
-  subst C2
-  intro hCt
+  have hBC := hB Γ.epsilon Γ.epsilon_pos hJ.2.1 hJ.2.2.1 hJ.2.2.2.1 hJ.2.2.2.2.1 hJ.2.2.2.2.2
   have hSupply := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
-    (GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 GC.LongTime.Ch11.p6X1HN_CHN.{u} Γ)
-    (GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 GC.LongTime.Ch11.p6X2HN_CHN.{u} Γ) hCt
-  intro hCco Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
-  exact hBC.2 (C1 := GC.LongTime.Ch11.C1P6_C11GT6 GC.LongTime.Ch11.p6X1HN_CHN.{u} Γ)
-    (C2 := GC.LongTime.Ch11.C2P6_C11GT6 GC.LongTime.Ch11.p6X2HN_CHN.{u} Γ)
-    (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
-    (GC.LongTime.Ch11.coarse_le_C1P6HN_CHN.{u} Γ)
-    (GC.LongTime.Ch11.coarse_le_C2P6HN_CHN.{u} Γ) hCco hSupply.1 hSupply.2.1 hSupply.2.2.2
+    (hC1e.symm ▸ GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 GC.LongTime.Ch11.p6X1HN_CHN.{u} Γ)
+    (hC2e.symm ▸ GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 GC.LongTime.Ch11.p6X2HN_CHN.{u} Γ) hCt
+  exact hBC.2 (hC1e.symm ▸ GC.LongTime.Ch11.coarse_le_C1P6HN_CHN.{u} Γ)
+    (hC2e.symm ▸ GC.LongTime.Ch11.coarse_le_C2P6HN_CHN.{u} Γ) hCco hSupply.1 hSupply.2.1 hSupply.2.2.2
     Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
 end ObservedHistory
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

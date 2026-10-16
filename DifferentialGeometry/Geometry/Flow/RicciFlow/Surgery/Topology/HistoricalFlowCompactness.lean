@@ -143,13 +143,6 @@ theorem exists_historical_footprint_flow_limit
     refine Filter.Eventually.of_forall fun n x hx => ?_
     exact hasInjRadiusAt_of_expMap_injOn (X.obj n) x hη
       (hinj n x (hx.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))))
-  have hagree : ∀ᶠ n in Filter.atTop, ∀ x ∈ riemannianBallOf
-      (X.obj n).metric (X.obj n).basepoint (a/8), (g₀ n).inner x = (X.obj n).metric.inner x := by
-    refine Filter.Eventually.of_forall fun n x hx => ?_
-    have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
-      rw [← hclosed n (a/8) (by linarith only [ha]) (by linarith only [ha])]
-      exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
-    exact (heq n x (hKU n (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))))).symm
   have hslab : Icc (-(θ/4)) 0 ⊆
       (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).carrier := by
     intro t ht
@@ -161,7 +154,12 @@ theorem exists_historical_footprint_flow_limit
   apply exists_local_flow_limit_of_local_metric_agreement X
     (fun n => (S n : SolutionOn (I := ThreeModel) (M := (X.obj n).M) _)) hS hcompleteX hconn
     (by linarith only [ha] : 0 ≤ a/16) (by linarith only [ha] : a/16 < a/8) hη
-    (by linarith only [hθ] : -(θ/4) < 0) hslab hregular hjetsX hinjX hagree
+    (by linarith only [hθ] : -(θ/4) < 0) hslab hregular hjetsX hinjX
+    (Filter.Eventually.of_forall fun n x hx => by
+      have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
+        rw [← hclosed n (a/8) (by linarith only [ha]) (by linarith only [ha])]
+        exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
+      exact (heq n x (hKU n (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))))).symm)
   · intro n
     exact hclosed n (a/16) (by linarith only [ha]) (by linarith only [ha])
   · intro n x hx

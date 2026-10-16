@@ -44,21 +44,20 @@ def StaticCapWitness.rescale_P6N {h : SmoothRiemannianMetric ThreeModel M} {δ :
       let _ := W.retainedCharts
       let _ := W.retainedSmooth
       intro x V U
-      change μ⁻¹ * W.retainedMetric.inner x V U = μ⁻¹ * _
-      rw [W.retained_metric_output x V U]
+      rw [scaleMetric_inner, W.retained_metric_output x V U]
       rfl
     retained_metric_input := by
       let _ := W.retainedCharts
       let _ := W.retainedSmooth
       intro x V U
-      change μ⁻¹ * W.retainedMetric.inner x V U = μ⁻¹ * _
-      rw [W.retained_metric_input x V U]
+      rw [scaleMetric_inner, W.retained_metric_input x V U]
       rfl
     window_inner := by
       intro x V U
       rw [W.window_inner x V U, scaleMetric_inner]
       change neck.scale * _ = μ * neck.scale * (μ⁻¹ * _)
-      field_simp
+      rw [mul_assoc, mul_left_comm neck.scale μ⁻¹, mul_inv_cancel_left₀ (ne_of_gt hμ)]
+      try rfl
     collapse_locallyLipschitz := by
       intro x
       obtain ⟨U, hU, L, hL⟩ := W.collapse_locallyLipschitz x
@@ -67,9 +66,8 @@ def StaticCapWitness.rescale_P6N {h : SmoothRiemannianMetric ThreeModel M} {δ :
       calc ENNReal.ofReal (Real.sqrt μ⁻¹) *
             riemannianEDistOf W.metric (W.collapse y) (W.collapse z)
           ≤ ENNReal.ofReal (Real.sqrt μ⁻¹) *
-            (L * riemannianEDistOf h (neck.chart y.1) (neck.chart z.1)) := by
-            gcongr
-            exact hL y hy z hz
+            (L * riemannianEDistOf h (neck.chart y.1) (neck.chart z.1)) :=
+            mul_le_mul' le_rfl (hL y hy z hz)
         _ = L * (ENNReal.ofReal (Real.sqrt μ⁻¹) *
             riemannianEDistOf h (neck.chart y.1) (neck.chart z.1)) := by ring
     collapse_length := by
@@ -83,8 +81,7 @@ def StaticCapWitness.rescale_P6N {h : SmoothRiemannianMetric ThreeModel M} {δ :
         apply hfin'
         rw [htop]
         exact ENNReal.mul_top (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr (inv_pos.mpr hμ))).ne'
-      gcongr
-      exact W.collapse_length γ a b hab hγ hne }
+      exact mul_le_mul' le_rfl (W.collapse_length γ a b hab hγ hne) }
 
 /-- consumer：重标度 witness 的标准帽窗口度量（`neck.scale` 归一化）不变、输出度量乘 `μ⁻¹`——即
 `hasCanonicalWindow` 的 `windowMetric` 条款与 `PresentedStaticCap.inclusion_metric` 的 `μ⁻¹` 两侧相消所需的形。 -/

@@ -70,28 +70,56 @@ private theorem exists_diffeomorph_image_sphere_of_one_saddle_graph
       (fun y => e ((extChartAt (𝓡 2) (β (0, 0))).symm y) 2)
       (extChartAt (𝓡 2) (β (0, 0)) (β (0, 0)))) = 1) :
     ∃ D : EuclideanThree ≃ₘ[ℝ] EuclideanThree, D '' sphere 0 1 = range e := by
-  obtain ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ,
-    η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage,
-    r, hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact,
-    t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, εcut, hεcut, hεcutt, hεcuth,
-    θ, hθ, hθ01, hθ0, hθ1, hθzero, κ, hκin, hκout, hθformula, ν, hν, hνsub,
-    H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter,
-    T, hT, hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel,
-    hrawU, Z, hZ, hZT, hZeq, ρclear, hρclear, hρZ, hρfilledZ,
-    ρ, hρ, hrectangle, hmodelRect, hclear, O, hO, g, hg, hgt,
-    Wgraph, hWgraph, hWZ, hWO, hactive, hgrapheq,
-    Ncollar, hNcollar, hboundaryCollar, hcollarProd, hlowerClearance, hwedge,
-    Vside, hVside, hcurveVside, hVsideRect, hside, v₀, hv₀, hv₀t, hwide⟩ :=
-    exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_saddle
-      he hnd hinj hone hconn B hU hzero hβ hs hgraph hβcrit hβindex
+  have hcutoff := exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_saddle
+    he hnd hinj hone hconn B hU hzero hβ hs hgraph hβcrit hβindex
+  obtain ⟨_, _, _, _, rest₁⟩ := hcutoff
+  obtain ⟨_, _, _, _, rest₂⟩ := rest₁
+  obtain ⟨_, _, hδ, _, rest₃⟩ := rest₂
+  obtain ⟨_, _, _, _, rest₄⟩ := rest₃
+  obtain ⟨_, _, _, _, rest₅⟩ := rest₄
+  obtain ⟨_, _, _, _, rest₆⟩ := rest₅
+  obtain ⟨_, _, _, _, rest₇⟩ := rest₆
+  obtain ⟨_, _, _, t₀, rest₈⟩ := rest₇
+  obtain ⟨hτt₀, _, _, _, rest₉⟩ := rest₈
+  obtain ⟨_, _, _, _, rest₁₀⟩ := rest₉
+  obtain ⟨_, _, _, _, rest₁₁⟩ := rest₁₀
+  obtain ⟨_, _, _, _, rest₁₂⟩ := rest₁₁
+  obtain ⟨_, _, _, _, rest₁₃⟩ := rest₁₂
+  obtain ⟨_, _, _, _, rest₁₄⟩ := rest₁₃
+  obtain ⟨_, _, _, _, rest₁₅⟩ := rest₁₄
+  obtain ⟨_, _, _, _, rest₁₆⟩ := rest₁₅
+  obtain ⟨_, _, T, _, rest₁₇⟩ := rest₁₆
+  obtain ⟨_, _, _, _, rest₁₈⟩ := rest₁₇
+  obtain ⟨_, _, _, _, rest₁₉⟩ := rest₁₈
+  obtain ⟨_, _, _, _, rest₂₀⟩ := rest₁₉
+  obtain ⟨_, _, _, _, rest₂₁⟩ := rest₂₀
+  obtain ⟨_, _, _, _, rest₂₂⟩ := rest₂₁
+  obtain ⟨_, _, _, _, rest₂₃⟩ := rest₂₂
+  obtain ⟨_, _, _, _, rest₂₄⟩ := rest₂₃
+  obtain ⟨_, _, _, _, rest₂₅⟩ := rest₂₄
+  obtain ⟨_, _, _, _, rest₂₆⟩ := rest₂₅
+  obtain ⟨_, _, _, _, rest₂₇⟩ := rest₂₆
+  obtain ⟨_, _, _, _, rest₂₈⟩ := rest₂₇
+  obtain ⟨_, _, _, rest₂₉⟩ := rest₂₈
+  obtain ⟨_, hwide⟩ := rest₂₉
   have ht₀pos : 0 < t₀ := (half_pos hδ).trans hτt₀
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, δexp, hδexp, hfamily⟩ :=
-    hwide (3 * t₀ / 4) (by constructor <;> linarith)
-  obtain ⟨_, _, _, Q, ψ, α, hα, hψd, hψhi, hQheight, hQlow, hQhi,
-    hQcylinder, hQcap, hQwhole, hQcapall, hQinj, hQinjS, hQinjWhole, htrace, hfull, _⟩ :=
+  obtain ⟨_, _, _, _, rest₁⟩ :=
+    hwide (3 * t₀ / 4) (by constructor <;> linarith only [ht₀pos])
+  obtain ⟨_, _, _, _, rest₂⟩ := rest₁
+  obtain ⟨_, _, _, δexp, rest₃⟩ := rest₂
+  obtain ⟨hδexp, hfamily⟩ := rest₃
+  obtain ⟨_, _, _, Q, rest₁⟩ :=
     hfamily (δexp / 2) ⟨half_pos hδexp, half_lt_self hδexp⟩
-  obtain ⟨OQ, hOQ, gQ, hgQ, WQ, hWQ, hKWQ, hWQO, hWQeq, hbottom,
-    k, hk, hkd, hbound, Acut, hAcutfst, hAcutgraph, hAcutfixed, hremoved⟩ := hfull
+  obtain ⟨ψ, _, _, hψd, rest₂⟩ := rest₁
+  obtain ⟨_, _, _, _, rest₃⟩ := rest₂
+  obtain ⟨_, _, _, _, rest₄⟩ := rest₃
+  obtain ⟨_, _, _, _, rest₅⟩ := rest₄
+  obtain ⟨hfull, _⟩ := rest₅
+  obtain ⟨_, _, _, _, rest₁⟩ := hfull
+  obtain ⟨_, _, _, _, rest₂⟩ := rest₁
+  obtain ⟨_, _, _, _, rest₃⟩ := rest₂
+  obtain ⟨_, _, Acut, _, rest₄⟩ := rest₃
+  obtain ⟨_, _, hremoved⟩ := rest₄
   let L := EuclideanSpace.equivProdLast (𝕜 := ℝ) 2
   let Ω : EuclideanThree ≃ₘ[ℝ] EuclideanThree :=
     (((L.toDiffeomorph.trans T).trans Q).trans Acut).trans L.symm.toDiffeomorph
@@ -99,7 +127,13 @@ private theorem exists_diffeomorph_image_sphere_of_one_saddle_graph
     rfl
   have hcritgerm : ∀ x, IsCriticalPointAt (𝓡 2) (fun y => Ω (e y) 2) x →
       x ≠ β (0, 0) ∧ (fun y => Ω (e y) 2) =ᶠ[𝓝 x] ψ ∘ (fun y => e y 2) := by
-    simpa only [hΩheight, L, Function.comp_def] using hremoved
+    have hΩfun : (fun y : SphereTwo => Ω (e y) 2) =
+        fun y => (Acut (Q (T (L (e y))))).2 := funext hΩheight
+    intro x hx
+    have hx' : IsCriticalPointAt (𝓡 2) (fun y => (Acut (Q (T (L (e y))))).2) x := by
+      simpa only [hΩfun, L] using hx
+    obtain ⟨hne, hgerm⟩ := hremoved x hx'
+    exact ⟨hne, by simpa only [hΩfun, L, Function.comp_def] using hgerm⟩
   have hunique : ∀ x, IsCriticalPointAt (𝓡 2) (fun y => e y 2) x → sigNeg (chartHessianAt
       (fun y => e ((extChartAt (𝓡 2) x).symm y) 2) (extChartAt (𝓡 2) x x)) = 1 → x = β (0, 0) := by
     obtain ⟨p₀, hp₀⟩ := ncard_eq_one.mp hone
@@ -126,11 +160,19 @@ theorem exists_diffeomorph_image_sphere_of_one_saddle
     (hone : {p | IsCriticalPointAt (𝓡 2) (fun x => e x 2) p ∧ sigNeg (chartHessianAt
       (fun y => e ((extChartAt (𝓡 2) p).symm y) 2) (extChartAt (𝓡 2) p p)) = 1}.ncard = 1) :
     ∃ F : EuclideanThree ≃ₘ[ℝ] EuclideanThree, F '' sphere 0 1 = range e := by
-  obtain ⟨D, p, c, s, hs, hcritD, hndD, hinjD, hconnD, hregular, hp, hindex, hcount,
-    h, hh, B, β, hβzero, _, _, _, _, _, _, hβopen, _⟩ :=
+  obtain ⟨D, _, c, s, rest₁⟩ :=
     exists_diffeomorph_saddle_band_of_one_saddle he hnd hinj hone
-  obtain ⟨A, hAheight, _, U, hU, hrect, hβ, _, hgraphD,
-    T, _, _, _, hTheight, _, hstraight, _⟩ := hβopen
+  obtain ⟨hs, _, hndD, hinjD, rest₂⟩ := rest₁
+  obtain ⟨hconnD, _, hp, hindex, rest₃⟩ := rest₂
+  obtain ⟨hcount, h, hh, B, rest₄⟩ := rest₃
+  obtain ⟨β, hβzero, _, _, rest₅⟩ := rest₄
+  obtain ⟨_, _, _, _, rest₆⟩ := rest₅
+  obtain ⟨hβopen, _⟩ := rest₆
+  obtain ⟨_, _, _, U, rest₁⟩ := hβopen
+  obtain ⟨hU, hrect, hβ, _, rest₂⟩ := rest₁
+  obtain ⟨_, T, _, _, rest₃⟩ := rest₂
+  obtain ⟨_, hTheight, _, rest₄⟩ := rest₃
+  obtain ⟨hstraight, _⟩ := rest₄
   let N : EuclideanThree ≃ₘ[ℝ] EuclideanThree := D.trans (T 1)
   have hNheight (x : SphereTwo) : N (e x) 2 = D (e x) 2 := hTheight 1 (D (e x))
   have hNnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun y => N (e y) 2) x →

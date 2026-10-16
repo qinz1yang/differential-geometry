@@ -117,10 +117,7 @@ theorem qzero_smul
       qzero (I := I) (M := M) r s k p hp := by
   refine Quotient.inductionOn u ?_
   intro S
-  change Quotient.mk
-      (tensorChartSetoid (I := I) (M := M) r s k p hp) (0 • S) =
-    Quotient.mk (tensorChartSetoid (I := I) (M := M) r s k p hp) 0
-  rw [zero_smul]
+  simp only [qsmul_mk, qzero, zero_smul]
 
 @[reducible] private noncomputable instance tensorQZero
     (r s k : ℕ)

@@ -117,7 +117,7 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hspec := (hKcap A hA).choose_spec.choose_spec.choose_spec
   have hθ : 0 < (hKcap A hA).choose_spec.choose_spec.choose := hspec.2.1
   obtain ⟨ε₀, hε₀, hsc⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-    (StandardCap.transitionEnd + 1) (by linarith)
+    (StandardCap.transitionEnd + 1) (by linarith only [hTE])
   have hζ : 0 < min (1 / 2 : ℝ) ε₀ := lt_min (by norm_num) hε₀
   choose T5 hT5 using fun m : ℕ =>
     hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
@@ -140,23 +140,21 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have hle : M ≤ mn n := Nat.le_findGreatest hnM hPM
     have hle' : (M : ℝ) ≤ (mn n : ℝ) := by exact_mod_cast hle
     simp only [D, h0, ↓reduceIte]
-    linarith
+    linarith only [hM, hle', hTE]
   have hq : ∀ i, (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ ≤
       (sliceSlabR_O3 F (s i)).flow.scalar (s i).time (y i) := fun i => by
-    rw [slice_flow_scalar_O51]; exact h2 i
+    simpa only [slice_flow_scalar_O51] using h2 i
   have htime : Tendsto (fun i => (sliceSlabR_O3 F (s i)).flow.scalar (s i).time (y i) * (s i).time)
       atTop atTop := by
-    simp_rw [slice_flow_scalar_O51]
-    exact h3.atTop_mul_atTop₀ h1
+    simpa only [slice_flow_scalar_O51] using h3.atTop_mul_atTop₀ h1
   have hQlim : Tendsto (fun i => (sliceSlabR_O3 F (s i)).flow.scalar (s i).time (y i))
       atTop atTop := by
-    simp_rw [slice_flow_scalar_O51]
-    exact h3
+    simpa only [slice_flow_scalar_O51] using h3
   obtain ⟨phi, hadm, hphi⟩ := slice_pinching_O3 Hp
   refine exists_normalized_scalar_bound_of_chain_traces_local_O3
     (fun i => sliceHistoryR_O3 F (s i)) (fun i => (s i).time) (fun i => sliceSlabR_O3 F (s i))
     (fun i => sliceSlabR_initial_O3 F (s i)) (fun i => slice_precedingR_O3 F (s i)) Ctime
-    ⟨Hp.C2, by linarith [Hp.C2_ge_one]⟩ (fun i => (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹)
+    ⟨Hp.C2, by linarith only [Hp.C2_ge_one]⟩ (fun i => (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹)
     (fun i => inv_pos.mpr (pow_pos (Hp.parameters.neckRadius_pos _ (s i).positive.le) 2))
     (fun i j w t ht hw => sliceHistory_eventSlabsDerivative_O3 Hp (s i) Ctime _ hP2 le_rfl j
       (Fin.castSucc_lt_last j) w t ht hw)
@@ -174,8 +172,8 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         ∑ k ∈ Finset.range (N + 1), δ' k := by
     have hsum : 0 ≤ ∑ k ∈ Finset.range (N + 1), δ' k :=
       Finset.sum_nonneg fun k hk => (hδ k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))).le
-    positivity
-  have hDn : 0 < D i := by linarith
+    exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le) hsum
+  have hDn : 0 < D i := by linarith only [hDi, hX, hTE]
   have h0 : Pn i 0 := by
     by_contra h0
     simp only [D, h0, ↓reduceIte] at hDn
@@ -195,20 +193,22 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       GeometricCutoffRecord (sliceHistoryR_O3 F (s i)).toHistory j p := fun j hj =>
     H₀.geometricCutoffRecordOfPrefix k₀
       (recs (Fin.castLE (Nat.le_of_lt_succ k₀.isLt) j) (by
-        have h' : T5 (mn i) ≤ (sliceHistoryR_O3 F (s i)).time j.succ := by linarith
+        have h' : T5 (mn i) ≤ (sliceHistoryR_O3 F (s i)).time j.succ :=
+          by linarith only [hT5le, hj, hθ]
         exact h'))
   have hcan : ∀ j hj b, ((records j hj).static b).hasCanonicalWindow := fun j hj b =>
     linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hlink _ _ b)
   have hm0 : (0 : ℝ) ≤ (mn i : ℝ) := Nat.cast_nonneg _
-  have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius := by linarith
-  have hDm : D i ≤ p.modelRadius := by rw [hDeq]; linarith
+  have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius :=
+    by linarith only [hRp, hm0, hA, hTE]
+  have hDm : D i ≤ p.modelRadius := by rw [hDeq]; linarith only [hRp, hm0, hA, hTE]
   obtain ⟨hpin1, hpin2, -⟩ := hphi (s i)
   have hqM : (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ ≤ M := by
-    have := hq i
-    linarith
+    have hqi := hq i
+    linarith only [hqi, hKc]
   refine chain_traces_of_not_capWindowPoint_of_closedSlab_O3L (sliceHistoryR_O3 F (s i)) rfl
     (sliceSlabR_O3 F (s i)) (sliceSlabR_initial_O3 F (s i))
-    ((s i).time - (hKcap A hA).choose_spec.choose_spec.choose) (by linarith)
+    ((s i).time - (hKcap A hA).choose_spec.choose_spec.choose) (by linarith only [hθ])
     records hcan (fun j hj b z => hsc _ hmodel (hζp.trans (min_le_right _ _)) hmp _
       (hcan j hj b) z) (hζp.trans (min_le_left _ _)) hadm hpin1 hpin2
     (sliceHistory_eventSlabsDerivative_O3 Hp (s i) Ctime _ hP2 le_rfl)
@@ -216,11 +216,12 @@ theorem sliceBound_U_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (Nc := 0) (fun _ => y i) (fun _ => 1) rfl (fun k hk => absurd hk (Nat.not_lt_zero k))
     (fun k hk => absurd hk (Nat.not_lt_zero k)) (Mc := 0) (lamc := 0)
     (fun k hk => absurd hk (Nat.not_lt_zero k)) (by simp)
-    N pp δ' M τ hp0 hδ hch hb (by linarith) hqM hM1 hτ0 hτt hC h4' ?_ k hk w hw
+    N pp δ' M τ hp0 hδ hch hb (by linarith only [hM1]) hqM hM1 hτ0 hτt hC h4' ?_ k hk w hw
   · rw [hDeq]
     intro hw'
     refine h4 i ⟨mn i, ?_⟩
-    simp only [kcapPt_O29, hA, ↓reduceDIte]
+    dsimp only [kcapPt_O29]
+    rw [dif_pos hA]
     exact ⟨(s i).time, hT'le, le_rfl, p, records,
       ⟨hpd, hpn, hpf, hpc, hRp, fun j hj b => hlink _ _ b⟩, hw'⟩
   · rw [zero_add]
@@ -369,7 +370,7 @@ theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨N, hN⟩ := (h3.eventually_ge_atTop 1).exists_forall_of_atTop
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   have hQ : ∀ i, 1 ≤ (sliceSlabR_O3 F (s (i + N))).flow.scalar (s (i + N)).time (y (i + N)) :=
-    fun i => by rw [slice_flow_scalar_O51]; exact hN _ (Nat.le_add_left N i)
+    fun i => by simpa only [slice_flow_scalar_O51] using hN _ (Nat.le_add_left N i)
   obtain ⟨B, hB⟩ := sliceBound_U_O65 Hp hKcap Ctime hP2 hP5 heps A hA (fun n => s (n + N))
     (fun n => y (n + N)) (h1.comp hsh) (fun n => h2 (n + N)) (h3.comp hsh) (fun n => h4 (n + N))
     hQ (fun i => σ (i + N)) hκ (hσlim.comp hsh) (fun i => hloc' (i + N)) (ρ + 1)
@@ -397,7 +398,7 @@ theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   let U : TopologicalSpace.Opens (s (i + N)).stage.Carrier :=
     ((sliceSlabR_O3 F (s (i + N))).restrictIncoming le_rfl
       (sliceSlabR_O3 F (s (i + N))).lt le_rfl).terminalRegularOpen
-  have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
+  haveI : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   have hsc := metricScalarAt_restrictOpen (I := ThreeModel) (s (i + N)).metric U
     ⟨z (i + N), mem_slice_terminalRegularOpen_O51 F (s (i + N)) (z (i + N))⟩
   have hz : metricScalarAt (s (i + N)).metric (z (i + N)) /

@@ -119,12 +119,16 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hbirth2 : 2 * qcan ≤ Cb2 * q :=
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) hq.le)
-  obtain ⟨G, L, hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
-      -, hS2, hS3, -, hS5, -, -, Q, -, hclose⟩ :=
+  obtain ⟨G, L, hG, _, hL, hrest1⟩ :=
     hbr H p₀ δbound ρbound records hrec (hδb.trans (min_le_left _ _))
       ((le_max_left _ _).trans hrad) ((le_max_left _ _).trans hord) (hacc.trans (min_le_left _ _))
       (2 * qcan) a₀ θcap (by positivity) hθΘ hHI1 hHI2 k s Gk hGk hderiv2 t hkt hts hcur
       j hl y A b x hanchor hage hxD' hbirth1 haq
+  obtain ⟨_, _, _, _, _, hrest2⟩ := hrest1
+  obtain ⟨_, _, z, hzx, hy, hrest3⟩ := hrest2
+  obtain ⟨Ξ, hΞs, _, hΞmark, hΞ, hrest4⟩ := hrest3
+  obtain ⟨gflow, S, _, hS2, hS3, hrest5⟩ := hrest4
+  obtain ⟨_, hS5, _, _, Q, _, hclose⟩ := hrest5
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   set T := q * (t - H.time j.succ) with hTdef
   have hjt : H.time j.succ < t := hba.trans_lt hkt

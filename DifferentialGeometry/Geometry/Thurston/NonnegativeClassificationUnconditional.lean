@@ -69,8 +69,9 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
   let : SigmaCompactSpace N := σN
   let : ConnectedSpace N := hconn
   let : SimplyConnectedSpace N := hsc
-  have hprod : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) g) F =
-      h.prod (euclideanMetric (E := ℝ)) := by
+  let gL := liftedMetric (I := J) g
+  let P₀ := h.prod (euclideanMetric (E := ℝ))
+  have hprod : Diffeomorph.pullbackMetricCross gL F = P₀ := by
     apply SmoothRiemannianMetric.ext_inner
     intro z u v
     rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
@@ -93,12 +94,12 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
   have : IsManifold CI ∞ SpatialNeckCylinder := inferInstance
   have hfactor : ∀ y : N, metricScalarAt h y = metricScalarAt g (proj (F (y, 0))) := by
     intro y
-    have hprod' : metricScalarAt (h.prod (euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
+    have hprod' : metricScalarAt P₀ (y, (0 : ℝ)) =
         metricScalarAt h y := by
       rw [metricScalarAt_productMetric,
         metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ)) (by simp), add_zero]
     have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
-      (I := (𝓘(ℝ, MM2)).prod 𝓘(ℝ, ℝ)) (J := J) (g := liftedMetric g) (Phi := F) (x := (y, 0))
+      (I := (𝓘(ℝ, MM2)).prod 𝓘(ℝ, ℝ)) (J := J) (g := gL) (Phi := F) (x := (y, 0))
     have hs := congrArg
       (fun q : SmoothRiemannianMetric ((𝓘(ℝ, MM2)).prod 𝓘(ℝ, ℝ)) (N × ℝ) =>
         metricScalarAt q (y, 0)) hprod
@@ -117,11 +118,7 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
     have hlower : metricScalarAt g x₁ ≤ metricScalarAt h y := by
       rw [hfactor y]
       exact hmin (Set.mem_univ _)
-    have hinner : 0 ≤ h.inner y v v := by
-      by_cases hv : v = 0
-      · subst v
-        simp only [map_zero, le_refl]
-      · exact (h.pos y v hv).le
+    have hinner : 0 ≤ h.inner y v v := DifferentialGeometry.metric_inner_self_nonneg h y v
     exact mul_le_mul_of_nonneg_right (by linarith only [hlower]) hinner
   let : NeZero (Module.finrank ℝ MM2) := ⟨by rw [hdim2]; norm_num⟩
   let : CompactSpace N := Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h
@@ -160,18 +157,15 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
       Diffeomorph.pullbackMetric gU (deckDiffeo (I := J) a) = gU := by
     intro a
     let D := deckDiffeo (I := J) a
-    have hD : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) g) D =
-        liftedMetric (I := J) g := by
+    have hD : Diffeomorph.pullbackMetricCross gL D = gL := by
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       rw [Diffeomorph.pullbackMetricCross_inner]
       exact deck_inner g a x v w
     let Θ := F.trans (D.trans F.symm)
-    have hFsym : Diffeomorph.pullbackMetricCross (h.prod (euclideanMetric (E := ℝ))) F.symm =
-        liftedMetric (I := J) g :=
+    have hFsym : Diffeomorph.pullbackMetricCross P₀ F.symm = gL :=
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hprod
-    have hΘ : Diffeomorph.pullbackMetricCross (h.prod (euclideanMetric (E := ℝ))) Θ =
-        h.prod (euclideanMetric (E := ℝ)) := by
+    have hΘ : Diffeomorph.pullbackMetricCross P₀ Θ = P₀ := by
       rw [← Diffeomorph.pullbackMetricCross_trans, ← Diffeomorph.pullbackMetricCross_trans, hFsym,
         hD, hprod]
     obtain ⟨φ, ψ, hΘeq, hφ, hψ⟩ :=
@@ -201,20 +195,23 @@ theorem exists_geometricStructure_of_sectional_nonneg_unconditional
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   have hdim : Module.finrank ℝ E3 = 3 := by simp
   obtain ⟨T, ⟨P⟩⟩ := flow_to_seed (I := 𝓡 3) (M := M) g
+  let S₀ := P.S
+  let hsol := P.isSolution
+  let S₀f := S₀.family
   have hT := P.time_pos
-  have hinit : ∀ x, metricAlgebraicCurvatureTensorAt (P.S.base.metric 0) x ∈
+  have hinit : ∀ x, metricAlgebraicCurvatureTensorAt (S₀.base.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone := by
     intro x
-    have h0 : P.S.base.metric 0 = g := P.start
+    have h0 : S₀.base.metric 0 = g := P.start
     rw [h0]
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       g x hdim).mpr (hsec x)
   have hpres := metric_curvature_operator_nonnegative_preserved
-    (smoothOfSolution P.S P.isSolution) (fun _ => hdim) (T := T / 2) (by linarith)
+    (smoothOfSolution S₀ hsol) (fun _ => hdim) (T := T / 2) (by linarith)
     (fun r hr => ⟨hr.1, by linarith [hr.2]⟩) (fun r hr => ⟨hr.1, by linarith [hr.2]⟩) hinit
   have hR : ∀ r ∈ Set.Icc (T / 4) (T / 2), ∀ x,
-      (⟨metricRm04At (P.S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (P.S.family.metric r) x⟩ :
+      (⟨metricRm04At (S₀f.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S₀f.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := 𝓡 3) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := M) :=
     fun r hr x => hpres r ⟨by linarith [hr.1], hr.2⟩ x
@@ -223,11 +220,11 @@ theorem exists_geometricStructure_of_sectional_nonneg_unconditional
       (RealTimeInterval.closedOpen 0 T P.time_pos).regular :=
     fun r hr => ⟨by linarith [hr.1], by linarith [hr.2]⟩
   obtain ⟨x₀⟩ := (inferInstance : Nonempty M)
-  let gt := P.S.family.metric (T / 2)
+  let gt := S₀f.metric (T / 2)
   have hcone : ∀ x, metricAlgebraicCurvatureTensorAt gt x ∈
       algebraicCurvatureOperatorNonnegativeCone := fun x => hR (T / 2) ⟨hst.le, le_rfl⟩ x
-  have heq := curvatureOperatorImageAt_finrank_eq_at_later_time P.S P.isSolution hdim hst hreg hR
-  rcases curvatureOperatorImageAt_finrank_trichotomy_at_later_time P.S P.isSolution hdim hst hreg
+  have heq := curvatureOperatorImageAt_finrank_eq_at_later_time S₀ hsol hdim hst hreg hR
+  rcases curvatureOperatorImageAt_finrank_trichotomy_at_later_time S₀ hsol hdim hst hreg
     hR x₀ with h0 | h1 | h3
   · obtain ⟨G, hG⟩ := exists_euclideanStructure_of_metricRm04At_eq_zero gt fun x => by
       apply DimensionThree.metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero gt x hdim
@@ -237,15 +234,18 @@ theorem exists_geometricStructure_of_sectional_nonneg_unconditional
     exact ⟨G, Or.inr (Or.inr hG)⟩
   · let idJ : M ≃ₘ⟮𝓡 3, morseModelThree⟯ M :=
       ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M morseEquivThree
+    let idJs := idJ.symm
     let : CompleteSpace MM3 := FiniteDimensional.complete ℝ _
     have hdimJ : Module.finrank ℝ MM3 = 3 := by
       simp [DifferentialGeometry.Topology.Morse.MorseModel]
     let : NeZero (Module.finrank ℝ MM3) := ⟨by rw [hdimJ]; norm_num⟩
-    let S' := P.S.pullback idJ.symm
-    have hS' : IsSolutionOn S' := IsSolutionOn.pullback P.S P.isSolution idJ.symm
+    let S' := S₀.pullback idJs
+    have hS' : IsSolutionOn S' := IsSolutionOn.pullback S₀ hsol idJs
+    let S'f := S'.family
+    let S'm := S'f.metric (T / 2)
     have hR' : ∀ r ∈ Set.Icc (T / 4) (T / 2), ∀ x,
-        (⟨metricRm04At (S'.family.metric r) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'.family.metric r) x⟩ :
+        (⟨metricRm04At (S'f.metric r) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'f.metric r) x⟩ :
             algebraicCurvatureTensorSubmodule (I := morseModelThree) (M := M) x) ∈
               algebraicCurvatureOperatorNonnegativeCone (I := morseModelThree) (M := M) := by
       intro r hr x
@@ -253,29 +253,28 @@ theorem exists_geometricStructure_of_sectional_nonneg_unconditional
         _ x hdimJ).mpr
       intro v w
       change 0 ≤ metricRm04StandardAt
-        (Diffeomorph.pullbackMetricCross (P.S.family.metric r) idJ.symm) x v w w v
+        (Diffeomorph.pullbackMetricCross (S₀f.metric r) idJs) x v w w v
       rw [metricRm04Standard_pullbackCross]
       exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
         _ _ hdim).mp (hR r hr _) _ _
-    have h1' : Module.finrank ℝ (curvatureOperatorImageAt (S'.family.metric (T / 2)) x₀
-        ⟨metricRm04At (S'.family.metric (T / 2)) x₀,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'.family.metric (T / 2)) x₀⟩) =
+    have h1' : Module.finrank ℝ (curvatureOperatorImageAt S'm x₀
+        ⟨metricRm04At S'm x₀,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule S'm x₀⟩) =
         1 := by
       have hnat := DimensionThree.metricCurvatureOperatorRankAt_localPull
-        (P.S.family.metric (T / 2)) idJ.symm idJ.symm.isLocalDiffeomorph x₀ hdimJ hdim
+        gt idJs idJs.isLocalDiffeomorph x₀ hdimJ hdim
       have e1 := metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
-        (S'.family.metric (T / 2)) x₀ hdimJ
+        S'm x₀ hdimJ
       have e2 := metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
-        (P.S.family.metric (T / 2)) x₀ hdim
-      have e3 : S'.family.metric (T / 2) = localPullMetric (P.S.family.metric (T / 2))
-          idJ.symm idJ.symm.isLocalDiffeomorph :=
+        gt x₀ hdim
+      have e3 : S'm = localPullMetric gt idJs idJs.isLocalDiffeomorph :=
         Diffeomorph.pullbackMetricCross_eq_localPullMetric _ _
       rw [← e1, e3]
       exact hnat.trans (e2.trans h1)
     obtain ⟨L, hLrank, -, hLpar⟩ :=
       exists_parallel_curvatureOperatorImageLine_at_later_time S' hS' hdimJ hst hreg hR' h1'
     obtain ⟨G, hG⟩ := exists_sphericalProductStructure_of_parallelLine_unconditional
-      (S'.family.metric (T / 2)) L hLrank hLpar
+      S'm L hLrank hLpar
       (metricScalarAt_pos_of_curvatureOperatorImage_rank_eq_one_at_later_time S' hS' hdimJ hst
         hreg hR' h1')
     exact ⟨G, Or.inr (Or.inl hG)⟩

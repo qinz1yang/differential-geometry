@@ -123,17 +123,23 @@ theorem ricci_lower_of_buffer_O23
   have hAp : 0 < A := zero_lt_one.trans_le hA
   have hsqrtA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hAp
   set θ : ℝ := min (A * θ0) ((b / 2 * Real.sqrt A) ^ 2) with hθdef
-  have hθ : 0 < θ := lt_min (by positivity) (by positivity)
+  have hθ : 0 < θ :=
+    lt_min (mul_pos hAp hθ0) (pow_pos (mul_pos (half_pos hb) hsqrtA) 2)
   have hθA : θ ≤ A * θ0 := min_le_left _ _
   obtain ⟨α, hα, -, hαθ, hball⟩ :=
     ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius hPhi hθ
   have hαb : α ≤ b / 2 * Real.sqrt A := by
-    have hh : α ^ 2 ≤ (b / 2 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
-    nlinarith only [hh, hα, mul_pos (half_pos hb) hsqrtA]
+    have ht : 0 < b / 2 * Real.sqrt A := mul_pos (half_pos hb) hsqrtA
+    exact (sq_le_sq₀ hα.le ht.le).1 (hαθ.trans (min_le_right _ _))
   set q₀ : ℝ := Real.sqrt (9 * A / (2 * α ^ 2)) with hq₀def
   have hq₀sq : 2 * q₀ ^ 2 = 9 * (A / α ^ 2) := by
-    rw [hq₀def, Real.sq_sqrt (by positivity)]
-    field_simp
+    have h9 : 0 ≤ 9 * A / (2 * α ^ 2) :=
+      div_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) hAp.le)
+        (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sq_nonneg α))
+    rw [hq₀def, Real.sq_sqrt h9]
+    first
+      | (rw [← mul_div_assoc, mul_div_mul_left (9 * A) (α ^ 2) (by norm_num : (2 : ℝ) ≠ 0)]; rfl)
+      | field_simp
   refine ⟨q₀, Real.sqrt_nonneg _, ?_⟩
   filter_upwards [hbuf] with n hn
   obtain ⟨first, htrace, hstart⟩ := hn.2.2
@@ -141,31 +147,35 @@ theorem ricci_lower_of_buffer_O23
   have hAQ : 1 ≤ A * Q n := (hQ n).trans (le_mul_of_one_le_left hQp.le hA)
   have hsqrtQ : 0 < Real.sqrt (Q n) := Real.sqrt_pos.mpr hQp
   refine ⟨hn.1.of_isClosed_subset
-      (isClosed_riemannianClosedBallOf_O14 _ (x n) R)
-      (riemannianClosedBallOf_mono _ (x n) (hRR'.trans (le_add_of_nonneg_right hb.le))), ?_⟩
+      (isClosed_riemannianClosedBallOf_O14 (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n) R)
+      (riemannianClosedBallOf_mono (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ (x n)
+        (hRR'.trans (le_add_of_nonneg_right hb.le))), ?_⟩
   intro z hz w
-  have hz' : z ∈ riemannianClosedBallOf
+  have hz' : z ∈ riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen))
       (scaleMetric (Q n) hQp (L n).metric) (x n) R' :=
     le_of_lt (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hRR'))
-  have hsub : riemannianClosedBallOf (L n).metric z (b / Real.sqrt (Q n)) ⊆
-      riemannianClosedBallOf (scaleMetric (Q n) hQp (L n).metric) (x n) (R' + b) := by
-    have heq : riemannianClosedBallOf (L n).metric z (b / Real.sqrt (Q n)) =
-        riemannianClosedBallOf (scaleMetric (Q n) hQp (L n).metric) z b := by
-      rw [← riemannianClosedBallOf_scaleMetric (Q n) hQp]
+  have hsub : riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z (b / Real.sqrt (Q n)) ⊆
+      riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (scaleMetric (Q n) hQp (L n).metric) (x n) (R' + b) := by
+    have heq : riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z (b / Real.sqrt (Q n)) =
+        riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (scaleMetric (Q n) hQp (L n).metric) z b := by
+      rw [← riemannianClosedBallOf_scaleMetric (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (Q n) hQp]
       congr 1
-      field_simp
+      simpa only [mul_comm] using div_mul_cancel₀ b (ne_of_gt hsqrtQ)
     rw [heq]
-    exact riemannianClosedBallOf_subset_of_add_radius_le _ hR'.le hb.le le_rfl hz'
-  have hcompact : IsCompact (riemannianClosedBallOf (L n).metric z (b / Real.sqrt (Q n))) :=
+    exact riemannianClosedBallOf_subset_of_add_radius_le (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) _ hR'.le hb.le le_rfl hz'
+  have hcompact : IsCompact (riemannianClosedBallOf (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)) (L n).metric z
+      (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset (isClosed_riemannianClosedBallOf_O14 _ z _) hsub
   have hstart' : (H n).time first ≤ s n - θ / (A * Q n) := by
     have hh : θ / (A * Q n) ≤ θ0 / Q n := by
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
-      have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
+      have heq : A * θ0 / (A * Q n) = θ0 / Q n :=
+        mul_div_mul_left θ0 (Q n) hAp.ne'
       rwa [heq] at hh
     exact hstart.trans (sub_le_sub_left hh (s n))
   have hbudget' : 6 * C * θ ≤ 1 :=
-    (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
+    (mul_le_mul_of_nonneg_left hθA
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 6) C.coe_nonneg)).trans hbudget
   have hradius : α / Real.sqrt (A * Q n) < b / Real.sqrt (Q n) := by
     rw [Real.sqrt_mul hAp.le, div_lt_div_iff₀ (mul_pos hsqrtA hsqrtQ) hsqrtQ]
     have hhalf : b / 2 * Real.sqrt A < b * Real.sqrt A :=
@@ -178,8 +188,9 @@ theorem ricci_lower_of_buffer_O23
       (fun j _ _ => hderiv n j) (fun y _ => hfinal n y.val)
       (fun j _ _ => hpinch n j) (hpinchFinal n)
       (fun y hy => hn.2.1 y (hsub hy)) (fun y hy => htrace y (hsub hy)) hstart' hbudget'
-      hradius
-  have hrpos : 0 < α / Real.sqrt (A * Q n) := div_pos hα (Real.sqrt_pos.mpr (by positivity))
+      hradius (s := s n) (r := b / Real.sqrt (Q n)) (q := q n) (Q := A * Q n) (C := C)
+  have hrpos : 0 < α / Real.sqrt (A * Q n) :=
+    div_pos hα (Real.sqrt_pos.mpr (mul_pos hAp hQp))
   have hpB : p ∈ B.set := by rw [hBset]; exact mem_riemannianBallOf_self_O13 _ p hrpos
   have hctl : B.radius ^ 4 * Perelman.FlowMetricBall.rmNormSq S (s n) p ≤ 1 :=
     hB.2 (s n) ⟨sub_le_self _ (sq_nonneg _), le_rfl⟩ p hpB
@@ -187,7 +198,7 @@ theorem ricci_lower_of_buffer_O23
   have hnorm : Perelman.FlowMetricBall.rmNormSq S (s n) p ≤
       1 / (α / Real.sqrt (A * Q n)) ^ 4 :=
     (le_div_iff₀ (pow_pos hrpos 4)).2 (by simpa only [mul_comm] using hctl)
-  have hs2 : Real.sqrt (A * Q n) ^ 2 = A * Q n := Real.sq_sqrt (by positivity)
+  have hs2 : Real.sqrt (A * Q n) ^ 2 = A * Q n := Real.sq_sqrt (mul_pos hAp hQp).le
   have h1 : 1 / (α / Real.sqrt (A * Q n)) ^ 4 = (A * Q n / α ^ 2) ^ 2 := by
     rw [div_pow, one_div_div,
       show Real.sqrt (A * Q n) ^ 4 = (Real.sqrt (A * Q n) ^ 2) ^ 2 by ring, hs2, div_pow]
@@ -196,7 +207,7 @@ theorem ricci_lower_of_buffer_O23
       (S.base.metric (s n)) p 4 (metricRm04At (I := ThreeModel) (S.base.metric (s n)) p)) ≤
       A * Q n / α ^ 2 := by
     have h2 := Real.sqrt_le_sqrt (h := hnorm)
-    rw [h1, Real.sqrt_sq (by positivity)] at h2
+    rw [h1, Real.sqrt_sq (div_nonneg (mul_pos hAp hQp).le (sq_nonneg α))] at h2
     simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using h2
   have hR := fun v => Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeModel)
     (S.base.metric (s n)) hroot v
@@ -204,7 +215,7 @@ theorem ricci_lower_of_buffer_O23
   have key := ricci_lower_of_localPull_O23 (L n).metric _ _ p _ hR
   have key' := hfp ▸ key
   have hw := key' w
-  rw [scaleMetric_inner, ricciTensor_scaleMetric]
+  rw [scaleMetric_inner (I := ThreeModel) (M := ↥((G n).terminalRegularOpen)), ricciTensor_scaleMetric (I := ThreeModel) (M := ↥((G n).terminalRegularOpen))]
   have hfin : (((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ)) = 2 := by simp
   have hfin3 : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by simp
   rw [hfin]

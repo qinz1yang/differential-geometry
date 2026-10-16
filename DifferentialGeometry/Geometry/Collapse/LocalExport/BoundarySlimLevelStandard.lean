@@ -107,23 +107,23 @@ theorem slim_slab_compact_OWF (j : S.SlimIdx_BAUGD) :
   have hΔ := C.std.2.1
   have hj : j.1 ∈ S.family.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
   have h := (S.family.slim.centre j.1 hj).isCompact_slab_OWF
-    (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith)
+    (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith only [hΔ])
   have e := S.slimEta_eq_coord_fun_BBP j
   convert h using 1
   ext x
   constructor
   · rintro ⟨⟨hx, -⟩, hxa⟩
-    refine ⟨by convert hx using 2; norm_num, ?_⟩
+    refine ⟨by rw [Metric.mem_ball, show (10 : ℝ) ^ 6 = 1000000 by norm_num]; exact hx, ?_⟩
     rw [← Real.norm_eq_abs, ← congrFun e x]
     exact hxa
   · rintro ⟨hx, hxa⟩
     have hxa' : ‖S.slimEta_BIF j.1 x‖ ≤ 401 / 100 * (10 ^ 5 * Δ) := by
       rw [congrFun e x, Real.norm_eq_abs]
       exact hxa
-    refine ⟨⟨by convert hx using 2; norm_num, ?_⟩, hxa'⟩
+    refine ⟨⟨by rw [show (10 : ℝ) ^ 6 = 1000000 by norm_num] at hx; exact hx, ?_⟩, hxa'⟩
     rw [← Real.norm_eq_abs]
-    have : 401 / 100 * (10 ^ 5 * Δ) < 5 * (10 ^ 5 * Δ) := by nlinarith
-    linarith
+    have : 401 / 100 * (10 ^ 5 * Δ) < 5 * (10 ^ 5 * Δ) := by nlinarith only [hΔ]
+    linarith only [hxa', this]
 
 include C in
 /-- **The standard original slim levels on `Y_j`** (from the regional centre's standard type). -/
@@ -148,12 +148,13 @@ theorem slim_original_standard_OWF (hK : 5 ≤ K) (j : S.SlimIdx_BAUGD) :
     constructor
     · rintro ⟨hx, hxa⟩
       have hxa' : S.slimEta_BIF j.1 x = a := (congrFun e x).trans hxa
-      refine ⟨⟨by convert hx using 2; norm_num, ?_⟩, hxa'⟩
+      refine ⟨⟨by rw [show (10 : ℝ) ^ 6 = 1000000 by norm_num] at hx; exact hx, ?_⟩, hxa'⟩
       rw [hxa']
-      linarith
+      linarith only [ha, hΔ]
     · rintro ⟨⟨hx, -⟩, hxa⟩
-      exact ⟨by convert hx using 2; norm_num, (congrFun e x).symm.trans hxa⟩
-  have h4 : 4 * (10 ^ 5 * Δ) ≤ 905 * 10 ^ 3 * Δ := by nlinarith
+      exact ⟨by rw [Metric.mem_ball, show (10 : ℝ) ^ 6 = 1000000 by norm_num]; exact hx,
+        (congrFun e x).symm.trans hxa⟩
+  have h4 : 4 * (10 ^ 5 * Δ) ≤ 905 * 10 ^ 3 * Δ := by nlinarith only [hΔ]
   rcases (S.family.slim.centre j.1 hj).standard_level_embedding_OWF hK h1Δ oM with h | h
   · refine Or.inl fun a ha => ?_
     obtain ⟨e₀, he₀, hr⟩ := h a (ha.trans_le h4)

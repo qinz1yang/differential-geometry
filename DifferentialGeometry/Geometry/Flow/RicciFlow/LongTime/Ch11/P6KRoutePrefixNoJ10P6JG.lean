@@ -348,13 +348,11 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
   -- 3. P6D G2 直接在 K 上
-  have hscalE : ∀ n, metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
-      (ys n) = R n := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
+  have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
-  have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
+  have hscal := fun n =>
     (scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
       (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))

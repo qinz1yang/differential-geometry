@@ -193,9 +193,10 @@ theorem guard_cone_flow_exclusion_C11SP
       apply Set.ext
       intro z
       change edist (xW' n) z ≤ ENNReal.ofReal _ ↔ dist z (xW' n) ≤ _
-      rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
+      rw [edist_dist,
+        ENNReal.ofReal_le_ofReal_iff
+          (le_of_lt (div_pos (mul_pos (by norm_num) hR₀) (Real.sqrt_pos.mpr hRn))), dist_comm]
     rw [hball]
-    have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
     exact isCompact_closedBall_of_lt_dist_puncture_C11SP hK hcover (xW' n)
       (hrad.trans_lt (half_lt_self hdn)) (by
         calc
@@ -204,7 +205,7 @@ theorem guard_cone_flow_exclusion_C11SP
               dist (xW' n : UniformSpace.Completion W) qW +
                 dist (xW' n : UniformSpace.Completion W) qW :=
             add_le_add le_rfl (hrad.trans (half_le_self hdn.le))
-          _ ≤ delta / 2 + delta / 2 := add_le_add h4'.le h4'.le
+          _ ≤ delta / 2 + delta / 2 := add_le_add h4.le h4.le
           _ = delta := add_halves delta)
   have hQW' : Tendsto Q atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
@@ -269,7 +270,9 @@ theorem guard_cone_flow_exclusion_C11SP
     apply Set.ext
     intro z
     change edist (xW' (j n)) z ≤ ENNReal.ofReal (r / 4 * rho n) ↔ dist z (xW' (j n)) ≤ _
-    rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by have := hrho n; positivity), dist_comm]
+    rw [edist_dist,
+      ENNReal.ofReal_le_ofReal_iff (le_of_lt (mul_pos (div_pos hr (by norm_num)) (hrho n))),
+      dist_comm]
   have hdistH (n : ℕ) (a b : W) : (riemannianEDistOf
       (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W)) a b).toReal = dist a b / rho n := by
     rw [edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]

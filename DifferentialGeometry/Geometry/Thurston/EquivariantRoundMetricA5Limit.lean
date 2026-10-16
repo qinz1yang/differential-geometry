@@ -144,12 +144,13 @@ theorem riemannianVolumeDensity_close (gInf : SmoothRiemannianMetric I M) (η : 
   have hup : ∀ v : TangentSpace I x, g'.inner x v v ≤ (1 + 2 * δ) * gInf.inner x v v := by
     intro v
     have := (abs_le.1 (hg' x v)).2
-    nlinarith [hnn gInf v]
+    nlinarith only [this, hnn gInf v, hδ0]
   have hdown : ∀ v : TangentSpace I x, gInf.inner x v v ≤ (1 + 2 * δ) * g'.inner x v v := by
     intro v
     have := (abs_le.1 (hg' x v)).1
     have h0 := hnn gInf v
-    nlinarith [mul_nonneg (mul_nonneg hδ0.le (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
+    nlinarith only [this, h0, hδ0, hδ12,
+      mul_nonneg (mul_nonneg hδ0.le (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
   have hd1 := riemannianVolumeDensity_le_of_inner_le (I := I) gInf g' hQ x hup
   have hd2 := riemannianVolumeDensity_le_of_inner_le (I := I) g' gInf hQ x hdown
   have hmul := riemannianVolumeDensity_mul (I := I) gInf g' gInf x
@@ -164,7 +165,7 @@ theorem riemannianVolumeDensity_close (gInf : SmoothRiemannianMetric I M) (η : 
             hmul.symm
         _ ≤ riemannianVolumeDensity gInf g' x * (1 + η) :=
             mul_le_mul_of_nonneg_left (hd2.trans hφδ.le) hp1.le
-    nlinarith
+    nlinarith only [this, hη]
   · linarith
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M]
@@ -201,7 +202,7 @@ theorem inner_gradFun_le_of_inner_le (g g₀ : SmoothRiemannianMetric I M) {Q : 
   by_cases hA0 : A = 0
   · rw [hA0]; exact mul_nonneg hQ hB
   · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hA0)
-    nlinarith
+    nlinarith only [h2, hApos, hA, hQ, hB]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
@@ -213,6 +214,8 @@ theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
     Tendsto (fun j => ∫ x, φ j x ∂riemannianVolumeMeasure I M (k j)) atTop
       (𝓝 (∫ x, φInf x ∂riemannianVolumeMeasure I M kInf)) := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   set μI := riemannianVolumeMeasure I M kInf with hμI
   have hfmc : ∀ r : SmoothRiemannianMetric I M,
       IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M r) :=
@@ -244,9 +247,9 @@ theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
     rw [h1]
     calc (∫ x, riemannianVolumeDensity kInf (k j) x ∂μI) ≤ ∫ _x, (2 : ℝ) ∂μI :=
           integral_mono (hint kInf hρcont) (integrable_const _) fun x => by
-            have := (abs_le.1 (hρ x)).2
-            have : η₂ ≤ 1 / 2 := min_le_left _ _
-            linarith
+            have hρx := (abs_le.1 (hρ x)).2
+            have hη₂12 : η₂ ≤ 1 / 2 := min_le_left _ _
+            linarith only [hρx, hη₂12]
       _ = 2 * V := by rw [integral_const, smul_eq_mul, mul_comm]
   have hfirst : |∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)| ≤ η₁ * (2 * V) := by
     refine (abs_integral_le_integral_abs).trans ?_
@@ -285,18 +288,18 @@ theorem tendsto_integral_of_quadClose (k : ℕ → SmoothRiemannianMetric I M)
   rw [Real.dist_eq, hsplit]
   have h3 : η₁ * (2 * V) < ε / 2 := by
     rw [hη₁, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-    nlinarith
+    nlinarith only [hε, hV0]
   have h4 : η₂ * A ≤ ε / 4 := by
     have : η₂ ≤ ε / (4 * (A + 1)) := min_le_right _ _
     calc η₂ * A ≤ ε / (4 * (A + 1)) * A := mul_le_mul_of_nonneg_right this hA0
       _ ≤ ε / 4 := by
           rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-          nlinarith
+          nlinarith only [hε, hA0]
   calc |(∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)) +
         ((∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI)|
       ≤ |∫ x, (φ j x - φInf x) ∂riemannianVolumeMeasure I M (k j)| +
         |(∫ x, φInf x ∂riemannianVolumeMeasure I M (k j)) - ∫ x, φInf x ∂μI| := abs_add_le _ _
-    _ < ε := by linarith
+    _ < ε := by linarith only [hfirst, hsecond, h3, h4, hε]
 
 omit [CompactSpace M] [ConnectedSpace M] in
 theorem tracelessHess_normSq_eq (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
@@ -323,7 +326,7 @@ private theorem hessian_normSq_pointwise (hdim : Module.finrank ℝ E = 2)
       (metricScalarAt (I := I) g x / 2) * normGradSqFun (I := I) g f x +
       g.inner x (gradFun (I := I) g f x)
         (gradFun (I := I) g (ΔG (I := I) g f) x) at hb
-  linarith
+  linarith only [hb]
 
 omit [CompactSpace M] [ConnectedSpace M] in
 theorem hessian_normSq_continuous (hdim : Module.finrank ℝ E = 2)
@@ -389,7 +392,8 @@ theorem gradSq_close (g g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ0 : 0 
     intro v
     have := (abs_le.1 (hclose x v)).1
     have h0 := hnn g₀ v
-    nlinarith [mul_nonneg (mul_nonneg hδ0 (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
+    nlinarith only [this, h0, hδ0, hδ,
+      mul_nonneg (mul_nonneg hδ0 (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
   have h1 := inner_gradFun_le_of_inner_le (I := I) g g₀ (by linarith) u x hup
   have h2 := inner_gradFun_le_of_inner_le (I := I) g₀ g (by linarith) u x hdown
   simp only [normGradSqFun_def]
@@ -426,6 +430,8 @@ theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRi
     (∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j, j₀ ≤ j → ∀ x,
       |metricScalarAt (k j) x - metricScalarAt kInf x| ≤ ε) := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hpt := fun q (hq : q ≤ 2) => eventually_derivNorm_lt_of_iSup (I := I) k kInf h q (hconv q hq)
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
@@ -448,13 +454,13 @@ theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRi
       have hm0 : 0 ≤ metricDerivNorm (I := I) 0 (k j₀) kInf h x := Real.sqrt_nonneg _
       calc n * metricDerivNorm (I := I) 0 (k j₀) kInf h x * h.inner x v v
           ≤ (n + 1) * metricDerivNorm (I := I) 0 (k j₀) kInf h x * (h.inner x v v + 1) := by
-            gcongr <;> linarith
-        _ < (n + 1) * (ε / ((n + 1) * (h.inner x v v + 1))) * (h.inner x v v + 1) := by
-            gcongr
+            nlinarith only [hm0, hv, hn0]
+        _ < (n + 1) * (ε / ((n + 1) * (h.inner x v v + 1))) * (h.inner x v v + 1) :=
+            mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left h2 (by positivity)) (by positivity)
         _ = ε := by field_simp
     have h4 := (abs_le.1 h1).2
     have h5 := hlow j₀ x v
-    linarith
+    linarith only [h5, h4, h3]
   have hbddInf : ∀ x, ∀ q ≤ 2, metricCovDerivNorm q kInf h x ≤ B + 1 := by
     intro x q hq
     obtain ⟨j₀, hj₀⟩ := hpt q hq 1 one_pos
@@ -471,7 +477,7 @@ theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRi
     rw [div_le_iff₀ hlam]
     have hm0 : 0 ≤ metricDerivNorm (I := I) 0 (k j) kInf h x := Real.sqrt_nonneg _
     calc n * metricDerivNorm (I := I) 0 (k j) kInf h x
-        ≤ (n + 1) * metricDerivNorm (I := I) 0 (k j) kInf h x := by nlinarith
+        ≤ (n + 1) * metricDerivNorm (I := I) 0 (k j) kInf h x := by nlinarith only [hn0, hm0]
       _ ≤ (n + 1) * (δ * lam / (n + 1)) := mul_le_mul_of_nonneg_left h2.le (by positivity)
       _ = δ * lam := by field_simp
   · obtain ⟨C, hC0, hC⟩ := exists_abs_metricScalarAt_sub_le (I := I) h isCompact_univ lam
@@ -519,16 +525,16 @@ theorem abs_inner_add_sub_le (g : SmoothRiemannianMetric I M) (x : M) (X Y : Tan
   have hb0 : 0 ≤ b := Real.sqrt_nonneg _
   have hyoung : 2 * (a * b) ≤ a ^ 2 / ε + ε * b ^ 2 := by
     rw [div_add' _ _ _ hε.ne', le_div_iff₀ hε]
-    nlinarith [sq_nonneg (a - ε * b)]
+    nlinarith only [sq_nonneg (a - ε * b)]
   have hXX := hnn X
   rw [abs_le]
   constructor
-  · have := (abs_le.1 hcs).1
+  · have hcsl := (abs_le.1 hcs).1
     have h1 : 1 / ε * g.inner x X X = a ^ 2 / ε := by rw [ha2]; ring
-    nlinarith
-  · have := (abs_le.1 hcs).2
+    nlinarith only [hcsl, h1, hyoung, ha2, hb2, ha0, hb0, hXX, hε]
+  · have hcsu := (abs_le.1 hcs).2
     have h1 : 1 / ε * g.inner x X X = a ^ 2 / ε := by rw [ha2]; ring
-    nlinarith
+    nlinarith only [hcsu, h1, hyoung, ha2, hb2, ha0, hb0, hXX, hε]
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem tendsto_integral_scalar_gradSq_sub (k : ℕ → SmoothRiemannianMetric I M)
@@ -544,6 +550,8 @@ theorem tendsto_integral_scalar_gradSq_sub (k : ℕ → SmoothRiemannianMetric I
       ∂riemannianVolumeMeasure I M (k j)) - ∫ x, metricScalarAt (k j) x *
         normGradSqFun (I := I) (k j) fInf x ∂riemannianVolumeMeasure I M (k j)) atTop (𝓝 0) := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hfmc : ∀ r : SmoothRiemannianMetric I M,
       IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M r) :=
     fun r => riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) r
@@ -636,9 +644,9 @@ theorem tendsto_integral_scalar_gradSq_sub (k : ℕ → SmoothRiemannianMetric I
       _ = η / 2 := by field_simp
   have h2 : (K + 1) * (c * ∫ x, Gj x ∂μj) ≤ η / 4 := by
     calc (K + 1) * (c * ∫ x, Gj x ∂μj) ≤ (K + 1) * (c * (P + 1)) := by
-          gcongr; linarith
+          gcongr; linarith only [hPj, hc0.le, hc0, hK, hP]
       _ = η / 4 := by rw [hc]; field_simp
-  nlinarith
+  nlinarith only [h1, h2, hη, hG0, hc0, hK, hP]
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem tendsto_integral_scalar_gradSq_fixed (k : ℕ → SmoothRiemannianMetric I M)
@@ -653,6 +661,8 @@ theorem tendsto_integral_scalar_gradSq_fixed (k : ℕ → SmoothRiemannianMetric
       (𝓝 (∫ x, (metricScalarAt kInf x + w) * normGradSqFun (I := I) kInf fInf x
         ∂riemannianVolumeMeasure I M kInf)) := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   rcases isEmpty_or_nonempty M with hM | hM
   · have h0 : ∀ r : SmoothRiemannianMetric I M, riemannianVolumeMeasure I M r = 0 :=
       fun r => Measure.eq_zero_of_isEmpty _
@@ -694,13 +704,16 @@ theorem tendsto_integral_scalar_gradSq_fixed (k : ℕ → SmoothRiemannianMetric
   have hG0 := hGnn kInf fInf x
   have hGj0 := hGnn (k j) fInf x
   have hGj : normGradSqFun (I := I) (k j) fInf x ≤ 2 * KG := by
-    have := (abs_le.1 h2).2
-    nlinarith
+    have h2' := (abs_le.1 h2).2
+    nlinarith only [h2', hG, hG0, hδ12]
   have hd2 : |normGradSqFun (I := I) (k j) fInf x - normGradSqFun (I := I) kInf fInf x| ≤
       ε / (2 * (KR + 1)) := by
     refine h2.trans ?_
     calc 2 * δ * normGradSqFun (I := I) kInf fInf x ≤
-        2 * (ε / (4 * (KR + 1) * (KG + 1))) * (KG + 1) := by gcongr; linarith
+        2 * (ε / (4 * (KR + 1) * (KG + 1))) * (KG + 1) := by
+          refine mul_le_mul (mul_le_mul_of_nonneg_left hδε (by norm_num)) ?_ hG0
+            (by positivity)
+          linarith only [hG]
       _ = ε / (2 * (KR + 1)) := by field_simp; ring
   have heq : (metricScalarAt (k j) x + w) * normGradSqFun (I := I) (k j) fInf x -
       (metricScalarAt kInf x + w) * normGradSqFun (I := I) kInf fInf x =
@@ -717,10 +730,12 @@ theorem tendsto_integral_scalar_gradSq_fixed (k : ℕ → SmoothRiemannianMetric
       normGradSqFun (I := I) kInf fInf x| ≤ KR * (ε / (2 * (KR + 1))) :=
     mul_le_mul hR' hd2 (abs_nonneg _) hKR0
   have e3 : ε / (4 * KG + 1) * (2 * KG) ≤ ε / 2 := by
-    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [hε.le]
   have e4 : KR * (ε / (2 * (KR + 1))) ≤ ε / 2 := by
-    rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
-  linarith
+    rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [hε.le]
+  linarith only [e1, e2, e3, e4]
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem tendsto_integral_gradSq (k : ℕ → SmoothRiemannianMetric I M)
@@ -732,6 +747,8 @@ theorem tendsto_integral_gradSq (k : ℕ → SmoothRiemannianMetric I M)
         ∂riemannianVolumeMeasure I M (k j)) atTop
       (𝓝 (∫ x, normGradSqFun (I := I) kInf fInf x ∂riemannianVolumeMeasure I M kInf)) := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   rcases isEmpty_or_nonempty M with hM | hM
   · have h0 : ∀ r : SmoothRiemannianMetric I M, riemannianVolumeMeasure I M r = 0 :=
       fun r => Measure.eq_zero_of_isEmpty _
@@ -762,7 +779,7 @@ theorem tendsto_integral_gradSq (k : ℕ → SmoothRiemannianMetric I M)
       ≤ 2 * (ε / (2 * KG + 1)) * KG := by gcongr
     _ ≤ ε := by
         rw [mul_comm 2, mul_assoc, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-        nlinarith
+        nlinarith only [hε, hKG0]
 
 theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
     (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRiemannianMetric I M)
@@ -1184,6 +1201,8 @@ theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
             (normalizedFlowMetric S (flowExtinctionTime S * (1 - Real.exp (-2 * σ))))
             (ψ (flowExtinctionTime S * (1 - Real.exp (-2 * σ))))) kInf h x ≤
           B * Real.exp (-(β * σ))) := by
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   set Tst := flowExtinctionTime S with hTst
   have hTpos : 0 < Tst := hTeq ▸ hT
   have ht₁T : t₁ < Tst := hTeq ▸ ht₁.2
@@ -1195,15 +1214,16 @@ theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
       Real.exp_log harg]
   have hθU : ∀ σ, s₁ ≤ σ → Tst * (1 - Real.exp (-2 * σ)) ∈ Ioo t₀ T := by
     intro σ hσ
-    have he : Real.exp (-2 * σ) ≤ Real.exp (-2 * s₁) := Real.exp_le_exp.2 (by linarith)
+    have he : Real.exp (-2 * σ) ≤ Real.exp (-2 * s₁) :=
+      Real.exp_le_exp.2 (by linarith only [hσ])
     have hepos := Real.exp_pos (-2 * σ)
     rw [hθs₁] at he
     constructor
-    · have : t₁ ≤ Tst * (1 - Real.exp (-2 * σ)) := by
+    · have ht₁le : t₁ ≤ Tst * (1 - Real.exp (-2 * σ)) := by
         have h2 : Tst * (t₁ / Tst) = t₁ := by field_simp
-        nlinarith
-      exact ht₁.1.trans_le this
-    · rw [hTeq]; nlinarith
+        nlinarith only [he, hTpos, h2]
+      exact ht₁.1.trans_le ht₁le
+    · rw [hTeq]; nlinarith only [hepos, hTst, hTpos]
   refine exists_metric_limit_of_reparam (I := I) h
     (fun t => Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t))
     (fun t => (1 / (Tst - t)) • pullbackTensor02FieldCross (ψ t) (Mf t)) (U := Ioo t₀ T)
@@ -1279,16 +1299,18 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
           metricCovDerivNorm (I := I) q (Diffeomorph.pullbackMetric
             (normalizedFlowMetric S (t₀ + (t₁ - t₀) * Real.exp (-σ)))
             (ψ (t₀ + (t₁ - t₀) * Real.exp (-σ)))) h x ≤ B) := by
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   set Tst := flowExtinctionTime S with hTst
   have hd10 : 0 < t₁ - t₀ := sub_pos.2 ht₁.1
   have ht₁T : t₁ < Tst := hTeq ▸ ht₁.2
   have hθU : ∀ σ, 0 ≤ σ → t₀ + (t₁ - t₀) * Real.exp (-σ) ∈ Ioo t₀ T := by
     intro σ hσ
-    have he1 : Real.exp (-σ) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+    have he1 : Real.exp (-σ) ≤ 1 := Real.exp_le_one_iff.2 (by linarith only [hσ])
     have he0 := Real.exp_pos (-σ)
     constructor
-    · nlinarith
-    · nlinarith [ht₁.2]
+    · nlinarith only [he0, hd10]
+    · nlinarith only [he1, hd10, ht₁.2]
   have hbdv : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ σ, 0 ≤ σ → ∀ x : M,
       |(fun σ => -((t₁ - t₀) * Real.exp (-σ))) σ| * tensor02CovDerivNormWith (I := I) q
         ((fun t => (1 / (Tst - t)) • pullbackTensor02FieldCross (ψ t) (Mf t))
@@ -1310,10 +1332,10 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
     have hb := gauge_velocity_bound S Mf ψ q hC (t := t₀ + (t₁ - t₀) * Real.exp (-σ))
       ⟨hU.1.le, hU.2⟩ hlt x
     set τ := Tst - (t₀ + (t₁ - t₀) * Real.exp (-σ)) with hτ
-    have he1 : Real.exp (-σ) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+    have he1 : Real.exp (-σ) ≤ 1 := Real.exp_le_one_iff.2 (by linarith only [hσ])
     have he0 := Real.exp_pos (-σ)
-    have hτ1 : τ₁ ≤ τ := by rw [hτ, hτ₁]; nlinarith
-    have hτ0 : τ ≤ τ₀ := by rw [hτ, hτ₀]; nlinarith
+    have hτ1 : τ₁ ≤ τ := by rw [hτ, hτ₁]; nlinarith only [he1, hd10]
+    have hτ0 : τ ≤ τ₀ := by rw [hτ, hτ₀]; nlinarith only [he0, hd10]
     have hτpos : 0 < τ := hτ₁pos.trans_le hτ1
     have hb2 : 1 / τ * Real.sqrt (2 ^ (q + 2) * max C 0 * τ ^ γ) ≤
         1 / τ₁ * Real.sqrt (2 ^ (q + 2) * max C 0 * τ₀ ^ γ) := by
@@ -1472,7 +1494,7 @@ theorem gauge_tracelessHess_normSq_le
   have hτγ : 0 ≤ τ ^ γ := Real.rpow_nonneg hτ0.le γ
   have h1 : τ ^ 2 * Nsq ≤ max C 0 * τ ^ γ :=
     hd.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hτγ)
-  nlinarith
+  nlinarith only [h1, hτγ]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
   [ConnectedSpace M] in
@@ -1523,11 +1545,14 @@ theorem gauge_limit_bounds
         metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
           (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   set h := S.family.metric 0 with hh
   set Tst := flowExtinctionTime S with hTst
   have hTpos : 0 < Tst := hTeq ▸ hT
   set t₁ := (t₀ + T) / 2 with ht₁def
-  have ht₁ : t₁ ∈ Ioo t₀ T := ⟨by linarith [ht₀.2], by linarith [ht₀.2]⟩
+  have ht₁ : t₁ ∈ Ioo t₀ T :=
+    ⟨by linarith only [ht₀.2, ht₁def], by linarith only [ht₀.2, ht₁def]⟩
   have ht₁T : t₁ < Tst := hTeq ▸ ht₁.2
   obtain ⟨lamA, hlamA, kInf, hloA, hloInf, hbdA, hrateA⟩ :=
     gauge_forward_limit h S hS hTeq f Mf hM ht₀ hdecay ψ hψ hψd ht₁
@@ -1546,10 +1571,10 @@ theorem gauge_limit_bounds
     have harg : 0 < 1 - t / Tst := by rw [sub_pos, div_lt_one hTpos]; exact htT'
     refine ⟨-(1 / 2) * Real.log (1 - t / Tst), ?_, ?_, ?_⟩
     · have hle : 1 - t / Tst ≤ 1 - t₁ / Tst := by
-        have : t₁ / Tst ≤ t / Tst := div_le_div_of_nonneg_right ht1 hTpos.le
-        linarith
-      have := Real.log_le_log harg hle
-      linarith
+        have hdiv : t₁ / Tst ≤ t / Tst := div_le_div_of_nonneg_right ht1 hTpos.le
+        linarith only [hdiv]
+      have hlog := Real.log_le_log harg hle
+      linarith only [hlog]
     · rw [show -2 * (-(1 / 2) * Real.log (1 - t / Tst)) = Real.log (1 - t / Tst) by ring,
         Real.exp_log harg]
       field_simp
@@ -1561,9 +1586,9 @@ theorem gauge_limit_bounds
     intro t ht0 ht1
     have hd : 0 < t₁ - t₀ := sub_pos.2 ht₁.1
     have hr0 : 0 < (t - t₀) / (t₁ - t₀) := div_pos (sub_pos.2 ht0) hd
-    have hr1 : (t - t₀) / (t₁ - t₀) ≤ 1 := by rw [div_le_one hd]; linarith
+    have hr1 : (t - t₀) / (t₁ - t₀) ≤ 1 := by rw [div_le_one hd]; linarith only [ht1]
     refine ⟨-Real.log ((t - t₀) / (t₁ - t₀)), ?_, ?_⟩
-    · have := Real.log_nonpos hr0.le hr1; linarith
+    · have hlog := Real.log_nonpos hr0.le hr1; linarith only [hlog]
     · rw [neg_neg, Real.exp_log hr0]
       field_simp
       ring
@@ -1580,25 +1605,30 @@ theorem gauge_limit_bounds
     have hv := hhnn x v
     rcases ht.1.eq_or_lt with h0 | h0
     · subst h0
-      have := (hC₀.2 x (Set.mem_univ x) v).1
-      have : lam ≤ C₀⁻¹ := min_le_right _ _
-      nlinarith
+      have hC0v := (hC₀.2 x (Set.mem_univ x) v).1
+      have hlamC : lam ≤ C₀⁻¹ := min_le_right _ _
+      nlinarith only [hC0v, hlamC, hv, hK]
     · rcases le_or_gt t t₁ with h1 | h1
       · obtain ⟨σ, hσ, rfl⟩ := hbwd t h0 h1
-        have := hloB σ hσ x v
-        have : lam ≤ lamB := (min_le_left _ _).trans (min_le_right _ _)
-        nlinarith
+        have hB := hloB σ hσ x v
+        have hlamB' : lam ≤ lamB := (min_le_left _ _).trans (min_le_right _ _)
+        change lam * h.inner x v v ≤
+          (Diffeomorph.pullbackMetric (normalizedFlowMetric S (t₀ + (t₁ - t₀) * Real.exp (-σ)))
+            (ψ (t₀ + (t₁ - t₀) * Real.exp (-σ)))).inner x v v
+        nlinarith only [hB, hlamB', hv, hK]
       · obtain ⟨σ, hσ, hσt, -⟩ := hfwd t h1.le ht.2
         have h2 := hloA σ hσ x v
         rw [hσt] at h2
-        have : lam ≤ lamA := (min_le_left _ _).trans (min_le_left _ _)
-        nlinarith
+        have hlamA' : lam ≤ lamA := (min_le_left _ _).trans (min_le_left _ _)
+        change lam * h.inner x v v ≤
+          (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v
+        nlinarith only [h2, hlamA', hv, hK]
   have hlowInf' : ∀ x (v : TangentSpace I x), lam * h.inner x v v ≤ kInf.inner x v v := by
     intro x v
-    have := hloInf x v
+    have hInf := hloInf x v
     have hv := hhnn x v
-    have : lam ≤ lamA := (min_le_left _ _).trans (min_le_left _ _)
-    nlinarith
+    have hlamA' : lam ≤ lamA := (min_le_left _ _).trans (min_le_left _ _)
+    nlinarith only [hInf, hlamA', hv]
   have hbdAll : ∀ q : ℕ, ∃ B : ℝ, (∀ x, metricCovDerivNorm q kInf h x ≤ B) ∧
       ∀ t ∈ Ico t₀ T, ∀ x, metricCovDerivNorm q (K t) h x ≤ B := by
     intro q
@@ -1639,10 +1669,10 @@ theorem gauge_limit_bounds
       Finset.single_le_sum (f := fun q : {q // q ∈ Finset.range (N + 1)} => max (Bq q.1 q.2) 0)
         (fun _ _ => le_max_right _ _) (Finset.mem_attach _ ⟨q, hqmem⟩)
     have hτle : τ₁ ^ (β / 2) ≤ (Tst - t) ^ (β / 2) :=
-      Real.rpow_le_rpow hτ₁pos.le (by linarith) (by positivity)
+      Real.rpow_le_rpow hτ₁pos.le (by linarith only [h1, hτ₁]) (by positivity)
     have hτ₁β : 0 < τ₁ ^ (β / 2) := Real.rpow_pos_of_pos hτ₁pos _
     calc metricDerivNorm q (K t) kInf h x ≤ 2 * D := by
-          linarith [le_max_left (Bq q hqmem) 0]
+          linarith only [h2, hb1, hb2, hBqD, le_max_left (Bq q hqmem) 0]
       _ = 2 * D / τ₁ ^ (β / 2) * τ₁ ^ (β / 2) := by field_simp
       _ ≤ 2 * D / τ₁ ^ (β / 2) * (Tst - t) ^ (β / 2) :=
           mul_le_mul_of_nonneg_left hτle (by positivity)
@@ -1702,6 +1732,8 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
         (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) :
     ∀ x, metricScalarAt kInf x = 2 := by
   classical
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   rcases isEmpty_or_nonempty M with hM0 | hM0
   · intro x; exact isEmptyElim x
   set h := S.family.metric 0 with hh

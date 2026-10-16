@@ -69,7 +69,6 @@ theorem boundarySequenceAssignmentX_doubleCusp_BSTD2 (K : ℕ) (hK : 10 ≤ K) (
   refine ⟨hR n hn, ?_, ?_⟩
   · obtain ⟨h⟩ := hR n hn
     exact h.premises_BSTD2
-  · intro X _ _ _ _ g hmetric ρ hρ Kf P x₀
-    exact hchain E R P x₀
+  · exact hchain E R
 
 end DifferentialGeometry.Geometry.Collapse

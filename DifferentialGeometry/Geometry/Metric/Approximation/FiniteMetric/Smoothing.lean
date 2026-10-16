@@ -169,9 +169,9 @@ theorem chartCoeff_pos {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : M) {y : E}
     (hy : y ∈ (extChartAt I p).target) {v : E} (hv : v ≠ 0) :
     0 < chartCoeff g p y v v := by
-  apply g.pos
-  intro h0
-  exact hv (injective_mfderiv_extChartAt_symm (I := I) p hy (h0.trans (map_zero _).symm))
+  rw [chartCoeff_apply]
+  exact g.pos _ _ fun h0 =>
+    hv (injective_mfderiv_extChartAt_symm (I := I) p hy (h0.trans (map_zero _).symm))
 
 /-- **Transformation law** of chart coefficients under a chart transition. -/
 theorem chartCoeff_transition {n : ℕ∞ω}

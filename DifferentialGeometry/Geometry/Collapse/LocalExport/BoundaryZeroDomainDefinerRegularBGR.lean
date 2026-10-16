@@ -74,6 +74,14 @@ private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
   exact mfderiv_eventually_mul_ne_zero_BGR hev hrd hbd hr0
     (mul_pos (inv_pos.mpr hR) hvpos).ne' hreg
 
+/-- **Scalar transfer on the thin band**: with `δ₀ < 1/1000` the marker bound
+`(1 - δ₀)R < m` implies `99/100 · R < m` (the arithmetic used to pass from the band
+marker to the `.99` bound of ZSP02's face set). -/
+private theorem marker_band_lt_BGR {d R m : ℝ} (hδ : d < 1 / 1000) (hR : 0 < R)
+    (hb : (1 - d) * R < m) : 99 / 100 * R < m := by
+  have h1 : (99 / 100 : ℝ) < 1 - d := by linarith only [hδ]
+  exact (mul_lt_mul_of_pos_right h1 hR).trans hb
+
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
@@ -81,9 +89,9 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 include C in
 /-- `0 ≤ 200 c₂ / T` on the enhanced chain. -/
 theorem delta_zero_nonneg_E_BGR : 0 ≤ 200 * c 2 / T := by
-  have := C.toChain.c_two_pos_BCG6K
+  have hc := C.toChain.c_two_pos_BCG6K
   have hT := C.T_ge_one_BGR
-  positivity
+  exact div_nonneg (mul_nonneg (by norm_num) hc.le) (by linarith only [hT])
 
 /-- **The adjusted zero marker is positive on the thin band** `.39 < η_k < .41` (band `3/10 ..
 4/5` of (ZE) and `δ₀ < 1/1000`). -/
@@ -105,15 +113,10 @@ theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
   intro z h1 h2
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hδ := C.delta_zero_lt_E_BGR
-  have hZE := C.toChain.zeroBind_ZE_BGR (by linarith only [C.T_ge_one_BGR]) C.e_lt_E_BGR k
-  have h1' : 3 / 10 ≤ (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z :=
-    by linarith only [h1]
-  have h2' : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 4 / 5 :=
-    by linarith only [h2]
+  have hZE := C.toChain.zeroBind_ZE_BGR (lt_of_lt_of_le zero_lt_one C.T_ge_one_BGR) C.e_lt_E_BGR k
   have hb := zsp_band_marker_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.toChain.zeroBindMap_BGR hZE (z := z) ⟨h1', h2'⟩
-  have hδ0 := C.delta_zero_nonneg_E_BGR
-  nlinarith
+    C.toChain.zeroBindMap_BGR hZE (z := z) ⟨by linarith only [h1], by linarith only [h2]⟩
+  exact marker_band_lt_BGR hδ hR hb
 /-- **Eventual factorization**: near a point of the thin band,
 `H_k − 2/5 = (u_k/v_k − 2/5) · (R_k⁻¹ v_k)`. -/
 theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
@@ -136,14 +139,10 @@ theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   intro y h1 h2
-  obtain ⟨hηc, -⟩ := zsp_radial_facts_ZSP35_BGR S.family.zero k
+  have hηc := (zsp_radial_facts_ZSP35_BGR S.family.zero k).1
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  have hmem : y ∈
-      {z | 39 / 100 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z} ∩
-      {z | (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100} :=
-    ⟨h1, h2⟩
   filter_upwards [((isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)).mem_nhds
-    hmem] with z hz
+    ⟨h1, h2⟩] with z hz
   have hvz := C.zeroMarker_pos_band_BGR k z hz.1 hz.2
   rw [zspDefiner_sub_eq_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
     C.toChain.zeroBindMap_BGR hz.1 hz.2 (by linarith only [hvz, hR])]
@@ -185,18 +184,25 @@ theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC
   have hrad := zsp02_original_radial_BGR S.family.toLocalPacketsOnB S.family.zero k
     C.toChain.zeroBindMap_BGR hδ hZE
   have hyη := abs_lt.mp ((hrad y hy.1).2.2
-    (by rw [show (4 / 10 : ℝ) = 2 / 5 by norm_num]; exact hy.2))
-  have h1 : 39 / 100 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y :=
-    by linarith only [hyη.1]
-  have h2 : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y < 41 / 100 :=
-    by linarith only [hyη.2]
-  have hvy := C.zeroMarker_pos_band_BGR k y h1 h2
+    (hy.2.trans (by rw [show (4 / 10 : ℝ) = 2 / 5 by norm_num])))
+  have hvy := C.zeroMarker_pos_band_BGR k y (by linarith only [hyη.1]) (by linarith only [hyη.2])
   have hvd := (C.contMDiff_zeroCoord_marker_E_BGR k).2
-  have hvpos : 0 < (C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).snd :=
-    (mul_pos (by norm_num : (0 : ℝ) < 99 / 100) hR).trans hvy
+  have hvpos := (mul_pos (by norm_num : (0 : ℝ) < 99 / 100) hR).trans hvy
   exact mfderiv_eventually_ratio_mul_ne_zero_BGR
-    (C.zspDefiner_sub_eventually_BGR k y h1 h2) hvd hR hvpos hy.2
-    (C.zeroRatio_regular_BGR hεr k y hy)
+    (C.zspDefiner_sub_eventually_BGR k y (by linarith only [hyη.1]) (by linarith only [hyη.2]))
+    hvd hR hvpos hy.2 (C.zeroRatio_regular_BGR hεr k y hy)
+/-- **Chain-rule form of the regularity step**: if `H = F ∘ φ` on the nose and `dH(y) ≠ 0`,
+then a vanishing `dF(φ y)` is impossible. -/
+private theorem mfderiv_comp_ne_zero_of_eq_comp_BGR {F : W.Carrier → ℝ}
+    {H : W.pieceInterior ⊤ → ℝ} {φ : W.pieceInterior ⊤ → W.Carrier} {y : W.pieceInterior ⊤}
+    (hfun : H = F ∘ φ) (hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) F (φ y))
+    (hφ : MDifferentiableAt 𝓘(ℝ, E3) W.model φ y)
+    (hne : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H y ≠ 0)
+    (hd : mfderiv W.model 𝓘(ℝ, ℝ) F (φ y) = 0) :
+    False := by
+  rw [hfun, mfderiv_comp y hF hφ, hd] at hne
+  exact hne (ContinuousLinearMap.ext fun v => rfl)
+
 /-- **The linearized definer of `W` is regular at its zeros**: `{F = 0}` is the actual face
 `= val '' (ZSP02 face)` (G16), `F ∘ val = H_k − 2/5` on `W°` and the inclusion `val` is
 differentiable, so a vanishing `dF` at `val y` would kill `d(H_k − 2/5)(y)`. -/
@@ -218,13 +224,10 @@ theorem zeroDefinerW_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
   obtain ⟨y, hy, rfl⟩ := hpf
   intro hd
   have hG := (C.contMDiff_zeroDefinerW_BGR k).mdifferentiableAt (n := ∞) (by decide) (x := y.val)
-  have hfun : (fun z => zspDefiner_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-      C.toChain.zeroBindMap_BGR z - 2 / 5) = C.toChain.zeroDefinerW_BGR k ∘ Subtype.val :=
-    funext fun z => (C.toChain.zeroDefinerW_val_BGR k z).symm
-  have hcomp := mfderiv_comp y hG (mdifferentiableAt_val_BCG7 W y)
+  have hfun := funext fun z => (C.toChain.zeroDefinerW_val_BGR k z).symm
   have hne := C.mfderiv_zspDefiner_ne_zero_BGR hεr k y hy
-  rw [hfun, hcomp, hd] at hne
-  exact hne (ContinuousLinearMap.ext fun v => rfl)
+  exact mfderiv_comp_ne_zero_of_eq_comp_BGR (φ := Subtype.val) hfun hG
+    (mdifferentiableAt_val_BCG7 W y) hne hd
 
 end BoundaryGaf02ChainE
 

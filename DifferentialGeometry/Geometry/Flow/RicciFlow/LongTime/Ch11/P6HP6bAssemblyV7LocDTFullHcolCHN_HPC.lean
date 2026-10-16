@@ -291,17 +291,13 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
           (GC.LongTime.Ch11.chainC2_C11KD Γf) P)),
     fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
-  intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F _q hF _hq _hLate hcap hacc₂ hrad hord hcol
-  have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
-      (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-        (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
-  have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
+  intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F _q hF _hq _hLate hcap haccMin hrad hord hcol
+  have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := haccMin.trans (min_le_left _ _)
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨F₀, q, -, records, ⟨hF₀, hq, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, hrcs, -, hP5L₀⟩, -, hTD, -, -,
     hnom⟩ := id hS
   have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
   subst F₀
-  have hLate := hP5L₀
   have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
     (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
     (le_refl Γ.Ctime)
@@ -319,6 +315,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
   have hC2f : 1 ≤ 1200 * p6BadCHN_CHN.{u} Γ := by linarith only [hc1]
   have hm1 : htransMBadHN_CHN.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
+  have hCtb := GC.LongTime.Ch11.p6CtimeHN_bounds_CHN.{u} Γ
   have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := Γ.epsilon)
     (C1 := C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ)
     (Ctime := p6CtimeHN_CHN.{u} Γ)
@@ -328,17 +325,17 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
     (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
     (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
-    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith [hdom.2])
+    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
   have hP3 : CollarWindowSupply_C11E.{u} pB := ⟨hcol, hrad⟩
   have hprof : ModelConstraintsSupply_C11E pB εProf_C11E.{u} := by
-    refine ⟨hacc'.trans ((min_le_right _ _).trans (min_le_left _ _)), hord, ?_⟩
+    refine ⟨haccMin.trans ((min_le_right _ _).trans (min_le_left _ _)), hord, ?_⟩
     have hte := StandardCap.transitionEnd_pos
     have hrad' := hrad
     unfold capWindowRadius_C11E at hrad'
     linarith only [hte, hrad']
   have hfresh := hfresh_of_certifiedTower_P6HA T hcert F hF q hq hP3 hprof
-    (hacc'.trans ((min_le_right _ _).trans (min_le_right _ _)))
+    (haccMin.trans ((min_le_right _ _).trans (min_le_right _ _)))
   obtain ⟨δ₀w', hδ₀w', hlew, hδCw⟩ := kernelDelta_shrink_all_V11 hCbw hδ₀w
   obtain ⟨δ₀r', hδ₀r', hler, hδCr⟩ := kernelDelta_shrink_all_V11 hCbr hδ₀r
   have hpc : SurgeryParamCompat_P6PC q 2 :=
@@ -365,18 +362,19 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
   obtain ⟨ΘF8, hΘF8⟩ := hresJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
     ha₀ hHI
   have hanti := hOS.1
-  obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧
-      (∀ n, max (Θw n) (max (lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n)
+  let W₁ : ℕ → ℝ := fun n => max (Θw n) (max (lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n)
         (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
         (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (Θr n) (max (lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n)
+        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n)))
+  let W₂ : ℕ → ℝ := fun n => max (Θr n) (max (lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n)
         (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
         (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (ΘF n) (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n) ≤ T₀ n) ∧
-      ∀ n, max (ΘF8 n) (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n) ≤ T₀ n :=
-    ⟨_, common_T₀_W9S _ _ _ _⟩
+        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n)))
+  let W₃ : ℕ → ℝ := fun n => max (ΘF n) (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n)
+  let W₄ : ℕ → ℝ := fun n => max (ΘF8 n) (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n)
+  obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧ (∀ n, W₁ n ≤ T₀ n) ∧
+      (∀ n, W₂ n ≤ T₀ n) ∧ (∀ n, W₃ n ≤ T₀ n) ∧ ∀ n, W₄ n ≤ T₀ n :=
+    ⟨_, common_T₀_W9S W₁ W₂ W₃ W₄⟩
   have hbwΘ : ∀ n, Θw n ≤ T₀ n := fun n => (le_max_left _ _).trans (hbw n)
   have hbwThr : ∀ n, lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
       (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n) (fun n => m₀w Γf.Ctime n) a₀ records
@@ -415,33 +413,29 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
   have hΘw4 := fun {T₀' : ℕ → ℝ} (h : ∀ n, Θw n ≤ T₀' n) =>
     hgwResE4_of_E6_V11 Γ.epsilon_pos hεX hεN hεc hC2pos hanti hderC hfresh records hfineR
       (hΘw rfl rfl rfl rfl rfl h)
+  have hResW := hΘw4 hbwΘ
   have sJ := hgapJ_loc_of_producers_q0kTD_fresh_Q_V11 Cbw Rnw ζw δ₀w' m₀w hCbw
     (fun C n => (hζw C n).1) (fun C n => (hδ₀w' C n).1) hanti hδ₀ records hnom hrcs hTD ha₀ hHI
     hbwThr
-    (hΘw4 hbwΘ).1
+    hResW.1
     hδCw
     hbwLam
     (hJ11_loc_of_drv_J11S (T₀ := T₀) (Qt := fun _ => (0 : ℝ)) (a₀ := a₀) Cbw Rnw ζw δ₀w' m₀w hanti
-      hfresh hC2pos records (hΘw4 hbwΘ).2.1) hfresh
+      hfresh hC2pos records hResW.2.1) hfresh
     (by
       intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 hT0k
         seedTrace σ y R hsT has L hRdef hRpos hR1 hQtk a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
-      refine ⟨?_, (hΘw4 hbwΘ).2.2 A hA ind Tno pTo r hr h1 h2 h3 h4
+      refine ⟨?_, hResW.2.2 A hA ind Tno pTo r hr h1 h2 h3 h4
         aSeed haT h5 h6 h7 hT0k seedTrace σ y R hsT has L hRdef hRpos hR1 hQtk
         a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13⟩
       intro p recordsK hcan hδW hacc' hrad' hord' hJ7b hJ8 hwit n i hi b
-      have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
-        have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
-        rw [this]; field_simp [(hc k).ne']
+      have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k =>
+        (div_mul_cancel₀ (Tno k : ℝ) (hc k).ne').symm.trans (mul_comm _ _)
       exact j6_of_recent_seq_P6HGW records hrcs hanti hδ₀ ind (T₀ := T₀) (c := c)
         (σ := fun k => (σ k : ℝ)) (L := L) (R := R) (Tn := fun k => (Tn k : ℝ))
         (Tno := fun k => (Tno k : ℝ)) hbwRec (fun k => hbwLam k)
         (fun k => by
-          have h5k := h5 k
-          have := hT0k k
-          have hk := hc k
-          have hT := hTno k
-          nlinarith only [h5k, this, hk, hT])
+          nlinarith only [h5 k, hT0k k, hc k, hTno k])
         hc hTno (fun k => (Tno k).2.1) (fun k => h2 k) a9 hR1
         (fun k => by
           have := sel_orig_of_rescale_P6KT2c q (hc k) (Tno := (Tno k : ℝ)) (a8 k)
@@ -457,53 +451,51 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbr n)))
   have hbrRec : ∀ n, recentThr_P6HGW hrcs n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbr n)))
+  have hResR := hΘr rfl rfl rfl rfl rfl hbrΘ
   have sJ8 := hgapJ8_loc_of_producers_q0kTD_fresh_Q_V11_CHN Cbr Rnr ζr δ₀r' m₀r hCbr
     (fun C n => (hζr C n).1) (fun C n => (hδ₀r' C n).1) hanti hδ₀ records hnom hrcs hTD ha₀ hHI
     hbrThr
-    (hΘr rfl rfl rfl rfl rfl hbrΘ).1
+    hResR.1
     hδCr
     hbrLam
     (hJ11_8_loc_of_drv_J11S_CHN (T₀ := T₀) (Qt := fun _ => (0 : ℝ)) (a₀ := a₀) Cbr Rnr ζr δ₀r' m₀r
       hanti
-      hfresh hC2pos records (hΘr rfl rfl rfl rfl rfl hbrΘ).2.1) hfresh
+      hfresh hC2pos records hResR.2.1) hfresh
     (by
       intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 hT0k
         seedTrace σ y R hsT has L hRdef hRpos hR1 hQtk a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
-      refine ⟨?_, (hΘr rfl rfl rfl rfl rfl hbrΘ).2.2 A hA ind Tno pTo r hr h1 h2 h3 h4
+      refine ⟨?_, hResR.2.2 A hA ind Tno pTo r hr h1 h2 h3 h4
         aSeed haT h5 h6 h7 hT0k seedTrace σ y R hsT has L hRdef hRpos hR1 hQtk
         a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13⟩
       intro p recordsK hcan hδW hacc' hrad' hord' hJ7b hJ8 hwit n i hi b
-      have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
-        have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
-        rw [this]; field_simp [(hc k).ne']
+      have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k =>
+        (div_mul_cancel₀ (Tno k : ℝ) (hc k).ne').symm.trans (mul_comm _ _)
       exact j6_of_recent_seq_P6HGW records hrcs hanti hδ₀ ind (T₀ := T₀) (c := c)
         (σ := fun k => (σ k : ℝ)) (L := L) (R := R) (Tn := fun k => (Tn k : ℝ))
         (Tno := fun k => (Tno k : ℝ)) hbrRec (fun k => hbrLam k)
         (fun k => by
-          have h5k := h5 k
-          have := hT0k k
-          have hk := hc k
-          have hT := hTno k
-          nlinarith only [h5k, this, hk, hT])
+          nlinarith only [h5 k, hT0k k, hc k, hTno k])
         hc hTno (fun k => (Tno k).2.1) (fun k => h2 k) a9 hR1
         (fun k => by
           have := sel_orig_of_rescale_P6KT2c q (hc k) (Tno := (Tno k : ℝ)) (a8 k)
           rw [div_eq_mul_inv] at this
           exact this)
         recordsK hwit n i hi b)
+  have hResF := hΘF rfl rfl rfl rfl rfl (fun n => (le_max_left _ _).trans (hbF n))
   have sF := hgapJF_locCR_of_producers_J16_V11 hanti hδ₀ records hnom hTD hCtt ha₀ hHI
     (fun n => (le_max_right _ _).trans (hbF n))
     (hJ11F_loc_of_depthExt_J11S (T₀ := T₀) (Qt := fun _ => (0 : ℝ)) (a₀ := a₀) hanti hfresh hC2pos
-      records (hΘF rfl rfl rfl rfl rfl (fun n => (le_max_left _ _).trans (hbF n))).1)
+      records hResF.1)
     (hJ15F_loc_of_fresh_P6HA hanti hfresh)
-    (hΘF rfl rfl rfl rfl rfl (fun n => (le_max_left _ _).trans (hbF n))).2
+    hResF.2
+  have hResF8 := hΘF8 rfl rfl rfl rfl rfl (fun n => (le_max_left _ _).trans (hbF8 n))
   have sF8 := hgapJF8_locCR_of_producers_J16_V11_CHN hanti hδ₀ records hnom hTD hCtt ha₀ hHI
     (fun n => (le_max_right _ _).trans (hbF8 n))
     (hJ11F8_loc_of_depthExt_J11S_CHN (T₀ := T₀) (Qt := fun _ => (0 : ℝ)) (a₀ := a₀) hanti hfresh
       hC2pos
-      records (hΘF8 rfl rfl rfl rfl rfl (fun n => (le_max_left _ _).trans (hbF8 n))).1)
+      records hResF8.1)
     (hJ15F8_loc_of_fresh_P6HA_CHN hanti hfresh)
-    (hΘF8 rfl rfl rfl rfl rfl (fun n => (le_max_left _ _).trans (hbF8 n))).2
+    hResF8.2
   have hder := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
@@ -520,9 +512,9 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
     (hrecords hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
     hder hgrad (min_le_right _ _) hcol
-    T hcert hF hq hacc' hrad hord
+    T hcert hF hq haccMin hrad hord
     (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol rfl rfl rfl rfl)
-    (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord rfl rfl rfl rfl)
+    (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hP5L₀ hacc hrad hord rfl rfl rfl rfl)
     Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBadHN_pos_CHN.{u} Γ) hm1 le_rfl
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ)
@@ -546,8 +538,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     hfoot hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_CHN.{u} Γ).2.2
   exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
     (Ctime := p6CtimeHN_CHN.{u} Γ) rfl rfl
-    (GC.LongTime.Ch11.p6CtimeHN_bounds_CHN.{u} Γ).1
-    (GC.LongTime.Ch11.p6CtimeHN_bounds_CHN.{u} Γ).2
+    hCtb.1
+    hCtb.2
     Γf.Ctime T₀ (fun _ => (0 : ℝ)) hT₀m monotone_const hCtt
     (hgapJQ_loc_mono_V11 hlew sJ)
     hrest

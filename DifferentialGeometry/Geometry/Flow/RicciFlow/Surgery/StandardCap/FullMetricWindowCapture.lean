@@ -365,13 +365,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
   refine ⟨δ, hδpos, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w heps hD
-  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-  let : ChartedSpace ModelGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
-  let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  dsimp only
+    _ _ _ _ _ gRet
   refine window_or_retained_ball_of_capture (𝓡 3)
     (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) gRet
     (fun b x => finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
@@ -380,13 +374,11 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
     (fun b => (d b).scalar_pos)
     (interior (range (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R)))
     transitionEnd δ ?_ ?_
-  · intro y hyold
-    exact finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
+  · exact finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
       I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-      k' d w (by linarith only [hD, transitionEnd_pos]) y hyold
-  · intro b p hp
-    exact hcapture I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
-      hrec d hmap hside w heps hD b p hp
+      k' d w (lt_trans (lt_add_one transitionEnd) (lt_trans hD (lt_add_one D)))
+  · exact hcapture I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
+      hrec d hmap hside w heps hD
 
 end
 

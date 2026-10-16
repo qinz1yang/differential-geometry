@@ -29,6 +29,14 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+/-- Performance-only local instance (file-scoped helper, no public API change): the level-`1`
+smoothness instance for stage carriers, mirroring the `IsManifold.of_le (n := ∞)` idiom used
+throughout this library. It makes the implicit instance arguments of `metricScalarAt` /
+`SolutionOn.scalar` resolve directly instead of running the expensive generic search. -/
+private local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCF
+    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
+  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
+
 namespace RetainedCoreHistory
 
 /-- `hbound_of_slabs_final_P6HK` 截断孪生（`_KFP`）。 -/

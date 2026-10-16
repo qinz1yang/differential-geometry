@@ -956,12 +956,31 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_HCT_CH2 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ :=
-      hrerunE8'_of_hgapJ8_loc_KC_CH2.{u}
-  obtain ⟨hepsW, hF⟩ := false_of_jointPrefix_final_coarse_KFP.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
+  have hres := hrerunE8'_of_hgapJ8_loc_KC_CH2.{u}
+  have hkf := false_of_jointPrefix_final_coarse_KFP.{u}
+  let c₀ := hres.choose
+  let h1 := hres.choose_spec
+  have hc₀ := h1.1
+  let Cb := h1.2.choose
+  let h2 := h1.2.choose_spec
+  let Rn := h2.choose
+  let h3 := h2.choose_spec
+  let ζ := h3.choose
+  let h4 := h3.choose_spec
+  let δ₀ := h4.choose
+  let h5 := h4.choose_spec
+  let m₀ := h5.choose
+  let h6 := h5.choose_spec
+  have hCb := h6.1
+  have hζ := h6.2.1
+  have hδ₀ := h6.2.2.1
+  have hRn := h6.2.2.2.1
+  have hm₀ := h6.2.2.2.2.1
+  have hE := h6.2.2.2.2.2
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hkf.1, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
-  obtain ⟨hC, hF'⟩ := hF ε hε hsmall hεW hεX hεN hεcone
+  have hFε := hkf.2 ε hε hsmall hεW hεX hεN hεcone
+  have hC := hFε.1
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hCtt hgapJ8 hgapJF
     hgapJF8 hcapWL hcenE hfootE htransE hcan₁ hCt₁
@@ -990,6 +1009,6 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_HCT_CH2 :
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
-    (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
+    (hFε.2 hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
 end ObservedHistory
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

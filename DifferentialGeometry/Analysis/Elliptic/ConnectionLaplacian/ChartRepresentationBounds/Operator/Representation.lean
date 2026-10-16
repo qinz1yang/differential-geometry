@@ -108,11 +108,6 @@ private lemma reprT_contDiffOn_goodSet
   let e := trivializationAt (TensorRSModel r s ℝ E)
     (fun x : M => TensorRSSpace r s I x) α
   have hbase : e.baseSet = (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-        ((trivializationAt (Tensor0SModel s ℝ E)
-          (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-          (chartAt H α).source
     change (trivializationAt E (TangentSpace I) α).baseSet ∩
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
     rw [Set.inter_self]
@@ -122,12 +117,11 @@ private lemma reprT_contDiffOn_goodSet
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
       extChartAt_source_eq_chartAt_source (I := I)]
   apply contDiffOn_comp_extChartAt_symm_goodSet (I := I) α
-  change ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-    (fun x : M => e.linearMapAt ℝ x (T.toSection x))
-    (chartLeviCivitaGoodSet (I := I) α)
-  rw [h_good_eq_source, ← hbase]
-  exact contMDiffOn_linearMapAt_section (I := I) e
-    (fun x : M => T.toSection x) T.toSection.contMDiff
+  refine (contMDiffOn_linearMapAt_section (I := I) e
+    (fun x : M => T.toSection x) T.toSection.contMDiff).mono ?_
+  intro x hx
+  rw [h_good_eq_source] at hx
+  rwa [← hbase] at hx
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

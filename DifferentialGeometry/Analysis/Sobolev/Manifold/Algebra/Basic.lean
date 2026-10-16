@@ -517,7 +517,7 @@ private lemma per_chart_bilinear_bound
     refine Filter.Eventually.of_forall (fun y _ => ?_)
     calc
       ‖Pu y * Ev y‖ = ‖Ev y‖ * ‖Pu y‖ := by rw [norm_mul, mul_comm]
-      _ ≤ vMax * ‖Pu y‖ := by gcongr; exact h_Ev_bound y
+      _ ≤ vMax * ‖Pu y‖ := mul_le_mul_of_nonneg_right (h_Ev_bound y) (norm_nonneg _)
   have h_grad_bound : ∀ i : Fin d,
       eLpNorm
           (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
@@ -588,7 +588,7 @@ private lemma per_chart_bilinear_bound
             DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := d) p i Pv Ω y -
             (fderiv ℝ R y) (EuclideanSpace.single i (1 : ℝ)) * Ev y := by
-        linarith
+        linarith only [hy2]
       have h_factor :
           R y * Eu y * DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := d) p i Ev Ω y =
@@ -597,13 +597,11 @@ private lemma per_chart_bilinear_bound
       rw [h_factor, h_eq_R_Ev]
       ring
     rw [eLpNorm_congr_ae h_combined]
-    set f1 : EuclN → ℝ := fun y => Eu y *
+    let f1 : EuclN → ℝ := fun y => Eu y *
                                      Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-      (d := d) p i Pv Ω y with hf1_def
-    set f2 : EuclN → ℝ := fun y => Eu y * (fderiv ℝ R y) (EuclideanSpace.single i (1 : ℝ)) * Ev y
-      with hf2_def
-    set f3 : EuclN → ℝ := fun y => (fderiv ℝ Pu y) (EuclideanSpace.single i (1 : ℝ)) * Ev y
-      with hf3_def
+      (d := d) p i Pv Ω y
+    let f2 : EuclN → ℝ := fun y => Eu y * (fderiv ℝ R y) (EuclideanSpace.single i (1 : ℝ)) * Ev y
+    let f3 : EuclN → ℝ := fun y => (fderiv ℝ Pu y) (EuclideanSpace.single i (1 : ℝ)) * Ev y
     have h_Eu_cont : Continuous Eu :=
       (leftSmoothFactor_smooth (I := I) (M := M) α hb_smooth hu hb_support).continuous
     have h_Ev_cont : Continuous Ev :=
@@ -678,7 +676,7 @@ private lemma per_chart_bilinear_bound
           = ‖Eu y‖ * ‖DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := d) p i Pv Ω y‖ := norm_mul _ _
         _ ≤ uMax * ‖DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := d) p i Pv Ω y‖ := by gcongr; exact h_Eu_bound y
+              (d := d) p i Pv Ω y‖ := mul_le_mul_of_nonneg_right (h_Eu_bound y) (norm_nonneg _)
     have h_f2_bd : eLpNorm f2 p (volume.restrict Ω) ≤
         ENNReal.ofReal (uMax * vMax * C_R) * vol_K ^ (1 / p.toReal) := by
       exact eLpNorm_Eu_dR_Ev_bound (I := I) (M := M) α hb_le_one
@@ -729,14 +727,14 @@ private lemma per_chart_bilinear_bound
           = ‖Ev y‖ * ‖DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
               (d := d) p i Pu Ω y‖ := norm_mul _ _
         _ ≤ vMax * ‖DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := d) p i Pu Ω y‖ := by gcongr; exact h_Ev_bound y
+              (d := d) p i Pu Ω y‖ := mul_le_mul_of_nonneg_right (h_Ev_bound y) (norm_nonneg _)
     calc
       eLpNorm f1 p (volume.restrict Ω) +
         eLpNorm f2 p (volume.restrict Ω) +
         eLpNorm f3 p (volume.restrict Ω)
         ≤ uMax_e * gPv i +
           ENNReal.ofReal (uMax * vMax * C_R) * vol_K ^ (1 / p.toReal) +
-          vMax_e * gPu i := by gcongr
+          vMax_e * gPu i := add_le_add (add_le_add h_f1_bd h_f2_bd) h_f3_bd
       _ = vMax_e * gPu i + uMax_e * gPv i +
           ENNReal.ofReal (uMax * vMax * C_R) * vol_K ^ (1 / p.toReal) := by ring
   refine (add_le_add h_Lp_bound (Finset.sum_le_sum (fun i _ => h_grad_bound i))).trans ?_
@@ -789,13 +787,12 @@ private lemma per_chart_bilinear_bound
     vMax_e * ePu + (vMax_e * ∑ i : Fin d, gPu i + uMax_e * ∑ i : Fin d, gPv i +
       (d : ℝ≥0∞) * (ENNReal.ofReal (uMax * vMax * C_R) * vol_K ^ (1 / p.toReal)))
       ≤ vMax_e * ePu + (vMax_e * ∑ i, gPu i + uMax_e * ∑ i, gPv i +
-        ENNReal.ofReal (Bα * uMax * vMax)) := by gcongr
+        ENNReal.ofReal (Bα * uMax * vMax)) := add_le_add le_rfl (add_le_add le_rfl h_const_bound)
     _ = (vMax_e * ePu + vMax_e * ∑ i, gPu i) + uMax_e * ∑ i, gPv i +
           ENNReal.ofReal (Bα * uMax * vMax) := by ring
     _ ≤ (vMax_e * ePu + vMax_e * ∑ i, gPu i) + (uMax_e * ePv + uMax_e * ∑ i, gPv i) +
-          ENNReal.ofReal (Bα * uMax * vMax) := by
-        gcongr
-        exact le_add_self
+          ENNReal.ofReal (Bα * uMax * vMax) :=
+        add_le_add (add_le_add le_rfl le_add_self) le_rfl
 
 private lemma mul_smooth_chart_bound_explicit_form
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]

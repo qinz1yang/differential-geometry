@@ -3192,13 +3192,16 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     constructor
     · rintro ⟨k, hk⟩
       refine ⟨k - 1, ?_⟩
-      convert hk using 1
-      ext <;> simp
+      have e : z + ((1 : ℝ), (0 : ℝ)) + (((k - 1 : ℤ) : ℝ), (0 : ℝ)) =
+          z + ((k : ℝ), (0 : ℝ)) := by
+        ext <;> simp
+      rwa [e]
     · rintro ⟨k, hk⟩
       refine ⟨k + 1, ?_⟩
-      convert hk using 1
-      ext <;> simp
-      ring
+      have e : z + (((k + 1 : ℤ) : ℝ), (0 : ℝ)) =
+          z + ((1 : ℝ), (0 : ℝ)) + ((k : ℝ), (0 : ℝ)) := by
+        ext <;> simp <;> ring
+      rwa [e]
   have hUt : ∀ z ∈ U, h z.1 z.2 ∈ ψ.target := by
     intro z hz
     rw [hUdef] at hz
@@ -3346,7 +3349,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       · exact hHfnU _ _ hqU
   have hFc : Continuous (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) => (q.1, Hf q.1 q.2)) :=
     continuous_fst.prodMk hsmooth.continuous
-  obtain ⟨u, v, -, hvo, hNu, h0v, huv⟩ :=
+  obtain ⟨_, v, -, hvo, hNu, h0v, huv⟩ :=
     generalized_tube_lemma (s := closure N) (t := {(0 : (Fin n → ℝ) × (Fin n → ℝ))}) hNc
       isCompact_singleton (h𝒪.preimage hFc) (by
         rintro ⟨z, w⟩ ⟨_, hw⟩

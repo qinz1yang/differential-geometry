@@ -50,6 +50,56 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
+/-- Off the closed support of `ψ_j` the stage step fixes the point (value form, clean RHS). -/
+private theorem norm_adjust_sub_self_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
+    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
+    {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
+    (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw)
+    {a : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (ha : a ∉ tsupport (Φ.cutoff st)) : ‖Φ.adjust st σ.map a - a‖ = 0 := by
+  rw [adjust_eq_of_notMem_BAUGD st σ.map ha, sub_self, norm_zero]
+
+/-- Off the closed support of `ψ_j` the stage step fixes the point (additive split form). -/
+private theorem norm_adjust_sub_self_add_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
+    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
+    {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
+    (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw)
+    {a c : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (ha : a ∉ tsupport (Φ.cutoff st)) :
+    ‖Φ.adjust st σ.map a - a + (a - c)‖ = ‖a - c‖ := by
+  rw [adjust_eq_of_notMem_BAUGD st σ.map ha, sub_self, zero_add]
+
+/-- **One stage step, value, at a point that is its own stage projection**: the `‖π_j z − x‖`
+term of `adjust_sub_le_BAUGD` collapses so that the bound is `Ξ r` with `r = r_{π_j z}`. -/
+private theorem adjust_sub_le_stageProj_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
+    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
+    {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
+    (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw)
+    {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (hx : Φ.stageProj st z ∈ Φ.stageCloud st)
+    (hr : 0 < D.stageRadius st sg (Φ.stageProj st z))
+    (hψ : Φ.cutoff st z ∈ Icc (0 : ℝ) 1) :
+    ‖Φ.adjust st σ.map z - z‖ ≤ Ξ * D.stageRadius st sg (Φ.stageProj st z) := by
+  have hz : ‖Φ.stageProj st z - Φ.stageProj st z‖ < D.stageRadius st sg (Φ.stageProj st z) := by
+    rw [sub_self, norm_zero]
+    exact hr
+  have h := adjust_sub_le_BAUGD σ hx rfl hz hψ
+  rwa [sub_self, norm_zero, add_zero] at h
+
+/-- **One stage step, smoothness, at a point that is its own stage projection** (same collapse
+of the tube-membership term as in `adjust_sub_le_stageProj_V2_BAUGD`). -/
+private theorem adjust_contDiffAt_of_stageProj_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
+    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S}
+    {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
+    (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw)
+    {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (hx : Φ.stageProj st z ∈ Φ.stageCloud st)
+    (hr : 0 < D.stageRadius st sg (Φ.stageProj st z))
+    (hψ : ContDiffAt ℝ ∞ (Φ.cutoff st) z) : ContDiffAt ℝ ∞ (Φ.adjust st σ.map) z := by
+  refine adjust_contDiffAt_BAUGD σ hx rfl ?_ hψ
+  rw [sub_self, norm_zero]
+  exact hr
+
 /-- **The CFS15 radius at a stage-core point** (v2 slot, V3 specs): for `q ∈ A_j` and
 `x = π_j F_∂(q)`, `3/5 Σρ(q) ≤ r_x ≤ 5/3 Σρ(q)` (for `0 ≤ Σ`). -/
 theorem stageRadius_bounds_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
@@ -67,7 +117,14 @@ theorem stageRadius_bounds_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ �
   have h2 := DP.preimage_comparable_BAUGD st _ hx _ q hsel rfl
   change 3 / 5 * (sg * S.rho q) ≤ sg * S.rho (DP.stageSel st _) ∧
     sg * S.rho (DP.stageSel st _) ≤ 5 / 3 * (sg * S.rho q)
-  constructor <;> nlinarith only [hsg, h1, h2]
+  constructor
+  · calc 3 / 5 * (sg * S.rho q) = (3 / 5 * sg) * S.rho q := by ring
+      _ ≤ (3 / 5 * sg) * (5 / 3 * S.rho (DP.stageSel st _)) :=
+          mul_le_mul_of_nonneg_left h1 (mul_nonneg (by norm_num) hsg)
+      _ = sg * S.rho (DP.stageSel st _) := by ring
+  · calc sg * S.rho (DP.stageSel st _) ≤ sg * (5 / 3 * S.rho q) :=
+        mul_le_mul_of_nonneg_left h2 hsg
+      _ = 5 / 3 * (sg * S.rho q) := by ring
 
 
 /-- **The later stages keep the scale slot** (v2 slot, decision (B)): for `st ≠ 0` the scale tag is
@@ -88,8 +145,8 @@ theorem scaleMarker_adjust_V2_BAUGD {S : BoundarySupply K A β βd εN Λ w Δ �
       BoundaryInteriorSlots_BIF.stageProj, blockRestrict_apply, hnot, ite_false]
     rfl
   have hP := stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st
-  simp only [BoundaryInteriorSlots_BIF.adjust, adjustmentMap_apply, hP, map_add, map_smul, map_sub,
-    h0, sub_self, smul_zero, add_zero]
+  simp only [BoundaryInteriorSlots_BIF.adjust, adjustmentMap_apply, hP, ContinuousLinearMap.map_add,
+    ContinuousLinearMap.map_smul, ContinuousLinearMap.map_sub, h0, sub_self, smul_zero, add_zero]
 
 namespace BoundaryGaf02Chain
 
@@ -101,17 +158,20 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 /-- `g₁ = Ψ₀ ∘ F_∂` pointwise on the v2 slot. -/
 theorem g₁_apply_V2_BAUGD (p : W.Carrier) :
-    C.g₁ p = (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) :=
+    C.g₁ p = (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) := by
+  unfold BoundaryGaf02Chain.g₁ BoundaryGaf02Chain.Ψ
   rfl
 
 /-- `g₂ = Ψ₁ ∘ g₁` pointwise on the v2 slot. -/
 theorem g₂_apply_V2_BAUGD (p : W.Carrier) :
-    C.g₂ p = (actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) :=
+    C.g₂ p = (actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) := by
+  unfold BoundaryGaf02Chain.g₂ BoundaryGaf02Chain.Ψ
   rfl
 
 /-- `E = Ψ₂ ∘ g₂` pointwise on the v2 slot. -/
 theorem E_apply_V2_BAUGD (p : W.Carrier) :
-    C.E p = (actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.g₂ p) :=
+    C.E p = (actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.g₂ p) := by
+  unfold BoundaryGaf02Chain.E BoundaryGaf02Chain.Ψ
   rfl
 
 include C in
@@ -160,29 +220,28 @@ theorem g₁_error_lt_V2_BAUGD (p : W.Carrier) :
     have hx : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
         (actualSlotsV2_BAUGD S).stageCloud 0 := ⟨q, hq, rfl⟩
     have hr := stageRadius_bounds_V2_BAUGD DP hsg.le hq
-    have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) -
-        (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)‖ <
-        DP.stageRadius 0 (Sg 0) ((actualSlotsV2_BAUGD S).stageProj 0
-          (S.boundaryOriginalMap q.val)) := by
-      rw [sub_self, norm_zero]
-      have : 0 < 3 / 5 * (Sg 0 * S.rho q) := by have := S.rho_pos q.val; positivity
-      linarith only [this, hr.1]
-    have h := adjust_sub_le_BAUGD (C.slot 0) hx rfl hz' (hB.1.2.1 _)
-    rw [sub_self, norm_zero, add_zero] at h
+    have h := adjust_sub_le_stageProj_V2_BAUGD (C.slot 0) hx
+      (lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 3 / 5) (mul_pos hsg (S.rho_pos q.val)))
+        hr.1)
+      (hB.1.2.1 _)
     have h2 : Ξ 0 * DP.stageRadius 0 (Sg 0) ((actualSlotsV2_BAUGD S).stageProj 0
         (S.boundaryOriginalMap q.val)) ≤ Ξ 0 * (5 / 3 * (Sg 0 * S.rho q)) :=
       mul_le_mul_of_nonneg_left hr.2 hΞ.le
     calc _ ≤ Ξ 0 * (5 / 3 * (Sg 0 * S.rho q)) := h.trans h2
       _ = (5 / 3 * Ξ 0 * Sg 0) * S.rho q := by ring
       _ < c 0 * S.rho q := mul_lt_mul_of_pos_right hv hρ
-  · rw [adjust_eq_of_notMem_BAUGD 0 _ hz, sub_self, norm_zero]
+  · rw [norm_adjust_sub_self_V2_BAUGD (C.slot 0) hz]
     exact mul_pos (lt_trans (mul_pos (mul_pos (by norm_num) hΞ) hsg) hv) hρ
 
 private theorem stage_tube_lt_of_error_V2_BAUGD {d cc sg rho radius : ℝ}
     (herror : d < cc * rho) (hbudget : cc ≤ 3 * sg / 10) (hrho : 0 ≤ rho)
     (hradius : 3 / 5 * (sg * rho) ≤ radius) (hscale : 0 ≤ sg * rho) : d < radius := by
-  have hbudget_rho := mul_le_mul_of_nonneg_right hbudget hrho
-  nlinarith only [herror, hbudget_rho, hradius, hscale]
+  have h3 : (3 * sg / 10) * rho = 3 / 10 * (sg * rho) := by ring
+  have h4 : (3 / 10 : ℝ) * (sg * rho) ≤ 3 / 5 * (sg * rho) :=
+    mul_le_mul_of_nonneg_right (by norm_num : (3 : ℝ) / 10 ≤ 3 / 5) hscale
+  have h1 : cc * rho ≤ 3 / 5 * (sg * rho) :=
+    le_trans (mul_le_mul_of_nonneg_right hbudget hrho) (le_trans (le_of_eq h3) h4)
+  exact lt_of_lt_of_le herror (le_trans h1 hradius)
 
 private theorem stage_value_error_lt_V2_BAUGD
     {xi sg cc boundNext rho inc prev projected : ℝ}
@@ -191,9 +250,20 @@ private theorem stage_value_error_lt_V2_BAUGD
     (hinc : inc ≤ xi * (5 / 3 * (sg * rho)) + projected)
     (hprojected : projected ≤ prev) (hprev : prev < cc * rho) :
     inc + prev < boundNext * rho := by
-  have hcross := mul_nonneg hxi hcc
+  have hcross : 0 ≤ xi * cc := mul_nonneg hxi hcc
+  have hexp1 : (1 + xi) * cc = cc + xi * cc := by ring
+  have h2cc : 2 * cc ≤ cc + (1 + xi) * cc := by
+    rw [hexp1, two_mul, ← add_assoc]
+    exact le_add_of_nonneg_right hcross
+  have hbudget' : 5 / 3 * xi * sg + 2 * cc < boundNext := by
+    have h1 : 5 / 3 * xi * sg + 2 * cc ≤ 5 / 3 * xi * sg + (cc + (1 + xi) * cc) :=
+      add_le_add (le_refl (5 / 3 * xi * sg)) h2cc
+    have h1' : 5 / 3 * xi * sg + (cc + (1 + xi) * cc) =
+        cc + (5 / 3 * xi * sg + (1 + xi) * cc) := by ring
+    exact lt_of_le_of_lt (h1.trans h1'.le) hbudget
   have hgap : 0 < boundNext - 5 / 3 * xi * sg - 2 * cc := by
-    nlinarith only [hbudget, hcross]
+    rw [sub_sub]
+    exact sub_pos.mpr hbudget'
   have hprod := mul_pos hgap hrho
   have hexp : (boundNext - 5 / 3 * xi * sg - 2 * cc) * rho =
       boundNext * rho - xi * (5 / 3 * (sg * rho)) - 2 * (cc * rho) := by ring
@@ -243,9 +313,11 @@ theorem g₂_error_lt_V2_BAUGD (p : W.Carrier) :
           ‖C.g₁ q.val - S.boundaryOriginalMap q.val‖ := norm_add_le _ _
       _ < c 1 * S.rho q := stage_value_error_lt_V2_BAUGD hΞ1.le hc0.le hρ hv1
         hstep hwx he1
-  · rw [adjust_eq_of_notMem_BAUGD 1 _ hz, sub_self, zero_add]
-    have hle : c 0 ≤ c 1 := by
-      nlinarith only [hv1, hc0, mul_pos hΞ1 hsg1, mul_pos hΞ1 hc0]
+  · rw [norm_adjust_sub_self_add_V2_BAUGD (C.slot 1) hz]
+    have hle : c 0 ≤ c 1 :=
+      (le_add_of_nonneg_right (add_nonneg
+        (le_of_lt (mul_pos (mul_pos (by norm_num) hΞ1) hsg1))
+        (mul_nonneg (add_nonneg zero_le_one hΞ1.le) hc0.le))).trans hv1.le
     exact he1.trans_le (mul_le_mul_of_nonneg_right hle hρ.le)
 
 /-- **The stage-three value error** `‖E p − F_∂ p‖ < c₂ρ(p)` on all of `W`. -/
@@ -261,9 +333,10 @@ theorem E_error_lt_V2_BAUGD (p : W.Carrier) :
     hN.2.2.2.2.2.2.2.2.2.2.2.1
   have hρ := S.rho_pos p
   have hc0 : 0 < c 0 := lt_trans (mul_pos (mul_pos (by norm_num) (hN.1 0).1) (hN.1 0).2.1) hv0
-  have hc1 : 0 < c 1 := by
-    have := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 5 / 3) (hN.1 1).1) (hN.1 1).2.1
-    nlinarith only [hv1, this, hc0, mul_pos (hN.1 1).1 hc0]
+  have hc1 : 0 < c 1 :=
+    (add_pos_of_pos_of_nonneg hc0 (le_of_lt (add_pos_of_pos_of_nonneg
+      (mul_pos (mul_pos (by norm_num) (hN.1 1).1) (hN.1 1).2.1)
+      (mul_nonneg (add_nonneg zero_le_one (hN.1 1).1.le) hc0.le)))).trans hv1
   have he2 := C.g₂_error_lt_V2_BAUGD p
   have hB := C.cutoff_bindings
   have hsplit : C.E p - S.boundaryOriginalMap p =
@@ -297,9 +370,11 @@ theorem E_error_lt_V2_BAUGD (p : W.Carrier) :
           ‖C.g₂ q.val - S.boundaryOriginalMap q.val‖ := norm_add_le _ _
       _ < c 2 * S.rho q := stage_value_error_lt_V2_BAUGD hΞ2.le hc1.le hρ hv2
         hstep hwx he2
-  · rw [adjust_eq_of_notMem_BAUGD 2 _ hz, sub_self, zero_add]
-    have hle : c 1 ≤ c 2 := by
-      nlinarith only [hv2, hc1, mul_pos hΞ2 hsg2, mul_pos hΞ2 hc1]
+  · rw [norm_adjust_sub_self_add_V2_BAUGD (C.slot 2) hz]
+    have hle : c 1 ≤ c 2 :=
+      (le_add_of_nonneg_right (add_nonneg
+        (le_of_lt (mul_pos (mul_pos (by norm_num) hΞ2) hsg2))
+        (mul_nonneg (add_nonneg zero_le_one hΞ2.le) hc1.le))).trans hv2.le
     exact he2.trans_le (mul_le_mul_of_nonneg_right hle hρ.le)
 
 private theorem stage_adjust_0_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map)
@@ -311,14 +386,10 @@ private theorem stage_adjust_0_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt 
     have hx : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
         (actualSlotsV2_BAUGD S).stageCloud 0 := ⟨q, hq, rfl⟩
     have hr := stageRadius_bounds_V2_BAUGD DP (hN.1 0).2.1.le hq
-    have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) -
-        (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)‖ <
-        DP.stageRadius 0 (Sg 0) ((actualSlotsV2_BAUGD S).stageProj 0
-          (S.boundaryOriginalMap q.val)) := by
-      rw [sub_self, norm_zero]
-      exact (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
-        (mul_pos (hN.1 0).2.1 (S.rho_pos q.val))).trans_le hr.1
-    exact adjust_contDiffAt_BAUGD (C.slot 0) hx rfl hz' hB.1.1.contDiffAt
+    exact adjust_contDiffAt_of_stageProj_V2_BAUGD (C.slot 0) hx
+      (lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
+        (mul_pos (hN.1 0).2.1 (S.rho_pos q.val))) hr.1)
+      hB.1.1.contDiffAt
   · exact adjust_contDiffAt_of_notMem_BAUGD 0 _ hz
 
 private theorem stage_adjust_1_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map) (C.g₁ p) := by
@@ -413,7 +484,8 @@ theorem scale_pos_V2_BAUGD (p : W.Carrier) :
   have he1 := C.g₁_error_lt_V2_BAUGD p
   have hρ := S.rho_pos p
   have h1 : C.scale p - S.rho p = S.scaleMarker_BIF (C.g₁ p - S.boundaryOriginalMap p) := by
-    rw [C.scale_eq_g₁_V2_BAUGD, map_sub, S.scaleMarker_boundaryOriginalMap_BIF]
+    rw [C.scale_eq_g₁_V2_BAUGD, ContinuousLinearMap.map_sub,
+      S.scaleMarker_boundaryOriginalMap_BIF]
   have h2 : |C.scale p - S.rho p| ≤ ‖C.g₁ p - S.boundaryOriginalMap p‖ := by
     rw [h1]
     exact abs_blockMarkerCLM_le_BAUGC (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
