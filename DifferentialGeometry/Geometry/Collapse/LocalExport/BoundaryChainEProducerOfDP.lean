@@ -135,18 +135,17 @@ theorem exists_boundaryGaf02ChainE_of_dp_BAUGD (Kj : ℕ) {cadj ν : ℝ} (hcadj
           ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst_BAUGD
               boundaryDerivBound_BDFB cutoffKappa_BAUGP2 cadj,
             ∀ st, ∃ O, C.toChain.slot st = .active O := by
-  obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, -, -, -, hmk⟩ := exists_boundaryGaf02ChainE_mk_BAUGD Kj hcadj
+  obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, hchoice, -, -, hmk⟩ :=
+    exists_boundaryGaf02ChainE_mk_BAUGD Kj hcadj
   have hq := hval.quality
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hP⟩ :=
     hDP (Γ := Γ) (Sg := Sg) (eg := eg)
-      (fun j => (hq j).1) (fun j => (hq j).2.1) (fun j => by
-        have h1 := (hq j).2.2.2.1
-        have h2 := (hval.os j).2.1
-        linarith)
+      (fun j => (hq j).1) (fun j => (hq j).2.1) (fun j => (hchoice j).2.2.1)
       (fun j => (hq j).2.2.1) hval.graph.1 hval.graph.2.1 hval.graph.2.2 (fun j => (hq j).2.2.2.1)
       (fun j => (hq j).2.2.2.2.1) (fun j => (hq j).2.2.2.2.2) (hval.os 1).2.1 hν hν1
-  refine ⟨Ξ, Γ, Sg, eg, c, cw, hval, σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1,
-    fun β₂ hβ₂ hβ₂' Δ hΔ => ?_⟩
+  refine ⟨Ξ, Γ, Sg, eg, c, cw, hval, ?_⟩
+  refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, ?_⟩
+  intro β₂ hβ₂ hβ₂' Δ hΔ
   obtain ⟨η₁, θs, Lc, η₀, hη₁, hθs, hθs1, hLc, hη₀, hP'⟩ := hP β₂ hβ₂ hβ₂' Δ hΔ
   refine ⟨η₁, θs, Lc, η₀, hη₁, hθs, hθs1, hLc, hη₀, ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
@@ -158,8 +157,7 @@ theorem exists_boundaryGaf02ChainE_of_dp_BAUGD (Kj : ℕ) {cadj ν : ℝ} (hcadj
   obtain ⟨DP⟩ := hP' S c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21
     c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11
     d12 d13 d14 d15 f1 f2 f3 f4 f5 f6 hθ h1 hsep
-  obtain ⟨C, hC⟩ := hmk S r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 DP
-  exact ⟨DP, C, hC⟩
+  exact ⟨DP, hmk S r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 DP⟩
 
 /-- The VERBATIM premise block of the A-v3.1 text plus `0 ≤ θ` (with (R2)), from the strengthened
 theorem (R2 unused). -/

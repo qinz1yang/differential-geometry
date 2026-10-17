@@ -301,8 +301,8 @@ example
     hgapJF_cond_noJ10_P6JK F q ε C1 C2 Ctime T₀ Qt := by
   dsimp only [hgapJF_cond_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, hrest_0⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, -, hrest⟩ := hrest_0
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -564,8 +564,8 @@ example
     hgapJF_condW_noJ10_P6JK F q ε C1 C2 Ctime T₀ Qt := by
   dsimp only [hgapJF_condW_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, hrest_1⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, -, hrest⟩ := hrest_1
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -841,8 +841,8 @@ example
     hgapJF8_cond_noJ10_P6JK F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
   dsimp only [hgapJF8_cond_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, hrest_2⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, -, hrest⟩ := hrest_2
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -1092,8 +1092,8 @@ example
     hgapJF_condCW_noJ10_P6JK F q ε C1 C2 Ctime T₀ Qt := by
   dsimp only [hgapJF_condCW_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, hrest_3⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, -, hrest⟩ := hrest_3
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -1298,7 +1298,8 @@ example
       ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   dsimp only [hgapJ8_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, hrest_4⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ := hrest_4
   exact ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, hrest⟩
 
 -- 兼容测试（旧 ⇒ 新投影）：rerun8 实例 `hrerunF8'_of_hgapJF8_P6HP`（P6HrestJointPrefixAssembleP6HP.lean:323）
@@ -1562,8 +1563,8 @@ example
       ε C1 C2 Ctime T₀ Qt := by
   dsimp only [hgapJF8_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, hrest_5⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, -, hrest⟩ := hrest_5
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -1846,8 +1847,8 @@ example
       ε C1 C2 Ctime T₀ Qt := by
   dsimp only [hgapJF8_cond_noJ10_P6JK] at hold ⊢
   intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, hrest_6⟩ := hold a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41
+  obtain ⟨h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, -, hrest⟩ := hrest_6
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 

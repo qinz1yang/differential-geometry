@@ -443,6 +443,24 @@ structure SlideSetup (D : GradientLikeStrip I f a b crit) {q₁ q₂ : M} (hq₁
     f z ∉ Icc (c₂ - κ) (c₂ + κ)
   hdisj : Disjoint (D.leftSphere q₁ hq₁ ε c₂) (D.rightSphere q₂ hq₂ ε c₂)
 
+private theorem slideSetup_eps_le_R_sq (D : GradientLikeStrip I f a b crit)
+    {q₁ q₂ : M} {hq₁ : q₁ ∈ crit} {hq₂ : q₂ ∈ crit} {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
+    (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (x : M) (hx : x ∈ crit) :
+    2 * ε ≤ (D.chart x hx).R ^ 2 := by
+  have hε : 0 < ε := hS.hε
+  have h1 := (hS.hεr x hx).2
+  have h2 := (D.hrm x hx).2
+  have h3 := D.rm_pos x hx
+  nlinarith
+
+private theorem slideSetup_eps_lt_rm_sq (D : GradientLikeStrip I f a b crit)
+    {q₁ q₂ : M} {hq₁ : q₁ ∈ crit} {hq₂ : q₂ ∈ crit} {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
+    (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (x : M) (hx : x ∈ crit) :
+    2 * ε < D.rm x hx ^ 2 := by
+  have hε : 0 < ε := hS.hε
+  have h1 := (hS.hεr x hx).2
+  nlinarith
+
 theorem disjoint_spheres_of_noCommon (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {x y : M} (hx : x ∈ crit) (hy : y ∈ crit) {ε c r : ℝ}
     (hε : 0 < ε) (hεr : ∀ z hz, (D.chart z hz).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm z hz ^ 2)
@@ -467,10 +485,10 @@ theorem disjoint_spheres_of_noCommon (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hw'n : morseNorm n w' ^ 2 = 2 * ε := dy.morseNorm_sq_of_mem_rightModelSphere hw'
   have hwrm : morseNorm n w < D.rm x hx := by
     have h0 := ModelField.morseNorm_nonneg w
-    nlinarith
+    first | nlinarith only [h0, hwn, hεx.2, hrmx] | nlinarith
   have hw'rm : morseNorm n w' < D.rm y hy := by
     have h0 := ModelField.morseNorm_nonneg w'
-    nlinarith
+    first | nlinarith only [h0, hw'n, hεy.2, hrmy] | nlinarith
   have hwR : morseNorm n w ≤ dx.R := hwrm.le.trans (D.hrm x hx).2
   have hcap : dy.χ w' ∈ D.captured y hy :=
     D.mem_captured_of_mem_stable ⟨w', ⟨hw'rm, hw'.1⟩, rfl⟩
@@ -517,7 +535,7 @@ theorem disjoint_spheres_of_noCommon (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have h1 : r ^ 2 * (2 * θ₀ * T) ≤ morseNorm n z₁ ^ 2 * (2 * θ₀ * T) :=
         mul_le_mul_of_nonneg_right hcon (by positivity)
       have hr2 : 0 < r ^ 2 := by positivity
-      nlinarith
+      first | nlinarith only [h1, hTr, hgrow, hr2, hwsq, hwn, hT0, hθ₀] | nlinarith
     exact lt_of_pow_lt_pow_left₀ 2 hr.le hlt
   have hback : D.flow (-T) (dx.χ w) ∈ dx.χ '' {z | morseNorm n z < r} :=
     ⟨z₁, hz₁r, hz₁x⟩
@@ -1137,12 +1155,8 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
     rw [h0] at hu
     simp at hu
   have hseg := exists_level_arc_segment (I := I) (g := g) (c₂ := c₂) hf hregz
-  have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    have h2 : D.rm x hx ^ 2 ≤ (D.chart x hx).R ^ 2 :=
-      pow_le_pow_left₀ (D.rm_pos x hx).le (D.hrm x hx).2 2
-    linarith only [h1, h2, hε]
+  have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 :=
+    fun x hx => slideSetup_eps_le_R_sq D hS x hx
   have hrm₁ : 2 * ε < D.rm q₁ hq₁ ^ 2 := by linarith only [(hS.hεr q₁ hq₁).2, hε]
   have hrm₂ : 2 * ε < D.rm q₂ hq₂ ^ 2 := by linarith only [(hS.hεr q₂ hq₂).2, hε]
   have hU₁ : ∀ y, g y ∈ Icc c₂ (g q₁ - ε) → ∀ x (hx : x ∈ crit), y ∉ D.smallBall x hx :=
@@ -2638,11 +2652,8 @@ theorem slideChart_of_frame {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
         exact hAC t ht)
     refine ⟨δ, hδ, fun y t ht hy => ?_⟩
     exact hsub (Metric.mem_thickening_iff.2 ⟨lv t, mem_image_of_mem _ ht, hy⟩)
-  have h2R : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    have h2 := pow_le_pow_left₀ (D.rm_pos x hx).le (D.hrm x hx).2 2
-    linarith
+  have h2R : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 :=
+    fun x hx => slideSetup_eps_le_R_sq D hS x hx
   have hstrip : a ≤ c₂ - κ ∧ c₂ + κ ≤ b :=
     ⟨by linarith [hS.hac, hS.hcq₂, hS.hq₂c₂], by linarith [hS.hc₂q₁, hS.hq₁b]⟩
   have hW : IsOpen (U ∩ {y | coordN y 0 ∈ Ioo (0 : ℝ) 3}) :=
@@ -3700,12 +3711,8 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
     intro c₁ c₃ h1 h13 h3 x hx
     exact ((flow_level_transport (D := D) hf (by linarith) h13 (by linarith)
       (fun y hy p hp => hU' y ⟨by linarith [hy.1], by linarith [hy.2]⟩ p hp)).1 x hx).1
-  have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    have h2 := (D.hrm x hx).2
-    have h3 := D.rm_pos x hx
-    nlinarith
+  have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 :=
+    fun x hx => slideSetup_eps_le_R_sq D hS x hx
   have hcol : ∀ y ∈ Ch.U, ∀ s ∈ Icc (-κ) κ, g (D.flow s (Ch.φ y)) = c₂ - s := by
     intro y hy s hs
     have hlev := Ch.level y hy
@@ -3841,14 +3848,14 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
       intro hv0
       rw [hv0, norm_zero] at hsq
       have hy0 : y = 0 := (ModelField.morseNorm_eq_zero_iff y).1
-        (by nlinarith [ModelField.morseNorm_nonneg y])
+        (by first | nlinarith only [hsq, ModelField.morseNorm_nonneg y] | nlinarith)
       have hwq : w = q₂ := by
         have h1 : D.flow T w = q₂ := by rw [← hyT, hy0, (D.chart q₂ hq₂).hχ0]
         rw [← D.flow_neg_flow w T, h1, D.flow_crit hq₂]
       rw [hwq] at hw
       linarith
     have hball : 2 * ε + 2 * ‖negPart (D.chart q₂ hq₂).hk y‖ ^ 2 < D.rm q₂ hq₂ ^ 2 := by
-      rw [hyu, norm_zero]; nlinarith
+      rw [hyu, norm_zero]; first | nlinarith only [h8, hε] | nlinarith
     have hlevel : morseNormalForm (D.chart q₂ hq₂).hk (g q₂) y ≤ g q₂ + ε := by
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hyu, norm_zero]
       nlinarith
@@ -3867,7 +3874,7 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
     have hzu : negPart (D.chart q₂ hq₂).hk z = 0 := by
       have h0 : ‖negPart (D.chart q₂ hq₂).hk z‖ ^ 2 = 0 := by
         have := sq_nonneg ‖negPart (D.chart q₂ hq₂).hk z‖
-        nlinarith
+        first | nlinarith only [hprod, hε, this] | nlinarith
       exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h0)
     have hfz : g ((D.chart q₂ hq₂).χ z) = g q₂ + ε := by rw [hze]; exact hft
     have hnz := (D.chart q₂ hq₂).hnorm z hzR
@@ -4035,7 +4042,7 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
     obtain ⟨hdesc, hh0, hbefore⟩ := descend_spec hf D (t := c) (x := x) (by rw [hx]; linarith)
       ⟨s₀, hs₀, hlt.le⟩
     have hsh0 : 0 ≤ s * D.hitTime c x := mul_nonneg hs.1 hh0
-    have hle : s * D.hitTime c x ≤ D.hitTime c x := by nlinarith [hs.2]
+    have hle : s * D.hitTime c x ≤ D.hitTime c x := by first | nlinarith only [hs.1, hs.2, hh0] | nlinarith
     refine ⟨⟨?_, ?_⟩, fun h1 => ?_⟩
     · rcases hle.lt_or_eq with hlt' | heq'
       · exact (hbefore _ hsh0 hlt').le
@@ -4147,14 +4154,10 @@ theorem slideAnnulus_crossing {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gra
   have hq₁b := hS.hq₁b
   have hk₁ : (D.chart q₁ hq₁).k = ℓ + 1 := hS.hk₁
   have hn1 : 0 < n - 1 := by have := hS.hℓn; omega
-  have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    have h2 := D.hrm x hx
-    have h3 := D.rm_pos x hx
-    nlinarith
-  have hεrm : ∀ x (hx : x ∈ crit), 2 * ε < D.rm x hx ^ 2 := fun x hx => by
-    have := (hS.hεr x hx).2; linarith
+  have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 :=
+    fun x hx => slideSetup_eps_le_R_sq D hS x hx
+  have hεrm : ∀ x (hx : x ∈ crit), 2 * ε < D.rm x hx ^ 2 :=
+    fun x hx => slideSetup_eps_lt_rm_sq D hS x hx
   have hcoord0 : coordN (slidePt (n - 1)) 0 = 1 := by
     simp [coordN, slidePt, hn1]
   have hcoordj : ∀ j, 1 ≤ j → coordN (slidePt (n - 1)) j = 0 := by
@@ -4253,7 +4256,7 @@ theorem slideAnnulus_crossing {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gra
           have h4 : ‖negPart d.hk w‖ ^ 2 = 0 := by
             have h00 : (0 : ℝ) ^ 2 = 0 := by norm_num
             rw [h00, zero_mul] at hprod
-            nlinarith [sq_nonneg ‖negPart d.hk w‖]
+            first | nlinarith only [hprod, hε, sq_nonneg ‖negPart d.hk w‖] | nlinarith
           exact norm_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h4)
         exact ⟨w, hRMS w hwR hw0 (by rw [hwx]; exact hx'g), hwx⟩
   have hRcap : ∀ x ∈ D.rightSphere q₂ hq₂ ε c₂, x ∈ D.captured q₂ hq₂ := by
@@ -5560,16 +5563,10 @@ theorem slide_tubeSign_twist {g : M → ℝ} (hg : MorseStrip I g a b)
   have hℓn := hS.hℓn
   have hunit : ∀ y, g y ∈ Icc (g q₂ + ε) (g q₁ - ε) → ∀ x hx, y ∉ D.smallBall x hx :=
     fun y hy => hS.hunit y (Or.inr hy)
-  have hRq : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    have h2 := (D.hrm x hx).2
-    have h3 := D.rm_pos x hx
-    nlinarith
-  have hrmq : ∀ x (hx : x ∈ crit), 2 * ε < D.rm x hx ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    nlinarith
+  have hRq : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 :=
+    fun x hx => slideSetup_eps_le_R_sq D hS x hx
+  have hrmq : ∀ x (hx : x ∈ crit), 2 * ε < D.rm x hx ^ 2 :=
+    fun x hx => slideSetup_eps_lt_rm_sq D hS x hx
   obtain ⟨hK, hKdom, hHs, hbij, hdiff, hsupp, h0, h1, hcoord, hend, t₀, ht₀, hcross, huniq,
     hderiv⟩ := hfin
   have hCap : ∀ X : M, g X = c₂ → X ∈ D.captured q₂ hq₂ → X ∈ D.rightSphere q₂ hq₂ ε c₂ := by
@@ -6234,11 +6231,8 @@ theorem slide_class_change_pair {g : M → ℝ} (hg : MorseStrip I g a b)
         simpa using this
       rw [hy0, norm_zero] at hy1
       exact zero_ne_one hy1
-    have hε2 : 2 * ε ≤ (D.chart q₂ hq₂).R ^ 2 := by
-      have h1 := (hεr q₂ hq₂).2
-      have h2 := (D.hrm q₂ hq₂).2
-      have h3 := D.rm_pos q₂ hq₂
-      nlinarith
+    have hε2 : 2 * ε ≤ (D.chart q₂ hq₂).R ^ 2 :=
+      slideSetup_eps_le_R_sq D hS q₂ hq₂
     have hmem := (D.chart q₂ hq₂).sphereParam_mem_leftModelSphere hε.le hw
     have hf0 := (D.chart q₂ hq₂).f_chart_of_mem_leftModelSphere hε2 hmem
     have hval : D.leftDiscMap q₂ (ℓ + 1) ε c y = D.flow (g q₂ - ε - c)
@@ -6458,7 +6452,7 @@ theorem exists_slideSetup {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
     have hw0 : 0 ≤ morseNorm n w := ModelField.morseNorm_nonneg w
     have hsq : morseNorm n w ^ 2 < D.rm x hx ^ 2 := by
       have := D.rm_pos x hx
-      nlinarith
+      first | nlinarith only [hw', hw0, this] | nlinarith
     have hgx := hrmgap x hx
     rw [abs_le] at habs
     obtain ⟨hz1, hz2⟩ := hzI
@@ -6653,12 +6647,8 @@ theorem slide_untouched {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
     have h2 := f_flow_antitone (D := D) hf w hs.2
     simp only at h2
     linarith [h1.2]
-  have hR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
-    intro x hx
-    have h1 := (hS.hεr x hx).2
-    have h2 := (D.hrm x hx).2
-    have h3 := D.rm_pos x hx
-    nlinarith
+  have hR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 :=
+    fun x hx => slideSetup_eps_le_R_sq D hS x hx
   have hsp : ∀ x (hx : x ∈ crit) (w : Fin (D.chart x hx).k → ℝ),
       ((D.chart x hx).χ ((D.chart x hx).sphereParam ε w) = x) ∨
       ((D.chart x hx).χ ((D.chart x hx).sphereParam ε w) ∈
