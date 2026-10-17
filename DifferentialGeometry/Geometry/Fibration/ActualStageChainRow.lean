@@ -163,6 +163,9 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ((5 / 3 * Ξ 2 (Γ 2) * S 2 + (1 + Ξ 2 (Γ 2)) * c 1) * gafCutoffConstant * (gafDerivativeBound +
         c 1) +
         Ξ 2 (Γ 2) * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2 := by
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE choice_start {now}"
   obtain ⟨θ, Ξ, hnear, hchoice⟩ := gaf01_row_nearest_shared_GAFS4 Kj
   have hCg : ∀ j, 0 < (![tcpGraphConst, egpGraphConst, sgpGraphBound] : Fin 3 → ℝ) j := by
     intro j
@@ -171,6 +174,9 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     · exact egpGraphConst_pos_KC4
     · exact sgpGraphBound_pos_GAF8
   obtain ⟨c, Γ, S, eg, hA, hB, hC, hj⟩ := hchoice _ hCg cadj hcadj
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE after_choice_producer {now}"
   obtain ⟨hθΓ₀, hc₀, hc1₀, hΓ₀, hΓc₀, -, -, -, hS₀, hS2₀, hSΞ₀, hSΓ₀, hSC₀, he₀, he1₀, heΓ₀, heS₀,
       -⟩ := (hj 0).1
   obtain ⟨hθΓ₁, hc₁, hc1₁, hΓ₁, hΓc₁, -, -, -, hS₁, hS2₁, hSΞ₁, hSΓ₁, hSC₁, he₁, he1₁, heΓ₁, heS₁,
@@ -189,6 +195,9 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     have h' : Γ 2 * S 2 ≤ Γ 2 * 100 := mul_le_mul_of_nonneg_left (by linarith only [hS2₂])
       hΓ₂.le
     linarith only [h', heΓ₂]
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE after_stage_extraction_and_errors {now}"
   have hΞpos : ∀ j, 0 < Ξ j (Γ j) := fun j =>
     ((hnear j).2.2 (Γ j) (hj j).1.2.2.2.1 (hj j).1.1).1
   have hmo : ∀ j, 128 * (Ξ j (Γ j))⁻¹ * S j ≤ 1 / 5 := fun j => by
@@ -211,12 +220,18 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     le_min (by linarith only [hS₀]) (le_min (le_min (div_nonneg hc₀.le hb0.le) (div_nonneg (by
         norm_num) hb1.le))
       zero_le_one)
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE after_scale_and_zero_threshold {now}"
   have k₀ := (hj 0).2.1 0 0 (eg 0) (S 0) le_rfl ht₀ le_rfl ht₀ hν₀ hS2₀.le
   have k₀v := k₀.1
   have k₀d := k₀.2.1
   simp only [mul_zero, add_zero, zero_add] at k₀v k₀d
   have k₁ := (hj 1).2.1 (c 0) (c 0) (eg 1) (S 1) hc₀.le hC.2.1 hc₀.le hC.2.1 hν₁ hS2₁.le
   have k₂ := (hj 2).2.1 (c 1) (c 1) (eg 2) (S 2) hc₁.le hB.2.1 hc₁.le hB.2.1 hν₂ hS2₂.le
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE after_budget_calls {now}"
   have hnum : (∀ j, 0 < Ξ j (Γ j) ∧ 0 < S j ∧ 128 * (Ξ j (Γ j))⁻¹ * S j ≤ 1 / 5 ∧ 0 ≤ eg j) ∧
     5 / 3 * Ξ 0 (Γ 0) * S 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
     (5 / 3 * Ξ 0 (Γ 0) * S 0 * gafCutoffConstant * gafDerivativeBound +
@@ -234,9 +249,15 @@ theorem gaf02_chain_choice_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ⟨fun j => ⟨hΞpos j, (hj j).1.2.2.2.2.2.2.2.2.1, hmo j, (hj j).1.2.2.2.2.2.2.2.2.2.2.2.2.2.1.le⟩,
       k₀v, hC.2.2.2.2, k₀d, hC.2.2.1, hC.2.1.trans (min_le_left _ _), k₁.1, hB.2.2.2.2, k₁.2.1,
       hB.2.2.1, hB.2.1.trans (min_le_left _ _), k₂.1, hA.2.2.le, k₂.2.1⟩
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE after_numerical_assembly {now}"
   refine ⟨θ, Ξ, c, Γ, S, eg, fun j => ?_, hSC₀, hSC₁, hSC₂, hC.1, hB.1, hA.1, hnum⟩
   obtain ⟨hθΓ, hcj, hcj1, hΓ, hΓc, -, -, -, hS, -, hSΞ, hSΓ, -, he, he1, heΓ, heS, -⟩ := (hj j).1
   obtain ⟨hΞ, -, hat, hint, -⟩ := (hnear j).2.2 (Γ j) hΓ hθΓ
+  run_tac do
+    let now ← IO.monoMsNow
+    Lean.logInfo m!"PTR_PHASE before_final_stage_assembly {now}"
   exact ⟨(hnear j).1, hΓ, hθΓ, by linarith only [hΓc, hcj1], hΞ, hat, hint, hS, hSΞ, hSΓ, he, he1,
       heΓ,
     heS, hcj⟩

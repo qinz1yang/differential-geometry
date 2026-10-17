@@ -263,15 +263,13 @@ private theorem integral_pou_perDirCross_eq
               * divergenceG (I := I) g B b =
         frameDirDivergencePairing (I := I) (M := M) g T v α i b := by
       unfold frameDirDivergencePairing frameVF; rw [hB_def]
-    rw [hA, hC, hD]; ring
+    rw [hA, hC, hD, mul_add, mul_add]
   have hRHS_pt : ∀ b : M,
       tensorInnerScalar (I := I) (M := M) g 0 2
             (covDerivAlongVFSection (I := I) (M := M) g T.toSection B) v.toSection b
           * tangentSectionAction (I := I) B ρ b =
         frameDirWeightDerivPairing (I := I) (M := M) g T v α i b := by
     intro b; unfold frameDirWeightDerivPairing frameVF; rw [hB_def, hρ_def]
-  rw [integral_congr_ae (Filter.Eventually.of_forall hLHS_pt)] at hIBP
-  rw [integral_congr_ae (Filter.Eventually.of_forall hRHS_pt)] at hIBP
   have hρ_cont : Continuous ρ := hρ.continuous
   have h_int_second : Integrable
       (fun b : M => ρ b * frameDirSecondCovDerivPairing (I := I) (M := M) g T v α i b) μ :=
@@ -314,8 +312,16 @@ private theorem integral_pou_perDirCross_eq
         + (∫ b, ρ b * frameDirGradPairing (I := I) (M := M) g T v α i b ∂μ)
         + (∫ b, ρ b * frameDirDivergencePairing (I := I) (M := M) g T v α i b ∂μ) := by
     rw [hadd1, hadd2]
-  rw [h3] at hIBP
-  linarith [hIBP]
+  have hscalar :
+      (∫ b, ρ b * frameDirSecondCovDerivPairing (I := I) (M := M) g T v α i b ∂μ)
+        + (∫ b, ρ b * frameDirGradPairing (I := I) (M := M) g T v α i b ∂μ)
+        + (∫ b, ρ b * frameDirDivergencePairing (I := I) (M := M) g T v α i b ∂μ) =
+      -(∫ b, frameDirWeightDerivPairing (I := I) (M := M) g T v α i b ∂μ) :=
+    h3.symm.trans ((integral_congr_ae (μ := μ)
+      (Filter.Eventually.of_forall hLHS_pt)).symm.trans
+        (hIBP.trans (congrArg (fun x : ℝ => -x)
+          (integral_congr_ae (μ := μ) (Filter.Eventually.of_forall hRHS_pt)))))
+  linarith only [hscalar]
 
 private theorem pou_tensorCovDerivPointwiseInner_eq_perDirCross_sum
     (g : SmoothRiemannianMetric I M)

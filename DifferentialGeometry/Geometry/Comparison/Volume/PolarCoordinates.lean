@@ -785,6 +785,61 @@ theorem measurableSet_normalPolarRayDomain
   exact (normalFrame (I := I) (E := E) g x).continuous.measurable.comp
     (measurable_smul_const (u : E))
 
+private theorem lintegral_volumeIoiPow_indicator_ray
+    (U : Set E) (hU : MeasurableSet U)
+    (W : E → ℝ≥0∞) (hW : Measurable W)
+    (D : E → ℝ) (hD : Measurable D) (n : ℕ) (u : E) :
+    (∫⁻ r : Ioi (0 : ℝ),
+        U.indicator (fun w => W w * ENNReal.ofReal (D w)) (r.1 • u)
+        ∂(Measure.volumeIoiPow n)) =
+      ∫⁻ t in {t : ℝ | 0 < t ∧ t • u ∈ U},
+        W (t • u) * ENNReal.ofReal (t ^ n * D (t • u))
+        ∂(volume : Measure ℝ) := by
+  run_tac do Lean.logInfo m!"PTR_PROFILE_HELPER_START {(← IO.monoMsNow)}"
+  have hprofile :
+    (∫⁻ r : Ioi (0 : ℝ),
+        U.indicator (fun w => W w * ENNReal.ofReal (D w)) (r.1 • u)
+        ∂(Measure.volumeIoiPow n)) =
+      ∫⁻ t in {t : ℝ | 0 < t ∧ t • u ∈ U},
+        W (t • u) * ENNReal.ofReal (t ^ n * D (t • u))
+        ∂(volume : Measure ℝ) := by
+    rw [Measure.volumeIoiPow, lintegral_withDensity_eq_lintegral_mul]
+    · let Q : ℝ → ℝ≥0∞ := fun t =>
+        ENNReal.ofReal (t ^ n) *
+          U.indicator (fun w => W w * ENNReal.ofReal (D w)) (t • u)
+      change (∫⁻ r : Ioi (0 : ℝ), Q r.1
+          ∂((volume : Measure ℝ).comap Subtype.val)) = _
+      rw [lintegral_subtype_comap measurableSet_Ioi]
+      let R : Set ℝ := {t | 0 < t ∧ t • u ∈ U}
+      let B : ℝ → ℝ≥0∞ := fun t =>
+        W (t • u) * ENNReal.ofReal (t ^ n * D (t • u))
+      have hR : MeasurableSet R :=
+        measurableSet_Ioi.inter (hU.preimage (measurable_smul_const u))
+      have hRsub : R ⊆ Ioi (0 : ℝ) := fun _ ht => ht.1
+      calc
+        (∫⁻ t in Ioi (0 : ℝ), Q t ∂(volume : Measure ℝ)) =
+            ∫⁻ t in Ioi (0 : ℝ), R.indicator B t ∂(volume : Measure ℝ) := by
+          apply setLIntegral_congr_fun measurableSet_Ioi
+          intro t ht
+          by_cases hmem : t • u ∈ U
+          · dsimp only [Q]
+            rw [Set.indicator_of_mem hmem,
+              Set.indicator_of_mem (show t ∈ R from ⟨ht, hmem⟩)]
+            dsimp only [B]
+            rw [ENNReal.ofReal_mul (pow_nonneg ht.le _)]
+            exact mul_left_comm _ _ _
+          · dsimp only [Q]
+            rw [Set.indicator_of_notMem hmem, mul_zero,
+              Set.indicator_of_notMem (show t ∉ R from fun h => hmem h.2)]
+        _ = ∫⁻ t in R, B t ∂(volume : Measure ℝ) := by
+          rw [setLIntegral_indicator hR, inter_eq_left.mpr hRsub]
+    · exact ENNReal.measurable_ofReal.comp (measurable_subtype_coe.pow_const n)
+    · exact ((hW.mul (ENNReal.measurable_ofReal.comp hD)).indicator hU).comp
+        (measurable_subtype_coe.smul measurable_const)
+
+  run_tac do Lean.logInfo m!"PTR_PROFILE_HELPER_END {(← IO.monoMsNow)}"
+  exact hprofile
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lintegral_polarJacobian_minimizingInterior
@@ -802,73 +857,35 @@ theorem lintegral_polarJacobian_minimizingInterior
             ENNReal.ofReal (normalPolarJacobian (I := I) g hEnorm x t u)
           ∂(volume : Measure ℝ)
         ∂(volume : Measure E).toSphere := by
-  rw [lintegral_polar_minimizingInterior (I := I) g hEnorm x f hf]
-  apply lintegral_congr
-  intro u
-  rw [Measure.volumeIoiPow,
-    lintegral_withDensity_eq_lintegral_mul]
-  · let Q : ℝ → ℝ≥0∞ := fun t =>
-        ENNReal.ofReal (t ^ (Module.finrank ℝ E - 1)) *
-          (((normalFrame (I := I) (E := E) g x) ⁻¹'
-              SegmentInt (I := I) g hEnorm x).indicator
-            (fun w =>
-              f (expMapIntrinsic (I := I) g hEnorm x
-                (normalFrame (I := I) (E := E) g x w)) *
-                ENNReal.ofReal (normalExpJacobian (I := I) g hEnorm x w))
-            (t • u.1))
-    change (∫⁻ r : Ioi (0 : ℝ), Q r.1
-          ∂((volume : Measure ℝ).comap Subtype.val)) = _
-    rw [lintegral_subtype_comap measurableSet_Ioi]
-    let R : Set ℝ := normalPolarRayDomain (I := I) g hEnorm x u
-    let B : ℝ → ℝ≥0∞ := fun t =>
-      f (expMapIntrinsic (I := I) g hEnorm x
-        (normalFrame (I := I) (E := E) g x (t • (u : E)))) *
-        ENNReal.ofReal (normalPolarJacobian (I := I) g hEnorm x t u)
-    have hRmeas : MeasurableSet R :=
-      measurableSet_normalPolarRayDomain (I := I) g hEnorm x u
-    have hRsub : R ⊆ Ioi (0 : ℝ) := fun _ ht => ht.1
-    calc
-      (∫⁻ t in Ioi (0 : ℝ), Q t ∂(volume : Measure ℝ)) =
-          ∫⁻ t in Ioi (0 : ℝ), R.indicator B t ∂(volume : Measure ℝ) := by
-        apply setLIntegral_congr_fun measurableSet_Ioi
-        intro t ht
-        by_cases hseg : normalFrame (I := I) (E := E) g x (t • (u : E)) ∈
-            SegmentInt (I := I) g hEnorm x
-        · dsimp only [Q]
-          rw [Set.indicator_of_mem (show t • (u : E) ∈
-            (normalFrame (I := I) (E := E) g x) ⁻¹'
-              SegmentInt (I := I) g hEnorm x from hseg)]
-          rw [Set.indicator_of_mem (show t ∈ R from ⟨ht, hseg⟩)]
-          dsimp only [B]
-          rw [normalPolarJacobian, ENNReal.ofReal_mul (pow_nonneg ht.le _)]
-          ac_rfl
-        · dsimp only [Q]
-          rw [Set.indicator_of_notMem (show t • (u : E) ∉
-            (normalFrame (I := I) (E := E) g x) ⁻¹'
-              SegmentInt (I := I) g hEnorm x from hseg)]
-          simp only [mul_zero]
-          rw [Set.indicator_of_notMem]
-          exact fun h => hseg h.2
-      _ = ∫⁻ t in R, B t ∂(volume : Measure ℝ) := by
-        rw [setLIntegral_indicator hRmeas]
-        rw [inter_eq_left.mpr hRsub]
-  · exact ENNReal.measurable_ofReal.comp
-      (measurable_subtype_coe.pow_const (Module.finrank ℝ E - 1))
-  · have hU : MeasurableSet
-        ((normalFrame (I := I) (E := E) g x) ⁻¹'
-          SegmentInt (I := I) g hEnorm x) :=
-      (measurableSet_segmentInt (I := I) g hEnorm x).preimage
-        (normalFrame (I := I) (E := E) g x).continuous.measurable
-    have hbody : Measurable (fun w : E =>
-        f (expMapIntrinsic (I := I) g hEnorm x
-          (normalFrame (I := I) (E := E) g x w)) *
-          ENNReal.ofReal (normalExpJacobian (I := I) g hEnorm x w)) :=
-      (hf.comp ((intrinsicFiber_smooth (I := I) g hEnorm x).continuous.comp
-        (normalFrame (I := I) (E := E) g x).continuous).measurable).mul
-        (ENNReal.measurable_ofReal.comp
-          (normalExpJacobian_continuous (I := I) g hEnorm x).measurable)
-    exact (hbody.indicator hU).comp
-      (measurable_subtype_coe.smul measurable_const)
+  run_tac do Lean.logInfo m!"PTR_PROFILE_HEADLINE_START {(← IO.monoMsNow)}"
+  have hprofile :
+    ∫⁻ y, f y ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+      ∫⁻ u : Metric.sphere (0 : E) 1,
+        ∫⁻ t in normalPolarRayDomain (I := I) g hEnorm x u,
+          f (expMapIntrinsic (I := I) g hEnorm x
+            (normalFrame (I := I) (E := E) g x (t • (u : E)))) *
+            ENNReal.ofReal (normalPolarJacobian (I := I) g hEnorm x t u)
+          ∂(volume : Measure ℝ)
+        ∂(volume : Measure E).toSphere := by
+    refine (lintegral_polar_minimizingInterior (I := I) g hEnorm x f hf).trans ?_
+    apply lintegral_congr
+    intro u
+    let L : E ≃L[ℝ] TangentSpace I x := normalFrame (I := I) (E := E) g x
+    let U : Set E := L ⁻¹' SegmentInt (I := I) g hEnorm x
+    let W : E → ℝ≥0∞ := fun w => f (expMapIntrinsic (I := I) g hEnorm x (L w))
+    let D : E → ℝ := normalExpJacobian (I := I) g hEnorm x
+    have hU : MeasurableSet U :=
+      (measurableSet_segmentInt (I := I) g hEnorm x).preimage L.continuous.measurable
+    have hW : Measurable W :=
+      hf.comp ((intrinsicFiber_smooth (I := I) g hEnorm x).continuous.comp
+        L.continuous).measurable
+    have hD : Measurable D :=
+      (normalExpJacobian_continuous (I := I) g hEnorm x).measurable
+    exact lintegral_volumeIoiPow_indicator_ray U hU W hW D hD
+      (Module.finrank ℝ E - 1) (u : E)
+  run_tac do Lean.logInfo m!"PTR_PROFILE_HEADLINE_END {(← IO.monoMsNow)}"
+  exact hprofile
+
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

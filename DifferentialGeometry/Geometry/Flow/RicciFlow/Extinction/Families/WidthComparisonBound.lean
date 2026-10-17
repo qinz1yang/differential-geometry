@@ -381,7 +381,7 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
   intro x hxI r hr
   have hTx : T ≤ x := hxI.1
   have hx : 0 ≤ x := le_trans hT hTx
-  have hdx : 0 < 4 * x + 1 := by linarith
+  have hdx : 0 < 4 * x + 1 := by linarith only [hx]
   have hWx : 0 ≤ W x := h0 x ⟨hTx, hxI.2.le⟩
   set Dx := (4 * x + 1) ^ (-(3 / 4) : ℝ) with hDx
   have hDxpos : 0 < Dx := by
@@ -390,7 +390,7 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
   set δ := Dx + W x + 2 * Real.pi + 2 with hδ
   have hδpos : 0 < δ := by
     rw [hδ]
-    linarith [hDxpos, hWx, Real.pi_pos]
+    linarith only [hDxpos, hWx, Real.pi_pos]
   set ε := min (r / (2 * δ)) (1 / 2) with hε
   have hεpos : 0 < ε := by
     rw [hε]
@@ -417,16 +417,16 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
       field_simp
     calc (|a| + ε) * ε₂ = ε₂ * (|a| + ε) := by ring
       _ ≤ ε₂ * (|a| + 1) :=
-          mul_le_mul_of_nonneg_left (by linarith [hεle] : |a| + ε ≤ |a| + 1) hε₂pos.le
+          mul_le_mul_of_nonneg_left (by linarith only [hεle] : |a| + ε ≤ |a| + 1) hε₂pos.le
       _ = ε := hkey
   have hε₂le : ε₂ ≤ ε := by
     have hden : 0 < |a| + 1 := by positivity
     rw [hε₂, div_le_iff₀ hden]
-    nlinarith [abs_nonneg a, hεpos]
+    nlinarith only [abs_nonneg a, hεpos]
   have hfreqW : ∃ᶠ z in 𝓝[>] x, (z - x)⁻¹ * (W z - W x) < a + ε := by
     refine h x hxI (a + ε) ?_
     rw [ha]
-    linarith
+    linarith only [hεpos]
   have hDtend : Tendsto (fun z : ℝ => (z - x)⁻¹ *
       ((4 * z + 1) ^ (-(3 / 4) : ℝ) - (4 * x + 1) ^ (-(3 / 4) : ℝ)))
       (𝓝[>] x) (𝓝 (-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ))) := by
@@ -453,11 +453,11 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
   have hDevent : ∀ᶠ z in 𝓝[>] x, (z - x)⁻¹ *
       ((4 * z + 1) ^ (-(3 / 4) : ℝ) - (4 * x + 1) ^ (-(3 / 4) : ℝ)) <
         (-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ)) + ε₂ :=
-    hDtend.eventually (eventually_lt_nhds (by linarith))
+    hDtend.eventually (eventually_lt_nhds (by linarith only [hε₂pos]))
   have hGevent : ∀ᶠ z in 𝓝[>] x, (z - x)⁻¹ *
       ((4 * z + 1) ^ (1 / 4 : ℝ) - (4 * x + 1) ^ (1 / 4 : ℝ)) <
         ((4 * x + 1) ^ (-(3 / 4) : ℝ)) + ε₂ :=
-    hGtend.eventually (eventually_lt_nhds (by linarith))
+    hGtend.eventually (eventually_lt_nhds (by linarith only [hε₂pos]))
   have hDclose : ∀ᶠ z in 𝓝[>] x,
       |(4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx| < ε₂ := by
     have hcont : ContinuousAt (fun z : ℝ => (4 * z + 1) ^ (-(3 / 4) : ℝ)) x :=
@@ -484,9 +484,9 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
     exact ⟨hz.2.1, hz.1, hz.2.2.1, hz.2.2.2.1, hz.2.2.2.2⟩
   refine hcomb.mono fun z hz => ?_
   obtain ⟨hzx, hz1, hz2, hz3, hz4⟩ := hz
-  have hdz : 0 < 4 * z + 1 := by linarith
+  have hdz : 0 < 4 * z + 1 := by linarith only [hx, hzx]
   have hDzpos : 0 < (4 * z + 1) ^ (-(3 / 4) : ℝ) := Real.rpow_pos_of_pos hdz _
-  have hzxpos : 0 < z - x := by linarith
+  have hzxpos : 0 < z - x := sub_pos.mpr hzx
   have hdecomp : widthNormalized T W z - widthNormalized T W x =
       (W z - W x) * (4 * z + 1) ^ (-(3 / 4) : ℝ) +
         W x * ((4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx) +
@@ -504,25 +504,25 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
       (a + ε) * Dx + (|a| + ε) * ε₂ := by
     have hDzlt : (4 * z + 1) ^ (-(3 / 4) : ℝ) < Dx + ε₂ := by
       have := (abs_lt.mp hz4).2
-      linarith
+      linarith only [this]
     have habs : |a + ε| ≤ |a| + ε := by
       rw [abs_le]
       constructor
-      · linarith [neg_abs_le a]
-      · linarith [le_abs_self a]
+      · linarith only [neg_abs_le a, hεpos]
+      · linarith only [le_abs_self a]
     have hpos2 : 0 < |a| + ε := by positivity
     calc (a + ε) * (4 * z + 1) ^ (-(3 / 4) : ℝ)
         = (a + ε) * Dx + (a + ε) * ((4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx) := by ring
       _ ≤ (a + ε) * Dx + |a + ε| * |(4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx| := by
           have := le_abs_self ((a + ε) * ((4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx))
           rw [abs_mul] at this
-          linarith
+          linarith only [this]
       _ < (a + ε) * Dx + (|a| + ε) * ε₂ := by
           have hle : |a + ε| * |(4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx| ≤
               (|a| + ε) * |(4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx| :=
             mul_le_mul_of_nonneg_right habs (abs_nonneg _)
           have hlt := lt_of_le_of_lt hle (mul_lt_mul_of_pos_left hz4 hpos2)
-          linarith [hlt]
+          linarith only [hlt]
   have t2 : (z - x)⁻¹ * (W x * ((4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx)) ≤
       W x * ((-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ)) + ε₂) := by
     calc (z - x)⁻¹ * (W x * ((4 * z + 1) ^ (-(3 / 4) : ℝ) - Dx))
@@ -545,26 +545,26 @@ theorem hasNonincreasingWidthNormalizationOn_of_forwardDifference {T t : ℝ} (h
             ((4 * z + 1) ^ (1 / 4 : ℝ) - (4 * x + 1) ^ (1 / 4 : ℝ))) <
         (a + ε) * Dx + (|a| + ε) * ε₂ + W x * ((-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ)) + ε₂) +
           2 * Real.pi * (Dx + ε₂) := by
-      linarith [t1, t1b, t2, t3]
+      exact add_lt_add (add_lt_add_of_lt_of_le (t1.trans t1b) t2) t3
     have hw : W x * ((-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ)) + ε₂) =
         W x * (-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ)) + W x * ε₂ := by ring
     have hg : 2 * Real.pi * (Dx + ε₂) = 2 * Real.pi * Dx + 2 * Real.pi * ε₂ := by ring
     have hcancel : a * Dx + W x * (-3 * (4 * x + 1) ^ (-(7 / 4) : ℝ)) + 2 * Real.pi * Dx = 0 := by
       rw [ha]
       exact widthGrowthFactor_cancel hdx (W x)
-    linarith [hsum, hw, hg, hcancel]
+    linarith only [hsum, hw, hg, hcancel]
   have hbound : ε * Dx + (|a| + ε) * ε₂ + W x * ε₂ + 2 * Real.pi * ε₂ ≤ r / 2 := by
     have hWle : W x * ε₂ ≤ W x * ε := mul_le_mul_of_nonneg_left hε₂le hWx
     have hPle : 2 * Real.pi * ε₂ ≤ 2 * Real.pi * ε :=
       mul_le_mul_of_nonneg_left hε₂le (by positivity)
     have hδle : Dx + W x + 2 * Real.pi + 1 ≤ δ := by
       rw [hδ]
-      linarith
+      linarith only
     have h1 : ε * Dx + ε * W x + ε * (2 * Real.pi) + ε ≤ ε * δ := by
       have := mul_le_mul_of_nonneg_left hδle hεpos.le
-      linarith
-    linarith [hε₂ε, hWle, hPle, h1, hεδ]
-  linarith [hfinal, hbound, hr]
+      linarith only [this]
+    linarith only [hε₂ε, hWle, hPle, h1, hεδ]
+  linarith only [hfinal, hbound, hr]
 
 theorem exists_continuousOn_nonneg_hasWidthForwardDifferenceBoundOn {T t : ℝ} (hT : 0 ≤ T)
     (hTt : T ≤ t) :

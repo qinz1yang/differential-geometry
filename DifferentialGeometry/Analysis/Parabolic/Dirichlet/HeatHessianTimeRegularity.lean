@@ -138,15 +138,21 @@ theorem exists_timeH1_hessian_of_heat_timeH1
   have hAweak : ∀ m < 2, ∀ α i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun x => A (m + 1) (Fin.cons i α) (t, x)) (fun x => A m α (t, x)) Ω₀ := by
     intro m hm α i
-    interval_cases m
-    · simpa only [A, Fin.cons_zero] using hfirst i
-    · simpa only [A, Fin.cons_zero, Fin.cons_one] using hsecondH (α 0) i
+    cases m with
+    | zero => exact hfirst i
+    | succ m =>
+      cases m with
+      | zero => exact hsecondH (α 0) i
+      | succ m => omega
   have hBweak : ∀ m < 2, ∀ α i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun x => B (m + 1) (Fin.cons i α) (t, x)) (fun x => B m α (t, x)) Ω₀ := by
     intro m hm α i
-    interval_cases m
-    · simpa only [B, Fin.cons_zero] using hDR i
-    · simpa only [B, Fin.cons_zero, Fin.cons_one] using hDDR (α 0) i
+    cases m with
+    | zero => exact hDR i
+    | succ m =>
+      cases m with
+      | zero => exact hDDR (α 0) i
+      | succ m => omega
   have hroot : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, A 0 (fun i => Fin.elim0 i) p * fderiv ℝ φ p (1, 0) ∂ν) =
@@ -160,6 +166,6 @@ theorem exists_timeH1_hessian_of_heat_timeH1
     hAweak hBweak hroot 2 le_rfl (Fin.cons j (Fin.cons i (fun k => Fin.elim0 k)))
   refine ⟨v, ?_⟩
   filter_upwards [hv] with s hs
-  simpa only [A, Fin.cons_zero, Fin.cons_one] using hs.1
+  exact hs.1
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

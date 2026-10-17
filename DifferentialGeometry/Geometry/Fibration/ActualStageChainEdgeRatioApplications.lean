@@ -134,13 +134,15 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
               ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
                   P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1})) := by
+  have hΔ2 : 2 ≤ Δ := (by norm_num : (2 : ℝ) ≤ 100).trans hΔ
   obtain ⟨Lc, η₀, hLc, hη₀, w₁, hw₁, ht1⟩ := eventually_fdc01_exact_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
   obtain ⟨Lc', η₀', hLc', hη₀', w₂, hw₂, ht2⟩ := eventually_fdc02_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨max Lc Lc', min η₀ η₀', lt_max_of_lt_left hLc, lt_min hη₀ hη₀', min w₁ w₂,
     lt_min hw₁ hw₂, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
-  filter_upwards [ht1 w hw (lt_of_lt_of_le hww (min_le_left _ _)) hwc Y gY hmY α hα hstand,
-    ht2 w hw (lt_of_lt_of_le hww (min_le_right _ _)) hwc Y gY hmY α hα hstand] with n hn1 hn2
+  refine ((ht1 w hw (lt_of_lt_of_le hww (min_le_left _ _)) hwc Y gY hmY α hα hstand).and
+    (ht2 w hw (lt_of_lt_of_le hww (min_le_right _ _)) hwc Y gY hmY α hα hstand)).mono ?_
+  rintro n ⟨hn1, hn2⟩
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
   have hbη1 : b ≤ η₀ := le_trans hbη (min_le_left _ _)
@@ -151,15 +153,14 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
   have hL2 : Lc' ≤ Lmax := le_trans (le_max_right _ _) hLmax
   have h2 := hn2 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη2 hs hβ12 hL2 hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
-  refine ⟨Ĉ.toChain.edgePiece_eq_witnessed_FDC (by linarith only [hΔ]) M₂
+  refine ⟨Ĉ.toChain.edgePiece_eq_witnessed_FDC hΔ2 M₂
     (fun x hxM hxV i hxi hηx htx => ?_), h2.1, h2.2.2⟩
   have hrep := hn1 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM
     hβ3 hβ2 hb hbη1 hs hβ11 hL1 hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ i.1
     ((Set.Finite.mem_toFinset _).mp i.2) x hxi hηx htx (hZ x hxM) (hS x hxM)
-  obtain ⟨k, -, -, -, hvk, h3, -⟩ := hrep
-  have hrk := hρY k.1
-  have h34 : 3 * Δ * ρY k.1 ≤ 4 * Δ * ρY k.1 :=
-    mul_le_mul_of_nonneg_right (by linarith only [hΔ]) hrk.le
-  exact ⟨k, hvk, lt_of_lt_of_le h3 h34⟩
+  rcases hrep with ⟨k, hk⟩
+  have hvk := hk.2.2.2.1
+  have h4 := hk.2.2.2.2.2.1
+  exact ⟨k, hvk, hvk ▸ h4⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -369,6 +369,7 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
           S.point j ∉ sliceCast_CX4 (S.slices j) ''
             (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R))
  := by
+  run_tac do Lean.logInfo m!"PTR_BODY_ENTER_MS {← IO.monoMsNow}"
   classical
   obtain ⟨v, V, hv0, hV0, hvol⟩ := hvolw
   let Y := Σ H : FiniteVolumeHyperbolicModel.{u}, Σ s : ℝ, (ℝ → ℝ) × TopologicalSpace.Opens (ℝ × H.Carrier) ×
@@ -406,6 +407,58 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
       ¬ ∀ (i : Fin n) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : (fam i).2.1 ≤ (S.slices j).time,
         S.point j ∉ sliceCast_CX4 (S.slices j) ''
           ((fam i).2.2.2.2 _ hj '' riemannianBallOf (fam i).1.metric (fam i).1.basepoint R)
+  have single_base : ∀ n (fam : Fin n → Y), (∀ i, Single (fam i)) →
+      (∀ i, 0 < (fam i).2.1) ∧
+      (∀ i t, (fam i).2.1 ≤ t → 0 < (fam i).2.2.1 t) ∧
+      (∀ i, AntitoneOn (fam i).2.2.1 (Ici (fam i).2.1)) ∧
+      (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → (fam i).2.2.1 t < ε) ∧
+      (∀ i t (ht : (fam i).2.1 ≤ t),
+        ContMDiffOn (𝓡 3) (𝓡 3) ∞ ((fam i).2.2.2.2 t ht) (sourceSlice_CX5 (fam i).2.2.2.1 t)) ∧
+      (∀ i t (ht : (fam i).2.1 ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
+        (fun x : sourceSlice_CX5 (fam i).2.2.2.1 t => (fam i).2.2.2.2 t ht x)) ∧
+      (∀ i t, (fam i).2.1 ≤ t → riemannianBallOf (fam i).1.metric (fam i).1.basepoint
+        (2 * ((fam i).2.2.1 t)⁻¹) ⊆ sourceSlice_CX5 (fam i).2.2.2.1 t) ∧
+      (∀ i t (ht : (fam i).2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈((fam i).2.2.1 t)⁻¹⌉₊ →
+        ∀ p ∈ riemannianBallOf (fam i).1.metric (fam i).1.basepoint (2 * ((fam i).2.2.1 t)⁻¹),
+          ckErr_O21 (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
+            (fam i).2.2.1 t) ∧
+      (∀ i t (_ht : (fam i).2.1 ≤ t), ∀ x ∈ sourceSlice_CX5 (fam i).2.2.2.1 t,
+        Nonempty (PersistentModelPatch F (fam i).1 (fam i).2.1 (fam i).2.2.1
+          (sourceSlice_CX5 (fam i).2.2.2.1) (fam i).2.2.2.2 t x)) := by
+    intro n fam h
+    exact ⟨fun i => (h i).1, fun i => (h i).2.1, fun i => (h i).2.2.1,
+      fun i => (h i).2.2.2.1, fun i => (h i).2.2.2.2.1, fun i => (h i).2.2.2.2.2.1,
+      fun i => (h i).2.2.2.2.2.2.1, fun i => (h i).2.2.2.2.2.2.2.1,
+      fun i => (h i).2.2.2.2.2.2.2.2.1⟩
+  have snoc_good : ∀ (A : Type (u + 1)) (Single : A → Prop) (PD : A → A → Prop)
+      {n : ℕ} (fam : Fin n → A) (y : A),
+      ((∀ i, Single (fam i)) ∧ ∀ i j, i ≠ j → PD (fam i) (fam j)) →
+      Single y → (∀ i, PD (fam i) y ∧ PD y (fam i)) →
+      (∀ i, Single (Fin.snoc (α := fun _ => A) fam y i)) ∧
+        ∀ i j, i ≠ j → PD (Fin.snoc (α := fun _ => A) fam y i)
+          (Fin.snoc (α := fun _ => A) fam y j) := by
+    intro A Single PD n fam y hg hy hnew
+    constructor
+    · intro i
+      induction i using Fin.lastCases with
+      | last => rw [Fin.snoc_last]; exact hy
+      | cast j => rw [Fin.snoc_castSucc]; exact hg.1 j
+    · intro i j hij
+      induction i using Fin.lastCases with
+      | last =>
+        induction j using Fin.lastCases with
+        | last => exact absurd rfl hij
+        | cast j =>
+          rw [Fin.snoc_last, Fin.snoc_castSucc]
+          exact (hnew j).2
+      | cast i =>
+        induction j using Fin.lastCases with
+        | last =>
+          rw [Fin.snoc_last, Fin.snoc_castSucc]
+          exact (hnew i).1
+        | cast j =>
+          rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
+          exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
   have disj : ∀ n (fam : Fin n → Y), good n fam → ∃ Td : ℝ, ∀ t (i j : Fin n)
       (hi : (fam i).2.1 ≤ t) (hj : (fam j).2.1 ≤ t), Td ≤ t → i ≠ j →
       Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice_CX5 (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
@@ -429,7 +482,9 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
       _ ≤ t := ht
   have hstep' : ∀ n (fam : Fin n → Y), good n fam →
       Done n fam ∨ ∃ y : Y, good (n + 1) (Fin.snoc (α := fun _ => Y) fam y) := by
+    run_tac do Lean.logInfo m!"PTR_STEP_ENTER_MS {← IO.monoMsNow}"
     intro n fam hg
+    have hb := single_base n fam hg.1
     by_cases hD : Done n fam
     · exact Or.inl hD
     right
@@ -456,10 +511,10 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
           esc_subsequence_O33 (Hold := fun i => (fam i).1) (sold := fun i => (fam i).2.1)
             (mold := fun i => (fam i).2.2.2.2) S σ hσ hesc, Tr, rfl⟩)
     obtain ⟨R0, hR0⟩ := hstep wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
-      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
+      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) hb
       (fun i => (hg.1 i).2.2.2.2.2.2.2.2.2) (disj n fam hg)
     obtain ⟨Rth, hRth⟩ := old_thin_O41 F K hHG03 wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1)
-      (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
+      (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) hb
     have hthin := hRth (fun i => max (R0 i) (Rth i)) (fun i => le_max_right _ _)
     obtain ⟨H, sH, hsH, αH, ΩH, mapH, c1, c2, c3, c4, c5, c6, c7, c8, c9, cesc⟩ :=
       exists_new_model_inst_O80 F K Hp hdec hneg hHG03 hextract Kth wstar
@@ -471,7 +526,7 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
           (hRRlate_of_hRRF_O75 F (hRRF_O82 F) n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) K (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (hg.1 i).1) (fun i => ⟨(hg.1 i).2.1, (hg.1 i).2.2.1, (hg.1 i).2.2.2.1, (hg.1 i).2.2.2.2.1, (hg.1 i).2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.2.1⟩))
           hW hPSC hESC hMIN hthin
           (hDold wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
-            (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
+            (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) hb
             (fun i => max (R0 i) (Rth i)) H S (isWThick_mono_O80 (le_mul_of_one_le_left hwstar.le hKth) hW)))
         ⟨S, isWThick_mono_O80 hKw hS, hesc⟩ hstab
     obtain ⟨αn, Ωn, n1, n2, n3, n4, n5, n6, n7, n8, n9, Td, hTd⟩ :=
@@ -479,33 +534,21 @@ theorem exists_disjoint_family_of_steps_v5_O75 {P : OrientedThreeStage.{u}} {g :
         obtain ⟨T', hT'⟩ := cesc i
         exact ⟨T', fun t hn hi hT hmem => hT' t hn hi hT
           (Set.image_mono (riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
-    refine ⟨⟨H, sH, αn, Ωn, mapH⟩, fun i => ?_, fun i j hij => ?_⟩
-    · induction i using Fin.lastCases with
-      | last => rw [Fin.snoc_last]; exact ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
-      | cast j => rw [Fin.snoc_castSucc]; exact hg.1 j
-    · induction i using Fin.lastCases with
-      | last =>
-        induction j using Fin.lastCases with
-        | last => exact absurd rfl hij
-        | cast j =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => (hTd t j h' h hT).symm⟩
-      | cast i =>
-        induction j using Fin.lastCases with
-        | last =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => hTd t i h h' hT⟩
-        | cast j =>
-          rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
-          exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
+    refine ⟨⟨H, sH, αn, Ωn, mapH⟩,
+      snoc_good Y Single PD fam _ hg ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩ ?_⟩
+    intro i
+    exact ⟨⟨Td, fun t h h' hT => hTd t i h h' hT⟩,
+      ⟨Td, fun t h h' hT => (hTd t i h' h hT).symm⟩⟩
+  run_tac do Lean.logInfo m!"PTR_STEP_EXIT_MS {← IO.monoMsNow}"
   obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
-      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩ (disj n fam hg))
+      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) (single_base n fam hg.1) (disj n fam hg))
     ⟨fun i => i.elim0, fun i => i.elim0⟩ hstep'
   exact ⟨n, fun i => (fam i).1, fun i => (fam i).2.1, fun i => (fam i).2.2.1, fun i => (fam i).2.2.2.1,
     fun i => (fam i).2.2.2.2, fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1,
     fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1,
     fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1,
     disj n fam hg, hDn⟩
+  run_tac do Lean.logInfo m!"PTR_BODY_EXIT_MS {← IO.monoMsNow}"
 
 end GC.LongTime.Ch12

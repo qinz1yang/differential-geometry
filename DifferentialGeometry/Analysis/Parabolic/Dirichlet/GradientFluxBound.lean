@@ -39,22 +39,24 @@ theorem exists_cutoff_gradient_flux_error_norm_sq_bound
             MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
               fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V p) ∧
         ∑ j, ‖E j‖ ^ 2 ≤ C * ‖hV.toLp V‖ ^ 2 := by
-  let a := fun i j (p : ℝ × EuStd) =>
+  let a := fun (i j : Fin (Module.finrank ℝ EuN)) (p : ℝ × EuStd) =>
     (MetricExtension.densityOnEuclid q α p.2 *
       MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
         fderiv ℝ η p.2 (EuclideanSpace.single i 1)
   have htarget : closure Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
     hΩs.trans (image_mono interior_subset)
-  have hcont (i j) : ContinuousOn (a i j) (J ×ˢ closure Ω) := by
-    have hc : ContinuousOn (fun p : ℝ × EuStd =>
-        MetricExtension.densityOnEuclid q α p.2 *
-          MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) (J ×ˢ closure Ω) :=
-      (((MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-        (fun p hp => htarget hp.2)).mul
-          (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
+  have hcont (i j : Fin (Module.finrank ℝ EuN)) :
+      ContinuousOn (a i j) (J ×ˢ closure Ω) := by
+    have hρ : ContinuousOn (fun p : ℝ × EuStd =>
+        MetricExtension.densityOnEuclid q α p.2) (J ×ˢ closure Ω) :=
+      (MetricExtension.densityOnEuclid_contDiffOn q α).continuousOn.comp
+        continuous_snd.continuousOn (fun p hp => htarget hp.2)
+    have hA : ContinuousOn (fun p : ℝ × EuStd =>
+        MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) (J ×ˢ closure Ω) :=
+      (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j).continuousOn
     have hd : Continuous (fun p : ℝ × EuStd => fderiv ℝ η p.2 (EuclideanSpace.single i 1)) :=
       ((hη.continuous_fderiv (by simp)).clm_apply continuous_const).comp continuous_snd
-    exact hc.mul hd.continuousOn
+    exact (hρ.mul hA).mul hd.continuousOn
   have hall : ContinuousOn
       (fun p : ℝ × EuStd => fun i j : Fin (Module.finrank ℝ EuN) => a i j p)
       (J ×ˢ closure Ω) :=
@@ -63,13 +65,15 @@ theorem exists_cutoff_gradient_flux_error_norm_sq_bound
   let C := ∑ j : Fin (Module.finrank ℝ EuN), (∑ _i : Fin (Module.finrank ℝ EuN), max C₀ 0) ^ 2
   refine ⟨C, Finset.sum_nonneg (fun j _ => sq_nonneg _), ?_⟩
   intro μ hμ V hV
-  have ha (i j) : MemLp (a i j) ∞ (μ.prod (volume.restrict Ω)) := by
+  have ha (i j : Fin (Module.finrank ℝ EuN)) :
+      MemLp (a i j) ∞ (μ.prod (volume.restrict Ω)) := by
     have h := (hcont i j).memLp_top_of_subset_isCompact (hJc.prod hΩc)
       (hJc.measurableSet.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at h
     exact h.mono_measure (Measure.prod_mono hμ le_rfl)
-  have hb (i j) : ∀ᵐ p ∂μ.prod (volume.restrict Ω), ‖a i j p‖ ≤ max C₀ 0 := by
+  have hb (i j : Fin (Module.finrank ℝ EuN)) :
+      ∀ᵐ p ∂μ.prod (volume.restrict Ω), ‖a i j p‖ ≤ max C₀ 0 := by
     apply ae_mono (Measure.prod_mono hμ le_rfl)
     rw [Measure.prod_restrict]
     filter_upwards [ae_restrict_mem (hJc.measurableSet.prod hΩ.measurableSet)] with p hp

@@ -127,13 +127,13 @@ theorem wkpNormChartL2Sq_lt_top_of_memWkpChart
       have : x ∉ Function.support (DifferentialGeometry.Integral.Measure.chartAtlasPOU
           I M α : M → ℝ) := by
         rw [hα]; exact Set.notMem_empty x
-      simpa [Function.mem_support] using this
+      exact Function.notMem_support.mp this
     have hChartPushed_zero : chartPushed (I := I) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u =
         (fun _ => (0 : ℝ)) := by
       funext y
       unfold chartPushed
-      rw [hρ_empty]; ring
+      simp only [hρ_empty, zero_mul]
     change DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormL2Sq
       (d := Module.finrank ℝ E) k
       (chartPushed (I := I) (M := M)
@@ -159,23 +159,13 @@ theorem wkpNormChartL2Sq_lt_top_of_memWkpChart
       exact Set.not_nonempty_iff_eq_empty.mp h_not_nonempty
     exact hf_zero_off α h_not_in_S
   have htsum_eq : ∑' α : M, f α = ∑ α ∈ hS_finite.toFinset, f α := by
-    rw [tsum_eq_sum]
+    apply tsum_eq_sum (s := hS_finite.toFinset) (f := f)
     intro α hα
-    have hαS : α ∉ S := by
-      intro hαS
-      apply hα
-      exact (Set.Finite.mem_toFinset _).mpr hαS
-    have hempty : (Function.support
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)) = ∅ := by
-      have h_not_nonempty : ¬ (Function.support
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)).Nonempty := by
-        intro hne; exact hαS hne
-      exact Set.not_nonempty_iff_eq_empty.mp h_not_nonempty
-    exact hf_zero_off α hempty
+    by_contra hne
+    exact hα ((Set.Finite.mem_toFinset _).mpr (hf_support_S hne))
   rw [htsum_eq]
   apply ENNReal.sum_lt_top.mpr
   intro α _
-  rw [hf_def]
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormL2Sq_lt_top_of_memWkp
     (d := Module.finrank ℝ E) (hu α)
 

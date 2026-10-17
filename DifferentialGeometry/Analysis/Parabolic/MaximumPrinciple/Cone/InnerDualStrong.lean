@@ -61,10 +61,13 @@ theorem properCone_innerDual_pairing_eq_zero_of_terminal_eq_zero
   let phi : StrongDual Real F := innerSL Real y
   have hphi : ProperCone.IsDualElement C phi := by
     intro z hz
-    simpa [phi, real_inner_comm] using hy hz
+    change 0 ≤ inner Real y z
+    have hyz : 0 ≤ inner Real z y := hy hz
+    exact (real_inner_comm z y) ▸ hyz
   have hscalar : dualScalarization u phi = innerScalarization u y := by
     funext t x
-    simp [phi, dualScalarization, innerScalarization, real_inner_comm]
+    change inner Real y (u t x) = inner Real (u t x) y
+    exact real_inner_comm (u t x) y
   have hsol' : IsHeatPotSupersolutionOn
       (RealTimeInterval.closed 0 T hT) G V (dualScalarization u phi) := by
     rw [hscalar]
@@ -72,10 +75,10 @@ theorem properCone_innerDual_pairing_eq_zero_of_terminal_eq_zero
   have hzero' : dualScalarization u phi tau x₀ = 0 := by
     rw [hscalar]
     exact hzero
-  simpa only [hscalar] using
-    properCone_dualScalarization_eq_zero_of_terminal_eq_zero
-      (I := I) G hT C u phi hphi V hsol' htau hmem hgrad_cont
-        hlaplacian_cont L hV hzero'
+  rw [← hscalar]
+  exact properCone_dualScalarization_eq_zero_of_terminal_eq_zero
+    (I := I) G hT C u phi hphi V hsol' htau hmem hgrad_cont
+      hlaplacian_cont L hV hzero'
 
 omit [CompleteSpace E] in
 theorem properCone_mem_innerDualZeroFace_of_terminal_eq_zero

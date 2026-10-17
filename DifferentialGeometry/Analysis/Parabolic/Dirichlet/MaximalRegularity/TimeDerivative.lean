@@ -43,7 +43,7 @@ theorem maximalRegularityDuhamelMap_exists_timeH1_deriv_of_nonautonomous_equatio
         (dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t)
           (Icc (0 : ℝ) T) t) := by
   intro u
-  let L := dirichletHsLaplacian g a
+  let L : DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := dirichletHsLaplacian g a
   let B : ℝ → DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := fun t => L + A t
   have hB : ContDiffOn ℝ 1 B (Icc (0 : ℝ) T) := contDiffOn_const.add hA
   have hBm : AEStronglyMeasurable B (timeMeasure T) := aestronglyMeasurable_const.add hAm
@@ -57,21 +57,29 @@ theorem maximalRegularityDuhamelMap_exists_timeH1_deriv_of_nonautonomous_equatio
     filter_upwards [Lp.coeFn_add (timeDirichletHsLaplacian g a q) (timeOp A hAm C hC q),
       timeDirichletHsLaplacian_coeFn q, timeOp_apply_ae A hAm C hC q,
       timeOp_apply_ae B hBm D hD q] with t hs hl ha hb
-    rw [hs, Pi.add_apply, hl, ha, hb]
-    rfl
+    exact hs.trans ((congrArg₂ (fun x y : DirichletHs g a => x + y) hl ha).trans hb.symm)
   have heq : u.deriv = timeOp B hBm D hD v.toFunL2 + F.toFunL2 := by
-    have hu := maximalRegularityDuhamelMap_timeDeriv_eq hT u₀ f
-    change u.deriv = _ at hu
+    have hu : u.deriv = timeDirichletHsLaplacian g a
+        (maximalRegularityDuhamelSolField a hT u₀ f) + f :=
+      maximalRegularityDuhamelMap_timeDeriv_eq hT u₀ f
     calc
       u.deriv = timeDirichletHsLaplacian g a
           (maximalRegularityDuhamelSolField a hT u₀ f) + f := hu
       _ = timeDirichletHsLaplacian g a (maximalRegularityDuhamelSolField a hT u₀ f) +
           (timeOp A hAm C hC (maximalRegularityDuhamelSolField a hT u₀ f) + F.toFunL2) :=
-        congrArg (fun z => timeDirichletHsLaplacian g a
+        congrArg (fun z : timeL2 (DirichletHs g a) T => timeDirichletHsLaplacian g a
           (maximalRegularityDuhamelSolField a hT u₀ f) + z) hf
       _ = _ := by rw [← add_assoc, hop, ← hv]
-  obtain ⟨w, hw, hwp, hwd, hC1, hpoint⟩ :=
+  have hderiv : ∃ w : timeH1 (DirichletHs g a) T,
+      w.toFunL2 = u.deriv ∧
+      (∀ t ∈ Icc (0 : ℝ) T, w.toFun t = B t (v.toFun t) + F.toFun t) ∧
+      (w.deriv =ᵐ[timeMeasure T] fun t =>
+        _root_.deriv B t (v.toFun t) + B t (v.deriv t) + F.deriv t) ∧
+      ContDiffOn ℝ 1 u.toFun (Icc (0 : ℝ) T) ∧
+      (∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt u.toFun
+        (B t (v.toFun t) + F.toFun t) (Icc (0 : ℝ) T) t) :=
     u.exists_timeH1_deriv_of_eq_timeOp v F B hB hBm D hD heq
+  obtain ⟨w, hw, hwp, hwd, hC1, hpoint⟩ := hderiv
   refine ⟨w, hw, ?_, ?_, hC1, ?_⟩
   · intro t ht
     exact hwp t ht

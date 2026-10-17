@@ -51,9 +51,14 @@ theorem integral_tangentSectionAction_mul_exp_eq_zero_of_conformal_of_liouville
     have happly := congrArg (fun F : TangentSpace I x →L[Real] Real => F (X x)) hx
     change tangentSectionAction X e x =
       (2 * tangentSectionAction X u x) * Real.exp (2 * u x) at happly
-    dsimp only [e, a]
-    rw [happly]
-    ring
+    have hmul (b c : Real) : (2 * b) * c = 2 * c * b := by ring
+    exact happly.trans (hmul (a x) (e x))
+  have hk (x : M) : K x * e x = k - L x := by
+    exact eq_sub_of_add_eq' (hK x)
+  have hleft_alg (b c q r : Real) :
+      b + c * (2 * q * r) = b + 2 * (c * q) * r := by ring
+  have hleft_sub (b c q r : Real) :
+      b + 2 * (c - q) * r = b + 2 * c * r - 2 * (q * r) := by ring
   have hprod := integral_tangentSectionAction_mul_add_eq_neg g K.contMDiff he X
     (HasCompactSupport.of_compactSpace X)
   have hleft : (∫ x, tangentSectionAction X K x * e x +
@@ -63,14 +68,14 @@ theorem integral_tangentSectionAction_mul_exp_eq_zero_of_conformal_of_liouville
       _ = ∫ x, (j x + 2 * k * a x) - 2 * (L x * a x) ∂μ := by
         apply integral_congr_ae
         refine Filter.Eventually.of_forall fun x => ?_
-        dsimp only
+        change tangentSectionAction X K x * e x + K x * tangentSectionAction X e x = _
         rw [heX]
-        have hk : K x * e x = k - L x := by dsimp only [e, L]; linarith [hK x]
         calc
-          tangentSectionAction X K x * e x + K x * (2 * e x * a x) =
-              tangentSectionAction X K x * e x + 2 * (K x * e x) * a x := by ring
-          _ = tangentSectionAction X K x * e x + 2 * (k - L x) * a x := by rw [hk]
-          _ = j x + 2 * k * a x - 2 * (L x * a x) := by dsimp [j]; ring
+          _ = j x + 2 * (K x * e x) * a x :=
+            hleft_alg (j x) (K x) (e x) (a x)
+          _ = j x + 2 * (k - L x) * a x := by rw [hk x]
+          _ = j x + 2 * k * a x - 2 * (L x * a x) :=
+            hleft_sub (j x) k (L x) (a x)
       _ = _ := by
         have h₁ := integral_sub ((hi hj).add ((hi ha).const_mul (2 * k)))
           ((hi (hL.mul ha)).const_mul 2)
@@ -85,11 +90,8 @@ theorem integral_tangentSectionAction_mul_exp_eq_zero_of_conformal_of_liouville
       _ = ∫ x, k * d x - L x * d x ∂μ := by
         apply integral_congr_ae
         refine Filter.Eventually.of_forall fun x => ?_
-        dsimp only
-        have hk : K x * e x = k - L x := by dsimp only [e, L]; linarith [hK x]
-        rw [hk]
-        change (k - L x) * d x = _
-        ring
+        change (K x * e x) * d x = k * d x - L x * d x
+        rw [hk x, sub_mul]
       _ = _ := by
         have h₁ := integral_sub ((hi d.contMDiff.continuous).const_mul k)
           (hi (hL.mul d.contMDiff.continuous))
@@ -115,10 +117,12 @@ theorem integral_tangentSectionAction_mul_exp_eq_zero_of_conformal_of_liouville
       _ = ∫ x, -(2 * k) * (u x * d x) - L x * d x ∂μ := by
         apply integral_congr_ae
         refine Filter.Eventually.of_forall fun x => ?_
-        dsimp only
+        change u x * ΔG g d x - d x * L x = _
         have hx : ΔG g d x = -(2 * k) * d x := hdiv x
+        have hmul (b c q r : Real) : b * (c * q) - q * r = c * (b * q) - r * q := by
+          ring
         rw [hx]
-        ring
+        exact hmul (u x) (-(2 * k)) (d x) (L x)
       _ = _ := by
         have h₁ := integral_sub
           ((hi (u.contMDiff.continuous.mul d.contMDiff.continuous)).const_mul (-(2 * k)))
@@ -130,7 +134,7 @@ theorem integral_tangentSectionAction_mul_exp_eq_zero_of_conformal_of_liouville
   rw [hgreen_eq] at hgreen
   rw [hd, hLa, haint] at hprod
   change (∫ x, j x ∂μ) = 0
-  linarith
+  linarith only [hprod, hgreen]
 
 theorem tangentSectionAction_eq_zero_of_nonneg_of_conformal_of_liouville
     (hn : Module.finrank Real E = 2) (g : SmoothRiemannianMetric I M)

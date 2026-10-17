@@ -81,7 +81,9 @@ theorem ae_memWkp_three_and_memLp_wkpNorm_interior_of_heat_timeH1
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   obtain ⟨Ω₁, hΩ₁, hΩ₀₁, hΩ₁Ω, hΩ₁c⟩ :=
     exists_open_between_and_isCompact_closure hΩ₀c hΩ hΩ₀Ω
-  have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
+  have hΩ₁s : closure Ω₁ ⊆
+      toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
+    hΩ₁Ω.trans (subset_closure.trans hΩs)
   obtain ⟨δ, η, _, _, hη, _, _, hηone, hηs⟩ :=
     exists_smooth_cutoff_with_neighborhood hΩ₀c hΩ₁ hΩ₀₁
   have hηone' : ∀ z ∈ Ω₀, η z = 1 := fun z hz =>
@@ -95,20 +97,25 @@ theorem ae_memWkp_three_and_memLp_wkpNorm_interior_of_heat_timeH1
   have hs₀₁ : s₀ < s₁ := lt_of_lt_of_le hs₀a (hab.trans hbs₁.le)
   have hI : Icc s₀ s₁ ⊆ Icc (0 : ℝ) T := Icc_subset_Icc hs₀.le hs₁.le
   have htarget : Icc a b ⊆ Icc s₀ s₁ := Icc_subset_Icc hs₀a.le hbs₁.le
-  let μ := (timeMeasure T).restrict (Icc s₀ s₁)
-  let ν := μ.prod (volume.restrict Ω₁)
+  let μ : Measure ℝ := (timeMeasure T).restrict (Icc s₀ s₁)
+  let ν : Measure (ℝ × EuStd) := μ.prod (volume.restrict Ω₁)
   have hμ : μ = volume.restrict (Icc s₀ s₁) :=
     timeMeasure_restrict_Icc_eq_volume_restrict_Icc hI
   have hsub : Ω₁ ⊆ Ω := subset_closure.trans hΩ₁Ω
   have hν : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
-  have hD (k) : MemLp (Df k) 2 ν := (Lp.memLp (Df k)).mono_measure hν
-  let Df₁ := fun k => (hD k).toLp (Df k)
+  have hD (k : Fin (Module.finrank ℝ EuN)) : MemLp (Df k) 2 ν :=
+    (Lp.memLp (Df k)).mono_measure hν
+  let Df₁ : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν :=
+    fun k => (hD k).toLp (Df k)
   have hDf₁ (k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun z => Df₁ k (t, z)) (fun z => F (t, z)) Ω₁ := by
     have hcoe : Df₁ k =ᵐ[ν] Df k := (hD k).coeFn_toLp
+    have hsections : ∀ᵐ t ∂μ,
+        (fun z => Df₁ k (t, z)) =ᵐ[volume.restrict Ω₁] (fun z => Df k (t, z)) :=
+      Measure.ae_ae_of_ae_prod hcoe
     filter_upwards [ae_restrict_of_ae (s := Icc s₀ s₁) (hDf k),
-      Measure.ae_ae_of_ae_prod hcoe] with t ht he
+      hsections] with t ht he
     exact (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₁ hsub ht).congr_ae
       Filter.EventuallyEq.rfl (Filter.EventuallyEq.symm he)
   obtain ⟨H, _, _, B, _, _, hpacket⟩ :=
@@ -116,12 +123,23 @@ theorem ae_memWkp_three_and_memLp_wkpNorm_interior_of_heat_timeH1
       hCv0 hCvtop hvol α hΩ hΩc hΩs hΩ₁ hΩ₁Ω hs₀ hs₁ hs₀₁ u f w hwmass hwderiv
       hη hηs Df₁ hDf₁
   choose v w' ℓ β f' hrep hmass hderiv hweak hβ hpair hf hsource using hpacket
-  have h3 := ae_memWkp_three_and_memLp_wkpNorm_of_cutoff_gradient_timeH1
+  have h3 :
+      (∀ᵐ t ∂μ.restrict (Icc a b),
+        MemWkp 3 2
+          (fun z => H1ComplDirichletToLp q (u t)
+            ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) Ω₀) ∧
+      MemLp (fun t => (iteratedWeakSobolevNorm 3 2
+        (fun z => H1ComplDirichletToLp q (u t)
+          ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) Ω₀).toReal)
+        2 (μ.restrict (Icc a b)) :=
+    ae_memWkp_three_and_memLp_wkpNorm_of_cutoff_gradient_timeH1
     (G := G) hG hs₀₁.le (hI.trans hreg) hs₀a hbs₁ q α hΩ₁ hΩ₁c hΩ₁s
     hΩ₀ hΩ₀₁ hηone' hμ
     ((Lp.memLp u).mono_measure (Measure.restrict_le_self.trans Measure.restrict_le_self))
     v f' ℓ β w'
     (fun i => ae_restrict_of_ae (hrep i)) hmass hderiv hpair hsource
-  rwa [hμ, Measure.restrict_restrict_of_subset htarget] at h3
+  have hrestrict : μ.restrict (Icc a b) = volume.restrict (Icc a b) := by
+    rw [hμ, Measure.restrict_restrict_of_subset htarget]
+  exact hrestrict ▸ h3
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

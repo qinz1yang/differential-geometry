@@ -597,7 +597,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
                      (hstrict0 (phi a) (phi b) yy hy)) xx) < eps) := by
   classical
   have htail (gamma : Fin (pb.A r)) : ∀ᶠ k in atTop,
-      NormalTransAt (I := I)
+      NormalTransAt (I := I) (X := X.subseq L.φ)
         (NormalCoordMetricBounds.subseq (I := I) metricInput L.φ)
         x y U V Ua Va gamma k := by
     filter_upwards
@@ -628,8 +628,23 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
     existsTransTail (I := I) (X := X.subseq L.φ)
       (NormalCoordMetricBounds.subseq (I := I) metricInput L.φ)
       x y U V Ua Va hU hVopen hUa hVa hUanorm hVanorm htail
+  have hB (gamma : Fin (pb.A r)) : MapCInfConvergenceOnCompacts (U gamma)
+      (fun a => normalTransition (I := I) (X.obj (L.φ (phi a)))
+        (x gamma (phi a)) (y gamma (phi a))) (Jinf gamma) :=
+    (hspec gamma).2.2.2.2.1
+  have hA (gamma : Fin (pb.A r)) : MapCInfConvergenceOnCompacts (V gamma)
+      (fun b => normalTransition (I := I) (X.obj (L.φ (phi b)))
+        (y gamma (phi b)) (x gamma (phi b))) (Jbarinf gamma) :=
+    (hspec gamma).2.2.2.2.2.1
+  have hBcont (gamma : Fin (pb.A r)) : ContinuousOn (Jinf gamma) (U gamma) :=
+    (hspec gamma).2.2.1
+  have hAcont (gamma : Fin (pb.A r)) : ContinuousOn (Jbarinf gamma) (V gamma) :=
+    (hspec gamma).2.2.2.1
+  have hid (gamma : Fin (pb.A r)) : ∀ v : E, v ∈ U gamma →
+      Jinf gamma v ∈ V gamma → Jbarinf gamma (Jinf gamma v) = v :=
+    (hspec gamma).2.2.2.2.2.2.1
   refine ⟨phi, hphi, ?_⟩
-  exact uniform_center_average_convergence hd P L pb r n rho hrho join
+  exact uniform_center_average_convergence (I := I) (X := X) hd P L pb r n rho hrho join
     (fun a b => radSeq (phi a) (phi b))
     (fun gamma => x gamma n) U V
     (fun gamma a => normalTransition (I := I) (X.obj (L.φ (phi a))) (x gamma (phi a))
@@ -642,14 +657,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
     (fun a b => hrad (phi a) (phi b))
     (fun a b => hactive0 (phi a) (phi b))
     (fun a b => hstrict0 (phi a) (phi b))
-    hVopen
-    (fun gamma => by
-      simpa only [PointedRiemannianSeq.subseq] using (hspec gamma).2.2.2.2.1)
-    (fun gamma => by
-      simpa only [PointedRiemannianSeq.subseq] using (hspec gamma).2.2.2.2.2.1)
-    (fun gamma => (hspec gamma).2.2.1)
-    (fun gamma => (hspec gamma).2.2.2.1)
-    (fun gamma => (hspec gamma).2.2.2.2.2.2.1)
+    hVopen hB hA hBcont hAcont hid
     hKU V' hV'closed hV'sub
     (fun gamma v hv a => hKV0 gamma v hv (phi a))
 
