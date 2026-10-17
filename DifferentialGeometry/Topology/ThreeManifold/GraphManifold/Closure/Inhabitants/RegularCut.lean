@@ -75,10 +75,10 @@ def standardRegularCut :
   seam_disjoint := by
     intro c d hcd
     have h : c = d := by
-      apply Fin.ext
-      have hc : c.val < 1 := c.isLt
-      have hd : d.val < 1 := d.isLt
-      omega
+      refine Fin.ext ?_
+      have hc : c.val = 0 := Nat.lt_one_iff.mp c.isLt
+      have hd : d.val = 0 := Nat.lt_one_iff.mp d.isLt
+      rw [hc, hd]
     exact (hcd h).elim
   side c b := (standardRegularSystem.side c b).1
   lift := standardRegularLift

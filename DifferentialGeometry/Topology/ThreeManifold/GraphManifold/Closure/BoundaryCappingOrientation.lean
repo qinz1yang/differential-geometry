@@ -63,8 +63,9 @@ private theorem cappingCollarPullback_comp {C Q : CompactCarrier.{u}}
     apply (Orientation.map (Fin 3) R).injective
     rw [hder, DifferentialGeometry.orientation_map_trans, hOL]
     have hR0 := hOR p0
-    change Orientation.map (Fin 3) R (OR.orientation p0) = _ at hR0
-    rw [hder] at hR0
+    rw [show carrierSurgeryPatchTangentEquiv r
+        (hr.symm ▸ (show p0.val ∈ halfCollarSource from p0.property)) = L.trans A
+        from hder] at hR0
     apply hAo.trans
     calc
       Q.orientation.orientation (f (l p0.val)) = Q.orientation.orientation (r p0.val) := by
@@ -76,11 +77,16 @@ private theorem cappingCollarPullback_comp {C Q : CompactCarrier.{u}}
   have hL := hOL q
   have hR := hOR q
   rw [← hL, ← hR, hsame]
-  exact (Orientation.map (Fin 3)
-    (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp))).symm_apply_apply
-    (OR.orientation q) |>.trans
-      ((Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r
-        (hr.symm ▸ hp))).symm_apply_apply (OR.orientation q)).symm
+  rw [← Orientation.map_symm (ι := Fin 3)
+      (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)),
+    ← Orientation.map_symm (ι := Fin 3)
+      (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp))]
+  exact (Equiv.symm_apply_apply
+      (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)))
+      (OR.orientation q)).trans
+    (Equiv.symm_apply_apply
+      (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)))
+      (OR.orientation q)).symm
 
 private def cappingMatchedCollar {C : CompactCarrier.{u}}
     (l : PartialDiffeomorph halfCollarModel C.model
@@ -175,15 +181,25 @@ private theorem cappingReversing_iff {C : CompactCarrier.{u}}
   · intro h t
     obtain ⟨L, R, hL, hR, hO⟩ := h t
     have heL : L = carrierSurgeryPatchTangentEquiv l
-        (hl.symm ▸ zero_mem_halfCollarSource t) := LinearEquiv.ext hL
+        (hl.symm ▸ zero_mem_halfCollarSource t) :=
+      LinearEquiv.ext fun v => (hL v).trans
+        (carrierSurgeryPatchTangentEquiv_apply l
+          (hl.symm ▸ zero_mem_halfCollarSource t) v).symm
     have heR : R = carrierSurgeryPatchTangentEquiv r
-        (hr.symm ▸ zero_mem_halfCollarSource t) := LinearEquiv.ext hR
+        (hr.symm ▸ zero_mem_halfCollarSource t) :=
+      LinearEquiv.ext fun v => (hR v).trans
+        (carrierSurgeryPatchTangentEquiv_apply r
+          (hr.symm ▸ zero_mem_halfCollarSource t) v).symm
     rw [heL, heR] at hO
     exact hO
   · intro h t
     exact ⟨carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t),
       carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t),
-      fun v => rfl, fun v => rfl, h t⟩
+      fun v => carrierSurgeryPatchTangentEquiv_apply l
+        (hl.symm ▸ zero_mem_halfCollarSource t) v,
+      fun v => carrierSurgeryPatchTangentEquiv_apply r
+        (hr.symm ▸ zero_mem_halfCollarSource t) v,
+      h t⟩
 
 private theorem cappingCastCollar {C : CompactCarrier.{u}} {n m : ℕ}
     (hn : n = m) (E : BoundaryTori C n) (i : Fin m) :

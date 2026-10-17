@@ -17,13 +17,11 @@ local instance sphereSecondCountable_EdgeX135 : SecondCountableTopology SphereCa
   secondCountableTopology_sphereCarrier
 
 local instance carrierCharts_EdgeX135 :
-    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
-  change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
-  exact inferInstance
+    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
+  inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0})
 
-local instance carrierSmooth_EdgeX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
-  change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
-  exact inferInstance
+local instance carrierSmooth_EdgeX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
+  inferInstanceAs (IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0})
 
 def edgeCoreDefiner (p : SphereCarrier.{0}) : ℝ := cliffordHeight p - (-(3 / 4 : ℝ))
 
@@ -33,7 +31,7 @@ theorem edgeCoreDefiner_smooth : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ edgeCoreD
 theorem edgeCoreDefiner_regular (p : SphereCarrier.{0}) (hp : edgeCoreDefiner p = 0) :
     mfderiv (𝓡 3) 𝓘(ℝ, ℝ) edgeCoreDefiner p ≠ 0 := by
   have he : cliffordHeight p = -(3 / 4 : ℝ) := sub_eq_zero.mp hp
-  have hreg := radial_mvfderiv_regular p ⟨by rw [he]; norm_num, by rw [he]; norm_num⟩
+  have hreg := radial_mvfderiv_regular p ⟨by linarith [he], by linarith [he]⟩
   intro hzero
   have hz : mvfderiv (𝓡 3) edgeCoreDefiner p = 0 := by
     simp only [mvfderiv, hzero, ContinuousLinearMap.comp_zero]
@@ -63,7 +61,7 @@ instance radialEdgeSecondCountable : SecondCountableTopology radialEdgeSet := in
 def edgeToCarrier (p : radialEdgeSet) : carrier.Carrier :=
   ⟨p.val, by
     have hh : cliffordHeight p.val ≤ -(3 / 4 : ℝ) := sub_nonpos.mp p.property
-    exact hh.trans (by norm_num)⟩
+    exact hh.trans (by linarith)⟩
 
 theorem edgeToCarrier_smooth : ContMDiff (𝓡∂ 3) carrier.model ∞ edgeToCarrier :=
   (solidTorusAtlas.contMDiff_iff_subtype_val edgeToCarrier).mpr
@@ -105,7 +103,7 @@ def edgeDiscHalf (w : UnitDisc.{0}) : UnitDisc.{0} :=
     change ‖(1 / 2 : ℝ) • w.down.val‖ ^ 2 ≤ 1
     rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
     have hw : ‖w.down.val‖ ^ 2 ≤ 1 := w.down.property
-    nlinarith [hw]⟩
+    linarith [hw]⟩
 
 theorem edgeDiscHalf_smooth : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ edgeDiscHalf := by
   have hd : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞
@@ -124,24 +122,23 @@ theorem edgeHalfCarrier_height (q : UnitDisc.{0} × Circle) :
     (1 + height (edgeHalfCarrier q)) / 2 at hn
   rw [norm_smul, norm_smul, mul_pow, mul_pow, Real.norm_eq_abs,
     Real.norm_eq_abs, sq_abs, sq_abs, inv_pow, sqrt_two_sq] at hn
-  nlinarith [hn]
+  linarith [hn]
 
 def edgeProductMap (q : UnitDisc.{0} × Circle) : radialEdgeSet :=
   ⟨(edgeHalfCarrier q).val, by
     change height (edgeHalfCarrier q) - (-(3 / 4 : ℝ)) ≤ 0
     rw [edgeHalfCarrier_height]
     have hw : ‖q.1.down.val‖ ^ 2 ≤ 1 := q.1.down.property
-    nlinarith [hw]⟩
+    linarith [hw]⟩
 
 def edgeAsSolidTorus (p : radialEdgeSet) : solidTorusSet.{0} :=
   ⟨p.val, by
     have hh : cliffordHeight p.val ≤ -(3 / 4 : ℝ) :=
       sub_nonpos.mp (show cliffordHeight p.val - (-(3 / 4 : ℝ)) ≤ 0 from p.property)
-    exact hh.trans (by norm_num)⟩
+    exact hh.trans (by linarith)⟩
 
 def edgeDiscDouble (p : radialEdgeSet) : UnitDisc.{0} :=
   ULift.up ⟨(2 : ℝ) • (discOfSolidTorus (edgeAsSolidTorus p)).down.val, by
-    change ‖(2 : ℝ) • (discOfSolidTorus (edgeAsSolidTorus p)).down.val‖ ^ 2 ≤ 1
     change ‖(2 : ℝ) • ((√2 : ℝ) • sphereFirst p.val)‖ ^ 2 ≤ 1
     rw [norm_smul, norm_smul, mul_pow, mul_pow,
       Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, sqrt_two_sq]
@@ -149,7 +146,7 @@ def edgeDiscDouble (p : radialEdgeSet) : UnitDisc.{0} :=
     have hh : cliffordHeight p.val ≤ -(3 / 4 : ℝ) :=
       sub_nonpos.mp (show cliffordHeight p.val - (-(3 / 4 : ℝ)) ≤ 0 from p.property)
     change 2 ^ 2 * (2 * ‖sphereFirst p.val‖ ^ 2) ≤ 1
-    nlinarith [hn, hh]⟩
+    linarith [hn, hh]⟩
 
 def edgeProductInverse (p : radialEdgeSet) : UnitDisc.{0} × Circle :=
   (edgeDiscDouble p, (solidTorusDiscCircle (edgeAsSolidTorus p)).2)
@@ -167,8 +164,7 @@ theorem edgeProduct_left (q : UnitDisc.{0} × Circle) :
       q.1.down.val
     rw [hdisc]
     change (2 : ℝ) • ((1 / 2 : ℝ) • q.1.down.val) = q.1.down.val
-    rw [smul_smul]
-    norm_num
+    rw [smul_smul, mul_one_div_cancel (by positivity), one_smul]
   · change (solidTorusDiscCircle
       (solidTorusOfDiscCircle (edgeDiscHalf q.1, q.2))).2 = q.2
     exact hphase
@@ -179,8 +175,7 @@ theorem edgeProduct_right (p : radialEdgeSet) :
     apply ULift.ext
     apply Subtype.ext
     change (1 / 2 : ℝ) • ((2 : ℝ) • (discOfSolidTorus (edgeAsSolidTorus p)).down.val) = _
-    rw [smul_smul]
-    norm_num
+    rw [smul_smul, div_mul_cancel₀ 1 (by positivity), one_smul]
   apply Subtype.ext
   change (solidTorusOfDiscCircle
     (edgeDiscHalf (edgeDiscDouble p), (solidTorusDiscCircle (edgeAsSolidTorus p)).2)).val = p.val

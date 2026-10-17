@@ -49,7 +49,12 @@ theorem radialRimBase_norm (c : Circle) : ‖(radialRimBase c).val.val‖ ^ 2 = 
   have hh := radialCircleProjection_height (radialRimPoint c)
   change height (radialRimCarrier c) = 1 - 2 * ‖(radialRimBase c).val.val‖ ^ 2 at hh
   rw [radialRimCarrier_height] at hh
-  linarith
+  rw [eq_sub_iff_add_eq] at hh
+  rw [add_comm] at hh
+  rw [← sub_eq_add_neg] at hh
+  rw [sub_eq_iff_eq_add] at hh
+  rw [show (1 : ℝ) + 3 / 4 = 2 * (7 / 8) by norm_num] at hh
+  exact mul_left_cancel₀ (by norm_num : (2 : ℝ) ≠ 0) hh
 
 theorem radialRimBase_complex (c : Circle) :
     modelPlaneComplex (radialRimBase c).val.val = seamSecond (-(3 / 4 : ℝ)) • (c : ℂ) := by
@@ -70,7 +75,7 @@ theorem radial_projection_rim_iff {p : radialCircleDomain} {c : Circle} :
   · intro hp
     have hh := radialCircleProjection_height p
     rw [hp, radialRimBase_norm] at hh
-    have ht : height p.val = -(3 / 4 : ℝ) := by linarith
+    have ht : height p.val = -(3 / 4 : ℝ) := hh.trans (by norm_num)
     refine ⟨ht, ?_⟩
     change unitOf (sphereSecond p.val.val) = c
     have hz := radialCircleProjection_complex p

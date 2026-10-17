@@ -43,10 +43,26 @@ instance slimCompact : CompactSpace slimSet :=
 
 instance slimSecondCountable : SecondCountableTopology slimSet := inferInstance
 
+/- Private arithmetic helpers for the proofs below.  Each one collects the
+elementary real-arithmetic fact that the surrounding estimations need, so that
+the individual proofs only have to apply it. -/
+
+private theorem slimSet_height_bounds (p : slimSet) :
+    -(1 / 2 : ℝ) ≤ cliffordHeight p.val ∧ cliffordHeight p.val ≤ -(1 / 4 : ℝ) :=
+  (bandDefiner_nonpos_iff (by norm_num)).mp p.property
+
+private theorem slimParameter_bounds {v : ℝ} (h0 : 0 ≤ v) (h1 : v ≤ 1) :
+    -(1 / 2 : ℝ) ≤ -(1 / 4 : ℝ) - v / 4 ∧ -(1 / 4 : ℝ) - v / 4 ≤ -(1 / 4 : ℝ) := by
+  constructor <;> linarith
+
+private theorem slimProductInverse_bounds {h : ℝ} (h1 : -(1 / 2 : ℝ) ≤ h)
+    (h2 : h ≤ -(1 / 4 : ℝ)) :
+    0 ≤ -1 - 4 * h ∧ -1 - 4 * h ≤ 1 := by
+  constructor <;> linarith
+
 def slimToCarrier (p : slimSet) : carrier.Carrier :=
   ⟨p.val, by
-    have hb := (bandDefiner_nonpos_iff (by norm_num)).mp p.property
-    exact le_trans hb.2 (by norm_num)⟩
+    exact le_trans (slimSet_height_bounds p).2 (by norm_num)⟩
 
 theorem slimToCarrier_smooth : ContMDiff (𝓡∂ 3) carrier.model ∞ slimToCarrier :=
   (solidTorusAtlas.contMDiff_iff_subtype_val slimToCarrier).mpr slimAtlas.contMDiff_subtype_val
@@ -86,30 +102,33 @@ def slimParameter (q : Torus × Icc (0 : ℝ) 1) : Torus × ℝ :=
 theorem slimParameter_source (q : Torus × Icc (0 : ℝ) 1) :
     slimParameter q ∈ cliffordSeam.{0}.source := by
   change -1 < -(1 / 4 : ℝ) - q.2.val / 4 ∧ -(1 / 4 : ℝ) - q.2.val / 4 < 1
-  constructor <;> linarith [q.2.property.1, q.2.property.2]
+  obtain ⟨hlo, hhi⟩ := slimParameter_bounds q.2.property.1 q.2.property.2
+  exact ⟨lt_of_lt_of_le (by norm_num : (-1 : ℝ) < -(1 / 2 : ℝ)) hlo,
+    lt_of_le_of_lt hhi (by norm_num : (-(1 / 4) : ℝ) < 1)⟩
 
 theorem slimParameter_height (q : Torus × Icc (0 : ℝ) 1) :
     cliffordHeight (cliffordSeam.{0} (slimParameter q)) = -(1 / 4 : ℝ) - q.2.val / 4 := by
   rw [cliffordSeam_apply, cliffordHeight_cliffordSeamMap]
-  exact seamClamp_of_mem (by dsimp [slimParameter]; linarith [q.2.property.2])
-    (by dsimp [slimParameter]; linarith [q.2.property.1])
+  obtain ⟨hlo, hhi⟩ := slimParameter_bounds q.2.property.1 q.2.property.2
+  exact seamClamp_of_mem (le_trans (by norm_num : (-1 : ℝ) ≤ -(1 / 2 : ℝ)) hlo)
+    (le_trans hhi (by norm_num : (-(1 / 4) : ℝ) ≤ 1))
 
 def slimProductMap (q : Torus × Icc (0 : ℝ) 1) : slimSet :=
   ⟨cliffordSeam.{0} (slimParameter q), by
     apply (bandDefiner_nonpos_iff (by norm_num)).mpr
     rw [slimParameter_height]
-    constructor <;> linarith [q.2.property.1, q.2.property.2]⟩
+    exact slimParameter_bounds q.2.property.1 q.2.property.2⟩
 
 def slimProductInverse (p : slimSet) : Torus × Icc (0 : ℝ) 1 :=
   ((cliffordSeamInv p.val).1, ⟨-1 - 4 * cliffordHeight p.val, by
-    have hb := (bandDefiner_nonpos_iff (by norm_num)).mp p.property
-    constructor <;> linarith [hb.1, hb.2]⟩)
+    obtain ⟨hb1, hb2⟩ := slimSet_height_bounds p
+    exact slimProductInverse_bounds hb1 hb2⟩)
 
 theorem slim_first_nonzero (p : slimSet) : sphereFirst p.val ≠ 0 := by
   intro hzero
   have hn := norm_sphereFirst_sq_eq p.val
   rw [hzero, norm_zero, zero_pow (by decide)] at hn
-  have hb := (bandDefiner_nonpos_iff (by norm_num)).mp p.property
+  have hb := slimSet_height_bounds p
   linarith [hb.1]
 
 theorem slim_second_nonzero (p : slimSet) : sphereSecond p.val ≠ 0 :=

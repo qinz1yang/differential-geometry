@@ -55,7 +55,6 @@ theorem radialEdgeProjection_onto (p : radialEdgeSet) :
   obtain ⟨w, hw⟩ := hd ((0 : TangentSpace (𝓡∂ 2) (edgeProductInverse p).1), v)
   refine ⟨w, ?_⟩
   rw [hchain]
-  change (mfderiv (𝓡∂ 3) ((𝓡∂ 2).prod (𝓡 1)) edgeProductInverse p w).2 = v
   change mfderiv (𝓡∂ 3) ((𝓡∂ 2).prod (𝓡 1)) edgeProductInverse p w = (0, v) at hw
   exact congrArg Prod.snd hw
 
@@ -71,17 +70,19 @@ theorem radialEdgeFibre_embedding :
   have he := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
     (𝓡∂ 2) (𝓡∂ 3) (closedSolidTorusMeridianDisk 1)
     (closedSolidTorusMeridianDisk_isSmoothEmbedding 1) radialEdgeFromClosed
-  convert he using 1
-  funext x
-  change edgeProductMap (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1) =
-    edgeProductMap (solidTorusDiscCircle
-      (solidTorusDiscCircle.symm (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1)))
-  rw [solidTorusDiscCircle.apply_symm_apply]
+  have hfun : radialEdgeFibre =
+      radialEdgeFromClosed ∘ closedSolidTorusMeridianDisk 1 := by
+    funext x
+    change edgeProductMap (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1) =
+      edgeProductMap (solidTorusDiscCircle
+        (solidTorusDiscCircle.symm (GC.Seifert.unitDiscClosedCell.{0}.symm x, 1)))
+    rw [solidTorusDiscCircle.apply_symm_apply]
+  rw [← hfun] at he
+  exact he
 
 theorem radialEdgeProjection_product (q : UnitDisc.{0} × Circle) :
-    radialEdgeProjection (edgeProductMap q) = q.2 := by
-  have hphase := congrArg (fun z : UnitDisc.{0} × Circle => z.2) (edgeProduct_left q)
-  exact hphase
+    radialEdgeProjection (edgeProductMap q) = q.2 :=
+  congrArg (fun z : UnitDisc.{0} × Circle => z.2) (edgeProduct_left q)
 
 theorem radialEdgeFibre_range : range radialEdgeFibre = radialEdgeProjection ⁻¹' {1} := by
   ext p
@@ -151,14 +152,8 @@ theorem radialEdgeRotation_derivative (p : radialEdgeSet) :
   have hrotation := DifferentialGeometry.Manifold.BoundaryTangentFlow.mfderiv_coe_rotation
     (edgeProductInverse p).2
   rw [hzero, zero_apply] at hrotation
-  have hcz : (mfderiv (𝓡 1) 𝓘(ℝ, ℂ) (fun w : Circle => (w : ℂ))
-      (edgeProductInverse p).2) 0 = 0 := map_zero _
-  have hz : ((edgeProductInverse p).2 : ℂ) ≠ 0 := by
-    intro hz
-    have hn := Circle.norm_coe (edgeProductInverse p).2
-    rw [hz, norm_zero] at hn
-    exact zero_ne_one hn
-  exact (mul_ne_zero Complex.I_ne_zero hz) (hrotation.symm.trans hcz)
+  exact (mul_ne_zero Complex.I_ne_zero (Circle.coe_ne_zero _))
+    (hrotation.symm.trans (map_zero _))
 
 def radialEdgeCircle : Assembly.EdgeCirclePiece carrier where
   piece := radialEdgePiece

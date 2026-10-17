@@ -44,14 +44,14 @@ theorem loopHandleProfile_positive_bounds {s t : ℝ} (hp : 0 < loopHandleProfil
   have hs : s < 1 := by
     by_contra hn
     have hc := handlePositiveCoefficient_bounds s t
-    have hf : 17-16*s ≤ 1 := by linarith
+    have hf : 17-16*s ≤ 1 := by linarith only [hn]
     have hm : handlePositiveCoefficient s t * (17-16*s) ≤ 1 := by
       by_cases hh : 0 ≤ 17-16*s
       · exact (mul_le_mul_of_nonneg_right hc.2 hh).trans (by simpa only [one_mul] using hf)
       · have hnon := mul_nonpos_of_nonneg_of_nonpos hc.1 (le_of_not_ge hh)
-        linarith
+        linarith only [hnon]
     change 0 < -1+handlePositiveCoefficient s t * (17-16*s) at hp
-    linarith
+    linarith only [hm, hp]
   refine ⟨hs,?_,?_⟩
   · by_contra hn
     have he := loopHandleProfile_outer (s := s) (Or.inr (Or.inl (le_of_not_gt hn)))
@@ -92,7 +92,7 @@ private theorem ballPositive_source : {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ 
   intro x hx
   change ‖x‖ < 1 at hx
   rw [loopActualBallChart_source,mem_ball_zero_iff]
-  linarith
+  exact lt_trans hx (by norm_num)
 
 theorem loopBallPositive_open : IsOpen loopBallPositive :=
   loopActualBallChart.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -115,12 +115,15 @@ private theorem handlePositive_source : {y : ModelSpace | 0 < loopHandleProfile 
   intro y hy
   have hb := loopHandleProfile_positive_bounds hy
   rw [loopActualHandleChart_source]
-  refine ⟨?_,?_,?_⟩ <;> linarith [hb.1,hb.2.1,hb.2.2]
+  exact ⟨lt_trans hb.1 (by norm_num), lt_trans (by norm_num) hb.2.1,
+    lt_trans hb.2.2 (by norm_num)⟩
 
 theorem loopHandlePositive_open : IsOpen loopHandlePositive := by
-  have hc : Continuous (fun y : ModelSpace => loopHandleProfile ‖y.1‖ y.2) :=
+  have hc0 : Continuous (Function.comp (fun p : ℝ × ℝ => loopHandleProfile p.1 p.2)
+      fun y : ModelSpace => (‖y.1‖, y.2)) :=
     loopHandleProfile_smooth.continuous.comp
       ((continuous_norm.comp continuous_fst).prodMk continuous_snd)
+  have hc : Continuous (fun y : ModelSpace => loopHandleProfile ‖y.1‖ y.2) := hc0
   exact loopActualHandleChart.toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_lt continuous_const hc) handlePositive_source
 
@@ -146,7 +149,7 @@ theorem loopHandlePositive_solid : loopHandlePositive ⊆ solidTorusSet.{0} := b
           ring
       have ht : -3/16 < q.2 ∧ q.2 < 0 := by
         dsimp only [q]
-        constructor <;> linarith [hb.2.2]
+        exact ⟨by linarith only [hb.2.2], by linarith only [hu]⟩
       rw [← heq]
       exact loopCapGhost_ballRange true (show ‖q.1‖ ≤ 1 from hb.1.le) ht
     · right
@@ -165,8 +168,11 @@ theorem loopBallDefining_positive_height {z : loopCircleBase} (hp : 0 < loopBall
   have ht := loopBallDefining_positive hp
   have hm : loopCircleSection z ∈ loopBallPositive :=
     ⟨loopActualBallChart.symm (loopCircleSection z),ht.2,loopActualBallChart.right_inv ht.1⟩
+  have hmem : loopCircleSection z ∈ interior loopBallPositive := by
+    rw [loopBallPositive_open.interior_eq]
+    exact hm
   have hi : loopCircleSection z ∈ interior solidTorusSet.{0} :=
-    (loopBallPositive_open.subset_interior_iff.mpr loopBallPositive_solid) hm
+    interior_mono loopBallPositive_solid hmem
   exact loopSolidTorus_interior_height hi
 
 theorem loopHandleDefining_positive_height {z : loopCircleBase} (hp : 0 < loopHandleDefining z) :
@@ -177,8 +183,11 @@ theorem loopHandleDefining_positive_height {z : loopCircleBase} (hp : 0 < loopHa
     rwa [loopHandleDefining_target ht.1] at hp
   have hm : loopCircleSection z ∈ loopHandlePositive :=
     ⟨loopActualHandleChart.symm (loopCircleSection z),hp',loopActualHandleChart.right_inv ht.1⟩
+  have hmem : loopCircleSection z ∈ interior loopHandlePositive := by
+    rw [loopHandlePositive_open.interior_eq]
+    exact hm
   have hi : loopCircleSection z ∈ interior solidTorusSet.{0} :=
-    (loopHandlePositive_open.subset_interior_iff.mpr loopHandlePositive_solid) hm
+    interior_mono loopHandlePositive_solid hmem
   exact loopSolidTorus_interior_height hi
 
 end GC.GraphManifold.Assembly

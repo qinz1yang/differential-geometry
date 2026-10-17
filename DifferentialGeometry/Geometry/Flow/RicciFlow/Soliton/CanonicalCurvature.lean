@@ -50,25 +50,30 @@ theorem canonicalMetric_metricRm04StdAt_sign
         (mfderiv I I
           (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
             (canonicalFlowParameter sigma t) : M → M) x v)) := by
+  have hvec : (fun i : Fin 4 =>
+        mfderiv I I
+          (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
+            (canonicalFlowParameter sigma t) : M → M) x (vec4 v w w v i)) =
+      vec4
+        (mfderiv I I
+          (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
+            (canonicalFlowParameter sigma t) : M → M) x v)
+        (mfderiv I I
+          (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
+            (canonicalFlowParameter sigma t) : M → M) x w)
+        (mfderiv I I
+          (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
+            (canonicalFlowParameter sigma t) : M → M) x w)
+        (mfderiv I I
+          (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
+            (canonicalFlowParameter sigma t) : M → M) x v) := by
+    funext i
+    fin_cases i <;> rfl
   have hRm := canonicalMetric_metricRm04 g f sigma hcomplete hsol ht x (vec4 v w w v)
-  change metricRm04StandardAt (I := I)
-      (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x v w w v =
-    (1 - sigma * t) * metricRm04StandardAt (I := I) g
-      (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-        (canonicalFlowParameter sigma t) x)
-      (mfderiv I I
-        (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-          (canonicalFlowParameter sigma t) : M → M) x v)
-      (mfderiv I I
-        (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-          (canonicalFlowParameter sigma t) : M → M) x w)
-      (mfderiv I I
-        (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-          (canonicalFlowParameter sigma t) : M → M) x w)
-      (mfderiv I I
-        (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-          (canonicalFlowParameter sigma t) : M → M) x v) at hRm
-  rw [hRm, sign_mul, sign_pos (mem_canonicalTimeDomain_iff.mp ht), one_mul]
+  rw [hvec] at hRm
+  simp only [metricRm04_apply] at hRm
+  simp only [metricRm04StandardAt_apply]
+  rw [hRm, smul_eq_mul, sign_mul, sign_pos (mem_canonicalTimeDomain_iff.mp ht), one_mul]
 
 theorem canonicalMetric_sectionalNonnegative_iff
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -117,12 +122,15 @@ theorem canonicalMetric_ricciTensor_pos_iff
   let Φ := canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
     (canonicalFlowParameter sigma t)
   let e := Φ.mfderivToContinuousLinearEquiv (by decide) x
+  let g' := canonicalMetric (I := I) g f sigma hcomplete hsol ht
   have hRic (v w : TangentSpace I x) :
-      ricciTensor (I := I) (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x v w =
+      ricciTensor (I := I) g' x v w =
         ricciTensor (I := I) g (Φ x) (e v) (e w) := by
     have h := canonicalMetric_ricciTensor g f sigma hcomplete hsol ht x v w
     rw [← canonicalFlowDiffeomorph_apply] at h
     exact h
+  change (∀ v : TangentSpace I x, v ≠ 0 → 0 < ricciTensor (I := I) g' x v v) ↔
+    ∀ v : TangentSpace I (Φ x), v ≠ 0 → 0 < ricciTensor (I := I) g (Φ x) v v
   constructor
   · intro h v hv
     obtain ⟨w, rfl⟩ := e.surjective v
@@ -148,20 +156,19 @@ theorem canonicalMetric_ricciTensor_ker_map
   let Φ := canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
     (canonicalFlowParameter sigma t)
   let e := Φ.mfderivToContinuousLinearEquiv (by decide) x
+  let g' := canonicalMetric (I := I) g f sigma hcomplete hsol ht
   have hRic (v w : TangentSpace I x) :
-      ricciTensor (I := I) (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x v w =
+      ricciTensor (I := I) g' x v w =
         ricciTensor (I := I) g (Φ x) (e v) (e w) := by
     have h := canonicalMetric_ricciTensor g f sigma hcomplete hsol ht x v w
     rw [← canonicalFlowDiffeomorph_apply] at h
     exact h
-  change (ricciTensor (I := I)
-      (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x).ker.map
+  change (ricciTensor (I := I) g' x).ker.map
     e.toLinearEquiv.toLinearMap = (ricciTensor (I := I) g (Φ x)).ker
   ext v
   constructor
   · rintro ⟨w, hw, rfl⟩
-    change ricciTensor (I := I)
-      (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x w = 0 at hw
+    change ricciTensor (I := I) g' x w = 0 at hw
     change ricciTensor (I := I) g (Φ x) (e w) = 0
     ext z
     obtain ⟨y, rfl⟩ := e.surjective z
@@ -170,8 +177,7 @@ theorem canonicalMetric_ricciTensor_ker_map
   · intro hv
     refine ⟨e.symm v, ?_, e.apply_symm_apply v⟩
     change ricciTensor (I := I) g (Φ x) v = 0 at hv
-    change ricciTensor (I := I)
-      (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x (e.symm v) = 0
+    change ricciTensor (I := I) g' x (e.symm v) = 0
     ext y
     rw [hRic, e.apply_symm_apply, hv]
     rfl
@@ -203,12 +209,13 @@ theorem canonicalMetric_ricciTensor_pos_everywhere_iff
       ∀ x : M, ∀ v : TangentSpace I x, v ≠ 0 → 0 < ricciTensor (I := I) g x v v := by
   let Φ := canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
     (canonicalFlowParameter sigma t)
+  have hiff (x : M) := canonicalMetric_ricciTensor_pos_iff g f sigma hcomplete hsol ht x
   constructor
   · intro h x
     obtain ⟨y, rfl⟩ := Φ.surjective x
-    exact (canonicalMetric_ricciTensor_pos_iff g f sigma hcomplete hsol ht y).mp (h y)
+    exact (hiff y).mp (h y)
   · intro h x
-    exact (canonicalMetric_ricciTensor_pos_iff g f sigma hcomplete hsol ht x).mpr (h (Φ x))
+    exact (hiff x).mpr (h (Φ x))
 
 theorem canonicalMetric_sectionalCurvature
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)

@@ -115,16 +115,36 @@ theorem radialCircleRegion_range : radialCircleRegion.region =
     change height q.val = 1 - 2 * radialBaseNorm (radialCircleProjection q) at he
     change (3 / 4 : ℝ) ≤ radialBaseNorm (radialCircleProjection q) at hl
     change radialBaseNorm (radialCircleProjection q) ≤ (7 / 8 : ℝ) at hh
-    exact ⟨by linarith, by linarith⟩
+    refine ⟨?_, ?_⟩
+    · calc -(3 / 4 : ℝ) = 1 - 2 * (7 / 8 : ℝ) := by norm_num
+        _ ≤ 1 - 2 * radialBaseNorm (radialCircleProjection q) :=
+          sub_le_sub_left (mul_le_mul_of_nonneg_left hh zero_le_two) 1
+        _ = height q.val := he.symm
+    · calc height q.val = 1 - 2 * radialBaseNorm (radialCircleProjection q) := he
+        _ ≤ 1 - 2 * (3 / 4 : ℝ) :=
+          sub_le_sub_left (mul_le_mul_of_nonneg_left hl zero_le_two) 1
+        _ = -(1 / 2 : ℝ) := by norm_num
   · rintro ⟨hl, hh⟩
-    have hi : -1 < height p ∧ height p < 0 := ⟨by linarith, by linarith⟩
+    have hi : -1 < height p ∧ height p < 0 :=
+      ⟨lt_of_lt_of_le (by norm_num : (-1 : ℝ) < -(3 / 4)) hl,
+        lt_of_le_of_lt hh (by norm_num : (-(1 / 2) : ℝ) < 0)⟩
     let q : radialCircleDomain := ⟨p, hi⟩
     refine ⟨q, ?_, rfl⟩
     have he := radialCircleProjection_height q
     change height p = 1 - 2 * radialBaseNorm (radialCircleProjection q) at he
     change (3 / 4 : ℝ) ≤ radialBaseNorm (radialCircleProjection q) ∧
       radialBaseNorm (radialCircleProjection q) ≤ (7 / 8 : ℝ)
-    exact ⟨by linarith, by linarith⟩
+    have hge : (2 : ℝ) * (3 / 4 : ℝ) ≤ (2 : ℝ) * radialBaseNorm (radialCircleProjection q) := by
+      calc (2 : ℝ) * (3 / 4 : ℝ) = 1 - (-(1 / 2) : ℝ) := by norm_num
+        _ ≤ 1 - height p := sub_le_sub_left hh 1
+        _ = (2 : ℝ) * radialBaseNorm (radialCircleProjection q) := by rw [he]; ring
+    have hle : (2 : ℝ) * radialBaseNorm (radialCircleProjection q) ≤ (2 : ℝ) * (7 / 8 : ℝ) := by
+      calc (2 : ℝ) * radialBaseNorm (radialCircleProjection q) = 1 - height p := by rw [he]; ring
+        _ ≤ 1 - (-(3 / 4) : ℝ) := sub_le_sub_left hl 1
+        _ = (2 : ℝ) * (7 / 8 : ℝ) := by norm_num
+    refine ⟨?_, ?_⟩
+    · exact (mul_le_mul_iff_of_pos_left (by norm_num : (0 : ℝ) < 2)).mp hge
+    · exact (mul_le_mul_iff_of_pos_left (by norm_num : (0 : ℝ) < 2)).mp hle
 
 theorem radialCircleRegion_rounded : radialCircleRegion.rounded = radialCircleRegion.region := by
   change Subtype.val '' (radialCircleProjection ⁻¹' {b | radialCircleRounding b ≤ 0}) =

@@ -42,8 +42,17 @@ private abbrev S3 := Metric.sphere (0 : E4) 1
 
 private def sphereBallsPole : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
+section sphereBallsScaleSection
+
+private theorem sphereBallsScaleContinuousSMul : ContinuousSMul ℝ E3 :=
+  IsBoundedSMul.continuousSMul
+
+attribute [local instance] sphereBallsScaleContinuousSMul
+
 private def sphereBallsScale : E3 ≃L[ℝ] E3 :=
   (LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv
+
+end sphereBallsScaleSection
 
 private def sphereBallsMap (x : ClosedCell 3) : S3 :=
   (stereographic' 3 sphereBallsPole).symm (sphereBallsScale x.val)
@@ -160,8 +169,11 @@ private theorem sphereBallsMap_hemisphere :
     change (((stereographic' 3 sphereBallsPole).symm x).val : E4) 0 ≤ 0
     rw [sphereBallsStereo_height]
     have hn : ‖x‖ ≤ 2 := mem_closedBall_zero_iff.mp hx
-    exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (by positivity))
-      (by nlinarith [norm_nonneg x])
+    have hnum : ‖x‖ ^ 2 - 4 ≤ 0 := by
+      have h := (sq_le_sq₀ (norm_nonneg x) (by norm_num : (0 : ℝ) ≤ 2)).mpr hn
+      norm_num at h
+      linarith
+    exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (by positivity)) hnum
   · intro hy
     have hne : y ≠ sphereBallsPole := by
       intro he
@@ -175,9 +187,14 @@ private theorem sphereBallsMap_hemisphere :
     change (y.val : E4) 0 ≤ 0 at hy
     rw [← hx, sphereBallsStereo_height] at hy
     have hi : 0 < (‖x‖ ^ 2 + 4)⁻¹ := inv_pos.mpr (by positivity)
-    have hs : ‖x‖ ^ 2 - 4 ≤ 0 := by nlinarith
+    have hs : ‖x‖ ^ 2 - 4 ≤ 0 := le_of_not_gt fun hpos => by
+      have := mul_pos hi hpos
+      linarith
     rw [mem_closedBall_zero_iff]
-    nlinarith [norm_nonneg x]
+    have h4 : ‖x‖ ^ 2 ≤ 2 ^ 2 := by
+      norm_num
+      linarith
+    exact (sq_le_sq₀ (norm_nonneg x) (by norm_num : (0 : ℝ) ≤ 2)).mp h4
 
 theorem standardS3HemispherePiece_range (b : Bool) :
     range (standardS3HemispherePiece.{u} b).map =
@@ -237,7 +254,22 @@ private theorem sphereBallsMap_height_zero {x : ClosedCell 3} :
   rw [hn, mul_eq_zero]
   have hi : ((2 * ‖x.val‖) ^ 2 + 4)⁻¹ ≠ 0 := inv_ne_zero (by positivity)
   simp only [hi, false_or]
-  constructor <;> intro h <;> nlinarith [norm_nonneg x.val]
+  have hsq : (2 * ‖x.val‖) ^ 2 - 4 = 0 ↔ ‖x.val‖ = 1 := by
+    have hn : (0 : ℝ) ≤ 2 * ‖x.val‖ := by linarith [norm_nonneg x.val]
+    constructor
+    · intro h
+      have h2 : (2 * ‖x.val‖) ^ 2 = 2 ^ 2 := by
+        rw [sub_eq_zero] at h
+        rw [h, show (4 : ℝ) = 2 ^ 2 by norm_num]
+      have hle : 2 * ‖x.val‖ ≤ 2 :=
+        (sq_le_sq₀ hn (by norm_num : (0 : ℝ) ≤ 2)).mp (by rw [h2])
+      have hge : 2 ≤ 2 * ‖x.val‖ :=
+        (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 2) hn).mp (by rw [h2])
+      linarith
+    · intro h
+      rw [h]
+      norm_num
+  exact hsq
 
 private theorem sphereBallsPiece_height_zero {b : Bool}
     {x : (standardS3HemispherePiece.{u} b).Piece} :
@@ -448,6 +480,11 @@ theorem standardS3EquatorSeam_pos (z : ClosureSphere.{u}) (s : ℝ) (hs : 0 ≤ 
       norm_eq_of_mem_sphere, mul_one]
   rw [hn]
   have he : 1 ≤ Real.exp s := Real.one_le_exp_iff.mpr hs
-  exact mul_nonneg (by positivity) (by nlinarith)
+  have h2 : 0 ≤ (2 * Real.exp s) ^ 2 - 4 := by
+    have hnn : (0 : ℝ) ≤ 2 * Real.exp s := by linarith
+    have h := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 2) hnn).mpr (by linarith)
+    norm_num at h
+    linarith
+  exact mul_nonneg (by positivity) h2
 
 end GC.GraphManifold.Assembly

@@ -29,9 +29,16 @@ theorem loopActualHandleChart_handle (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
   rw [loopActualHandleChart, modelHandleChart_apply]
   rfl
 
+private theorem handleScale_pos : (0 : ℝ) < 1 / 16 := by norm_num
+
+private theorem handleScale_le : (1 / 16 : ℝ) ≤ 1 / 8 := by norm_num
+
+private theorem planeOfCircle_norm (θ : Circle) : ‖planeOfCircle θ‖ = 1 := by
+  simp [planeOfCircle]
+
 private theorem handleRim_neck_domain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     neckRim (1 / 16) (θ, v) ∈ neckDomain (1 / 16) := by
-  have hθ : ‖planeOfCircle θ‖ = 1 := by simp [planeOfCircle]
+  have hθ := planeOfCircle_norm θ
   have hx := abs_lt.mp hv.1
   have hy := abs_lt.mp hv.2
   have hp : 0 < 1 + (1 / 16 : ℝ) * v.1 := by linarith [hx.1]
@@ -43,13 +50,18 @@ private theorem handleRim_neck_domain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈
     rw [abs_lt]
     constructor <;> linarith [hy.1, hy.2]
 
+private theorem handleRim_neckFlip_mem (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
+    neckFlip b (neckRim (1 / 16) (θ, v)) ∈ loopActualHandleChart.source := by
+  rw [loopActualHandleChart_source]
+  exact neckFlip_mapsTo handleScale_pos handleScale_le b (handleRim_neck_domain θ hv)
+
 private theorem handleRim_point (b : Bool) (θ : Circle) (v : ℝ × ℝ) :
     loopActualHandleChart (neckFlip b (neckRim (1 / 16) (θ, v))) =
       standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v) := by
   rw [loopActualHandleChart, modelHandleChart_apply]
   change zoneSphere.{0} 1 (1 / 16) (modelBase (0 : Fin 1))
     (neckFlip b (neckRim (1 / 16) (θ, v))) =
-    modelNeck (ε := (1/16 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
+    modelNeck (ε := (1/16 : ℝ)) Nat.one_pos handleScale_pos handleScale_le
       (0 : Fin 1) b (neckRim (1 / 16) (θ, v))
   rw [modelNeck_apply]
 
@@ -57,24 +69,20 @@ theorem loopActualHandleChart_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv 
     standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)
       ∈ loopActualHandleChart.target := by
   rw [← handleRim_point b θ v]
-  apply loopActualHandleChart.map_source
-  rw [loopActualHandleChart_source]
-  exact neckFlip_mapsTo (by norm_num) (by norm_num) b (handleRim_neck_domain θ hv)
+  exact loopActualHandleChart.map_source (handleRim_neckFlip_mem b θ hv)
 
 theorem loopActualHandleChart_inverse_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) : loopActualHandleChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)) =
       neckFlip b (neckRim (1 / 16) (θ, v)) := by
   rw [← handleRim_point b θ v]
-  apply loopActualHandleChart.left_inv
-  rw [loopActualHandleChart_source]
-  exact neckFlip_mapsTo (by norm_num) (by norm_num) b (handleRim_neck_domain θ hv)
+  exact loopActualHandleChart.left_inv (handleRim_neckFlip_mem b θ hv)
 
 theorem loopActualHandleChart_inverse_rim_norm (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) : ‖(loopActualHandleChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v))).1‖ = 1 + (1 / 16) * v.1 := by
   rw [loopActualHandleChart_inverse_rim b θ hv]
-  have hθ : ‖planeOfCircle θ‖ = 1 := by simp [planeOfCircle]
+  have hθ := planeOfCircle_norm θ
   have hp : 0 < 1+(1/16 : ℝ)*v.1 := by linarith [(abs_lt.mp hv.1).1]
   cases b <;> simp only [neckFlip_false, neckFlip_true, neckRim, norm_smul, hθ, mul_one,
     Real.norm_of_nonneg hp.le]

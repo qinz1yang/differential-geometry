@@ -37,8 +37,9 @@ theorem loopCircleSection_rim (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) 
     loopCircleSection (loopBaseCorner b v) =
       standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1, v) := by
   have he := loopRimOrbit_inverse b 1 v hv
-  rw [← loopCornerChart_apply, ← loopBaseCorner_val b v hv] at he
-  exact (congrArg loopCircleCoordinates he).symm.trans
+  have hb : (loopBaseCorner b v).val = loopRimOrbitBase b v :=
+    (loopBaseCorner_val b v hv).trans (loopCornerChart_apply b v)
+  exact (congrArg loopCircleCoordinates (he.trans (congrArg (fun w => (w, 1)) hb.symm))).symm.trans
     (loopCircleCoordinates.right_inv (loopRegionRim_domain b 1 v hv))
 
 end GC.GraphManifold.Assembly

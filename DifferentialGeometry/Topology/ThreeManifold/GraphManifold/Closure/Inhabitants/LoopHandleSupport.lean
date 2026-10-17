@@ -17,15 +17,15 @@ private theorem handleSupport_source :
       loopActualHandleChart.source := by
   rw [loopActualHandleChart_source]
   rintro ⟨w, t⟩ h
-  have hw := mem_closedBall_zero_iff.mp h.1
-  have ht := h.2
-  refine ⟨?_, ?_, ?_⟩ <;> linarith [ht.1, ht.2]
+  have hw : ‖w‖ ≤ 5 / 4 := mem_closedBall_zero_iff.mp h.1
+  exact ⟨lt_of_le_of_lt hw (by norm_num), lt_of_lt_of_le (by norm_num) h.2.1,
+    lt_of_le_of_lt h.2.2 (by norm_num)⟩
 
 def loopHandleSupport : Set SphereCarrier.{0} := loopActualHandleChart ''
   (closedBall (0 : ModelPlane) (5 / 4) ×ˢ Set.Icc (-3 / 16 : ℝ) (19 / 16))
 
 theorem loopHandleSupport_compact : IsCompact loopHandleSupport :=
-  ((isCompact_closedBall _ _).prod isCompact_Icc).image_of_continuousOn
+  ((isCompact_closedBall (0 : ModelPlane) (5 / 4)).prod isCompact_Icc).image_of_continuousOn
     (loopActualHandleChart.contMDiffOn_toFun.continuousOn.mono handleSupport_source)
 
 theorem loopHandleSupport_closed : IsClosed loopHandleSupport := loopHandleSupport_compact.isClosed

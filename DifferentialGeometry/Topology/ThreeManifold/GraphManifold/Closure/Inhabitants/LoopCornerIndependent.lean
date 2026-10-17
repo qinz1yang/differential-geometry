@@ -38,8 +38,8 @@ theorem loopHandleBall_independent (z : loopCircleBase)
   have h0 : (0, 0) ∈ φ.source := by
     rw [loopBaseCorner_source]
     constructor <;> norm_num
-  have hφ := (φ.contMDiffOn_toFun.contMDiffAt (φ.open_source.mem_nhds h0))
-    |>.mdifferentiableAt (by simp)
+  have hφ := (φ.contMDiffOn_toFun.contMDiffAt (φ.open_source.mem_nhds h0)).mdifferentiableAt
+    (by simp)
   have hH := loopHandleDefining_smooth.mdifferentiableAt (x := φ (0, 0)) (by simp)
   have hB := loopBallDefining_smooth.mdifferentiableAt (x := φ (0, 0)) (by simp)
   have hF : MDifferentiableAt (𝓡 2) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) F (φ (0, 0)) :=
@@ -57,25 +57,14 @@ theorem loopHandleBall_independent (z : loopCircleBase)
   let tc := tangentSpaceCast (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
     (cornerPairNegation (0, 0)) ((F ∘ φ) (0, 0))
   intro v
-  obtain ⟨u, hu⟩ := tc.surjective v
-  obtain ⟨w, hw⟩ := hneg.surjective u
+  let u := tc.symm v
+  have hu : tc u = v := tc.apply_symm_apply v
+  let w := hneg.symm u
+  have hw : hneg w = u := hneg.apply_symm_apply u
   refine ⟨mfderiv 𝓘(ℝ, ℝ × ℝ) (𝓡 2) φ (0, 0) w , ?_⟩
-  have hd : mfderiv (𝓡 2) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) F (φ (0, 0))
-      (mfderiv 𝓘(ℝ, ℝ × ℝ) (𝓡 2) φ (0, 0) w) = v := by
-    rw [← ContinuousLinearMap.comp_apply,← hcomp, hder, ContinuousLinearMap.comp_apply]
-    have hnc : hneg.toContinuousLinearMap =
-        mfderiv 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
-          (cornerPairNegation : ℝ × ℝ → ℝ × ℝ) (0, 0) := by
-      dsimp only [hneg]
-      rfl
-    have hww := hw
-    change hneg.toContinuousLinearMap w = u at hww
-    rw [hnc] at hww
-    exact (congrArg tc hww).trans hu
   have hp := mfderiv_prodMk hH hB
-  change mfderiv (𝓡 2) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) F (φ (0, 0)) = _ at hp
-  rw [hp] at hd
-  exact hd
+  exact ((DFunLike.congr_fun hp (mfderiv 𝓘(ℝ, ℝ × ℝ) (𝓡 2) φ (0, 0) w)).symm).trans
+    ((DFunLike.congr_fun hcomp w).symm.trans ((DFunLike.congr_fun hder w).trans (hw.trans hu)))
 
 theorem loopBallHandle_independent (z : loopCircleBase)
     (hb : loopBallDefining z = 0) (hh : loopHandleDefining z = 0) :

@@ -39,12 +39,10 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
   obtain ⟨e₁, he₁, hbackward⟩ := exists_backward_extension_of_model_curvature_bound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
       (I := I3) (by simp [ThreeSpace]) hkappa) hsigma hPhi
-  refine ⟨min e₀ e₁, lt_min he₀ he₁, ?_⟩
-  intro eps heps hle X hfail
+  refine ⟨min e₀ e₁, lt_min he₀ he₁, fun eps heps hle X hfail => ?_⟩
   obtain ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper⟩ :=
     hterminal eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X hfail
-  obtain ⟨delta, hd, E⟩ :=
-    hbackward eps heps (hle.trans (min_le_right _ _)) _ L
-  exact ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper, delta, hd, E⟩
+  exact ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper,
+    hbackward eps heps (hle.trans (min_le_right _ _)) _ L⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

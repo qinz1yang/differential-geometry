@@ -65,27 +65,35 @@ theorem exists_ne_zero_not_generator :
         ¬ Function.Bijective (fun z : ℤ => z • c) := by
   let E := liftedSphereSpace.{u} 1
   let hd : Module.finrank ℝ E = 1 + 2 := liftedSphereSpace_finrank 1
-  let e := integralEuclideanLocalTopEquiv E 1 hd 0
   let g := integralEuclideanLocalTopGenerator E 1 hd 0
-  have hg : e g = 1 := integralEuclideanLocalTopGenerator_coordinate E 1 hd 0
+  have hg : Function.Bijective (fun z : ℤ => z • g) :=
+    integralEuclideanLocalTopGenerator_zsmul_bijective E 1 hd 0
   refine ⟨(2 : ℤ) • g, ?_, ?_, ?_⟩
   · intro hzero
-    have h2 : e ((2 : ℤ) • g) = e 0 := congrArg e hzero
-    rw [map_zsmul, hg, map_zero, smul_eq_mul, mul_one] at h2
-    exact two_ne_zero h2
-  · refine ⟨e.toLinearMap, ?_⟩
-    change e ((2 : ℤ) • g) ≠ 0
-    rw [map_zsmul, hg, smul_eq_mul, mul_one]
-    norm_num
-  · rw [← bijective_zsmul_iff_of_linearEquiv e ((2 : ℤ) • g)]
-    have he : e ((2 : ℤ) • g) = 2 := by
-      rw [map_zsmul, hg, smul_eq_mul, mul_one]
-    rw [he]
-    intro h
-    obtain ⟨k, hk⟩ := h.2 1
-    simp only [smul_eq_mul] at hk
+    exact two_ne_zero (hg.1 (hzero.trans (zero_smul ℤ g).symm))
+  · let ψ : ℤ →+ integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) :=
+      { toFun := fun z => z • g
+        map_zero' := zero_zsmul g
+        map_add' := fun a b => add_zsmul g a b }
+    have hψ : Function.Bijective ψ := hg
+    let L : ℤ ≃ₗ[ℤ] integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) :=
+      (AddEquiv.ofBijective ψ hψ).toIntLinearEquiv
+    have hL : L 1 = g := by
+      change (AddEquiv.ofBijective ψ hψ) 1 = g
+      rw [AddEquiv.ofBijective_apply]
+      exact one_zsmul g
+    have hL2 : L 2 = (2 : ℤ) • g := by
+      have h := map_zsmul L (2 : ℤ) (1 : ℤ)
+      simpa only [smul_eq_mul, mul_one, hL] using h
+    have h2 : L.symm ((2 : ℤ) • g) = 2 := by
+      rw [← hL2, LinearEquiv.symm_apply_apply]
+    exact ⟨L.symm.toLinearMap, fun hzero => two_ne_zero (h2.symm.trans hzero)⟩
+  · intro hbij
+    obtain ⟨k, hk⟩ := hbij.2 g
+    have hk1 : k • ((2 : ℤ) • g) = g := hk
+    have h1 : (k * 2) • g = (1 : ℤ) • g := by rw [← smul_smul, hk1, one_smul]
+    have hk' : k * 2 = 1 := hg.1 h1
     omega
-
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 open Lean in

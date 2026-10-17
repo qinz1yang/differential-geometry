@@ -47,13 +47,12 @@ theorem radial_shared_false (e : ActualSharedFace radialSlims) : e.val.val.2 = f
 theorem radial_shared_removed (e : ActualSharedFace radialSlims) :
     radialSlims.endSet e.val ⊆ relInt (regionM1 radialZeros radialCuspCores)
       radialSlims.union := by
-  rw [radial_first_remainder, radial_slim_union, radial_slim_relative,
-    radial_end_height, radial_shared_false e]
   intro p hp
+  rw [radial_end_height, radial_shared_false e] at hp
   change height p = -(1 / 4 : ℝ) at hp
+  rw [radial_first_remainder, radial_slim_union, radial_slim_relative]
   change -(1 / 2 : ℝ) < height p ∧ height p ≤ -(1 / 4 : ℝ)
-  rw [hp]
-  norm_num
+  exact ⟨by rw [hp]; norm_num, hp.le⟩
 
 def radialResidualFace : radialSlims.ResidualFace := .inr radialNewEnd
 
@@ -110,8 +109,7 @@ theorem radial_slim_M2 : radialSlims.union ∩ regionM2 radialSlims =
     change height p = -(1 / 2 : ℝ) at hp
     change (-(1 / 2 : ℝ) ≤ height p ∧ height p ≤ -(1 / 4 : ℝ)) ∧
       height p ≤ -(1 / 2 : ℝ)
-    rw [hp]
-    norm_num
+    exact ⟨⟨hp.ge, by rw [hp]; norm_num⟩, hp.le⟩
 
 theorem radial_shared_eq (e : radialSlims.End)
     (F : NeighbourFace radialZeros radialCuspCores) (he : radialSlims.endKind e = some F) :
@@ -148,8 +146,7 @@ theorem radial_region_boundary : radialCircleBundle.region ∩ radialSlims.bound
     change height p = -(1 / 2 : ℝ) at hp
     change (-(3 / 4 : ℝ) ≤ height p ∧ height p ≤ -(1 / 2 : ℝ)) ∧
       height p = -(1 / 2 : ℝ)
-    rw [hp]
-    norm_num
+    exact ⟨⟨by rw [hp]; norm_num, hp.le⟩, hp⟩
 
 theorem radial_edge_residual_disjoint (F : radialSlims.ResidualFace) :
     radialEdgeBundle.edgePiece ∩ radialSlims.residualSet F = ∅ := by
@@ -157,6 +154,7 @@ theorem radial_edge_residual_disjoint (F : radialSlims.ResidualFace) :
   ext p
   simp only [mem_inter_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false]
   rintro ⟨he, hf⟩
-  linarith
+  rw [hf] at he
+  exact absurd he (by norm_num)
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial

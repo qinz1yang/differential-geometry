@@ -63,11 +63,8 @@ theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_rese
   let y := overlapCastPoint hstage x
   have hpoint : HEq x y := (overlapCastPoint_heq hstage x).symm
   have hscalar := overlap_scalar_eq hstage hmetric hpoint
-  have hRleNative : metricScalarAt
-      (W.oldNative.toHistory.stageMetric (W.oldNative.toHistory.activeStage τ) τ) y ≤
-        (S.state j).prepared.Qall := by
-    rw [← hscalar]
-    exact hRle
+  -- `hscalar` moves the observation scalar bound to the native realization `y` of `x`
+  have hRleNative := le_of_eq_of_le hscalar.symm hRle
   exact hball x y hpoint ((S.state j).radius / 100)
     (W.isParabolicallyRmControlledBall_at_reserve_of_scalar_le
       hcan hscale hphi hpinch τ htop hlast y hRleNative

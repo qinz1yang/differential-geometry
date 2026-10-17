@@ -134,7 +134,7 @@ theorem exists_canonicalRestoredPlugData :
     h hlin d hs hI heq hc hn hρ hρ1 havρ (fibrePlugCutSideEquiv.symm t)
   let : Nonempty (Cₜ).Carrier := E.plugCoreCutNonempty
     h hlin d hs heq hc hn (fibrePlugCutSideEquiv.symm t)
-  obtain ⟨εs, g, hg, σ, hσ, hσ1, hgc, hz, ε, hr1, H, hleft, hright, hm⟩ :=
+  obtain ⟨εs, g, _, σ, hσ, hσ1, hgc, _, ε, hr1, H, hleft, hright, hm⟩ :=
     E.exists_plugMarkedFactorRestoration h hlin d hs hI heq hc hn hρ hρ1 havρ t
       M φ h3 K ι Γ hK hι hr hΓ hb hbij hO
   let ψ := E.boundedPlugMeridionalMarking h hlin εs
@@ -145,10 +145,10 @@ theorem exists_canonicalRestoredPlugData :
     (hC1 := hK) (l := Γ.collar 0) (f := f) (Γ.source_eq 0)).mpr hr1
   have hmodel := markedCollarGermOrientation K (Sₜ) hK rfl Γ (Eₜ) g ψ
     1 (by norm_num) σ hσ (compressedGerm_unscaled g (Eₜ) ψ hσ hgc) ε hr1
-  obtain ⟨c, hcs, hcx, hci, hrad⟩ := E.exists_restoredPlugOrientedBallChart
+  obtain ⟨c, hcs, hcx, _, hrad⟩ := E.exists_restoredPlugOrientedBallChart
     h hlin d hs hI heq hc hn hρ hρ1 havρ (fibrePlugCutSideEquiv.symm t) M φ h3
       K hK ι Γ hι.contMDiff hΓ hO g ψ ε hmodel
-  obtain ⟨c0, hc0s, hc0x, e0, he0, hb0⟩ := E.exists_restoredPlugPuncture
+  obtain ⟨c0, _, hc0x, e0, he0, hb0⟩ := E.exists_restoredPlugPuncture
     h hlin d hs hI heq hc hn hρ hρ1 havρ (fibrePlugCutSideEquiv.symm t) K hK Γ f
       hr0 hr1 M φ h3 g ε H hright
   have hchart : (c0.chart : EuclideanSpace ℝ (Fin 3) → M.Carrier) = c.chart :=
@@ -157,7 +157,7 @@ theorem exists_canonicalRestoredPlugData :
     rw [hchart]
   let e := e0.trans (Homeomorph.setCongr hpunct)
   refine ⟨εs, g, ε, σ, hσ, hσ1, hgc, hr1, hr0, H, c, e, hcs, hcx, hleft,
-    hright, fun x => he0 x, ?_, hrad, hm⟩
+    hright, he0, ?_, hrad, hm⟩
   intro z
   apply Subtype.ext
   change (e0 _).val = c.chart z.down.val

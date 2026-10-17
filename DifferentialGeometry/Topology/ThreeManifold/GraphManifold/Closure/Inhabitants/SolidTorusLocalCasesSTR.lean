@@ -69,6 +69,18 @@ theorem frontier_active_STR (c : rows_STR.circle.Base) (hc : c ∈ frontier rows
 
 /-! ## One active face -/
 
+/-- The zero set of a face function on `U ∩ cbase`, described by the fibre test. -/
+private theorem zeroSet_phiL_STR (f : Lab_STR) (U : TopologicalSpace.Opens rows_STR.circle.Base) :
+    {c' : rows_STR.circle.Base | c' ∈ U ∧ c' ∈ rows_STR.circle.cbase ∧ phiL_STR f c' = 0} =
+      {c' : rows_STR.circle.Base | c' ∈ U ∧ c' ∈ rows_STR.circle.cbase ∧
+        rows_STR.circle.fibre c' ⊆ circleFaceSet rows_STR.slimPieces rows_STR.edge f} := by
+  ext c'
+  constructor
+  · rintro ⟨hU, hcb', h0⟩
+    exact ⟨hU, hcb', (fibre_iff_STR hcb').2 h0⟩
+  · rintro ⟨hU, hcb', hs⟩
+    exact ⟨hU, hcb', (fibre_iff_STR hcb').1 hs⟩
+
 theorem localFaces_single_STR (c : rows_STR.circle.Base) (f : Lab_STR)
     (U : TopologicalSpace.Opens rows_STR.circle.Base) (hcU : c ∈ U) (hz : phiL_STR f c = 0)
     (hreg : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (phiL_STR f) c ≠ 0)
@@ -87,14 +99,8 @@ theorem localFaces_single_STR (c : rows_STR.circle.Base) (f : Lab_STR)
   refine ⟨U, hcU, {f}, phiL_STR, by simp, by simp, ?_, ?_, ?_⟩
   · intro g hg
     have hgf : g = f := Finset.mem_singleton.mp hg
-    subst hgf
-    refine ⟨(contMDiff_phiL_STR g).contMDiffOn, hz, ?_⟩
-    ext c'
-    constructor
-    · rintro ⟨hU, hcb', h0⟩
-      exact ⟨hU, hcb', (fibre_iff_STR hcb').2 h0⟩
-    · rintro ⟨hU, hcb', hs⟩
-      exact ⟨hU, hcb', (fibre_iff_STR hcb').1 hs⟩
+    rw [hgf]
+    exact ⟨(contMDiff_phiL_STR f).contMDiffOn, hz, zeroSet_phiL_STR f U⟩
   · intro v
     obtain ⟨w, hw⟩ := surjective_of_ne_zero_JN74 hreg (v ⟨f, Finset.mem_singleton_self f⟩)
     refine ⟨w, funext fun k => ?_⟩
@@ -135,30 +141,24 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
     Finset.card_pair labVert_ne_labBall_STR
   have hv0 : vOf_STR c 0 = 4 / 5 := by
     have h : reL_STR (vOf_STR c) = 4 / 5 := by
-      simp only [phiBall_STR, gBall_STR] at hB
-      linarith
+      have hB' := hB
+      simp only [phiBall_STR, gBall_STR] at hB'
+      exact sub_eq_zero.mp hB'
     rwa [reL_apply_STR] at h
-  have hnv : ‖vOf_STR c‖ ^ 2 = vOf_STR c 0 * vOf_STR c 0 + vOf_STR c 1 * vOf_STR c 1 := by
-    rw [← real_inner_self_eq_norm_sq, inner_two_STR]
   have hv1 : vOf_STR c 1 ≠ 0 := by
     intro h0
-    simp only [phiVert_STR, gVert_STR] at hV
-    rw [hnv, hv0, h0] at hV
-    norm_num at hV
+    have h2 : ‖vOf_STR c‖ ^ 2 - 15 / 16 = 0 := by
+      simpa only [phiVert_STR, gVert_STR] using hV
+    rw [← real_inner_self_eq_norm_sq, inner_two_STR, hv0, h0] at h2
+    norm_num at h2
   refine ⟨U, hA, {labVert_STR, labBall_STR}, phiL_STR, rfl,
     by rw [hcard]; decide, hcard.le, ?_, ?_, ?_⟩
   · intro g hg
-    refine ⟨(contMDiff_phiL_STR g).contMDiffOn, ?_, ?_⟩
-    · rcases Finset.mem_insert.mp hg with rfl | hg
-      · exact hV
-      · rw [Finset.mem_singleton.mp hg]
-        exact hB
-    · ext c'
-      constructor
-      · rintro ⟨hU, hcb', h0⟩
-        exact ⟨hU, hcb', (fibre_iff_STR hcb').2 h0⟩
-      · rintro ⟨hU, hcb', hs⟩
-        exact ⟨hU, hcb', (fibre_iff_STR hcb').1 hs⟩
+    refine ⟨(contMDiff_phiL_STR g).contMDiffOn, ?_, zeroSet_phiL_STR g U⟩
+    rcases Finset.mem_insert.mp hg with rfl | hg
+    · exact hV
+    · rw [Finset.mem_singleton.mp hg]
+      exact hB
   · intro v
     let kV : ({labVert_STR, labBall_STR} : Finset Lab_STR) :=
       ⟨labVert_STR, Finset.mem_insert_self _ _⟩
@@ -190,8 +190,8 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
   · ext c'
     constructor
     · rintro ⟨hc', hU⟩
-      refine ⟨hU, fun g hg => ?_⟩
       obtain ⟨-, h2, h3⟩ := mem_cbase_L_STR.1 hc'
+      refine ⟨hU, fun g hg => ?_⟩
       rcases Finset.mem_insert.mp hg with rfl | hg
       · exact h2
       · rw [Finset.mem_singleton.mp hg]

@@ -20,16 +20,12 @@ theorem loopSolidTorus_interior_height {p : SphereCarrier.{0}}
   by_contra hn
   have he : cliffordHeight p = 0 := le_antisymm hle (not_lt.mp hn)
   have hs : p ∈ cliffordSeamTarget := by
+    refine ⟨?_, sphereSecond_ne_zero_of_mem hm⟩
+    intro hz
     have hf := norm_sphereFirst_sq_eq p
-    have hh := norm_sphereSecond_sq_eq p
-    rw [he] at hf hh
-    constructor
-    · intro hz
-      rw [hz, norm_zero] at hf
-      norm_num at hf
-    · intro hz
-      rw [hz, norm_zero] at hh
-      norm_num at hh
+    rw [he] at hf
+    rw [hz, norm_zero] at hf
+    norm_num at hf
   have hi : cliffordSeam.{0}.symm.toOpenPartialHomeomorph.IsImage solidTorusSet.{0}
       (Set.univ ×ˢ Set.Iic (0 : ℝ)) := by
     intro q hq
@@ -39,7 +35,7 @@ theorem loopSolidTorus_interior_height {p : SphereCarrier.{0}}
   have hh := (hi.interior hs).mpr hp
   rw [interior_prod_eq, interior_univ, interior_Iic] at hh
   have hl : cliffordHeight p < 0 := hh.2
-  linarith
+  exact hn hl
 
 theorem loopCircleRegion_rim_interior (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) :
@@ -58,8 +54,8 @@ theorem loopCircleRegion_rim_interior (b : Bool) (θ : Circle) {v : ℝ × ℝ}
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).source :=
     (standardLoopBallHandleCycle.rim_source _ b).mpr hv
   have hh := hi.interior hsource
-  rw [interior_prod_eq, interior_univ, interior_prod_eq, interior_Ici] at hh
-  simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph,
+  simpa only [interior_prod_eq, interior_univ, interior_prod_eq, interior_Ici,
+    PartialDiffeomorph.toFun'_toOpenPartialHomeomorph,
     mem_prod, mem_univ, true_and, mem_Ioi] using hh
 
 theorem loopCircleRegion_raw_disjoint : Disjoint (interior loopCircleRegion)
@@ -75,8 +71,7 @@ theorem loopCircleRegion_raw_disjoint : Disjoint (interior loopCircleRegion)
   have hm := interior_subset hr
   rw [loopCircleRegion_shell_fills] at hm
   rcases hm with hs | hf
-  · have hnonneg : 0 ≤ cliffordHeight p := hs.1
-    linarith
+  · exact (not_le_of_gt hneg) hs.1
   · obtain ⟨b, q, hq, rfl⟩ := mem_iUnion.mp hf
     have hqs := loopCornerFill_source hq.2
     have hpos := (loopCircleRegion_rim_interior b q.1 hqs).mp hr
@@ -88,18 +83,14 @@ theorem loopCircleRegion_raw_disjoint : Disjoint (interior loopCircleRegion)
 
 theorem loopCircleRegion_ball_disjoint (k : Fin standardLoopBallHandleCycle.len) :
     Disjoint (interior loopCircleRegion)
-      (interior (Set.range (standardLoopBallHandleCycle.ball k).map)) := by
-  apply loopCircleRegion_raw_disjoint.mono_right
-  apply interior_mono
-  intro p hp
-  exact Or.inl (mem_iUnion.mpr ⟨k, hp⟩)
+      (interior (Set.range (standardLoopBallHandleCycle.ball k).map)) :=
+  loopCircleRegion_raw_disjoint.mono_right
+    (interior_mono fun _ hp => Or.inl (mem_iUnion.mpr ⟨k, hp⟩))
 
 theorem loopCircleRegion_handle_disjoint (k : Fin standardLoopBallHandleCycle.len) :
     Disjoint (interior loopCircleRegion)
-      (interior (Set.range (standardLoopBallHandleCycle.handle k).map)) := by
-  apply loopCircleRegion_raw_disjoint.mono_right
-  apply interior_mono
-  intro p hp
-  exact Or.inr (mem_iUnion.mpr ⟨k, hp⟩)
+      (interior (Set.range (standardLoopBallHandleCycle.handle k).map)) :=
+  loopCircleRegion_raw_disjoint.mono_right
+    (interior_mono fun _ hp => Or.inr (mem_iUnion.mpr ⟨k, hp⟩))
 
 end GC.GraphManifold.Assembly

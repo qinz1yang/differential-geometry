@@ -93,12 +93,7 @@ theorem loopCertificateVertex_cover :
     (standardLoopBallHandleCycle.handle loopVertexIndex).map ∪ loopCircleRegion = Set.univ
   have hs : ∀ k : Fin standardLoopBallHandleCycle.len, k = loopVertexIndex := by
     intro k
-    apply Fin.ext
-    have hbound : standardLoopBallHandleCycle.len ≤ 1 := by
-      rw [standardLoopBallHandleCycle_len]
-    have hlt := lt_of_lt_of_le k.isLt hbound
-    change k.val = 0
-    omega
+    exact Fin.ext (Nat.lt_one_iff.mp (show k.val < 1 from k.isLt))
   have hb : (⋃ k, Set.range (standardLoopBallHandleCycle.ball k).map) =
       Set.range (standardLoopBallHandleCycle.ball loopVertexIndex).map := by
     ext p
@@ -117,7 +112,14 @@ theorem loopCertificateVertex_cover :
     · exact fun hp => mem_iUnion.mpr ⟨loopVertexIndex,hp⟩
   have hc := loopCircleRegion_cover
   rw [hb,hh] at hc
-  convert hc using 1
-  ac_rfl
+  rw [Set.union_assoc (Set.range (standardLoopBallHandleCycle.ball loopVertexIndex).map)
+        (Set.range (standardLoopBallHandleCycle.handle loopVertexIndex).map)
+        (Set.range loopComplementVertex.map),
+      Set.union_comm (Set.range (standardLoopBallHandleCycle.handle loopVertexIndex).map)
+        (Set.range loopComplementVertex.map),
+      ← Set.union_assoc (Set.range (standardLoopBallHandleCycle.ball loopVertexIndex).map)
+        (Set.range loopComplementVertex.map)
+        (Set.range (standardLoopBallHandleCycle.handle loopVertexIndex).map)] at hc
+  exact hc
 
 end GC.GraphManifold.Assembly

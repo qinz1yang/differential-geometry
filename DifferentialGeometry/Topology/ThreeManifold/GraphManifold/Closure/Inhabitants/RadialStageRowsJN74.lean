@@ -24,16 +24,21 @@ open scoped Manifold ContDiff Topology
 namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
 
 local instance carrierCharts_StageRowsJN74 :
-    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
-  change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
-  exact inferInstance
+    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
+  carrier.charts
 
-local instance carrierSmooth_StageRowsJN74 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
-  change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
-  exact inferInstance
+local instance carrierSmooth_StageRowsJN74 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
+  carrier.smooth
 
 local instance radialSlimsCountSubsingleton74 : Subsingleton (Fin radialSlims.count) :=
   inferInstanceAs (Subsingleton (Fin 1))
+
+/-- The slab/face requirement of the radial cut: shared by the whole-base kit instantiations and by
+the public `radialReq74`. -/
+private theorem radialK3Req74_aux :
+    radialSlimStage74.slabImage ∪ radialSlimStage74.facePoints ⊆ interior radialK3_74 := by
+  change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialK3_74
+  simp
 
 /-- The single component of `D₃ = [-1/2, -1/4]`. -/
 def radialK3Comp74 : ActualComponent radialCut74.D₃ :=
@@ -77,16 +82,12 @@ def radialSlimCut74 : SlimCutPieces74 radialStage74 radialCut74 where
 theorem radialCut74_edgeSet : radialCut74.edgeSet = radialEdgeBundle.edgePiece :=
   edgeSet_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm (by
-      change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialK3_74
-      simp) (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
 
 theorem radialCut74_circleRegion : radialCut74.circleRegion = radialCircleBundle.region :=
   circleRegion_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialK3_74 radialK3_74 radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm (by
-      change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialK3_74
-      simp) (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
 
 theorem radialCut74_M₂ : radialCut74.M₂ = regionM2 radialSlims := by
   change regionM1 radialZeros radialCuspCores \
@@ -100,9 +101,8 @@ theorem radialCut74_M₃ : radialCut74.M₃ = radialCircleBundle.region := by
   exact radial_M3_circle
 
 theorem radialReq74 :
-    radialSlimStage74.slabImage ∪ radialSlimStage74.facePoints ⊆ interior radialK3_74 := by
-  change (∅ : Set (EuclideanSpace ℝ (Fin 1))) ∪ ∅ ⊆ interior radialK3_74
-  simp
+    radialSlimStage74.slabImage ∪ radialSlimStage74.facePoints ⊆ interior radialK3_74 :=
+  radialK3Req74_aux
 
 /-- The edge facts of the radial cut (the whole-base kit applied to the X135 edge bundle). -/
 theorem radialEdgeFacts74 : EdgeCutFacts74 radialStage74 radialCut74 :=

@@ -17,21 +17,18 @@ theorem radial_cbase_iff {b : radialCircleBase} : b ∈ radialCircleBundle.cbase
 theorem radial_frontier_active (b : radialCircleBase)
     (hb : b ∈ frontier radialCircleBundle.cbase) :
     ∃ l : Fin 2, radialCircleDefining l b = 0 := by
-  have hm : b ∈ radialCircleBundle.cbase :=
-    radialCircleCornerBase_compact.isClosed.frontier_subset hb
+  have hm : b ∈ radialCircleBundle.cbase := by
+    change b ∈ radialCircleCornerBase
+    have hcl : IsClosed radialCircleCornerBase :=
+      (isClosed_le continuous_const radialBaseNorm_smooth.continuous).inter
+        (isClosed_le radialBaseNorm_smooth.continuous continuous_const)
+    exact hcl.frontier_subset hb
   have hle := radial_cbase_iff.mp hm
-  by_cases h0 : radialCircleDefining (0 : Fin 2) b = 0
-  · exact ⟨0, h0⟩
-  by_cases h1 : radialCircleDefining (1 : Fin 2) b = 0
-  · exact ⟨1, h1⟩
-  have hs0 : radialCircleDefining (0 : Fin 2) b < 0 := by
-    rcases (hle 0).eq_or_lt with h | h
-    · exact (h0 h).elim
-    · exact h
-  have hs1 : radialCircleDefining (1 : Fin 2) b < 0 := by
-    rcases (hle 1).eq_or_lt with h | h
-    · exact (h1 h).elim
-    · exact h
+  by_contra hz
+  have hs0 : radialCircleDefining (0 : Fin 2) b < 0 :=
+    lt_of_le_of_ne (hle 0) fun h => hz ⟨0, h⟩
+  have hs1 : radialCircleDefining (1 : Fin 2) b < 0 :=
+    lt_of_le_of_ne (hle 1) fun h => hz ⟨1, h⟩
   have ho : IsOpen {c : radialCircleBase | radialCircleDefining 0 c < 0 ∧
       radialCircleDefining 1 c < 0} :=
     (isOpen_lt (radialCircleDefining_smooth 0).continuous continuous_const).inter
@@ -39,13 +36,8 @@ theorem radial_frontier_active (b : radialCircleBase)
   have hsub : {c : radialCircleBase | radialCircleDefining 0 c < 0 ∧
       radialCircleDefining 1 c < 0} ⊆ radialCircleBundle.cbase := by
     intro c hc
-    apply radial_cbase_iff.mpr
-    intro l
-    fin_cases l
-    · exact hc.1.le
-    · exact hc.2.le
-  have hi := interior_maximal hsub ho ⟨hs0, hs1⟩
-  exact (hb.2 hi).elim
+    exact radial_cbase_iff.mpr (Fin.forall_fin_two.mpr ⟨hc.1.le, hc.2.le⟩)
+  exact hb.2 (interior_maximal hsub ho ⟨hs0, hs1⟩)
 
 def radialOtherFace (l : Fin 2) : Fin 2 := if l = 0 then 1 else 0
 
@@ -59,10 +51,8 @@ def radialFaceNeighbourhood (l : Fin 2) : TopologicalSpace.Opens radialCircleBas
 theorem radial_active_neighbourhood (b : radialCircleBase) (l : Fin 2)
     (hb : b ∈ radialCircleBundle.cbase) (hl : radialCircleDefining l b = 0) :
     b ∈ radialFaceNeighbourhood l := by
-  have hle := radial_cbase_iff.mp hb (radialOtherFace l)
-  rcases hle.eq_or_lt with h | h
-  · exact (radialCircleDefining_no_double b (radialOtherFace_ne l) h hl).elim
-  · exact h
+  exact lt_of_le_of_ne (radial_cbase_iff.mp hb (radialOtherFace l))
+    fun h => radialCircleDefining_no_double b (radialOtherFace_ne l) h hl
 
 theorem radial_local_cbase (l : Fin 2) :
     radialCircleBundle.cbase ∩ (radialFaceNeighbourhood l : Set radialCircleBase) =
@@ -72,15 +62,10 @@ theorem radial_local_cbase (l : Fin 2) :
   · intro hb
     exact ⟨hb.2, radial_cbase_iff.mp hb.1 l⟩
   · rintro ⟨hn, hl⟩
-    refine ⟨radial_cbase_iff.mpr ?_, hn⟩
-    intro j
-    by_cases hj : j = l
-    · subst j
-      exact hl
-    · have he : j = radialOtherFace l := by
-        fin_cases l <;> fin_cases j <;> simp_all [radialOtherFace]
-      rw [he]
-      exact hn.le
+    refine ⟨radial_cbase_iff.mpr (Fin.forall_fin_two.mpr ?_), hn⟩
+    fin_cases l
+    · exact ⟨hl, by simpa [radialOtherFace] using hn.le⟩
+    · exact ⟨by simpa [radialOtherFace] using hn.le, hl⟩
 
 theorem radial_defining_onto (l : Fin 2) (b : radialCircleBase) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (radialCircleDefining l) b) := by
@@ -88,9 +73,7 @@ theorem radial_defining_onto (l : Fin 2) (b : radialCircleBase) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (radialCircleDefining l) b
   change Surjective d
   obtain ⟨v, hv⟩ := DFunLike.ne_iff.mp (radialCircleDefining_regular l b)
-  have hn : d v ≠ 0 := by
-    change d v ≠ 0 at hv
-    exact hv
+  have hn : d v ≠ 0 := hv
   intro r
   refine ⟨(r / d v) • v, ?_⟩
   rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hn]
@@ -113,8 +96,12 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
   classical
   intro c hc
   obtain ⟨l, hl⟩ := radial_frontier_active c hc
-  have hm : c ∈ radialCircleBundle.cbase :=
-    radialCircleCornerBase_compact.isClosed.frontier_subset hc
+  have hm : c ∈ radialCircleBundle.cbase := by
+    change c ∈ radialCircleCornerBase
+    have hcl : IsClosed radialCircleCornerBase :=
+      (isClosed_le continuous_const radialBaseNorm_smooth.continuous).inter
+        (isClosed_le radialBaseNorm_smooth.continuous continuous_const)
+    exact hcl.frontier_subset hc
   let L : Finset (CircleFaceLabel radialSlims.ResidualFace
       radialEdgeBundle.EdgeBaseComponent) := {radialFaceEquiv l}
   let φ : CircleFaceLabel radialSlims.ResidualFace radialEdgeBundle.EdgeBaseComponent →
@@ -127,9 +114,7 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
   · simp [L]
   · simp [L]
   · intro f hf
-    have he : f = radialFaceEquiv l := Finset.mem_singleton.mp hf
-    subst f
-    rw [hφ]
+    rw [Finset.mem_singleton.mp hf, hφ]
     refine ⟨(radialCircleDefining_smooth l).contMDiffOn, hl, ?_⟩
     ext b
     simp only [mem_ofPred_eq]
@@ -137,10 +122,8 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
   · intro g
     let k : L := ⟨radialFaceEquiv l, Finset.mem_singleton_self _⟩
     obtain ⟨w, hw⟩ := radial_defining_onto l c (g k)
-    refine ⟨w, ?_⟩
-    funext f
-    have he : f = k := Subtype.ext (Finset.mem_singleton.mp f.property)
-    rw [he]
+    refine ⟨w, funext fun f => ?_⟩
+    rw [show f = k from Subtype.ext (Finset.mem_singleton.mp f.property)]
     change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ (radialFaceEquiv l)) c w = g k
     rw [hφ]
     exact hw
@@ -151,8 +134,7 @@ theorem radial_local_faces : ∀ c ∈ frontier radialCircleBundle.cbase,
     · rintro ⟨hn, hb⟩
       refine ⟨hn, ?_⟩
       intro f hf
-      have he : f = radialFaceEquiv l := Finset.mem_singleton.mp hf
-      rw [he, hφ]
+      rw [Finset.mem_singleton.mp hf, hφ]
       exact hb
     · rintro ⟨hn, hb⟩
       refine ⟨hn, ?_⟩

@@ -110,7 +110,7 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
   have hcomplete : SeqMetricComplete Y := by
     refine ⟨fun i => X.complete i 0 ?_⟩
     rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
+    exact ⟨by linarith only [X.depth_pos i], le_rfl⟩
   have hjets : ∀ n p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop, HasLocalCurvDerivBound
         (Y.obj i) (Y.obj i).basepoint (finiteOuterRadius F.radius n) p C := by
@@ -196,13 +196,6 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
   refine ⟨hsource0, hmap0, ?_⟩
   apply SmoothSeqSystem.MetricCocycle.ofSucc
   intro j x v w
-  have hF : (SmoothSeqSystem.ofPartialDiffeomorphs U
-      (fun j => chainComp Ψ (N + j) 1)
-      (fun j => hsource0 j 1) hmap0).toSeqSystem.map (Nat.le_succ j) =
-        PartialDiffeomorph.opensMap (chainComp Ψ (N + j) 1) (hmap0 j) := by
-    unfold SmoothSeqSystem.ofPartialDiffeomorphs
-    apply SmoothSeqSystem.ofSucc_map_succ
-  rw [hF]
   have hmapsEq : PartialDiffeomorph.opensMap
       (chainComp (Mf := fun j => M (N + j)) Ψ' j 1) (hmap j) =
         PartialDiffeomorph.opensMap (chainComp Ψ (N + j) 1) (hmap0 j) := by
@@ -210,8 +203,22 @@ theorem exists_subsequence_compatible_metric_limits_below_controlled_radius
     apply Subtype.ext
     change chainComp (Mf := fun j => M (N + j)) Ψ' j 1 z = chainComp Ψ (N + j) 1 z
     rw [chainComp_one_eq, chainComp_one_eq]
-  have hh := (hcompat j x v w).symm
-  rw [hmapsEq] at hh
-  exact hh
+  let φ : U j → U (j + 1) := (SmoothSeqSystem.ofPartialDiffeomorphs U
+      (fun j => chainComp Ψ (N + j) 1)
+      (fun j => hsource0 j 1) hmap0).toSeqSystem.map (Nat.le_succ j)
+  change (gInf (j + 1)).inner (φ x)
+      (mfderiv I3 I3 φ x v) (mfderiv I3 I3 φ x w) = (gInf j).inner x v w
+  have hφ : φ = PartialDiffeomorph.opensMap
+      (chainComp (Mf := fun j => M (N + j)) Ψ' j 1) (hmap j) := by
+    dsimp only [φ]
+    have hF : (SmoothSeqSystem.ofPartialDiffeomorphs U
+        (fun j => chainComp Ψ (N + j) 1)
+        (fun j => hsource0 j 1) hmap0).toSeqSystem.map (Nat.le_succ j) =
+          PartialDiffeomorph.opensMap (chainComp Ψ (N + j) 1) (hmap0 j) := by
+      unfold SmoothSeqSystem.ofPartialDiffeomorphs
+      apply SmoothSeqSystem.ofSucc_map_succ
+    exact hF.trans hmapsEq.symm
+  rw [hφ]
+  exact (hcompat j x v w).symm
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

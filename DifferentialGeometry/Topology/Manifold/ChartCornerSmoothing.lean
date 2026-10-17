@@ -48,8 +48,9 @@ theorem exists_isotopy_smoothing_framed_corner_in_chart
     simp only [and_true]
   have hpcoords (p : ℝ × ℝ) (hp : p ∈ ball (0 : ℝ × ℝ) (η / 16)) :
       |p.1| < η / 16 ∧ |p.2| < η / 16 := by
-    simpa only [mem_ball, dist_zero_right, Prod.norm_def, Real.norm_eq_abs,
-      max_lt_iff] using hp
+    rw [mem_ball, dist_zero_right, Prod.norm_def, Real.norm_eq_abs,
+      Real.norm_eq_abs, max_lt_iff] at hp
+    exact hp
   have hold (p : ℝ × ℝ) (hp : p ∈ ball (0 : ℝ × ℝ) (η / 16)) :
       (p.1, |p.1| + p.2) ∈ e.target := by
     apply hηe
@@ -58,17 +59,21 @@ theorem exists_isotopy_smoothing_framed_corner_in_chart
     have hx := hpcoords p hp
     have hy := abs_add_le |p.1| p.2
     rw [abs_abs] at hy
-    constructor <;> linarith [hx.1, hx.2]
+    constructor
+    · linarith only [hx.1, hη]
+    · linarith only [hy, hx.1, hx.2, hη]
   have hnew (p : ℝ × ℝ) (hp : p ∈ ball (0 : ℝ × ℝ) (η / 16)) : d p ∈ e.target := by
     apply hηe
     rw [hd, mem_closedBall, dist_zero_right, Prod.norm_def, Real.norm_eq_abs,
       Real.norm_eq_abs, max_le_iff]
     have hx := hpcoords p hp
     have hg := Real.smoothAbs.sub_abs_mem_Icc hδ p.1
-    have hn : 0 ≤ Real.smoothAbs δ p.1 := by linarith [abs_nonneg p.1, hg.1]
+    have hn : 0 ≤ Real.smoothAbs δ p.1 := (abs_nonneg p.1).trans (sub_nonneg.mp hg.1)
     have hy := abs_add_le (Real.smoothAbs δ p.1) p.2
     rw [abs_of_nonneg hn] at hy
-    constructor <;> linarith [hx.1, hx.2, hg.2]
+    constructor
+    · linarith only [hx.1, hη]
+    · linarith only [hy, hx.1, hx.2, hg.2, hδη, hη]
   have hctarget : ball (0 : ℝ × ℝ) (η / 16) ⊆ c.target :=
     fun p hp => ⟨trivial, hnew p hp⟩
   have hcsmooth : ContMDiffOn I 𝓘(ℝ, ℝ × ℝ) ∞ c c.source := by
@@ -93,7 +98,8 @@ theorem exists_isotopy_smoothing_framed_corner_in_chart
     rw [hd]
   · intro p hp
     rw [(hJe 1 _).1, e.conjugateMap_of_mem _ (e.map_target (hold p hp)),
-      e.right_inv (hold p hp), hframe p.1 p.2 (by linarith [(hpcoords p hp).2])]
+      e.right_inv (hold p hp),
+      hframe p.1 p.2 (by linarith only [(hpcoords p hp).2, hη])]
     rfl
 
 end DifferentialGeometry.Manifold

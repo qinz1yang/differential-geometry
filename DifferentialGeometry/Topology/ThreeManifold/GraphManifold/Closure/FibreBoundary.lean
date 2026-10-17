@@ -32,14 +32,14 @@ theorem interiorPoint_iff_projection (x : U) :
   have hy : C.model.IsInteriorPoint y ↔ C.model.IsInteriorPoint x.val :=
     C.model.isInteriorPoint_iff_isInteriorPoint_val.trans
       C.model.isInteriorPoint_iff_isInteriorPoint_val
-  rw [← hy, ht]
+  rw [hy.symm.trans ht]
   change d y ∈ ((SurfaceModel.model F.base.kind).prod (𝓡 1)).interior (V × Circle) ↔ _
   rw [ModelWithCorners.interior_prod]
   change (SurfaceModel.model F.base.kind).IsInteriorPoint (d y).1 ∧
     (𝓡 1).IsInteriorPoint (d y).2 ↔ _
-  rw [and_iff_left (BoundarylessManifold.isInteriorPoint (I := 𝓡 1))]
-  rw [(SurfaceModel.model F.base.kind).isInteriorPoint_iff_isInteriorPoint_val]
-  exact (F.projection_trivialization b y) ▸ Iff.rfl
+  rw [and_iff_left (BoundarylessManifold.isInteriorPoint (I := 𝓡 1)),
+    (SurfaceModel.model F.base.kind).isInteriorPoint_iff_isInteriorPoint_val,
+    F.projection_trivialization b y]
 
 theorem boundaryPoint_iff_projection (x : U) :
     C.model.IsBoundaryPoint x.val ↔

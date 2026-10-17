@@ -45,8 +45,7 @@ def ballPoint_STR : ClosedCell 3 :=
 
 theorem ballPoint_boundary_STR : ballPoint_STR ∈ (𝓡∂ 3).boundary (ClosedCell 3) := by
   rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
-  change ‖EuclideanSpace.single (0 : Fin 3) (1 : ℝ)‖ = 1
-  simp
+  simp [ballPoint_STR]
 
 theorem ballBoundary_preconnected_STR : IsPreconnected ((𝓡∂ 3).boundary (ClosedCell 3)) := by
   rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
@@ -55,9 +54,11 @@ theorem ballBoundary_preconnected_STR : IsPreconnected ((𝓡∂ 3).boundary (Cl
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
-      simpa using hx
+      rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
+      exact hx
     · intro hy
-      have hy' : ‖y‖ = 1 := by simpa using hy
+      have hy' : ‖y‖ = 1 := by
+        simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using hy
       exact ⟨⟨y, hy'.le⟩, hy', rfl⟩
   have hs := isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank
     (show 1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) by simp)) 0 1
@@ -71,17 +72,14 @@ def ballFace_STR : ModelBoundaryFace capPiece_STI :=
 
 theorem ballFace_unique_STR (F : ModelBoundaryFace capPiece_STI) : F = ballFace_STR := by
   obtain ⟨K, x, hx, hK⟩ := F
-  apply Subtype.ext
-  change K = (𝓡∂ 3).boundary (ClosedCell 3)
-  rw [hK]
-  exact ballBoundary_preconnected_STR.connectedComponentIn hx
+  exact Subtype.ext (hK.trans
+    (ballBoundary_preconnected_STR.connectedComponentIn hx))
 
 theorem ballFace_image_STR :
     capPiece_STI.map '' ballFace_STR.1 = {p | uW_STR p = 4 / 5} := by
-  have h := pieceBoundary_capPiece_STI
   ext p
   have h1 : p ∈ pieceBoundary capPiece_STI ↔ ratioBall_STI p = 0 := by
-    rw [h]
+    rw [pieceBoundary_capPiece_STI]
     exact Iff.rfl
   rw [ratioBall_eq_zero_iff_STI] at h1
   exact h1
@@ -159,10 +157,7 @@ theorem res_cases_STR (F : slimPieces_STR.ResidualFace) : F = ballRes_STR ∨ F 
 
 theorem ballRes_ne_cuspRes_STR : ballRes_STR ≠ cuspRes_STR := by
   intro h
-  have h1 : ballNb_STR = cuspNb_STR := by
-    injection h with h2
-    injection h2
-  cases h1
+  exact Sum.inl_ne_inr (Subtype.ext_iff.mp (Sum.inl.inj h))
 
 theorem residualSet_ball_STR : slimPieces_STR.residualSet ballRes_STR = {p | uW_STR p = 4 / 5} :=
   neighbourSet_ball_STR
@@ -179,10 +174,10 @@ theorem boundaryM2_eq_STR : slimPieces_STR.boundaryM2 =
   constructor
   · intro hp
     obtain ⟨F, hF⟩ := mem_iUnion.1 hp
-    rcases res_cases_STR F with rfl | rfl
-    · rw [residualSet_ball_STR] at hF
+    rcases res_cases_STR F with h | h
+    · rw [h, residualSet_ball_STR] at hF
       exact Or.inl hF
-    · rw [residualSet_cusp_STR] at hF
+    · rw [h, residualSet_cusp_STR] at hF
       exact Or.inr hF
   · rintro (hp | hp)
     · exact mem_iUnion.2 ⟨ballRes_STR, by rw [residualSet_ball_STR]; exact hp⟩

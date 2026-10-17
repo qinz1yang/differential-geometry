@@ -14,21 +14,17 @@ open scoped Manifold ContDiff Topology
 namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
 
 local instance carrierCharts_InteriorX135 :
-    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
-  change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
-  exact inferInstance
+    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
+  carrier.charts
 
-local instance carrierSmooth_InteriorX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
-  change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
-  exact inferInstance
+local instance carrierSmooth_InteriorX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
+  carrier.smooth
 
 def radialSphereInterior : TopologicalSpace.Opens SphereCarrier.{0} :=
   ⟨{p | cliffordHeight p < 0}, isOpen_lt contMDiff_cliffordHeight.continuous continuous_const⟩
 
 def sphereInteriorToCarrier (p : radialSphereInterior) : carrier.Carrier :=
-  ⟨p.val, by
-    change cliffordHeight p.val ≤ 0
-    exact (show cliffordHeight p.val < 0 from p.property).le⟩
+  ⟨p.val, (show cliffordHeight p.val < 0 from p.property).le⟩
 
 theorem sphereInteriorToCarrier_smooth :
     ContMDiff (𝓡 3) (𝓡∂ 3) ∞ sphereInteriorToCarrier :=
@@ -45,8 +41,8 @@ theorem sphereInteriorToCarrier_mfderiv (p : radialSphereInterior) :
       (Subtype.val : radialSphereInterior → SphereCarrier.{0}) p)
     rw [DifferentialGeometry.mfderiv_subtype_val]
     exact Function.bijective_id
-  have hchain := mfderiv_comp p (contMDiff_solidTorus_val.mdifferentiableAt (by simp))
-    (sphereInteriorToCarrier_smooth.mdifferentiableAt (by simp))
+  have hchain := mfderiv_comp p (contMDiff_solidTorus_val.mdifferentiableAt (by decide))
+    (sphereInteriorToCarrier_smooth.mdifferentiableAt (by decide))
   have hcomp := hchain ▸ hc
   exact Function.Bijective.of_comp_left
     (f := mfderiv (𝓡∂ 3) (𝓡 3)
@@ -59,19 +55,19 @@ theorem sphereInteriorToCarrier_interior (p : radialSphereInterior) :
     (show cliffordHeight p.val < 0 from p.property)
 
 theorem sphereInteriorToCarrier_embedding :
-    Topology.IsEmbedding sphereInteriorToCarrier := by
+    Topology.IsEmbedding sphereInteriorToCarrier :=
   have hv : Topology.IsEmbedding
-      ((Subtype.val : carrier.Carrier → SphereCarrier.{0}) ∘ sphereInteriorToCarrier) := by
-    change Topology.IsEmbedding (Subtype.val : radialSphereInterior → SphereCarrier.{0})
-    exact Topology.IsEmbedding.subtypeVal
+      ((Subtype.val : carrier.Carrier → SphereCarrier.{0}) ∘ sphereInteriorToCarrier) :=
+    show Topology.IsEmbedding (Subtype.val : radialSphereInterior → SphereCarrier.{0}) from
+      Topology.IsEmbedding.subtypeVal
   have hw : Topology.IsEmbedding (Subtype.val : carrier.Carrier → SphereCarrier.{0}) :=
     Topology.IsEmbedding.subtypeVal
-  exact hw.of_comp_iff.mp hv
+  hw.of_comp_iff.mp hv
 
 theorem sphereInteriorToCarrier_smoothEmbedding :
     IsSmoothEmbedding (𝓡 3) (𝓡∂ 3) ∞ sphereInteriorToCarrier :=
   DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF
-    (by simp) sphereInteriorToCarrier_smooth sphereInteriorToCarrier_embedding
+    (by decide) sphereInteriorToCarrier_smooth sphereInteriorToCarrier_embedding
     (fun p => (sphereInteriorToCarrier_mfderiv p).injective) sphereInteriorToCarrier_interior
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial
