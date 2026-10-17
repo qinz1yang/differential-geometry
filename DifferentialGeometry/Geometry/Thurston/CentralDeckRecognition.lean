@@ -30,8 +30,8 @@ theorem rawGraphPresentation_of_centralDeck (Q : ConnectedClosedOrientedManifold
       0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
     (g : G) (hg : g ≠ 1) (hc : g ∈ Subgroup.center G) :
     Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
-  obtain ⟨q, hq, hfix⟩ := exists_centralDeck_fixedVector G hfree g hg hc
+  obtain ⟨q, h⟩ := exists_centralDeck_fixedVector G hfree g hg hc
   exact rawGraphPresentation_of_invariantAxisDeck Q G p hp hs hrel hdisc hcov
-    hfree hdet q hq hfix
+    hfree hdet q h.1 h.2
 
 end GC.GraphManifold.FlatTorus

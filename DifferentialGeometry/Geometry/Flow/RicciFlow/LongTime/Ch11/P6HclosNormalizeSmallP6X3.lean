@@ -236,11 +236,14 @@ theorem canonicalLateCore_of_normalizedS_hclos_P6X3 :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
-  obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_P6X2.{u}
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
+  have hP6X2 := false_of_selected_eventInterior_lateHI_P6X2.{u}
+  choose epsW hepsW hB using hP6X2
+  have hKdata := KdataRescale_P6X3.{u}
+  choose Phi hPhi hK using hKdata
   refine ⟨epsW, hepsW, ?_⟩
   intro ε hε hsmall' hεW hεX hεN hεcone
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
+  have hBC := hB ε hε hsmall' hεW hεX hεN hεcone
+  choose C hC hB' using hBC
   refine ⟨C, hC, ?_⟩
   intro C1 C2 Ctime hC1 hC2 hCt
   intro P g F q hanti hcan hder hgap hrest
@@ -285,14 +288,20 @@ theorem canonicalLateCore_of_normalizedS_hclos_P6X3 :
           False := by
     intro ind c hc K Kh Ho Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos
       hRr hL hsel hgood hwin hwin' hroom hradii hev hlt
-    obtain ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-      hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, ⟨d⟩, hdistQ,
-      ⟨κ, Aκ, r, ρV, hκ, hρV, hroomκ, hdistσ, hκR⟩, hscalU⟩ :=
-      hgap ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL
-        hsel hgood hwin hwin' hroom hradii hev hlt
-    obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
-      hK (fun k => F.tower.history (ind k)) c hc Ctime₀ Q T₀ p pF recordsK a₀ recordsF ha₀ hHI
-        hcanK hδF hscaleK hbirthA hslabK
+    have hgapData := hgap ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L
+      hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii hev hlt
+    choose Ctime₀ Q T₀ p pF recordsK a₀ hconj using hgapData
+    obtain ⟨⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK, hbirthA, hslabK, hT₀a,
+      hQR, hcwpL, ⟨d⟩, hdistQ, ⟨κ, Aκ, r, ρV, hκ, hρV, hroomκ, hdistσ, hκR⟩, hscalU⟩ := hconj
+    have rescaleData := hK (fun k => F.tower.history (ind k)) c hc Ctime₀ Q T₀ p pF recordsK a₀
+      recordsF ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+    have hHI' := rescaleData.1
+    have hcanK' := rescaleData.2.1
+    have hδF' := rescaleData.2.2.1
+    have hscaleK' := rescaleData.2.2.2.1
+    have hbirthA' := rescaleData.2.2.2.2.1
+    have hpinch' := rescaleData.2.2.2.2.2.1
+    have hslab' := rescaleData.2.2.2.2.2.2
     have hT₀a' : ∀ n, max 1 (T₀ n / c n) ≤ (aSeed n : ℝ) := fun n => by
       refine max_le (h1 n) ?_
       rw [div_le_iff₀ (hc n)]
@@ -314,14 +323,15 @@ theorem canonicalLateCore_of_normalizedS_hclos_P6X3 :
       (fun _ => 1) hL hsm hclock hRr1 hwin hlate le_rfl
       (fun n => (F.tower.history (ind n)).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n)
         (hHI n)) hscalU
-    refine hB' hC1 hC2 hCt hPhi (K := K) (Q := fun n => c n * Q n)
+    refine hB' (C1' := C1) (C2' := C2) (Ctime' := Ctime) hC1 hC2 hCt (Ctime := Ctime₀)
+      (phi := Phi) hPhi (K := K) (Q := fun n => c n * Q n)
       (T₀ := fun n => max 1 (T₀ n / c n)) (p := fun n => (p n).rescale_P6N (c n) (hc n))
       (pF := fun n => (pF n).rescale_P6N (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
       (recordsK := fun n => (F.tower.history (ind n)).recordsKRescale_P6X3 (hc n) (recordsK n))
       (fun n i => (recordsF n i).rescale_P6M (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
       hbirthA' hpinch' hslab' Kh rfl σ y hev R hRdef hRpos hlt hQR
       (fun n j' yG' hy hcw => ?_) d Tn aSeed haT hsT has hT₀a' pT seedTrace L hL 4 (by norm_num)
-      hgood hwin hdistQ hκ r ρV hρV hroomκ hdistσ hκR hclosG hsel
+      hgood hwin hdistQ (Aκ := Aκ) (κ := κ) hκ r ρV hρV hroomκ hdistσ hκR hclosG hsel
     obtain ⟨i, hi, hl, A, b, x, hA, hx, ht⟩ := hcw
     have hi' : T₀ n ≤ (F.tower.history (ind n)).time i.succ :=
       RetainedCoreHistory.le_time_of_rescale_P6X3 (hc n)
@@ -372,10 +382,10 @@ theorem canonicalLateCore_of_normalizedS_hclos_P6X3 :
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith only [hk1, hk2]
+    have hk1 : (k : ℝ) + 1 ≤ (ψ (k + 1) : ℝ) := by
+      have hk : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := Nat.cast_le.mpr (hψ.id_le (k + 1))
+      simpa only [Nat.cast_add, Nat.cast_one] using hk
+    exact (hk1.trans_lt (lt_add_one _)).trans_le (hRr (ψ (k + 1)))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

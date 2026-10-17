@@ -32,7 +32,13 @@ theorem emptyVariationalStrip_reducedLength (H : ObservedHistory.{u})
     (hpos : 0 < H.horizon) (p : (H.stage 0).Carrier) (u : ℝ)
     (x : (H.stage 0).Carrier) :
     (emptyVariationalStrip H hpos p).reducedLength u x = 0 := by
-  simp [emptyVariationalStrip, VariationalStrip.reducedLength, reducedLength]
+  have h : (emptyVariationalStrip H hpos p).reducedLength u x = sInf (∅ : Set ℝ) := by
+    dsimp only [emptyVariationalStrip, VariationalStrip.reducedLength, reducedLength]
+    congr 1
+    ext r
+    simp
+  rw [h]
+  simp
 
 theorem not_exists_emptyVariationalStrip_admissible (H : ObservedHistory.{u})
     (hpos : 0 < H.horizon) (p : (H.stage 0).Carrier) :
@@ -47,7 +53,8 @@ theorem forall_isLeast_emptyVariationalStrip (H : ObservedHistory.{u})
       ((emptyVariationalStrip H hpos p).reducedLength u x) := by
   refine ⟨⟨x, rfl⟩, ?_⟩
   rintro _ ⟨z, rfl⟩
-  simp [emptyVariationalStrip_reducedLength H hpos p u]
+  exact le_of_eq ((emptyVariationalStrip_reducedLength H hpos p u x).trans
+    (emptyVariationalStrip_reducedLength H hpos p u z).symm)
 
 theorem not_exists_reachable_emptyVariationalStrip (H : ObservedHistory.{u})
     (hpos : 0 < H.horizon) (p : (H.stage 0).Carrier) (u : ℝ)
@@ -83,7 +90,7 @@ theorem isReducedLengthAttainment_emptyVariationalStrip (H : ObservedHistory.{u}
     IsReducedLengthAttainment (emptyVariationalStrip H hpos p) u := by
   intro x _ hreach
   obtain ⟨γ, hγ, -⟩ := hreach
-  simp [emptyVariationalStrip] at hγ
+  exact False.elim hγ
 
 theorem not_hasAdmissibleCurve_emptyVariationalStrip (H : ObservedHistory.{u})
     (hpos : 0 < H.horizon) (p : (H.stage 0).Carrier) :

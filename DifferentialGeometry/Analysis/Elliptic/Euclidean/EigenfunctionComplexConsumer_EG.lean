@@ -31,11 +31,9 @@ theorem exists_positive_dirichlet_eigenfunction_complex_ball_EG :
       (fun _ _ => one_pos) (fun φ _ _ _ => by
         simp only [zero_mul, integral_zero, add_zero]
         exact integral_nonneg fun x => add_nonneg (sq_nonneg _) (sq_nonneg _))
-  refine ⟨u, μ, hu, hpos, hμ, by simpa using hN, fun z hz => ?_, fun φ h1 h2 h3 => ?_⟩
-  · have := hEq z hz
-    simp only [zero_mul, add_zero] at this
-    linarith
-  · have := hmin φ h1 h2 h3
-    simpa using this
+  refine ⟨u, μ, hu, hpos, hμ, by simpa only [one_mul, mul_one] using hN, fun z hz => ?_,
+    fun φ h1 h2 h3 => ?_⟩
+  · simpa only [zero_mul, add_zero, mul_one, one_mul] using hEq z hz
+  · simpa only [zero_mul, one_mul, integral_zero, add_zero] using hmin φ h1 h2 h3
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

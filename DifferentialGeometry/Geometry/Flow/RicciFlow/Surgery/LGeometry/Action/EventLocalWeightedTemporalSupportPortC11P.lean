@@ -305,6 +305,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   clear hSupport hnode
   refine ⟨gamma, hgamma, hgammaAC, hgammaInt, hstart, hend, hnodes,
     hattain.trans hcost, hcross, ?_⟩
+  clear hgamma hgammaAC hgammaInt hnodes hattain hcross
   have hstart' : gamma ⟨last, hle, le_rfl⟩ 0 = x := hstart
   have hend' : gamma ⟨first, le_rfl, hle⟩ v = q := hend
   obtain ⟨U, F, hFData⟩ := hSupports 1 (by norm_num)
@@ -318,6 +319,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   have hclockJet := hFData.2.2.2.2.2.2.2.1
   have hlap := hFData.2.2.2.2.2.2.2.2.1
   have _hphysical := hFData.2.2.2.2.2.2.2.2.2
+  clear hSupports _hphysical
   have hqU' : (q, v) ∈ U := by
     have h := hqU
     rw [hend] at h
@@ -353,13 +355,12 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
       laplacian (LeviCivita g) g (fun z => F (z, v)) y <
         3 / v - v * metricScalarAt g y - L / (2 * v ^ 2) +
           g.inner y Vy Vy / (4 * v) + 1 / (2 * v) := by
-    as_aux_lemma =>
-      subst y
-      dsimp only
-      refine ⟨hgradient, hclockJet, ?_⟩
-      have h := hlap
-      rw [hLoriginal] at h
-      exact h
+    subst y
+    dsimp only
+    refine ⟨hgradient, hclockJet, ?_⟩
+    have h := hlap
+    rw [hLoriginal] at h
+    exact h
   obtain ⟨hgradient', hclockJet', hlap'⟩ := hjetTransport q hend
   obtain ⟨hfinite, hlocalMin⟩ :=
     H.isLocalMin_physical_weighted_of_extended_minimum_and_same_support
@@ -380,11 +381,18 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
       ENNReal.ofReal (r * (A * (1 - 2 * ((t.val - (t.val - v ^ 2)) / r ^ 2)) + 1 / 10)) := by
     simpa only [hend, show t.val - (t.val - v ^ 2) = v ^ 2 by ring, mul_div_assoc]
       using hinside
-  obtain ⟨W, _hbranch, hWcontact, hWspace, hWtime, hWmin, hWdiff, hWlap, hWheat⟩ :=
+  obtain ⟨W, hWRest⟩ :=
     H.exists_weighted_physical_history_support_on_half_seed_clock A 3 hA (by norm_num)
       first last hle t.val (3 / a₀) hv hpast gamma U F hU hqU hFC2 hFvalue hcostCurve
       hupper hgradient hclockJet (1 / (2 * v)) hlap r hr hhalf hroomCurve O hSeedRicci
       hinsideCurve (by simpa only [hstart', hend'] using hlocalMin)
+  have hWcontact := hWRest.2.1
+  have hWspace := hWRest.2.2.1
+  have hWtime := hWRest.2.2.2.1
+  have hWmin := hWRest.2.2.2.2.1
+  have hWdiff := hWRest.2.2.2.2.2.1
+  have hWlap := hWRest.2.2.2.2.2.2.1
+  have hWheat := hWRest.2.2.2.2.2.2.2
   have herror : 2 * v * (1 / (2 * v)) = 1 := by field_simp [hv.ne']
   simp only [hstart', hend', herror, show (6 : ℝ) + 1 = 7 by norm_num]
     at hWcontact hWspace hWtime hWmin hWdiff hWlap hWheat
@@ -418,26 +426,25 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   have hseedNear : ∀ᶠ w in 𝓝 v, (aSeed : ℝ) < t.val - w ^ 2 :=
     hclockCont.eventually (Ioi_mem_nhds hseedMargin)
   have hMstage : ∀ᶠ w in 𝓝 v, M w = Mstage w := by
-    as_aux_lemma =>
-      filter_upwards [hpastNear, hseedNear] with w hpw hsw
-      let aw : Icc (0 : ℝ) H.horizon :=
-        ⟨t.val - w ^ 2, aSeed.property.1.trans hsw.le,
-          (sub_le_self t.val (sq_nonneg w)).trans t.property.2⟩
-      have hawt : aw ≤ t := sub_le_self t.val (sq_nonneg w)
-      have hawseed : aSeed ≤ aw := hsw.le
-      have hawDomain : (aw : ℝ) ∈ H.stageDomain first :=
-        H.mem_stageDomain_of_mem_Ioo hpw
-      have hstage : H.activeStage aw = first := (H.mem_stageDomain_iff aw first).mp hawDomain
-      have hwhole (j : Fin (H.eventCount + 1))
-          (hjs : H.activeStage aSeed ≤ j) (hjl : j ≤ last) (hj : j = first) :
-          sInf (Set.range (H.physicalWeightedCost j last hjl t.val (3 / a₀) r A w x
-            (seedTrace.point j hjs hjl))) = Mstage w := by
-        subst j
-        rfl
-      dsimp only [M, tracedPhysicalWeightedMinimum]
-      rw [dite_eq_left hsw.le]
-      exact hwhole (H.activeStage aw) (H.activeStage_mono hawseed)
-        (H.activeStage_mono hawt) hstage
+    filter_upwards [hpastNear, hseedNear] with w hpw hsw
+    let aw : Icc (0 : ℝ) H.horizon :=
+      ⟨t.val - w ^ 2, aSeed.property.1.trans hsw.le,
+        (sub_le_self t.val (sq_nonneg w)).trans t.property.2⟩
+    have hawt : aw ≤ t := sub_le_self t.val (sq_nonneg w)
+    have hawseed : aSeed ≤ aw := hsw.le
+    have hawDomain : (aw : ℝ) ∈ H.stageDomain first :=
+      H.mem_stageDomain_of_mem_Ioo hpw
+    have hstage : H.activeStage aw = first := (H.mem_stageDomain_iff aw first).mp hawDomain
+    have hwhole (j : Fin (H.eventCount + 1))
+        (hjs : H.activeStage aSeed ≤ j) (hjl : j ≤ last) (hj : j = first) :
+        sInf (Set.range (H.physicalWeightedCost j last hjl t.val (3 / a₀) r A w x
+          (seedTrace.point j hjs hjl))) = Mstage w := by
+      subst j
+      rfl
+    dsimp only [M, tracedPhysicalWeightedMinimum]
+    rw [dite_eq_left hsw.le]
+    exact hwhole (H.activeStage aw) (H.activeStage_mono hawseed)
+      (H.activeStage_mono hawt) hstage
   have h4v : 4 * v ^ 2 < t.val := by nlinarith only [hhalf, hT]
   have h4Cont : ContinuousAt (fun w : ℝ => 4 * w ^ 2) v :=
     continuousAt_const.mul (continuousAt_id.pow 2)
@@ -447,32 +454,31 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   have hnonnegative (w : ℝ) (hw : 0 < w) (hwr : w < 3 * r / 4)
       (h4w : 4 * w ^ 2 < t.val) (y : (H.stage first).Carrier) :
       (0 : WithTop ℝ) ≤ H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O y := by
-    as_aux_lemma =>
-      unfold physicalWeightedCost
-      dsimp only
-      split_ifs with hins
-      · have harg : (riemannianEDistOf (H.stageMetric first (t.val - w ^ 2)) O y).toReal / r -
-            A * (1 - 2 * w ^ 2 / r ^ 2) < 1 / 10 := by
-          have hd := ENNReal.toReal_lt_of_lt_ofReal hins
-          apply (sub_lt_iff_lt_add).mpr
-          apply (div_lt_iff₀ hr).mpr
-          exact hd.trans_eq (by ring)
-        have hphi := DifferentialGeometry.Analysis.SingularBarrier.pos harg
-        generalize hc : H.regularizedCost first last hle t.val (3 / a₀) 0 w x y = cost
-        cases cost using WithTop.recTopCoe with
-        | top => simp only [WithTop.map_top]; exact le_top
-        | coe ell =>
-          have hlow := H.regularizedCost_ge_neg_clock_of_recent records ha₀ hfixed hscalar
-            first last hle t.val w hw h4w x y
-          rw [hc] at hlow
-          have hlowReal : -w ≤ ell := WithTop.coe_le_coe.mp hlow
-          have hroom : 0 ≤ ell + r := by linarith only [hlowReal, hwr, hr]
-          have hz : 0 ≤ 2 * w * ell + 2 * r * w := by
-            exact (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hw.le)
-              hroom).trans_eq (by ring)
-          rw [WithTop.map_coe]
-          exact WithTop.coe_le_coe.mpr (mul_nonneg hphi.le hz)
-      · exact le_top
+    unfold physicalWeightedCost
+    dsimp only
+    split_ifs with hins
+    · have harg : (riemannianEDistOf (H.stageMetric first (t.val - w ^ 2)) O y).toReal / r -
+          A * (1 - 2 * w ^ 2 / r ^ 2) < 1 / 10 := by
+        have hd := ENNReal.toReal_lt_of_lt_ofReal hins
+        apply (sub_lt_iff_lt_add).mpr
+        apply (div_lt_iff₀ hr).mpr
+        exact hd.trans_eq (by ring)
+      have hphi := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+      generalize hc : H.regularizedCost first last hle t.val (3 / a₀) 0 w x y = cost
+      cases cost using WithTop.recTopCoe with
+      | top => simp only [WithTop.map_top]; exact le_top
+      | coe ell =>
+        have hlow := H.regularizedCost_ge_neg_clock_of_recent records ha₀ hfixed hscalar
+          first last hle t.val w hw h4w x y
+        rw [hc] at hlow
+        have hlowReal : -w ≤ ell := WithTop.coe_le_coe.mp hlow
+        have hroom : 0 ≤ ell + r := by linarith only [hlowReal, hwr, hr]
+        have hz : 0 ≤ 2 * w * ell + 2 * r * w := by
+          exact (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hw.le)
+            hroom).trans_eq (by ring)
+        rw [WithTop.map_coe]
+        exact WithTop.coe_le_coe.mpr (mul_nonneg hphi.le hz)
+    · exact le_top
   have hBdd (w : ℝ) (hw : 0 < w) (hwr : w < 3 * r / 4) (h4w : 4 * w ^ 2 < t.val) :
       BddBelow (Set.range (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O)) := by
     refine ⟨0, ?_⟩
@@ -487,17 +493,14 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
       (hcostw : H.regularizedCost first last hle t.val (3 / a₀) 0 w x q ≠ ⊤) :
       H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O q =
         (actualWeighted (t.val - w ^ 2) q : WithTop ℝ) := by
-    as_aux_lemma =>
-      obtain ⟨ell, hell⟩ := WithTop.ne_top_iff_exists.mp hcostw
-      unfold physicalWeightedCost
-      rw [ite_eq_left hinsidew, ← hell, WithTop.map_coe]
-      apply congrArg (fun z : ℝ => (z : WithTop ℝ))
-      simp only [actualWeighted, actualArg,
-        show t.val - (t.val - w ^ 2) = w ^ 2 by ring, Real.sqrt_sq hw.le,
-        ← hell, WithTop.untopD_coe, mul_div_assoc]
-  have hcostne : H.regularizedCost first last hle t.val (3 / a₀) 0 v x q ≠ ⊤ := by
-    rw [hcost]
-    exact WithTop.coe_ne_top
+    obtain ⟨ell, hell⟩ := WithTop.ne_top_iff_exists.mp hcostw
+    unfold physicalWeightedCost
+    rw [ite_eq_left hinsidew, ← hell, WithTop.map_coe]
+    apply congrArg (fun z : ℝ => (z : WithTop ℝ))
+    simp only [actualWeighted, actualArg,
+      show t.val - (t.val - w ^ 2) = w ^ 2 by ring, Real.sqrt_sq hw.le,
+      ← hell, WithTop.untopD_coe, mul_div_assoc]
+  have hcostne : H.regularizedCost first last hle t.val (3 / a₀) 0 v x q ≠ ⊤ := hfiniteCost
   have hMstagev : Mstage v = (actualWeighted t0 q : WithTop ℝ) := by
     have hupperM : Mstage v ≤ H.physicalWeightedCost first last hle t.val (3 / a₀) r A v x O q :=
       csInf_le (hBdd v hv hvr h4v) (Set.mem_range_self q)
@@ -548,32 +551,31 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
     hclockCont.eventually hWtime
   have hNear : ∀ᶠ w in 𝓝 v,
       M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2) := by
-    as_aux_lemma =>
-      filter_upwards [hinsideNear, hUNear, hclockNear, h4Near, hWNear, hMstage]
-        with w hins hUw hw h4w hWw hStage
-      have hcostw : H.regularizedCost first last hle t.val (3 / a₀) 0 w x q ≠ ⊤ :=
-        ne_top_of_le_ne_top WithTop.coe_ne_top (hupper' (q, w) hUw)
-      have hMupper : M w ≤ (actualWeighted (t.val - w ^ 2) q : WithTop ℝ) := by
-        rw [hStage]
-        exact (csInf_le (hBdd w hw.1 hw.2 h4w) (Set.mem_range_self q)).trans_eq
-          (hValue w hw.1 hins hcostw)
-      have hMfin : M w ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hMupper
-      have hMnonneg : (0 : WithTop ℝ) ≤ M w := by
-        rw [hStage]
-        apply le_csInf (hRange w)
-        rintro _ ⟨y, rfl⟩
-        exact hnonnegative w hw.1 hw.2 h4w y
-      obtain ⟨value, hvalue⟩ := WithTop.ne_top_iff_exists.mp hMfin
-      have hmw : m w = value := by
-        dsimp only [m]
-        rw [← hvalue]
-        rfl
-      rw [← hvalue] at hMnonneg hMupper
-      refine ⟨hMfin, ?_, ?_⟩
-      · rw [hmw]
-        exact WithTop.coe_le_coe.mp hMnonneg
-      · rw [hmw]
-        exact (WithTop.coe_le_coe.mp hMupper).trans hWw
+    filter_upwards [hinsideNear, hUNear, hclockNear, h4Near, hWNear, hMstage]
+      with w hins hUw hw h4w hWw hStage
+    have hcostw : H.regularizedCost first last hle t.val (3 / a₀) 0 w x q ≠ ⊤ :=
+      ne_top_of_le_ne_top WithTop.coe_ne_top (hupper' (q, w) hUw)
+    have hMupper : M w ≤ (actualWeighted (t.val - w ^ 2) q : WithTop ℝ) := by
+      rw [hStage]
+      exact (csInf_le (hBdd w hw.1 hw.2 h4w) (Set.mem_range_self q)).trans_eq
+        (hValue w hw.1 hins hcostw)
+    have hMfin : M w ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hMupper
+    have hMnonneg : (0 : WithTop ℝ) ≤ M w := by
+      rw [hStage]
+      apply le_csInf (hRange w)
+      rintro _ ⟨y, rfl⟩
+      exact hnonnegative w hw.1 hw.2 h4w y
+    obtain ⟨value, hvalue⟩ := WithTop.ne_top_iff_exists.mp hMfin
+    have hmw : m w = value := by
+      dsimp only [m]
+      rw [← hvalue]
+      rfl
+    rw [← hvalue] at hMnonneg hMupper
+    refine ⟨hMfin, ?_, ?_⟩
+    · rw [hmw]
+      exact WithTop.coe_le_coe.mp hMnonneg
+    · rw [hmw]
+      exact (WithTop.coe_le_coe.mp hMupper).trans hWw
   have harg : actualArg t0 q < 1 / 10 := by
     have hd := ENNReal.toReal_lt_of_lt_ofReal hinside
     dsimp only [actualArg, t0]
@@ -966,9 +968,12 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
         (∀ᶠ w in 𝓝 v, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2)) ∧
         ∃ psi : ℝ → ℝ, ∃ d : ℝ,
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0 := by
-  obtain ⟨request, hrequest, hwindow, hSupport⟩ :=
+  obtain ⟨request, hRest⟩ :=
     exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles
       a₀ c Rbirth Cderiv ha₀ hc hRbirth
+  have hrequest := hRest.1
+  have hwindow := hRest.2.1
+  have hSupport := hRest.2.2
   refine ⟨request, hrequest, hwindow, ?_⟩
   intro H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
     aSeed hSeedTime hSeedClock seedTrace _C _D a has hat v hv hhalf hclock _hpole
@@ -1114,8 +1119,10 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_requests
       a₀ c Rbirth Cderiv ha₀ hc hRbirth
   refine ⟨request, ?_, hrequests.2.2⟩
   intro Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
-  obtain ⟨hε, _hεhalf, hR, _hRbirthR, _hm, hδ⟩ :=
+  obtain ⟨hε, hReqRest⟩ :=
     hrequests.1 Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+  have hR := hReqRest.2.1
+  have hδ := hReqRest.2.2.2.2
   exact ⟨hε, hR, hδ⟩
 
 theorem distinct_pole_initializer_receives_event_local_half_clock_support
@@ -1182,10 +1189,13 @@ theorem distinct_pole_initializer_receives_event_local_half_clock_support
   let m : ℝ → ℝ := fun w => (M w).untopD 0
   let f : ℝ → ℝ := fun w =>
     Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w
-  obtain ⟨⟨e, he, her, _heTerm, heage, _hecube, hminima⟩, hfinite, hlimit⟩ :=
+  obtain ⟨hInit, hfinite, hlimit⟩ :=
     H.exists_distinct_pole_initial_weighted_minimum_and_limit parameters records ha₀
       hfixed hscalar aSeed t hSeedTime p x r rho A hr hA hSeedClock seedTrace
       htest hT hpole hdist
+  obtain ⟨e, he, her, hInitRest⟩ := hInit
+  have heage := hInitRest.2.1
+  have hminima := hInitRest.2.2.2
   have hD : 1 < D := by
     dsimp only [D]
     linarith only [Real.exp_pos (C / 2 + 32 / Real.sqrt 2)]

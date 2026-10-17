@@ -50,15 +50,16 @@ theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric
       ((D.component i).model.boundary (D.component i).Carrier = ∅ ∧
         ∃ G : GC.Geometry.GeometricStructure (D.component i).model (D.component i).Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) := by
-  have : ConnectedSpace (D.component i).Carrier := D.components.connected i
+  have instConn : ConnectedSpace (D.component i).Carrier := D.components.connected i
   cases piece with
   | hyperbolic geometry model_eq => exact Or.inl ⟨.hyperbolic geometry model_eq⟩
   | collapsed h _ hh =>
     obtain ⟨G⟩ := collapse (D.component i) h hh
     exact Or.inl ⟨.graph G⟩
   | nonnegative h _ hclosed hcurvature =>
-    exact Or.inr ⟨hclosed, GC.Geometry.closed_nonnegative_sectional_classification_unconditional
-      (D.component i) h hclosed hcurvature⟩
+    exact Or.inr ⟨hclosed,
+      @GC.Geometry.closed_nonnegative_sectional_classification_unconditional
+        (D.component i) instConn h hclosed hcurvature⟩
 
 /-- A piece with nonempty boundary is hyperbolic or carries a raw graph presentation, given only
 the static theorem at `(K, A, w₀)`. -/

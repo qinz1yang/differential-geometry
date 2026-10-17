@@ -42,20 +42,17 @@ theorem exists_lRegularizedMinC1On
           delta a = x → delta b = y →
           lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b := by
   obtain ⟨gamma, m, t, p, uLim, _beta, _u, hgamma, hga, hgb, hcost,
-      hmin, htmono, ht0, htlast, hsrc, hrep, _hbeta, _hbetaa, _hbetab,
-      _hsrcBeta, _hrepBeta, _hu, _huniformBeta, _hbetaAct⟩ :=
+      hmin, htmono, ht0, htlast, hsrc, hrep, _rest⟩ :=
     exists_lRegularizedMinC1 (I := I) S hS T t0 t1 a b hab.le htime hback x y
       alpha0 halpha0 h0a h0b hreg
   have hmin' : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
       delta a = gamma a → delta b = gamma b →
-      lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b := by
-    intro delta hdelta hda hdb
-    exact hmin delta hdelta (hda.trans hga) (hdb.trans hgb)
-  have hc1 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma
-      (Icc a b) :=
+      lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b :=
+    fun delta hdelta hda hdb => hmin delta hdelta (hda.trans hga) (hdb.trans hgb)
+  exact ⟨gamma,
     lMinCurve_c1 (I := I) S hS T a b hab t htmono ht0 htlast p gamma
-      hgamma uLim hsrc hrep hreg hmin'
-  exact ⟨gamma, hc1, hga, hgb, hcost, hmin⟩
+      hgamma uLim hsrc hrep hreg hmin',
+    hga, hgb, hcost, hmin⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

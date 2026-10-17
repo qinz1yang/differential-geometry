@@ -91,7 +91,7 @@ def loopArcLayer : ArcLayer (NoCuts.carrier standardThreeSphereLift.{0})
           · exact Or.inl (Or.inr hp)
         · rw [loopBallWholeFace_partition]
           exact Or.inr hp
-        · norm_num at he
+        · exact absurd he (by decide)
       · intro hp
         rw [loopBallWholeFace_partition] at hp
         rcases hp with (hp | hp) | hp
@@ -107,8 +107,8 @@ def loopArcLayer : ArcLayer (NoCuts.carrier standardThreeSphereLift.{0})
       simp only [mem_union,mem_iUnion]
       constructor
       · rintro ((⟨_h,_b,he,_hp⟩ | ⟨_j,he,_hp⟩) | ⟨_j,_he,hp⟩)
-        · norm_num at he
-        · norm_num at he
+        · exact absurd he (by decide)
+        · exact absurd he (by decide)
         · exact hp
       · exact fun hp => Or.inr ⟨(0 : Fin 1),by trivial,hp⟩
   face_region_inter := by
@@ -130,7 +130,7 @@ def loopArcLayer : ArcLayer (NoCuts.carrier standardThreeSphereLift.{0})
             rw [loopBallWholeFace_region]
             exact hp
           exact hr
-        · norm_num at he
+        · exact absurd he (by decide)
     · change loopComplementFace ∩ loopCircleRegion =
         (⋃ _j : Fin 1, ⋃ (_ : (0 : Fin 2) = 1), Set.range loopBallAnnulus) ∪
         (⋃ _j : Fin 1, ⋃ (_ : (1 : Fin 2) = 1), loopComplementFace)
@@ -139,7 +139,7 @@ def loopArcLayer : ArcLayer (NoCuts.carrier standardThreeSphereLift.{0})
       constructor
       · exact fun hp => Or.inr ⟨(0 : Fin 1),by trivial,hp.1⟩
       · rintro (⟨_j,he,_hp⟩ | ⟨_j,_he,hp⟩)
-        · norm_num at he
+        · exact absurd he (by decide)
         · refine ⟨hp,?_⟩
           rw [← loopCircleRegion_core_inter] at hp
           exact hp.1

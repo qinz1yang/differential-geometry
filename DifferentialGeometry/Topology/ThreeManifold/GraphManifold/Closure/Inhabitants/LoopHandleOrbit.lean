@@ -24,7 +24,10 @@ private theorem handleOrbit_model_bound {y : ModelSpace}
   have hm := zoneChartMap_mem_modelSlab (by norm_num : 0 < (1 / 16 : ℝ))
     (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8) (by norm_num : 0 < (1 : ℕ)) 0 hy
   have hn := norm_nonneg (zoneChartMap (1 / 16) 0 y).1
-  nlinarith [hm.1]
+  have h2 : ‖(zoneChartMap (1 / 16) 0 y).1‖ ^ 2 ≤ (13 / 10 : ℝ) ^ 2 :=
+    pow_le_pow_left₀ hn hm.1.le 2
+  have h3 : ((13 : ℝ) / 10) ^ 2 ≤ 2 := by norm_num
+  linarith
 
 private theorem handleOrbit_plane (θ : Circle) : modelPlaneComplex (planeOfCircle θ) = θ := by
   rw [modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
@@ -34,7 +37,8 @@ def loopHandleRotation (y : ModelSpace) (θ : Circle) : ModelSpace :=
 
 theorem loopHandleRotation_norm (y : ModelSpace) (θ : Circle) :
     ‖(loopHandleRotation y θ).1‖ = ‖y.1‖ := by
-  have hθ : ‖planeOfCircle θ‖ = 1 := by simp [planeOfCircle]
+  have hθ : ‖planeOfCircle θ‖ = 1 := by
+    rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
   change ‖‖y.1‖ • planeOfCircle θ‖ = ‖y.1‖
   rw [norm_smul, hθ, mul_one, Real.norm_of_nonneg (norm_nonneg _)]
 
@@ -54,7 +58,7 @@ private theorem handleOrbit_coord_nonzero {y : ModelSpace}
   apply hd
   rw [handleOrbit_chart, sphereFirst_modelSphere 1 (handleOrbit_model_bound hy),
     zoneChartMap_apply]
-  simp [he, modelFirst, modelPlaneComplex]
+  simp only [he, smul_zero, modelFirst, map_zero]
 
 private theorem handleOrbit_amplitude_pos {y : ModelSpace}
     (hy : y ∈ loopActualHandleChart.source) (hd : loopActualHandleChart y ∈ loopCircleDomain) :

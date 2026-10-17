@@ -91,20 +91,12 @@ theorem exists_ricciDeTurckRemainder_lowOrder_spectralSobolev_bounds
   intro T hT δ hδ_le hδ0 hδ hδZ
   obtain ⟨A, hsplit, hcap, hHi, hLo⟩ :=
     hrem T hT hδ_le hδ0 hδ hδZ
-  let Q : ℝ :=
-    K * (1 + covariantJetNormSq (I := I) (M := M) g 3 T) ^ 6
-  have hjet : 0 ≤ covariantJetNormSq (I := I) (M := M) g 3 T := by
-    unfold covariantJetNormSq
-    exact Finset.sum_nonneg fun j _ => sq_nonneg _
-  have hQ : 0 ≤ Q := by
-    exact mul_nonneg hK (pow_nonneg (by linarith) 6)
+  have hjet : 0 ≤ covariantJetNormSq (I := I) (M := M) g 3 T :=
+    covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T
   obtain ⟨hHiNorm, hLoNorm, hHiCore, hLoCore, hcompat⟩ :=
-    hextensions A Q hQ
-      (by simpa only [Q] using hHi)
-      (by simpa only [Q] using hLo)
-  refine ⟨A, hsplit, hcap, ?_, ?_, hHiCore, hLoCore, hcompat⟩
-  · simpa only [Q] using hHiNorm
-  · simpa only [Q] using hLoNorm
+    hextensions A (K * (1 + covariantJetNormSq (I := I) (M := M) g 3 T) ^ 6)
+      (mul_nonneg hK (pow_nonneg (add_nonneg zero_le_one hjet) 6)) hHi hLo
+  exact ⟨A, hsplit, hcap, hHiNorm, hLoNorm, hHiCore, hLoCore, hcompat⟩
 
 end IntrinsicSpectral
 end RicciFlow

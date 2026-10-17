@@ -46,12 +46,14 @@ theorem cylindricalChart.exists_regular_data_of_boundary_sections
   have hsurj (w : W) : Function.Surjective (mfderiv I J ι w) :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
       (f := (mfderiv I J ι w).toLinearMap)).mp (hinj w)
-  have hτne : τ ≠ 0 := by rcases hτ with rfl | rfl <;> norm_num
+  have hτne : τ ≠ 0 := by
+    rcases hτ with rfl | rfl
+    · exact one_ne_zero
+    · exact neg_ne_zero.mpr one_ne_zero
   obtain ⟨hu, hreg⟩ := C.contMDiff_and_mvfderiv_affine_axial_ne_zero ι hι hsurj htarget τ c hτne
-  refine ⟨hu, ?_⟩
-  exact exists_regular_endpoints_of_extreme_neck_sections ι hι hemb hinj hdim
+  exact ⟨hu, exists_regular_endpoints_of_extreme_neck_sections ι hι hemb hinj hdim
     C C t₀ t₁ τ τ c c hτ S₀ S₁ hboundary hsection₀ hsection₁ himage₀ himage₁
     (fun w ↦ τ * C.axial (ι w) + c) hu hreg
-    (Eventually.of_forall (fun _ ↦ rfl)) (Eventually.of_forall (fun _ ↦ rfl)) r hr hcollar hinward
+    (Eventually.of_forall (fun _ ↦ rfl)) (Eventually.of_forall (fun _ ↦ rfl)) r hr hcollar hinward⟩
 
 end DifferentialGeometry.Geometry.Neck

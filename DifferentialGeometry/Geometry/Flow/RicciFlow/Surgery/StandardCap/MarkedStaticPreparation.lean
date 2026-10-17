@@ -38,16 +38,12 @@ theorem exists_uniform_marked_recentered_static_preparation :
   intro D hD m ε hε
   obtain ⟨δ₁, hδ₁, hquarter, hprep⟩ := hfactory D hD m ε hε
   refine ⟨min δ₁ (1 / 8646), lt_min hδ₁ (by norm_num), (min_le_left _ _).trans_lt hquarter, ?_⟩
-  intro M _ _ _ _ g δ k N hδ hk e he side
-  dsimp only
-  let d₀ := (N.rotatedDatum e he side).lowerOrder hk
-  intro σ hσ
+  intro M _ _ _ _ g δ k N hδ hk e he side d₀ σ hσ
   obtain ⟨hfit, d, hmap, hside, hratio, out, hout⟩ := hprep δ N.delta_pos
     (hδ.trans (min_le_left _ _)) g N.center d₀ σ hσ
   have hbound := N.rotatedDatum_offset_scalar_bounds e he side (by omega)
     (hδ.trans (min_le_right _ _)) hσ
-  have hscale : metricScalarAt g N.center = N.scale := N.scale_scalar.symm
-  rw [hscale] at hratio
+  rw [← N.scale_scalar] at hratio
   exact ⟨hfit, d, hmap, hside, hratio, hbound.1, hbound.2, out, hout⟩
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

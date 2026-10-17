@@ -39,7 +39,7 @@ theorem IsPiecewiseAffineOn.exists_simplicialComplex_doublePointInvolution_relat
   let B (j : J) := Q ∩ (C j ×ˢ P)
   have hQ : IsPolyhedron Q := hf.isPolyhedron_doublePointRelation hP hloc
   obtain ⟨L, hLfin, hLQ, hLA, hLB⟩ :=
-    hQ.exists_simplicialComplex_affineInvolution_relative A hA hAQ B
+    hQ.exists_simplicialComplex_affineInvolution_relative (P := Q) A hA hAQ (J := J) B
       (fun j => hQ.inter ((hC j).prod hP)) (fun _ => inter_subset_left)
   have hLA' (s : Finset (E × E)) (hs : s ∈ L.faces) : s.image A ∈ L.faces := by
     convert hLA s hs using 2
@@ -84,7 +84,7 @@ theorem IsPiecewiseAffineOn.exists_simplicialComplex_doublePointInvolution_relat
       exact subset_convexHull ℝ _ hz
     let z : E × E := ∑ v ∈ t, weights t x v • (v, τ v)
     have hz : z ∈ convexHull ℝ (s : Set (E × E)) :=
-      (convex_convexHull ℝ _).sum_mem (fun _ hv => weights_nonneg hxt hv)
+      (convex_convexHull ℝ (s : Set (E × E))).sum_mem (fun _ hv => weights_nonneg hxt hv)
         (sum_weights hxt) hvertex
     have hz₁ : z.1 = x := by
       change (LinearMap.fst ℝ E E) z = x
@@ -103,7 +103,7 @@ theorem IsPiecewiseAffineOn.exists_simplicialComplex_doublePointInvolution_relat
     rw [hfaceImage s hs]
     refine ⟨(hKfaces _).mpr ⟨s.image A, hLA' s hs, rfl⟩, ?_⟩
     have hdisj := Convex.disjoint_image_affineInvolution
-      (convex_convexHull ℝ (s : Set (E × E))) A hA
+      (C := convexHull ℝ (s : Set (E × E))) (convex_convexHull ℝ (s : Set (E × E))) A hA
       (fun z hz => hfree z (hLQ ▸ L.convexHull_subset_space hs hz))
     rw [hHull, hHull, Finset.coe_image, ← A.image_convexHull]
     rw [Set.disjoint_left] at hdisj ⊢
@@ -152,6 +152,7 @@ theorem DoubleCoverDiagram.exists_projected_doublePointTriangulation
     R.exists_projected_map_of_embeddedDisk D
   obtain ⟨K, τ, hfin, hspace, hτ, hsimp, hspec, hfaces, hfront⟩ :=
     hf.exists_simplicialComplex_doublePointInvolution_relative
+      (P := D.domain) (J := Unit)
       D.isPLBall_domain.isPolyhedron hloc hcard (fun _ : Unit => frontier D.domain)
       (fun _ => D.isPLBall_domain.isPLSphere_frontier.isPolyhedron)
   refine ⟨K, τ, hfin, hspace, hτ, hsimp, fun x hx => ?_, ?_, ?_⟩

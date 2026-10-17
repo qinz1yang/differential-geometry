@@ -17,7 +17,8 @@ noncomputable def heightRescaleProd (h : ℝ) : (E × ℝ) →ᵃ[ℝ] (E × ℝ
 
 theorem heightRescaleProd_apply (h : ℝ) (z : E × ℝ) :
     heightRescaleProd h z = (z.1, z.2 / h) := by
-  simp [heightRescaleProd, div_eq_inv_mul]
+  rw [heightRescaleProd, div_eq_inv_mul]
+  rfl
 
 theorem preimage_heightRescaleProd {h : ℝ} (hh : 0 < h) (P : Set E) :
     heightRescaleProd h ⁻¹' (P ×ˢ Icc (0 : ℝ) 1) = P ×ˢ Icc (0 : ℝ) h := by
@@ -28,11 +29,11 @@ theorem preimage_heightRescaleProd {h : ℝ} (hh : 0 < h) (P : Set E) :
   · rintro ⟨h1, h2, h3⟩
     rw [le_div_iff₀ hh] at h2
     rw [div_le_one hh] at h3
-    exact ⟨h1, by linarith, h3⟩
+    exact ⟨h1, by simpa only [zero_mul] using h2, h3⟩
   · rintro ⟨h1, h2, h3⟩
     refine ⟨h1, ?_, ?_⟩
-    · rw [le_div_iff₀ hh]; linarith
-    · rw [div_le_one hh]; linarith
+    · rw [le_div_iff₀ hh]; simpa only [zero_mul] using h2
+    · rw [div_le_one hh]; exact h3
 
 variable [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -65,14 +66,12 @@ theorem exists_isPiecewiseAffineOn_prism_of_arcs_height (L : Geometry.Simplicial
     exact hz
   · intro y hy
     have hz : heightRescaleProd h ((y, (0 : ℝ)) : E × ℝ) = (y, 0) := by
-      rw [heightRescaleProd_apply]
-      simp
+      rw [heightRescaleProd_apply, zero_div]
     rw [Function.comp_apply, hz]
     exact hbot y hy
   · intro y hy
     have hz : heightRescaleProd h ((y, h) : E × ℝ) = (y, 1) := by
-      rw [heightRescaleProd_apply]
-      simp [div_self (ne_of_gt hh)]
+      rw [heightRescaleProd_apply, div_self (ne_of_gt hh)]
     rw [Function.comp_apply, hz]
     exact htop y hy
 
@@ -150,7 +149,7 @@ theorem exists_isPiecewiseAffineOn_prod_eqOn_bottom_of_arcs
       MapsTo g (J ×ˢ Icc (0 : ℝ) 1) L.space ∧
       (∀ y ∈ J, g (y, 0) = f (y, 0)) := by
   classical
-  have hone : (0 : ℝ) < 1 := by norm_num
+  have hone : (0 : ℝ) < 1 := zero_lt_one
   have hApoly : IsPolyhedron A := ((isPLBall_Icc hone).of_isPLHomeomorphOn hγ).isPolyhedron
   have hBpoly : IsPolyhedron B := ((isPLBall_Icc hone).of_isPLHomeomorphOn hκ).isPolyhedron
   have hJ : IsPolyhedron J := hunion ▸ hApoly.union hBpoly
@@ -163,12 +162,13 @@ theorem exists_isPiecewiseAffineOn_prod_eqOn_bottom_of_arcs
     fun z hz => ⟨hz.1, collarReparam_mem hε1 hz.2.2⟩
   have hf' : ContinuousOn (f ∘ ρ) (J ×ˢ Icc (0 : ℝ) 1) := hf.comp hρcont.continuousOn hρmaps
   have hf'L : MapsTo (f ∘ ρ) (J ×ˢ Icc (0 : ℝ) 1) L.space := fun z hz => hfL (hρmaps hz)
-  obtain ⟨K, hKfin, hKspace⟩ :=
-    IsPolyhedron.exists_simplicialComplex (hJ.prod isHPolytope_Icc.isPolyhedron)
+  have hJK : IsPolyhedron (J ×ˢ Icc (0 : ℝ) 1) := hJ.prod isHPolytope_Icc.isPolyhedron
+  obtain ⟨K, hKfin, hKspace⟩ := IsPolyhedron.exists_simplicialComplex hJK
   let _ : Finite K.faces := hKfin.to_subtype
+  have hf'K : ContinuousOn (f ∘ ρ) K.space := by rw [hKspace]; exact hf'
+  have hf'LK : MapsTo (f ∘ ρ) K.space L.space := by rw [hKspace]; exact hf'L
   obtain ⟨K', φ, hK', hK'fin, hφ, hclose⟩ :=
-    exists_isSubdivision_simplicialApproximation K L (by rw [hKspace]; exact hf')
-      (by rw [hKspace]; exact hf'L)
+    exists_isSubdivision_simplicialApproximation K L hf'K hf'LK
   let _ : Finite K'.faces := hK'fin.to_subtype
   have hK'space : K'.space = J ×ˢ Icc (0 : ℝ) 1 := by rw [hK'.space_eq, hKspace]
   have hG : IsPiecewiseAffineOn (simplicialMap K' φ) (J ×ˢ Icc (0 : ℝ) 1) := by
@@ -186,7 +186,9 @@ theorem exists_isPiecewiseAffineOn_prod_eqOn_bottom_of_arcs
     have haff : IsPiecewiseAffineOn (fun y : E => ((y, (1 : ℝ) / 2) : E × ℝ)) (univ : Set E) :=
       (isPiecewiseAffineOn_of_affine
         (AffineMap.const ℝ E ((0 : E), (1 : ℝ) / 2) +
-          ((LinearMap.id).prod 0).toAffineMap) isOpen_univ).congr (fun y _ => by simp)
+          ((LinearMap.id).prod 0).toAffineMap) isOpen_univ).congr (fun y _ => by
+            change (y, (1 : ℝ) / 2) = ((0 : E) + y, (1 : ℝ) / 2 + (0 : ℝ))
+            rw [zero_add, add_zero])
     have hc := hG.comp haff
     have hset : (univ : Set E) ∩ (fun y : E => ((y, (1 : ℝ) / 2) : E × ℝ)) ⁻¹'
         (J ×ˢ Icc (0 : ℝ) 1) = J := by
@@ -215,7 +217,7 @@ theorem exists_isPiecewiseAffineOn_prod_eqOn_bottom_of_arcs
     obtain ⟨u, hu, hsub⟩ :=
       exists_face_of_no_partition_point_between L hs0 hsn hn hmono hcell ha hb hle
         (fun i hi hcon => hgap (s i)
-          (Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr (by omega), rfl⟩) hcon)
+          (Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr (Nat.lt_succ_of_le hi), rfl⟩) hcon)
     refine ⟨u, hu, ?_⟩
     rintro y (rfl | rfl | rfl | rfl)
     · exact hsub (mem_insert _ _)

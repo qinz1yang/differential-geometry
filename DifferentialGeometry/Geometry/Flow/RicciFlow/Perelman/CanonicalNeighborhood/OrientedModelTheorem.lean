@@ -38,8 +38,11 @@ theorem orientedModelRadiusWorks_trivial_iff
     OrientedModelRadiusWorks.{u, uE, uH} I eps kappa sigma Phi
         (trivialOrientationDatum I) r0 ↔
       ModelRadiusWorks.{u, uE, uH} I eps kappa sigma Phi r0 := by
-  simp only [OrientedModelRadiusWorks, ModelRadiusWorks,
-    isOrientedGoodPoint_trivialOrientationDatum_iff]
+  constructor
+  · intro h M itop ichart ism ism1 it2 isc T hT S hyp x0 t0 h1 h2 h3
+    exact isOrientedGoodPoint_trivialOrientationDatum_iff.1 (h M T hT S hyp x0 t0 h1 h2 h3)
+  · intro h M itop ichart ism ism1 it2 isc T hT S hyp x0 t0 h1 h2 h3
+    exact isOrientedGoodPoint_trivialOrientationDatum_iff.2 (h M T hT S hyp x0 t0 h1 h2 h3)
 
 def OrientedSelectedSequenceEventuallyGood (I : ModelWithCorners Real E H)
     (eps kappa sigma : Real) (Phi : Real → Real) (orient : OrientationDatum I) : Prop :=
@@ -67,8 +70,19 @@ theorem orientedSelectedSequenceEventuallyGood_trivial_iff
         (trivialOrientationDatum I) ↔
       SelectedSequenceEventuallyGood.{u, uE, uH} I eps kappa sigma Phi
         (trivialOrientationDatum I) := by
-  simp only [OrientedSelectedSequenceEventuallyGood, SelectedSequenceEventuallyGood,
-    orientedBadPointSelected_trivial_iff]
+  constructor
+  · intro h Mi itop ichart ism ism1 it2 isc T hT S heps heps1 hkappa hsigma hdim hPhi hhyp
+      Tsel hTsel depth xhat that x t hsel hdepth hQ
+    refine h Mi T hT S heps heps1 hkappa hsigma hdim hPhi hhyp Tsel hTsel depth xhat that x t
+      ?_ hdepth hQ
+    filter_upwards [hsel] with i hi
+    exact orientedBadPointSelected_trivial_iff.mpr hi
+  · intro h Mi itop ichart ism ism1 it2 isc T hT S heps heps1 hkappa hsigma hdim hPhi hhyp
+      Tsel hTsel depth xhat that x t hsel hdepth hQ
+    refine h Mi T hT S heps heps1 hkappa hsigma hdim hPhi hhyp Tsel hTsel depth xhat that x t
+      ?_ hdepth hQ
+    filter_upwards [hsel] with i hi
+    exact orientedBadPointSelected_trivial_iff.mp hi
 
 private structure OrientedModelTheoremCounterexample (I : ModelWithCorners Real E H)
     (eps kappa sigma : Real) (Phi : Real → Real) (orient : OrientationDatum I) (r0 : Real) where
@@ -157,7 +171,19 @@ theorem exists_orientedModelRadius_of_selectedSequenceEventuallyGood
       linarith
     have hsq2 : (0 : Real) < min (Real.sqrt eps) (1 / ((i : Real) + 1)) ^ 2 := pow_pos hr 2
     rw [inv_eq_one_div, le_div_iff₀ hsq2]
-    nlinarith [hmul, hr.le, hr1, hi0]
+    have hm2 : min (Real.sqrt eps) (1 / ((i : Real) + 1)) ^ 2 ≤
+        min (Real.sqrt eps) (1 / ((i : Real) + 1)) := by
+      rw [pow_two]
+      have hmm := mul_le_mul_of_nonneg_left hr1 hr.le
+      rwa [mul_one] at hmm
+    have hi2 : (i : Real) * min (Real.sqrt eps) (1 / ((i : Real) + 1)) ^ 2 ≤
+        (i : Real) * min (Real.sqrt eps) (1 / ((i : Real) + 1)) :=
+      mul_le_mul_of_nonneg_left hm2 hi0
+    have him : (i : Real) * min (Real.sqrt eps) (1 / ((i : Real) + 1)) ≤
+        min (Real.sqrt eps) (1 / ((i : Real) + 1)) * ((i : Real) + 1) := by
+      rw [mul_comm (i : Real) (min (Real.sqrt eps) (1 / ((i : Real) + 1)))]
+      exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) hr.le
+    exact le_trans (le_trans hi2 him) hmul
   obtain ⟨hdepthTend, hev⟩ :=
     eventually_exists_orientedBadPointSelected (I := I) (Mi := fun i => (hCE i).M)
       (Di := fun i => RealTimeInterval.closedOpen 0 ((hCE i).T) ((hCE i).hT))

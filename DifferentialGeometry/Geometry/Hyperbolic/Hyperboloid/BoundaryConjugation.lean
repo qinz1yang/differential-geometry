@@ -7,9 +7,8 @@ namespace DifferentialGeometry.Hyperboloid
 private theorem isometry_distortion {X : Type*} [PseudoMetricSpace X] (A : X ≃ᵢ X) :
     ∃ L C : ℝ, 1 ≤ L ∧ 0 ≤ C ∧ ∀ x y : X,
       L⁻¹ * dist x y - C ≤ dist (A x) (A y) ∧ dist (A x) (A y) ≤ L * dist x y + C := by
-  refine ⟨1, 0, le_rfl, le_rfl, ?_⟩
-  intro x y
-  simp only [A.dist_eq, inv_one, one_mul, sub_zero, add_zero, le_refl, and_self]
+  exact ⟨1, 0, le_rfl, le_rfl, fun x y => by
+    simp only [A.dist_eq, inv_one, one_mul, sub_zero, add_zero, le_refl, and_self]⟩
 
 private theorem prepost_distortion {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
     (f : C(X, Y)) (A : Y ≃ᵢ Y) (B : X ≃ᵢ X)
@@ -19,9 +18,8 @@ private theorem prepost_distortion {X Y : Type*} [PseudoMetricSpace X] [PseudoMe
       L⁻¹ * dist x y - C ≤ dist (A (f (B x))) (A (f (B y))) ∧
         dist (A (f (B x))) (A (f (B y))) ≤ L * dist x y + C := by
   obtain ⟨L, C, hL, hC, hxy⟩ := hf
-  refine ⟨L, C, hL, hC, ?_⟩
-  intro x y
-  simpa only [A.dist_eq, B.dist_eq] using hxy (B x) (B y)
+  exact ⟨L, C, hL, hC, fun x y => by
+    simpa only [A.dist_eq, B.dist_eq] using hxy (B x) (B y)⟩
 
 variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
@@ -74,31 +72,28 @@ theorem exists_boundaryHomeomorphOfCoarseInverse_isometry_conjugate
       boundaryHomeomorphOfCoarseInverse fAB gAB hfAB hgAB hgfAB hfgAB =
         (boundaryHomeomorph B).trans
           ((boundaryHomeomorphOfCoarseInverse f g hf hg hgf hfg).trans (boundaryHomeomorph A)) := by
-  dsimp only
-  let fAB := (A : C(Hyperboloid E', Hyperboloid E')).comp
+  let fAB' := (A : C(Hyperboloid E', Hyperboloid E')).comp
     (f.comp (B : C(Hyperboloid E, Hyperboloid E)))
-  let gAB := (B.symm : C(Hyperboloid E, Hyperboloid E)).comp
+  let gAB' := (B.symm : C(Hyperboloid E, Hyperboloid E)).comp
     (g.comp (A.symm : C(Hyperboloid E', Hyperboloid E')))
   have hfAB := prepost_distortion f A B hf
   have hgAB := prepost_distortion g B.symm A.symm hg
-  have hgfAB : ∃ C : ℝ, ∀ x : Hyperboloid E, dist (gAB (fAB x)) x ≤ C := by
+  have hgfAB : ∃ C : ℝ, ∀ x : Hyperboloid E, dist (gAB' (fAB' x)) x ≤ C := by
     obtain ⟨C, hC⟩ := hgf
     refine ⟨C, ?_⟩
     intro x
     change dist (B.symm (g (A.symm (A (f (B x)))))) x ≤ C
     rw [A.symm_apply_apply, ← B.dist_eq, B.apply_symm_apply]
     exact hC (B x)
-  have hfgAB : ∃ C : ℝ, ∀ x : Hyperboloid E', dist (fAB (gAB x)) x ≤ C := by
+  have hfgAB : ∃ C : ℝ, ∀ x : Hyperboloid E', dist (fAB' (gAB' x)) x ≤ C := by
     obtain ⟨C, hC⟩ := hfg
     refine ⟨C, ?_⟩
     intro x
     change dist (A (f (B (B.symm (g (A.symm x)))))) x ≤ C
     rw [B.apply_symm_apply, ← A.symm.dist_eq, A.symm_apply_apply]
     exact hC (A.symm x)
-  refine ⟨hfAB, hgAB, hgfAB, hfgAB, ?_⟩
-  apply Homeomorph.ext
-  intro ξ
-  exact boundaryMap_prepost f A B hf hfAB ξ
+  exact ⟨hfAB, hgAB, hgfAB, hfgAB,
+    Homeomorph.ext fun ξ => boundaryMap_prepost f A B hf hfAB ξ⟩
 
 local notation "H3" => Hyperboloid (EuclideanSpace ℝ (Fin 3))
 
@@ -126,7 +121,6 @@ theorem exists_boundaryPlaneHomeomorph_isometry_conjugate
           (boundaryPlaneHomeomorph fAB gAB hfAB hgAB hgfAB hfgAB hnorthAB z)).val =
           boundaryHomeomorph A
             (boundaryMap f hf (boundaryHomeomorph B (stereographicComplex.symm z).val)) := by
-  dsimp only
   obtain ⟨hfAB, hgAB, hgfAB, hfgAB, hboundary⟩ :=
     exists_boundaryHomeomorphOfCoarseInverse_isometry_conjugate f g A B hf hg hgf hfg
   have hmap (ξ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -134,8 +128,7 @@ theorem exists_boundaryPlaneHomeomorph_isometry_conjugate
         boundaryHomeomorph A (boundaryMap f hf (boundaryHomeomorph B ξ)) :=
     congrArg (fun H => H ξ) hboundary
   have hN := (hmap sphereNorthPole).trans hnorth
-  refine ⟨hfAB, hgAB, hgfAB, hfgAB, hN, ?_⟩
-  intro z
+  refine ⟨hfAB, hgAB, hgfAB, hfgAB, hN, fun z => ?_⟩
   rw [stereographicComplex_symm_boundaryPlaneHomeomorph, hmap]
 
 end DifferentialGeometry.Hyperboloid

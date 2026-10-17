@@ -36,10 +36,9 @@ theorem integralRelativeReducedEquiv_natural {B : Set Q} {C : Set R} (m : ℕ) (
     (DifferentialGeometry.Homology.reducedSingularHomologyMap (ModuleCat.of ℤ ℤ)
         (TopCat.ofHom g) (m + 1)).hom (integralRelativeReducedEquiv m hm hB hne y) =
       integralRelativeReducedEquiv m hm hC hneC (integralRelativeHomologyMap (m + 1) g hg y) := by
-  obtain ⟨z, hz⟩ := (LinearEquiv.ofBijective (integralAbsoluteToRelative (m + 1) B)
-    (integralAbsoluteToRelative_bijective_of_subsingleton hB hne (by omega))).surjective y
-  have hz' : integralAbsoluteToRelative (m + 1) B z = y := hz
-  rw [← hz']
+  obtain ⟨z, hz⟩ := (integralAbsoluteToRelative_bijective_of_subsingleton (A := B) hB hne
+    (n := m + 1) (Nat.succ_lt_succ hm)).2 y
+  rw [← hz]
   have hnat : integralAbsoluteToRelative (m + 1) C (integralSingularHomologyMap (m + 1) g z) =
       integralRelativeHomologyMap (m + 1) g hg (integralAbsoluteToRelative (m + 1) B z) :=
     LinearMap.congr_fun (integralAbsoluteToRelative_natural (m + 1) g hg) z
@@ -68,10 +67,7 @@ theorem collapseRelativeComparison_bijective_of_subsingleton {A : Set X} (hA : A
   let e : X ≃ₜ collapseSpace A := IsHomeomorph.homeomorph (fun x => collapseMap A x) hq
   have he' : MapsTo e.symm (collapseMap A '' A) A := by
     rintro _ ⟨x, hx, rfl⟩
-    have hx' : e.symm ((collapseMap A) x) = x := by
-      change e.symm (e x) = x
-      exact e.symm_apply_apply x
-    rw [hx']
+    rw [show e.symm ((collapseMap A) x) = x from e.symm_apply_apply x]
     exact hx
   have hiso : Function.Bijective (integralRelativeHomologyMap n
       (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (collapseMap_mapsTo A)) := by
@@ -104,7 +100,7 @@ theorem not_eq_zero_collapseReducedComparison_liftedSphere
   intro hzero
   refine not_subsingleton_integralRelativeHomology_singleton_liftedSphere b ⟨fun x y => ?_⟩
   exact (collapseReducedComparison_bijective_of_subsingleton
-    (subsingleton_singleton (a := b)) (singleton_nonempty b) 1 (by norm_num)).1 (by
+    (subsingleton_singleton (a := b)) (singleton_nonempty b) 1 Nat.one_pos).1 (by
       rw [hzero]
       rfl)
 

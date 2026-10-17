@@ -664,15 +664,11 @@ theorem stage_root_tail
       W PhiInf rootRho Phi3 (chart := d.chart)) :
     HasStageRootChartEquation inp P L hr phi hphi C0 alpha Phi3
       (chart := d.chart) := by
-  simpa only [toBoundedGeometryNormalChartData_chart] using
-  BoundedGeometryNormalChartData.stage_root_tail inp
+  exact BoundedGeometryNormalChartData.stage_root_tail inp
     (d.toBoundedGeometryNormalChartData CB hCB hunif)
     aMin haMin hphys P L hstable hr phi hphi U C0 C1 aInf Jinf Jbarinf
     hdata hcomplete hconn q δ
-    (fun gamma => by
-      simpa only [toBoundedGeometryNormalChartData_metricC,
-        toBoundedGeometryNormalChartData_phaseRadius,
-        toBoundedGeometryNormalChartData_phaseK] using hqdata gamma)
+    (fun gamma => hqdata gamma)
     hbranch alpha e hdiag hfence W PhiInf rootRho Phi3 hroot
 
 theorem stage_jet_tail
@@ -792,15 +788,11 @@ theorem stage_jet_tail
     (p : Nat) (eps : Real) (heps : 0 < eps) :
     HasStageJetTail inp P L hr phi hphi C0 R p eps
       (chart := d.chart) := by
-  simpa only [toBoundedGeometryNormalChartData_chart] using
-  BoundedGeometryNormalChartData.stage_jet_tail inp
+  exact BoundedGeometryNormalChartData.stage_jet_tail inp
     (d.toBoundedGeometryNormalChartData CB hCB hunif)
     aMin haMin hphys P L hstable hr phi hphi U C0 C1 aInf Jinf Jbarinf
     hdata hcomplete hconn q δ
-    (fun gamma => by
-      simpa only [toBoundedGeometryNormalChartData_metricC,
-        toBoundedGeometryNormalChartData_phaseRadius,
-        toBoundedGeometryNormalChartData_phaseK] using hqdata gamma)
+    (fun gamma => hqdata gamma)
     hbranch e hdiag hfence W PhiInf rootRho Phi3 hroot R hRr p eps heps
 
 theorem stage_jet_convergence_of_supported_center_maps_and_metrics
@@ -870,15 +862,11 @@ theorem stage_jet_convergence_of_supported_center_maps_and_metrics
             PhaseFlow.phaseErr (phaseKOf CB hCB (2 * q gamma)) < 1 / 24) :
     HasStageJetConvergenceOn (I := I) inp P L hr phi hphi d.chart
       V U C0 C1 aInf Jinf Jbarinf gInf := by
-  simpa only [toBoundedGeometryNormalChartData_chart] using
-  BoundedGeometryNormalChartData.stage_jet_convergence_of_supported_center_maps_and_metrics
+  exact BoundedGeometryNormalChartData.stage_jet_convergence_of_supported_center_maps_and_metrics
     inp (d.toBoundedGeometryNormalChartData CB hCB hunif)
     aMin haMin hphys hratio P L hstable hr phi hphi V U C0 C1 aInf Jinf Jbarinf gInf
     hV hdata hmetric hcomplete hconn hbase hcenter q
-    (fun gamma => by
-      simpa only [toBoundedGeometryNormalChartData_metricC,
-        toBoundedGeometryNormalChartData_phaseRadius,
-        toBoundedGeometryNormalChartData_phaseK] using hqdata gamma)
+    (fun gamma => hqdata gamma)
 
 theorem points_target_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -971,15 +959,11 @@ theorem points_target_tail
                   gamma (chart := d.chart)) =
               stagePointsSub inp P L phi hphi alpha k l z gamma
                 (chart := d.chart) := by
-  simpa only [toBoundedGeometryNormalChartData_chart] using
-  BoundedGeometryNormalChartData.points_target_tail inp
+  exact BoundedGeometryNormalChartData.points_target_tail inp
     (d.toBoundedGeometryNormalChartData CB hCB hunif)
     aMin haMin hphys P L hstable hr phi hphi U C0 C1 aInf Jinf Jbarinf
     hdata hcomplete hconn q δ
-    (fun gamma => by
-      simpa only [toBoundedGeometryNormalChartData_metricC,
-        toBoundedGeometryNormalChartData_phaseRadius,
-        toBoundedGeometryNormalChartData_phaseK] using hqdata gamma)
+    (fun gamma => hqdata gamma)
 
 theorem actual_cm_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -1114,15 +1098,11 @@ theorem actual_cm_tail
               (chiL.inv (centerOfMass (I := I) Yl.metric (mu z)
                 points join p rad hcm))
               z ≤ 4 * rad := by
-  simpa only [toBoundedGeometryNormalChartData_chart] using
-  BoundedGeometryNormalChartData.actual_cm_tail inp
+  exact BoundedGeometryNormalChartData.actual_cm_tail inp
     (d.toBoundedGeometryNormalChartData CB hCB hunif)
     aMin haMin hphys P L hr phi hphi U C0 C1 aInf Jinf Jbarinf
     hdata hcomplete hconn q δ
-    (fun gamma => by
-      simpa only [toBoundedGeometryNormalChartData_metricC,
-        toBoundedGeometryNormalChartData_phaseRadius,
-        toBoundedGeometryNormalChartData_phaseK] using hqdata gamma)
+    (fun gamma => hqdata gamma)
     hbranch alpha eps heps
 end SeqBallNormalChartData
 

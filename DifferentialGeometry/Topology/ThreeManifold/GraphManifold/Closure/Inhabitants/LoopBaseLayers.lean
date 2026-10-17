@@ -59,11 +59,7 @@ def loopSeamLayer : SeamLayer (NoCuts.carrier standardThreeSphereLift.{0})
 theorem loopCoverLayer : CoverLayer (NoCuts.carrier standardThreeSphereLift.{0})
     loopVertexLayer loopEdgeLayer loopCircleRegionData where
   cover := by
-    change (⋃ k : Fin 2, (loopCertificateVertex k).image) ∪
-      (⋃ _h : Fin 1, Set.range (standardLoopBallHandleCycle.handle loopBaseLayerIndex).map) ∪
-      (⋃ e : Fin 0, Set.range ((e.elim0 : EdgeCirclePiece
-        (NoCuts.carrier standardThreeSphereLift.{0})).piece.map)) ∪ loopCircleRegion = Set.univ
-    simp only [iUnion_of_empty,union_empty,iUnion_const]
+    simp only [loopVertexLayer,loopEdgeLayer,iUnion_of_empty,union_empty,iUnion_const]
     exact loopCertificateVertex_cover
   vertex_disjoint := loopCertificateVertex_disjoint
   handle_disjoint := by

@@ -62,7 +62,7 @@ theorem kochLammFluxSt_abs {T R : ℝ} {A₂ Aₚ : ℝ≥0}
     _ = kochLammFluxWeight (Module.finrank ℝ V) k *
         (‖w‖ * (kochLammFluxTailC V * (Aₚ : ℝ))) := by
       unfold kochLammFluxWeight
-      norm_num [Nat.cast_pow, Nat.cast_mul]
+      push_cast
       ring
 
 omit [CompleteSpace F] in
@@ -125,13 +125,18 @@ theorem hasSum_klFluxPiece_klFluxPotential {T R : ℝ} {A₂ Aₚ : ℝ≥0}
   have hsum := hasSum_integral_iUnion
     (f := g) (μ := μ) (fun k ↦ kochLammLateSt_mble (V := V) x R k)
     (kochLammLateSt_disj (V := V) x hR) hU
-  convert hsum using 1
-  · funext k
+  have hfun : (fun k : ℕ ↦ kochLammFluxPiece1 R w f x (kochLammLateShell x R k)) =
+      fun k : ℕ ↦ ∫ z : ℝ × V in kochLammLateStShell x R k, g z ∂μ := by
+    funext k
     simp only [kochLammFluxPiece1, g, μ, kochLammLateStShell]
     rw [kochLammTail_restrict]
-  · simp only [kochLammFluxPotential, g, μ]
+  have hval : kochLammFluxPotential R w f x =
+      ∫ z : ℝ × V in ⋃ k : ℕ, kochLammLateStShell x R k, g z ∂μ := by
+    simp only [kochLammFluxPotential, g, μ]
     rw [kochLammLateSt_union (V := V) x hR, Measure.restrict_univ,
       kochLammTerm_eq_tail (V := V) R]
+  rw [hfun, hval]
+  exact hsum
 
 omit [CompleteSpace F] in
 theorem norm_klFluxPotential_le_of_shellCover {T R : ℝ} {A₂ Aₚ : ℝ≥0}
@@ -151,17 +156,11 @@ theorem norm_klFluxPotential_le_of_shellCover {T R : ℝ} {A₂ Aₚ : ℝ≥0}
     simpa only [μ, g, ← kochLammTerm_eq_tail (V := V) R] using
       (kochLammFluxKernel_smul_integrable (V := V) h w x hR hRT s hcard hcover)
   have habs := kochLammFluxAbs_sum (V := V) h w x hR hRT s hcard hcover
-  have hmaj : Summable
-      (fun k : ℕ ↦ kochLammFluxWeight (Module.finrank ℝ V) k * C) :=
-    (kochLammFluxWeight_sum (Module.finrank ℝ V)).mul_right C
-  have hnormU : IntegrableOn (fun z ↦ ‖g z‖)
-      (⋃ k : ℕ, kochLammLateStShell x R k) μ := by
-    rw [kochLammLateSt_union (V := V) x hR]
-    simpa only [IntegrableOn, Measure.restrict_univ] using hint.norm
+  have hmaj := (kochLammFluxWeight_sum (Module.finrank ℝ V)).mul_right C
   have hdecomp := integral_iUnion
     (f := fun z ↦ ‖g z‖) (μ := μ)
     (fun k ↦ kochLammLateSt_mble (V := V) x R k)
-    (kochLammLateSt_disj (V := V) x hR) hnormU
+    (kochLammLateSt_disj (V := V) x hR) hint.norm.integrableOn
   rw [kochLammLateSt_union (V := V) x hR, Measure.restrict_univ] at hdecomp
   calc
     ‖kochLammFluxPotential R w f x‖ = ‖∫ z, g z ∂μ‖ := by
@@ -178,8 +177,6 @@ theorem norm_klFluxPotential_le_of_shellCover {T R : ℝ} {A₂ Aₚ : ℝ≥0}
     _ = kochLammFluxSeries (Module.finrank ℝ V) * C := by
       rw [tsum_mul_right]
       rfl
-    _ = kochLammFluxSeries (Module.finrank ℝ V) *
-        (‖w‖ * (kochLammFluxTailC V * (Aₚ : ℝ))) := rfl
 
 omit [CompleteSpace F] in
 theorem norm_klFluxPotential_le {T R : ℝ} {A₂ Aₚ : ℝ≥0}

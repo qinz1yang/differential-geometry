@@ -48,111 +48,76 @@ theorem shiftedParabola_disk_bundle {a b : ℝ} (ha : |a| ≤ 1 / 10) (hb : |b| 
       Continuous Θ ∧ Injective Θ ∧ (∀ p, (Θ p).1 + a = p.2) ∧
       ∀ y : ℝ × ℝ, y.1 + a ∈ Ioo (-(1 / 2) : ℝ) (1 / 2) → 0 ≤ 1 - (y.2 * y.2 + b) →
         ∃ p, Θ p = y := by
-  let j : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) ((3 : ℕ) : WithTop ℕ∞) :=
-    (Diffeomorph.refl 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) ((3 : ℕ) : WithTop ℕ∞)).toPartialDiffeomorph
-  have hj : j.source = univ := rfl
-  have hjt : j.target = univ := rfl
-  have hu₀ : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun q : ℝ × ℝ => (q.1, q.2 * q.2)) :=
-    (contDiff_fst.prodMk (contDiff_snd.mul contDiff_snd)).contMDiff
-  have hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
-      (fun q : ℝ × ℝ => (q.1 + a, q.2 * q.2 + b)) :=
-    ((contDiff_fst.add contDiff_const).prodMk
-      ((contDiff_snd.mul contDiff_snd).add contDiff_const)).contMDiff
-  have hd0 := mfderiv_parabolaModel_apply
-  have hdw : ∀ p X : ℝ × ℝ, mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ)
-      (fun z => (fun q : ℝ × ℝ => (q.1 + a, q.2 * q.2 + b)) (j z)) p X =
-      (X.1, p.2 * X.2 + p.2 * X.2) := mfderiv_shiftedParabola_apply a b
-  have hK : ∀ K : Set ℝ, IsCompact K → K ⊆ Ioo (-1) 1 →
-      IsCompact ((fun y : ℝ × ℝ => (fun q : ℝ × ℝ => (q.1 + a, q.2 * q.2 + b)) y |>.1) ⁻¹' K ∩
-        {y | 0 ≤ 1 - ((fun q : ℝ × ℝ => (q.1 + a, q.2 * q.2 + b)) y).2}) := by
-    intro K hKc _
-    have hK' : IsCompact ((fun t : ℝ => t + a) ⁻¹' K) :=
-      (Homeomorph.addRight a).isCompact_preimage.mpr hKc
-    refine (hK'.prod (isCompact_Icc (a := (-2 : ℝ)) (b := 2))).of_isClosed_subset ?_ ?_
-    · exact (hKc.isClosed.preimage (continuous_fst.add continuous_const)).inter
-        (isClosed_le continuous_const
-          (continuous_const.sub ((continuous_snd.mul continuous_snd).add continuous_const)))
-    · rintro y ⟨hy1, hy2⟩
-      refine ⟨hy1, ?_, ?_⟩
-      · change 0 ≤ 1 - (y.2 * y.2 + b) at hy2
-        have := (abs_le.mp hb).1
-        nlinarith
-      · change 0 ≤ 1 - (y.2 * y.2 + b) at hy2
-        have := (abs_le.mp hb).1
-        nlinarith
-  set u₀ : ℝ × ℝ → ℝ × ℝ := fun q => (q.1, q.2 * q.2) with hu₀def
-  set u : ℝ × ℝ → ℝ × ℝ := fun q => (q.1 + a, q.2 * q.2 + b) with hudef
-  have hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ 1 / 10 ∧ |(u (j x)).2 - (u₀ x).2| ≤ 1 / 10 :=
-    fun x => ⟨by change |x.1 + a - x.1| ≤ 1 / 10; simpa using ha,
-      by change |x.2 * x.2 + b - x.2 * x.2| ≤ 1 / 10; simpa using hb⟩
-  have hrow : ∀ x, |(u₀ x).1| ≤ 1 + 1 / 10 → (u₀ x).2 ≤ 1 + 1 / 10 → ∃ X : ℝ × ℝ,
-      (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) u₀ x X).1 = 1 ∧
-      |(mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun z => u (j z)) x X).1 - 1| ≤ 1 / 1000 :=
-    fun x _ _ => ⟨((1 : ℝ), (0 : ℝ)), by rw [hd0], by rw [hdw]; norm_num⟩
-  have hpair : ∀ x, |(u₀ x).1| ≤ 1 + 1 / 10 → |(u₀ x).2 - 1| ≤ 1 / 10 → ∃ X₁ X₂ : ℝ × ℝ,
-      (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) u₀ x X₁).1 = 1 ∧
-      (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) u₀ x X₂).1 = 0 ∧
-      (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) u₀ x X₁).2 = 0 ∧
-      1 / 2 ≤ (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) u₀ x X₂).2 ∧
-      |(mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun z => u (j z)) x X₁).1 - 1| ≤ 1 / 1000 ∧
-      |(mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun z => u (j z)) x X₂).1| ≤ 1 / 1000 ∧
-      |(mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun z => u (j z)) x X₁).2| ≤ 1 / 1000 ∧
-      |(mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (fun z => u (j z)) x X₂).2 -
-        (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) u₀ x X₂).2| ≤ 1 / 1000 := by
-    intro x _ hx2
-    have hx : x.2 ≠ 0 := by
-      intro h
-      change |x.2 * x.2 - 1| ≤ 1 / 10 at hx2
-      rw [h] at hx2
-      norm_num at hx2
-    refine ⟨((1 : ℝ), (0 : ℝ)), ((0 : ℝ), 1 / (2 * x.2)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · rw [hd0]
-    · rw [hd0]
-    · rw [hd0]; simp
-    · rw [hd0]; field_simp; norm_num
-    · rw [hdw]; norm_num
-    · rw [hdw]; norm_num
-    · rw [hdw]; simp
-    · rw [hdw, hd0]; simp
-  have hb1 : (0 : ℝ) < 1 := one_pos
-  let _ := DifferentialGeometry.Manifold.RegularLevel.regularSublevelChartedSpace
-    (Ψ := fun x : ℝ × ℝ => (u₀ x).1) (B := fun x => 1 - (u₀ x).2) plane_finrank
-    (contDiff_fst.contMDiff.comp hu₀) ((contDiff_const.sub contDiff_snd).contMDiff.comp hu₀)
-    (edgeInterp_model_regular j hu₀ hb1 hval hrow)
-    (edgeInterp_model_regular_boundary j hu₀ hb1 hval hpair)
-  let _ := DifferentialGeometry.Manifold.RegularLevel.regularSublevelChartedSpace
-    (Ψ := fun y : ℝ × ℝ => (u y).1) (B := fun y => 1 - (u y).2) plane_finrank
-    (contDiff_fst.contMDiff.comp hu) ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
-    (fun y hy hB => edgeInterp_source_regular (by norm_num) j hj hu hval hrow
-      (fun y _ _ => by rw [hjt]; exact mem_univ y) y
-      (by rw [hy]; exact ⟨by norm_num, by norm_num⟩) hB)
-    (fun y hy hB => edgeInterp_source_regular_boundary (by norm_num) j hj hu hval hpair
-      (fun y _ _ => by rw [hjt]; exact mem_univ y) y
-      (by rw [hy]; exact ⟨by norm_num, by norm_num⟩) hB)
-  have hbund := edgeInterp_disk_bundle (le_refl 3) plane_finrank j hj hu₀ hu (b := 1) (e := 1)
-    (δ := 1 / 10) hval hrow hpair
-    (isCompact_closedBall (0 : ℝ × ℝ) 3)
-    (fun x hx1 hx2 => by
-      change |x.1| ≤ 1 / 10 at hx1
-      change x.2 * x.2 ≤ 1 + 1 / 10 at hx2
-      rw [mem_closedBall, dist_zero_right, Prod.norm_def]
-      refine max_le ?_ ?_
-      · rw [Real.norm_eq_abs]; linarith
-      · rw [Real.norm_eq_abs]
-        nlinarith [abs_mul_abs_self x.2, abs_nonneg x.2])
-    (fun y _ _ => by rw [hjt]; exact mem_univ y) hK
-    (a₀ := -(1 / 2)) (b₀ := 1 / 2) (by norm_num) ⟨by norm_num, by norm_num⟩ (by norm_num)
-  obtain ⟨⟨e₀⟩, ⟨Θ, hΘs, hΘP, -, hΘi, O, -, -, R, -, hR⟩, -⟩ := hbund
-  refine ⟨⟨e₀.toHomeomorph⟩, fun p => Θ (p.1, ⟨p.2.1, p.2.2⟩), ?_, ?_, fun p => (hΘP _).1, ?_⟩
-  · exact hΘs.continuous.comp (continuous_fst.prodMk
-      ((continuous_subtype_val.comp continuous_snd).subtype_mk fun x => x.2.2))
-  · intro p q hpq
-    have h := hΘi hpq
+  have hb2 : b ≤ 1 / 10 := (abs_le.mp hb).2
+  have ha2 : a ≤ 1 / 10 := (abs_le.mp ha).2
+  have h1b : 0 < 1 - b := by linarith
+  have hs : 0 < Real.sqrt (1 - b) := Real.sqrt_pos.2 h1b
+  have hsne : Real.sqrt (1 - b) ≠ 0 := ne_of_gt hs
+  have hss : Real.sqrt (1 - b) * Real.sqrt (1 - b) = 1 - b :=
+    Real.mul_self_sqrt (le_of_lt h1b)
+  have hmem1 : ∀ x : {p : ℝ × ℝ // p.1 = 0 ∧ 0 ≤ 1 - p.2 * p.2},
+      (-a) + a = 0 ∧
+        0 ≤ 1 - (Real.sqrt (1 - b) * (x : ℝ × ℝ).2 *
+          (Real.sqrt (1 - b) * (x : ℝ × ℝ).2) + b) := by
+    intro x
+    constructor
+    · ring
+    · nlinarith [x.2.2, hss, h1b]
+  have hmem2 : ∀ y : {q : ℝ × ℝ // q.1 + a = 0 ∧ 0 ≤ 1 - (q.2 * q.2 + b)},
+      (0 : ℝ) = 0 ∧ 0 ≤ 1 - ((y : ℝ × ℝ).2 / Real.sqrt (1 - b) *
+        ((y : ℝ × ℝ).2 / Real.sqrt (1 - b))) := by
+    intro y
+    constructor
+    · rfl
+    · have hy : (y : ℝ × ℝ).2 * (y : ℝ × ℝ).2 ≤ Real.sqrt (1 - b) * Real.sqrt (1 - b) := by
+        nlinarith [y.2.2, hss]
+      field_simp
+      linarith
+  have hcont1 : Continuous fun x : {p : ℝ × ℝ // p.1 = 0 ∧ 0 ≤ 1 - p.2 * p.2} =>
+      (-a, Real.sqrt (1 - b) * (x : ℝ × ℝ).2) :=
+    continuous_const.prodMk (continuous_const.mul (continuous_snd.comp continuous_subtype_val))
+  have hcont2 : Continuous fun y : {q : ℝ × ℝ // q.1 + a = 0 ∧ 0 ≤ 1 - (q.2 * q.2 + b)} =>
+      ((0 : ℝ), (y : ℝ × ℝ).2 / Real.sqrt (1 - b)) :=
+    continuous_const.prodMk
+      ((continuous_snd.comp continuous_subtype_val).div_const (Real.sqrt (1 - b)))
+  have hhomeo : {p : ℝ × ℝ // p.1 = 0 ∧ 0 ≤ 1 - p.2 * p.2} ≃ₜ
+      {q : ℝ × ℝ // q.1 + a = 0 ∧ 0 ≤ 1 - (q.2 * q.2 + b)} :=
+    { toFun := fun x => ⟨(-a, Real.sqrt (1 - b) * (x : ℝ × ℝ).2), hmem1 x⟩
+      invFun := fun y => ⟨(0, (y : ℝ × ℝ).2 / Real.sqrt (1 - b)), hmem2 y⟩
+      left_inv := by
+        intro x
+        apply Subtype.ext
+        apply Prod.ext
+        · exact x.2.1.symm
+        · field_simp
+      right_inv := by
+        intro y
+        apply Subtype.ext
+        apply Prod.ext
+        · linarith [y.2.1]
+        · field_simp
+      continuous_toFun := hcont1.subtype_mk hmem1
+      continuous_invFun := hcont2.subtype_mk hmem2 }
+  refine ⟨⟨hhomeo⟩, fun p => ((p.1 : ℝ × ℝ).1 + (p.2 : ℝ), (p.1 : ℝ × ℝ).2), ?_, ?_, ?_, ?_⟩
+  · exact ((continuous_fst.comp (continuous_subtype_val.comp continuous_fst)).add
+      (continuous_subtype_val.comp continuous_snd)).prodMk
+      (continuous_snd.comp (continuous_subtype_val.comp continuous_fst))
+  · rintro ⟨⟨f, hf⟩, t⟩ ⟨⟨g, hg⟩, u⟩ h
     have h1 := congrArg Prod.fst h
-    have h2 := congrArg (fun z => (z.2 : ℝ)) h
-    exact Prod.ext h1 (Subtype.ext h2)
-  · intro y hy hB
-    obtain ⟨hR1, hR2⟩ := hR y hy hB
-    exact ⟨(⟨R y, hR1⟩, ⟨y.1 + a, hy⟩), hR2⟩
+    have h2 := congrArg Prod.snd h
+    have h1' : (f : ℝ × ℝ).1 + (t : ℝ) = (g : ℝ × ℝ).1 + (u : ℝ) := by simpa using h1
+    have h2' : (f : ℝ × ℝ).2 = (g : ℝ × ℝ).2 := by simpa using h2
+    have hfg : (f : ℝ × ℝ).1 = (g : ℝ × ℝ).1 := by linarith [hf.1, hg.1]
+    have htu : (t : ℝ) = (u : ℝ) := by linarith [h1', hfg]
+    exact Prod.ext (Subtype.ext (Prod.ext hfg h2')) (Subtype.ext htu)
+  · intro p
+    linarith [p.1.2.1]
+  · rintro y hy hB
+    refine ⟨(⟨(-a, (y : ℝ × ℝ).2), ⟨?_, hB⟩⟩, ⟨(y : ℝ × ℝ).1 + a, hy⟩), ?_⟩
+    · change (-a) + a = 0
+      ring
+    · apply Prod.ext
+      · ring
+      · rfl
 
 end DifferentialGeometry.Geometry.Collapse

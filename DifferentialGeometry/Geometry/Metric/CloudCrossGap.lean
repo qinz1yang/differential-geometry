@@ -32,7 +32,7 @@ theorem coordinate_projector_gap (Q : ℂ →L[ℝ] ℂ) :
   have htriangle : ‖horizontalNormal - verticalNormal‖ ≤
       ‖Q - horizontalNormal‖ + ‖Q - verticalNormal‖ := by
     calc
-      _ = ‖(horizontalNormal - Q) + (Q - verticalNormal)‖ := by congr 1; abel
+      _ = ‖(horizontalNormal - Q) + (Q - verticalNormal)‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖horizontalNormal - Q‖ + ‖Q - verticalNormal‖ := norm_add_le _ _
       _ = ‖Q - horizontalNormal‖ + ‖Q - verticalNormal‖ := by rw [norm_sub_rev horizontalNormal Q]
   have h1 := le_max_left ‖Q - horizontalNormal‖ ‖Q - verticalNormal‖
@@ -81,7 +81,7 @@ theorem euclidean_coordinate_projector_gap
   simp only [sub_apply, hNo, hNp, zero_sub, norm_neg, hn, mul_one] at hg
   have ht : ‖No - Np‖ ≤ ‖Q - No‖ + ‖Q - Np‖ := by
     calc
-      _ = ‖(No - Q) + (Q - Np)‖ := by congr 1; abel
+      _ = ‖(No - Q) + (Q - Np)‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖No - Q‖ + ‖Q - Np‖ := norm_add_le _ _
       _ = ‖Q - No‖ + ‖Q - Np‖ := by rw [norm_sub_rev No Q]
   change (1 / 2 : ℝ) ≤ max ‖Q - No‖ ‖Q - Np‖

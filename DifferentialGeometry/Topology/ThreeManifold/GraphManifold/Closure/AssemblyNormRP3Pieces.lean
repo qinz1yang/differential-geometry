@@ -75,15 +75,15 @@ theorem one_le_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
   by_contra hlt
   have hlt' : chartRadius c y < 1 := not_le.mp hlt
   obtain ⟨v, hv, rfl, hr⟩ := exists_chart_of_chartRadius_lt hc
-    (show chartRadius c y < 3 / 2 by linarith)
-  exact hy ⟨v, mem_ball_zero_iff.mpr (by linarith), rfl⟩
+    (show chartRadius c y < 3 / 2 by linarith only [hlt'])
+  exact hy ⟨v, mem_ball_zero_iff.mpr (by linarith only [hr, hlt']), rfl⟩
 
 /-- Chart radius above `1` keeps a point off the closed unit chart ball. -/
 theorem not_mem_closedBall_of_one_lt_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (hy : 1 < chartRadius c y) : y ∉ c '' Metric.closedBall 0 1 := by
   rintro ⟨v, hv, rfl⟩
   have hv1 := mem_closedBall_zero_iff.mp hv
-  rw [chartRadius_chart hc (by linarith)] at hy
+  rw [chartRadius_chart hc (by linarith only [hv1])] at hy
   exact absurd (lt_of_lt_of_le hy (min_le_left _ _)) (not_lt.mpr hv1)
 
 /-- A point of chart radius `< r ≤ 3/2` lies in the chart ball of radius `r`, and conversely. -/
@@ -92,11 +92,11 @@ theorem chartRadius_lt_iff (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y} {r 
   constructor
   · intro h
     obtain ⟨v, hv, rfl, hrv⟩ := exists_chart_of_chartRadius_lt hc
-      (show chartRadius c y < 3 / 2 by linarith)
-    exact ⟨v, mem_ball_zero_iff.mpr (by linarith), rfl⟩
+      (show chartRadius c y < 3 / 2 by linarith only [h, hr])
+    exact ⟨v, mem_ball_zero_iff.mpr (by linarith only [h, hrv]), rfl⟩
   · rintro ⟨v, hv, rfl⟩
     have hv' := mem_ball_zero_iff.mp hv
-    rw [chartRadius_chart hc (by linarith)]
+    rw [chartRadius_chart hc (by linarith only [hv', hr])]
     exact lt_of_le_of_lt (min_le_left _ _) hv'
 
 end ChartPoints
@@ -295,12 +295,12 @@ theorem norm_shell {η : ℝ} (hη : 0 ≤ η) (p : ClosureSphere.{u} × Icc (0 
 theorem one_le_norm_shell {η : ℝ} (hη : 0 ≤ η) (p : ClosureSphere.{u} × Icc (0 : ℝ) 1) :
     1 ≤ ‖pushShellRadial η (p.1.down, p.2)‖ := by
   rw [norm_shell hη]
-  nlinarith [p.2.2.1]
+  nlinarith only [hη, p.2.2.1]
 
 theorem norm_shell_le {η : ℝ} (hη : 0 ≤ η) (p : ClosureSphere.{u} × Icc (0 : ℝ) 1) :
     ‖pushShellRadial η (p.1.down, p.2)‖ ≤ 1 + η := by
   rw [norm_shell hη]
-  nlinarith [p.2.2.2]
+  nlinarith only [hη, p.2.2.2]
 
 variable {η}
 
@@ -406,8 +406,8 @@ theorem injective_shellMap (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
   rw [heq] at h
   have h1 := congrArg f (P.injective h)
   simp only [hfr] at h1
-  have hv := chart_injOn hc ((norm_shell_le hη.le p).trans (by linarith))
-    ((norm_shell_le hη.le p').trans (by linarith)) h1
+  have hv := chart_injOn hc ((norm_shell_le hη.le p).trans (by linarith only [hη4]))
+    ((norm_shell_le hη.le p').trans (by linarith only [hη4])) h1
   obtain ⟨h3, h4⟩ := Prod.mk.inj (pushShellRadial_injective hη hv)
   exact Prod.ext (ULift.ext h3) h4
 
@@ -456,13 +456,13 @@ theorem chartPush_not_mem_ball (q : P.Piece) :
     chartPush c η (f q) ∉ c '' Metric.ball 0 (1 + η) := by
   have hq : f q ∈ range f := ⟨q, rfl⟩
   rw [hr] at hq
-  exact chartPush_not_mem hc hB hη.le hηB (by linarith) hq
+  exact chartPush_not_mem hc hB hη.le hηB (by linarith only [hη4]) hq
 
 include hc hr hB hη hηB hη4 in
 theorem chartPush_not_mem_closedBall (q : P.Piece) :
     chartPush c η (f q) ∉ c '' Metric.closedBall 0 1 := fun h =>
   chartPush_not_mem_ball hc hr hB hη hηB hη4 q
-    (image_mono (Metric.closedBall_subset_ball (by linarith)) h)
+    (image_mono (Metric.closedBall_subset_ball (by linarith only [hη])) h)
 
 include hf hc hr hB hη hηB hη4 in
 theorem contMDiff_pushedMap : ContMDiff (𝓡∂ 3) W.model ∞ (P.pushedMap f c η) := by
@@ -494,7 +494,7 @@ theorem injective_pushedMap : Injective (P.pushedMap f c η) := by
   intro q q' h
   have hm : ∀ q : P.Piece, chartPush c η (f q) ∈ range f := fun q =>
     mem_range_of_not_mem hr fun h' => chartPush_not_mem_ball hc hr hB hη hηB hη4 q
-      (image_mono (Metric.ball_subset_ball (by linarith)) h')
+      (image_mono (Metric.ball_subset_ball (by linarith only [hη])) h')
   have h1 := injOn_transfer hf (hm q) (hm q') h
   have h2 := injOn_chartPush hc hB hη.le hηB (not_mem_closedBall_half hr q)
     (not_mem_closedBall_half hr q') h1
@@ -536,13 +536,13 @@ variable (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
 
 theorem norm_collar {p : ClosureSphere.{u} × ℝ} (hp : p.2 ∈ Ioo (-1 : ℝ) 1) (hη : 0 < η) :
     ‖pushCollarRadial η (p.1.down, p.2)‖ = 1 + η + η / 4 * p.2 :=
-  norm_pushCollarRadial _ (by nlinarith [hp.1])
+  norm_pushCollarRadial _ (by nlinarith only [hη, hp.1])
 
 include hη hη4 in
 theorem norm_collar_bounds {p : ClosureSphere.{u} × ℝ} (hp : p.2 ∈ Ioo (-1 : ℝ) 1) :
     1 < ‖pushCollarRadial η (p.1.down, p.2)‖ ∧ ‖pushCollarRadial η (p.1.down, p.2)‖ < 2 := by
   rw [norm_collar hp hη]
-  constructor <;> nlinarith [hp.1, hp.2]
+  constructor <;> nlinarith only [hη, hη4, hp.1, hp.2]
 
 include hf hc hr hη hη4 in
 theorem isLocalDiffeomorphOn_collarMap :
@@ -559,7 +559,7 @@ theorem isLocalDiffeomorphOn_collarMap :
       (sphereRealDown p) :=
     isLocalDiffeomorphAt_pushCollarRadial hη _ (by
       change 0 < 1 + η + η / 4 * p.2
-      nlinarith [hs.1])
+      nlinarith only [hs.1, hη])
   have hC : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ c (pushCollarRadial η (sphereRealDown p)) :=
     c.isLocalDiffeomorphAt _ _ _ hsrc
   have hT : IsLocalDiffeomorphAt (𝓡 3) W.model ∞ (P.transfer f)
@@ -580,9 +580,9 @@ theorem injOn_collarMap : InjOn (P.collarMap f c η) sphereSignedCollarSource :=
   have hn := congrArg norm hv
   rw [norm_collar hs hη, norm_collar hs' hη] at hn
   have h22 : p.2 = p'.2 := by
-    have : η / 4 * p.2 = η / 4 * p'.2 := by linarith
+    have : η / 4 * p.2 = η / 4 * p'.2 := by linarith only [hn]
     exact mul_left_cancel₀ (by positivity) this
-  have hpos : (1 + η + η / 4 * p.2) ≠ 0 := by nlinarith [hs.1]
+  have hpos : (1 + η + η / 4 * p.2) ≠ 0 := by nlinarith only [hs.1, hη]
   have hz : (p.1.down : EuclideanSpace ℝ (Fin 3)) = p'.1.down := by
     have h' : (1 + η + η / 4 * p.2) • (p.1.down : EuclideanSpace ℝ (Fin 3)) =
         (1 + η + η / 4 * p.2) • (p'.1.down : EuclideanSpace ℝ (Fin 3)) := by
@@ -692,11 +692,11 @@ include hf hc hr hη hη4 in
 theorem pushHeight_shellMap (p : ClosureSphere.{u} × Icc (0 : ℝ) 1) :
     P.pushHeight f c (P.shellMap f c η p) = 1 + η * (p.2 : ℝ) := by
   have h2 : ‖pushShellRadial η (p.1.down, p.2)‖ < 2 :=
-    lt_of_le_of_lt (norm_shell_le hη.le p) (by linarith)
+    lt_of_le_of_lt (norm_shell_le hη.le p) (by linarith only [hη4])
   unfold shellMap
   rw [pushHeight_transfer hf (mem_range_of_not_mem hr
     (chart_not_mem_ball hc (one_le_norm_shell hη.le p) h2.le)), chartRadius_chart hc h2,
-    min_eq_left (by linarith [norm_shell_le hη.le p]), norm_shell hη.le]
+    min_eq_left (by linarith only [norm_shell_le hη.le p, hη4]), norm_shell hη.le]
 
 include hf hc hr hη hη4 in
 /-- **The shell is the part of height `≤ 1 + η`.** -/
@@ -706,21 +706,21 @@ theorem mem_range_shellMap_iff {x : W.Carrier} :
   · rintro ⟨p, rfl⟩
     refine ⟨transfer_mem_range _, ?_⟩
     rw [pushHeight_shellMap hf hc hr hη hη4]
-    nlinarith [p.2.2.2]
+    nlinarith only [hη, p.2.2.2]
   · rintro ⟨⟨q, rfl⟩, hle⟩
     rw [pushHeight_map] at hle
     obtain ⟨v, hv, hfv, hrv⟩ := exists_chart_of_chartRadius_lt hc
-      (show chartRadius c (f q) < 3 / 2 by linarith)
+      (show chartRadius c (f q) < 3 / 2 by linarith only [hle, hη4])
     have hq : f q ∈ range f := ⟨q, rfl⟩
     rw [hr, ← hfv] at hq
     have hv1 : 1 ≤ ‖v‖ := not_lt.mp fun h => hq ⟨v, mem_ball_zero_iff.mpr h, rfl⟩
-    have hvpos : 0 < ‖v‖ := by linarith
+    have hvpos : 0 < ‖v‖ := by linarith only [hv1]
     have hvle : ‖v‖ ≤ 1 + η := by rw [← hrv]; exact hle
     let z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
       ⟨‖v‖⁻¹ • v, by
         rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hvpos.ne']⟩
-    let t : Icc (0 : ℝ) 1 := ⟨(‖v‖ - 1) / η, div_nonneg (by linarith) hη.le,
-      (div_le_one hη).mpr (by linarith)⟩
+    let t : Icc (0 : ℝ) 1 := ⟨(‖v‖ - 1) / η, div_nonneg (by linarith only [hv1]) hη.le,
+      (div_le_one hη).mpr (by linarith only [hvle])⟩
     refine ⟨(ULift.up z, t), ?_⟩
     have hpush : pushShellRadial η (z, t) = v := by
       unfold pushShellRadial
@@ -752,7 +752,7 @@ theorem image_boundary_eq_shellMap_zero :
     rw [hz, ← transfer_apply hf q, ← hwq]
   · rintro ⟨z, rfl⟩
     have hzn : ‖(z.down : EuclideanSpace ℝ (Fin 3))‖ = 1 := norm_eq_of_mem_sphere z.down
-    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr (chart_not_mem_ball hc hzn.ge (by linarith))
+    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr (chart_not_mem_ball hc hzn.ge (by linarith only [hzn]))
     refine ⟨q, (hbd q).mpr ⟨z.down, z.down.2, hq.symm⟩, ?_⟩
     change P.map q = P.transfer f (c (pushShellRadial η (z.down, iccZero)))
     rw [hz, ← hq, transfer_apply hf]
@@ -774,7 +774,7 @@ theorem pushHeight_collarMap {p : ClosureSphere.{u} × ℝ} (hp : p.2 ∈ Ioo (-
   obtain ⟨h1, h2⟩ := norm_collar_bounds hη hη4 hp
   unfold collarMap
   rw [pushHeight_transfer hf (mem_range_of_not_mem hr (chart_not_mem_ball hc h1.le h2.le)),
-    chartRadius_chart hc h2, norm_collar hp hη, min_eq_left (by nlinarith [hp.2])]
+    chartRadius_chart hc h2, norm_collar hp hη, min_eq_left (by nlinarith only [hη, hη4, hp.2])]
 
 end Heights
 
@@ -795,14 +795,14 @@ theorem mem_range_pushedMap_iff {x : W.Carrier} :
     refine ⟨transfer_mem_range _, ?_⟩
     have hn := chartPush_not_mem_ball hc hr hB hη hηB hη4 q
     have hm : chartPush c η (f q) ∈ range f := mem_range_of_not_mem hr fun h' =>
-      hn (image_mono (Metric.ball_subset_ball (by linarith)) h')
+      hn (image_mono (Metric.ball_subset_ball (by linarith only [hη])) h')
     unfold pushedMap
     rw [pushHeight_transfer hf hm]
-    exact not_lt.mp fun h => hn ((chartRadius_lt_iff hc (by linarith)).mp h)
+    exact not_lt.mp fun h => hn ((chartRadius_lt_iff hc (by linarith only [hη4])).mp h)
   · rintro ⟨⟨q, rfl⟩, hle⟩
     rw [pushHeight_map] at hle
     have hn : f q ∉ c '' Metric.ball 0 (1 + η) := fun h =>
-      absurd ((chartRadius_lt_iff hc (by linarith)).mpr h) (not_lt.mpr hle)
+      absurd ((chartRadius_lt_iff hc (by linarith only [hη4])).mpr h) (not_lt.mpr hle)
     obtain ⟨y', hy', hpy⟩ := exists_chartPush_eq hc hη.le hn
     obtain ⟨q', rfl⟩ := mem_range_of_not_mem hr hy'
     refine ⟨q', ?_⟩
@@ -821,7 +821,7 @@ theorem image_boundary_pushedMap :
   have hz : ∀ w : EuclideanSpace ℝ (Fin 3), ‖w‖ = 1 →
       chartPush c η (c w) = c ((1 + η) • w) := by
     intro w hw
-    rw [chartPush_chart hc η (by linarith), radialPush_of_norm_eq_one η hw]
+    rw [chartPush_chart hc η (by linarith only [hw]), radialPush_of_norm_eq_one η hw]
   have hs1 : ∀ z : ClosureSphere.{u}, pushShellRadial η (z.down, iccOne) =
       (1 + η) • (z.down : EuclideanSpace ℝ (Fin 3)) := by
     intro z
@@ -838,7 +838,7 @@ theorem image_boundary_pushedMap :
     rw [hs1, ← hwq, hz w (norm_eq_of_mem_sphere ⟨w, hw⟩)]
   · rintro ⟨z, rfl⟩
     have hzn : ‖(z.down : EuclideanSpace ℝ (Fin 3))‖ = 1 := norm_eq_of_mem_sphere z.down
-    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr (chart_not_mem_ball hc hzn.ge (by linarith))
+    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr (chart_not_mem_ball hc hzn.ge (by linarith only [hzn]))
     refine ⟨q, (hbd q).mpr ⟨z.down, z.down.2, hq.symm⟩, ?_⟩
     change P.transfer f (chartPush c η (f q)) =
       P.transfer f (c (pushShellRadial η (z.down, iccOne)))

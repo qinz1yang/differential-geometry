@@ -45,6 +45,7 @@ theorem cfs25_scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
         (ℝ ∙ e₀) ≤ (Q k)ᗮ)
     {r : ℝ} (hr : 0 ≤ r) (p : X) (h0 : ⟪e₀, g 0 p⟫_ℝ = 0) :
     ∀ k, ⟪e₀, g k p⟫_ℝ = 0 ∧ |⟪e₀, g k p⟫_ℝ| ≤ r / 32 := by
+  haveI : (ℝ ∙ e₀).HasOrthogonalProjection := inferInstance
   have hJ : ∀ z, innerSL ℝ e₀ z = innerSL ℝ e₀ ((ℝ ∙ e₀).starProjection z) := fun z => by
     rw [innerSL_apply_apply, innerSL_apply_apply,
       ← Submodule.inner_starProjection_left_eq_right,
@@ -55,8 +56,7 @@ theorem cfs25_scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
   obtain ⟨hk, hbound⟩ := cfs25_zero_marker_of_locality (ℝ ∙ e₀) Q Pm hPm ψ g hg hZL
     (innerSL ℝ e₀) hJ hr p hV0 k
   rw [innerSL_apply_apply] at hbound
-  refine ⟨?_, hbound⟩
-  rw [← innerSL_apply_apply, hJ, hk, map_zero]
+  exact ⟨by rw [← innerSL_apply_apply, hJ, hk, map_zero], hbound⟩
 
 variable {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, InnerProductSpace ℝ (E i)]
@@ -90,13 +90,14 @@ theorem cfs25_edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0
     (hp : f p ∈ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2)) :
     f p ∈ cfsProjectedTube π F {q | ∃ i, q ∈ U i ∧ ‖η i q‖ < 7 * Δ ∧ t q < 7 * Δ}
       (fun q => σ * ρ (sel q)) := by
-  obtain ⟨-, -, -, -, hloc⟩ := cfs25_edge_consumer hχ hχ0 hχ1 hχI hχmono hP1 hP N u v xρ x1 x2
+  obtain ⟨-, -, -, -, hloc⟩ := cfs25_edge_consumer (χ := χ) (P := P) (X := X) (Δ := Δ)
+    (σ := σ) (e := e) hχ hχ0 hχ1 hχI hχmono hP1 hP N u v xρ x1 x2
     hu hv hxρ hx1 hx2 hΔ R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp π hπ m hm sel hsel hσ
     he4 he3 herr hZM t h hhI hhg hxρF hedgeblock hedge
   obtain ⟨hcore, -, -, hd, -, -⟩ := hloc p hp
-  have hr : 0 < σ * ρ (sel p) := mul_pos hσ (hρ (sel p))
-  refine ⟨p, hcore, ?_⟩
-  rw [mem_ball, dist_eq_norm]
-  linarith
+  exact ⟨p, hcore,
+    mem_ball.mpr (by
+      rw [dist_eq_norm]
+      exact lt_of_le_of_lt hd (half_lt_self (mul_pos hσ (hρ (sel p)))))⟩
 
 end GC.MetricGeometry

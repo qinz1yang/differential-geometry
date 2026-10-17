@@ -10,23 +10,24 @@ theorem mem_Icc_uniform_partition {n : ℕ} {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 
     ∃ j ≤ n, x ∈ Icc ((j : ℝ) / ((n : ℝ) + 1)) (((j : ℝ) + 1) / ((n : ℝ) + 1)) := by
   obtain ⟨hx0, hx1⟩ := hx
   have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  have hlow : (⌊x * ((n : ℝ) + 1)⌋₊ : ℝ) ≤ x * ((n : ℝ) + 1) := Nat.floor_le (by positivity)
+  have hlow : (⌊x * ((n : ℝ) + 1)⌋₊ : ℝ) ≤ x * ((n : ℝ) + 1) :=
+    Nat.floor_le (mul_nonneg hx0 hpos.le)
   have hhigh : x * ((n : ℝ) + 1) < (⌊x * ((n : ℝ) + 1)⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
   rcases Nat.lt_or_ge (⌊x * ((n : ℝ) + 1)⌋₊) (n + 1) with hmn | hmn
-  · refine ⟨⌊x * ((n : ℝ) + 1)⌋₊, by omega, ?_, ?_⟩
+  · refine ⟨⌊x * ((n : ℝ) + 1)⌋₊, Nat.le_of_lt_succ hmn, ?_, ?_⟩
     · rw [div_le_iff₀ hpos]
-      linarith
+      exact hlow
     · rw [le_div_iff₀ hpos]
-      linarith
+      exact le_of_lt hhigh
   · have hmge : ((n : ℝ) + 1) ≤ (⌊x * ((n : ℝ) + 1)⌋₊ : ℝ) := by
       have hcast : ((n + 1 : ℕ) : ℝ) ≤ (⌊x * ((n : ℝ) + 1)⌋₊ : ℝ) := Nat.cast_le.mpr hmn
       push_cast at hcast
-      linarith
+      exact hcast
     refine ⟨n, le_rfl, ?_, ?_⟩
     · rw [div_le_iff₀ hpos]
-      nlinarith
+      exact le_trans (le_trans (le_add_of_nonneg_right zero_le_one) hmge) hlow
     · rw [le_div_iff₀ hpos]
-      nlinarith
+      exact mul_le_of_le_one_left hpos.le hx1
 
 theorem exists_subordinate_chain_of_isPLBall_one {S : Set E} (hS : IsPLBall 1 S)
     {ι : Type*} {U : ι → Set E} (hU : ∀ i, IsOpen (U i)) (hcover : S ⊆ ⋃ i, U i) :
@@ -53,33 +54,31 @@ theorem exists_subordinate_chain_of_isPLBall_one {S : Set E} (hS : IsPLBall 1 S)
   have hstep : ∀ j : ℕ, ((j : ℝ) + 1) / ((n : ℝ) + 1) - (j : ℝ) / ((n : ℝ) + 1) =
       1 / ((n : ℝ) + 1) := by
     intro j
-    field_simp
-    ring
+    rw [← sub_div, add_sub_cancel_left]
   have hsubIcc : ∀ j ≤ n, Icc ((j : ℝ) / ((n : ℝ) + 1)) (((j : ℝ) + 1) / ((n : ℝ) + 1)) ⊆
       Icc (0 : ℝ) 1 := by
     intro j hj y hy
     have hjn : (j : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hj
-    refine ⟨le_trans (by positivity) hy.1, le_trans hy.2 ?_⟩
-    rw [div_le_one hpos]
-    linarith
+    exact ⟨le_trans (div_nonneg (Nat.cast_nonneg j) hpos.le) hy.1,
+      le_trans hy.2 ((div_le_one hpos).mpr (add_le_add hjn le_rfl))⟩
   refine ⟨n, γ, hγ, ?_, ?_⟩
   · intro j hj
     have hstart : (j : ℝ) / ((n : ℝ) + 1) ∈
-        Icc ((j : ℝ) / ((n : ℝ) + 1)) (((j : ℝ) + 1) / ((n : ℝ) + 1)) := by
-      have hone : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
-      have := hstep j
-      exact ⟨le_rfl, by linarith⟩
+        Icc ((j : ℝ) / ((n : ℝ) + 1)) (((j : ℝ) + 1) / ((n : ℝ) + 1)) :=
+      ⟨le_rfl, div_le_div_of_nonneg_right (le_of_lt (lt_add_one (j : ℝ))) hpos.le⟩
     obtain ⟨i, hball⟩ := hleb _ (hsubIcc j hj hstart)
     refine ⟨i, ?_⟩
     rintro z ⟨y, hy, rfl⟩
     have hyIcc : y ∈ Icc (0 : ℝ) 1 := hsubIcc j hj hy
     have hydist : dist y ((j : ℝ) / ((n : ℝ) + 1)) < δ := by
       have hd : dist y ((j : ℝ) / ((n : ℝ) + 1)) = y - (j : ℝ) / ((n : ℝ) + 1) := by
-        rw [Real.dist_eq, abs_of_nonneg (by linarith [hy.1])]
-      have hlen := hstep j
-      have hyle := hy.2
+        rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hy.1)]
       rw [hd]
-      linarith
+      have hle : y - (j : ℝ) / ((n : ℝ) + 1) ≤
+          ((j : ℝ) + 1) / ((n : ℝ) + 1) - (j : ℝ) / ((n : ℝ) + 1) :=
+        sub_le_sub_right hy.2 _
+      rw [hstep j] at hle
+      exact lt_of_le_of_lt hle hn
     have hmem : y ∈ O i ∩ Icc (0 : ℝ) 1 := ⟨hball (mem_ball.mpr hydist), hyIcc⟩
     rw [← hOeq i] at hmem
     exact hmem.1
@@ -88,13 +87,11 @@ theorem exists_subordinate_chain_of_isPLBall_one {S : Set E} (hS : IsPLBall 1 S)
       rw [← hγimage] at hz
       obtain ⟨y, hy, rfl⟩ := hz
       obtain ⟨j, hj, hyj⟩ := mem_Icc_uniform_partition (n := n) hy
-      exact mem_biUnion (Finset.mem_range.mpr (by omega)) (mem_image_of_mem γ hyj)
+      exact mem_biUnion (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)) (mem_image_of_mem γ hyj)
     · intro z hz
       simp only [mem_iUnion] at hz
       obtain ⟨j, hj, y, hy, rfl⟩ := hz
-      have hjle : j ≤ n := by
-        have := Finset.mem_range.mp hj
-        omega
+      have hjle : j ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
       rw [← hγimage]
       exact mem_image_of_mem γ (hsubIcc j hjle hy)
 

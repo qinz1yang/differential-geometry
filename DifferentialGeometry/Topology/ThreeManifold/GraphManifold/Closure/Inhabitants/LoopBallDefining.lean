@@ -17,9 +17,10 @@ namespace GC.GraphManifold.Assembly
 private theorem ballChart_center_first :
     sphereFirst (loopActualBallChart (0 : EuclideanSpace ℝ (Fin 3))) = 0 := by
   rw [loopActualBallChart, modelBallChart_apply]
-  have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
+  have hb : modelBase (0 : Fin 1) = 0 := by simp [modelBase]
   rw [hb, ballSphere]
-  have hc : ballCoord (0 : EuclideanSpace ℝ (Fin 3)) = 0 := map_zero ballCoord
+  have hc : ballCoord (0 : EuclideanSpace ℝ (Fin 3)) = 0 :=
+    ContinuousLinearMap.map_zero ballCoord
   rw [ballMap_apply,hc]
   simp only [Prod.fst_zero, Prod.snd_zero, smul_zero, sub_zero]
   rw [sphereFirst_modelSphere 1 (by simp)]
@@ -87,6 +88,6 @@ theorem loopBallDefining_zero {z : loopCircleBase} : loopBallDefining z = 0 ↔
   · rw [loopBallDefining_target ht]
     simp only [ht, true_and, loopBallProfile_zero]
   · simp only [loopBallDefining, ht, false_and]
-    norm_num
+    simp
 
 end GC.GraphManifold.Assembly

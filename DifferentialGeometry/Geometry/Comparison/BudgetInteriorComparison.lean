@@ -29,17 +29,17 @@ theorem modelSide_ge_dist_of_complete_budget_buffer
   have hrpos (x : X) : 0 < r x := by
     obtain ⟨Ω, hΩ, hcomp, hx⟩ := hlocal x
     exact cappedEndpointComparisonRadius_pos_of_local_fourPointComparison hκ hM hΩ hcomp hx
-  have hr0M : r p < M :=
-    (cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad).trans_lt (by
-      dsimp only [M]
-      linarith)
-  have hr0L : r p < 3 * L / 11 :=
-    (cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad).trans_lt hsum
+  have harmSum : r p ≤ dist H.center p + dist H.center q :=
+    cappedEndpointComparisonRadius_le_armSum_of_bad_hinge hκ hM.le H hbad
+  have hr0M : r p < M := harmSum.trans_lt (by
+    dsimp only [M]
+    linarith)
+  have hr0L : r p < 3 * L / 11 := harmSum.trans_lt hsum
   have hsmallcomplete : IsComplete (closedBall p (((11 : ℝ) / 10) * r p / (1 - (7 : ℝ) / 10))) := by
     apply Metric.isComplete_closedBall_of_add_dist_le hcomplete
     rw [dist_self]
     norm_num
-    nlinarith [hrpos p]
+    linarith [hr0L]
   have hlower : ∀ x ∈ closedBall p (((11 : ℝ) / 10) * r p / (1 - (7 : ℝ) / 10)),
       ∃ c : ℝ, 0 < c ∧ ∀ᶠ y in 𝓝 x, c ≤ r y := by
     intro x hx
@@ -62,20 +62,21 @@ theorem modelSide_ge_dist_of_complete_budget_buffer
   have hbuffer : dist pstar p + 3 * ℓ ≤ L := by
     norm_num at hpstar
     dsimp only [ℓ]
-    nlinarith [hrpos p, hrpos pstar]
+    linarith [hpstar, hr0L, hrpos p, hrpos pstar]
   have hsegments (x y : X) (hx : x ∈ ball pstar ℓ) (hy : y ∈ ball pstar ℓ) :=
     Metric.exists_isometric_segment_in_ball_of_recentered_complete_buffer
+      (o := p) (p := pstar) (L := L) (r := ℓ) (a := x) (b := y)
       hcurves hℓ hcomplete hbuffer hx hy
   have hnear (y : X) (hy : y ∈ ball pstar ℓ) : 2 * ℓ / 3 < r y := by
     have hd : dist pstar y ≤ ((11 : ℝ) / 10) * r pstar := by
       have ht : dist y pstar < ℓ := hy
       rw [dist_comm y pstar] at ht
       dsimp only [ℓ] at ht
-      nlinarith [hrpos pstar]
+      linarith [hrpos pstar]
     have hm := hminimum y hd
     norm_num at hm
     dsimp only [ℓ]
-    nlinarith [hrpos pstar]
+    linarith [hrpos pstar]
   have hshort (y : X) (hy : y ∈ ball pstar ℓ) : endpointHingeComparison κ y (2 * ℓ / 3) :=
     endpointHingeComparison_of_lt_cappedRadius hM.le (hnear y hy)
   have henlarge : endpointHingeComparison κ pstar ℓ := by
@@ -95,7 +96,7 @@ theorem modelSide_ge_dist_of_complete_budget_buffer
       (henlarge.mono (min_le_left _ _))
   have hgreater : r pstar < min ℓ M := lt_min (by
     dsimp only [ℓ]
-    nlinarith [hrpos pstar]) hstarM
+    linarith [hrpos pstar]) hstarM
   exact (not_lt_of_ge hcap) hgreater
 
 end Metric.MinimizingHinge

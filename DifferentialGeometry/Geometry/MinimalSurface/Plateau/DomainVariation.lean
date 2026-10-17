@@ -22,11 +22,11 @@ private theorem differentiableAt_diskMapMetricPairing
       (fun q => Bundle.TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
         (g.inner (U q) (diskMapPartial U q v) (diskMapPartial U q w))) z := by
     apply ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-    · exact (g.contMDiff.contMDiffAt.of_le (by simp)).comp z
+    · exact (g.contMDiff.contMDiffAt.of_le (by decide)).comp z
         (((hU z hz).contMDiffAt (hs.mem_nhds hz)).of_le (by norm_num))
     · exact (hp v z hz).contMDiffAt (hs.mem_nhds hz)
     · exact (hp w z hz).contMDiffAt (hs.mem_nhds hz)
-  exact (Bundle.contMDiffAt_totalSpace.mp h).2.contDiffAt.differentiableAt (by norm_num)
+  exact (Bundle.contMDiffAt_totalSpace.mp h).2.contDiffAt.differentiableAt (by decide)
 
 private theorem hasDerivAt_diskMapMetricPairing_add_smul
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -60,14 +60,7 @@ private theorem hasDerivAt_diskMapMetricPairing_add_smul
     ring
   have h := ((hP v v).add (((hasDerivAt_id (0 : ℝ)).const_mul 2).mul (hP w v))).add
     (((hasDerivAt_id (0 : ℝ)).pow 2).mul (hP w w))
-  have heq : (fun t : ℝ => g.inner (U (z + t • q))
-      (diskMapPartial U (z + t • q) (v + t • w))
-      (diskMapPartial U (z + t • q) (v + t • w))) =
-      (fun t : ℝ => P v v (z + t • q) + 2 * t * P w v (z + t • q) +
-        t ^ 2 * P w w (z + t • q)) := by
-    funext t
-    exact hexpand t
-  rw [heq]
+  rw [funext hexpand]
   simpa [P, Pi.add_apply, Pi.mul_apply, Pi.pow_apply] using! h
 
 theorem hasDerivAt_diskMapEnergyDensity_domain_variation
@@ -90,28 +83,16 @@ theorem hasDerivAt_diskMapEnergyDensity_domain_variation
     have hφ : HasFDerivAt (fun w : ℂ => w + t • X w)
         (ContinuousLinearMap.id ℝ ℂ + t • fderiv ℝ X z) z :=
       (hasFDerivAt_id z).add (hX.hasFDerivAt.const_smul t)
-    have hUd := ((hU _ ht).contMDiffAt (hs.mem_nhds ht)).mdifferentiableAt (by simp)
+    have hUd := ((hU _ ht).contMDiffAt (hs.mem_nhds ht)).mdifferentiableAt (by decide)
     have hcomp := mfderiv_comp z hUd hφ.hasMFDerivAt.mdifferentiableAt
     rw [hφ.hasMFDerivAt.mfderiv] at hcomp
     have he := congrArg (fun L : ℂ →L[ℝ] E => L v) hcomp
     simpa only [diskMapPartial, ContinuousLinearMap.comp_apply, _root_.add_apply,
       _root_.smul_apply, ContinuousLinearMap.id_apply] using! he
-  have heq : (fun t : ℝ => diskMapEnergyDensity g (fun w => U (w + t • X w)) z) =ᶠ[𝓝 0]
-      (fun t : ℝ => (g.inner (U (z + t • X z))
-        (diskMapPartial U (z + t • X z) (1 + t • fderiv ℝ X z 1))
-        (diskMapPartial U (z + t • X z) (1 + t • fderiv ℝ X z 1)) +
-        g.inner (U (z + t • X z))
-          (diskMapPartial U (z + t • X z) (Complex.I + t • fderiv ℝ X z Complex.I))
-          (diskMapPartial U (z + t • X z) (Complex.I + t • fderiv ℝ X z Complex.I))) / 2) := by
-    filter_upwards [hnear] with t ht
-    unfold diskMapEnergyDensity
-    rw [hchain ht 1, hchain ht Complex.I]
   have hd := ((hasDerivAt_diskMapMetricPairing_add_smul g hs hU hz (X z) 1
     (fderiv ℝ X z 1)).add (hasDerivAt_diskMapMetricPairing_add_smul g hs hU hz (X z)
       Complex.I (fderiv ℝ X z Complex.I))).div_const 2
-  have hp (v : ℂ) : DifferentiableAt ℝ
-      (fun p => g.inner (U p) (diskMapPartial U p v) (diskMapPartial U p v)) z :=
-    differentiableAt_diskMapMetricPairing g hs hU hz v v
+  have hp (v : ℂ) := differentiableAt_diskMapMetricPairing g hs hU hz v v
   have henergy : fderiv ℝ (diskMapEnergyDensity g U) z (X z) =
       (fderiv ℝ (fun p => g.inner (U p) (diskMapPartial U p 1) (diskMapPartial U p 1)) z
         (X z) +
@@ -128,7 +109,9 @@ theorem hasDerivAt_diskMapEnergyDensity_domain_variation
     simp only [_root_.smul_apply, _root_.add_apply, smul_eq_mul, div_eq_mul_inv]
     ring
   rw [henergy]
-  convert hd.congr_of_eventuallyEq heq using 1
-  first | rfl | ring
+  refine (hd.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [hnear] with t ht
+    simp only [diskMapEnergyDensity, hchain ht 1, hchain ht Complex.I, Pi.add_apply]
+  · ring
 
 end DifferentialGeometry.Geometry

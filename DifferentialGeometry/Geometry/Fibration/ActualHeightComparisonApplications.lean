@@ -79,12 +79,14 @@ theorem tcp04_high_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
     · rfl
   · refine opNorm_lt_of_pointwise_KA4 g (hρ i) _ (c := 2) (by norm_num) (by norm_num) fun w => ?_
     have h := ((hhigh x hx).2.2.2.2 w).2
-    have e : ((mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x).smulRight
-        (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) w =
+    have e : (mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w) •
+        EuclideanSpace.single (0 : Fin 1) (1 : ℝ) =
         EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w) := by
       ext k
       fin_cases k
       simp
+    conv_lhs => change ‖(mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w) •
+        EuclideanSpace.single (0 : Fin 1) (1 : ℝ)‖
     rw [e, PiLp.norm_single, Real.norm_eq_abs]
     exact h
 
