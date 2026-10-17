@@ -2504,17 +2504,6 @@ theorem false_of_jointPrefix_final_condW_noJ10_P6JB :
     (Aκ := A + 3) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
     hκRF hclosGF hsel
 
-/-- Performance-only local instances (file-scoped helpers, no public API change): the level-`1`
-and level-`∞` smoothness instances for stage carriers resolve directly from
-`IsManifold.of_le` / the structure field, instead of running the expensive generic
-`IsManifold` search for every `Carrier` occurrence in the large `condW_exp` statement. -/
-private local instance (priority := 2000) instStageCarrierManifoldOne_P6JB
-    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
-  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
-
-private local instance (priority := 2000) instStageCarrierManifoldTop_P6JB
-    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel ∞ P.Carrier := P.smooth
-
 /-- **`false_of_jointPrefix_final_condW_exp_P6FK` 的无 J10 消费孪生**
 （`_P6JB`，PROVISIONAL[no-J10 kernel]）：`P6FinalCoarseCondChainDP6FK.lean` 照抄；
 合同 binder `hgapJF_condW` 删 J10 行（= `hgapJF_condW_noJ10_P6JK` 逐字；按位置解构删第 24 个分量 `hQR'`，其后下移一格）。
