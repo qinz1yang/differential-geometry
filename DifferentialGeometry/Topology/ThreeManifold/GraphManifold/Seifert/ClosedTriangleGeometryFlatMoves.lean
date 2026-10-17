@@ -19,8 +19,6 @@ open piece where the move preserves `F`:
 * `S₂⁻¹` on the wall-2 patch (wall rule `theta_wallTwo` with the closing equation).
 -/
 
-set_option trace.profiler true
-set_option trace.profiler.threshold 100
 
 set_option autoImplicit false
 
