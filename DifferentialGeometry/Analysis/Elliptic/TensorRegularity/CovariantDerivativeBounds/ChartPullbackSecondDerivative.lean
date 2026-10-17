@@ -122,17 +122,17 @@ private lemma inputSlotPiece_contDiffAt_two
   have hx_mem : extChartAt I α b ∈
       (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
     ⟨b, hb_good, rfl⟩
-  have hK_cd :=
-    inputSlotChartKernel_chart_pulled_contDiffOn (I := I) (M := M) g r s α B k
-  have hF_cd := R_contDiffOn_goodSet (I := I) (M := M) g r s α T
-  have hK_at := (hK_cd (extChartAt I α b) hx_mem).contDiffAt
-    (hU_open.mem_nhds hx_mem)
-  have hF_at := (hF_cd (extChartAt I α b) hx_mem).contDiffAt
-    (hU_open.mem_nhds hx_mem)
+  have hU_mem := hU_open.mem_nhds hx_mem
+  have hK_at :=
+    inputSlotChartKernel_contDiffAt_chart_pulled
+      (I := I) (M := M) g r s α B k hb_good
+  have hF_at :=
+    (R_contDiffOn_goodSet (I := I) (M := M) g r s α T
+        (extChartAt I α b) hx_mem).contDiffAt hU_mem
   have h2_le : ((2 : ℕ) : WithTop ℕ∞) ≤ ∞ :=
     WithTop.coe_le_coe.mpr (show ((2 : ℕ) : ℕ∞) ≤ ⊤ from le_top)
   apply ((hK_at.clm_apply hF_at).of_le h2_le).congr_of_eventuallyEq
-  refine Filter.eventually_of_mem (hU_open.mem_nhds hx_mem) ?_
+  refine Filter.eventually_of_mem hU_mem ?_
   intro y hy
   rcases hy with ⟨x', hx'_good, hx'y⟩
   have hx'_source : x' ∈ (chartAt H α).source :=
