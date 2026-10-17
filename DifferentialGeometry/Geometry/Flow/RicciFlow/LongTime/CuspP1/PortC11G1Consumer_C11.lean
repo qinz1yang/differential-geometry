@@ -138,13 +138,19 @@ theorem forward_phase_image_germ_pair_C11
       diskExtension (affineSubdisk q 0 r) a = diskExtension aOrig b ∧
       Filter.map (diskExtension (affineSubdisk q 0 r)) (𝓝 a) =
         Filter.map (diskExtension aOrig) (𝓝 b) := by
-  obtain ⟨_, -, -, -, _, _, _, -, -, -, -, -, -, -, -, -, -, -, hrest⟩ :=
+  obtain ⟨_, -, -, -, _, _, _, -, hA⟩ :=
     IMS03ConsumerAudit.actual_morrey_forward_phase_scalar_continuation
       G hq aOrig hr hrb hb hd3 haOrig QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F
       hFLip hFtrace hFarea t₀ α χ hseam
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hfin⟩ := hrest
-  obtain ⟨_, _, _, -, -, -, -, -, _, _, -, -, -, -, -, -, -, -, -, -, _, -, -, -, -,
-    _, -, -, -, -, -, -, -, _, -, -, h2, h3, h4, h5⟩ := hfin
+  obtain ⟨-, -, -, -, -, -, -, -, hB⟩ := hA
+  obtain ⟨-, -, -, -, -, -, -, -, hC⟩ := hB
+  obtain ⟨-, -, -, -, -, -, -, -, hD⟩ := hC
+  obtain ⟨-, -, -, -, -, -, -, _, hE⟩ := hD
+  obtain ⟨_, _, -, -, -, -, -, _, hF⟩ := hE
+  obtain ⟨_, -, -, -, -, -, -, -, hG⟩ := hF
+  obtain ⟨-, -, -, _, -, -, -, -, hH⟩ := hG
+  obtain ⟨_, -, -, -, -, -, -, -, hI⟩ := hH
+  obtain ⟨_, -, -, h2, h3, h4, h5⟩ := hI
   exact ⟨_, _, h2, h3, h4, h5⟩
 
 end GC.LongTime.CuspP1
