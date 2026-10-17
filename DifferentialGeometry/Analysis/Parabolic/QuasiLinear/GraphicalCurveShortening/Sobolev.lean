@@ -162,9 +162,9 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall
                 (AddCircle.parameterDerivativeHsPi g 1 (f₀ + v.val) i)) x)) := by
   let D : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
-    (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1))).comp
-        (AddCircle.parameterDerivativeHsPi g 1)
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
+        (AddCircle.parameterDerivativeHs g 1))
   let F : (ι → ℝ) → ℝ := fun p => graphDiffusionCoefficient (WithLp.toLp 2 p)
   have hF : ContDiff ℝ ∞ F := contDiff_graphDiffusionCoefficient.comp
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff

@@ -406,8 +406,10 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
   intro μ ν ρ A U V B τ C C₀ DA DDA DC DC₀ Dρ DDρ
   classical
   obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hF⟩ :=
-    hu.exists_lp_weak_gradient_equation_with_source_formula hXcont hacont α hΩ hΩc hΩs
-      hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+    hu.exists_lp_weak_gradient_equation_with_source_formula (q := q) (D := D) (G := G) (hG := hG)
+      (T := T) (hT := hT) (hreg := hreg) (X := X) (a := a) (Bx := Bx) (Bv := Bv) (hX := hX)
+      (htrace := htrace) (f₀ := f₀) (u := u) (Ω := Ω) (t₀ := t₀) (t₁ := t₁) (Ω₀ := Ω₀)
+      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   refine ⟨R, H, F, hR, hH, hHsym, hFormula, ?_, hF⟩
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀c : IsCompact (closure Ω₀) :=
@@ -417,49 +419,55 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
   have hU : MemLp U 2 ν := (Lp.memLp U).mono_measure hmeasure
   have hV (i) : MemLp (V i) 2 ν := (Lp.memLp (V i)).mono_measure hmeasure
   intro k
+  have hmeasure_restrict :
+      μ.prod (volume.restrict Ω₀) ≤ ((volume : Measure ℝ).prod volume).restrict (Icc (0 : ℝ) T ×ˢ Ω₀) := by
+    rw [← Measure.prod_restrict]
+    have hm : μ ≤ (volume : Measure ℝ).restrict (Icc (0 : ℝ) T) := Measure.restrict_le_self
+    have hν : volume.restrict Ω₀ ≤ volume.restrict Ω₀ := le_rfl
+    exact Measure.prod_mono hm hν
   have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
   have hρ : MemLp ρ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hB (i) : MemLp (B i) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
       measurableSet_Icc α (hXcont.mono (prod_mono Subset.rfl (subset_univ _)))
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) i (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hτ : MemLp τ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω₀) (Icc (0 : ℝ) T))
     have hb := hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩ₀c)
       (measurableSet_Icc.prod hΩ₀.measurableSet) (prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hC (i) : MemLp (C i) ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) (hB i)
   have hC₀ : MemLp C₀ ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) ((hτ.const_mul (1 / 2 : ℝ)).sub ha)
   have hDCmem (i) : MemLp (fun p => fderiv ℝ (fun x => C i (p.1, x)) p.2 (EuclideanSpace.single k 1))
       ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.densityOnEuclid_mul_chartCoeffOnE_family_fderiv_memLp_top hG isCompact_Icc
       hreg α X hXsmooth hΩ₀.measurableSet hΩ₀c hΩ₀s i (EuclideanSpace.single k 1) (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hDC₀mem : MemLp (fun p => fderiv ℝ (fun x => C₀ (p.1, x)) p.2 (EuclideanSpace.single k 1))
       ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.potentialCoefficient_family_fderiv_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c hΩ₀s hacont (EuclideanSpace.single k 1) (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hDA (i j) : MemLp (DA k i j) ∞ ν := by
     have hb := MetricExtension.weightedInvGramOnEuclid_family_fderiv_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀Ω.trans (subset_closure.trans hΩs)) i j k (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hDDA (i j) : MemLp
       (fun p => fderiv ℝ (fun x => DA k i j (p.1, x)) p.2 (EuclideanSpace.single j 1)) ∞ ν := by
     have hb := MetricExtension.weightedInvGramOnEuclid_family_fderiv_fderiv_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀Ω.trans (subset_closure.trans hΩs)) i j
       (EuclideanSpace.single k 1) (EuclideanSpace.single j 1) (volume.prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
     (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
@@ -467,7 +475,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
     have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
       (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
+    exact hb.mono_measure hmeasure_restrict
   have hDρc : ContDiffOn ℝ (⊤ : ℕ∞) (Dρ k) (D.regular ×ˢ Ω) :=
     (hρall.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
   have hDDρc : ContDiffOn ℝ (⊤ : ℕ∞) (DDρ k) (D.regular ×ˢ Ω) :=
@@ -585,8 +593,10 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_bound
             fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F k p * φ p ∂ν := by
   intro μ ν ρ A U V B τ C C₀ DA DDA DC DC₀ Dρ DDρ KR
   obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hsource, hF⟩ :=
-    hu.exists_lp_weak_gradient_equation_source_norm_le hXcont hacont α hΩ hΩc hΩs
-      hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+    hu.exists_lp_weak_gradient_equation_source_norm_le (q := q) (D := D) (G := G) (hG := hG)
+      (T := T) (hT := hT) (hreg := hreg) (X := X) (a := a) (Bx := Bx) (Bv := Bv) (hX := hX)
+      (htrace := htrace) (f₀ := f₀) (u := u) (Ω := Ω) (t₀ := t₀) (t₁ := t₁) (Ω₀ := Ω₀)
+      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   have hRnorm : ‖R‖ ≤ KR H := hu.norm_weak_time_derivative_le hXcont hacont α hΩ hΩc hΩs
     hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω H hH R hR
   refine ⟨R, H, F, hR, hH, hHsym, hFormula, hRnorm, ?_, hF⟩

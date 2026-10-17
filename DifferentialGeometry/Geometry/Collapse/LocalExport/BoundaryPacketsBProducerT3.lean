@@ -358,8 +358,9 @@ theorem lc88_boundary_packets_BF_BCG3
     by
       have hV0 : 0 ≤ V := hT.le.trans t16.1
       have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (lpa01_volume_bounds_BDRY5 hΛ hw hwc).1
-      have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
-      have hβd2 : 0 < βd ^ 2 / 1000 := div_pos (pow_pos hβd 2) (by norm_num)
+      have h1000pos : (0 : ℝ) < 1000 := by norm_num
+      have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) h1000pos
+      have hβd2 : 0 < βd ^ 2 / 1000 := div_pos (pow_pos hβd 2) h1000pos
       have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
       -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
       have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop 7).and
@@ -485,8 +486,7 @@ theorem lc88_boundary_packets_BF_BCG3
             have hNH := P.cusp_norm_hessian_BCUSP1 hK1 h1000 i hp h2 h98
             refine ⟨fun u => ?_, hNH.2.2⟩
             have hN := cuspTolerance_le_norm_BCUSP1 (β 1) βd εN
-            have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
-            refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
+            refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
             exact add_le_add (le_rfl : (1 : ℝ) ≤ 1)
               (mul_le_mul_of_nonneg_left (add_le_add hN hratio)
                 (show (0 : ℝ) ≤ 2 by norm_num))
@@ -539,7 +539,8 @@ theorem lc88_boundary_packets_BF_BCG3
               have hq92 : q.2.val 0 < 92 := by
                 have hh : q.2.val 0 ≤ 90 + cuspTolerance_BCUSP1 (β 1) βd εN := hq.2
                 exact support_depth_lt_BCG3 hh h1000
-              exact Set.disjoint_left.mp (hsep z hz i) hx ⟨q, hq92, hqx⟩
+              refine Set.disjoint_left.mp (hsep z hz i) hx ?_
+              exact ⟨q, hq92, hqx⟩
     ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -69,42 +69,43 @@ theorem exists_least_ricci_direction_on_roundCylinder
       0 < mvfderiv ((𝓡 2).prod 𝓘(ℝ)) Prod.snd x w ∧
       Real.sqrt ((roundCylinderMetric (E := E) (n := 2)).inner x
         (w - cylinderAxis x) (w - cylinderAxis x)) ≤ 92354 * ε := by
+  letI : TopologicalSpace (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : T2Space (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : BoundarylessManifold ((𝓡 2).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
   let IC := (𝓡 2).prod 𝓘(ℝ)
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   let gRef := roundCylinderMetric (E := E) (n := 2)
   let v : TangentSpace IC x := cylinderAxis x
   have hv : gRef.inner x v v = 1 := cylinderMetric_axis_unit gS x
-  have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have hεhalf : ε ≤ 1 / 2 := by linarith only [hε]
+  have hεhalf : ε ≤ 1 / 2 := (le_of_lt hε).trans (by norm_num : (1 : ℝ) / 200000 ≤ 1 / 2)
   let e : TangentSpace IC x := (Real.sqrt (g.inner x v v))⁻¹ • v
   obtain ⟨heunit, _, heclose⟩ :=
-    normalized_axis_for_perturbed_metric g gRef x ε hεhalf (hsmall 0 (by norm_num)) v hv
+    normalized_axis_for_perturbed_metric g gRef x ε hεhalf (hsmall 0 (Nat.zero_le 2)) v hv
   have hactual :=
     (ricciSharp_roundCylinder_normalized_axis_bound g x ε hεhalf hsmall).2
   obtain ⟨μ, w, hw, heig, hmin, hμ, _, hdist, hspace⟩ :=
     exists_least_ricci_direction_of_axis_error g x e heunit (1 / 2) (5772 * ε)
       (by norm_num) (by linarith only [hε]) hactual
-  have hdist' : Real.sqrt (g.inner x (w - e) (w - e)) ≤ 46176 * ε := by
-    exact hdist.trans_eq (by ring)
-  have hrefdist : Real.sqrt (gRef.inner x (w - e) (w - e)) ≤ 92352 * ε := by
-    have hlen := (sqrt_inner_comparison_of_metric_difference g gRef x ε
-      (by linarith only [hε])
-      (hsmall 0 (by norm_num)) (w - e)).1
-    exact reference_length_bound_of_small_error hεhalf
-      (Real.sqrt_nonneg (gRef.inner x (w - e) (w - e))) hlen hdist'
-  have hclose : Real.sqrt (gRef.inner x (w - v) (w - v)) ≤ 92354 * ε := by
-    let a : TangentSpace IC x := w - e
-    let b : TangentSpace IC x := e - v
-    have ht := sqrt_inner_add_le gRef x a b
-    exact axis_distance_bound_of_telescoping_triangle
-      (q := fun z : TangentSpace IC x => Real.sqrt (gRef.inner x z z)) ht hrefdist heclose
-  have hpos : 0 < gRef.inner x v w := by
-    have hcs := abs_metric_inner_le_sqrt_metric_quadratic gRef x v (w - v)
-    have hinner : gRef.inner x v (w - v) = gRef.inner x v w - 1 :=
-      (map_sub (gRef.inner x v) w v).trans
-        (congrArg (fun t : ℝ => gRef.inner x v w - t) hv)
-    exact axis_inner_pos_of_unit_cauchy_schwarz hε hcs hinner hv hclose
+  have hdist' : Real.sqrt (g.inner x (w - e) (w - e)) ≤ 46176 * ε :=
+    hdist.trans_eq (by ring)
+  have hrefdist : Real.sqrt (gRef.inner x (w - e) (w - e)) ≤ 92352 * ε :=
+    reference_length_bound_of_small_error hεhalf
+      (Real.sqrt_nonneg (gRef.inner x (w - e) (w - e)))
+      (sqrt_inner_comparison_of_metric_difference g gRef x ε
+        (hε.trans_le (by norm_num : (1 : ℝ) / 200000 ≤ 1))
+        (hsmall 0 (Nat.zero_le 2)) (w - e)).1
+      hdist'
+  have hclose : Real.sqrt (gRef.inner x (w - v) (w - v)) ≤ 92354 * ε :=
+    axis_distance_bound_of_telescoping_triangle
+      (q := fun z : TangentSpace IC x => Real.sqrt (gRef.inner x z z))
+      (sqrt_inner_add_le gRef x (w - e) (e - v)) hrefdist heclose
+  have hpos : 0 < gRef.inner x v w :=
+    axis_inner_pos_of_unit_cauchy_schwarz hε
+      (abs_metric_inner_le_sqrt_metric_quadratic gRef x v (w - v))
+      (by rw [map_sub (gRef.inner x v) w v, hv]) hv hclose
   refine ⟨μ, w, hw, heig, hmin, hμ, hspace, ?_, hclose⟩
-  exact (cylinderMetric_axis_inner gS x w) ▸ hpos
+  rw [← cylinderMetric_axis_inner gS x w]
+  exact hpos
 
 end DifferentialGeometry.Geometry.Curvature

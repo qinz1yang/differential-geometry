@@ -369,7 +369,7 @@ theorem height_derivative_comparison_KA5_BAUGP
     calc |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ i * Real.sqrt (g.inner x v v) := hlipd v
       _ = (1 + γc) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := hsq
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γc ≤ 1 + ε' := by linarith
+          have : 1 + γc ≤ 1 + ε' := by linarith only [hε', hγ0, hE0, hβ0]
           exact mul_le_mul_of_nonneg_right this hv0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -378,7 +378,7 @@ theorem height_derivative_comparison_KA5_BAUGP
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γ ≤ 1 + ε' := by linarith
+          have : 1 + γ ≤ 1 + ε' := by linarith only [hε', hγc, hE0, hβ0]
           exact mul_le_mul_of_nonneg_right this hv0
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
@@ -525,11 +525,11 @@ theorem tcp04_high_KA5_BAUGP
           θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) ∧
         |mvfderiv 𝓘(ℝ, E3) t x w| ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
-  have hθ21 : θ ^ 2 < 1 := by nlinarith
-  have hγc1 : γc ≤ 1 / 5 := by nlinarith
-  have hβ1000 : β 2 ≤ 1 / 1000 := by nlinarith
-  have hE1 : θ ^ 2 / 200000 ≤ 1 := by nlinarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hθ21 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
+  have hγc1 : γc ≤ 1 / 5 := by nlinarith only [hγcθ, hθ2, hθ1]
+  have hβ1000 : β 2 ≤ 1 / 1000 := by nlinarith only [hβ2, hθ2, hθ1]
+  have hE1 : θ ^ 2 / 200000 ≤ 1 := by nlinarith only [hθ2, hθ1]
   have hγ0 := circle_quality_nonneg_KA4_BAUGP P hi
   have hβ0 : 0 ≤ β 2 := by
     let Ai := P.circleAdapted i hi
@@ -548,7 +548,7 @@ theorem tcp04_high_KA5_BAUGP
     have hbud := riesz_budget_KA4 (θ := θ / 10) (by positivity) (by linarith) (ε := ε') hε0
       (by nlinarith)
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith
+      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0]
       have := Real.sqrt_le_sqrt this
       linarith
     have h20 : θ / 10 / 2 = θ / 20 := by ring
@@ -674,9 +674,9 @@ theorem tcp04_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < 
       Ue₁ Ue₂ P hΛ hΔ
     hμ hτ hLΛ hLmax he hT hε hε1 hσc0 hσc1 hν3 hβ3 hβ2σ hβ2 hγ hγc hγcθ hβc hσL i hi
   have hri := hρ i
-  have hΔ0 : 0 < Δ := by linarith
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
-  have hθ21 : θ ^ 2 < 1 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hθ21 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
   refine ⟨fun hnone j x hx => ?_, fun ⟨j, hj, hmeet⟩ => ?_⟩
   · by_contra hne
     have hjc := (P.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ0 hne).1
@@ -687,7 +687,7 @@ theorem tcp04_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < 
   obtain ⟨-, -, -, hedge, -, -⟩ := fc07_input_packet_BAUGP P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
       i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj ⟨q, hqt, hqD⟩
-  have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith
+  have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hLΛ, hΔ, hΔ0]
   have hnear : infDist i ({j} : Set X) ≤ 30 * Δ * ρ i := by
     rw [Metric.infDist_singleton, dist_comm]
     nlinarith

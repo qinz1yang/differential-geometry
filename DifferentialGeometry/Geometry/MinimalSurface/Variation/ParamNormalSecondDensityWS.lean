@@ -263,101 +263,97 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_WS
     let K : ℂ → ℝ := fun v => B (U z) (R (U z) (ν z) (T v) (T v)) (ν z)
     let e : ℂ → ℝ := fun v => B (U z) (D v) (D v) - φ z ^ 2 * K v
     have hsecond (v : ℂ) : HasDerivAt (deriv (fun t => gr t v v)) (2 * e v) 0 := by
-      dsimp only [gr, Pm]
-      as_aux_lemma =>
-        let γ : ℝ → M := fun r => U ((z : ℂ) + r • v)
-        let f : ℝ → ℝ → M := fun t r => F (t, (z : ℂ) + r • v)
-        have hfzero : f 0 =ᶠ[𝓝 (0 : ℝ)] γ := by
+      let γ : ℝ → M := fun r => U ((z : ℂ) + r • v)
+      let f : ℝ → ℝ → M := fun t r => F (t, (z : ℂ) + r • v)
+      have hfzero : f 0 =ᶠ[𝓝 (0 : ℝ)] γ := by
+        filter_upwards [hmemv v] with r hr
+        exact hF0 _ hr
+      have hfield : ∀ᶠ r in 𝓝 (0 : ℝ),
+          (centralVariationField (I := 𝓘(ℝ, E)) f r : E) = (Wsec ((z : ℂ) + r • v) : E) := by
+        filter_upwards [hmemv v] with r hr
+        change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => F (s, (z : ℂ) + r • v)) 0 (1 : ℝ) : E) = _
+        rw [htime _ (h0V _ hr), hvel' _ hr]
+        exact (hW_eq ⟨_, hr⟩).symm
+      have hfieldzero : (centralVariationField (I := 𝓘(ℝ, E)) f 0 : E) = φ z • (ν z : E) := by
+        have harg : (z : ℂ) + (0 : ℝ) • v = z := by rw [zero_smul, add_zero]
+        rw [hfield.self_of_nhds]
+        exact (congrArg (fun q : ℂ => (Wsec q : E)) harg).trans (hW_eq z)
+      have hbase : f 0 0 = U z := by
+        change F (0, (z : ℂ) + (0 : ℝ) • v) = U z
+        rw [zero_smul, add_zero]
+        exact hF0 z hzN
+      have hvelv : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ) : E) = T v := by
+        have hc := congrArg (fun L : ℝ →L[ℝ] E => (L (1 : ℝ) : E))
+          (Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E)) hfzero)
+        exact hc.trans (source_mfderiv_line hUz v)
+      have hD : (covDerivAlong g (f 0) (centralVariationField (I := 𝓘(ℝ, E)) f) 0 : E) =
+          D v := by
+        change (covDerivAlong g (f 0) (centralVariationField (I := 𝓘(ℝ, E)) f) 0 : E) =
+          (covDerivAlong g γ (fun r => Wsec ((z : ℂ) + r • v)) 0 : E)
+        exact covDerivAlong_congr_curve g _ _ hfzero hfield
+      have hacc' : (covDerivAlong g (f 0)
+          (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0 : E) = 0 := by
+        have hzero : ∀ᶠ r in 𝓝 (0 : ℝ), centralVariationAcceleration (I := 𝓘(ℝ, E)) g f r =
+            (0 : TangentSpace 𝓘(ℝ, E) (f 0 r)) := by
           filter_upwards [hmemv v] with r hr
-          exact hF0 _ hr
-        have hfield : ∀ᶠ r in 𝓝 (0 : ℝ),
-            (centralVariationField (I := 𝓘(ℝ, E)) f r : E) = (Wsec ((z : ℂ) + r • v) : E) := by
-          filter_upwards [hmemv v] with r hr
-          change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => F (s, (z : ℂ) + r • v)) 0 (1 : ℝ) : E) = _
-          rw [htime _ (h0V _ hr), hvel' _ hr]
-          exact (hW_eq ⟨_, hr⟩).symm
-        have hfieldzero : (centralVariationField (I := 𝓘(ℝ, E)) f 0 : E) = φ z • (ν z : E) := by
-          have harg : (z : ℂ) + (0 : ℝ) • v = z := by rw [zero_smul, add_zero]
-          rw [hfield.self_of_nhds]
-          exact (congrArg (fun q : ℂ => (Wsec q : E)) harg).trans (hW_eq z)
-        have hbase : f 0 0 = U z := by
-          change F (0, (z : ℂ) + (0 : ℝ) • v) = U z
-          rw [zero_smul, add_zero]
-          exact hF0 z hzN
-        have hvelv : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ) : E) = T v := by
-          have hc := congrArg (fun L : ℝ →L[ℝ] E => (L (1 : ℝ) : E))
-            (Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E)) hfzero)
-          exact hc.trans (source_mfderiv_line hUz v)
-        have hD : (covDerivAlong g (f 0) (centralVariationField (I := 𝓘(ℝ, E)) f) 0 : E) =
-            D v := by
-          change (covDerivAlong g (f 0) (centralVariationField (I := 𝓘(ℝ, E)) f) 0 : E) =
-            (covDerivAlong g γ (fun r => Wsec ((z : ℂ) + r • v)) 0 : E)
-          exact covDerivAlong_congr_curve g _ _ hfzero hfield
-        have hacc' : (covDerivAlong g (f 0)
-            (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0 : E) = 0 := by
-          have hzero : ∀ᶠ r in 𝓝 (0 : ℝ), centralVariationAcceleration (I := 𝓘(ℝ, E)) g f r =
-              (0 : TangentSpace 𝓘(ℝ, E) (f 0 r)) := by
-            filter_upwards [hmemv v] with r hr
-            exact hacc _ hr
-          rw [covDerivAlong_congr_of_eventuallyEq g (f 0) hzero]
-          exact covDerivAlong_zero g (f 0) 0
-        have hindex : indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
-            (centralVariationField (I := 𝓘(ℝ, E)) f)
-            (centralVariationField (I := 𝓘(ℝ, E)) f) 0 =
-            B (U z) (D v) (D v) - φ z ^ 2 * K v := by
-          change g.inner (f 0 0)
-              (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
-                (centralVariationField (I := 𝓘(ℝ, E)) f) 0)
-              (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
-                (centralVariationField (I := 𝓘(ℝ, E)) f) 0) -
-            g.inner (f 0 0) (R (f 0 0) (centralVariationField (I := 𝓘(ℝ, E)) f 0)
-              (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ))
-              (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ)))
-              (centralVariationField (I := 𝓘(ℝ, E)) f 0) = _
-          rw [hD, hfieldzero, hvelv, hbase]
-          let n : E := ν z
-          change B (U z) (D v) (D v) -
-            B (U z) (R (U z) (φ z • n) (T v) (T v)) (φ z • n) =
-              B (U z) (D v) (D v) - φ z ^ 2 * B (U z) (R (U z) n (T v) (T v)) n
-          simp only [map_smul, _root_.smul_apply, smul_eq_mul]
-          ring
-        have hpair : g.inner (F (0, z))
+          exact hacc _ hr
+        rw [covDerivAlong_congr_of_eventuallyEq g (f 0) hzero]
+        exact covDerivAlong_zero g (f 0) 0
+      have hindex : indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
+          (centralVariationField (I := 𝓘(ℝ, E)) f)
+          (centralVariationField (I := 𝓘(ℝ, E)) f) 0 =
+          B (U z) (D v) (D v) - φ z ^ 2 * K v := by
+        change g.inner (f 0 0)
             (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
-              (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0)
-            (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v)) = 0 := by
-          refine (hinner0 _ _).trans ((congrArg (fun a : E => B (U z) a
-            (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v))) hacc').trans ?_)
-          change B (U z) (0 : E) (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v)) = 0
-          exact (congrArg (fun L : E →L[ℝ] ℝ => L (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v)))
-            (map_zero (B (U z)))).trans rfl
-        have hd := hasDerivAt_deriv_gramDiagonal_local g hV hF hzV v
-        refine hd.congr_deriv ?_
-        change 2 * (indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
-            (centralVariationField (I := 𝓘(ℝ, E)) f)
-            (centralVariationField (I := 𝓘(ℝ, E)) f) 0 +
-          g.inner (F (0, z))
+              (centralVariationField (I := 𝓘(ℝ, E)) f) 0)
             (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
-              (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0)
-            (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v))) = 2 * e v
-        rw [hindex, hpair]
-        change 2 * (B (U z) (D v) (D v) - φ z ^ 2 * K v + 0) =
-          2 * (B (U z) (D v) (D v) - φ z ^ 2 * K v)
-        rw [add_zero]
+              (centralVariationField (I := 𝓘(ℝ, E)) f) 0) -
+          g.inner (f 0 0) (R (f 0 0) (centralVariationField (I := 𝓘(ℝ, E)) f 0)
+            (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ))
+            (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (f 0) 0 (1 : ℝ)))
+            (centralVariationField (I := 𝓘(ℝ, E)) f 0) = _
+        rw [hD, hfieldzero, hvelv, hbase]
+        let n : E := ν z
+        change B (U z) (D v) (D v) -
+          B (U z) (R (U z) (φ z • n) (T v) (T v)) (φ z • n) =
+            B (U z) (D v) (D v) - φ z ^ 2 * B (U z) (R (U z) n (T v) (T v)) n
+        simp only [map_smul, _root_.smul_apply, smul_eq_mul]
+        ring
+      have hpair : g.inner (F (0, z))
+          (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
+            (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0)
+          (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v)) = 0 := by
+        refine (hinner0 _ _).trans ((congrArg (fun a : E => B (U z) a
+          (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v))) hacc').trans ?_)
+        change B (U z) (0 : E) (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v)) = 0
+        exact (congrArg (fun L : E →L[ℝ] ℝ => L (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v)))
+          (map_zero (B (U z)))).trans rfl
+      have hd := hasDerivAt_deriv_gramDiagonal_local g hV hF hzV v
+      refine hd.congr_deriv ?_
+      change 2 * (indexFormIntegrand (I := 𝓘(ℝ, E)) g (f 0)
+          (centralVariationField (I := 𝓘(ℝ, E)) f)
+          (centralVariationField (I := 𝓘(ℝ, E)) f) 0 +
+        g.inner (F (0, z))
+          (covDerivAlong (I := 𝓘(ℝ, E)) g (f 0)
+            (centralVariationAcceleration (I := 𝓘(ℝ, E)) g f) 0)
+          (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (0, (z : ℂ)) (0, v))) = 2 * e v
+      rw [hindex, hpair]
+      change 2 * (B (U z) (D v) (D v) - φ z ^ 2 * K v + 0) =
+        2 * (B (U z) (D v) (D v) - φ z ^ 2 * K v)
+      rw [add_zero]
     have hPregular (a : ℝ × ℂ) : ContMDiffOn 𝓘(ℝ, ℝ × ℂ)
         (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
         (fun p => TotalSpace.mk' E (F p) (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p a)) V :=
       contMDiffOn_source_partial hV hF (m := ∞) (by simp) a
     have hcoefregular (v w : ℂ) : ContDiffAt ℝ 2 (fun t => gr t v w) 0 := by
-      dsimp only [gr, Pm]
-      as_aux_lemma =>
-        have hp : ContDiffAt ℝ ∞
-            (fun p => g.inner (F p) (Pm (0, v) p) (Pm (0, w) p)) (0, (z : ℂ)) :=
-          ((contDiffOn_sourceSectionPairing g hF (hPregular (0, v)) (hPregular (0, w)))
-            (0, z) hzV).contDiffAt (hV.mem_nhds hzV)
-        have ht : ContDiffAt ℝ ∞ (fun t : ℝ => (t, (z : ℂ))) 0 :=
-          contDiffAt_id.prodMk contDiffAt_const
-        have hc := hp.comp 0 ht
-        exact hc.of_le (by simp)
+      have hp : ContDiffAt ℝ ∞
+          (fun p => g.inner (F p) (Pm (0, v) p) (Pm (0, w) p)) (0, (z : ℂ)) :=
+        ((contDiffOn_sourceSectionPairing g hF (hPregular (0, v)) (hPregular (0, w)))
+          (0, z) hzV).contDiffAt (hV.mem_nhds hzV)
+      have ht : ContDiffAt ℝ ∞ (fun t : ℝ => (t, (z : ℂ))) 0 :=
+        contDiffAt_id.prodMk contDiffAt_const
+      have hc := hp.comp 0 ht
+      exact hc.of_le (by simp)
     have hLD : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : N => U q) z = T :=
       DifferentialGeometry.mfderiv_restrict_open U N z
     have hgr0 (v w : ℂ) : gr 0 v w = g.inner (U z) (T v) (T w) := by
@@ -398,26 +394,25 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_WS
     let d : ℝ := |r 1 0 * r Complex.I 1 - r 1 1 * r Complex.I 0|
     have hdensF (t : ℝ) (ht : (t, (z : ℂ)) ∈ V) :
         riemannianAreaDensity g (fun y => F (t, y)) z = d * Jt t := by
-      as_aux_lemma =>
-        let L : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y => F (t, y)) z
-        have hL (a : ℂ) : (L a : E) = r a 0 • L (β 0) + r a 1 • L (β 1) := by
-          conv_lhs => rw [hexpand a]
-          rw [map_add, map_smul, map_smul]
-        have e0 : (L (β 0) : E) = Pm (0, β 0) (t, z) := hspace t z ht (β 0)
-        have e1 : (L (β 1) : E) = Pm (0, β 1) (t, z) := hspace t z ht (β 1)
-        have hJL : tangentTwoJacobian g (x := F (t, (z : ℂ))) (L (β 0)) (L (β 1)) = Jt t := by
-          unfold tangentTwoJacobian
-          rw [e0, e1]
-        have hexp : riemannianAreaDensity g (fun y => F (t, y)) z =
-            tangentTwoJacobian g (x := F (t, (z : ℂ)))
-              (r 1 0 • L (β 0) + r 1 1 • L (β 1))
-              (r Complex.I 0 • L (β 0) + r Complex.I 1 • L (β 1)) :=
-          congrArg₂ (tangentTwoJacobian g) (hL 1) (hL Complex.I)
-        rw [hexp]
-        have hcof := tangentTwoJacobian_changeOfFrame g (x := F (t, (z : ℂ)))
-          (L (β 0)) (L (β 1)) (r 1 0) (r 1 1) (r Complex.I 0) (r Complex.I 1)
-        refine hcof.trans ?_
-        rw [hJL]
+      let L : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y => F (t, y)) z
+      have hL (a : ℂ) : (L a : E) = r a 0 • L (β 0) + r a 1 • L (β 1) := by
+        conv_lhs => rw [hexpand a]
+        rw [map_add, map_smul, map_smul]
+      have e0 : (L (β 0) : E) = Pm (0, β 0) (t, z) := hspace t z ht (β 0)
+      have e1 : (L (β 1) : E) = Pm (0, β 1) (t, z) := hspace t z ht (β 1)
+      have hJL : tangentTwoJacobian g (x := F (t, (z : ℂ))) (L (β 0)) (L (β 1)) = Jt t := by
+        unfold tangentTwoJacobian
+        rw [e0, e1]
+      have hexp : riemannianAreaDensity g (fun y => F (t, y)) z =
+          tangentTwoJacobian g (x := F (t, (z : ℂ)))
+            (r 1 0 • L (β 0) + r 1 1 • L (β 1))
+            (r Complex.I 0 • L (β 0) + r Complex.I 1 • L (β 1)) :=
+        congrArg₂ (tangentTwoJacobian g) (hL 1) (hL Complex.I)
+      rw [hexp]
+      have hcof := tangentTwoJacobian_changeOfFrame g (x := F (t, (z : ℂ)))
+        (L (β 0)) (L (β 1)) (r 1 0) (r 1 1) (r Complex.I 0) (r Complex.I 1)
+      refine hcof.trans ?_
+      rw [hJL]
     have hJ0 : Jt 0 = 1 := by
       change Real.sqrt (gr 0 (β 0) (β 0) * gr 0 (β 1) (β 1) - gr 0 (β 0) (β 1) ^ 2) = 1
       rw [h00, h01, h11]

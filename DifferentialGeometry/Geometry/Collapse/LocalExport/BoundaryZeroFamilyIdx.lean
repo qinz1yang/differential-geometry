@@ -593,8 +593,14 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ :=
+      le_add_of_nonneg_right (mul_pos (by norm_num : (0 : ℝ) < 2) (inv_pos.mpr hΛ)).le
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
+      have hpow : 1 ≤ (1 + 2 * Λ⁻¹) ^ 3 := one_le_pow₀ (n := 3) h1
+      calc
+        1 ≤ 2 * (1 : ℝ) := by norm_num
+        _ ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 :=
+          mul_le_mul_of_nonneg_left hpow (by norm_num)
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   set Rβ : ℝ := 1 + |(β 0)⁻¹| + |(β 1)⁻¹| + |(β 2)⁻¹| + |(β 3)⁻¹| with hRβ
@@ -606,18 +612,25 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
   let instM_BDRY3 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
   -- the boundary ratio on the tail
-  have hn0 : (0 : ℝ) < n := by linarith
+  have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
   have hδn0 : 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) :=
     (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
   have hδn16 := boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n
   have hδnle : boundaryCounterexampleRatio δ₀ (n + 1) ≤ 1 / n := by
     have hn4 : (n : ℝ) ≤ 16 * (n : ℝ) ^ 4 := by
-      have : (1 : ℝ) ≤ (n : ℝ) ^ 3 := one_le_pow₀ (by linarith)
-      nlinarith
+      have h3n : (1 : ℝ) ≤ (n : ℝ) ^ 3 := one_le_pow₀ (n := 3) (by linarith)
+      have h16 : (1 : ℝ) ≤ 16 * (n : ℝ) ^ 3 :=
+        h3n.trans (le_mul_of_one_le_left (pow_nonneg hn0.le 3) (by norm_num : (1 : ℝ) ≤ 16))
+      calc (n : ℝ) = (n : ℝ) * 1 := (mul_one (n : ℝ)).symm
+        _ ≤ (n : ℝ) * (16 * (n : ℝ) ^ 3) := mul_le_mul_of_nonneg_left h16 hn0.le
+        _ = 16 * (n : ℝ) ^ 4 := by ring
     rw [le_div_iff₀ hn0]
-    nlinarith
-  have hβ2 : 0 < β 1 ^ 2 := by positivity
-  have hpos1000 : 0 < 1000 / β 1 ^ 2 := by positivity
+    calc boundaryCounterexampleRatio δ₀ (n + 1) * (n : ℝ)
+        ≤ boundaryCounterexampleRatio δ₀ (n + 1) * (16 * (n : ℝ) ^ 4) :=
+          mul_le_mul_of_nonneg_left hn4 hδn0
+      _ ≤ 1 := hδn16
+  have hβ2 : 0 < β 1 ^ 2 := pow_pos hβ 2
+  have hpos1000 : 0 < 1000 / β 1 ^ 2 := div_pos (by norm_num) hβ2
   have hM : 1000 / β 1 ^ 2 ≤ n := by linarith
   have hδ6408 : boundaryCounterexampleRatio δ₀ (n + 1) ≤ 1 / 6408 :=
     hδnle.trans (one_div_le_one_div_of_le (by norm_num) (by linarith))
@@ -674,7 +687,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
     (mul_le_mul_of_nonneg_left (hmin (mem_univ p.val)) hT.le).trans (hlower p)
   have hrV : ∀ p, r p ≤ V * ρ p := fun p => mul_le_mul_of_nonneg_right (hsI p).2 (hρ p).le
   have hrup : ∀ p, r p ≤ V * ρ pmax := fun p =>
-    (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (by linarith))
+    (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.le.trans hTV))
   -- the compact candidate envelope: the `V ρ_max`-thickening of `{D ≥ 10}`
   have instP_BDRY3 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
@@ -690,14 +703,14 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3_IDX :
       distanceToBoundary (W n) (g n) z from hz10.le) ?_
     have := mem_ball.mp hz1
     rw [dist_comm]
-    linarith [hrup v]
+    exact (le_of_lt this).trans (hrup v)
   have hcand : ∀ v, (ball v (r v) ∩ Z).Nonempty →
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := by
     rintro v ⟨z, hz1, hz2⟩
     refine hU1 v z hz2 ?_
     have := mem_ball.mp hz1
     rw [dist_comm]
-    linarith [hrV v]
+    exact this.trans_le (hrV v)
   -- ONE selection on the envelope (LC66 + LC77 on the complete carrier)
   obtain ⟨J, hfin, hdisj, hmeet, himp⟩ := hsel ((W n).pieceInterior ⊤) (ĝ n) (hcomp n) Ns C
     (mN := mNs) (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some)
@@ -785,8 +798,14 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3_IDX :
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ :=
+      le_add_of_nonneg_right (mul_pos (by norm_num : (0 : ℝ) < 2) (inv_pos.mpr hΛ)).le
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
+      have hpow : 1 ≤ (1 + 2 * Λ⁻¹) ^ 3 := one_le_pow₀ (n := 3) h1
+      calc
+        1 ≤ 2 * (1 : ℝ) := by norm_num
+        _ ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 :=
+          mul_le_mul_of_nonneg_left hpow (by norm_num)
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
@@ -797,7 +816,7 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3_IDX :
   intro ρ hρ hρc hρw hsmall
   obtain ⟨N, C, mN, cN, mC, o, ⟨F⟩⟩ := hn ρ hρ hρc hρw hsmall
   refine ⟨N, C, mN, cN, mC, o, F, fun z hz => ?_⟩
-  have hn0 : (0 : ℝ) < n := by linarith
+  have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
   have hbcp : ∀ p : (W n).Carrier, 0 < distanceToBoundary (W n) (g n) p →
       n * (distanceToBoundary (W n) (g n) p).toReal /
           ((distanceToBoundary (W n) (g n) p).toReal + 3) <
@@ -810,7 +829,7 @@ theorem eventually_zeroModelFamilyOn_gBalls_boundary_BDRY3_IDX :
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
   have hz5 : ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) z :=
     h510.trans (F.centres_subset hz)
-  have hV0 : 0 ≤ V := by linarith
+  have hV0 : 0 ≤ V := hT.le.trans hTV
   have hbud := ofReal_buffer_lt_distanceToBoundary_BDRY1 (W n) (g n) ρ hρ hbcp (C := V / 3)
     (by positivity) (by linarith) z.val hz5
   have hR := (F.radius_mem z hz).2

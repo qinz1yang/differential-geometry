@@ -165,8 +165,6 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
       (fun n => (G n).flow.scalar (t n) (y n)) σ
       (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1))) := by
   intro K τ ŷ hŷ hext hanc A hA
-  have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
-    (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
   have hC0 : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
   set Tg : ℝ := Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1)) with hTg
   set Δ : ℝ := 1 / (8 * ((Ctime : ℝ) + 1) * (M + 1)) with hΔ
@@ -185,9 +183,11 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
   filter_upwards [hev1, hev2, hσ.tendsto_atTop.eventually hev3,
     hσ.tendsto_atTop.eventually (hRt.eventually_gt_atTop Tg)] with i h1 h2 h3 h4
   generalize σ i = n at h1 h2 h3 h4 ⊢
-  have hR := hRpos n
+  haveI : IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier := by
+    infer_instance
+  have hR := (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
   obtain ⟨hprop0, hqprop, hanchorprop, hstepprop, hcurvprop⟩ :=
-    crossingDepthLate_scalar_bounds (K := K₁) (q := qcan n) (by positivity) hM hR (hqR n)
+    crossingDepthLate_scalar_bounds (K := K₁) (q := qcan n) hK₁ hM hR (hqR n)
   have hut0 : 0 ≤ t n - Tg / (G n).flow.scalar (t n) (y n) := by
     rw [sub_nonneg, div_le_iff₀ hR]
     linarith only [h4]
@@ -210,7 +210,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
     have hscalar := crossingDepthLate_scalar_of_rm
       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
       (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
-        ((K n).toHistory.activeStage_mono hvt)) (by positivity) hnorm
+        ((K n).toHistory.activeStage_mono hvt)) (mul_nonneg hK₁ hR.le) hnorm
     exact (le_of_eq (congrArg _ hpt)).trans (hscalar.trans (hcurvprop _ le_rfl))
   · have hva' : v < a := lt_of_not_ge hva
     have hwa : w ≤ a := hwv.trans hva'.le

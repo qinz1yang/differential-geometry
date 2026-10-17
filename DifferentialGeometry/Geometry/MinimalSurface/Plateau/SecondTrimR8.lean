@@ -97,7 +97,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem iteratedFDeriv_one_eq_R8 (f : ℂ → E) (x : ℂ) :
     iteratedFDeriv ℝ 1 f x = (continuousMultilinearCurryFin1 ℝ ℂ E).symm (fderiv ℝ f x) := by
   ext m
-  simp
+  simp only [iteratedFDeriv_one_apply, continuousMultilinearCurryFin1_symm_apply]
 
 theorem tendstoUniformlyOn_comp_of_mapsTo_R8 {β : Type*} [UniformSpace β] {F : ℕ → ℂ → β}
     {f : ℂ → β} {S K : Set ℂ} {φ : ℂ → ℂ} (h : TendstoUniformlyOn F f atTop S)
@@ -166,6 +166,7 @@ theorem second_trim_c1_R8 {q : C(closedDisk, M)} {u : ℕ → C(closedDisk, M)} 
     rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos hs0]
     nlinarith [norm_nonneg z]
   obtain ⟨hmaps, hk⟩ := hCk p _ hsK hsub
+  clear hCk hKs hK hsub
   refine ⟨hmaps.mono fun n hn z hz => hn (hmaps0 hz), ?_, ?_⟩
   · exact tendstoUniformlyOn_comp_of_mapsTo_R8
       (tendstoUniformlyOn_of_iteratedFDeriv_zero_R8 (hk 0)) hmaps0
@@ -272,6 +273,7 @@ theorem exists_local_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B :
   have hKsub : K ⊆ B ∩ f₀ ⁻¹' φ.source := fun ξ hξ =>
     ⟨(hKb ξ hξ).1, hsrcball ξ (Metric.mem_ball.mpr (hKb ξ hξ).2.1)⟩
   obtain ⟨hmaps, hunif⟩ := hC1 p K hKc hKsub
+  clear hC1 hf₀ hrank hBc hBv
   have hclose := Metric.tendstoUniformlyOn_iff.mp hunif (c / 4) (by positivity)
   refine ⟨ε, hεpos, ?_⟩
   filter_upwards [hmaps, hclose] with n hn1 hn2
@@ -321,6 +323,7 @@ theorem exists_uniform_inj_rank_R8 {f₀ : ℂ → M} {f : ℕ → ℂ → M} {B
       ∀ ξ ∈ B, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (f n) ξ) := by
   choose! ε hε hev using fun z₀ (hz₀ : z₀ ∈ B) =>
     exists_local_inj_rank_R8 hBc hBv hf₀ hfn hrank hC1 hz₀
+  clear hC1 hf₀ hfn hrank hBv
   obtain ⟨t, htB, hcover⟩ := hBc.elim_nhds_subcover (fun z => Metric.ball z (ε z))
     (fun z hz => Metric.ball_mem_nhds z (hε z hz))
   have hevt : ∀ᶠ n in atTop, ∀ z ∈ t, InjOn (f n) (Metric.ball z (ε z) ∩ B) ∧
@@ -499,6 +502,7 @@ theorem second_trim_near_rank_R8
         (fun z => fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (diskExtension q (s • w))) z)
         atTop K :=
     fun p K hK hKs => let h := second_trim_c1_R8 hs0 hs hCk p hK hKs; ⟨h.1, h.2.2⟩
+  clear hqs hus hqrank hCk
   exact exists_uniform_inj_rank_R8 hBc hBv hf₀ hfn hrank hC1
 
 /-- **G2 + G3 的核心**（R8）：`vₙ := uₙ(s·)` 在 `D̄` 上满秩，且存在 `μ < 1` 使 `‖z‖ > μ` 的点
@@ -549,6 +553,7 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
       exact (diskExtension_coe q ⟨s • z, hzs⟩).symm.trans
         (hzw.trans (diskExtension_coe q ⟨s • w, hws⟩)))
     exact smul_right_injective ℂ hs0.ne' (congrArg Subtype.val hcol)
+  clear hqcol
   let S : Set (ℂ × ℂ) := (Metric.closedBall (0 : ℂ) 1 ×ˢ Metric.closedBall (0 : ℂ) 1) ∩
     ({p | μ ≤ ‖p.1‖} ∩ {p | δ ≤ ‖p.1 - p.2‖})
   have hSc : IsCompact S := (hBc.prod hBc).inter_right

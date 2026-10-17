@@ -56,6 +56,9 @@ private theorem chartKin_param
           (chartGramOp (I := I) G p
             (tauLim r, vLim.toFun r) (vLim.deriv r))
           (vLim.deriv r))) := by
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  letI : NormSMulClass Real (E →L[Real] E) := inferInstance
+  letI : SecondCountableTopologyEither Real (E →L[Real] E) := inferInstance
   let A : Nat → Real → E →L[Real] E := fun n r ↦
     (1 / 2 : Real) • chartGramOp (I := I) G p (tau n r, (v n).toFun r)
   let ALim : Real → E →L[Real] E := fun r ↦
@@ -66,6 +69,7 @@ private theorem chartKin_param
   have hpairLim : ContinuousOn
       (fun r ↦ (tauLim r, vLim.toFun r)) (Icc (0 : Real) L) :=
     htauLim.prodMk vLim.continuousOn_toFun
+  have hhalfNorm : ‖(1 / 2 : Real)‖ = (1 / 2 : Real) := by norm_num
   have hAcont (n : Nat) : ContinuousOn (A n) (Icc (0 : Real) L) := by
     change ContinuousOn
       ((1 / 2 : Real) • fun r ↦ chartGramOp (I := I) G p
@@ -93,8 +97,7 @@ private theorem chartKin_param
     rw [norm_smul]
     have hb := hCraw (tau n r, (v n).toFun r)
       ⟨htauJ n ⟨r, hr⟩, hvK n ⟨r, hr⟩⟩
-    have hhalf : ‖(1 / 2 : Real)‖ = (1 / 2 : Real) := by norm_num
-    rw [hhalf]
+    rw [hhalfNorm]
     exact (mul_le_mul_of_nonneg_left hb (by norm_num)).trans (by
       have hC0 := NNReal.coe_nonneg C
       linarith only [hC0])
@@ -104,8 +107,7 @@ private theorem chartKin_param
     rw [norm_smul]
     have hb := hCraw (tauLim r, vLim.toFun r)
       ⟨htauLimJ ⟨r, hr⟩, hvLimK ⟨r, hr⟩⟩
-    have hhalf : ‖(1 / 2 : Real)‖ = (1 / 2 : Real) := by norm_num
-    rw [hhalf]
+    rw [hhalfNorm]
     exact (mul_le_mul_of_nonneg_left hb (by norm_num)).trans (by
       have hC0 := NNReal.coe_nonneg C
       linarith only [hC0])
@@ -152,8 +154,7 @@ private theorem chartKin_param
       linarith only [hraw']
     dsimp only [A, ALim]
     rw [← smul_sub, norm_smul]
-    have hhalf : ‖(1 / 2 : Real)‖ = (1 / 2 : Real) := by norm_num
-    rw [hhalf]
+    rw [hhalfNorm]
     exact hscaled.le
   have hq := timeQuad_strong A ALim hA hALim (fun _ ↦ C) C hC hCLim hconv
     (fun n ↦ (v n).deriv) vLim.deriv hdv
@@ -188,6 +189,10 @@ private theorem lScalar_param
       atTop
       (nhds (∫ s in a..b,
         2 * s ^ 2 * S.scalar (R - s ^ 2) (alphaLim s))) := by
+  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  letI : ContinuousSMul Real E := inferInstance
+  letI : T2Space E := inferInstance
   let P : Real × (Real × M) → Real := fun q ↦
     2 * q.1 ^ 2 * S.scalar q.2.1 q.2.2
   have hP : ContinuousOn P (Icc a b ×ˢ (J ×ˢ (univ : Set M))) := by
@@ -278,6 +283,10 @@ private theorem lAction_head_param
     (hJlim : ∀ s ∈ Icc a c, R - s ^ 2 ∈ J) :
     Tendsto (fun n ↦ lRegularizedAction S (Rn n) (alpha n) a c) atTop
       (nhds (lRegularizedAction S R gamma a c)) := by
+  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  letI : ContinuousSMul Real E := inferInstance
+  letI : T2Space E := inferInstance
   let tau : Nat → Real → Real := fun n r ↦ Rn n - (a + r) ^ 2
   let tauLim : Real → Real := fun r ↦ R - (a + r) ^ 2
   have hL : 0 ≤ c - a := sub_nonneg.mpr hac
@@ -397,6 +406,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 private theorem rampDown_add_param {L : Real} (hL : 0 < L) (z w : E) :
     timeH1.rampDown L (z + w) =
       timeH1.rampDown L z + timeH1.rampDown L w := by
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
   apply timeH1.ext
   · rw [← timeH1.toFun_zero (timeH1.rampDown L (z + w)),
       timeH1.initial_add, ← timeH1.toFun_zero (timeH1.rampDown L z),
@@ -422,6 +432,9 @@ private theorem rampDown_lim_param {L : Real} (hL : 0 < L)
     {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
     Tendsto (fun n ↦ timeH1.rampDown L (z n)) atTop
       (nhds (timeH1.rampDown L z₀)) := by
+  letI : ContinuousSMul Real (timeH1 E L) := inferInstance
+  letI : ContinuousSMul Real E := inferInstance
+  letI : T2Space E := inferInstance
   exact (LinearMap.continuous_of_finiteDimensional
     (rampDownLMParam L hL)).continuousAt.tendsto.comp hz
 
@@ -486,6 +499,8 @@ theorem chart_head_T_lim
         (fun s ↦ (extChartAt I p).symm
           ((u₀ + timeH1.rampDown (c - a) (z n)).toFun (s - a))) a c)
       atTop (nhds (lRegularizedAction S R gamma a c)) := by
+  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
   let v : Nat → timeH1 E (c - a) := fun n ↦
     u₀ + timeH1.rampDown (c - a) (z n)
   let beta : Nat → Real → M := fun n s ↦
@@ -629,6 +644,7 @@ private theorem lCost_lt_of_head_tail_param
       lRegularizedAction S R alpha c (Real.sqrt tau) < A) :
     lCost S R x y tau < A := by
   classical
+  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let b : Real := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hcb' : c < b := hcb
@@ -717,6 +733,9 @@ private theorem chart_rampDown_c1_param
     ContMDiffOn (modelWithCornersSelf Real Real) I 1
       (fun s ↦ (extChartAt I p).symm
         ((u₀ + timeH1.rampDown c z).toFun s)) (Icc (0 : Real) c) := by
+  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  letI : IsScalarTower Real Real E := inferInstance
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
   let w₀ : timeH1 E c := u₀ + timeH1.rampDown c z
   have hwC1 : ContDiffOn Real 1 w₀.toFun (Icc (0 : Real) c) := by
     have hrampC1 : ContDiffOn Real 1
@@ -754,6 +773,10 @@ theorem lCost_lt_param
     (q : Nat → M) (hq : Tendsto q atTop (nhds x)) :
     ∀ᶠ n in atTop, lCost S (Rn n) (q n) y tau < A := by
   classical
+  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  letI : ContinuousSMul Real E := inferInstance
+  letI : T2Space E := inferInstance
   let b : Real := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hxSource : alpha 0 ∈ (chartAt H x).source := by
