@@ -589,10 +589,11 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
   intro P₀ g₀ H initial htime D hstage hstart hinit ε Λ P hε εc Qc hεc hεcε hεc₀ hfine
     Q hQscale hQnominal hQc
   obtain ⟨coreBound, hcoreNonneg, hproduce⟩ := hmake P hε hεc hεcε hεc₀ hfine
-  obtain ⟨Qout, E, p, N, hQ, hG, hL, hOld, hBoundary,
-    hpδ, hpR, hpρ, hpFixed, hpM, hpD, hpAcc, hpC, hr, hvol, hDistance, hcap, hreset,
-    geometry, hgeometry, hcanonical, hcoordinates, n, δOrig, kOrig, NOrig, hδOrig, rotation, hmark,
-    side, horder, hδ1', e, hscale, hsource, hrecipe, hneck⟩ := hproduce Q hQscale hQnominal hQc
+  obtain ⟨Qout, E, p, N, hQ, hG, hL, hOld, hrest1⟩ := hproduce Q hQscale hQnominal hQc
+  obtain ⟨hBoundary, hpδ, hpR, hpρ, hpFixed, hpM, hpD, hpAcc, hrest2⟩ := hrest1
+  obtain ⟨hpC, hr, hvol, hDistance, hcap, hreset, geometry, hgeometry, hrest3⟩ := hrest2
+  obtain ⟨hcanonical, hcoordinates, n, δOrig, kOrig, NOrig, hδOrig, rotation, hrest4⟩ := hrest3
+  obtain ⟨hmark, side, horder, hδ1', e, hscale, hsource, hrecipe, hneck⟩ := hrest4
   have hext : ∃ (K : RetainedCoreHistory.{u}) (B : InitialIdentification P₀ g₀ K.toHistory),
       initial.IsPrefixOf B ∧ K.horizon = D.endTime ∧ K.eventCount = H.eventCount + 1 ∧
       K.time (Fin.last K.eventCount) = D.endTime ∧ K.stage (Fin.last K.eventCount) = Qout ∧
