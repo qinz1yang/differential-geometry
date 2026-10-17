@@ -164,10 +164,8 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
         (fun s _ => hn.2.2.2.2.2.2.2.1 s)
   refine ⟨p, G, S, hstat, hspin, ?_⟩
   obtain ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
-    gQ, V, q0, Φ, G0, hrest1⟩ := hrest
-  obtain ⟨hVcompact, hqV, hsource, hbase, hcapture, himage,
-    hmetric0, hconv0, hrest2⟩ := hrest1
-  obtain ⟨L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow, hconv⟩ := hrest2
+    gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
+    hmetric0, hconv0, L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow, hconv⟩ := hrest
   let := top
   let := charts
   let := hman
