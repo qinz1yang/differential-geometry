@@ -367,14 +367,22 @@ theorem zsp03_slim_saturated_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
       C.slimC3_ZSP35 \
           Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35) ⊆
         C.slimFacePoints_ZSP35 := by
-  exact slim_saturated_image_aux_ZSP35 C.slimMap_ZSP35 C.slimBs_ZSP35
+  have honto : ∀ w ∈ C.slimBs_ZSP35, ∃ p, C.slimMap_ZSP35 p = w := by
+    have honto' := fun (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+        (hw : w ∈ C.slimBs_ZSP35) => C.toGaf02ChainE.gaf07_slim_onto_GAFC w hw.1
+    intro w hw
+    simpa only [Gaf02ChainE.slimMap_ZSP35] using honto' w hw
+  have h := slim_saturated_image_aux_ZSP35 C.slimMap_ZSP35 C.slimBs_ZSP35
     (fun k : P.zero.finite_centres.toFinset =>
       zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
     (fun _ hw => C.zsp03_slim_fibre_ZSP35 hεr hw)
     ((C.isCompact_zeroUnion_ZSP35 hεr).image C.continuous_slimMap_ZSP35).isClosed
-    (fun w hw => C.toGaf02ChainE.gaf07_slim_onto_GAFC w hw.1)
-    (C.toChain.gaf07_proper_G47 2 C.slimBs_ZSP35).1.isClosedMap
+    honto
+    (IsClosedMap.restrictPreimage (Continuous.isClosedMap C.continuous_slimMap_ZSP35)
+      C.slimBs_ZSP35)
     (fun k => (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed)
+  simpa only [Gaf02ChainE.slimC3_ZSP35, Gaf02ChainE.zeroUnion_ZSP35,
+    Gaf02ChainE.slimFacePoints_ZSP35] using h
 
 end Gaf02ChainEJA
 

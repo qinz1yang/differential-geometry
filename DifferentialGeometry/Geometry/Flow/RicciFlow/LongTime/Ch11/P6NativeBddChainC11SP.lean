@@ -1418,14 +1418,31 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
               (1 / (2 * Real.sqrt Rn)),
               curvDerivNorm m
                 (scaleMetric Rn hRn (Hn.stageMetric (Hn.activeStage tn) tn)) w ≤ J m := by
-  obtain ⟨ε₀, hε₀, hmain⟩ := exists_prepared_time_secondary_jets_bdd_C11SP P g
+  let hex := exists_prepared_time_secondary_jets_bdd_C11SP P g
+  let ε₀ := Classical.choose hex
+  have hε₀ : 0 < ε₀ := (Classical.choose_spec hex).1
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
-  obtain ⟨H0, L0, hH0, hL0, hmainA⟩ :=
-    hmain S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
+  let hexA := (Classical.choose_spec hex).2 S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
+  let H0 := Classical.choose hexA
+  let L0 := Classical.choose (Classical.choose_spec hexA)
+  have hH0 : 4 ≤ H0 := (Classical.choose_spec (Classical.choose_spec hexA)).1
+  have hL0 : 3 ≤ L0 := (Classical.choose_spec (Classical.choose_spec hexA)).2.1
+  have hmainA := (Classical.choose_spec (Classical.choose_spec hexA)).2.2
   refine ⟨H0, L0, hH0, hL0, ?_⟩
   intro d0 Δ γ hd0 hΔ hγ hbuffer
-  obtain ⟨θ, K0, J, hθ, hK0, hJ, hmainL⟩ := hmainA d0 Δ γ hd0 hΔ hγ hbuffer
+  let hexJ := hmainA d0 Δ γ hd0 hΔ hγ hbuffer
+  let θ := Classical.choose hexJ
+  let K0 := Classical.choose (Classical.choose_spec hexJ)
+  let J := Classical.choose (Classical.choose_spec (Classical.choose_spec hexJ))
+  have hθ : 0 < θ :=
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hexJ))).1
+  have hK0 : 0 < K0 :=
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hexJ))).2.1
+  have hJ : ∀ m, 1 ≤ J m :=
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hexJ))).2.2.1
+  have hmainL :=
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hexJ))).2.2.2
   refine ⟨θ, K0, J, hθ, hK0, hJ, ?_⟩
   intro χ hχ rho dAnchor hrho hdAnchor hfit idx H t p r hr htendsto htime hsmall
     hvol hguard anchor hanchor Qbase hQbase hscale X f hf Pl Phi M hcanonical z hz hlevel
@@ -1435,8 +1452,9 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
     fun i => (H i).stageMetric ((H i).activeStage (t i)) (t i)
   let L : ℝ := χ * metricScalarAt Pl.metric z
   have hL : L0 ≤ L := hlevel
-  have hL3 : 3 ≤ L := hL0.trans hL
-  obtain ⟨T₀, _hT₀, hmainN⟩ := hmainL L hL
+  let hexT := hmainL L hL
+  let T₀ := Classical.choose hexT
+  have hmainN := (Classical.choose_spec hexT).2
   have hdist := eventually_stage_pointed_seed_distance_CXSP
     (P := Ps) (g := gs) (Qbase := Qbase) (hQbase := hQbase)
     (anchor := anchor) (f := f) (Pl := Pl) (F := Phi)
@@ -1453,21 +1471,18 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
   have hdCenter : 0 ≤ dAnchor + rho / Real.sqrt (χ * H0) :=
     add_nonneg hdAnchor (div_nonneg hrho.le (Real.sqrt_nonneg _))
   filter_upwards [hdist, hband, htSub.eventually_ge_atTop T₀] with n hdn hbn htn
-  let scg : (Ps (f n)).Carrier → ℝ := metricScalarAt (gs (f n))
-  change (Qbase (f n) / χ) * (L - 1) < scg (Phi.map n z) ∧
-    scg (Phi.map n z) < (Qbase (f n) / χ) * (L + 1) at hbn
+  let Rn : ℝ := metricScalarAt (gs (f n)) (Phi.map n z)
+  change (Qbase (f n) / χ) * (L - 1) < Rn ∧
+    Rn < (Qbase (f n) / χ) * (L + 1) at hbn
   have haux : Qbase (f n) / χ = H0 * (r (f n) ^ 2)⁻¹ := by
-    rw [hscale (f n)]
-    field_simp [hχ.ne', (hr (f n)).ne']
+    rw [hscale (f n), div_eq_iff hχ.ne']
+    ac_rfl
   rw [haux] at hbn
-  have hQ : 0 < H0 * (r (f n) ^ 2)⁻¹ :=
-    mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos (hr (f n))))
-  have hRn : 0 < scg (Phi.map n z) :=
-    (mul_pos hQ (by linarith only [hL3] : 0 < L - 1)).trans hbn.1
-  refine ⟨hRn, ?_⟩
-  exact hmainN (idx (f n)) (t (f n)) (p (f n)) (r (f n)) htn
-    (htime (f n)) (hsmall (f n)) (hvol (f n)) (hguard (f n))
-    (Phi.map n z) (dAnchor + rho / Real.sqrt (χ * H0)) hdCenter hfit hdn hbn.1 hbn.2
+  exact ⟨(mul_pos (mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos (hr (f n)))))
+      (by linarith only [hL0, hL] : 0 < L - 1)).trans hbn.1,
+    hmainN (idx (f n)) (t (f n)) (p (f n)) (r (f n)) htn
+      (htime (f n)) (hsmall (f n)) (hvol (f n)) (hguard (f n))
+      (Phi.map n z) (dAnchor + rho / Real.sqrt (χ * H0)) hdCenter hfit hdn hbn.1 hbn.2⟩
 
 end GC.LongTime.Ch11
 
