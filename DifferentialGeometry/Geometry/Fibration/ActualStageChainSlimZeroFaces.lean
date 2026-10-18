@@ -335,8 +335,7 @@ theorem zsp03_slim_fibre_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (h�
     have hpq := (show _ = w from hpF).trans (show _ = w from hq).symm
     exact (Gaf02ChainE.zsp03_face_saturated_ZSP35 (Ĉ := C.toGaf02ChainE) (k := k) hεr 2
       hpq).mp hp
-  · push Not at hmeet
-    have hF : F ⊆ interior (⋃ k : P.zero.finite_centres.toFinset, Z k) ∪
+  · have hF : F ⊆ interior (⋃ k : P.zero.finite_centres.toFinset, Z k) ∪
         (closure (⋃ k : P.zero.finite_centres.toFinset, Z k))ᶜ := by
       intro x hx
       by_cases hxi : x ∈ interior (⋃ k : P.zero.finite_centres.toFinset, Z k)
@@ -345,7 +344,7 @@ theorem zsp03_slim_fibre_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (h�
         have hxf : x ∈ frontier (⋃ k : P.zero.finite_centres.toFinset, Z k) := ⟨hxc, hxi⟩
         rw [hfrU] at hxf
         obtain ⟨k, hk⟩ := mem_iUnion.mp hxf
-        exact (Set.eq_empty_iff_forall_notMem.mp (hmeet k)) x ⟨hx, hk⟩
+        exact hmeet ⟨k, ⟨x, hx, hk⟩⟩
     rcases IsPreconnected.subset_or_subset isOpen_interior isClosed_closure.isOpen_compl
         (disjoint_compl_right_iff_subset.mpr interior_subset_closure) hF hcon.isPreconnected with
       h | h
