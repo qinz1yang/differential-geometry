@@ -410,14 +410,12 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
     have ht0 : Tendsto (fun n => (|Q / qn n - 1| + 2 * E n) * (3 * Real.sqrt 3))
         atTop (𝓝 0) := by simpa only [sub_self, abs_zero, mul_zero, add_zero, zero_mul] using ht
     exact ht0.eventually_lt_const (div_pos hζ (by norm_num))
-  let gb : ℝ → SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) :=
-    fun w => strongNeckBackgroundMetric δ w
   have hfinite (q : Fin (k + 1)) : ∀ᶠ n in atTop, ∀ r : ℕ, r + 2 * q ≤ k →
       ∀ v ∈ Icc (-1 : ℝ) 0, ∀ z ∈ neckClosedTest δ,
         tensor02CovDerivNormWith r
           ((Q * Q⁻¹ ^ (q : ℕ)) • (N n).tensorPullback (B q (s + v / Q)) -
             cylinderJet δ q v)
-          (gb v) (gb v) z ≤ η := by
+          (strongNeckBackgroundMetric δ v) (strongNeckBackgroundMetric δ v) z ≤ η := by
     let e := |Q * Q⁻¹ ^ (q : ℕ)|
     let α := ζ / (4 * (e + 1) * (F + 1))
     have he : 0 ≤ e := abs_nonneg _
@@ -434,69 +432,55 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
     filter_upwards [hconv q α hα, hweights, hmodel] with n hn hw hm
     intro r hr v hv z hz
     let u := max (-1 : ℝ) (min (qn n * (s + v / Q - τ n)) 0)
-    let tc := Real.clippedAffineTime s (τ n) (qn n) Q v
-    let gu : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) := gb u
-    let gv : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) := gb v
-    let g0 : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) := gb 0
-    let Cq : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-      cylinderJet δ q v
-    let Cu : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-      cylinderJet δ q u
-    let A : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-      (N n).tensorPullback (B q tc)
-    let T : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-      (N n).tensorPullback (B q (s + v / Q))
-    let D : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-      (N n).tensorPullback (B q tc - B q (s + v / Q))
-    change tensor02CovDerivNormWith r
-      ((Q * Q⁻¹ ^ (q : ℕ)) • T - Cq) gv gv z ≤ η
-    have hrk : r ≤ k := Nat.le_trans (Nat.le_add_right r (2 * (q : ℕ))) hr
     have hu : u ∈ Icc (-1 : ℝ) 0 :=
       ⟨le_max_left _ _, max_le (by norm_num) (min_le_right _ _)⟩
+    let A := (N n).tensorPullback (B q (parabolicTime (τ n) (qn n) u))
+    let T := (N n).tensorPullback (B q (s + v / Q))
     have hsource := L.strongNeck_timeJet_error_bound B hzero
       (fun q t ht y => (hB q t ht y).2) (nk n) (N n) hfit (hmap n)
       q r (hr.trans hk) hu z
-    change tensor02CovDerivNormWith r
-      ((qn n * (qn n)⁻¹ ^ (q : ℕ)) • A - Cu) gu gu z ≤ eps at hsource
-    have hclip : tensor02CovDerivNormWith r (T - A) g0 g0 z < α := by
-      have hh := hn v hv r hrk z hz
-      have hsub : T - A = -D := by
-        change (N n).tensorPullback (B q (s + v / Q)) -
-            (N n).tensorPullback (B q tc) =
-          -((N n).tensorPullback (B q tc - B q (s + v / Q)))
+    have hclip : tensor02CovDerivNormWith r (T - A)
+        (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z < α := by
+      have hh := hn v hv r (by omega) z hz
+      have heq : T - A = -((N n).tensorPullback
+          (B q (Real.clippedAffineTime s (τ n) (qn n) Q v) - B q (s + v / Q))) := by
         rw [(N n).tensorPullback_sub]
+        change T - A = -(A - T)
         exact (neg_sub A T).symm
-      have hneg : tensor02CovDerivNormWith r (-D) g0 g0 z =
-          tensor02CovDerivNormWith r D g0 g0 z := by
-        simpa only [neg_one_smul, abs_neg, abs_one, one_mul] using
-          tensor02CovDerivNormWith_smul g0 g0 (-1 : ℝ) D r z
-      rw [hsub, hneg]
-      change tensor02CovDerivNormWith r D
-        (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z < α
-      rw [strongNeckBackground_zero_eq_round]
+      rw [heq]
+      have hneg : tensor02CovDerivNormWith r
+          (-((N n).tensorPullback
+            (B q (Real.clippedAffineTime s (τ n) (qn n) Q v) - B q (s + v / Q))))
+          (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z =
+          tensor02CovDerivNormWith r
+            ((N n).tensorPullback
+              (B q (Real.clippedAffineTime s (τ n) (qn n) Q v) - B q (s + v / Q)))
+            (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z := by
+        let g0 : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) :=
+          strongNeckBackgroundMetric δ 0
+        have hs := tensor02CovDerivNormWith_smul g0 g0 (-1 : ℝ)
+          ((N n).tensorPullback
+            (B q (Real.clippedAffineTime s (τ n) (qn n) Q v) - B q (s + v / Q))) r z
+        simpa only [neg_one_smul, abs_neg, abs_one, one_mul] using hs
+      rw [hneg, strongNeckBackground_zero_eq_round]
       exact hh
     have huv : |u - v| ≤ E n := by
       have hb := Real.abs_rescale_time_sub_le (q := qn n) (Q := Q) (s := s) (τ := τ n)
         (show |v| ≤ 1 from abs_le.mpr ⟨hv.1, hv.2.trans (by norm_num)⟩)
       exact (abs_clip_sub_le hv).trans (by simpa only [mul_one] using hb)
     have hfac : Real.sqrt ((3 : ℝ) ^ (r + 2)) ≤ F :=
-      Real.sqrt_le_sqrt (pow_le_pow_right₀ (by norm_num) (Nat.add_le_add_right hrk 2))
+      Real.sqrt_le_sqrt (pow_le_pow_right₀ (by norm_num) (by omega))
     have herror := historical_neck_error_decomposition_bound A T (hqn n) hx hu hv q r z
-    change tensor02CovDerivNormWith r ((Q * Q⁻¹ ^ (q : ℕ)) • T - Cq) gv gv z ≤
-      |(Q / qn n) * (Q / qn n)⁻¹ ^ (q : ℕ)| * Real.sqrt ((3 : ℝ) ^ (r + 2)) *
-        tensor02CovDerivNormWith r
-          ((qn n * (qn n)⁻¹ ^ (q : ℕ)) • A - Cu) gu gu z +
-      |Q * Q⁻¹ ^ (q : ℕ)| * Real.sqrt ((3 : ℝ) ^ (r + 2)) *
-        tensor02CovDerivNormWith r (T - A) g0 g0 z +
-      (|Q / qn n - 1| + 2 * |u - v|) * (3 * Real.sqrt 3) at herror
-    have hs : |(Q / qn n) * (Q / qn n)⁻¹ ^ (q : ℕ)| *
+    have hs : |Q / qn n * (Q / qn n)⁻¹ ^ (q : ℕ)| *
         Real.sqrt ((3 : ℝ) ^ (r + 2)) *
-        tensor02CovDerivNormWith r ((qn n * (qn n)⁻¹ ^ (q : ℕ)) • A - Cu) gu gu z ≤
+        tensor02CovDerivNormWith r ((qn n * (qn n)⁻¹ ^ (q : ℕ)) • A - cylinderJet δ q u)
+          (strongNeckBackgroundMetric δ u) (strongNeckBackgroundMetric δ u) z ≤
         2 * F * eps :=
       mul_le_mul (mul_le_mul hw hfac (Real.sqrt_nonneg _) (by norm_num)) hsource
         (Real.sqrt_nonneg _) (mul_nonneg (by norm_num) hF)
     have ht : e * Real.sqrt ((3 : ℝ) ^ (r + 2)) *
-        tensor02CovDerivNormWith r (T - A) g0 g0 z ≤ ζ / 4 := by
+        tensor02CovDerivNormWith r (T - A)
+          (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z ≤ ζ / 4 := by
       have hprod := mul_le_mul
         (mul_le_mul_of_nonneg_left hfac (abs_nonneg _)) hclip.le
         (Real.sqrt_nonneg _) (mul_nonneg he hF)
@@ -516,8 +500,6 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
   have hall := eventually_all.mpr hfinite
   filter_upwards [hall] with n hn
   intro r q hr
-  have h2qk : 2 * q ≤ k := Nat.le_trans (Nat.le_add_left (2 * q) r) hr
-  have hqk : q ≤ k := Nat.le_trans (Nat.le_mul_of_pos_left q Nat.zero_lt_two) h2qk
-  exact hn ⟨q, Nat.lt_succ_of_le hqk⟩ r hr
+  exact hn ⟨q, by omega⟩ r hr
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

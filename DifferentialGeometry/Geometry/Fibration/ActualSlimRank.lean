@@ -60,15 +60,23 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
   intro P
   haveI : T.range.HasOrthogonalProjection := inferInstance
   obtain ⟨w, hw1, hw⟩ := hlow
+  have hνw : Real.sqrt (B w w) = 1 := by rw [hw1, Real.sqrt_one]
   have hPv : ∀ v, (P v : H) = T.range.starProjection (D v) := fun v => rfl
   have hprojT : ∀ z, T.range.starProjection (T z) = T z := fun z =>
     T.range.starProjection_mem_subspace_eq_self ⟨T z, ⟨z, rfl⟩⟩
+  -- `P v` is within `eν` of `T(dη v)`
+  have hPerr : ∀ v, ‖(P v : H) - T (dη v)‖ ≤ e * Real.sqrt (B v v) := by
+    intro v
+    rw [hPv, ← hprojT (dη v), ← map_sub]
+    exact (T.range.norm_starProjection_apply_le _).trans (hD v)
+  have he0 : 0 ≤ e := by
+    have h1 := hD w
+    rw [hνw, mul_one] at h1
+    exact (norm_nonneg _).trans h1
   -- the image of `w`
   have hPw : 9 / 10 - e ≤ ‖P w‖ := by
-    have h1 : ‖(P w : H) - T (dη w)‖ ≤ e * Real.sqrt (B w w) := by
-      rw [hPv, ← hprojT (dη w), ← map_sub]
-      exact (T.range.norm_starProjection_apply_le _).trans (hD w)
-    rw [hw1, Real.sqrt_one, mul_one] at h1
+    have h1 := hPerr w
+    rw [hνw, mul_one] at h1
     have h2 : 9 / 10 < ‖T (dη w)‖ := by
       have := hT (dη w)
       rw [Real.norm_eq_abs, abs_of_pos (by linarith only [hw])] at this
@@ -77,14 +85,18 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     rw [sub_sub_cancel, norm_sub_rev] at h3
     change 9 / 10 - e ≤ ‖(P w : H)‖
     linarith only [h1, h2, h3]
+  have hPw0 : (P w : H) ≠ 0 := by
+    intro h
+    have : ‖P w‖ = 0 := by
+      change ‖(P w : H)‖ = 0
+      rw [h, norm_zero]
+    linarith only [this, hPw, he]
   -- every value of `P` is a multiple of `P w`
   obtain ⟨zw, hzw⟩ := (P w).2
   have hzw0 : zw ≠ 0 := by
     intro h
-    have h1 : ‖P w‖ = 0 := by
-      change ‖(P w : H)‖ = 0
-      rw [← hzw, h, map_zero, norm_zero]
-    linarith only [hPw, h1, he]
+    apply hPw0
+    rw [← hzw, h, map_zero]
   have hmult : ∀ v, ∃ t : ℝ, P v = t • P w := by
     intro v
     obtain ⟨zv, hzv⟩ := (P v).2
@@ -115,14 +127,18 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
       exact sub_eq_zero.mp hBk
     have hBkk := hBp (v - t • w)
     have hexp : B (v - t • w) (v - t • w) = B v v - 2 * t * B v w + t ^ 2 * B w w := by
-      simp only [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, hBs w v]
+      simp only [map_sub, map_smul, sub_apply, smul_apply,
+        smul_eq_mul]
+      rw [hBs w v]
       ring
     rw [hexp, hw1] at hBkk
     have hsq : B v v ≤ t ^ 2 := by nlinarith only [hBkk, hBvw]
     have hν : Real.sqrt (B v v) ≤ |t| := by
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hsq
-    rw [ht, norm_smul, Real.norm_eq_abs]
+    have hnorm : ‖P v‖ = |t| * ‖P w‖ := by
+      rw [ht, norm_smul, Real.norm_eq_abs]
+    rw [hnorm]
     have h12 : 1 / 2 ≤ ‖P w‖ := by linarith only [hPw, he]
     calc 1 / 2 * Real.sqrt (B v v) ≤ 1 / 2 * |t| :=
           mul_le_mul_of_nonneg_left hν (by norm_num)
@@ -139,11 +155,12 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
       refine (T.le_opNorm _).trans ?_
       rw [Real.norm_eq_abs]
       exact mul_le_mul hTC (hup v) (abs_nonneg _) ((norm_nonneg _).trans hTC)
+    have hν0 := Real.sqrt_nonneg (B v v)
     calc
       ‖P v‖ ≤ ‖D v‖ := h1
       _ ≤ ‖T (dη v)‖ + e * Real.sqrt (B v v) := h2
       _ ≤ C * (2 * Real.sqrt (B v v)) + C * Real.sqrt (B v v) :=
-        add_le_add h3 (mul_le_mul_of_nonneg_right heC (Real.sqrt_nonneg (B v v)))
+        add_le_add h3 (mul_le_mul_of_nonneg_right heC hν0)
       _ = 3 * C * Real.sqrt (B v v) := by ring
 
 end RankKernel

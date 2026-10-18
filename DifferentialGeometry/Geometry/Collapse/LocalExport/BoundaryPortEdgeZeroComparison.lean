@@ -505,12 +505,6 @@ theorem egp04_zero_derivative_KC3_BAUGP
   intro w hw
   obtain ⟨hb0, hE0, hσc0, v, hv, hf, hh⟩ :=
     egp04_zero_saturation_KC3_BAUGP P hΔ hζ0 hζL hbL hi hk ha₀ hal hx h1 h2 hΛz hdiff hρx1 hρx2
-  let Z := P.zero.zero k hk
-  let D₀ := mvfderiv 𝓘(ℝ, E3) Z.radial x
-  let Dᵢ := mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x
-  let Φ := (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b)
-  have hfZ : 1 - (ζ + Φ) ≤ Z.radius / ρ i * D₀ v := hf
-  have hhZ : 1 - (σc + Φ) ≤ a₀ * Dᵢ v := hh
   have hri := hρ i
   have hrx := hρ x
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
@@ -521,11 +515,15 @@ theorem egp04_zero_derivative_KC3_BAUGP
   have hb5 : 5 * b ≤ Δ := by
     have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
     linarith only [hbΔ, hbb, hΔ]
-  have hF0 : 0 ≤ Φ :=
-    div_nonneg (by linarith only [hb0, hE0]) (by linarith only [hΔ, hb5])
-  have hFθ : Φ ≤ 9 * (θ ^ 2 / 10 ^ 8) :=
-    zero_frac_budget_KC3 hΔ hb5 hb0.le hbθ hE
-  obtain ⟨εs, hεs⟩ : ∃ e : ℝ, e = σc + ζ + Φ := ⟨_, rfl⟩
+  obtain ⟨F, hFdef⟩ : ∃ F : ℝ, F = (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b) := ⟨_, rfl⟩
+  rw [← hFdef] at hf hh
+  have hF0 : 0 ≤ F := by
+    rw [hFdef]
+    exact div_nonneg (by linarith only [hb0, hE0]) (by linarith only [hΔ, hb5])
+  have hFθ : F ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
+    rw [hFdef]
+    exact zero_frac_budget_KC3 hΔ hb5 hb0.le hbθ hE
+  obtain ⟨εs, hεs⟩ : ∃ e : ℝ, e = σc + ζ + F := ⟨_, rfl⟩
   have hεs0 : 0 ≤ εs := by rw [hεs]; linarith only [hσc0, hζ0, hF0]
   have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
     rw [hεs]
@@ -535,29 +533,34 @@ theorem egp04_zero_derivative_KC3_BAUGP
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
   obtain ⟨hZlip, -⟩ := P.zero_adapted_phys_SGP3_BAUGP hk h1 h2 hΛz hdiff
-  have hR0 : 0 < Z.radius := Z.radius_pos
-  have hs0 : 0 < Z.radius / ρ i := div_pos hR0 hri
+  have hR0 : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
+  have hs0 : 0 < (P.zero.zero k hk).radius / ρ i := div_pos hR0 hri
   have hD0 : ∀ z : TangentSpace 𝓘(ℝ, E3) x,
-      |((Z.radius / ρ i) • D₀) z| ≤
+      |(((P.zero.zero k hk).radius / ρ i) • mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x) z| ≤
         (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x z z) := by
     intro z
+    have hlip' : ∀ a ∈ ball x (ρ x), ∀ b ∈ ball x (ρ x),
+        |(P.zero.zero k hk).radial a - (P.zero.zero k hk).radial b| ≤
+          (1 + ζ) * (P.zero.zero k hk).radius⁻¹ * dist a b := hZlip
     have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hrx)
-      hdiff hZlip z
+      hdiff hlip' z
+    have hg0 := Real.sqrt_nonneg (g.inner x z z)
     rw [smul_apply, smul_eq_mul, abs_mul, abs_of_pos hs0, sqrt_inv_sq_mul_KC2 hri]
-    have hk' : Z.radius / ρ i *
-        ((1 + ζ) * Z.radius⁻¹ * Real.sqrt (g.inner x z z)) =
+    have hk' : (P.zero.zero k hk).radius / ρ i *
+        ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) =
         (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) :=
       rescale_radius_cancel _ _ _ _ hR0.ne' hri.ne'
-    calc (Z.radius / ρ i) * |D₀ z|
-        ≤ (Z.radius / ρ i) *
-          ((1 + ζ) * Z.radius⁻¹ * Real.sqrt (g.inner x z z)) :=
+    calc (P.zero.zero k hk).radius / ρ i *
+          |mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x z|
+        ≤ (P.zero.zero k hk).radius / ρ i *
+          ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) :=
           mul_le_mul_of_nonneg_left hb hs0.le
       _ = (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := hk'
       _ ≤ (1 + εs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) :=
           mul_le_mul_of_nonneg_right (by linarith only [hεs, hσc0, hF0])
             (mul_nonneg (inv_pos.mpr hri).le (Real.sqrt_nonneg _))
   have hDi : ∀ z : TangentSpace 𝓘(ℝ, E3) x,
-      |(a₀ • Dᵢ) z| ≤
+      |(a₀ • mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x) z| ≤
         (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x z z) := by
     intro z
     have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
@@ -568,11 +571,11 @@ theorem egp04_zero_derivative_KC3_BAUGP
       (Real.sqrt_nonneg _))
   have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr hri) 2)
-    ((Z.radius / ρ i) • D₀) (a₀ • Dᵢ) hεs0 hD0 hDi v hv
-    (by rw [smul_apply, smul_eq_mul]; linarith only [hfZ, hεs, hσc0])
-    (by rw [smul_apply, smul_eq_mul]; linarith only [hhZ, hεs, hζ0]) w hw
+    (((P.zero.zero k hk).radius / ρ i) • mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
+    (a₀ • mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x) hεs0 hD0 hDi v hv
+    (by rw [smul_apply, smul_eq_mul]; linarith only [hf, hεs, hσc0])
+    (by rw [smul_apply, smul_eq_mul]; linarith only [hh, hεs, hζ0]) w hw
   rw [smul_apply, smul_apply, smul_eq_mul, smul_eq_mul] at hsat
-  change |Z.radius / ρ i * D₀ w - a₀ * Dᵢ w| < θ
   exact hsat.trans_lt (egp04_riesz_budget_KC2 hεs0 hθ hθ1 hεθ)
 
 /-- **EGP04's zero block, value clause, at one point** (LC67's GLOBAL difference-Lipschitz clause

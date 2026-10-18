@@ -173,21 +173,10 @@ private theorem cylinder_hamiltonM_evolution_regression
         (fun _ _ _ _ => 0) (fun _ _ => 0) a b =
       (4 * k ^ 3 + k ^ 2 / clock.elapsed -
         k / (2 * clock.elapsed ^ 2)) * cylinderProjection a b := by
-  -- Reuse the closed form of the M-component on the cylinder.
-  have hM : ∀ c d : Fin 3,
-      hamiltonMComponent clock (cylinderCurvature k) (cylinderRicci k)
-        (fun _ _ => 0) c d =
-      (k ^ 2 + k / (2 * clock.elapsed)) * cylinderProjection c d :=
-    fun c d => cylinder_hamiltonM_component_regression clock k c d
-  -- Expand the reaction component, rewrite M, and discard the vanishing
-  -- nabla P and P terms.
-  rw [hamiltonMEvolutionReactionComponent]
-  simp only [hM]
-  simp only [hamiltonPComponent, sub_self, add_zero, zero_add, mul_zero,
-    zero_mul, Finset.sum_const_zero, sub_zero]
-  -- On the remaining two contractions, evaluate the finite sums.
   fin_cases a <;> fin_cases b <;>
-    simp [cylinderCurvature, cylinderRicci, cylinderProjection,
+    simp [hamiltonMEvolutionReactionComponent, hamiltonMComponent,
+      hamiltonCurvatureRicciComponent, hamiltonPComponent,
+      cylinderCurvature, cylinderRicci, cylinderProjection,
       Fin.sum_univ_three] <;>
     ring
 

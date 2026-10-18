@@ -48,18 +48,17 @@ private theorem hasDerivAt_realization
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))
-  let M : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num))
   have h := AddCircle.hasDerivAt_scalarH1PiToContinuous g (L (w t)) x
-  have hlo : M (L (w t)) = u.toFun t := by
+  have hlo : (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num)) :
+        PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (L (w t)) = u.toFun t := by
     rw [← hproducer t ht]
     apply PiLp.ext
     intro i
     exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w t i)).symm
-  rw [← hlo]
+  rw [hlo] at h
   exact h
 
 private theorem exists_holderOnWith_time_coordinate (T : ℝ) :
