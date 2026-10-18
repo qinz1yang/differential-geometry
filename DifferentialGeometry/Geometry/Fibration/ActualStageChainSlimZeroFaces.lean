@@ -319,38 +319,33 @@ theorem zsp03_slim_fibre_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (h�
     (hw : w ∈ C.slimBs_ZSP35) :
     C.slimMap_ZSP35 ⁻¹' {w} ⊆ interior C.zeroUnion_ZSP35 ∨
       C.slimMap_ZSP35 ⁻¹' {w} ⊆ (interior C.zeroUnion_ZSP35)ᶜ := by
-  have hclk : ∀ k : P.zero.finite_centres.toFinset,
-      IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := fun k =>
+  let F : Set X := C.slimMap_ZSP35 ⁻¹' {w}
+  let Z : P.zero.finite_centres.toFinset → Set X :=
+    fun k => zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E
+  have hclk : ∀ k, IsClosed (Z k) := fun k =>
     (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed
-  obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion_ZSP35
-    (fun k : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
-    hclk (fun k k' hkk => C.toGaf02ChainE.zsp02_disjoint_ZSP35 hεr hkk)
+  obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion_ZSP35 Z hclk
+    (fun k k' hkk => C.toGaf02ChainE.zsp02_disjoint_ZSP35 hεr hkk)
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2
-  have hcon : IsConnected (C.slimMap_ZSP35 ⁻¹' {w}) :=
+  have hcon : IsConnected F :=
     (C.toGaf02ChainE.gaf07_slim_whole_fibre_GAFC C.c_two_lt w hw.1 i hi.1 hi.2).2.2.2
-  by_cases hmeet : ∃ k : P.zero.finite_centres.toFinset,
-      (C.slimMap_ZSP35 ⁻¹' {w} ∩
-        frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)).Nonempty
+  by_cases hmeet : ∃ k : P.zero.finite_centres.toFinset, (F ∩ frontier (Z k)).Nonempty
   · obtain ⟨k, p, hpF, hp⟩ := hmeet
     refine Or.inr fun q hq => hfrk k ?_
-    have hpq : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) =
-        (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E q) :=
-      (show _ = w from hpF).trans (show _ = w from hq).symm
+    have hpq := (show _ = w from hpF).trans (show _ = w from hq).symm
     exact (Gaf02ChainE.zsp03_face_saturated_ZSP35 (Ĉ := C.toGaf02ChainE) (k := k) hεr 2
       hpq).mp hp
   · push Not at hmeet
-    have hF : C.slimMap_ZSP35 ⁻¹' {w} ⊆ interior C.zeroUnion_ZSP35 ∪
-        (closure C.zeroUnion_ZSP35)ᶜ := by
+    have hF : F ⊆ interior (⋃ k : P.zero.finite_centres.toFinset, Z k) ∪
+        (closure (⋃ k : P.zero.finite_centres.toFinset, Z k))ᶜ := by
       intro x hx
-      by_cases hxi : x ∈ interior C.zeroUnion_ZSP35
+      by_cases hxi : x ∈ interior (⋃ k : P.zero.finite_centres.toFinset, Z k)
       · exact Or.inl hxi
       · refine Or.inr fun hxc => ?_
-        have hxf : x ∈ frontier C.zeroUnion_ZSP35 := ⟨hxc, hxi⟩
-        rw [Gaf02ChainE.zeroUnion_ZSP35, hfrU] at hxf
+        have hxf : x ∈ frontier (⋃ k : P.zero.finite_centres.toFinset, Z k) := ⟨hxc, hxi⟩
+        rw [hfrU] at hxf
         obtain ⟨k, hk⟩ := mem_iUnion.mp hxf
-        have hne := hmeet k
-        rw [Set.eq_empty_iff_forall_notMem] at hne
-        exact hne x ⟨hx, hk⟩
+        exact (Set.eq_empty_iff_forall_notMem.mp (hmeet k)) x ⟨hx, hk⟩
     rcases IsPreconnected.subset_or_subset isOpen_interior isClosed_closure.isOpen_compl
         (disjoint_compl_right_iff_subset.mpr interior_subset_closure) hF hcon.isPreconnected with
       h | h
@@ -407,7 +402,7 @@ theorem zsp03_slim_face_fibre_ZSP35
       frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) :=
     C.toGaf02ChainE.zsp03_whole_fibre_ZSP35 hεr 2 k hpF
   refine Subset.antisymm hsub ?_
-  rw [hfr] at hpF hsub ⊢
+  rw [hfr] at hpF ⊢
   have hcon : IsConnected (zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E) :=
     ((C.toGaf02ChainE.zsp02_types_ZSP35 hεr k).2.2.2 ⟨p, hpF⟩).2
   have : ConnectedSpace (zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E) :=
@@ -417,9 +412,19 @@ theorem zsp03_slim_face_fibre_ZSP35
   have hAcl : IsClosed A :=
     (isClosed_singleton.preimage C.continuous_slimMap_ZSP35).preimage continuous_subtype_val
   have hAop : IsOpen A := by
+    have hzero : ∀ {z : X}, z ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E →
+        zspBaseFun_ZSP35 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k
+          (C.slimMap_ZSP35 z) = 0 := by
+      intro z hz
+      have hv : 0 < (C.E z (.inr (.inr (.inr (.inl k))))).snd := by
+        have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
+        linarith [hz.1, hR]
+      rw [C.baseFun_slimMap_ZSP35 k z, hz.2, mul_div_assoc, div_self hv.ne', mul_one, sub_self]
     refine isOpen_iff_forall_mem_open.mpr fun x hx => ?_
     have hxw : C.slimMap_ZSP35 x.1 = C.slimMap_ZSP35 p := hx
-    have hxU : C.slimMap_ZSP35 x.1 ∈ C.slimBs_ZSP35 := hxw ▸ hpU
+    have hxU : C.slimMap_ZSP35 x.1 ∈ C.slimBs_ZSP35 := by
+      rw [hxw]
+      exact hpU
     obtain ⟨i, hY, hloc, hh, hne, -⟩ := C.slim_face_chart_ZSP35 hεr k x.2 hxU
     obtain ⟨O, hO, htO, hiso⟩ := exists_isolated_zero_ZSP35 hh hne
     have hgc : Continuous (C.toChain.gaf07SlimCoord_GAFC i) :=
@@ -428,24 +433,21 @@ theorem zsp03_slim_face_fibre_ZSP35
       C.toChain.gaf07SlimCoord_GAFC i ⁻¹' O), fun y hy => ?_,
       ((isOpen_gaf07SlimY_GAFC P.toLocalChartPackets i).inter (hO.preimage hgc)).preimage
         continuous_subtype_val, ⟨hY, htO⟩⟩
-    -- `y` is a face point in the chart neighbourhood: `b_k ∘ ψ_i` vanishes at `g_i y`
-    have hvy : 0 < (C.E y.1 (.inr (.inr (.inr (.inl k))))).snd := by
-      have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-      have := y.2.1
-      nlinarith
+    -- both chart parameters are zeros of the same one-variable function
     have hy0 : zspBaseFun_ZSP35 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k
         (C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i y.1)) =
         zspBaseFun_ZSP35 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k
           (C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i x.1)) := by
-      rw [(hloc y.1 hy.1).2, (hloc x.1 hY).2, C.baseFun_slimMap_ZSP35 k y.1,
-        C.baseFun_slimMap_ZSP35 k x.1, y.2.2, x.2.2, mul_div_assoc, div_self hvy.ne', mul_div_assoc,
-        div_self (by
-          have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-          have := x.2.1
-          nlinarith : (C.E x.1 (.inr (.inr (.inr (.inl k))))).snd ≠ 0)]
+      rw [(hloc y.1 hy.1).2, (hloc x.1 hY).2]
+      exact (hzero y.2).trans (hzero x.2).symm
     have ht := hiso _ hy.2 hy0
     change C.slimMap_ZSP35 y.1 = C.slimMap_ZSP35 p
-    rw [← (hloc y.1 hy.1).2, ht, (hloc x.1 hY).2, hxw]
+    calc C.slimMap_ZSP35 y.1
+        = C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i y.1) :=
+          ((hloc y.1 hy.1).2).symm
+      _ = C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i x.1) := by rw [ht]
+      _ = C.slimMap_ZSP35 x.1 := (hloc x.1 hY).2
+      _ = C.slimMap_ZSP35 p := hxw
   have hpA : (⟨p, hpF⟩ : zspFace_ZSP35 P.toLocalChartFamily P.zero k C.E) ∈ A := rfl
   rcases isClopen_iff.mp ⟨hAcl, hAop⟩ with h | h
   · rw [h] at hpA
