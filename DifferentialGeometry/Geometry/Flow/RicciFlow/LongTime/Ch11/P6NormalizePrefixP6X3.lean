@@ -117,7 +117,7 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
   exact lateCoreAt_of_normalized_prefix_P6X3_selection hanti hcan hder T₀ Qt hPN hA
     (lateCoreAt_of_normalized_prefix_P6X3_badSequence (T₀ := T₀) (Qt := Qt) hcon)
 
-theorem lateCoreAt_of_normalized_prefix_P6X3_badSequence
+private theorem lateCoreAt_of_normalized_prefix_P6X3_badSequence
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
     {ε C1 C2 : ℝ} {A : ℝ} (T₀ Qt : ℕ → ℝ)
     (hcon : ¬ LargerBallCanonicalLateAt_P6A F ε C1 C2 A) :
@@ -145,7 +145,7 @@ theorem lateCoreAt_of_normalized_prefix_P6X3_badSequence
     exact hk ⟨n, t, p, r, x, (le_max_left _ _).trans hT, (le_max_right _ _).trans hT, ht, hs, hv,
       hx, hK, hW⟩
 
-theorem lateCoreAt_of_normalized_prefix_P6X3_selection
+private theorem lateCoreAt_of_normalized_prefix_P6X3_selection
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
