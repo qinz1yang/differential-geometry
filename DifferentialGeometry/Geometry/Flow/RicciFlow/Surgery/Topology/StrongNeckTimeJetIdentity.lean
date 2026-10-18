@@ -126,16 +126,9 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
       (show TangentSpace NeckCylinderModel z from w 0)
     have hder1 := normalizedNeck_map_mfderiv_eq L nk N hfit hmap z
       (show TangentSpace NeckCylinderModel z from w 1)
-    have hinner := congrArg₂ (fun (V W : ThreeSpace) =>
-      Q * (G.flow.base.metric (parabolicTime t Q u)).inner (N.chart z).1 V W)
-      hder0 hder1
-    apply Eq.trans ?_ hinner.symm
-    have hpos := hmap z
-    have heq := congrArg (fun y : P.Carrier =>
-      Q * (G.flow.base.metric (parabolicTime t Q u)).inner y
-        (mfderiv IC I3 nk.map z.1 (show TangentSpace IC z.1 from w 0))
-        (mfderiv IC I3 nk.map z.1 (show TangentSpace IC z.1 from w 1))) hpos
-    exact heq.symm
+    rw [← hder0, ← hder1, ← hmap z]
+    dsimp [slots]
+    rfl
 
 
 
