@@ -262,16 +262,12 @@ theorem exists_flatFermiMap (hr : 3 ≤ r)
     have hG := transverseSpeedSq_eq_one_of_flat k hr finrank_euclideanSpace_fin hdom p hp hξc
       (fun t => (hξ t).1) (fun t => (hξ t).2) hflat
       (finTwoCoords b x).1 (finTwoCoords b x).2
-    rw [Prod.mk.eta] at hG
-    let B : E2 →L[ℝ] E2 →L[ℝ] ℝ :=
-      (k.inner (f x)).bilinearComp (mfderiv (𝓡 2) (𝓡 2) f x)
-        (mfderiv (𝓡 2) (𝓡 2) f x)
     have h10 : shiftCoeff k p ξ b x (b 1) (b 0) = 0 :=
-      (k.symm (shiftChart k p ξ b x)
-        (mfderiv (𝓡 2) (𝓡 2) (shiftChart k p ξ b) x (b 1))
-        (mfderiv (𝓡 2) (𝓡 2) (shiftChart k p ξ b) x (b 0))).trans h01
-    have hB : shiftCoeff k p ξ b x = B := rfl
-    rw [hB] at h00 h01 h10 h11
+      (k.symm (f x)
+        (mfderiv (𝓡 2) (𝓡 2) f x (b 1))
+        (mfderiv (𝓡 2) (𝓡 2) f x (b 0))).trans h01
+    let B : E2 →L[ℝ] E2 →L[ℝ] ℝ := shiftCoeff k p ξ b x
+    change B u w = inner ℝ u w
     exact flatFermiMap_bilinear_eq_inner_of_orthonormal_basis b hb B
       (h00.trans hG) h01 h10 h11 u w
   clear_value f
