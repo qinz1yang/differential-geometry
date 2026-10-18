@@ -111,30 +111,24 @@ theorem zeroMarker_pos_band_BGR (k : S.ZeroIdx_BAUGC) :
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   intro z h1 h2
-  have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  have hδ := C.delta_zero_lt_E_BGR
-  have hZE := C.toChain.zeroBind_ZE_BGR (lt_of_lt_of_le zero_lt_one C.T_ge_one_BGR) C.e_lt_E_BGR k
+  let fz : WithLp 2 (ℝ² × ℝ) := C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))
+  let gz : WithLp 2 (ℝ² × ℝ) := cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z
+    (.inr (.inr (.inr (.inl k))))
+  have hR : 0 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hband : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∈
       Icc (3 / 10 : ℝ) (4 / 5) := ⟨by linarith only [h1], by linarith only [h2]⟩
-  obtain ⟨-, -, -, -, hone⟩ := zsp_radial_facts_ZSP35_BGR S.family.zero k
-  obtain ⟨-, hF2⟩ := cgpGlobalMap_zeroBlock_GAF2_BGR S.family.toLocalPacketsOnB S.family.zero k z
-  have hcut := hone z hband
-  have hF2' : (cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))).snd = (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius :=
-    hF2.trans ((congrArg (fun c => (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius * c) hcut).trans (mul_one (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius))
-  have hsnd : |(((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)) - ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ))).snd| ≤ ‖(((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)) - ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)))‖ := by
-    rw [← Real.norm_eq_abs]
-    exact WithLp.norm_snd_le (x := (((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)) - ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ))))
-  have hsub' : (((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)) - ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ))).snd = ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)).snd - (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius :=
-    (WithLp.sub_snd (x := ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ))) (y := ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)))).trans
-      (congrArg (fun x => ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)).snd - x) hF2')
-  have hbound : |((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)).snd - (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius| ≤ ‖(((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)) - ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)))‖ := by
-    calc |((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)).snd - (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius|
-        = |(((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)) - ((cgpGlobalMap_BAUGP S.family.toLocalPacketsOnB S.family.zero z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ))).snd| := by rw [hsub']
-      _ ≤ _ := hsnd
-  have hlt := (abs_lt.mp (lt_of_le_of_lt hbound (hZE z))).1
-  have hb : (1 - 200 * c 2 / T) * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius < ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))) : WithLp 2 (ℝ² × ℝ)).snd := by
+  have hone := Calculus.annularCutoff_eq_one (fun _ ht => Calculus.cutoffProfile_eq_one ht) hband
+  have hg : gz.snd = (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius * Calculus.annularCutoff Calculus.cutoffProfile
+      ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) := rfl
+  have hd : |fz.snd - gz.snd| ≤ ‖fz - gz‖ := by
+    rw [← WithLp.sub_snd]
+    exact (abs_block_components_le_GAF2 (fz - gz)).2
+  rw [hg, hone, mul_one] at hd
+  have hZE := C.toChain.zeroBind_ZE_BGR (lt_of_lt_of_le zero_lt_one C.T_ge_one_BGR) C.e_lt_E_BGR k
+  have hlt := (abs_lt.mp (hd.trans_lt (hZE z))).1
+  have hlow : (1 - 200 * c 2 / T) * (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius < fz.snd := by
     linarith only [hlt]
-  exact marker_band_lt_BGR hδ hR hb
+  exact marker_band_lt_BGR C.delta_zero_lt_E_BGR hR hlow
 /-- **Eventual factorization**: near a point of the thin band,
 `H_k − 2/5 = (u_k/v_k − 2/5) · (R_k⁻¹ v_k)`. -/
 theorem zspDefiner_sub_eventually_BGR (k : S.ZeroIdx_BAUGC) :
