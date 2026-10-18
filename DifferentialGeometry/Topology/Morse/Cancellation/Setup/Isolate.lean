@@ -22,40 +22,45 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
   have hlo'd : lo' ≤ lo + d := min_le_right _ _
   have hhihi' : hi ≤ hi' := le_max_left _ _
   have hdhi' : hi + d ≤ hi' := le_max_right _ _
-  have hlohi' : lo' ≤ hi' := by linarith
+  have hlohi' : lo' ≤ hi' := hlo'lo.trans (hlohi.trans hhihi')
+  have hc₀ : c₀ < lo' := by rw [hlo']; exact hlo
+  have hc₁ : hi' < c₁ := by rw [hhi']; exact hhi
   set δ := min (lo' - c₀) (c₁ - hi') / 3 with hδ
+  have h3δ : 3 * δ = min (lo' - c₀) (c₁ - hi') := by
+    rw [hδ, mul_comm]
+    exact div_mul_cancel₀ (min (lo' - c₀) (c₁ - hi')) (show (3 : ℝ) ≠ 0 by norm_num)
   have hδpos : 0 < δ := by
     rw [hδ]
-    have : 0 < min (lo' - c₀) (c₁ - hi') := lt_min (by linarith) (by linarith)
-    linarith
-  have hδlo : 3 * δ ≤ lo' - c₀ := by
-    rw [hδ]; have := min_le_left (lo' - c₀) (c₁ - hi'); linarith
-  have hδhi : 3 * δ ≤ c₁ - hi' := by
-    rw [hδ]; have := min_le_right (lo' - c₀) (c₁ - hi'); linarith
+    exact div_pos (lt_min (sub_pos.mpr hc₀) (sub_pos.mpr hc₁)) (show (0 : ℝ) < 3 by norm_num)
+  have hδlo : 3 * δ ≤ lo' - c₀ := h3δ.trans_le (min_le_left _ _)
+  have hδhi : 3 * δ ≤ c₁ - hi' := h3δ.trans_le (min_le_right _ _)
   set m := (lo' + hi') / 2 with hm
   set r := (hi' - lo') / 2 with hr
-  have hr0 : 0 ≤ r := by rw [hr]; linarith
-  let b : ContDiffBump m := ⟨r + δ, r + 2 * δ, by linarith, by linarith⟩
+  have hr0 : 0 ≤ r := by
+    rw [hr]
+    exact div_nonneg (sub_nonneg.mpr hlohi') (show (0 : ℝ) ≤ 2 by norm_num)
+  have hml : m - (r + δ) = lo' - δ := by rw [hm, hr]; ring
+  have hmh : m + (r + δ) = hi' + δ := by rw [hm, hr]; ring
+  have hml2 : m - (r + 2 * δ) = lo' - 2 * δ := by rw [hm, hr]; ring
+  have hmh2 : m + (r + 2 * δ) = hi' + 2 * δ := by rw [hm, hr]; ring
+  let b : ContDiffBump m :=
+    ⟨r + δ, r + 2 * δ, by linarith only [hr0, hδpos], by linarith only [hδpos]⟩
   have hb_one : ∀ t, lo' - δ ≤ t → t ≤ hi' + δ → b t = 1 := by
     intro t h1 h2
     apply b.one_of_mem_closedBall
     rw [Real.closedBall_eq_Icc]
-    constructor
-    · change m - (r + δ) ≤ t
-      rw [hm, hr]; linarith
-    · change t ≤ m + (r + δ)
-      rw [hm, hr]; linarith
+    exact ⟨hml.le.trans h1, h2.trans hmh.ge⟩
   have hb_zero : ∀ t, t ∉ Ioo c₀ c₁ → b t = 0 := by
     intro t ht
     apply b.zero_of_le_dist
     change r + 2 * δ ≤ dist t m
     rw [Real.dist_eq]
+    have hc₀' : c₀ < lo' - 2 * δ := by linarith only [hδlo, hδpos]
+    have hc₁' : hi' + 2 * δ < c₁ := by linarith only [hδhi, hδpos]
     by_contra hcon
     rw [not_le, abs_lt] at hcon
     apply ht
-    constructor
-    · rw [hm, hr] at hcon; linarith [hcon.1]
-    · rw [hm, hr] at hcon; linarith [hcon.2]
+    exact ⟨by linarith only [hcon.1, hml2, hc₀'], by linarith only [hcon.2, hmh2, hc₁']⟩
   have hb_smooth : ContDiff ℝ ∞ b := b.contDiff
   have hb_diff : ∀ t, HasDerivAt b (deriv b t) t := fun t =>
     ((hb_smooth.differentiable (by simp)) t).hasDerivAt
@@ -65,7 +70,9 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
   have hkpos : (0 : ℝ) < k := lt_of_le_of_lt (le_max_right _ _) hk
   have hkC : |d| * C < k := lt_of_le_of_lt (le_max_left _ _) hk
   set s := d / k with hs
-  have hks : (k : ℝ) * s = d := by rw [hs]; field_simp
+  have hks : (k : ℝ) * s = d := by
+    rw [hs, mul_comm]
+    exact div_mul_cancel₀ d hkpos.ne'
   set T : ℝ → ℝ := fun t => t + s * b t with hT
   have hT_deriv : ∀ t, HasDerivAt T (1 + s * deriv b t) t := fun t =>
     (hasDerivAt_id t).add ((hb_diff t).const_mul s)
@@ -76,26 +83,43 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
       calc |d| * |deriv b t| ≤ |d| * C :=
             mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hC t) (abs_nonneg _)
         _ < k := hkC
-    have := (abs_lt.1 h1).1
-    linarith
+    have h2 := (abs_lt.1 h1).1
+    linarith only [h2]
   have hT_smooth : ContDiff ℝ ∞ T := contDiff_id.add (contDiff_const.mul hb_smooth)
   have hT_id : ∀ t, t ∉ Ioo c₀ c₁ → T t = t := by
     intro t ht
-    simp [hT, hb_zero t ht]
-  have hplateau : ∀ t ∈ Icc lo hi, ∀ j : ℕ, j ≤ k → lo' ≤ t + j * s ∧ t + j * s ≤ hi' := by
+    simp only [hT, hb_zero t ht, mul_zero, add_zero]
+  have hplateau : ∀ t ∈ Icc lo hi, ∀ j : ℕ, j ≤ k → lo' - δ ≤ t + j * s ∧ t + j * s ≤ hi' + δ := by
     intro t ht j hj
     have hθ0 : 0 ≤ (j : ℝ) / k := div_nonneg (Nat.cast_nonneg j) hkpos.le
-    have hθ1 : (j : ℝ) / k ≤ 1 := by
-      rw [div_le_one hkpos]; exact_mod_cast hj
-    have hjs : (j : ℝ) * s = (j / k) * d := by rw [hs]; ring
-    rw [hjs]
-    rcases le_or_gt 0 d with hd | hd
-    · constructor
-      · nlinarith [ht.1]
-      · nlinarith [ht.2]
-    · constructor
-      · nlinarith [ht.1]
-      · nlinarith [ht.2]
+    have hθ1 : (j : ℝ) / k ≤ 1 := by rw [div_le_one hkpos]; exact_mod_cast hj
+    have hjs : (j : ℝ) * s = (j / k) * d := by
+      rw [hs, ← mul_div_assoc, div_mul_eq_mul_div]
+    have ht1 : t ∈ Icc (lo' - δ) (hi' + δ) :=
+      ⟨(sub_le_self _ hδpos.le).trans (hlo'lo.trans ht.1),
+        (ht.2.trans hhihi').trans (le_add_of_nonneg_right hδpos.le)⟩
+    have ht2 : t + d ∈ Icc (lo' - δ) (hi' + δ) := by
+      rcases le_or_gt 0 d with hd | hd
+      · exact ⟨(sub_le_self _ hδpos.le).trans (hlo'lo.trans (ht.1.trans (le_add_of_nonneg_right hd))),
+          (add_le_add_left ht.2 d).trans (hdhi'.trans (le_add_of_nonneg_right hδpos.le))⟩
+      · exact ⟨(sub_le_self _ hδpos.le).trans (hlo'd.trans (add_le_add_left ht.1 d)),
+          (add_le_of_nonpos_right hd.le).trans ((ht.2.trans hhihi').trans (le_add_of_nonneg_right hδpos.le))⟩
+    have hconv : t + ((j : ℝ) / k) * d ∈ Icc (lo' - δ) (hi' + δ) := by
+      have hθ1' : 0 ≤ 1 - (j : ℝ) / k := sub_nonneg.mpr hθ1
+      have hkey : (1 - (j : ℝ) / k) * t + ((j : ℝ) / k) * (t + d) = t + ((j : ℝ) / k) * d := by ring
+      rw [← hkey]
+      constructor
+      · calc lo' - δ = (1 - (j : ℝ) / k) * (lo' - δ) + ((j : ℝ) / k) * (lo' - δ) := by ring
+          _ ≤ (1 - (j : ℝ) / k) * t + ((j : ℝ) / k) * (t + d) :=
+              add_le_add (mul_le_mul_of_nonneg_left ht1.1 hθ1')
+                (mul_le_mul_of_nonneg_left ht2.1 hθ0)
+      · calc (1 - (j : ℝ) / k) * t + ((j : ℝ) / k) * (t + d)
+              ≤ (1 - (j : ℝ) / k) * (hi' + δ) + ((j : ℝ) / k) * (hi' + δ) :=
+              add_le_add (mul_le_mul_of_nonneg_left ht1.2 hθ1')
+                (mul_le_mul_of_nonneg_left ht2.2 hθ0)
+          _ = hi' + δ := by ring
+    rw [← hjs] at hconv
+    exact hconv
   have hstep : ∀ t ∈ Icc lo hi, ∀ j : ℕ, j ≤ k → T^[j] t = t + j * s := by
     intro t ht j
     induction j with
@@ -106,18 +130,17 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
       rw [Function.iterate_succ_apply', ih hj']
       have hb1 : b (t + j * s) = 1 := by
         obtain ⟨h1, h2⟩ := hplateau t ht j hj'
-        exact hb_one _ (by linarith) (by linarith)
+        exact hb_one _ h1 h2
       simp only [hT, hb1, mul_one, Nat.cast_succ]
       ring
   have hderiv : ∀ t, ∃ d', 0 < d' ∧ HasDerivAt T^[k] d' t :=
     fun t => exists_pos_hasDerivAt_iterate hT_deriv hT_pos k t
-  have hmono : StrictMono T^[k] := strictMono_of_deriv_pos (fun t => by
+  have hderiv_pos : ∀ t, 0 < deriv T^[k] t := by
+    intro t
     obtain ⟨d', hd, hdiff⟩ := hderiv t
-    rw [hdiff.deriv]; exact hd)
-  refine ⟨T^[k], contDiff_iterate hT_smooth k, ?_, hmono, ?_, ?_, ?_⟩
-  · intro t
-    obtain ⟨d', hd, hdiff⟩ := hderiv t
-    rw [hdiff.deriv]; exact hd
+    rwa [hdiff.deriv]
+  have hmono : StrictMono T^[k] := strictMono_of_deriv_pos hderiv_pos
+  refine ⟨T^[k], contDiff_iterate hT_smooth k, hderiv_pos, hmono, ?_, ?_, ?_⟩
   · intro t ht
     exact Function.iterate_fixed (hT_id t ht) k
   · intro t ht
