@@ -721,13 +721,6 @@ theorem arm_avoids_of_tube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h
   have hgap' : f q + 40 * ε < f q' := by
     rcases hfar q' hq' hq'q with h | h <;> linarith only [hlt, h]
   have hcq' : c ≤ f q' - ε := by rw [hcdef]; linarith only [hgap', hε]
-  have hcU : ∀ p' hp', ∀ y ∈ D'.smallBall p' hp', f y ≠ c := by
-    intro p' hp' y hy hyc
-    have h := hsb'' p' hp' y hy
-    by_cases hpp : p' = q
-    · subst hpp; linarith only [h.2, hyc, hcdef, hε]
-    · rcases hfar p' hp' hpp with h' | h' <;>
-        linarith only [h.1, h.2, hyc, hcdef, hε, h']
   have harmt : (D'.chart q' hq').χ '' D'.leftTube q' hq' ε δ =
       (Dt.chart q' hq').χ '' Dt.leftTube q' hq' ε δ := by
     rw [hχt q' hq', leftTube_eq (D := Dt) hq' (hkt q' hq')]
@@ -767,16 +760,7 @@ theorem arm_avoids_of_tube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h
   obtain ⟨y₂, hy₂, hy₂e⟩ := hstay (-t₂) (left_mem_Icc.2 (by linarith only [ht₂]))
   rw [he'] at hy₂e
   have hy₂sq : morseNorm n y₂ ^ 2 ≤ 2 * ε + 2 * ‖negPart (D'.chart q hq).hk y‖ ^ 2 := hy₂
-  have hy₂R : morseNorm n y₂ ≤ (D'.chart q hq).R := by
-    have h2 : D'.rm q hq ^ 2 ≤ (D'.chart q hq).R ^ 2 :=
-      pow_le_pow_left₀ hrm'0.le (D'.hrm q hq).2 2
-    refine MorseNormalChart.morseNorm_le_of_sq_le (D'.chart q hq).R_pos.le ?_
-    rw [hrm'p] at h2
-    have hneg2 : ‖negPart (D'.chart q hq).hk y‖ ^ 2 ≤ ε / 4 := by
-      linarith only [hsq, hysq, hv0]
-    calc morseNorm n y₂ ^ 2 ≤ 2 * ε + 2 * ‖negPart (D'.chart q hq).hk y‖ ^ 2 := hy₂sq
-      _ ≤ 32 * ε := by linarith only [hneg2, hε]
-      _ ≤ (D'.chart q hq).R ^ 2 := h2
+  have hy₂R : morseNorm n y₂ ≤ (D'.chart q hq).R := hy₂R_aux y y₂ hy₂sq hysq hsq
   have hsymm : (D'.chart q hq).χ.symm e' = y₂ := by
     rw [← hy₂e, (D'.chart q hq).χ.left_inv ((D'.chart q hq).hsrc y₂ hy₂R)]
   rw [he', hsymm] at hprod
@@ -784,29 +768,10 @@ theorem arm_avoids_of_tube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h
     refine ⟨y₂, ⟨?_, ?_⟩, hy₂e⟩
     · rw [← (D'.chart q hq).hnorm y₂ hy₂R, hy₂e]; exact hfe'
     · have hprod' : ‖negPart (D'.chart q hq).hk y‖ ^ 2 *
-          ‖posPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 4 := by
-        have h1 : ‖negPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 2 := by
-          linarith only [hysq', hsq, hu0, hv0, hhalf, sq_nonneg r']
-        have h2 : ‖posPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 2 := by
-          linarith only [hysq', hsq, hu0, hv0, hhalf, sq_nonneg r']
-        calc _ ≤ r' ^ 2 * r' ^ 2 := mul_le_mul h1 h2 hv0 (by positivity)
-          _ = r' ^ 4 := by ring
+          ‖posPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 4 := hprod'_aux y hysq' hsq
       exact le_of_mul_le_mul_left (hprod.trans (hprod'.trans hr'δ)) (by positivity)
   have hT₁ : f q + ε - c = -(32 * ε) := by rw [hcdef]; ring
-  have hfe'T : f (D'.flow (f q + ε - c) e') = c := by
-    have := f_flow_eq_sub_of_levels hf (D := D') (x := e') (T := f q + ε - c)
-      (by rw [hfe']; exact ⟨by linarith only [hqab.1, hε],
-          by linarith only [hqab.2, hε]⟩)
-      (by rw [hfe', sub_sub_cancel]; exact hcab) (by
-        intro y hy p' hp' hmem
-        rw [hfe', sub_sub_cancel, uIcc_of_le (by linarith only [hcdef, hε])] at hy
-        have h := hsb'' p' hp' y hmem
-        by_cases hpp : p' = q
-        · subst hpp; linarith only [hy.1, h.2, hε]
-        · rcases hfar p' hp' hpp with h' | h' <;>
-            linarith only [hy.1, hy.2, h.1, h.2, h', hcdef, hε])
-      _ right_mem_uIcc
-    rw [this, hfe']; ring
+  have hfe'T : f (D'.flow (f q + ε - c) e') = c := hfe'T_aux e' hfe'
   have hVt : ∀ x, f q + ε / 2 < f x → Dt.V x = D'.V x := fun x hx => (hV't x hx.le).symm
   have he'Tt : D'.flow (f q + ε - c) e' = Dt.flow (f q + ε - c) e' :=
     flow_eq_of_agree_above_neg hf hVt (x := e') (by rw [hfe']; linarith only [hfe', hε])
@@ -820,23 +785,7 @@ theorem arm_avoids_of_tube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h
   have hxab : f x ∈ Icc a b := by
     rw [hfx]; exact ⟨by linarith only [hq'ab.1, hε],
         by linarith only [hq'ab.2, hε]⟩
-  have hfxT : f (D'.flow (f q' - ε - c) x) = c := by
-    have := f_flow_eq_sub_of_avoid_uIcc hf (D := D') (x := x) (T := f q' - ε - c) hxab
-      (by rw [hfx]; exact ⟨by linarith only [hcab.1],
-          by linarith only [hcab.2]⟩) (by
-        intro s hs p' hp' hmem
-        rw [uIcc_of_le hT₂] at hs
-        have hlevm := hsb'' p' hp' _ hmem
-        have hup : f (D'.flow s x) ≤ f x := f_flow_le hf x hs.1
-        have hlow : f x - s ≤ f (D'.flow s x) := sub_le_f_flow hf x hs.1
-        by_cases hpp : p' = q
-        · subst hpp; linarith only [hlow, hfx, hs.2, hcdef, hlevm.2, hε]
-        · rcases hfar p' hp' hpp with h' | h'
-          · linarith only [hlow, hfx, hs.2, hcdef, hlevm.2, h', hε]
-          · rcases lt_or_ge (f p') (f q') with h'' | h''
-            · exact hmid p' hp' (by linarith only [h', hε]) h'' s hs hmem
-            · linarith only [hlevm.1, hup, hfx, h'', hε]) _ right_mem_uIcc
-    rw [this, hfx]; ring
+  have hfxT : f (D'.flow (f q' - ε - c) x) = c := hfxT_aux x hfx hxab hcq' hmid
   have hxTt : D'.flow (f q' - ε - c) x = Dt.flow (f q' - ε - c) x :=
     flow_eq_of_agree_above_of_le hf hVt (T := f q' - ε - c)
         (by rw [hfx]; linarith only [hfx, hcdef, hε]) _
@@ -852,6 +801,83 @@ theorem arm_avoids_of_tube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (h
     rw [he'x, flow_flow] at hfe'T ⊢
     rw [flow_level_unique hf hcU' hfe'T hfxT]
   exact Set.disjoint_left.1 hδdisj he'R (by rw [← he'Tt, heq, hxTt]; exact hxL)
+where
+  hcU : ∀ (p' : M) (hp' : p' ∈ crit), ∀ y ∈ D'.smallBall p' hp', f y ≠ c := by
+    intro p' hp' y hy hyc
+    have h := hsb'' p' hp' y hy
+    by_cases hpp : p' = q
+    · subst hpp; linarith only [h.2, hyc, hcdef, hε]
+    · rcases hfar p' hp' hpp with h' | h' <;>
+        linarith only [h.1, h.2, hyc, hcdef, hε, h']
+  hfe'T_aux : ∀ (e : M), f e = f q + ε → f (D'.flow (f q + ε - c) e) = c := by
+    intro e he
+    have := f_flow_eq_sub_of_levels hf (D := D') (x := e) (T := f q + ε - c)
+      (by rw [he]; exact ⟨by linarith only [hqab.1, hε],
+          by linarith only [hqab.2, hε]⟩)
+      (by rw [he, sub_sub_cancel]; exact hcab) (by
+        intro y hy p' hp' hmem
+        rw [he, sub_sub_cancel, uIcc_of_le (by linarith only [hcdef, hε])] at hy
+        have h := hsb'' p' hp' y hmem
+        by_cases hpp : p' = q
+        · subst hpp; linarith only [hy.1, h.2, hε]
+        · rcases hfar p' hp' hpp with h' | h' <;>
+            linarith only [hy.1, hy.2, h.1, h.2, h', hcdef, hε])
+      _ right_mem_uIcc
+    rw [this, he]; ring
+  hfxT_aux : ∀ (y : M), f y = f q' - ε → f y ∈ Icc a b → c ≤ f q' - ε →
+      (∀ p' hp', f q < f p' → f p' < f q' → ∀ s ∈ Icc 0 (f q' - ε - c),
+        D'.flow s y ∉ D'.smallBall p' hp') →
+      f (D'.flow (f q' - ε - c) y) = c := by
+    intro y hyf hyab hcy hmidy
+    have hT : 0 ≤ f q' - ε - c := by linarith only [hcy]
+    have := f_flow_eq_sub_of_avoid_uIcc hf (D := D') (x := y) (T := f q' - ε - c) hyab
+      (by rw [hyf]; exact ⟨by linarith only [hcab.1],
+          by linarith only [hcab.2]⟩) (by
+        intro s hs p' hp' hmem
+        rw [uIcc_of_le hT] at hs
+        have hlevm := hsb'' p' hp' _ hmem
+        have hup : f (D'.flow s y) ≤ f y := f_flow_le hf y hs.1
+        have hlow : f y - s ≤ f (D'.flow s y) := sub_le_f_flow hf y hs.1
+        by_cases hpp : p' = q
+        · subst hpp; linarith only [hlow, hyf, hs.2, hcdef, hlevm.2, hε]
+        · rcases hfar p' hp' hpp with h' | h'
+          · linarith only [hlow, hyf, hs.2, hcdef, hlevm.2, h', hε]
+          · rcases lt_or_ge (f p') (f q') with h'' | h''
+            · exact hmidy p' hp' (by linarith only [h', hε]) h'' s hs hmem
+            · linarith only [hlevm.1, hup, hyf, h'', hε]) _ right_mem_uIcc
+    rw [this, hyf]; ring
+  hy₂R_aux : ∀ (y y₂ : Fin n → ℝ),
+      morseNorm n y₂ ^ 2 ≤ 2 * ε + 2 * ‖negPart (D'.chart q hq).hk y‖ ^ 2 →
+      morseNorm n y ^ 2 < ε / 4 →
+      morseNorm n y ^ 2 = ‖negPart (D'.chart q hq).hk y‖ ^ 2 +
+        ‖posPart (D'.chart q hq).hk y‖ ^ 2 →
+      morseNorm n y₂ ≤ (D'.chart q hq).R := by
+    intro y y₂ hy₂sq hysq hsq
+    have h2 : D'.rm q hq ^ 2 ≤ (D'.chart q hq).R ^ 2 :=
+      pow_le_pow_left₀ (D'.rm_pos q hq).le (D'.hrm q hq).2 2
+    refine MorseNormalChart.morseNorm_le_of_sq_le (D'.chart q hq).R_pos.le ?_
+    rw [hrm'p] at h2
+    have hneg2 : ‖negPart (D'.chart q hq).hk y‖ ^ 2 ≤ ε / 4 := by
+      linarith only [hsq, hysq, sq_nonneg ‖posPart (D'.chart q hq).hk y‖]
+    calc morseNorm n y₂ ^ 2 ≤ 2 * ε + 2 * ‖negPart (D'.chart q hq).hk y‖ ^ 2 := hy₂sq
+      _ ≤ 32 * ε := by linarith only [hneg2, hε]
+      _ ≤ (D'.chart q hq).R ^ 2 := h2
+  hprod'_aux : ∀ (y : Fin n → ℝ),
+      morseNorm n y ^ 2 < (r' / 2) ^ 2 →
+      morseNorm n y ^ 2 = ‖negPart (D'.chart q hq).hk y‖ ^ 2 +
+        ‖posPart (D'.chart q hq).hk y‖ ^ 2 →
+      ‖negPart (D'.chart q hq).hk y‖ ^ 2 *
+        ‖posPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 4 := by
+    intro y hysq' hsq
+    have hhalf : (r' / 2) ^ 2 = r' ^ 2 / 4 := by ring
+    have h1 : ‖negPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 2 := by
+      linarith only [hysq', hsq, sq_nonneg ‖negPart (D'.chart q hq).hk y‖,
+        sq_nonneg ‖posPart (D'.chart q hq).hk y‖, hhalf, sq_nonneg r']
+    have h2 : ‖posPart (D'.chart q hq).hk y‖ ^ 2 ≤ r' ^ 2 := by
+      linarith only [hysq', hsq, sq_nonneg ‖negPart (D'.chart q hq).hk y‖,
+        sq_nonneg ‖posPart (D'.chart q hq).hk y‖, hhalf, sq_nonneg r']
+    calc _ ≤ r' ^ 2 * r' ^ 2 := mul_le_mul h1 h2 (sq_nonneg _) (by positivity)
+      _ = r' ^ 4 := by ring
 
 open Classical in
 private theorem stageInv.step (hS : StageSetup D₀ crit₁ ε) {S' : Finset M} (hS' : S' ⊆ crit₁)
