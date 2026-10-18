@@ -639,9 +639,10 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       R.stage.e 0 < 1 / 100 ∧ R.stage.e 0 < R.stage.Γ 0 * R.stage.Sig 0 / 100 ∧
       0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 :=
     ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1⟩
-  have A := Classical.choose_spec (tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
+  have hrow := tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
     hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.1
-    hc.2.2.2.2.2.2.2.2.2)
+    hc.2.2.2.2.2.2.2.2.2
+  have A := Classical.choose_spec hrow
   have B := Classical.choose_spec A.2.2
   have C := Classical.choose_spec B
   have E4 := Classical.choose_spec C
@@ -656,9 +657,7 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have e : tcp06θ_VAL6 (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) (R.later.excl.β₃ / 3) =
       Classical.choose E4 := dite_eq_left hc
   rw [e] at hζ6 hqs6 hqe6 hve6 hε₀6 hμ6
-  have hσ : 3 * R.later.excl.β₂ < Classical.choose (tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1
-      hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1
-      hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2) :=
+  have hσ : 3 * R.later.excl.β₂ < Classical.choose hrow :=
     lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ6)
   have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
     div_pos (sq_pos_of_pos sθ) (by norm_num)

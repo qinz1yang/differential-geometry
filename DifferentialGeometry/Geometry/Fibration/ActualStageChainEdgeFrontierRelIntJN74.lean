@@ -204,17 +204,12 @@ theorem mem_relInt_frontier_iff_JN74
   constructor
   · intro hx
     obtain ⟨hxF, O, hO, hxO, hOA⟩ := (mem_image_interior_preimage_val_iff).mp hx
-    have hxH : x ∈ C.edgeHorizontalDisks_JN74 K₃ := hOA ⟨hxO, hxF⟩
-    obtain ⟨-, x', hx'T, hx'x⟩ := hxH
-    refine ⟨⟨hxF, x', hx'T, hx'x⟩, lt_of_le_of_ne ?_ fun heq => ?_⟩
-    · rw [← hx'x]
-      exact hx'T
-    · obtain ⟨z, hzO, hzF, hzT, hzsrc⟩ := C.exists_frontier_point_above_JN74 A hεr hΔ2 hc hϑ hε0
-        hε hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hxF (hx'x ▸ x'.2) heq hO hxO
-      obtain ⟨-, z', hz'T, hz'z⟩ := hOA ⟨hzO, hzF⟩
-      have : z' = ⟨z, hzsrc⟩ := Subtype.ext hz'z
-      rw [this] at hz'T
-      exact absurd hz'T (not_le.mpr hzT)
+    obtain ⟨-, x', hx'T, rfl⟩ := hOA ⟨hxO, hxF⟩
+    refine ⟨⟨hxF, x', hx'T, rfl⟩, lt_of_le_of_ne hx'T fun heq => ?_⟩
+    obtain ⟨z, hzO, hzF, hzT, -⟩ := C.exists_frontier_point_above_JN74 A hεr hΔ2 hc hϑ hε0
+      hε hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hxF x'.2 heq hO hxO
+    obtain ⟨-, z', hz'T, rfl⟩ := hOA ⟨hzO, hzF⟩
+    exact absurd hz'T (not_le.mpr hzT)
   · rintro ⟨⟨hxF, hxH⟩, hlt⟩
     refine (mem_image_interior_preimage_val_iff).mpr ⟨hxF, (C.edgeSource_EFE : Set X) ∩
       {z | C.edgeHeightGlobal_EFE z < 4 * Δ}, C.edgeSource_EFE.isOpen.inter

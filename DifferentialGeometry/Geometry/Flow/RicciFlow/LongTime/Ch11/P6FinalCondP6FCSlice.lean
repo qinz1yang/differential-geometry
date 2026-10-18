@@ -120,29 +120,27 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, ?_⟩
   intro K σ y R hR hR1 hslice A Dd hA hDd
   have hA' : (1 : ℝ) ≤ max A 1 := le_max_right _ _
-  have hA'' : (1 : ℝ) ≤ max A 1 + 1 := by linarith
-  have hD' : (0 : ℝ) < Dd + 1 := by linarith
+  have hA'' : (1 : ℝ) ≤ max A 1 + 1 := by linarith only [hA']
+  have hD' : (0 : ℝ) < Dd + 1 := by linarith only [hDd]
+  have hsplit : ∀ a r : ℝ, 0 < r → a / 2 / r = a / r + -a / (2 * r) := by
+    intro a r hr
+    field_simp
+    ring
   obtain ⟨QB₁, Dcap₁, D₂₁, hQB₁, hD₂₁, hsl₁⟩ := hslice (max A 1) Dd hA' hDd
   obtain ⟨QB₂, Dcap₂, D₂₂, hQB₂, hD₂₂, hsl₂⟩ := hslice (max A 1 + 1) (Dd + 1) hA'' hD'
   refine ⟨max (max A 1 * (QB₁ + 2 * Cup + 1)) ((max A 1 + 1) * (QB₂ + 2 * Cup + 1) + 1),
     fun φ hφ σ' hσ' Dw hDw T Kc hT hKc htr => ?_⟩
   filter_upwards [hsl₁ φ hφ σ' σ' le_rfl hσ' Dw hDw T Kc hT hKc htr,
-    hsl₂ φ hφ σ' (σ' / 2) (by linarith) (by linarith) Dw hDw T Kc hT hKc htr,
+    hsl₂ φ hφ σ' (σ' / 2) (by linarith only [hσ']) (by linarith only [hσ']) Dw hDw T Kc hT hKc htr,
     Filter.Eventually.filter_mono hφ.tendsto_atTop hR1] with n hn₁ hn₂ hRn1
   intro x₁ hx₁ x₂ _ v hvt hv tr₁ tr₂ hA1 hD
-  have hA1' : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
-      (tr₁.point ((K n).toHistory.activeStage v) le_rfl ((K n).toHistory.activeStage_mono hvt)) ≤
-        max A 1 * R n :=
-    hA1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
-  have hsA : 0 ≤ 2 * Dd * Real.sqrt (max A 1) := by positivity
-  have hsL : 0 ≤ 2 * Dd * Lc * Real.sqrt (2 * max A 1) := by positivity
-  have hsA' : 0 ≤ 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) := by positivity
-  have hsL' : 0 ≤ 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) := by positivity
+  have hA1' := hA1.trans (mul_le_mul_of_nonneg_right (le_max_left A 1) (hR n).le)
   rcases lt_or_eq_of_le (ObservedHistory.activeStage_time_le (K n).toHistory v) with hopen | hevent
   · -- 开 slab：直接用 `hsliceR`（区间 `[σ', σ']`）+ rebase 二分
     obtain ⟨CWP, hB3e, hP1⟩ := hn₁ x₁ hx₁ v hvt hv.ge hv.le hopen tr₁ hA1'
-    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
-      (by linarith) (by linarith) hD₂₁ hB3e hP1 hP3 _ hA1' hD
+    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L (AB := 2 * Dd * Real.sqrt (max A 1) + 1)
+      (r := 2 * Dd * Lc * Real.sqrt (2 * (max A 1)) + 1) _ CWP _ (hR n) hA' hDd hQB₁ hCup hLc
+      (by linarith only [hA']) (by linarith only [hA']) hD₂₁ hB3e hP1 hP3 _ hA1' hD
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hR n).le)
   · -- event 时刻：`v = time (activeStage v)`，在 incoming slab 上右移
     by_cases hlF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
@@ -155,16 +153,16 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
       have hvσlt : (v : ℝ) < σ n := by
         have : σ' / R n < 0 := div_neg_of_neg_of_pos hσ' hRn0
         have hv' : (v : ℝ) = σ n + σ' / R n := hv
-        linarith
+        linarith only [this, hv']
       have hσh : (σ n : ℝ) ≤ (K n).toHistory.horizon := (σ n).2.2
       have hfn : (K n).time (Fin.last (K n).eventCount) < (K n).horizon := by
         change (K n).toHistory.time (Fin.last (K n).eventCount) < (K n).toHistory.horizon
         rw [hva]
-        linarith
+        linarith only [hvσlt, hσh]
       have hvIco : (v : ℝ) ∈ Ico ((K n).time (Fin.last (K n).eventCount)) (K n).horizon := by
         refine ⟨hva.le, ?_⟩
         change (v : ℝ) < (K n).toHistory.horizon
-        linarith
+        linarith only [hvσlt, hσh]
       let zS : ((K n).stage (Fin.last (K n).eventCount)).Carrier :=
         cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hlF)
           (tr₁.point ((K n).toHistory.activeStage v) le_rfl ((K n).toHistory.activeStage_mono hvt))
@@ -175,14 +173,9 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
           (tr₂.point ((K n).toHistory.activeStage v) le_rfl ((K n).toHistory.activeStage_mono hvt))
       have hxS : HEq (tr₂.point ((K n).toHistory.activeStage v) le_rfl
           ((K n).toHistory.activeStage_mono hvt)) xS := (cast_heq _ _).symm
-      have hzA : (((K n).finalSlab hfn).restrictIncoming le_rfl hfn le_rfl).flow.scalar v zS ≤ max A
-        1 * R n :=
-        ((K n).scalar_stage_eq_last_P6HF hfn hlF v _ zS hzS).symm.trans_le hA1'
-      have hzx : riemannianEDistOf ((((K n).finalSlab hfn).restrictIncoming le_rfl hfn
-        le_rfl).flow.base.metric v) zS xS <
-          ENNReal.ofReal (Dd / Real.sqrt (R n)) :=
-        ((K n).edist_stage_eq_last_P6HF hfn hlF v _ _ zS xS hzS hxS).symm.trans_lt hD
-      have he : 0 < -σ' / (2 * R n) := div_pos (by linarith) (by positivity)
+      have hzA := ((K n).scalar_stage_eq_last_P6HF hfn hlF v _ zS hzS).symm.trans_le hA1'
+      have hzx := ((K n).edist_stage_eq_last_P6HF hfn hlF v _ _ zS xS hzS hxS).symm.trans_lt hD
+      have he : 0 < -σ' / (2 * R n) := div_pos (by linarith only [hσ']) (by positivity)
       have key := scalar_le_of_right_shift_P6L2 (((K n).finalSlab hfn).restrictIncoming le_rfl hfn
         le_rfl) (v := v) (Rn := R n)
         (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1)
@@ -193,14 +186,11 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
       intro τ hvτ hτe hτb hzτ x hx
       have hvσ : (v : ℝ) = σ n + σ' / R n := hv
       have hτσ2 : τ ≤ σ n + σ' / 2 / R n := by
-        have : σ' / 2 / R n = σ' / R n + -σ' / (2 * R n) := by
-          field_simp
-          ring
-        rw [this]
-        linarith
+        rw [hsplit σ' (R n) hRn0]
+        linarith only [hvσ, hvτ, hτe]
       have hτσ : τ ≤ σ n := by
-        have : σ' / 2 / R n < 0 := div_neg_of_neg_of_pos (by linarith) hRn0
-        linarith
+        have hneg : σ' / 2 / R n < 0 := div_neg_of_neg_of_pos (by linarith only [hσ']) hRn0
+        linarith only [hτσ2, hneg]
       let τI : Icc (0 : ℝ) (K n).toHistory.horizon :=
         ⟨τ, (v.2.1).trans hvτ.le, hτσ.trans (σ n).2.2⟩
       have hτact : (K n).toHistory.activeStage τI = Fin.last (K n).eventCount :=
@@ -215,26 +205,22 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
       let xm : ((K n).toHistory.stage ((K n).toHistory.activeStage τI)).Carrier :=
         cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hτact.symm) x
       have hxm : HEq xm x := cast_heq _ _
-      have hzτm : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τI) τI)
-          (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl
-            ((K n).toHistory.activeStage_mono hτIσ)) ≤ (max A 1 + 1) * R n :=
-        ((K n).scalar_stage_eq_last_P6HF hfn hτact τ _ zS hz').trans_le hzτ
-      have hxτm : riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τI)
-        τI)
-          (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl
-            ((K n).toHistory.activeStage_mono hτIσ)) xm <
-          ENNReal.ofReal ((Dd + 1) / Real.sqrt (R n)) :=
+      have hzτm := ((K n).scalar_stage_eq_last_P6HF hfn hτact τ _ zS hz').trans_le hzτ
+      have hxτm :=
         ((K n).edist_stage_eq_last_P6HF hfn hτact τ _ _ zS x hz' hxm).trans_lt hx
       have hopenτ : (K n).toHistory.time ((K n).toHistory.activeStage τI) < τI := by
         rw [hτact, hva]
         exact hvτ
-      obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ (show σ n + σ' / R n ≤ τ by linarith) hτσ2
+      obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ
+        (show σ n + σ' / R n ≤ τ by linarith only [hvσ, hvτ]) hτσ2
         hopenτ tr₁' hzτm
-      have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
-        (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
+      have h := scalar_le_of_rebase_capWindow_dichotomy_P6L
+        (AB := 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) + 1)
+        (r := 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) + 1)
+        _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
+        (by linarith only [hA'']) (by linarith only [hA'']) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
       exact ((K n).scalar_stage_eq_last_P6HF hfn hτact τ xm x hxm).symm.trans_le h
-    have hne : (K n).toHistory.activeStage v ≠ Fin.last (K n).toHistory.eventCount := hlF
-    obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hne
+    obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hlF
     have hva : (K n).toHistory.time i.castSucc = v := by rw [hi]; exact hevent
     have hvb : (v : ℝ) < (K n).toHistory.time i.succ := by
       have hlt : ((K n).toHistory.activeStage v : ℕ) < (K n).toHistory.eventCount := by
@@ -260,13 +246,10 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
     have hxS : HEq (tr₂.point ((K n).toHistory.activeStage v) le_rfl ((K
       n).toHistory.activeStage_mono hvt)) xS :=
       (cast_heq _ _).symm
-    have hzA : ((K n).toHistory.event i).incoming.flow.scalar v zS ≤ max A 1 * R n :=
-      (scalar_stage_eq_P6L2 i hi.symm v _ zS hzS).symm.trans_le hA1'
-    have hzx : riemannianEDistOf (((K n).toHistory.event i).incoming.flow.base.metric v) zS xS <
-        ENNReal.ofReal (Dd / Real.sqrt (R n)) :=
-      (edist_stage_eq_P6L2 i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
+    have hzA := (scalar_stage_eq_P6L2 i hi.symm v _ zS hzS).symm.trans_le hA1'
+    have hzx := (edist_stage_eq_P6L2 i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
     have hRn0 := hR n
-    have he : 0 < -σ' / (2 * R n) := div_pos (by linarith) (by positivity)
+    have he : 0 < -σ' / (2 * R n) := div_pos (by linarith only [hσ']) (by positivity)
     have key := scalar_le_of_right_shift_P6L2 ((K n).toHistory.event i).incoming (v := v) (Rn := R
       n)
       (A := max A 1) (A' := max A 1 + 1) (Dd := Dd) (D' := Dd + 1)
@@ -278,14 +261,11 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
     intro τ hvτ hτe hτb hzτ x hx
     have hvσ : (v : ℝ) = σ n + σ' / R n := hv
     have hτσ2 : τ ≤ σ n + σ' / 2 / R n := by
-      have : σ' / 2 / R n = σ' / R n + -σ' / (2 * R n) := by
-        field_simp
-        ring
-      rw [this]
-      linarith
+      rw [hsplit σ' (R n) hRn0]
+      linarith only [hvσ, hvτ, hτe]
     have hτσ : τ ≤ σ n := by
-      have : σ' / 2 / R n < 0 := div_neg_of_neg_of_pos (by linarith) hRn0
-      linarith
+      have hneg : σ' / 2 / R n < 0 := div_neg_of_neg_of_pos (by linarith only [hσ']) hRn0
+      linarith only [hτσ2, hneg]
     let τI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨τ, (v.2.1).trans hvτ.le, hτσ.trans (σ n).2.2⟩
     have hτact : (K n).toHistory.activeStage τI = i.castSucc :=
@@ -303,23 +283,19 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC :
     let xm : ((K n).toHistory.stage ((K n).toHistory.activeStage τI)).Carrier :=
       cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hτact.symm) x
     have hxm : HEq xm x := cast_heq _ _
-    have hzτm : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τI) τI)
-        (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl ((K n).toHistory.activeStage_mono hτIσ))
-          ≤
-        (max A 1 + 1) * R n :=
-      (scalar_stage_eq_P6L2 i hτact τ _ zS hz').trans_le hzτ
-    have hxτm : riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τI) τI)
-        (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl ((K n).toHistory.activeStage_mono hτIσ))
-          xm <
-        ENNReal.ofReal ((Dd + 1) / Real.sqrt (R n)) :=
-      (edist_stage_eq_P6L2 i hτact τ _ _ zS x hz' hxm).trans_lt hx
+    have hzτm := (scalar_stage_eq_P6L2 i hτact τ _ zS hz').trans_le hzτ
+    have hxτm := (edist_stage_eq_P6L2 i hτact τ _ _ zS x hz' hxm).trans_lt hx
     have hopenτ : (K n).toHistory.time ((K n).toHistory.activeStage τI) < τI := by
       rw [hτact, hva]
       exact hvτ
-    obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ (show σ n + σ' / R n ≤ τ by linarith) hτσ2
+    obtain ⟨CWP, hB3e, hP1⟩ := hn₂ x₁ hx₁ τI hτIσ
+      (show σ n + σ' / R n ≤ τ by linarith only [hvσ, hvτ]) hτσ2
       hopenτ tr₁' hzτm
-    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
-      (by linarith) (by linarith) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
+    have h := scalar_le_of_rebase_capWindow_dichotomy_P6L
+      (AB := 2 * (Dd + 1) * Real.sqrt (max A 1 + 1) + 1)
+      (r := 2 * (Dd + 1) * Lc * Real.sqrt (2 * (max A 1 + 1)) + 1)
+      _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
+      (by linarith only [hA'']) (by linarith only [hA'']) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
     exact (scalar_stage_eq_P6L2 i hτact τ xm x hxm).symm.trans_le h
 
 /-- **条件形 late `hsliceRC`（final 孪生，`_P6FC`）**：HCLOSEF `hsliceR_lateHI_of_slice_data_final_P6HF`

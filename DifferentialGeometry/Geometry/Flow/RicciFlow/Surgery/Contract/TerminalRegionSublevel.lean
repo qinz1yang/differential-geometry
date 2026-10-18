@@ -41,8 +41,11 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
       (B := q + 1) y hyA
   have hA'pos : 0 < A' := lt_trans hA hAA'
   have hqA' : q < 4 * C2 * A' := by
-    have hC2pos : 0 < C2 := lt_of_lt_of_le zero_lt_one hC2
-    nlinarith
+    have h4C2 : (1 : ℝ) ≤ 4 * C2 := by linarith only [hC2]
+    have hA'le : A' ≤ 4 * C2 * A' := by
+      calc A' = 1 * A' := (one_mul A').symm
+        _ ≤ (4 * C2) * A' := mul_le_mul_of_nonneg_right h4C2 hA'pos.le
+    linarith only [hApos.1, hA'le]
   obtain ⟨ι, v, neck, level, b, C, S, label, hb, hinteriorconn,
     hyint, hyambient, hcomponent, hSregion, hscalar, hfrontier,
     hfrontierscalar, hSsphere, hnecks⟩ :=
@@ -54,14 +57,14 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
   have hdisj : Disjoint U (frontier C) := by
     apply disjoint_left.mpr
     intro x hxU hxfront
-    nlinarith [hUscalar x hxU, hfrontierscalar x hxfront]
+    linarith only [hUscalar x hxU, hfrontierscalar x hxfront, hA'pos]
   have hUint : U ⊆ interior C :=
     DifferentialGeometry.Topology.isPreconnected_subset_interior_of_meets_of_disjoint_frontier
       hUconn.isPreconnected ⟨y, hyU, hyC⟩ hdisj
-  have hC2sq : 1 ≤ C2 ^ 2 := by nlinarith
+  have hC2sq : 1 ≤ C2 ^ 2 := by nlinarith only [hC2]
   have hAB : A < 8 * C2 ^ 2 * A' := by
     apply hAA'.trans_le
-    exact le_mul_of_one_le_left hA'pos.le (by nlinarith)
+    exact le_mul_of_one_le_left hA'pos.le (by linarith only [hC2sq])
   classical
   let v' : S.Boundary → D.slab.terminalRegularOpen := fun j => v (label.symm j).val
   let neck' : ∀ j, SpatialNeck D.terminal.metric δ (v' j) :=
@@ -98,7 +101,13 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
       have ht := p.2.property
       have hp : level i.val + σ * (p.2 : ℝ) ∈ Icc (-101 : ℝ) 101 := by
         change -c.radius < (p.2 : ℝ) ∧ (p.2 : ℝ) < c.radius at ht
-        rcases hσ with rfl | rfl <;> constructor <;> nlinarith
+        rcases hσ with rfl | rfl
+        · constructor
+          · linarith only [hlower, ht.1, hcr, hr1]
+          · linarith only [hupper, ht.2, hcr, hr1]
+        · constructor
+          · linarith only [hlower, ht.2, hcr, hr1]
+          · linarith only [hupper, ht.1, hcr, hr1]
       refine ⟨hdomain p.1 _ hp, ?_⟩
       exact (hcollar p).1
     · intro p
@@ -107,8 +116,8 @@ theorem exists_smoothSphericalRegion_covering_scalar_sublevel_with_spatial_necks
   let F : TerminalNeckFrontier D S ε := {
     chart := fun j => (neck' j).cylindricalChart
     level := level'
-    level_mem := fun j => ⟨by linarith [(abs_le.mp (hlevel' j)).1],
-      by linarith [(abs_le.mp (hlevel' j)).2]⟩
+    level_mem := fun j => ⟨by linarith only [(abs_le.mp (hlevel' j)).1],
+      by linarith only [(abs_le.mp (hlevel' j)).2]⟩
     chart_domain := hdomain'
     boundary_eq := fun j z _ => (hsphere' j z).symm
     metric_close := ⟨δ, hδε, fun j =>
