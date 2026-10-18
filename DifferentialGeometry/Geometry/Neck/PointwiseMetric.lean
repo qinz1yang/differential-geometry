@@ -58,15 +58,13 @@ theorem metricDerivNorm_pointwiseMetric (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) 
     metricDerivNorm j H HInf
       ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L))
       (pointwiseCylinderMap e z₀ hfit hBL x) := by
-  have h := metricDerivNorm_pullback
-    (H.restrictOpenOfSubset (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL))
-    (HInf.restrictOpenOfSubset (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL))
-    (((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L)).restrictOpenOfSubset
-      (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL))
-    (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)) j x
-  rw [metricDerivNorm_flat] at h
-  rw [← pointwiseMetric_reference (e := e) (z₀ := z₀) hfit hBL]
-  exact h
+  dsimp only [pointwiseMetric, referenceMetric]
+  rw [metricDerivNorm_pullback_roundCylinderRestrict,
+    ← SmoothRiemannianMetric.restrictOpen_flat
+      (g := roundCylinderMetric (E := E3) (n := 2))
+      (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL),
+    metricDerivNorm_flat]
+  rfl
 
 theorem metricDerivENormSupOn_pointwiseMetric (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)

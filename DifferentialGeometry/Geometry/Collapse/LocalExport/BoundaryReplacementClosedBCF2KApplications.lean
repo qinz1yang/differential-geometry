@@ -162,7 +162,7 @@ theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   intro hi hxV hv
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := S.rho_pos i
   have hrx := S.rho_pos x
   rw [(S.edgeBlock_boundaryOriginalMap_BCF2K x i hi).2] at hv
@@ -171,15 +171,14 @@ theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
       rw [mul_sub, mul_one, hv, sub_self]
     rcases mul_eq_zero.mp h0 with h | h
     · exact absurd h hri.ne'
-    · linarith
+    · linarith only [h]
   set t := S.family.edgeB.smoothing x / S.rho x with htdef
   by_cases ht : 3 / 10 * Δ ≤ t
-  · have hne : S.family.edgeB.cutoff_BAUGA i x ≠ 0 := by rw [hζ]; norm_num
-    obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ0 hne
-    have hxB : x ∈ ball i (100 * Δ * S.rho i) := by
-      have h := (inv_mul_lt_iff₀ hri).mp hball
-      rw [mem_ball]
-      linarith
+  · have hxB : x ∈ ball i (100 * Δ * S.rho i) := by
+      by_contra hx
+      have h0 := S.family.edgeB.cutoff_eq_zero_of_notMem_ball_BAUGA hΔ0 hx
+      rw [hζ] at h0
+      exact one_ne_zero h0
     have hform := S.family.edgeB.cutoff_eq_formula_BAUGA hi hxB
     rw [hζ] at hform
     have hcp := intervalPlateauProfile_mem_Icc (-9) (-8) 8 9
@@ -187,15 +186,20 @@ theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
     have hhp := descendingIntervalProfile_mem_Icc 8 9 (S.family.edgeB.smoothing x / S.rho x / Δ)
     have hform' : 1 = intervalPlateauProfile (-9) (-8) 8 9 (S.family.edgeB.coord_BAUGA i x / Δ) *
         descendingIntervalProfile 8 9 (S.family.edgeB.smoothing x / S.rho x / Δ) := hform
+    have hp1 : intervalPlateauProfile (-9) (-8) 8 9
+        (S.family.edgeB.coord_BAUGA i x / Δ) = 1 := by
+      apply le_antisymm hcp.2
+      have hm := mul_le_mul_of_nonneg_left hhp.2 hcp.1
+      linarith only [hform', hm]
     have hhp1 : edgeHeightProfile (t / Δ) = 1 := by
       change descendingIntervalProfile 8 9 (S.family.edgeB.smoothing x / S.rho x / Δ) = 1
-      apply le_antisymm hhp.2
-      nlinarith [hcp.1, hcp.2, hhp.1, hhp.2]
+      rw [hp1, one_mul] at hform'
+      exact hform'.symm
     have h89 : 1 - cfsRamp lc87EdgeTransition 8 9 (t / Δ) = 1 := by
       rw [one_sub_cfsRamp_eq_edgeHeightProfile_BCF2K, hhp1]
     have h13 : cfsRamp lc87EdgeTransition (1 / 5) (3 / 10) (t / Δ) = 1 :=
       cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num)
-        (by rw [le_div_iff₀ hΔ0]; linarith)
+        (by rw [le_div_iff₀ hΔ0]; exact ht)
     have hsum : 1 ≤ S.family.edgeBSum_BAUGA x := by
       unfold LocalPacketsOnB.edgeBSum_BAUGA
       have hmem : i ∈ S.family.edgeB.finite_centres.toFinset := (Set.Finite.mem_toFinset _).mpr hi
@@ -206,7 +210,7 @@ theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
       have hi1 : S.family.edgeB.cutoff_BAUGA (⟨i, hmem⟩ : S.family.edgeB.finite_centres.toFinset).1
           x = 1 := hζ
       simp only at h
-      linarith
+      linarith only [h, hi1]
     have hramp : cfsRamp lc87EdgeTransition (1 / 2) 1 (S.family.edgeBSum_BAUGA x) = 1 :=
       cfsRamp_eq_one (fun y hy => lc87EdgeTransition_eq_one hy) (by norm_num) hsum
     have hz : S.family.edgeBMarker_BAUGA x = 1 := by
@@ -224,13 +228,14 @@ theorem heightEZ_original_BCF2K (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
     have hht : S.family.edgeBHeight_BAUGA x = t := rfl
     rw [hht] at hTt
     refine bcf02_height_EZ_BCF2K (ρx := S.rho x) (s := S.rho x) (A := S.rho x * 1 * t)
-      (κ := 1) (c₃ := 1 / 1000) (β := 1 / 1000) hΔ hrx hrx (by nlinarith) ?_ (by linarith)
+      (κ := 1) (c₃ := 1 / 1000) (β := 1 / 1000) hΔ hrx hrx (by linarith only [hrx]) ?_
+        (by linarith only [ht, hΔ0])
       (by norm_num) (by norm_num) (by norm_num) hTt
     have h0 : S.rho x * 1 * t - S.rho x * t * 1 = 0 := by ring
     rw [h0, abs_zero]
-    positivity
+    exact mul_pos (by norm_num : (0 : ℝ) < 1 / 1000) hrx
   · push Not at ht
-    linarith
+    linarith only [ht, hΔ0]
 
 /-- **The block functions and the height of `F_∂` are continuous** on `W°` (BAUG-A's
 `boundaryOriginalMap_smooth`, then the coordinate projections). -/

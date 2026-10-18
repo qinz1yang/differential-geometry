@@ -664,62 +664,68 @@ theorem closedFlowTube_high_subset_qPositiveRegion (hk : k.Good) : k.closedFlowT
   obtain ⟨hT, hfI, hζ⟩ := k.mem_closedFlowTube_iff.1 hx
   obtain ⟨y, hy, hyπ⟩ := hx.2
   have hyrm := k.morseNorm_lt_rm_of_mem_qTubeCoordinates hy
-  have hw : c.w x = y := by
-    unfold w
-    rw [← hyπ, c.d.χ.left_inv (c.d.hsrc y (hyrm.le.trans (c.D.hrm q c.hq).2))]
   have hxflow : c.D.flow (c.c₂ - f x) (c.d.χ y) = x := by rw [hyπ]; exact c.flow_π_eq
   have hy1 : morseNorm n y ^ 2 ≤ 2 * k.δ' ^ 2 + 2 * c.ε₂ := hy.1
-  have hε := c.hε
-  have hrm := c.hrmq
-  have hη := c.η_lt_ε
-  have hε₂ := c.ε₂_lt_ε
-  have h8 := hk.hδ'8
+  have hη : c.η < c.ε / 2 := by
+    have h := c.η_lt_right
+    have h2 : c.ε₂ - c.d.r₀ ^ 2 / 2 = c.ε / 2 - c.d.r₀ ^ 2 / 4 := by unfold ε₂; ring
+    have h3 : 0 ≤ c.d.r₀ ^ 2 := sq_nonneg _
+    linarith
   have hbound : 2 * k.δ' ^ 2 + 2 * c.ε₂ + c.η < 3 * c.ε := by
-    have := c.η_pos
-    have h1 : c.η < c.ε / 4 := by
-      have := c.η_lt_right
-      have h2 : c.ε₂ - c.d.r₀ ^ 2 / 2 = c.ε / 2 - c.d.r₀ ^ 2 / 4 := by unfold ε₂; ring
-      have h3 : c.η ≤ (c.ε₂ - c.d.r₀ ^ 2 / 2) / 2 := by
-        unfold η; exact div_le_div_of_nonneg_right (min_le_right _ _) (by norm_num)
-      have hr0 : 0 < c.d.r₀ ^ 2 := by have := c.d.hr₀; positivity
-      linarith
+    have h8 := hk.hδ'8
+    have hε₂ := c.ε₂_lt_ε
+    have hε := c.hε
+    linarith
+  have ht_le : 2 * (c.c₂ - f x) ≤ c.η / 2 := by
+    have h := hf'
+    unfold hi₁ at h
+    linarith
+  have ht_ge : -2 * (c.c₂ - f x) ≤ c.η := by
+    have h := hfI.2
     linarith
   have hxq : ∃ z : Fin n → ℝ, morseNorm n z ^ 2 < 3 * c.ε ∧ c.d.χ z = x := by
-    have hfhi : c.hi₁ ≤ f x := hf'
-    have hflev := hfI.2
     rcases le_or_gt 0 (c.c₂ - f x) with ht | ht
     · have hmem := c.flow_mem_qBall_of_nonneg hyrm ht (t := c.c₂ - f x)
-        (by unfold hi₁ at hfhi; nlinarith) (c.c₂ - f x) (right_mem_Icc.2 ht)
+        (by linarith [c.hrmq, c.hε, c.η_pos]) (c.c₂ - f x) (right_mem_Icc.2 ht)
       rw [hxflow] at hmem
       obtain ⟨z, hz, hzx⟩ := hmem
       refine ⟨z, ?_, hzx⟩
       have hz' : morseNorm n z ^ 2 ≤ morseNorm n y ^ 2 + 2 * (c.c₂ - f x) := hz
-      unfold hi₁ at hfhi; nlinarith
+      linarith [c.η_pos]
     · have hmem := c.flow_mem_qBall_of_nonpos hyrm ht.le (t := c.c₂ - f x)
-        (by nlinarith) (c.c₂ - f x) (left_mem_Icc.2 ht.le)
+        (by linarith [c.hrmq, c.hε, c.η_pos]) (c.c₂ - f x) (left_mem_Icc.2 ht.le)
       rw [hxflow] at hmem
       obtain ⟨z, hz, hzx⟩ := hmem
       refine ⟨z, ?_, hzx⟩
       have hz' : morseNorm n z ^ 2 ≤ morseNorm n y ^ 2 - 2 * (c.c₂ - f x) := hz
-      nlinarith
-  obtain ⟨z, hz, rfl⟩ := hxq
+      linarith
+  obtain ⟨z, hz, hzx⟩ := hxq
   have hzR := c.morseNorm_le_R_of_sq_lt hz
-  have hσu := c.σ_uq_pos_of_mem_orientedChartTube hz hT
-  have hQ := (c.norm_ζ_le_iff_qNormProductSq_le k hz hT.1).1 hζ
-  refine ⟨z, ⟨hσu.le, (c.hi₁_le_iff hzR).1 hf', ?_, hQ⟩, rfl⟩
-  have hfz := c.f_chart_q hzR
-  have hu2 : 2 * c.ε₂ - c.η ≤ uq c.d.hk c.hkq z ^ 2 := by
-    have := hfI.2; unfold c₂ at this
-    nlinarith [sq_nonneg ‖posPart c.d.hk z‖]
-  have hQz := c.qNormProductSq_eq_uq z
-  have hpos := c.two_ε₂_sub_η_pos
-  have hν := k.νm_sq
-  have hνm := k.νm_le_ν
-  have hv2 : ‖posPart c.d.hk z‖ ^ 2 ≤ k.νm ^ 2 := by
-    rw [hν, le_div_iff₀ hpos]
-    nlinarith [sq_nonneg ‖posPart c.d.hk z‖]
-  have hv3 : ‖posPart c.d.hk z‖ ^ 2 ≤ k.ν ^ 2 := hv2.trans (pow_le_pow_left₀ k.νm_nonneg hνm 2)
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) k.ν_pos.le two_ne_zero).1 hv3
+  have hzT : c.d.χ z ∈ c.orientedChartTube := by rw [hzx]; exact hT
+  have hzζ : ‖c.ζ (c.d.χ z)‖ ≤ k.δ' := by rw [hzx]; exact hζ
+  have hzfI : f (c.d.χ z) ∈ Icc (c.c₁ - c.η / 2) (c.c₂ + c.η / 2) := by rw [hzx]; exact hfI
+  have hσu := c.σ_uq_pos_of_mem_orientedChartTube hz hzT
+  have hQ := (c.norm_ζ_le_iff_qNormProductSq_le k hz hzT.1).1 hzζ
+  refine ⟨z, ⟨hσu.le, ?_, ?_, hQ⟩, hzx⟩
+  · exact (c.hi₁_le_iff hzR).1 (by rw [hzx]; exact hf')
+  · have hfz := c.f_chart_q hzR
+    have hle : f (c.d.χ z) ≤ c.c₂ + c.η / 2 := hzfI.2
+    have hu2 : 2 * c.ε₂ - c.η ≤ uq c.d.hk c.hkq z ^ 2 := by
+      unfold c₂ at hle
+      rw [hfz] at hle
+      have hp : 0 ≤ ‖posPart c.d.hk z‖ ^ 2 := sq_nonneg _
+      linarith [c.η_pos]
+    have hv2 : ‖posPart c.d.hk z‖ ^ 2 ≤ k.νm ^ 2 := by
+      rw [k.νm_sq, le_div_iff₀ c.two_ε₂_sub_η_pos]
+      have hmul : ‖posPart c.d.hk z‖ ^ 2 * (2 * c.ε₂ - c.η) ≤
+          ‖posPart c.d.hk z‖ ^ 2 * uq c.d.hk c.hkq z ^ 2 :=
+        mul_le_mul_of_nonneg_left hu2 (sq_nonneg _)
+      have heq : ‖posPart c.d.hk z‖ ^ 2 * uq c.d.hk c.hkq z ^ 2 = c.qNormProductSq z := by
+        rw [c.qNormProductSq_eq_uq, mul_comm]
+      linarith [hQ]
+    have hv3 : ‖posPart c.d.hk z‖ ^ 2 ≤ k.ν ^ 2 :=
+      hv2.trans (pow_le_pow_left₀ k.νm_nonneg k.νm_le_ν 2)
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) k.ν_pos.le two_ne_zero).1 hv3
 
 theorem mem_perturbationSupportRegion_cases (hk : k.Good) {x : M} (hx : x ∈ k.perturbationSupportRegion) :
     x ∈ c.pClosedBall ∨ x ∈ k.middleTube ∨ x ∈ k.qRegion := by

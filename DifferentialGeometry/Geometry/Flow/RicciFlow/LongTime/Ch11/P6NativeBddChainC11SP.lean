@@ -973,26 +973,23 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
       ((le_max_left _ _).trans hL)
     have hratio : Kcan / H0 ≤ L - 1 := by linarith only [h]
     have hh := (div_le_iff₀ hHpos).mp hratio
-    nlinarith only [hh]
+    simpa only [mul_comm] using hh
   have hGoodCoef : 10000 * KG ≤ H0 * (C * L) := by
     have h := (le_max_right (max 3 (1 + Kcan / H0)) _).trans hL
     have hratio : 10000 * KG / H0 ≤ C * L := by linarith only [h, hmL]
     have hh := (div_le_iff₀ hHpos).mp hratio
-    nlinarith only [hh]
+    simpa only [mul_comm] using hh
   obtain ⟨TS, _hTS, hpointN⟩ := hpointM (C * L) hm
   refine ⟨max (max Tcan (2 * TG)) TS,
     hTcan.trans_le ((le_max_left _ _).trans (le_max_left _ _)), ?_⟩
   intro n H t p r Q ell β ht htime hsmall hvol hguard aSeed haT hclock seedTrace
     y dCenter hdCenter hfit hcenter Rn hlower hupper U
-  let g : (H.stageAt t).Metric := H.stageMetric (H.activeStage t) t
-  let rb : (H.stageAt t).Carrier → ℝ → Set (H.stageAt t).Carrier := riemannianBallOf g
-  let re : (H.stageAt t).Carrier → (H.stageAt t).Carrier → ℝ≥0∞ := riemannianEDistOf g
   have hr : 0 < r := hsmall.1
   have hQ : 0 < Q := mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos hr))
   have hM : 0 < (C * L) * Q := mul_pos (by linarith only [hm]) hQ
   have hradH : 0 < 1 / Real.sqrt H0 := one_div_pos.mpr (Real.sqrt_pos.mpr hHpos)
   have hcenterA : dCenter < Afac := by linarith only [hfit, hbuffer, hradH, hΔ, hγ]
-  have hyA : y ∈ rb p (Afac * r) := by
+  have hyA : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (Afac * r) := by
     apply hcenter.trans_lt
     apply (ENNReal.ofReal_lt_ofReal_iff (mul_pos (zero_lt_one.trans hA) hr)).mpr
     exact mul_lt_mul_of_pos_right hcenterA hr
@@ -1000,18 +997,18 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     have hmul := mul_le_mul_of_nonneg_right hthreshold (inv_nonneg.mpr (sq_nonneg r))
     have hle : Kcan * (r ^ 2)⁻¹ ≤ Q * (L - 1) := by
       dsimp only [Q]
-      nlinarith only [hmul]
+      simpa only [mul_assoc, mul_left_comm, mul_comm] using hmul
     exact hle.trans hlower.le
   obtain ⟨W, _hchart⟩ := (hcanonical n t p r
     ((le_max_left _ _).trans ((le_max_left _ _).trans ht))
     htime hsmall hvol y hyA hR).1
   have hyU : y ∈ U := by
-    change riemannianEDistOf g y y < _
+    change riemannianEDistOf (H.stageMetric (H.activeStage t) t) y y < _
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos))
   have hscalar := (secondary_unit_ball_scalar_CXSP W hC hC2 hL3 hQ hupper).2
   have hdist := secondary_unit_ball_distance_CXSP
-    g hHpos hr hL3 hlower hdCenter hfit hcenter
+    (H.stageMetric (H.activeStage t) t) hHpos hr hL3 hlower hdCenter hfit hcenter
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard
       aSeed haT hclock seedTrace x (hscalar x hx) (hdist x hx)
@@ -1025,7 +1022,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     β / Q ≤ (H0 / 4) / Q := div_le_div_of_nonneg_right hβH' hQ.le
     _ = r ^ 2 / 4 := by dsimp only [Q]; field_simp [hHpos.ne', hr.ne']
   let a : Icc (0 : ℝ) H.horizon := ⟨(t : ℝ) - β / Q,
-    ⟨by nlinarith only [htime, htauR, sq_nonneg r], (sub_le_self _ htau.le).trans t.2.2⟩⟩
+    ⟨by linarith only [htime, htauR, sq_nonneg r], (sub_le_self _ htau.le).trans t.2.2⟩⟩
   have hclocks (a' : Icc (0 : ℝ) H.horizon)
       (ha' : (a' : ℝ) = (t : ℝ) - (βold / (C * L + 1)) / Q) : a' ≤ a := by
     change (a' : ℝ) ≤ (t : ℝ) - β / Q
@@ -1035,7 +1032,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   have hat : a ≤ t := sub_le_self _ htau.le
   have hhalf : (t : ℝ) - r ^ 2 / 2 ≤ (a : ℝ) := by
     change (t : ℝ) - r ^ 2 / 2 ≤ (t : ℝ) - β / Q
-    nlinarith only [htauR, sq_nonneg r]
+    linarith only [htauR, sq_nonneg r]
   have haClock : (a : ℝ) = (t : ℝ) - β / Q := rfl
   have hdepth : Q * ((t : ℝ) - a) = β := by
     change Q * ((t : ℝ) - ((t : ℝ) - β / Q)) = β
@@ -1043,7 +1040,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   have hQa : 1 ≤ Q * (a : ℝ) := by
     have hra : r ^ 2 ≤ (a : ℝ) := by
       rw [haClock]
-      nlinarith only [htime, htauR, sq_nonneg r]
+      linarith only [htime, htauR, sq_nonneg r]
     have hmul := mul_le_mul_of_nonneg_left hra hQ.le
     have hQr : Q * r ^ 2 = H0 := by dsimp only [Q]; field_simp [hr.ne']
     rw [hQr] at hmul
@@ -1067,7 +1064,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   have hGoodThreshold : (10000 * KG) * (r ^ 2)⁻¹ ≤ (C * L) * Q := by
     have hmul := mul_le_mul_of_nonneg_right hGoodCoef (inv_nonneg.mpr (sq_nonneg r))
     dsimp only [Q]
-    nlinarith only [hmul]
+    simpa only [mul_assoc, mul_left_comm, mul_comm] using hmul
   refine ⟨a, haa, hat, haClock, hdepth, hhalf, hQa,
     hstart.trans_lt (sub_lt_sub_left hθdepth t), ?_⟩
   intro x hx
@@ -1079,8 +1076,10 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
       AA.pairEDist_CXSP (hat := hat) B v hav hvt < ENNReal.ofReal ((d0 + Δ) * r) ∧
       AA.pairEDist_CXSP (hat := hat) B v hav hvt ≤
         AA.pairEDist_CXSP (hat := hat) B t hat le_rfl +
-          ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) :=
-    hBold v (haxa.trans hav) hvt
+          ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) := by
+    dsimp only [AA, B]
+    simpa only [BackwardPointTrace.restrictFirst, BackwardPointTrace.pairEDist_CXSP]
+      using hBold v (haxa.trans hav) hvt
   have hcontrol := B.scalar_le_two_mul_of_time_local_derivative_control hat hM
     (fun v hav hvt hage htop hRv => by
       have hfoot : B.point (H.activeStage v) (H.activeStage_mono hav)
