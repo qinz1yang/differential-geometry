@@ -267,7 +267,6 @@ theorem hDrvJ_of_drvRes2_DT_Cg_DHT {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -276,6 +275,7 @@ theorem hDrvJ_of_drvRes2_DT_Cg_DHT {Cg : ℝ} (hCg : 4 ≤ Cg)
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  clear hres hQR hlt
   -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
   obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
@@ -354,6 +354,7 @@ theorem hDrvJ_of_drvRes2_DT_Cg_DHT {Cg : ℝ} (hCg : 4 ≤ Cg)
     fun n => (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)
+  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
   have hPK := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
   have hP1 := hPK T₁ ha₀K
     (fun n => le_trans (hT₁a n) (le_add_of_nonneg_left (ha₀K n).le)) hHIK
@@ -420,18 +421,16 @@ theorem hDrvJ_of_drvRes2_DT_Cg_DHT {Cg : ℝ} (hCg : 4 ≤ Cg)
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
     qK T₁ recK' hsep' hT₁ev hcanK' hacc hrad hord (add_pos hA0 (by norm_num) : (0 : ℝ) < A + 3)
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
-    hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
+    hsupK hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2)
     hwin hwin' hdσ'
   -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC
   obtain ⟨Qa, hQa2, hQaev⟩ := hanc (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
-    have h4 : (0 : ℝ) ≤ 4 * (Cst : ℝ) * Qa :=
-      mul_nonneg (mul_nonneg (by norm_num) hCst0)
-        (le_trans (by norm_num : (0 : ℝ) ≤ 2) hQa2)
-    exact lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_left h4)
-  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := div_pos one_pos hden
+    have hQa0 : (0 : ℝ) ≤ Qa := (by norm_num : (0 : ℝ) ≤ 2).trans hQa2
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (mul_nonneg (by norm_num) hCst0) hQa0) one_pos
+  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := one_div_pos.mpr hden
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
     exact le_add_of_nonneg_right zero_le_one
@@ -444,16 +443,16 @@ theorem hDrvJ_of_drvRes2_DT_Cg_DHT {Cg : ℝ} (hCg : 4 ≤ Cg)
     (by rw [Filter.map_id]; exact hTR1)
   rw [Filter.map_id] at hkap1
   have hr₀pos : 0 < min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) :=
-    lt_min (lt_min one_pos hT0pos) (by positivity)
+    lt_min (lt_min one_pos hT0pos) (one_div_pos.mpr (add_pos_of_nonneg_of_pos hK1 one_pos))
   have hr₀1 : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤ 1 :=
     (min_le_left _ _).trans (min_le_left _ _)
   have hr₀T : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤
       1 / (4 * (Cst : ℝ) * Qa + 1) := (min_le_left _ _).trans (min_le_right _ _)
   have hr₀K : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) * (K1 + 1) ≤ 1 := by
     have h := min_le_right (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1))
-    have hK1' : 0 < K1 + 1 := by linarith only [hK1]
+    have hK1' : 0 < K1 + 1 := add_pos_of_nonneg_of_pos hK1 one_pos
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
-      _ = 1 := by rw [one_div, inv_mul_cancel₀ hK1'.ne']
+      _ = 1 := one_div_mul_cancel hK1'.ne'
   have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (σ n) (y n)
     (hRpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)
@@ -467,24 +466,23 @@ theorem hDrvJ_of_drvRes2_DT_Cg_DHT {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hκR := ObservedHistory.hκR_K_DH Kh hκ.le
     (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 7) : A + 3 ≤ A + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) hsupK Tn aSeed haT pT
-    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa using (hprep0 k).2.1) hsm
+    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) hsm
     hvolW hclock (fun _ => le_rfl) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
   have hκRF := ObservedHistory.hκRF_K_DH Kh hκ.le
     (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 7) : A + 3 ≤ A + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) hsupK Tn aSeed haT pT
-    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa using (hprep0 k).2.1) hsm
+    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) hsm
     hvolW hclock (fun _ => le_rfl) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
   refine ⟨qK, T₁, recK', hsep', hT₁ev, hcanK', hacc, hrad, hord, ?_⟩
   -- 前缀直接付的 driver 输入
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hRr2 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-    simpa using hRlim
+    simpa only [one_pow, mul_one] using hRlim
   have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (fun _ : ℕ => (1 : ℝ)) n ^ 2 / 2 ≤ (σ n : ℝ) :=
     (hwin' 1 one_pos).mono fun n hn => by
-      have := div_pos one_pos (hRpos n)
       change (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ)
-      linarith only [hn, this]
+      exact hn.trans (sub_le_self _ (div_pos one_pos (hRpos n)).le)
   have htime : ∀ᶠ n in atTop, 2 * (fun _ : ℕ => (1 : ℝ)) n ^ 2 < (Tn n : ℝ) :=
     Filter.Eventually.of_forall fun n => (hprep0 n).2.1
   have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
