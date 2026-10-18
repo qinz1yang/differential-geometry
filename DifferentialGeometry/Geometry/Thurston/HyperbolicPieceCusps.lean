@@ -413,7 +413,9 @@ theorem cuspPiece_cover {F : Set E3} (hF : (⋃ k, φ k '' collarOpenHalf)ᶜ �
   · left
     obtain ⟨f, hf, hfy⟩ := hF h
     obtain ⟨g, hg⟩ := exists_smul_eq_of_map_eq hp hfy.symm
-    exact ⟨g, hg ▸ Set.smul_mem_smul_set hf⟩
+    refine ⟨g, ?_⟩
+    have hmem : y ∈ coveringDeckGroupHomeomorph g '' F := ⟨f, hf, hg⟩
+    exact hmem
 
 include hp hφ in
 theorem exists_compact_cuspPiece (k : κ) (hclosed : IsClosed (φ k '' collarHalf)) {J : Set N}
