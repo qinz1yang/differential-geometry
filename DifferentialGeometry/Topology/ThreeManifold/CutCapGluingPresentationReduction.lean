@@ -80,9 +80,24 @@ private theorem tangentChartEquiv_sumInl_apply_aux (p x : M)
     tangentChartEquiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (M ⊕ M') (Sum.inl p) (Sum.inl x) hx'
         (show TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (Sum.inl x) from v) =
       tangentChartEquiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M p x hx v := by
-  rw [tangentChartEquiv, tangentChartEquiv, Trivialization.linearEquivAt_apply,
-    Trivialization.linearEquivAt_apply, TangentBundle.trivializationAt_apply,
-    TangentBundle.trivializationAt_apply, extend_sumInl_aux, extend_sumInl_aux_apply]
+  change
+    fderivWithin ℝ
+      (((chartAt (EuclideanSpace ℝ (Fin n)) (Sum.inl p)).extend
+          𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∘
+        ((chartAt (EuclideanSpace ℝ (Fin n)) (Sum.inl x)).extend
+          𝓘(ℝ, EuclideanSpace ℝ (Fin n))).symm)
+      (range 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
+      (((chartAt (EuclideanSpace ℝ (Fin n)) (Sum.inl x)).extend
+        𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (Sum.inl x)) v =
+    fderivWithin ℝ
+      (((chartAt (EuclideanSpace ℝ (Fin n)) p).extend
+          𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∘
+        ((chartAt (EuclideanSpace ℝ (Fin n)) x).extend
+          𝓘(ℝ, EuclideanSpace ℝ (Fin n))).symm)
+      (range 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
+      (((chartAt (EuclideanSpace ℝ (Fin n)) x).extend
+        𝓘(ℝ, EuclideanSpace ℝ (Fin n))) x) v
+  rw [extend_sumInl_aux, extend_sumInl_aux_apply]
 
 private theorem tangentChartEquiv_sumInr_apply_aux (p x : M')
     (hx : x ∈ (trivializationAt (EuclideanSpace ℝ (Fin n))

@@ -431,16 +431,17 @@ theorem cancellationFlow_mem_qNegativeRegion_until (hk : k.Good) {x : M} (hx : x
 
 theorem exists_exit_qNegativeRegion (hk : k.Good) : ∀ x ∈ k.qNegativeRegion, ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∉ k.qNegativeRegion := by
   have hm0 := c.m'_pos
-  refine k.exists_exit_of_lyapunov_pair (k.isCompact_qNegativeRegion hk)
-    (L₁ := fun y => c.σ * uq c.d.hk c.hkq (c.d.χ.symm y))
-    (L₂ := fun y => -‖posPart c.d.hk (c.d.χ.symm y)‖ ^ 2)
+  let L₁ : M → ℝ := fun y => c.σ * uq c.d.hk c.hkq (c.d.χ.symm y)
+  let L₂ : M → ℝ := fun y => -‖posPart c.d.hk (c.d.χ.symm y)‖ ^ 2
+  let Z : Set M := {y | c.σ * uq c.d.hk c.hkq (c.d.χ.symm y) = 0 ∧
+    βq c.d.hk c.hkq k.δ k.τ c.σ (c.d.χ.symm y) * ψq c.d.hk c.hkq c.uA c.uB (c.d.χ.symm y) = 0}
+  refine k.exists_exit_of_lyapunov_pair (C := k.qNegativeRegion) (k.isCompact_qNegativeRegion hk)
+    (L₁ := L₁) (L₂ := L₂)
     ((continuous_const.mul (continuous_uq c.d.hk c.hkq)).comp_continuousOn
       (c.continuousOn_symm_qBall'.mono ((k.qNegativeRegion_subset_qRegion).trans (k.qRegion_subset_qBall' hk))))
     ((c.d.continuous_posPart.norm.pow 2).neg.comp_continuousOn
       (c.continuousOn_symm_qBall'.mono ((k.qNegativeRegion_subset_qRegion).trans (k.qRegion_subset_qBall' hk))))
-    (Z := {y | c.σ * uq c.d.hk c.hkq (c.d.χ.symm y) = 0 ∧
-      βq c.d.hk c.hkq k.δ k.τ c.σ (c.d.χ.symm y) * ψq c.d.hk c.hkq c.uA c.uB (c.d.χ.symm y) = 0})
-    ?_ ?_
+    (Z := Z) ?_ ?_
   · intro x hx
     have hxq : k.cancellationFlow 0 x ∈ c.qBall' := by
       rw [k.cancellationFlow_zero]; exact k.qRegion_subset_qBall' hk (k.qNegativeRegion_subset_qRegion hx)
@@ -491,20 +492,17 @@ theorem exists_exit_qNegativeRegion (hk : k.Good) : ∀ x ∈ k.qNegativeRegion,
       · exact h
     have hψ : ψq c.d.hk c.hkq c.uA c.uB y = 1 :=
       ψq_eq_one c.d.hk c.hkq c.uA_pos.le c.uA_lt_uB (by rw [hu0]; nlinarith [sq_nonneg c.uA])
-    have hβ : βq c.d.hk c.hkq k.δ k.τ c.σ y = 0 := by
-      rw [hψ, mul_one] at hβψ; exact hβψ
-    have hv : 2 * k.δ ^ 2 ≤ ‖posPart c.d.hk y‖ ^ 2 := by
-      unfold βq at hβ
-      rw [hu0] at hβ
-      have hS1 : decreasingTransition ((-(c.σ * 0) - k.δ / 2) / (k.δ / 2)) = 1 :=
-        decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith [k.hδ]) (by linarith [k.hδ]))
-      rw [hS1, mul_one, decreasingTransition_eq_zero_iff, le_div_iff₀ (by have := k.hδ; positivity)] at hβ
-      nlinarith [sq_nonneg k.τ]
+    have hv0 : 0 < ‖posPart c.d.hk y‖ ^ 2 := by
+      by_contra h
+      have h2 : ‖posPart c.d.hk y‖ ^ 2 = 0 := le_antisymm (not_lt.1 h) (by positivity)
+      have hpos : posPart c.d.hk y = 0 := norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h2)
+      have hβ1 : βq c.d.hk c.hkq k.δ k.τ c.σ y = 1 :=
+        βq_axis c.d.hk c.hkq k.hδ hpos (by rw [hu0]; linarith only [k.hδ])
+      rw [hβ1, hψ, mul_one] at hβψ
+      exact one_ne_zero hβψ
     refine ⟨_, ?_, hd⟩
     have hA := k.qDampingCoefficient_pos hsq
-    have hδ := k.hδ
-    have hv0 : 0 < ‖posPart c.d.hk y‖ ^ 2 := by nlinarith
-    nlinarith [mul_pos hA hv0]
+    nlinarith only [hA, hv0]
 
 theorem exists_reach_face_of_mem_qNegativeRegion (hk : k.Good) {x : M} (hx : x ∈ k.qNegativeRegion) :
     ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∈ k.qNegativeRegion ∧

@@ -183,6 +183,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hcls : ∀ p (hp : p ∈ crit) w, w ∈ D.closedSmallBall p hp →
       f w ∈ Icc (τ - ε) (τ + ε) → f p = τ := by
     intro p hp w hw hfw
+    clear hcrit hfc hunit huniq hc₁m hc₂m hτlm hτum htrU htrL
     obtain ⟨y, hy, rfl⟩ := hw
     have hy' : morseNorm n y ≤ (D.chart p hp).r₀ := hy
     have hyR : morseNorm n y ≤ (D.chart p hp).R := hy'.trans (D.r₀_lt_R p hp).le
@@ -193,9 +194,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have hr₀ := (D.chart p hp).hr₀
       have hm : morseNorm n (l • y) < (D.chart p hp).r₀ := by
         rw [ModelField.morseNorm_smul, abs_of_nonneg hl0]
-        first
-          | nlinarith only [hl1, hy', ModelField.morseNorm_nonneg y]
-          | nlinarith [ModelField.morseNorm_nonneg y]
+        nlinarith only [hl0, hl1, hr₀, hy', ModelField.morseNorm_nonneg y]
       refine ⟨⟨l • y, hm, rfl⟩, ?_⟩
       rw [(D.chart p hp).hnorm _ (hm.le.trans (D.r₀_lt_R p hp).le), hnf,
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
@@ -225,24 +224,31 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         ((Real.sqrt_lt' one_pos).2 (by rw [one_pow]; exact hq1))
       rw [Real.sq_sqrt hq0, hq] at hfl
       have hfl' : f ((D.chart p hp).χ (Real.sqrt q • y)) = c₂ := by
-        rw [hfl]; field_simp; ring
+        rw [hfl]; field_simp [hden.ne']; ring
       exact hU _ (by rw [hfl']; exact Or.inr ⟨by linarith, le_rfl⟩) p hp hmem
+  have hreg_not_mem : ∀ {c : ℝ} {z : M}, f z ∈ Ioo a b → z ∉ D.regularFlowDomain c →
+      ∃ s ∈ uIcc 0 (f z - c), ∃ p : M, ∃ hp : p ∈ crit,
+        D.flow s z ∈ D.closedSmallBall p hp := by
+    intro c z hzab hΩ
+    by_contra h
+    apply hΩ
+    exact ⟨hzab, fun s hs p hp hmem => h ⟨s, hs, p, hp, hmem⟩⟩
   have hE1' : ∀ z, f z = τ + ε → (∀ r (hr : r ∈ crit), f r = τ →
       z ∉ (D.chart r hr).χ '' (D.chart r hr).rightModelSphere ε) →
       ∃ t, f (D.flow t z) = τ - ε := by
     intro z hfz hz
+    clear hcrit hfc hunit hc₁m hc₂m hτlm htrU htrL hslab hU
     have hzab : f z ∈ Ioo a b := ⟨by linarith, by linarith⟩
     by_cases hΩ : z ∈ D.regularFlowDomain (τ - ε)
     · exact ⟨f z - (τ - ε), f_π hf ⟨by linarith, by linarith⟩ hΩ⟩
-    simp only [regularFlowDomain, mem_ofPred_eq, not_and, not_forall, not_not] at hΩ
-    obtain ⟨s, hs, p, hp, hmem⟩ := hΩ hzab
+    obtain ⟨s, hs, p, hp, hmem⟩ := hreg_not_mem hzab hΩ
     rw [hfz, show τ + ε - (τ - ε) = 2 * ε by ring, uIcc_of_le (by linarith)] at hs
     have hfs : f (D.flow s z) ∈ Icc (τ - ε) (τ + ε) :=
       ⟨by linarith [sub_le_f_flow (D := D) hf z hs.1, hs.2],
         by linarith [f_flow_le (D := D) hf z hs.1]⟩
     have hfp : f p = τ := hcls p hp _ hmem hfs
     obtain ⟨y, hy, hyz⟩ := hmem
-    set d := D.chart p hp with hd
+    let d := D.chart p hp
     have hy' : morseNorm n y ≤ d.r₀ := hy
     have hr0 := (hεr p hp).1
     have hrm := (hεr p hp).2
@@ -306,18 +312,18 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       z ∉ (D.chart r hr).χ '' (D.chart r hr).leftModelSphere ε) →
       ∃ t, f (D.flow t z) = τ + ε := by
     intro z hfz hz
+    clear hcrit hfc hunit hc₁m hc₂m hτum htrU htrL hslab hU
     have hzab : f z ∈ Ioo a b := ⟨by linarith, by linarith⟩
     by_cases hΩ : z ∈ D.regularFlowDomain (τ + ε)
     · exact ⟨f z - (τ + ε), f_π hf ⟨by linarith, by linarith⟩ hΩ⟩
-    simp only [regularFlowDomain, mem_ofPred_eq, not_and, not_forall, not_not] at hΩ
-    obtain ⟨s, hs, p, hp, hmem⟩ := hΩ hzab
+    obtain ⟨s, hs, p, hp, hmem⟩ := hreg_not_mem hzab hΩ
     rw [hfz, show τ - ε - (τ + ε) = -(2 * ε) by ring, uIcc_of_ge (by linarith)] at hs
     have hfs : f (D.flow s z) ∈ Icc (τ - ε) (τ + ε) :=
       ⟨by linarith [le_f_flow_of_nonpos (D := D) hf z hs.2],
         by linarith [f_flow_le_sub_of_nonpos (D := D) hf z hs.2, hs.1]⟩
     have hfp : f p = τ := hcls p hp _ hmem hfs
     obtain ⟨y, hy, hyz⟩ := hmem
-    set d := D.chart p hp with hd
+    let d := D.chart p hp
     have hy' : morseNorm n y ≤ d.r₀ := hy
     have hr0 := (hεr p hp).1
     have hrm := (hεr p hp).2
@@ -436,7 +442,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hyrm : morseNorm n y < D.rm r hr := by
       have h1 := (D.chart r hr).morseNorm_sq_of_mem_leftModelSphere ⟨hv, hu2⟩
       exact lt_of_pow_lt_pow_left₀ 2 (D.rm_pos r hr).le (by linarith [(hεr r hr).2])
-    set u := t + (c₁ - (τ - ε)) with hu
+    let u := t + (c₁ - (τ - ε))
     rcases le_or_gt 0 u with h0 | h0
     · have := f_flow_le_f_p_of_posPart_eq_zero (D := D) hr hyrm hv (t := -u) (by linarith)
       rw [hyw, flow_neg_flow, hx, hfr] at this
@@ -457,7 +463,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hyrm : morseNorm n y' < D.rm r hr := by
       have h1 := (D.chart r hr).morseNorm_sq_of_mem_rightModelSphere ⟨hu', hv2⟩
       exact lt_of_pow_lt_pow_left₀ 2 (D.rm_pos r hr).le (by linarith [(hεr r hr).2])
-    set u := t + (c₂ - (τ + ε)) with hu
+    let u := t + (c₂ - (τ + ε))
     rcases le_or_gt u 0 with h0 | h0
     · have := f_p_le_f_flow_of_negPart_eq_zero (D := D) hr hyrm hu' (t := -u) (by linarith)
       rw [hyw, flow_neg_flow, hy, hfr] at this
@@ -495,7 +501,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         linarith
       refine ⟨t + 1, by linarith, ?_⟩
       have hle := f_flow_antitone (D := D) hf x (show t ≤ t + 1 by linarith)
-      simp only at hle
+      dsimp only at hle
       refine lt_of_le_of_ne (hle.trans_eq ht) fun heq => ?_
       have := huniq c₁ hc₁m x _ _ heq ht
       linarith
@@ -527,7 +533,7 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       (hS₂ _ (hmaps hy₀)).comp (D.continuous_flow (T - 1)).continuousWithinAt hmaps
     have hlt : c₂ < f (D.flow (T - 1) y₀) := by
       have hle := f_flow_antitone (D := D) hf y₀ (show T - 1 ≤ T by linarith)
-      simp only at hle
+      dsimp only at hle
       refine lt_of_le_of_ne (hT.symm.trans_le hle) fun heq => ?_
       have := huniq c₂ hc₂m y₀ _ _ heq.symm hT
       linarith
@@ -849,7 +855,7 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
   have hδ2 : δ ^ 2 < ε := by
     have h1 := Real.sq_sqrt hε.le
     have h2 : δ ^ 2 < Real.sqrt ε ^ 2 := pow_lt_pow_left₀ hδε hδ.le two_ne_zero
-    linarith
+    linarith only [h1, h2]
   have alg : ∀ (a b a₁ b₁ r : ℝ), 0 ≤ a → 0 ≤ b → 0 ≤ a₁ → 0 ≤ b₁ → 0 < r → a ≤ a₁ →
       b * a = b₁ * a₁ → b ≤ 2 * ε + a → b₁ ≤ δ ^ 2 → b₁ + a₁ < r ^ 2 →
       b + a ≤ max (b₁ + a₁) (2 * ε + 2 * (r * δ)) := by
@@ -858,21 +864,22 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
     · refine le_max_of_le_left ?_
       rcases eq_or_lt_of_le ha₁0 with h0 | h0
       · have : a = 0 := le_antisymm (h0 ▸ hv) ha0
-        linarith
-      · have hm : 0 ≤ (a₁ - a) * (a₁ - b) := mul_nonneg (by linarith) (by linarith)
-        have : a₁ * (b + a) ≤ a₁ * (b₁ + a₁) := by first | linarith only [hm, hprod] | nlinarith
+        linarith only [this, hab, ha0, hb0, h0, hb₁0]
+      · have hm : 0 ≤ (a₁ - a) * (a₁ - b) :=
+          mul_nonneg (sub_nonneg.2 hv) (sub_nonneg.2 (hab.trans hv))
+        have : a₁ * (b + a) ≤ a₁ * (b₁ + a₁) := by linarith only [hm, hprod]
         exact le_of_mul_le_mul_left this h0
     · refine le_max_of_le_right ?_
       have h2 : b₁ * a₁ ≤ δ ^ 2 * r ^ 2 := by
-        have : a₁ < r ^ 2 := by linarith
+        have : a₁ < r ^ 2 := by linarith only [hw, hb₁0]
         exact mul_le_mul hu2 this.le ha₁0 (sq_nonneg _)
       have h1 : a * a ≤ b * a := mul_le_mul_of_nonneg_right hab.le ha0
       have hsq : a ^ 2 ≤ (r * δ) ^ 2 := by
         have : (r * δ) ^ 2 = δ ^ 2 * r ^ 2 := by ring
         rw [this, sq]
-        linarith
-      have : a ≤ r * δ := (pow_le_pow_iff_left₀ ha0 (by positivity) two_ne_zero).1 hsq
-      linarith
+        linarith only [h1, hprod, h2]
+      have : a ≤ r * δ := (pow_le_pow_iff_left₀ ha0 (mul_nonneg hr.le hδ.le) two_ne_zero).1 hsq
+      linarith only [hba, this]
   have key : ∀ (x : M) (hx : x ∈ crit) (y : M) (hy : y ∈ crit), f x = τ → f y = τ → x ≠ y →
       ∀ w : Fin n → ℝ, morseNorm n w < D.rm x hx → ‖negPart (D.chart x hx).hk w‖ < δ →
       ∀ T : ℝ, 0 ≤ T → D.flow T ((D.chart x hx).χ w) ∈ (D.chart y hy).χ ''
@@ -891,24 +898,12 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
         hsplit, hfy]
       have : ‖negPart (D.chart y hy).hk w₂‖ ^ 2 ≤ δ ^ 2 :=
         pow_le_pow_left₀ (norm_nonneg _) hu₂.le 2
-      first
-        | linarith only [this, hδ2, sq_nonneg ‖posPart (D.chart y hy).hk w₂‖]
-        | nlinarith [sq_nonneg ‖posPart (D.chart y hy).hk w₂‖]
+      linarith only [this, hδ2, hε, sq_nonneg ‖posPart (D.chart y hy).hk w₂‖]
     set B := max (morseNorm n w ^ 2) (2 * ε + 2 * (D.rm x hx * δ)) with hB
     have hBrm : B < D.rm x hx ^ 2 := by
       apply max_lt
       · exact pow_lt_pow_left₀ hw (ModelField.morseNorm_nonneg w) two_ne_zero
-      · by_contra hcon
-        push Not at hcon
-        have h0 : 0 ≤ D.rm x hx ^ 2 - 2 * ε := by first | linarith only [hrm8, hε] | nlinarith
-        have h3 : (D.rm x hx ^ 2 - 2 * ε) ^ 2 ≤ (2 * (D.rm x hx * δ)) ^ 2 :=
-          pow_le_pow_left₀ h0 (by linarith) 2
-        have h4 : (2 * (D.rm x hx * δ)) ^ 2 = 4 * D.rm x hx ^ 2 * δ ^ 2 := by ring
-        have h5 : D.rm x hx ^ 2 * δ ^ 2 ≤ D.rm x hx ^ 2 * ε :=
-          mul_le_mul_of_nonneg_left hδ2.le (sq_nonneg _)
-        first
-          | nlinarith only [h3, h4, h5, hrm8, hε, hrm]
-          | nlinarith [sq_nonneg (D.rm x hx ^ 2), mul_pos hε (pow_pos hrm 2)]
+      · nlinarith only [sq_nonneg (D.rm x hx - 2 * δ), hrm8, hδ2, hε, hrm]
     have hB0 : 0 ≤ B := le_max_of_le_left (sq_nonneg _)
     set S : Set (Fin n → ℝ) := {z | morseNorm n z ^ 2 ≤ B} with hS
     set O := (D.chart x hx).χ '' {z | morseNorm n z < D.rm x hx} with hO
@@ -951,14 +946,14 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
         obtain ⟨δ', hδ', hδO⟩ := D.exists_Icc_flow_mem_open hOopen htO
         refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (t + δ') T, ?_, fun s hs => ?_⟩
         · change t < min (t + δ') T
-          exact lt_min (by linarith) ht.2
+          exact lt_min (by linarith only [hδ']) ht.2
         change D.flow s ((D.chart x hx).χ w) ∈ (D.chart x hx).χ '' S
         have hs0 : 0 ≤ s := ht.1.trans hs.1.le
         have hsT : s ≤ T := hs.2.trans (min_le_right _ _)
         have hODE : ∀ u ∈ Icc 0 s, D.flow u ((D.chart x hx).χ w) ∈ O := fun u hu => by
           rcases le_or_gt u t with h | h
           · exact hKO (hIcc ⟨hu.1, h⟩)
-          · exact hδO u ⟨by linarith, hu.2.trans (hs.2.trans (min_le_left _ _))⟩
+          · exact hδO u ⟨by linarith only [h, hδ'], hu.2.trans (hs.2.trans (min_le_left _ _))⟩
         have hγ := hasDerivAt_symm_flow_Icc hx hODE
         have hv := ModelField.normSq_posPart_antitoneOn (D.chart x hx).hk (D.chart x hx).hr₀ hγ
           (left_mem_Icc.2 hs0) (right_mem_Icc.2 hs0) hs0
@@ -972,7 +967,7 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
         change morseNorm n ((D.chart x hx).χ.symm (D.flow s ((D.chart x hx).χ w))) ^ 2 ≤ B
         rw [hnsq (D.chart x hx).hk, hB, hw2']
         exact alg _ _ _ _ (D.rm x hx) (sq_nonneg _) (sq_nonneg _) (sq_nonneg _) (sq_nonneg _)
-          hrm hv hprod (by linarith) hu2 (by linarith)
+          hrm hv hprod (by linarith only [hlev]) hu2 (by linarith only [hw2, hw2'])
     have hqS := claim T (right_mem_Icc.2 hT)
     have h1 : D.flow T ((D.chart x hx).χ w) ∈
         (D.chart x hx).χ '' Metric.ball 0 (D.chart x hx).R' := hOball (hKO hqS)
@@ -1025,11 +1020,11 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
   have hδrm : δ ^ 2 * D.rm x hx ^ 2 < ε ^ 2 := by
     have h1 : δ * D.rm x hx < ε := (lt_div_iff₀ hrm).1 hδr
     have h2 : 0 ≤ δ * D.rm x hx := by positivity
-    first
-      | nlinarith only [h1, h2, hε]
-      | nlinarith
+    nlinarith only [h1, h2, hε]
+
+
   set c := f x + ε with hc
-  have hcab : c ∈ Icc a b := ⟨by linarith, by linarith⟩
+  have hcab : c ∈ Icc a b := ⟨by linarith only [ht, htτ, hc, hε], by linarith only [hτt', ht', hc]⟩
   have hcU : ∀ y, f y = c → dfV I f D.V y = -1 := fun y hy =>
     D.dfV_eq_neg_one_of_level hcab
       (fun p hp w hw hwc => hU w (by rw [hwc]; exact ⟨le_rfl, hτt'.le⟩) p hp hw) hy
@@ -1051,7 +1046,7 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
     intro z
     unfold GradientLikeStrip.tubeCoord GradientLikeStrip.rightCoord
     split_ifs with h
-    · rw [max_eq_left (by linarith)]
+    · rw [max_eq_left (by linarith only [h, hc])]
     · rw [max_eq_right (by linarith), flow_zero]
   have hE : ∀ z, D.tubeCoordE x hx ε (D.chart x hx).k z = D.tubeCoord x hx ε z := by
     intro z
@@ -1071,11 +1066,11 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
     have hprod₀ : ‖negPart (D.chart x hx).hk w₀‖ ^ 2 * ‖posPart (D.chart x hx).hk w₀‖ ^ 2 <
         ε ^ 2 := by
       have hb₀ : ‖posPart (D.chart x hx).hk w₀‖ ^ 2 ≤ D.rm x hx ^ 2 := by
-        linarith [sq_nonneg ‖negPart (D.chart x hx).hk w₀‖]
+        linarith only [hw₀sq, hsq₀, sq_nonneg ‖negPart (D.chart x hx).hk w₀‖]
       have := mul_le_mul hu₀.le hb₀ (sq_nonneg _) (sq_nonneg δ)
-      linarith
+      linarith only [this, hδrm]
     have hball₀ : 2 * ε + 2 * ‖negPart (D.chart x hx).hk w₀‖ ^ 2 < D.rm x hx ^ 2 := by
-      linarith
+      linarith only [h8, hu₀, hδε, hε]
     have hγ0 : (D.chart x hx).χ.symm (D.flow 0 ((D.chart x hx).χ w₀)) = w₀ := by
       rw [flow_zero, hleft w₀ hw₀rm]
     rcases le_or_gt c (f z) with hcz | hcz
@@ -1089,7 +1084,7 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
         rw [hunit _ right_mem_uIcc]; ring
       rcases le_or_gt s₀ (f z - c) with h1a | h1b
       · set r := f z - c - s₀ with hr
-        have hr0 : 0 ≤ r := by rw [hr]; linarith
+        have hr0 : 0 ≤ r := by rw [hr]; linarith only [h1a]
         have hLr : D.flow (f z - c) z = D.flow r ((D.chart x hx).χ w₀) := by
           rw [hQ, flow_flow]; congr 1; rw [hr]; ring
         have hlevs : ∀ s ∈ Icc 0 r, c ≤ f (D.flow s ((D.chart x hx).χ w₀)) := by
@@ -1116,14 +1111,14 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
             have htO : D.flow t ((D.chart x hx).χ w₀) ∈ O := hKO (hIcc (right_mem_Icc.2 ht.1))
             obtain ⟨η, hη, hηO⟩ := D.exists_Icc_flow_mem_open hOopen htO
             refine mem_nhdsGT_iff_exists_Ioc_subset.2
-              ⟨min (t + η) r, lt_min (by linarith) ht.2, fun s hs => ?_⟩
+              ⟨min (t + η) r, lt_min (by linarith only [hη]) ht.2, fun s hs => ?_⟩
             change D.flow s ((D.chart x hx).χ w₀) ∈ (D.chart x hx).χ '' K
             have hs0 : 0 ≤ s := ht.1.trans hs.1.le
             have hsr : s ≤ r := hs.2.trans (min_le_right _ _)
             have hODE : ∀ u ∈ Icc 0 s, D.flow u ((D.chart x hx).χ w₀) ∈ O := fun u hu => by
               rcases le_or_gt u t with h | h
               · exact hKO (hIcc ⟨hu.1, h⟩)
-              · exact hηO u ⟨by linarith, hu.2.trans (hs.2.trans (min_le_left _ _))⟩
+              · exact hηO u ⟨by linarith only [h.le, hη], hu.2.trans (hs.2.trans (min_le_left _ _))⟩
             have hγ := hasDerivAt_symm_flow_Icc hx hODE
             have hcons := ModelField.normSq_negPart_mul_posPart_const (D.chart x hx).hk hγ s
               (right_mem_Icc.2 hs0)
@@ -1141,7 +1136,7 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
             refine MorseNormalChart.morseNorm_le_of_sq_le (ModelField.morseNorm_nonneg w₀) ?_
             rw [hsq ws, hsq w₀]
             have hAb0 : ‖negPart (D.chart x hx).hk ws‖ ^ 2 ≤
-                ‖posPart (D.chart x hx).hk w₀‖ ^ 2 := by linarith
+                ‖posPart (D.chart x hx).hk w₀‖ ^ 2 := by linarith only [hanti, hlev, hc, hε]
             have key1 : ‖negPart (D.chart x hx).hk ws‖ ^ 2 *
                 (‖negPart (D.chart x hx).hk ws‖ ^ 2 + ‖posPart (D.chart x hx).hk ws‖ ^ 2) ≤
                 ‖negPart (D.chart x hx).hk ws‖ ^ 2 *
@@ -1149,7 +1144,7 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
               nlinarith only [mul_nonneg (sub_nonneg.2 hmono) (sub_nonneg.2 hAb0), hcons]
             rcases eq_or_lt_of_le (sq_nonneg ‖negPart (D.chart x hx).hk ws‖) with h0 | hpos
             · rw [← h0] at hmono ⊢
-              linarith [sq_nonneg ‖negPart (D.chart x hx).hk w₀‖]
+              linarith only [hanti, sq_nonneg ‖negPart (D.chart x hx).hk w₀‖]
             · exact le_of_mul_le_mul_left key1 hpos
         have hODEr : ∀ u ∈ Icc 0 r, D.flow u ((D.chart x hx).χ w₀) ∈ O := fun u hu =>
           hKO (claimA u hu)
@@ -1165,42 +1160,42 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
         refine ⟨wL, hwLrm, ?_, le_of_eq hL, by rw [hwLx, hLr]⟩
         have hA := sq_nonneg ‖negPart (D.chart x hx).hk wL‖
         have hB : ‖posPart (D.chart x hx).hk wL‖ ^ 2 =
-            2 * ε + ‖negPart (D.chart x hx).hk wL‖ ^ 2 := by linarith
+            2 * ε + ‖negPart (D.chart x hx).hk wL‖ ^ 2 := by linarith only [hlevL, hc, hε]
         rw [hB] at hcons
         nlinarith only [hcons, hprod₀, hA, hε]
       · set r := s₀ - (f z - c) with hr
-        have hr0 : 0 < r := by rw [hr]; linarith
+        have hr0 : 0 < r := by rw [hr]; linarith only [h1b]
         have hLr : D.flow (f z - c) z = D.flow (-r) ((D.chart x hx).χ w₀) := by
           rw [hQ, flow_flow]; congr 1; rw [hr]; ring
         have hQc' : f ((D.chart x hx).χ w₀) ≤ c := by
           rw [hQ, ← hL]; exact f_flow_antitone (D := D) hf z h1b.le
         by_cases hv₀ : posPart (D.chart x hx).hk w₀ = 0
         · exfalso
-          have := f_flow_le_f_p_of_posPart_eq_zero (D := D) hx hw₀rm hv₀ (t := -r) (by linarith)
+          have := f_flow_le_f_p_of_posPart_eq_zero (D := D) hx hw₀rm hv₀ (t := -r) (by linarith only [hr0.le])
           rw [← hLr, hL] at this
-          linarith
+          linarith only [this, hc, hε]
         · have hlevel : morseNormalForm (D.chart x hx).hk (f x) w₀ ≤ f x + ε := by
             rw [← (D.chart x hx).hnorm w₀ (hw₀rm.le.trans hrmR)]; exact hQc'
           obtain ⟨t₁, ht₁, hft₁, hin, hprod⟩ :=
             exists_exit_asc hf hx hε (y := w₀) hball₀ hv₀ hlevel
           have htt : -t₁ = -r := flow_level_unique hf hcU hft₁ (by rw [← hLr, hL])
-          have hmemL := hin (-t₁) (left_mem_Icc.2 (by linarith))
+          have hmemL := hin (-t₁) (left_mem_Icc.2 (by linarith only [ht₁]))
           rw [htt, ← hLr] at hmemL hprod
           obtain ⟨wL, hwL, hwLx⟩ := hmemL
           have hwLrm : morseNorm n wL < D.rm x hx := by
             have : morseNorm n wL ^ 2 < D.rm x hx ^ 2 := by
               have : morseNorm n wL ^ 2 ≤ 2 * ε + 2 * ‖negPart (D.chart x hx).hk w₀‖ ^ 2 := hwL
-              linarith
+              linarith only [this, hball₀]
             exact lt_of_pow_lt_pow_left₀ 2 hrm.le this
           rw [← hwLx, hleft wL hwLrm] at hprod
           refine ⟨wL, hwLrm, ?_, le_of_eq hL, hwLx⟩
           have hA := sq_nonneg ‖negPart (D.chart x hx).hk wL‖
           nlinarith only [hprod, hprod₀, hA, hε]
-    · rw [max_eq_right (by linarith), flow_zero]
+    · rw [max_eq_right (by linarith only [hcz]), flow_zero]
       have hzQ : z = D.flow (-s₀) ((D.chart x hx).χ w₀) := by rw [hQ, flow_neg_flow]
       by_cases hv₀ : posPart (D.chart x hx).hk w₀ = 0
       · obtain ⟨w, ⟨hw1, hw2⟩, hwz⟩ :=
-          flow_mem_of_posPart_eq_zero (D := D) hx hw₀rm hv₀ (t := -s₀) (by linarith)
+          flow_mem_of_posPart_eq_zero (D := D) hx hw₀rm hv₀ (t := -s₀) (by linarith only [hs₀])
         rw [← hzQ] at hwz
         refine ⟨w, lt_of_le_of_lt hw1 hw₀rm, ?_, hcz.le, hwz⟩
         have h1 : morseNorm n w ^ 2 = ‖negPart (D.chart x hx).hk w‖ ^ 2 := by
@@ -1209,7 +1204,7 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
           rw [hsq w₀, hv₀, norm_zero]; ring
         have h3 : morseNorm n w ^ 2 ≤ morseNorm n w₀ ^ 2 :=
           pow_le_pow_left₀ (ModelField.morseNorm_nonneg w) hw1 2
-        linarith
+        linarith only [h1, h2, h3, hu₀, hδε]
       · have hlevel : morseNormalForm (D.chart x hx).hk (f x) w₀ ≤ f x + ε := by
           rw [← (D.chart x hx).hnorm w₀ (hw₀rm.le.trans hrmR), hQ]
           exact (f_flow_le hf z hs₀).trans hcz.le
@@ -1217,29 +1212,29 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
         have hst : s₀ ≤ t₁ := by
           by_contra hlt
           push Not at hlt
-          have := f_flow_antitone (D := D) hf ((D.chart x hx).χ w₀) (show -s₀ ≤ -t₁ by linarith)
+          have := f_flow_antitone (D := D) hf ((D.chart x hx).χ w₀) (show -s₀ ≤ -t₁ by linarith only [hlt.le])
           simp only at this
           rw [← hzQ, hft₁] at this
-          linarith
+          linarith only [this, hcz, hc]
         have hinO : ∀ s ∈ Icc (-s₀) 0, D.flow s ((D.chart x hx).χ w₀) ∈
             (D.chart x hx).χ '' {w | morseNorm n w < D.rm x hx} := by
           intro s hs
-          obtain ⟨w, hw, hwx⟩ := hin s ⟨by linarith [hs.1], hs.2⟩
+          obtain ⟨w, hw, hwx⟩ := hin s ⟨by linarith only [hst, hs.1], hs.2⟩
           refine ⟨w, ?_, hwx⟩
           change morseNorm n w < D.rm x hx
           have : morseNorm n w ^ 2 < D.rm x hx ^ 2 := by
             have : morseNorm n w ^ 2 ≤ 2 * ε + 2 * ‖negPart (D.chart x hx).hk w₀‖ ^ 2 := hw
-            linarith
+            linarith only [this, hball₀]
           exact lt_of_pow_lt_pow_left₀ 2 hrm.le this
         have hγ := hasDerivAt_symm_flow_Icc hx hinO
-        have hs0 : -s₀ ≤ 0 := by linarith
+        have hs0 : -s₀ ≤ 0 := by linarith only [hs₀]
         have hmono := ModelField.normSq_negPart_monotoneOn (D.chart x hx).hk hr₀ hγ
           (left_mem_Icc.2 hs0) (right_mem_Icc.2 hs0) hs0
         simp only [hγ0] at hmono
         obtain ⟨w, hw, hwx⟩ := hinO (-s₀) (left_mem_Icc.2 hs0)
         rw [← hwx, hleft w hw] at hmono
         rw [← hzQ] at hwx
-        exact ⟨w, hw, by linarith, hcz.le, hwx⟩
+        exact ⟨w, hw, by linarith only [hmono, hu₀, hδε], hcz.le, hwx⟩
   refine ⟨?_, ?_⟩
   · have hfun : D.tubeCoordE x hx ε (D.chart x hx).k = fun z =>
         negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (D.flow (max (f z - c) 0) z)) :=
@@ -1293,15 +1288,15 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
         rwa [flow_zero] at this
       have hwc : f ((D.chart x hx).χ w) ≤ c := by rw [hwz]; exact hwf
       have hv2 : 2 * ‖posPart (D.chart x hx).hk w‖ ^ 2 < D.rm x hx ^ 2 := by
-        linarith
+        linarith only [hfw, hwc, hc, hwu, h8, hε]
       set ε' := (D.rm x hx ^ 2 - 2 * ‖posPart (D.chart x hx).hk w‖ ^ 2) / 4 with hε'
-      have hε'pos : 0 < ε' := by rw [hε']; linarith
-      obtain ⟨t₂, -, ht₂, -, -⟩ := exists_exit_desc hf hx hε'pos (y := w) (by rw [hε']; linarith)
+      have hε'pos : 0 < ε' := by rw [hε']; linarith only [hv2]
+      obtain ⟨t₂, -, ht₂, -, -⟩ := exists_exit_desc hf hx hε'pos (y := w) (by rw [hε']; linarith only [hv2])
         hu (by
           rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-          linarith)
+          linarith only [hε', hwu, h8, hε])
       have := f_le_of_mem_captured hf hPcap t₂
-      linarith
+      linarith only [this, ht₂, hε'pos]
 
 private theorem tubeCoord_sum_le_of_product_eq {A B A₀ B₀ : ℝ}
     (hA₀ : 0 ≤ A₀) (hA : 0 ≤ A) (hmono : A₀ ≤ A) (hanti : B ≤ B₀)
@@ -1706,6 +1701,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
   have hqcont : ContinuousOn qf Xs := by
     rw [hqf]
     exact D.continuous_flow_joint.comp_continuousOn (hσcont.prodMk continuousOn_id)
+  set Ψ : M → (Fin n → ℝ) := fun z => (D.chart x hx).χ.symm (qf z) with hΨ
   have hDlt : ∀ z ∈ Xs, Df z < D.rm x hx ^ 2 / 2 - δ ^ 2 := by
     intro z hz
     obtain ⟨-, h2⟩ := U2 z hz
@@ -1893,11 +1889,13 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
         by rw [flow_zero]⟩
     refine ⟨hm, hX, ?_⟩
     rw [hΦlow _ hm (by linarith only [hlev2, hc, hε]), hnegrec]
-  have hψq : ∀ z ∈ Xs, morseNorm n ((D.chart x hx).χ.symm (qf z)) < D.rm x hx ∧
-      ‖negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z))‖ ^ 2 < δ ^ 2 ∧
-      (D.chart x hx).χ ((D.chart x hx).χ.symm (qf z)) = qf z := by
+  have hψq : ∀ z ∈ Xs, morseNorm n (Ψ z) < D.rm x hx ∧
+      ‖negPart (D.chart x hx).hk (Ψ z)‖ ^ 2 < δ ^ 2 ∧
+      (D.chart x hx).χ (Ψ z) = qf z := by
     intro z hz
     obtain ⟨w, hw, hwb, hwq⟩ := U3 z hz
+    rw [hΨ]
+    dsimp only
     rw [← hwq, hleft w hw]
     exact ⟨hw, hwb, rfl⟩
   have hqmem : ∀ z ∈ Xs, qf z ∈ Xs := by
@@ -1905,7 +1903,8 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     obtain ⟨w, hw, hwb, hwq⟩ := U3 z hz
     refine ⟨⟨hqa z hz, (hqle z).trans hz.1.2⟩, 0, le_rfl, w,
       ⟨hw, lt_of_pow_lt_pow_left₀ 2 hδ.le hwb⟩, by rw [flow_zero, hwq]⟩
-  have hψqcont : ContinuousOn (fun z => (D.chart x hx).χ.symm (qf z)) Xs := by
+  have hψqcont : ContinuousOn Ψ Xs := by
+    rw [hΨ]
     intro z hz
     obtain ⟨w, hw, -, hwq⟩ := U3 z hz
     have hsymm : ContinuousAt (D.chart x hx).χ.symm (qf z) := by
@@ -1919,7 +1918,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     intro w hw hwX hu hcap
     exact hu ((U5 _ hwX w hw rfl).1 ((hzero _ hwX).2 hcap))
   have hAin : ∀ z ∈ Xs, z ∉ D.slabCap (f x) →
-      negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z)) ≠ 0 := by
+      negPart (D.chart x hx).hk (Ψ z) ≠ 0 := by
     intro z hz hzc hu
     obtain ⟨hw, -, hwq⟩ := hψq z hz
     have h0 := (U5 (qf z) (hqmem z hz) _ hw hwq).2 hu
@@ -1967,9 +1966,9 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     intro y
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hθpos y)]
     linarith only [hθn y, hδ]
-  have instE : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin (D.chart x hx).k)) :=
+  haveI instE : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin (D.chart x hx).k)) :=
     IsBoundedSMul.continuousSMul
-  have instF : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin (n - (D.chart x hx).k))) :=
+  haveI instF : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin (n - (D.chart x hx).k))) :=
     IsBoundedSMul.continuousSMul
   have hsmE : Continuous
       (fun q : ℝ × EuclideanSpace ℝ (Fin (D.chart x hx).k) => q.1 • q.2) := continuous_smul
@@ -2036,18 +2035,18 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     hσcont.comp_continuous continuous_subtype_val (fun z => z.2)
   have hqX : Continuous (fun z : ↥Xs => qf z.1) :=
     hqcont.comp_continuous continuous_subtype_val (fun z => z.2)
-  have hψqX : Continuous (fun z : ↥Xs => (D.chart x hx).χ.symm (qf z.1)) :=
+  have hψqX : Continuous (fun z : ↥Xs => Ψ z.1) :=
     hψqcont.comp_continuous continuous_subtype_val (fun z => z.2)
   have hUX : Continuous (fun z : ↥Xs =>
-      negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) :=
+      negPart (D.chart x hx).hk (Ψ z.1)) :=
     (D.chart x hx).continuous_negPart.comp hψqX
   have hVX : Continuous (fun z : ↥Xs =>
-      posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) :=
+      posPart (D.chart x hx).hk (Ψ z.1)) :=
     (D.chart x hx).continuous_posPart.comp hψqX
   have hsX : Continuous (fun p : unitInterval × ↥Xs => (p.1 : ℝ)) :=
     continuous_subtype_val.comp continuous_fst
   have hpX : Continuous (fun p : unitInterval × ↥Xs => p.2) := continuous_snd
-  have hUδ : ∀ z ∈ Xs, ‖negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z))‖ < δ :=
+  have hUδ : ∀ z ∈ Xs, ‖negPart (D.chart x hx).hk (Ψ z)‖ < δ :=
     fun z hz => lt_of_pow_lt_pow_left₀ 2 hδ.le (hψq z hz).2.1
   let Q : C(↥Xs, ↥Xs) := ⟨fun z => ⟨qf z.1, hqmem z.1 z.2⟩, hqX.subtype_mk _⟩
   have hmem1 : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → ∀ z ∈ Xs, D.flow (s * σf z) z ∈ Xs := by
@@ -2109,51 +2108,51 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
       rw [hnegrec]; exact lt_of_pow_lt_pow_left₀ 2 hδ.le hwb⟩, by rw [flow_zero]⟩⟩
     · rw [hlev]; linarith only [hn0, hwb, hδε, hat, hε]
     · rw [hlev]; linarith only [hn, hlw, hwt]
-  have hW2c : Continuous (fun p : unitInterval × ↥Xs => recombine (D.chart x hx).hk
-      (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))
-      ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) :=
-    hrecC.comp ((hUX.comp hpX).prodMk (hsmF.comp ((continuous_const.sub hsX).prodMk
+  let W2 : unitInterval × ↥Xs → (Fin n → ℝ) := fun p =>
+    recombine (D.chart x hx).hk (negPart (D.chart x hx).hk (Ψ p.2.1))
+      ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk (Ψ p.2.1))
+  have hW2c : Continuous W2 := by
+    change Continuous (fun p : unitInterval × ↥Xs => recombine (D.chart x hx).hk
+      (negPart (D.chart x hx).hk (Ψ p.2.1))
+      ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk (Ψ p.2.1)))
+    exact hrecC.comp ((hUX.comp hpX).prodMk (hsmF.comp ((continuous_const.sub hsX).prodMk
       (hVX.comp hpX))))
-  have hmem2' : ∀ p : unitInterval × ↥Xs, morseNorm n (recombine (D.chart x hx).hk
-      (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))
-      ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) <
-        D.rm x hx ∧ (D.chart x hx).χ (recombine (D.chart x hx).hk
-      (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))
-      ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) ∈ Xs :=
-    fun p => hmem2 _ p.1.2.1 p.1.2.2 _ (hψq _ p.2.2).1 (hψq _ p.2.2).2.1
+  have hmem2' : ∀ p : unitInterval × ↥Xs, morseNorm n (W2 p) < D.rm x hx ∧
+      (D.chart x hx).χ (W2 p) ∈ Xs := by
+    intro p
+    change morseNorm n (recombine (D.chart x hx).hk
+        (negPart (D.chart x hx).hk (Ψ p.2.1))
+        ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk (Ψ p.2.1))) < D.rm x hx ∧
+      (D.chart x hx).χ (recombine (D.chart x hx).hk
+        (negPart (D.chart x hx).hk (Ψ p.2.1))
+        ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk (Ψ p.2.1))) ∈ Xs
+    exact hmem2 _ p.1.2.1 p.1.2.2 (Ψ p.2.1) (hψq _ p.2.2).1 (hψq _ p.2.2).2.1
       (by rw [(hψq _ p.2.2).2.2]; exact (hqle _).trans p.2.2.1.2)
   have hQ'c : Continuous (fun z : ↥Xs => (D.chart x hx).χ (recombine (D.chart x hx).hk
-      (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0)) :=
+      (negPart (D.chart x hx).hk (Ψ z.1)) 0)) :=
     hχon.comp_continuous (hrecC.comp (hUX.prodMk continuous_const))
       (fun z => (hpt _ (hUδ _ z.2)).1)
   let Q' : C(↥Xs, ↥Xs) := ⟨fun z => ⟨(D.chart x hx).χ (recombine (D.chart x hx).hk
-      (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0),
+      (negPart (D.chart x hx).hk (Ψ z.1)) 0),
       (hpt _ (hUδ _ z.2)).2.1⟩, hQ'c.subtype_mk _⟩
   let F2 : ContinuousMap.Homotopy Q Q' :=
-    { toFun := fun p => ⟨(D.chart x hx).χ (recombine (D.chart x hx).hk
-          (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))
-          ((1 - (p.1 : ℝ)) • posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))),
-        (hmem2' p).2⟩
+    { toFun := fun p => ⟨(D.chart x hx).χ (W2 p), (hmem2' p).2⟩
       continuous_toFun := (hχon.comp_continuous hW2c (fun p => (hmem2' p).1)).subtype_mk _
       map_zero_left := by
         intro z
         apply Subtype.ext
-        change (D.chart x hx).χ (recombine (D.chart x hx).hk
-          (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)))
-          ((1 - ((0 : unitInterval) : ℝ)) •
-            posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)))) = qf z.1
+        change (D.chart x hx).χ (W2 (0, z)) = qf z.1
+        dsimp only [W2]
         rw [Set.Icc.coe_zero, sub_zero, one_smul,
           DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose]
         exact (hψq z.1 z.2).2.2
       map_one_left := by
         intro z
         apply Subtype.ext
-        change (D.chart x hx).χ (recombine (D.chart x hx).hk
-          (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)))
-          ((1 - ((1 : unitInterval) : ℝ)) •
-            posPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)))) =
+        change (D.chart x hx).χ (W2 (1, z)) =
           (D.chart x hx).χ (recombine (D.chart x hx).hk
-          (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0)
+          (negPart (D.chart x hx).hk (Ψ z.1)) 0)
+        dsimp only [W2]
         rw [Set.Icc.coe_one, sub_self, zero_smul] }
   have hF2 : ∀ t, ∀ z ∈ (Subtype.val ⁻¹' (Xs \ D.slabCap (f x)) : Set ↥Xs),
       F2 (t, z) ∈ (Subtype.val ⁻¹' (Xs \ D.slabCap (f x)) : Set ↥Xs) := by
@@ -2171,48 +2170,47 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     intro s hs0 hs1 u hu
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hc3pos s hs0 hs1 u)]
     exact tubeCoord_interpolation_lt hδ hs0 hs1 hu (hθn u)
-  have hW3c : Continuous (fun p : unitInterval × ↥Xs =>
-      ((1 - (p.1 : ℝ)) + p.1 * θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) •
-        negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1))) :=
-    hsmE.comp ((((continuous_const.sub hsX).add (hsX.mul (hθcont.comp (hUX.comp hpX))))).prodMk
-      (hUX.comp hpX))
-  have hmem3 : ∀ p : unitInterval × ↥Xs, ‖((1 - (p.1 : ℝ)) +
-      p.1 * θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) •
-        negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1))‖ < δ :=
-    fun p => hc3n _ p.1.2.1 p.1.2.2 _ (hUδ _ p.2.2)
+  let u3 : unitInterval × ↥Xs → EuclideanSpace ℝ (Fin (D.chart x hx).k) := fun p =>
+    ((1 - (p.1 : ℝ)) + p.1 * θ (negPart (D.chart x hx).hk (Ψ p.2.1))) •
+      negPart (D.chart x hx).hk (Ψ p.2.1)
+  have hW3c : Continuous u3 := by
+    change Continuous (fun p : unitInterval × ↥Xs =>
+      ((1 - (p.1 : ℝ)) + p.1 * θ (negPart (D.chart x hx).hk (Ψ p.2.1))) •
+        negPart (D.chart x hx).hk (Ψ p.2.1))
+    exact hsmE.comp ((((continuous_const.sub hsX).add
+      (hsX.mul (hθcont.comp (hUX.comp hpX))))).prodMk (hUX.comp hpX))
+  have hmem3 : ∀ p : unitInterval × ↥Xs, ‖u3 p‖ < δ := by
+    intro p
+    change ‖((1 - (p.1 : ℝ)) + p.1 * θ (negPart (D.chart x hx).hk (Ψ p.2.1))) •
+      negPart (D.chart x hx).hk (Ψ p.2.1)‖ < δ
+    exact hc3n _ p.1.2.1 p.1.2.2 _ (hUδ _ p.2.2)
   have hptC' : Continuous (fun u : EuclideanSpace ℝ (Fin (D.chart x hx).k) =>
       recombine (D.chart x hx).hk u 0) := hrecC.comp (continuous_id.prodMk continuous_const)
   let Q'' : C(↥Xs, ↥Xs) := ⟨fun z => ⟨(D.chart x hx).χ (recombine (D.chart x hx).hk
-      (θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) •
-        negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0),
+      (θ (negPart (D.chart x hx).hk (Ψ z.1)) •
+        negPart (D.chart x hx).hk (Ψ z.1)) 0),
       (hpt _ (hρ _)).2.1⟩, (hptC.comp hUX).subtype_mk _⟩
   let F3 : ContinuousMap.Homotopy Q' Q'' :=
-    { toFun := fun p => ⟨(D.chart x hx).χ (recombine (D.chart x hx).hk (((1 - (p.1 : ℝ)) +
-          p.1 * θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) •
-            negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1))) 0),
+    { toFun := fun p => ⟨(D.chart x hx).χ (recombine (D.chart x hx).hk (u3 p) 0),
         (hpt _ (hmem3 p)).2.1⟩
       continuous_toFun := (hχon.comp_continuous (hptC'.comp hW3c)
         (fun p => (hpt _ (hmem3 p)).1)).subtype_mk _
       map_zero_left := by
         intro z
         apply Subtype.ext
-        change (D.chart x hx).χ (recombine (D.chart x hx).hk (((1 - ((0 : unitInterval) : ℝ)) +
-          ((0 : unitInterval) : ℝ) *
-            θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)))) •
-              negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0) =
+        change (D.chart x hx).χ (recombine (D.chart x hx).hk (u3 (0, z)) 0) =
           (D.chart x hx).χ (recombine (D.chart x hx).hk
-            (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0)
+            (negPart (D.chart x hx).hk (Ψ z.1)) 0)
+        dsimp only [u3]
         rw [Set.Icc.coe_zero, sub_zero, zero_mul, add_zero, one_smul]
       map_one_left := by
         intro z
         apply Subtype.ext
-        change (D.chart x hx).χ (recombine (D.chart x hx).hk (((1 - ((1 : unitInterval) : ℝ)) +
-          ((1 : unitInterval) : ℝ) *
-            θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)))) •
-              negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0) =
+        change (D.chart x hx).χ (recombine (D.chart x hx).hk (u3 (1, z)) 0) =
           (D.chart x hx).χ (recombine (D.chart x hx).hk
-            (θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) •
-              negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1))) 0)
+            (θ (negPart (D.chart x hx).hk (Ψ z.1)) •
+              negPart (D.chart x hx).hk (Ψ z.1)) 0)
+        dsimp only [u3]
         rw [Set.Icc.coe_one, sub_self, one_mul, zero_add] }
   have hF3 : ∀ t, ∀ z ∈ (Subtype.val ⁻¹' (Xs \ D.slabCap (f x)) : Set ↥Xs),
       F3 (t, z) ∈ (Subtype.val ⁻¹' (Xs \ D.slabCap (f x)) : Set ↥Xs) := by
@@ -2220,38 +2218,40 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     refine ⟨(F3 (t, z)).2, ?_⟩
     exact hAout _ (hpt _ (hmem3 (t, z))).1 (hpt _ (hmem3 (t, z))).2.1
       (by rw [hnegrec]; exact smul_ne_zero (hc3pos _ t.2.1 t.2.2 _).ne' (hAin z.1 z.2 hz.2))
-  have hvc : Continuous (fun p : unitInterval × ↥Xs =>
-      D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm p.1, p.2)).1) :=
-    hΦcont.comp (F2.continuous.comp
+  let v4 : unitInterval × ↥Xs → EuclideanSpace ℝ (Fin (D.chart x hx).k) := fun p =>
+    D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm p.1, p.2)).1
+  have hvc : Continuous v4 := by
+    change Continuous (fun p : unitInterval × ↥Xs =>
+      D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm p.1, p.2)).1)
+    exact hΦcont.comp (F2.continuous.comp
       ((unitInterval.continuous_symm.comp continuous_fst).prodMk continuous_snd))
   let F4 : ContinuousMap.Homotopy Q'' (CategoryTheory.CategoryStruct.comp Φ g).hom :=
     { toFun := fun p => ⟨(D.chart x hx).χ (recombine (D.chart x hx).hk
-          (θ (D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm p.1, p.2)).1) •
-            D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm p.1, p.2)).1) 0),
+          (θ (v4 p) • v4 p) 0),
         (hpt _ (hρ _)).2.1⟩
       continuous_toFun := (hptC.comp hvc).subtype_mk _
       map_zero_left := by
         intro z
         apply Subtype.ext
-        have hv0 : D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 0, z)).1 =
-            negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf z.1)) := by
+        have hv0 : v4 (0, z) = negPart (D.chart x hx).hk (Ψ z.1) := by
+          change D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 0, z)).1 =
+            negPart (D.chart x hx).hk (Ψ z.1)
           rw [unitInterval.symm_zero, F2.apply_one]
           exact (hpt _ (hUδ _ z.2)).2.2
         change (D.chart x hx).χ (recombine (D.chart x hx).hk
-          (θ (D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 0, z)).1) •
-            D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 0, z)).1) 0) = _
+          (θ (v4 (0, z)) • v4 (0, z)) 0) = _
         rw [hv0]
         rfl
       map_one_left := by
         intro z
         apply Subtype.ext
-        have hv1 : D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 1, z)).1 =
-            D.tubeCoordE x hx ε (D.chart x hx).k z.1 := by
+        have hv1 : v4 (1, z) = D.tubeCoordE x hx ε (D.chart x hx).k z.1 := by
+          change D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 1, z)).1 =
+            D.tubeCoordE x hx ε (D.chart x hx).k z.1
           rw [unitInterval.symm_one, F2.apply_zero]
           exact U4 z.1 z.2
         change (D.chart x hx).χ (recombine (D.chart x hx).hk
-          (θ (D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 1, z)).1) •
-            D.tubeCoordE x hx ε (D.chart x hx).k (F2 (unitInterval.symm 1, z)).1) 0) =
+          (θ (v4 (1, z)) • v4 (1, z)) 0) =
           (D.chart x hx).χ (recombine (D.chart x hx).hk
           (θ (D.tubeCoordE x hx ε (D.chart x hx).k z.1) •
             D.tubeCoordE x hx ε (D.chart x hx).k z.1) 0)
@@ -4618,38 +4618,38 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
     have h1 := congrFun h0 ⟨j, hj⟩
     simp only [Handle.reidx, Pi.zero_apply, j.isLt, ↓reduceDIte] at h1
     simpa using h1
-  have hσ : B.D.leftSphereMap q (ℓ + 1) B.ε B.c y = B.D.flow (f q - B.ε - B.c)
-      ((B.D.chart q hqc).χ ((B.D.chart q hqc).sphereParam B.ε (Handle.reidx y))) := by
-    simp only [GradientLikeStrip.leftSphereMap, hqc, ↓reduceDIte]
   have hεR : 2 * B.ε ≤ (B.D.chart q hqc).R ^ 2 := by
     have h1 := B.hrm q hqc
     have h2 : B.D.rm q hqc ^ 2 ≤ (B.D.chart q hqc).R ^ 2 :=
       pow_le_pow_left₀ (B.D.rm_pos q hqc).le (B.D.hrm q hqc).2 2
-    linarith
+    linarith only [h1, h2, hε]
   refine ⟨fun p hp => ?_, ?_⟩
   · have hpc : p ∈ B.crit := (B.mem_lowerIndexCriticalPoints.1 hp).1
     have hpα : f p = B.α := B.hP p hpc (B.mem_lowerIndexCriticalPoints.1 hp).2
     set d := B.D.chart p hpc with hd
     set L := B.D.landing p hqc B.ε B.c B.ε (Handle.reidx y) with hL
     have hLσ : L = B.D.flow (B.c - (f p + B.ε)) (B.D.leftSphereMap q (ℓ + 1) B.ε B.c y) := by
-      rw [hσ]; rfl
+      simp only [GradientLikeStrip.leftSphereMap, hqc, ↓reduceDIte]
+      rfl
     have hlev' : ∀ z, f z ∈ Icc (f p + B.ε) (f q - B.ε) → ∀ (p' : M) (hp' : p' ∈ B.crit),
         z ∉ B.D.smallBall p' hp' := by
       intro z hz
       rw [hpα, hqβ] at hz
       exact B.hlev z hz
     have hfL : f L = f p + B.ε :=
-      GradientLikeStrip.f_landing hpc hfs hε hε hεR (by linarith) (by linarith) hlev' hw
+      GradientLikeStrip.f_landing hpc hfs hε hε hεR
+        (by linarith only [hpα, hαc, hε]) (by linarith only [hqβ, hcβ]) hlev' hw
     have hrmp := B.hrm p hpc
     have hrmR := (B.D.hrm p hpc).2
     have hrm0 := B.D.rm_pos p hpc
+    clear hd hL hlev' hεR hqβ hqidx hkq hy
     have hstab : L ∈ B.D.captured p hpc ↔
         L ∈ d.χ '' {z | morseNorm n z < B.D.rm p hpc ∧ negPart d.hk z = 0} := by
       constructor
       · rintro ⟨T, z, ⟨hz1, hz2⟩, hzT⟩
         rcases le_or_gt T 0 with hT | hT
         · have h1 := GradientLikeStrip.flow_mem_of_negPart_eq_zero (D := B.D) hpc hz1 hz2
-            (t := -T) (by linarith)
+            (t := -T) (by linarith only [hT])
           rw [hzT, GradientLikeStrip.flow_flow, add_neg_cancel, GradientLikeStrip.flow_zero]
             at h1
           obtain ⟨w, hw, hwL⟩ := h1
@@ -4680,7 +4680,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
               rwa [GradientLikeStrip.flow_flow, add_neg_cancel, GradientLikeStrip.flow_zero,
                 GradientLikeStrip.flow_crit B.D hpc] at this
             rw [← h1] at hfL
-            linarith
+            linarith only [hfL, hε]
           have hvpos : 0 < ‖v‖ := norm_pos_iff.2 hv0
           set e := ‖v‖⁻¹ • v with he
           have hne : ‖e‖ = 1 := by
@@ -4690,10 +4690,10 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
           have ht0sq : t0 ^ 2 = 2 * B.ε := Real.sq_sqrt (by linarith)
           have ht0rm : t0 < B.D.rm p hpc := by
             refine lt_of_pow_lt_pow_left₀ 2 hrm0.le ?_
-            rw [ht0sq]; linarith
+            rw [ht0sq]; linarith only [hrmp, hε]
           have hvt0 : ‖v‖ ≤ t0 := by
             refine Real.le_sqrt_of_sq_le ?_
-            linarith
+            linarith only [hfz, hfle, hfL]
           obtain ⟨s, hs0, hsW⟩ := (CrossField.flow_ray_stable B.D hfs hpc hne ht0pos ht0rm).2
             ‖v‖ ⟨hvpos, hvt0⟩
           have hve : ‖v‖ • e = v := by
@@ -4715,9 +4715,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
               DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine,
               DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine,
               norm_zero, norm_smul, hne, Real.norm_eq_abs, abs_of_pos ht0pos]
-            first
-              | linarith only [ht0sq]
-              | nlinarith
+            linarith only [ht0sq]
           have hWL : W = B.D.flow (T - s) L := by
             have := congrArg (B.D.flow (-s)) hsW
             rw [GradientLikeStrip.flow_flow, add_neg_cancel, GradientLikeStrip.flow_zero,
@@ -4725,16 +4723,18 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
             rw [sub_eq_add_neg]; exact this
           have hcU : ∀ w, f w = f p + B.ε → dfV I f B.D.V w = -1 := by
             intro w hw
-            refine B.D.dfV_eq_neg_one_of_level (c := f p + B.ε) ⟨by linarith, by linarith⟩
+            refine B.D.dfV_eq_neg_one_of_level (c := f p + B.ε)
+              ⟨by linarith only [haα, hpα, hε], by linarith only [hαc, hcβ, hβb, hpα, hε]⟩
               (fun p' hp' w' hw' hfw' => ?_) hw
             refine B.hlev w' ?_ p' hp' hw'
             rw [hfw', hpα]
-            constructor <;> linarith
+            constructor <;> linarith only [hαc, hcβ, hε]
           have hts : T - s = 0 :=
             GradientLikeStrip.flow_level_unique hfs (c := f p + B.ε) hcU (x := L)
               (by rw [← hWL]; exact hfW) (by rw [GradientLikeStrip.flow_zero]; exact hfL)
           rw [hts, GradientLikeStrip.flow_zero] at hWL
-          refine ⟨recombine d.hk 0 (t0 • e), ⟨by rw [hWn]; exact ht0rm, ?_⟩, hWL ▸ hW.symm⟩
+          refine ⟨recombine d.hk 0 (t0 • e), ⟨by rw [hWn]; exact ht0rm, ?_⟩,
+            hW.symm.trans hWL⟩
           exact DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine _ _ _
       · exact fun h => GradientLikeStrip.mem_captured_of_mem_stable h
     change B.D.leftSphereMap q (ℓ + 1) B.ε B.c y ∈ B.D.captured p hpc ↔
@@ -4762,9 +4762,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
       have hvne : ‖posPart d.hk z‖ ≠ 0 := by
         intro h0
         rw [h0] at hfz
-        first
-          | linarith only [hfz, hfL, sq_nonneg ‖negPart d.hk z‖, hε]
-          | nlinarith [sq_nonneg ‖negPart d.hk z‖]
+        linarith only [hfz, hfL, sq_nonneg ‖negPart d.hk z‖, hε]
       have hu : negPart d.hk z = 0 := by
         rw [ModelField.scaledNegativePart, smul_eq_zero] at hJ
         rcases hJ with h | h
@@ -4775,9 +4773,7 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
       rw [hu, norm_zero] at hsq hfz
       refine ⟨z, ⟨?_, hu⟩, hzL⟩
       refine lt_of_pow_lt_pow_left₀ 2 hrm0.le ?_
-      first
-        | nlinarith only [hsq, hfz, hrmp, hε]
-        | nlinarith
+      nlinarith only [hsq, hfz, hrmp, hε]
   · constructor
     · rintro hmem
       simp only [GradientLikeStrip.slabCap, mem_iUnion] at hmem
@@ -5877,10 +5873,10 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
   obtain ⟨ε₁, hε₁pos, hε₁ε, hε₁α, hε₁m⟩ : ∃ ε₁ : ℝ, 0 < ε₁ ∧ ε₁ ≤ B.ε ∧
       ε₁ ≤ (B.α - a) / 2 ∧ ε₁ ≤ (m - B.β) / 4 :=
     ⟨min B.ε (min ((B.α - a) / 2) ((m - B.β) / 4)),
-      lt_min B.hε (lt_min (by linarith [B.haα]) (by linarith)), min_le_left _ _,
+      lt_min B.hε (lt_min (by linarith only [B.haα]) (by linarith only [hβm])), min_le_left _ _,
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
   obtain ⟨B', hcrit, hα, hβ, hc, hε', -, -, -, -, -, -, hPQ⟩ :=
-    exists_shrink hf B hε₁pos hε₁ε (ρ := 8 * ε₁ + 1) (by linarith) (by first | nlinarith only [hε₁pos] | nlinarith)
+    exists_shrink hf B hε₁pos hε₁ε (ρ := 8 * ε₁ + 1) (by linarith only [hε₁pos]) (by nlinarith only [hε₁pos])
   have hP' : B'.lowerIndexCriticalPoints = B.lowerIndexCriticalPoints := B.lowerIndexCriticalPoints_eq_of_crit_eq hcrit
   have hQ' : B'.upperIndexCriticalPoints = B.upperIndexCriticalPoints := B.upperIndexCriticalPoints_eq_of_crit_eq hcrit
   suffices hmain : ∃ v : M → ℤ, ∀ p ∈ B'.lowerIndexCriticalPoints, ∑ q ∈ B'.upperIndexCriticalPoints, B'.count p q * v q = u p by
@@ -5906,14 +5902,14 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
   have hcβ := B'.hcβ
   have hβb := B'.hβb
   have haα := B'.haα
-  have hc'b : c' ≤ b := by rw [hc'def]; linarith
-  have hβc' : B'.β + B'.ε < c' := by rw [hc'def, hβ, hε']; linarith
-  have hc'm : c' < m - B'.ε := by rw [hc'def, hε']; linarith
-  have haα' : a < B'.α - B'.ε := by rw [hα, hε']; linarith [B.haα]
-  have hac : a ≤ B'.c := by linarith
-  have hcb : B'.c ≤ b := by linarith
-  have hcc'le : B'.c ≤ c' := by linarith
-  have hac' : a ≤ c' := by linarith
+  have hc'b : c' ≤ b := by rw [hc'def]; linarith only [hβm, hmb]
+  have hβc' : B'.β + B'.ε < c' := by rw [hc'def, hβ, hε']; linarith only [hβm, hε₁m]
+  have hc'm : c' < m - B'.ε := by rw [hc'def, hε']; linarith only [hβm, hε₁m]
+  have haα' : a < B'.α - B'.ε := by rw [hα, hε']; linarith only [B.haα, hε₁α]
+  have hac : a ≤ B'.c := by linarith only [haα, hαc, hε'1]
+  have hcb : B'.c ≤ b := by linarith only [hcβ, hβb, hε'1]
+  have hcc'le : B'.c ≤ c' := by linarith only [hcβ, hβc', hε'1]
+  have hac' : a ≤ c' := by linarith only [hac, hcc'le]
   have hεr : ∀ x hx, (B'.D.chart x hx).r₀ ^ 2 < 2 * B'.ε ∧ 8 * B'.ε < B'.D.rm x hx ^ 2 :=
     fun x hx => ⟨B'.hr₀ x hx, B'.hrm x hx⟩
   have hkidx : ∀ x (hx : x ∈ B'.crit), (B'.D.chart x hx).k = morseIndex I f x :=
@@ -5932,10 +5928,10 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     intro y x hx hy
     have h1 := GradientLikeStrip.abs_f_sub_lt_of_mem_smallBall (D := B'.D) hx hy
     have h2 := B'.hr₀ x hx
-    linarith
+    linarith only [h1, h2]
   have hge : ∀ x ∈ B'.crit, B'.α ≤ f x := by
     intro x hx
-    rcases hval x hx with h | h | h <;> linarith [h.2]
+    rcases hval x hx with h | h | h <;> linarith only [h.2, haα, hαc, hcβ, hε'1]
   have hfilP : B'.crit.filter (fun x => f x = B'.α) = B'.lowerIndexCriticalPoints := by
     ext x
     rw [Finset.mem_filter, B'.mem_lowerIndexCriticalPoints]
@@ -5944,8 +5940,8 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
       refine ⟨hx, ?_⟩
       rcases hval x hx with h | h | h
       · exact h.1
-      · exfalso; linarith [h.2]
-      · exfalso; linarith [h.2]
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1]
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1]
     · rintro ⟨hx, hi⟩
       exact ⟨hx, B'.hP x hx hi⟩
   have hfilQ : B'.crit.filter (fun x => f x = B'.β) = B'.upperIndexCriticalPoints := by
@@ -5955,9 +5951,9 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     · rintro ⟨hx, hfx⟩
       refine ⟨hx, ?_⟩
       rcases hval x hx with h | h | h
-      · exfalso; linarith [h.2]
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1]
       · exact h.1
-      · exfalso; linarith [h.2]
+      · exfalso; linarith only [h.2, hfx]
     · rintro ⟨hx, hi⟩
       exact ⟨hx, B'.hQ x hx hi⟩
   obtain ⟨gD', hgD', hgS⟩ := Handle.exists_disc_generator.{u_2} ℓ hℓ1
@@ -5973,24 +5969,24 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
       intro x hx hfx
       rcases hval x hx with h | h | h
       · exact h.2
-      · exfalso; linarith [h.2, hfx.2]
-      · exfalso; linarith [h.2, hfx.2])
+      · exfalso; linarith only [h.2, hfx.2, hcβ, hε'1]
+      · exfalso; linarith only [h.2, hfx.2, hcβ, hε'1])
     (by
       intro y hy w hw hmem
       rcases hy with hy | hy
       · have h1 := hsb y w hw hmem
         have h2 := hge w hw
         rw [abs_lt] at h1
-        linarith [hy.2, h1.1]
-      · exact B'.hlev y ⟨hy.1, hy.2.trans (by linarith)⟩ w hw hmem)
+        linarith only [hy.2, h1.1, h2]
+      · exact B'.hlev y ⟨hy.1, hy.2.trans (by linarith only [hy.2, hcβ])⟩ w hw hmem)
     (μ := ℓ)
     (by
       intro x hx hfx
       rw [hkidx]
       rcases hval x hx with h | h | h
       · exact h.1
-      · exfalso; linarith [h.2]
-      · exfalso; linarith [h.2])
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1]
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1])
     hℓ1 gD hgD
   rw [Set.Icc_self a, hfilP] at hPslab
   have hQslab := GradientLikeStrip.slab_discClass_basis hf.smooth B'.D B'.hcrit B'.hε hεr
@@ -5998,27 +5994,27 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (by
       intro x hx hfx
       rcases hval x hx with h | h | h
-      · exfalso; linarith [h.2, hfx.1]
+      · exfalso; linarith only [h.2, hfx.1, hαc, hε'1]
       · exact h.2
-      · exfalso; linarith [hm' x hx h.2, hfx.2])
+      · exfalso; linarith only [h.2, hfx.2, hc'm, hm' x hx h.2, hε'1])
     (by
       intro y hy w hw hmem
       have h1 := hsb y w hw hmem
       rw [abs_lt] at h1
       rcases hy with hy | hy
-      · exact B'.hlev y ⟨le_trans (by linarith) hy.1, hy.2⟩ w hw hmem
+      · exact B'.hlev y ⟨le_trans (by linarith only [hαc]) hy.1, hy.2⟩ w hw hmem
       · rcases hval w hw with h | h | h
-        · linarith [h.2, hy.1, h1.2]
-        · linarith [h.2, hy.1, h1.2]
-        · linarith [hm' w hw h.2, hy.2, h1.1])
+        · linarith only [h.2, hy.1, h1.2, haα, hαc, hcβ, hε'1]
+        · linarith only [h.2, hy.1, h1.2]
+        · linarith only [hm' w hw h.2, hy.2, hc'm, h1.1, hε'1])
     (μ := ℓ + 1)
     (by
       intro x hx hfx
       rw [hkidx]
       rcases hval x hx with h | h | h
-      · exfalso; linarith [h.2]
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hε'1]
       · exact h.1
-      · exfalso; linarith [h.2])
+      · exfalso; linarith only [h.2, hfx])
     (by omega) gD' hgD'
   rw [hfilQ] at hQslab
   have hVc' : f ⁻¹' {a} ⊆ f ⁻¹' Icc a c' := by
@@ -6030,15 +6026,15 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (by
       intro x hx hfx
       rcases hval x hx with h | h | h
-      · linarith [h.2]
-      · linarith [h.2]
-      · linarith [hm' x hx h.2])
+      · linarith only [h.2, hfx, haα, hαc, hcβ, hβc', hε'1]
+      · linarith only [h.2, hfx, hβc', hε'1]
+      · linarith only [hm' x hx h.2, hfx, hc'm, hε'1])
     (j := ℓ + 1)
     (by
       intro x hx hfx
       rcases hval x hx with h | h | h
-      · exfalso; linarith [h.2]
-      · exfalso; linarith [h.2]
+      · exfalso; linarith only [h.2, hfx, haα, hαc, hcβ, hβc', hε'1]
+      · exfalso; linarith only [h.2, hfx, hβc', hε'1]
       · exact h.1)
   have hzero' : ∀ x : Handle.relativeHomologyPair (f ⁻¹' Icc a c') (f ⁻¹' {a}) ℓ, x = 0 := by
     intro x
@@ -6058,8 +6054,8 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     have hfq : f q = B'.β := B'.hQ q hqc (B'.mem_upperIndexCriticalPoints.1 hq).2
     rw [GradientLikeStrip.tripleBoundary_leftDisc hf.smooth B'.D hqc (μ := ℓ)
       (by rw [hkidx]; exact (B'.mem_upperIndexCriticalPoints.1 hq).2) B'.hε (B'.hrm q hqc) hac
-      (by rw [hfq]; exact hcβ) (by rw [hfq]; linarith) hc'b
-      (fun y hy => B'.hlev y ⟨le_trans (by linarith) hy.1, by rw [hfq] at hy; exact hy.2⟩) gD']
+      (by rw [hfq]; exact hcβ) (by rw [hfq]; linarith only [hβc', hε'1]) hc'b
+      (fun y hy => B'.hlev y ⟨le_trans (by linarith only [hαc]) hy.1, by rw [hfq] at hy; exact hy.2⟩) gD']
     exact hs q hq
   have hVc : f ⁻¹' {a} ⊆ f ⁻¹' Icc a B'.c := by
     intro x hx
@@ -6089,7 +6085,7 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
   have hsum : ∑ q ∈ B'.upperIndexCriticalPoints, B'.count p q * (s * v q) =
       ∑ q ∈ B'.upperIndexCriticalPoints, v q * (s * B'.count p q) := Finset.sum_congr rfl fun q _ => by ring
   rw [hsum]
-  linarith
+  linarith only [hind]
 
 end BlockConfig
 

@@ -888,17 +888,53 @@ private theorem morse_smooth_handle_attachment_relative_natural {m : ℕ} {H : T
                   (toBase := sublevelInclusion f (by linarith [hε]))
                   (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) φc)
                     (continuous_adjunctionLower (i := cellBoundaryInclusion k) φc)))  := by
-  rcases morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
-    hfp a ha hcompact hunique with
-    ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie,
-      ⟨η, hη, hηmain⟩, r, hr, hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, hmani,
-      Ψ₀, hrel₀, ⟨φc, hcelladj⟩⟩
-  refine ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie,
-    ⟨η, hη, hηmain⟩, r, hr, hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, ?_, ?_⟩
+  -- Extract the relative package by projection instead of a 30-field rcases:
+  -- destructing the large nested existential re-abstracts it at every field
+  -- and dominates this wrapper's proof elaboration.
+  let hmain := morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
+    hfp a ha hcompact hunique
+  let ε : ℝ := hmain.choose
+  let hεE := hmain.choose_spec
+  let hε : 0 < ε := hεE.choose
+  let hεaE := hεE.choose_spec
+  let hεa : ε ≤ a := hεaE.choose
+  let hgE := hεaE.choose_spec
+  let g : M → ℝ := hgE.choose
+  let hgE' := hgE.choose_spec
+  let hg : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) g := hgE'.choose
+  let hP := hgE'.choose_spec
+  let hvE := hP.2.2.2
+  let v : (x : M) → TangentSpace I x := hvE.choose
+  let hvP := hvE.choose_spec
+  let hΦE := hvP.2.2.2.2
+  let Φ : Diffeomorph I I M M (↑(⊤ : ℕ∞) : WithTop ℕ∞) := hΦE.choose
+  let hΦP := hΦE.choose_spec
+  let hηE := hΦP.2.2.1
+  let η : ℝ := hηE.choose
+  let hRE := hΦP.2.2.2
+  let r : ℝ := hRE.choose
+  let hrE := hRE.choose_spec
+  let hr : r ≠ 0 := hrE.choose
+  let hrsqE := hrE.choose_spec
+  let hrsq : r ^ 2 = 2 * ε := hrsqE.choose
+  let hδE := hrsqE.choose_spec
+  let δ₁ : ℝ := hδE.choose
+  let hδ₁₀E := hδE.choose_spec
+  let hδ₁₀ : 0 < δ₁ := hδ₁₀E.choose
+  let hδ₁rE := hδ₁₀E.choose_spec
+  let hδ₁r : δ₁ < r ^ 2 := hδ₁rE.choose
+  let hφE := hδ₁rE.choose_spec
+  let φ : AttachingRegion k (m + 1 - k) → SublevelSpace f (c - ε) := hφE.choose
+  let hφdata := hφE.choose_spec
+  let hφcE := hφdata.2.2.2.2.2.choose_spec.2
+  let φc : C(CellBoundary k, SublevelSpace f (c - ε)) := hφcE.choose
+  refine ⟨ε, hε, hεa, g, hg, hP.1, hP.2.1, hP.2.2.1, v, hvP.1, hvP.2.1, hvP.2.2.1,
+    hvP.2.2.2.1, Φ, hΦP.1, hΦP.2.1, ⟨η, hηE.choose_spec.1, hηE.choose_spec.2⟩, r, hr,
+    hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφdata.1, hφdata.2.1, hφdata.2.2.1, hφdata.2.2.2.1, ?_, ?_⟩
   · exact morseAttachedNaturalIsManifold hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
-  · refine ⟨morseAttachedNaturalDiffeomorphUpper hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
+  · exact ⟨morseAttachedNaturalDiffeomorphUpper hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
       morseAttachedNaturalDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
-      ⟨φc, hcelladj⟩⟩
+      ⟨φc, hφcE.choose_spec⟩⟩
 
 theorem one_critical_point_cell_attachment {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type}
     [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M]
@@ -921,10 +957,71 @@ theorem one_critical_point_cell_attachment {m : ℕ} {H : Type} [TopologicalSpac
         (toBase := sublevelInclusion f (by linarith [hε]))
         (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) φ)
           (continuous_adjunctionLower (i := cellBoundaryInclusion k) φ))) := by
-  rcases morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
-    hfp a ha hcompact hunique with
-    ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie, ⟨η, hη, hηmain⟩, r, hr,
-      hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, hmani, Ψ, hrel, ⟨φc, hcelladj⟩⟩
+  refine Exists.elim (morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd
+    hindex hfp a ha hcompact hunique) ?_
+  intro ε h1
+  refine Exists.elim h1 ?_
+  intro hε h2
+  refine Exists.elim h2 ?_
+  intro hεa h3
+  refine Exists.elim h3 ?_
+  intro g h4
+  refine Exists.elim h4 ?_
+  intro hg h5
+  refine And.elim ?_ h5
+  intro hg_le h6
+  refine And.elim ?_ h6
+  intro hgup h7
+  refine And.elim ?_ h7
+  intro hglow h8
+  refine Exists.elim h8 ?_
+  intro v h9
+  refine And.elim ?_ h9
+  intro hv h10
+  refine And.elim ?_ h10
+  intro hsupp h11
+  refine And.elim ?_ h11
+  intro hdf h12
+  refine And.elim ?_ h12
+  intro hrate h13
+  refine Exists.elim h13 ?_
+  intro Φ h14
+  refine And.elim ?_ h14
+  intro htransport h15
+  refine And.elim ?_ h15
+  intro htie h16
+  refine And.elim ?_ h16
+  intro hη h17
+  refine Exists.elim h17 ?_
+  intro r h18
+  refine Exists.elim h18 ?_
+  intro hr h19
+  refine Exists.elim h19 ?_
+  intro hrsq h20
+  refine Exists.elim h20 ?_
+  intro δ₁ h21
+  refine Exists.elim h21 ?_
+  intro hδ₁₀ h22
+  refine Exists.elim h22 ?_
+  intro hδ₁r h23
+  refine Exists.elim h23 ?_
+  intro φ h24
+  refine And.elim ?_ h24
+  intro hφb h25
+  refine And.elim ?_ h25
+  intro hφinj h26
+  refine And.elim ?_ h26
+  intro hφcl h27
+  refine And.elim ?_ h27
+  intro hsmooth h28
+  refine And.elim ?_ h28
+  intro hmani h29
+  refine Exists.elim h29 ?_
+  intro Ψ h30
+  refine And.elim ?_ h30
+  intro hrel h31
+  refine Exists.elim h31 ?_
+  intro φc hcelladj
   exact ⟨ε, hε, hεa, φc, hcelladj⟩
 
 theorem exists_contMDiff_isClosedEmbedding_attachingRegion {m : ℕ} {H : Type} [TopologicalSpace H]
@@ -961,12 +1058,25 @@ theorem exists_contMDiff_isClosedEmbedding_attachingRegion {m : ℕ} {H : Type} 
             φ₀ ∧
           Topology.IsClosedEmbedding φ₀ ∧
           ∀ p : AttachingRegion k (m + 1 - k), (φ₀ p).1 = (φ p).1) := by
-  rcases morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
-    hfp a ha hcompact hunique with
-    ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie, ⟨η, hη, hηmain⟩, r, hr,
-      hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, hmani, Ψ, hrel, ⟨φc, hcelladj⟩⟩
-  exact ⟨ε, hε, hεa, φ, hφb, hφinj, hφcl,
-    hsmooth (inferInstance : NeZero k) (inferInstance : NeZero (m + 1 - k))⟩
+  -- Extract the attaching-region data by projection through the nested
+  -- existential, using `Exists.choose`/`Exists.choose_spec`.  A monolithic
+  -- `rcases` here re-abstracts the large package at every field and dominates
+  -- the declaration's elaboration time.
+  let hmain := morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
+    hfp a ha hcompact hunique
+  let ε : ℝ := hmain.choose
+  let hε : 0 < ε := hmain.choose_spec.choose
+  let hεa : ε ≤ a := hmain.choose_spec.choose_spec.choose
+  let hrest := hmain.choose_spec.choose_spec.choose_spec
+  let hvE := hrest.choose_spec.choose_spec.2.2.2
+  let hΦE := hvE.choose_spec.2.2.2.2
+  let hRE := hΦE.choose_spec.2.2.2
+  let hδE := hRE.choose_spec.choose_spec.choose_spec
+  let hφE := hδE.choose_spec.choose_spec.choose_spec
+  let φ : AttachingRegion k (m + 1 - k) → SublevelSpace f (c - ε) := hφE.choose
+  let hφdata := hφE.choose_spec
+  exact ⟨ε, hε, hεa, φ, hφdata.1, hφdata.2.1, hφdata.2.2.1,
+    hφdata.2.2.2.1 (inferInstance : NeZero k) (inferInstance : NeZero (m + 1 - k))⟩
 
 end ManifoldCellAttachment
 

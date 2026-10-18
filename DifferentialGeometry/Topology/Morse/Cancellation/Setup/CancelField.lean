@@ -67,21 +67,12 @@ theorem exists_pos_inner_of_injective {P : E → F} {r : ℝ} (hr : 0 < r)
     ((hP.differentiableOn one_ne_zero).differentiableAt hball).hasFDerivAt
   have hcontD : ContinuousAt (fderiv ℝ P) 0 :=
     (hP.continuousOn_fderiv_of_isOpen Metric.isOpen_ball le_rfl).continuousAt hball
-  set ε := min (c / 2) (c ^ 2 / (8 * (‖L‖ + 1))) with hε
-  have hε0 : 0 < ε := lt_min (by positivity) (by positivity)
-  have hεc : ε ≤ c / 2 := min_le_left _ _
-  have hεL : 2 * ε * ‖L‖ ≤ c ^ 2 / 4 := by
-    have h1 : ε ≤ c ^ 2 / (8 * (‖L‖ + 1)) := min_le_right _ _
-    have h2 : 0 ≤ ‖L‖ := norm_nonneg _
-    have h3 : c ^ 2 / (8 * (‖L‖ + 1)) * ‖L‖ ≤ c ^ 2 / 8 := by
-      rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith only [sq_nonneg c]
-    linarith only [mul_le_mul_of_nonneg_right h1 h2, h3]
+  have hε0 : 0 < c / 4 := by positivity
   have hlo := (hasFDerivAt_iff_isLittleO_nhds_zero.1 hder)
   have hbound := Asymptotics.isLittleO_iff.1 hlo hε0
   rw [Metric.eventually_nhds_iff] at hbound
   obtain ⟨δ₁, hδ₁, hδ₁'⟩ := hbound
-  obtain ⟨δ₂, hδ₂, hδ₂'⟩ := Metric.continuousAt_iff.1 hcontD ε hε0
+  obtain ⟨δ₂, hδ₂, hδ₂'⟩ := Metric.continuousAt_iff.1 hcontD (c / 4) hε0
   refine ⟨min (min δ₁ δ₂) r, by positivity, fun v hv hvδ => ?_⟩
   have hv1 : ‖v‖ < δ₁ := lt_of_lt_of_le hvδ ((min_le_left _ _).trans (min_le_left _ _))
   have hv2 : ‖v‖ < δ₂ := lt_of_lt_of_le hvδ ((min_le_left _ _).trans (min_le_right _ _))
@@ -89,50 +80,57 @@ theorem exists_pos_inner_of_injective {P : E → F} {r : ℝ} (hr : 0 < r)
   simp only [zero_add, h0, sub_zero] at ha
   have hb' := hδ₂' (show dist v 0 < δ₂ by simpa using hv2)
   rw [dist_eq_norm] at hb'
-  set a := P v - L v with ha_def
-  set b := fderiv ℝ P v v - L v with hb_def
-  have hbb : ‖b‖ ≤ ε * ‖v‖ := by
-    have : b = (fderiv ℝ P v - L) v := by simp [hb_def]
-    rw [this]
+  have hbb : ‖fderiv ℝ P v v - L v‖ ≤ (c / 4) * ‖v‖ := by
+    have hsub : fderiv ℝ P v v - L v = (fderiv ℝ P v - L) v := by
+      simp
+    rw [hsub]
     calc ‖(fderiv ℝ P v - L) v‖ ≤ ‖fderiv ℝ P v - L‖ * ‖v‖ :=
           ContinuousLinearMap.le_opNorm _ _
-      _ ≤ ε * ‖v‖ := mul_le_mul_of_nonneg_right hb'.le (norm_nonneg _)
-  have hPv : P v = L v + a := by simp [ha_def]
-  have hDv : fderiv ℝ P v v = L v + b := by simp [hb_def]
-  rw [hPv, hDv, inner_add_left, inner_add_right, inner_add_right, real_inner_self_eq_norm_sq]
+      _ ≤ (c / 4) * ‖v‖ := mul_le_mul_of_nonneg_right hb'.le (norm_nonneg _)
   have hnv : 0 < ‖v‖ := norm_pos_iff.2 hv
-  have hLv : ‖L v‖ ≤ ‖L‖ * ‖v‖ := L.le_opNorm v
-  have hcv := hcL v
-  have i1 := abs_real_inner_le_norm (L v) b
-  have i2 := abs_real_inner_le_norm a (L v)
-  have i3 := abs_real_inner_le_norm a b
-  have e1 : -(‖L v‖ * ‖b‖) ≤ ⟪L v, b⟫ := (abs_le.1 i1).1
-  have e2 : -(‖a‖ * ‖L v‖) ≤ ⟪a, L v⟫ := (abs_le.1 i2).1
-  have e3 : -(‖a‖ * ‖b‖) ≤ ⟪a, b⟫ := (abs_le.1 i3).1
-  have hLb : ‖L v‖ * ‖b‖ ≤ ‖L‖ * ‖v‖ * (ε * ‖v‖) :=
-    mul_le_mul hLv hbb (norm_nonneg _) (by positivity)
-  have haL : ‖a‖ * ‖L v‖ ≤ ε * ‖v‖ * (‖L‖ * ‖v‖) :=
-    mul_le_mul ha hLv (norm_nonneg _) (by positivity)
-  have hab : ‖a‖ * ‖b‖ ≤ ε * ‖v‖ * (ε * ‖v‖) :=
-    mul_le_mul ha hbb (norm_nonneg _) (by positivity)
-  have hc2 : c ^ 2 * ‖v‖ ^ 2 ≤ ‖L v‖ ^ 2 := by
-    have := mul_le_mul hcv hcv (by positivity) (norm_nonneg _)
-    nlinarith only [this]
-  have hεε : ε * ε ≤ c ^ 2 / 4 := by
-    have hs := pow_le_pow_left₀ hε0.le hεc 2
-    nlinarith only [hs]
-  have hv2' : 0 < ‖v‖ ^ 2 := by positivity
-  have key : ‖L v‖ ^ 2 -
-      (‖L‖ * ‖v‖ * (ε * ‖v‖) + ε * ‖v‖ * (‖L‖ * ‖v‖) + ε * ‖v‖ * (ε * ‖v‖)) ≤
-      ‖L v‖ ^ 2 + ⟪L v, b⟫ + (⟪a, L v⟫ + ⟪a, b⟫) := by
-    linarith only [e1, e2, e3, hLb, haL, hab]
-  have hsum : ‖L‖ * ‖v‖ * (ε * ‖v‖) + ε * ‖v‖ * (‖L‖ * ‖v‖) +
-      ε * ‖v‖ * (ε * ‖v‖) = (2 * ε * ‖L‖ + ε * ε) * ‖v‖ ^ 2 := by ring
-  have hsum' : (2 * ε * ‖L‖ + ε * ε) * ‖v‖ ^ 2 ≤
-      (c ^ 2 / 4 + c ^ 2 / 4) * ‖v‖ ^ 2 :=
-    mul_le_mul_of_nonneg_right (add_le_add hεL hεε) hv2'.le
-  have hpos := mul_pos (pow_pos hc 2) hv2'
-  linarith only [key, hc2, hsum, hsum', hpos]
+  have hx : 3 * c / 4 * ‖v‖ ≤ ‖P v‖ := by
+    have hcv := hcL v
+    have harg : P v - (P v - L v) = L v := by rw [sub_sub_cancel]
+    have h : ‖L v‖ ≤ ‖P v‖ + ‖P v - L v‖ := by
+      calc ‖L v‖ = ‖P v - (P v - L v)‖ := by rw [harg]
+        _ ≤ ‖P v‖ + ‖P v - L v‖ := norm_sub_le _ _
+    have h1 : c * ‖v‖ ≤ ‖P v‖ + (c / 4) * ‖v‖ :=
+      hcv.trans (h.trans (add_le_add_right ha ‖P v‖))
+    have h2 : c * ‖v‖ - (c / 4) * ‖v‖ ≤ ‖P v‖ := sub_le_iff_le_add.2 h1
+    have h5 : 3 * c / 4 * ‖v‖ = c * ‖v‖ - (c / 4) * ‖v‖ := by ring
+    simpa only [h5] using h2
+  have hdiff : ‖P v - fderiv ℝ P v v‖ ≤ (c / 2) * ‖v‖ := by
+    have harg : P v - fderiv ℝ P v v = (P v - L v) - (fderiv ℝ P v v - L v) := by abel
+    calc ‖P v - fderiv ℝ P v v‖ = ‖(P v - L v) - (fderiv ℝ P v v - L v)‖ := by rw [harg]
+      _ ≤ ‖P v - L v‖ + ‖fderiv ℝ P v v - L v‖ := norm_sub_le _ _
+      _ ≤ (c / 4) * ‖v‖ + (c / 4) * ‖v‖ := add_le_add ha hbb
+      _ = (c / 2) * ‖v‖ := by ring
+  have hsplit : ⟪P v, fderiv ℝ P v v⟫ = ‖P v‖ ^ 2 - ⟪P v, P v - fderiv ℝ P v v⟫ := by
+    have h1 : ⟪P v, P v - fderiv ℝ P v v⟫ = ⟪P v, P v⟫ - ⟪P v, fderiv ℝ P v v⟫ := by
+      rw [inner_sub_right]
+    rw [h1, real_inner_self_eq_norm_sq, sub_sub_cancel]
+  have hcs : ⟪P v, P v - fderiv ℝ P v v⟫ ≤ ‖P v‖ * ‖P v - fderiv ℝ P v v‖ :=
+    real_inner_le_norm _ _
+  have hinner : ‖P v‖ * (‖P v‖ - ‖P v - fderiv ℝ P v v‖) ≤ ⟪P v, fderiv ℝ P v v⟫ := by
+    rw [hsplit, mul_sub, sq]
+    exact sub_le_sub_left hcs (‖P v‖ * ‖P v‖)
+  have hsub : (c / 4) * ‖v‖ ≤ ‖P v‖ - ‖P v - fderiv ℝ P v v‖ := by
+    have h1 : (3 * c / 4) * ‖v‖ - (c / 2) * ‖v‖ ≤
+        ‖P v‖ - ‖P v - fderiv ℝ P v v‖ :=
+      (sub_le_sub_right hx _).trans (sub_le_sub_left hdiff ‖P v‖)
+    have h2 : (3 * c / 4) * ‖v‖ - (c / 2) * ‖v‖ = (c / 4) * ‖v‖ := by ring
+    simpa only [h2] using h1
+  have hmono : ‖P v‖ * ((c / 4) * ‖v‖) ≤
+      ‖P v‖ * (‖P v‖ - ‖P v - fderiv ℝ P v v‖) :=
+    mul_le_mul_of_nonneg_left hsub (norm_nonneg _)
+  have hxpos : 0 < ‖P v‖ := by
+    have h3 : 0 < 3 * c / 4 * ‖v‖ := mul_pos (by positivity) hnv
+    exact lt_of_lt_of_le h3 hx
+  have hpos : 0 < ‖P v‖ * ((c / 4) * ‖v‖) :=
+    mul_pos hxpos (mul_pos hε0 hnv)
+  calc 0 < ‖P v‖ * ((c / 4) * ‖v‖) := hpos
+    _ ≤ ‖P v‖ * (‖P v‖ - ‖P v - fderiv ℝ P v v‖) := hmono
+    _ ≤ ⟪P v, fderiv ℝ P v v⟫ := hinner
 
 end CancelModel
 
@@ -632,53 +630,23 @@ theorem uq_w_z₀_sq : uq c.d.hk c.hkq (c.w c.z₀) ^ 2 = 2 * c.ε₂ := by
   linarith
 
 theorem σ_uq_w_z₀_pos : 0 < c.σ * uq c.d.hk c.hkq (c.w c.z₀) := by
-  have harm := c.morseNorm_armPt_lt c.i
-  have hv := (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i).1
-  have hT : c.ε₂ - c.ε ≤ 0 := by linarith [c.ε₂_lt_ε]
-  have hstay : ∀ s ∈ uIcc 0 (c.ε₂ - c.ε), c.D.flow s c.z₀ ∈ c.qBall := by
-    intro s hs
-    rw [uIcc_of_ge hT] at hs
-    exact image_mono (fun z hz => hz.1.trans_lt harm)
-      (flow_mem_of_posPart_eq_zero (D := c.D) c.hq harm hv hs.2)
-  have hne : ∀ s ∈ uIcc 0 (c.ε₂ - c.ε),
-      uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s c.z₀)) ≠ 0 := by
-    intro s hs
-    rw [uIcc_of_ge hT] at hs
-    have hmem : c.D.flow s c.z₀ ∈ c.d.χ ''
-        {z | morseNorm n z ≤ morseNorm n (c.d.armPt c.hkq c.ε c.i) ∧ posPart c.d.hk z = 0} :=
-      flow_mem_of_posPart_eq_zero (D := c.D) c.hq harm hv hs.2
-    obtain ⟨z, hz, hzx⟩ := hmem
-    have hzR : morseNorm n z ≤ c.d.R := hz.1.trans (harm.le.trans (c.D.hrm q c.hq).2)
-    have hz' : c.d.χ.symm (c.D.flow s c.z₀) = z := by
-      rw [← hzx, c.d.χ.left_inv (c.d.hsrc z hzR)]
-    rw [hz']
-    apply c.uq_ne_zero_of_f_lt hzR
-    have hfle : f (c.D.flow s c.z₀) ≤ f q :=
-      f_flow_le_f_p_of_posPart_eq_zero (D := c.D) c.hq harm hv hs.2
-    rw [hzx]
-    refine lt_of_le_of_ne hfle ?_
-    intro hfeq
-    have hu : uq c.d.hk c.hkq z = 0 := by
-      rw [← hzx, c.f_chart_q hzR, hz.2] at hfeq
-      simp only [norm_zero] at hfeq
-      nlinarith [sq_nonneg (uq c.d.hk c.hkq z)]
-    have hz0 : z = 0 := eq_zero_of_uq_eq_zero c.d.hk c.hkq hu hz.2
-    have hq' : c.D.flow s c.z₀ = q := by rw [← hzx, hz0, c.d.hχ0]
-    have := congrArg (c.D.flow (-s)) hq'
-    rw [flow_neg_flow, c.D.flow_crit c.hq] at this
-    have hf := c.f_z₀
-    rw [this] at hf
+  have hy : morseNorm n (c.d.armPt c.hkq c.ε c.i) ^ 2 < 3 * c.ε := by
+    have h1 := c.d.morseNorm_sq_of_mem_leftModelSphere
+      (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i)
     linarith [c.hε]
-  have h := c.uq_sign_const hstay hne
-  rw [← c.π_z₀] at h
-  have hz₀ : c.d.χ.symm c.z₀ = c.d.armPt c.hkq c.ε c.i := by
-    unfold z₀
-    exact c.d.χ.left_inv (c.d.hsrc _ (harm.le.trans (c.D.hrm q c.hq).2))
-  rw [hz₀, c.armPt_eq, uq_smul, c.uq_e₀', mul_one] at h
-  have hσ := c.σ_sq
+  have h := c.uq_mul_uq_w_pos (y := c.d.armPt c.hkq c.ε c.i) hy
+    c.z₀_mem_openChartTube.1
+  have huq : uq c.d.hk c.hkq (c.d.armPt c.hkq c.ε c.i) = c.σ * Real.sqrt (2 * c.ε) := by
+    rw [c.armPt_eq, uq_smul, c.uq_e₀', mul_one]
+  rw [huq] at h
+  change 0 < uq c.d.hk c.hkq (c.w c.z₀) * (c.σ * Real.sqrt (2 * c.ε)) at h
   have hs := c.sqrt_two_ε_pos
-  change 0 < c.σ * uq c.d.hk c.hkq (c.d.χ.symm (c.D.π c.c₂ c.z₀))
-  nlinarith [mul_pos hs hs]
+  have h' : 0 < (c.σ * uq c.d.hk c.hkq (c.w c.z₀)) * Real.sqrt (2 * c.ε) := by
+    have e : uq c.d.hk c.hkq (c.w c.z₀) * (c.σ * Real.sqrt (2 * c.ε)) =
+        (c.σ * uq c.d.hk c.hkq (c.w c.z₀)) * Real.sqrt (2 * c.ε) := by
+      ring
+    rwa [e] at h
+  exact (mul_pos_iff_of_pos_right hs).1 h'
 
 theorem w_z₀ : c.w c.z₀ = (c.σ * Real.sqrt (2 * c.ε₂)) • c.e₀' := by
   have hζ : c.ζ c.z₀ = 0 := by
