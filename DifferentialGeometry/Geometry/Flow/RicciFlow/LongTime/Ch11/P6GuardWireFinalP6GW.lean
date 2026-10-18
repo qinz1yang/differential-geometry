@@ -172,13 +172,13 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
       exact htl n
     have hact : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
       (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) hv1.le
-    have hsm := ObservedHistory.stageMetric_last_of_lt (H := (K n).toHistory) (h := hfin)
     have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr hRpos
     have hRadL' : Rad ≤ L n :=
       hRadL.trans (div_le_self hL0 (by norm_num))
     refine ⟨?_, ?_, ?_⟩
     · -- (1) witness at the top time
       intro x hx hRx
+      clear hW hK hC2 hav hvL
       have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
           (yk x' : ((K n).toHistory.stage k).Carrier), HEq (y n) yk →
           x' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
@@ -207,17 +207,18 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
         exact (hgood n (σ n) (has n) le_rfl hvL0 x' hd hR').1
       have hx' : x ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
           (σ n)) (yG n) (Rad / Real.sqrt (R n)) := by
-        rw [hsm, hσ n, hRn n]
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
         exact hx
       have hR' : Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric
           (Fin.last (K n).eventCount) (σ n)) x := by
-        rw [hsm, hσ n]
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n]
         exact hRx.le
       have hres := key (Fin.last (K n).eventCount) hact (yG n) x (hyG n) hx' hR'
-      rw [hsm, hσ n] at hres
+      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n] at hres
       exact hres
     · -- (2) gradient on the window
       intro x hx v' hv' hwin hRx hg ξ
+      clear hK hβT hRadD hκ
       have hτ0 : 0 ≤ v' := ((K n).toHistory.time_nonneg _).trans hv'.1.le
       have hτh : v' ≤ (K n).toHistory.horizon := (hv'.2.trans (htK n)).le
       let τ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v', hτ0, hτh⟩
@@ -261,15 +262,15 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
         exact hW x'' hx'' v' hs1 hs2 htk hRk hgk
       have hx' : x ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
           (σ n)) (yG n) (Rad / Real.sqrt (R n)) := by
-        rw [hsm, hσ n, hRn n]
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
         exact hx
       have hRv : Cg * R n < metricScalarAt ((K n).toHistory.stageMetric
           (Fin.last (K n).eventCount) v') x := by
-        rw [hsm]
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)]
         exact hRx
       have hg' : GuardKX_C11KX (metricScalarAt ((K n).toHistory.stageMetric
           (Fin.last (K n).eventCount) (σ n))) (Cg * R n) Ct (σ n) v' x := by
-        rw [hsm, hσ n]
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n]
         exact hg
       have hd := key2 (Fin.last (K n).eventCount) hact h1 h2 x (yG n) (hyG n) hx' hv'.1 hRv
         hg'
@@ -291,7 +292,7 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
         intro h1' h2' x' hd' hR'
         exact (hgood n τ hav' hvs' hvL' x' hd' hR').1
       have hres := key3 (Fin.last (K n).eventCount) hactτ h1 h2 x hd hRv.le
-      rw [hsm] at hres
+      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)] at hres
       obtain ⟨W, -⟩ := hres
       have hR0 : 0 ≤ (((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v' x :=
         W.Q_pos.le
@@ -299,6 +300,7 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
         (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
     · -- (3) κ on the window, trivial trace
       intro τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball
+      clear hW hC2 hav hvL
       have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
         (K n).toHistory.activeStage_eq_last_of_time_last_le τ hτ3.le
       have hτσ : τ ≤ σ n := by
@@ -319,7 +321,7 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
         exact ⟨z', HEq.rfl, hz'⟩
       have hzD : z ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
           (σ n)) (yG n) (D / Real.sqrt (R n)) := by
-        rw [hsm, hσ n, hRn n]
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
         exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right hRadD (Real.sqrt_nonneg _)) hz
       obtain ⟨x, hxz, hxb⟩ := key (Fin.last (K n).eventCount) hact (yG n) z (hyG n) hzD
       have hwin' : (σ n : ℝ) - T / R n ≤ τ := by

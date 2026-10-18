@@ -178,11 +178,8 @@ theorem EdgeFamily.collar_height_KA5
     have hrj := hρ j
     have hrp := hρ p
     let Fs := F.smoothing
-    have hq : ∀ y, Fs y / ρ j / (ρ y / ρ j) = Fs y / ρ y := fun y => by
-      have := hρ y
-      field_simp
-    have hqf : (fun y => Fs y / ρ j / (ρ y / ρ j)) = fun y => Fs y / ρ y := funext hq
-    have hmetq := MetricSpace.rescale_inv_ratio mX hrj hrp
+    have hqf : (fun y => Fs y / ρ j / (ρ y / ρ j)) = fun y => Fs y / ρ y :=
+      funext fun y => div_div_div_cancel_right₀ (hρ j).ne' _ _
     unfold EdgeFamily.coord at hcoord
     rw [dite_eq_left hj] at hcoord
     have hWall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y), g.inner y w₀ w₀ = 1 →
@@ -190,11 +187,8 @@ theorem EdgeFamily.collar_height_KA5
           (ρ j • w₀) = 1 := fun y w₀ hw₀ => by
       rw [scaleMetric_inner, gInner_smul_self, hw₀]
       field_simp
-    have hlinall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y),
-        mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y (ρ j • w₀) =
-          ρ j * mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y w₀ := fun y w₀ => by
-      rw [map_smul, smul_eq_mul]
-    have e1all : ∀ a : ℝ, ρ p / ρ j * (ρ j * a) = ρ p * a := fun a => by field_simp
+    have e1all : ∀ a : ℝ, ρ p / ρ j * (ρ j * a) = ρ p * a := fun a => by
+      rw [← mul_assoc, div_mul_cancel₀ _ (hρ j).ne']
     have e2all : ∀ d : ℝ, ((ρ j)⁻¹ * d / (ρ p / ρ j))⁻¹ = ρ p / d := fun d => by
       by_cases hd0 : d = 0
       · simp [hd0]
@@ -213,15 +207,19 @@ theorem EdgeFamily.collar_height_KA5
       rw [hc']
       exact hd
     have hcoord' : |C.coord p| ≤ 10 * Δ := hcoord
-    have h1' : Δ / 10 ≤ Fs p / ρ j / (ρ p / ρ j) := by rw [hq]; exact h1
-    have h2' : Fs p / ρ j / (ρ p / ρ j) ≤ 10 * Δ := by rw [hq]; exact h2
+    have h1' : Δ / 10 ≤ Fs p / ρ j / (ρ p / ρ j) := by
+      rw [div_div_div_cancel_right₀ (hρ j).ne']
+      exact h1
+    have h2' : Fs p / ρ j / (ρ p / ρ j) ≤ 10 * Δ := by
+      rw [div_div_div_cancel_right₀ (hρ j).ne']
+      exact h2
     obtain ⟨hqq, ⟨Φ, hΦ⟩, hJsm, -, -, -, -, htest⟩ := C.collar p hmem hcoord' h1' h2'
     refine ⟨fun z => (@planeComparisonMap X mR C.Qn C.center p Δ (ρ p / ρ j) z).snd, ?_, ?_⟩
     · let Φs := @KleinerLottApprox.mapTargetIsometryAt X _ _
         ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
         _ _ _ _ _ Φ planeSwap_KA5 (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
       obtain ⟨φ', hφ'⟩ := exists_finOne_split_KA3 Φs
-      obtain ⟨φ'', hφ''⟩ := exists_kla_transport_KA3 hmetq φ'
+      obtain ⟨φ'', hφ''⟩ := exists_kla_transport_KA3 (MetricSpace.rescale_inv_ratio mX hrj hrp) φ'
       refine ⟨φ'', fun z => ?_⟩
       rw [hφ'' z, hφ' z]
       congr 1
@@ -251,17 +249,15 @@ theorem EdgeFamily.collar_height_KA5
         have e : ρ p / ρ j = (ρ j)⁻¹ * ρ p := by ring
         rw [e]
         exact mul_lt_mul_of_pos_left hsep (inv_pos.mpr hrj)
-      have hgeoj := hgeo (ρ j) hrj
-      have hT := htest y hy' z hz' hsep' (ρ j • w₀) (hWall y w₀ hw₀) hgeoj
       have hJd := (hJsm.contMDiffAt (isOpen_ball.mem_nhds hy300)).mdifferentiableAt (by simp)
-      have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le_KA2 _ _) hT
+      have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le_KA2 _ _)
+        (htest y hy' z hz' hsep' (ρ j • w₀) (hWall y w₀ hw₀) (hgeo (ρ j) hrj))
       rw [PiLp.smul_apply, PiLp.smul_apply, PiLp.sub_apply, planeReferenceIsometry_apply_one,
         planeReferenceIsometry_apply_one, smul_eq_mul, smul_eq_mul,
-        mvfderiv_edgeRef_one_KA5 hJd, hlinall y w₀, hqf] at h1c
+        mvfderiv_edgeRef_one_KA5 hJd, map_smul, smul_eq_mul, hqf] at h1c
       have hdist : @dist X mR.toDist y z = (ρ j)⁻¹ * @dist X mX.toDist y z := rfl
       rw [hdist] at h1c
-      rw [e1all, e2all] at h1c
-      exact h1c
+      simpa only [e1all, e2all] using h1c
 
 /-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP04_KA5

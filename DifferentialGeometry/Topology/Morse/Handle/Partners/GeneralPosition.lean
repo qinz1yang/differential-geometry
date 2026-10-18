@@ -727,13 +727,12 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
     ∃ r, ∃ hr : r ∈ crit, f r ≤ c ∧ ∃ T, T ≤ 0 ∧ D.flow T x ∈ (D.chart r hr).χ ''
       {y | morseNorm n y < D.rm r hr ∧ posPart (D.chart r hr).hk y = 0} := by
   classical
-  have _ := hcrit
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   have hab : a < b := hf.lt
-  set e : M → ℝ := fun p => if hp : p ∈ crit then
-    (D.chart p hp).r₀ ^ 2 / 4 + D.rm p hp ^ 2 / 16 else 1 with hedef
+  let e : M → ℝ := fun p => if hp : p ∈ crit then
+    (D.chart p hp).r₀ ^ 2 / 4 + D.rm p hp ^ 2 / 16 else 1
   have he : ∀ p (hp : p ∈ crit), e p = (D.chart p hp).r₀ ^ 2 / 4 + D.rm p hp ^ 2 / 16 :=
-    fun p hp => by simp only [hedef, hp, ↓reduceDIte]
+    fun p hp => by simp only [e, hp, ↓reduceDIte]
   have hepos : ∀ p (hp : p ∈ crit), 0 < e p := fun p hp => by
     rw [he p hp]
     have := D.rm_pos p hp
@@ -742,9 +741,9 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
     intro p hp
     have h1 := (D.hrm p hp).1
     have h2 := (D.chart p hp).hr₀
-    have h3 : 4 * (D.chart p hp).r₀ ^ 2 < D.rm p hp ^ 2 := by nlinarith
+    have h3 : 4 * (D.chart p hp).r₀ ^ 2 < D.rm p hp ^ 2 := by nlinarith only [h1, h2]
     rw [he p hp]
-    constructor <;> linarith
+    constructor <;> linarith only [h3]
   have hr'gt : ∀ p (hp : p ∈ crit), (D.chart p hp).r₀ < Real.sqrt (2 * e p) := fun p hp =>
     (Real.lt_sqrt (D.chart p hp).hr₀.le).2 (her p hp).1
   let P : M → Prop := fun z => ∃ r, ∃ hr : r ∈ crit, f r ≤ c ∧ ∃ T, T ≤ 0 ∧
@@ -752,7 +751,7 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
       {y | morseNorm n y < D.rm r hr ∧ posPart (D.chart r hr).hk y = 0}
   have hPshift : ∀ z s, s ≤ 0 → P (D.flow s z) → P z := by
     rintro z s hs ⟨r, hr, hfr, T, hT, hmem⟩
-    refine ⟨r, hr, hfr, s + T, by linarith, ?_⟩
+    refine ⟨r, hr, hfr, s + T, by linarith only [hs, hT], ?_⟩
     rwa [D.flow_flow] at hmem
   have key : ∀ N : ℕ, ∀ z, a < f z → (∀ t, t ≤ 0 → f (D.flow t z) ≤ c) →
       (crit.filter (fun r => f z < f r + e r)).card = N → P z := by
@@ -760,16 +759,16 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
     induction N using Nat.strong_induction_on with
     | _ N ih =>
     intro z hz hbdz hN
-    have hzc : f z ≤ c := by simpa using hbdz 0 le_rfl
+    have hzc : f z ≤ c := by simpa only [D.flow_zero] using hbdz 0 le_rfl
     have hzb : f z < b := lt_of_le_of_lt hzc hcb
     rcases D.mem_regularFlowDomain_or_exists_throughBall (c := b) (fun p _ => Real.sqrt (2 * e p)) hr'gt
         ⟨hz, hzb⟩ with hΩ | ⟨r, hr, hthr⟩
     · exfalso
       have h1 := GradientLikeStrip.f_flow_eq_sub_of_mem_regularFlowDomain hfs (right_mem_Icc.2 hab.le) hΩ _
         right_mem_uIcc
-      have h2 := hbdz (f z - b) (by linarith)
+      have h2 := hbdz (f z - b) (by linarith only [hzc, hcb])
       rw [h1] at h2
-      linarith
+      linarith only [h2, hcb]
     · obtain ⟨-, s, hs, hmem⟩ := hthr
       rw [uIcc_of_ge (by linarith)] at hs
       obtain ⟨y, hy, hyx⟩ := hmem
@@ -783,7 +782,7 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
       have he0 := hepos r hr
       have hyrm : morseNorm n y < D.rm r hr := by
         apply lt_of_pow_lt_pow_left₀ 2 hrm0.le
-        linarith
+        linarith only [hysq, hrm8, he0]
       have hyR : morseNorm n y ≤ (D.chart r hr).R := hyrm.le.trans (D.hrm r hr).2
       have hfy : f (D.flow s z) = morseNormalForm (D.chart r hr).hk (f r) y := by
         rw [← hyx]; exact (D.chart r hr).hnorm y hyR
@@ -795,10 +794,10 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
         have hr₀ := (D.chart r hr).hr₀
         have hθ₀ : 0 < (morseNorm n y ^ 2 + (D.chart r hr).r₀ ^ 2)⁻¹ := by positivity
         set θ₀ := (morseNorm n y ^ 2 + (D.chart r hr).r₀ ^ 2)⁻¹ with hθ₀def
-        have hcr : 0 < f r - c := by linarith
+        have hcr : 0 < f r - c := by linarith only [hlt]
         set m := θ₀ * (2 * (f r - c)) with hmdef
         have hm0 : 0 < m := by positivity
-        have har : 0 < f r - a + 1 := by linarith
+        have har : 0 < f r - a + 1 := by linarith only [hz, hzc, hlt]
         set T := (f r - a + 1) / m with hTdef
         have hT0 : 0 ≤ T := by positivity
         have hstay : ∀ u, u ≤ 0 → D.flow u (D.flow s z) ∈ (D.chart r hr).χ ''
@@ -827,15 +826,15 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
           rw [hwe]
           have hth := ModelField.theta_ge_of_le hr₀ hw1
           have hbu : f (D.flow u (D.flow s z)) ≤ c := by
-            rw [D.flow_flow]; exact hbdz _ (by linarith [hu.2, hs.2])
+            rw [D.flow_flow]; exact hbdz _ (by linarith only [hu.2, hs.2])
           have hsqw :=
             DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
               (D.chart r hr).hk w
           rw [hw2, norm_zero] at hsqw
           rw [hwf, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hw2,
             norm_zero] at hbu
-          have hw2c : 2 * (f r - c) ≤ morseNorm n w ^ 2 := by nlinarith
-          exact mul_le_mul hth hw2c (by linarith) (ModelField.theta_pos hr₀ w).le
+          have hw2c : 2 * (f r - c) ≤ morseNorm n w ^ 2 := by nlinarith only [hbu, hsqw]
+          exact mul_le_mul hth hw2c (by linarith only [hcr]) (ModelField.theta_pos hr₀ w).le
         have hlin := ModelField.nf_le_linear_of_rate (D.chart r hr).hk (f r) hγ hm 0
           ⟨by linarith, le_rfl⟩
         obtain ⟨w0, -, -, hw0e, hw0f⟩ := hγeq 0 le_rfl
@@ -847,19 +846,24 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
           rw [hTdef]; field_simp; ring
         rw [hmT] at hlin
         linarith
-      · have hball : 2 * e r + 2 * ‖negPart (D.chart r hr).hk y‖ ^ 2 < D.rm r hr ^ 2 := by
-          nlinarith [sq_nonneg ‖posPart (D.chart r hr).hk y‖]
+      · have hPN : ‖negPart (D.chart r hr).hk y‖ ^ 2 +
+            ‖posPart (D.chart r hr).hk y‖ ^ 2 < 2 * e r := by
+          rw [← hsq]; exact hysq
+        have hNlt : ‖negPart (D.chart r hr).hk y‖ ^ 2 < 2 * e r :=
+          lt_of_le_of_lt (le_add_of_nonneg_right (sq_nonneg _)) hPN
+        have hball : 2 * e r + 2 * ‖negPart (D.chart r hr).hk y‖ ^ 2 < D.rm r hr ^ 2 := by
+          linarith only [hNlt, (her r hr).2, he0]
         have hnfy : morseNormalForm (D.chart r hr).hk (f r) y < f r + e r := by
           rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-          nlinarith [sq_nonneg ‖negPart (D.chart r hr).hk y‖]
+          nlinarith only [hPN, sq_nonneg ‖negPart (D.chart r hr).hk y‖]
         obtain ⟨t, ht0, hft, -, -⟩ :=
           GradientLikeStrip.exists_exit_asc hfs hr (hepos r hr) hball hv0 hnfy.le
         rw [hyx, D.flow_flow] at hft
-        have hst : s + -t ≤ 0 := by linarith [hs.2]
+        have hst : s + -t ≤ 0 := by linarith only [hs.2, ht0]
         have hz' : a < f (D.flow (s + -t) z) :=
           lt_of_lt_of_le hz (GradientLikeStrip.le_f_flow_of_nonpos hfs z hst)
         have hbd' : ∀ u, u ≤ 0 → f (D.flow u (D.flow (s + -t) z)) ≤ c := fun u hu => by
-          rw [D.flow_flow]; exact hbdz _ (by linarith)
+          rw [D.flow_flow]; exact hbdz _ (by linarith only [hu, hst])
         have hsub : crit.filter (fun q => f (D.flow (s + -t) z) < f q + e q) ⊆
             crit.filter (fun q => f z < f q + e q) := by
           intro q
@@ -878,18 +882,18 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
         have hlt := Finset.card_lt_card hss
         rw [hN] at hlt
         exact hPshift z _ hst (ih _ hlt _ hz' hbd' rfl)
-  have hxc : f x ≤ c := by simpa using hbd 0 le_rfl
+  have _ := hcrit
+  have hxc : f x ≤ c := by simpa only [D.flow_zero] using hbd 0 le_rfl
   rcases hx.lt_or_eq with hlt | heq
   · exact key _ x hlt hbd rfl
   · have hunit : dfV I f D.V x = -1 :=
       D.unit x ⟨hx, hxc.trans hcb.le⟩ fun p hp hmem =>
         (D.inStrip p hp (D.smallBall_subset_image_ball p hp hmem)).1.ne' heq.symm
     have hd : HasDerivAt (fun s => f (D.flow s x)) (-1) 0 := by
-      have := GradientLikeStrip.hasDerivAt_f_flow (D := D) hfs x 0
-      rwa [D.flow_zero, hunit] at this
-    rw [hasDerivAt_iff_tendsto_slope] at hd
+      simpa only [D.flow_zero, hunit] using
+        GradientLikeStrip.hasDerivAt_f_flow (D := D) hfs x 0
     have h1 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-      (tendsto_order.1 hd).2 0 (by norm_num)
+      (tendsto_order.1 hd.tendsto_slope).2 0 (by norm_num)
     have h2 : ∀ᶠ t in 𝓝[<] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
       h1.filter_mono (nhdsWithin_mono _ fun t (ht : t < 0) => ht.ne)
     obtain ⟨t, ht, ht0⟩ := (h2.and self_mem_nhdsWithin).exists
@@ -897,9 +901,9 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
     rw [slope_def_field, sub_zero, D.flow_zero] at ht
     have hft : f x < f (D.flow t x) := by
       have := (div_lt_iff_of_neg ht0').1 ht
-      linarith
+      linarith only [this]
     have hbd' : ∀ u, u ≤ 0 → f (D.flow u (D.flow t x)) ≤ c := fun u hu => by
-      rw [D.flow_flow]; exact hbd _ (by linarith)
+      rw [D.flow_flow]; exact hbd _ (by linarith only [hu, ht0'])
     exact hPshift x t ht0'.le (key _ _ (lt_of_eq_of_lt heq hft) hbd' rfl)
 
 theorem isThin_nonReaching_below (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)

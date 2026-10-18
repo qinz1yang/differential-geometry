@@ -159,14 +159,27 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 /-- `g₁ = Ψ₀ ∘ F_∂` pointwise on the v2 slot. -/
 theorem g₁_apply_V2_BAUGD (p : W.Carrier) :
     C.g₁ p = (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) := by
-  unfold BoundaryGaf02Chain.g₁ BoundaryGaf02Chain.Ψ
+  have hg : ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ),
+      C'.g₁ = C'.Ψ 0 ∘ S.boundaryOriginalMap := fun _ _ _ => rfl
+  have hΨ : ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ)
+      (f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+      C'.Ψ 0 ∘ f = Φ'.adjust 0 (C'.slot 0).map ∘ f := fun _ _ _ _ => rfl
+  rw [hg (actualSlotsV2_BAUGD S) DP.toBoundaryAugmentedData C,
+    hΨ (actualSlotsV2_BAUGD S) DP.toBoundaryAugmentedData C (S.boundaryOriginalMap)]
   rfl
 
 /-- `g₂ = Ψ₁ ∘ g₁` pointwise on the v2 slot. -/
 theorem g₂_apply_V2_BAUGD (p : W.Carrier) :
     C.g₂ p = (actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) := by
-  unfold BoundaryGaf02Chain.g₂ BoundaryGaf02Chain.Ψ
-  rfl
+  have h : ∀ {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
+      (C' : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (p' : W.Carrier),
+      C'.g₂ p' = Φ.adjust 1 (C'.slot 1).map (C'.g₁ p') := by
+    intro Φ D C' p'
+    unfold BoundaryGaf02Chain.g₂ BoundaryGaf02Chain.Ψ
+    rfl
+  exact h C p
 
 /-- `E = Ψ₂ ∘ g₂` pointwise on the v2 slot. -/
 theorem E_apply_V2_BAUGD (p : W.Carrier) :

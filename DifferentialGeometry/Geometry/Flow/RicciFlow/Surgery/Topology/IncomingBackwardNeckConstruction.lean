@@ -89,9 +89,11 @@ theorem eventually_nonempty_incomingBackwardNeck
     L.exists_historical_neck_error_bound hτ x hx hδ k hk nk N hcenter hfit hmap hK hcapture hbudget
   have hscale (n : ℕ) : (N n).scale = metricScalarAt L.metric x := by
     rw [(N n).scale_scalar, hcenter n]
+  have hleft0 : (metricScalarAt L.metric x)⁻¹ ≤ H.time i.succ - H.time i.castSucc :=
+    L.inv_scalar_le_time_length_of_strongNecks hτ x hx nk
   have hleft (n : ℕ) : (N n).scale⁻¹ ≤ H.time i.succ - H.time i.castSucc := by
     rw [hscale]
-    exact L.inv_scalar_le_time_length_of_strongNecks hτ x hx nk
+    exact hleft0
   filter_upwards [hbound] with n hn
   let r := Real.sqrt ((N n).scale⁻¹)
   have hr : 0 < r := Real.sqrt_pos.mpr (inv_pos.mpr (N n).scale_pos)
@@ -103,9 +105,11 @@ theorem eventually_nonempty_incomingBackwardNeck
       have hji := stage_index_eq_of_backward_window (N n) (hleft n) j hj (by rwa [← hrsq])
       subst j
       exact ⟨fun z => ((N n).chart z).1, continuous_subtype_val.comp (N n).chart.continuous⟩
-  let metric := L.neckMetric (N n)
-  let jets := fun q (v : Icc (-1 : ℝ) 0) =>
-    ((N n).scale * (N n).scale⁻¹ ^ q) •
+  let metric : ℝ → SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) := L.neckMetric (N n)
+  let jets : (b : ℕ) → (v : Icc (-1 : ℝ) 0) →
+      Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
+    fun q (v : Icc (-1 : ℝ) 0) =>
+      ((N n).scale * (N n).scale⁻¹ ^ q) •
       (N n).tensorPullback (B q (H.time i.succ + v.1 / (N n).scale)) - cylinderJet δ q v.1
   refine ⟨{ radius_pos := hr
             left_nonneg := (H.time_nonneg i.castSucc).trans (by linarith only [hleft n, hrsq])
@@ -140,11 +144,10 @@ theorem eventually_nonempty_incomingBackwardNeck
     have hh := L.neckMetric_inner_before (N n) hv.2 z V W
     have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := NeckCylinderModel)
       (J := ThreeModel) (N n).chart z
-    have hchart : (chart i hj ha : neckBuffer δ → (H.stage i.castSucc).Carrier) =
-        fun z => ((N n).chart z).1 := rfl
     have hde : mfderiv NeckCylinderModel ThreeModel (chart i hj ha) z =
-        mfderiv NeckCylinderModel ThreeModel (N n).chart z := by rw [hchart]; exact hd
-    rw [← htime, ← hQ] at hh
+        mfderiv NeckCylinderModel ThreeModel (N n).chart z := hd
+    simp only [← htime] at hh
+    simp only [← hQ] at hh
     rw [← hde] at hh
     exact hh
   · intro q v z
@@ -158,17 +161,9 @@ theorem eventually_nonempty_incomingBackwardNeck
         (shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer δ) := by
       simpa only [min_eq_left v.2.2] using hbg
-    change Real.sqrt (normSq0S
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
-      z (a + 2)
-      (cylinderTensorCovDeriv
-        ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
-          (neckBuffer δ)) (jets b v) a z)) ≤ η
+    dsimp only
     rw [cylinderTensorCovDeriv_eq_tensor02CovDeriv]
-    change tensor02CovDerivNormWith a (jets b v)
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
-        (neckBuffer δ)) z ≤ η
+    dsimp only [tensor02CovDerivNormWith] at hh
     have hs := hscale n
     rw [← hbg']
     dsimp only [jets]
