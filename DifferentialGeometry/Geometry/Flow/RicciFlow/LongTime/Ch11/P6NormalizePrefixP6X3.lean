@@ -6,15 +6,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RoomDistSigm
 
 P6WIRE 对照表（build-logs/scratch/S-CH11-P6WIRE/TABLE.md）S1/S4/S5 的修复（后缀 `_P6X3`）：
 * **S1**：`T₀ Qt : ℕ → ℝ`（records late 阈值、**重标度**导数阈值）与 `Ctime₀` 在 selection **之前**给出；
-  坏种子取在 `K₁ = max (k+1) (Qt k + 1)`、`T = max (k+1) (2 T₀ k)` 处，于是迟度
-  `T₀ k ≤ c·ãSeed = t − r² > t/2` 与 `Qt k < R̃` 由 selection 输出**证出**，进 `hPNP` 前缀而非
-  gap 结论。
-  原尺度导数阈值 = `Qt n / c n`（`c n·(Qt n/c n) = Qt n`）；`Qt` 取重标度单位是必须的——原尺度固定阈值
-  `Q < R_orig` 不可证（`R_orig ≥ K₁ r⁻²`，`r` 无上界）。
+ 坏种子取在 `K₁ = max (k+1) (Qt k + 1)`、`T = max (k+1) (2 T₀ k)` 处，于是迟度
+ `T₀ k ≤ c·ãSeed = t − r² > t/2` 与 `Qt k < R̃` 由 selection 输出**证出**，进 `hPNP` 前缀而非
+ gap 结论。
+ 原尺度导数阈值 = `Qt n / c n`（`c n·(Qt n/c n) = Qt n`）；`Qt` 取重标度单位是必须的——原尺度固定阈值
+ `Q < R_orig` 不可证（`R_orig ≥ K₁ r⁻²`，`r` 无上界）。
 * **S4**：`hPNP` 前缀保留原尺度种子 `Tno pTo r`、`hsmall`、`hvol`（`A⁻¹ r³ ≤ ballVolume`）与 `A`；重标度种子
-  `Tn pT` 由 `let` 给出（`c = r²`）。
+ `Tn pT` 由 `let` 给出（`c = r²`）。
 * **S5**：selection 换 P6REST2 retained 版 `selection_of_bad_sequence_retained_P6R2`（于重标度 history，
-  `r̃ = 1`）：前缀多 `R̃ ≤ ρ̃(T̃n)⁻²`、per-n `hroom`、ball `(A+1)·1`、`hdistσ`（`hdistσ_of_retained_P6R2`，
+ `r̃ = 1`）：前缀多 `R̃ ≤ ρ̃(T̃n)⁻²`、per-n `hroom`、ball `(A+1)·1`、`hdistσ`（`hdistσ_of_retained_P6R2`，
   `Aκ = A + 3`）。
 * `lateCoreAt_of_normalized_prefix_P6X3` / **`canonicalLateCore_of_normalized_prefix_P6X3`**
   （`A ≤ 1` 借 `max A 2`）；`example`：旧 G4a `canonicalLateCore_of_normalizedS_P6X3` 由新形推出（新 gap 更弱）。
@@ -48,6 +48,7 @@ universe u
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+mutual
 /-- **(b) 于单个 `A > 1` ⇐ S5 + S11 + `hPNP`**（`_P6X3`）：见文件头。 -/
 theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -113,7 +114,14 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
     {A : ℝ} (hA : 1 < A) :
     LargerBallCanonicalLateAt_P6A F ε C1 C2 A := by
   by_contra hcon
-  have hk : ∀ k : ℕ, ∃ (n : ℕ) (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
+  exact lateCoreAt_of_normalized_prefix_P6X3_selection hanti hcan hder T₀ Qt hPN hA
+    (lateCoreAt_of_normalized_prefix_P6X3_badSequence (T₀ := T₀) (Qt := Qt) hcon)
+
+theorem lateCoreAt_of_normalized_prefix_P6X3_badSequence
+    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
+    {ε C1 C2 : ℝ} {A : ℝ} (T₀ Qt : ℕ → ℝ)
+    (hcon : ¬ LargerBallCanonicalLateAt_P6A F ε C1 C2 A) :
+    ∀ k : ℕ, ∃ (n : ℕ) (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
       (p : ((F.tower.history n).toHistory.stageAt t).Carrier) (r : ℝ)
       (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
       (k : ℝ) + 1 ≤ (t : ℝ) ∧ 2 * T₀ k ≤ (t : ℝ) ∧ 2 * r ^ 2 < (t : ℝ) ∧
@@ -136,6 +144,85 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
     by_contra hW
     exact hk ⟨n, t, p, r, x, (le_max_left _ _).trans hT, (le_max_right _ _).trans hT, ht, hs, hv,
       hx, hK, hW⟩
+
+theorem lateCoreAt_of_normalized_prefix_P6X3_selection
+    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (hanti : AntitoneOn q.neckRadius (Ici 0))
+    (hcan : HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2)
+    (hder : TimeDerivativeSupply_C11E F q.neckRadius Ctime) (T₀ Qt : ℕ → ℝ)
+    (hPN : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
+        let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
+        ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
+          (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
+          (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
+          (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
+          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
+          (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
+            ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
+        let c : ℕ → ℝ := fun k => r k ^ 2
+        let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
+        let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
+        let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
+        let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
+        let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
+          (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
+        ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
+          (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
+          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
+        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+            ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
+          (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
+          (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
+          (∀ k, R k =
+            metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k)) (y k)) →
+          (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
+          Tendsto L atTop atTop →
+          (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ k) (y k)) →
+          (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
+            (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
+            ∀ z : ((Kh k).stageAt v).Carrier,
+              riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
+                  ((seedTrace k).point ((Kh k).activeStage v) ((Kh k).activeStage_mono hav)
+                    ((Kh k).activeStage_mono (hvs.trans (hsT k)))) z ≤
+                riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+                    ((seedTrace k).point ((Kh k).activeStage (σ k))
+                      ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
+                  ENNReal.ofReal (L k / Real.sqrt (R k)) →
+              4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
+              (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
+          (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k) →
+          (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
+          Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
+          Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
+          (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
+          (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
+          (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+            ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
+              ((Kh k).activeStage_mono (hsT k))) ((A + 1) * 1)) →
+          (∀ᶠ k in atTop,
+            riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+                ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
+                  ((Kh k).activeStage_mono (hsT k))) (y k) +
+              ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3) * 1)) →
+        False)
+    {A : ℝ} (hA : 1 < A)
+    (hk : ∀ k : ℕ, ∃ (n : ℕ) (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon)
+      (p : ((F.tower.history n).toHistory.stageAt t).Carrier) (r : ℝ)
+      (x : ((F.tower.history n).toHistory.stageAt t).Carrier),
+      (k : ℝ) + 1 ≤ (t : ℝ) ∧ 2 * T₀ k ≤ (t : ℝ) ∧ 2 * r ^ 2 < (t : ℝ) ∧
+      hasSmallParabolicCurvature (F.tower.history n).toHistory t p r ∧
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume ((F.tower.history n).toHistory.stageMetric
+        ((F.tower.history n).toHistory.activeStage t) t) p r ∧
+      x ∈ riemannianBallOf ((F.tower.history n).toHistory.stageMetric
+        ((F.tower.history n).toHistory.activeStage t) t) p (A * r) ∧
+      max ((k : ℝ) + 1) (Qt k + 1) * (r ^ 2)⁻¹ ≤ metricScalarAt
+        ((F.tower.history n).toHistory.stageMetric
+          ((F.tower.history n).toHistory.activeStage t) t) x ∧
+      ¬ ∃ W : SpatialCanonicalWitness ((F.tower.history n).toHistory.stageMetric
+          ((F.tower.history n).toHistory.activeStage t) t) ε C1 C2 x,
+        W.capTubeHasNeckChart ε) : False := by
   choose ind Tn pT r x hlate hlateT₀ htime hsmall hvol hx hK hW using hk
   let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
   have hr : ∀ k, 0 < r k := fun k => (hsmall k).1
@@ -233,6 +320,8 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
   change 1 ≤ (Tn k : ℝ) / r k ^ 2 - 1 ^ 2
   rw [le_sub_iff_add_le, le_div_iff₀ (hc k)]
   linarith only [htime k]
+end
+
 
 /-- **(b) 最小合同 ⇐ S5 + S11 + `hPNP`**（`_P6X3`；`A ≤ 1` 借 `max A 2`）。 -/
 theorem canonicalLateCore_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P.Metric}
