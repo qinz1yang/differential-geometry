@@ -54,7 +54,8 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     unfold TransverseCancellingPair.βmax; exact min_le_right _ _
   have hβpos : 0 < c.βmax := by
     unfold TransverseCancellingPair.βmax
-    refine lt_min (lt_min (by linarith) (by linarith)) (by linarith)
+    refine lt_min (lt_min (by linarith only [hε]) (by linarith only [hgap, hε]))
+      (by linarith only [hr₀p])
   have hfb : c.fb = f p + c.ε := rfl
   have hsq : c.sqSum = 2 * (f q - f p) := by
     unfold TransverseCancellingPair.sqSum TransverseCancellingPair.cq TransverseCancellingPair.fb; ring
@@ -66,12 +67,12 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     intro s hs
     rw [hfb] at hs
     obtain ⟨hs₁, hs₂⟩ := hs
-    have hpos : 0 < 2 * (s - f p) := by linarith
+    have hpos : 0 < 2 * (s - f p) := by linarith only [hs₁, hfb, hβ1, hε]
     set t := Real.sqrt (2 * (s - f p)) with ht
     have ht0 : 0 < t := Real.sqrt_pos.2 hpos
     have ht2 : t ^ 2 = 2 * (s - f p) := Real.sq_sqrt hpos.le
     have ht' : |t ^ 2 - 2 * c.ε| ≤ 6 * c.βmax := by
-      rw [abs_le]; constructor <;> linarith
+      rw [abs_le]; constructor <;> linarith only [hs₁, hs₂, hfb, ht2, hβ1, hε]
     obtain ⟨hT, hΨ⟩ := c.qExtendedChart_p_ray ht0 ht'
     have hray : c.pRayAt s = recombine c.dp.hk 0 (t • c.e₁) := rfl
     have hmn : morseNorm n (c.pRayAt s) ^ 2 = t ^ 2 := by
@@ -102,7 +103,7 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     · rw [hqa, Real.sq_sqrt hU.le]; linarith
   have hρq : c.ρq < c.D.rm q (mem_pair_right p q) := by
     unfold TransverseCancellingPair.ρq
-    rw [Real.sqrt_lt' (c.D.rm_pos q _)]; linarith
+    rw [Real.sqrt_lt' (c.D.rm_pos q _)]; linarith only [hrmq, hε]
   have hqTo : IsOpen c.qTube := by
     have h1 : IsOpen {x : M | f x < c.cq} := isOpen_lt hfc continuous_const
     have h2 := c.D.isOpen_regularFlowDomain hfc c.cq
@@ -188,7 +189,7 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
       funext s; rw [ModelField.recombineL_apply]; rfl
     rw [this]; fun_prop
   obtain ⟨β₁, hβ₁, hβ₁δ⟩ := Metric.continuousAt_iff.1 (hpc.continuousAt (x := c.fb)) δ hδ
-  refine ⟨min c.βmax (β₁ / 4), lt_min hβpos (by linarith), min_le_left _ _, W, hWo, ?_, ?_,
+  refine ⟨min c.βmax (β₁ / 4), lt_min hβpos (by linarith only [hβ₁]), min_le_left _ _, W, hWo, ?_, ?_,
     hWprop, hWC, ?_⟩
   · intro s hs
     exact hsegW s ⟨by linarith [hs.1, min_le_left c.βmax (β₁ / 4)],
