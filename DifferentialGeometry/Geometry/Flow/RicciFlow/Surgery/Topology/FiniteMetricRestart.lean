@@ -186,11 +186,28 @@ theorem exists_uniform_metricCutCapEvent_controlled_restart :
             ∀ t ∈ Icc t₁ (t₁ + compactCurvatureControlTime 3 (max (K 0) (2 * C 0 * Qmax))), ∀ x : Ret,
               Real.sqrt (normSq0S (S.flow.base.metric t) x 4 (metricRm04 (S.flow.base.metric t) x)) ≤
                 Real.sqrt (2 * (max (K 0) (2 * C 0 * Qmax)) ^ 2 + 1)) := by
-  obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ := exists_uniform_metricCutCapEvent_curvature_preserving.{u}
-  refine ⟨c, hc, C, hC, A, hA, hsmall, ?_⟩
+  refine (exists_uniform_metricCutCapEvent_curvature_preserving.{u}).elim ?_
+  rintro c hglobal
+  refine ⟨c, ?_⟩
+  refine hglobal.elim ?_
+  rintro hc hglobal
+  refine ⟨hc, ?_⟩
+  refine hglobal.elim ?_
+  rintro C hglobal
+  refine ⟨C, ?_⟩
+  have hCpos := hglobal.1
+  refine ⟨hCpos, ?_⟩
+  refine hglobal.2.elim ?_
+  rintro A hglobal
+  refine ⟨A, ?_⟩
+  refine hglobal.elim ?_
+  rintro hA hglobal
+  refine ⟨hA, ?_⟩
+  refine ⟨hglobal.1, ?_⟩
   intro D hD m ε hε
-  obtain ⟨δ₀, hδ₀, hquarter, hmake⟩ := hfactory D hD m ε hε
-  refine ⟨δ₀, hδ₀, hquarter, ?_⟩
+  refine (hglobal.2 D hD m ε hε).elim ?_
+  rintro δ₀ hmake
+  refine ⟨δ₀, hmake.1, hmake.2.1, ?_⟩
   intro M _ _ _ _ _ o t₀ t₁ G L ι _ precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
   let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
@@ -203,16 +220,43 @@ theorem exists_uniform_metricCutCapEvent_controlled_restart :
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-  dsimp only
-  obtain ⟨hrec, d, hmap, hside, w, hratio, hw, _, oRet, _, _, _, _, _, _, _, event, hbody⟩ :=
-    hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
-  refine ⟨hrec, d, hmap, hside, w, hratio, hw, oRet, event,
+  have hconstruction := hmake.2.2 o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
+  clear hmake
+  refine hconstruction.elim ?_
+  rintro hrec hconstruction
+  refine hconstruction.elim ?_
+  rintro d hconstruction
+  refine hconstruction.elim ?_
+  rintro hmap hconstruction
+  refine hconstruction.elim ?_
+  rintro hside hconstruction
+  refine hconstruction.elim ?_
+  rintro w hconstruction
+  have hratio := hconstruction.1
+  have hw := hconstruction.2.1
+  refine hconstruction.2.2.elim ?_
+  rintro oQ hconstruction
+  refine hconstruction.elim ?_
+  rintro oRet hconstruction
+  refine hconstruction.elim ?_
+  rintro oDisc hconstruction
+  refine hconstruction.elim ?_
+  rintro F hconstruction
+  refine hconstruction.elim ?_
+  rintro B hconstruction
+  refine hconstruction.elim ?_
+  rintro a hconstruction
+  refine hconstruction.elim ?_
+  rintro hboundary hconstruction
+  refine hconstruction.2.2.elim ?_
+  rintro event hbody
+  exact ⟨hrec, d, hmap, hside, w, hratio, hw, oRet, event,
     hbody.2.2.2.1, hbody.2.2.2.2.1, hbody.2.2.2.2.2.1, hbody.2.2.2.2.2.2.1,
-    hbody.2.2.2.2.2.2.2.1, hbody.2.2.2.2.2.2.2.2.1, hbody.2.2.2.2.2.2.2.2.2, ?_⟩
-  intro K Qmax hQmax hin hscale
-  obtain ⟨S, hSbody⟩ := MetricCutCapEvent.exists_controlled_restart_of_finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
-    G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
-    hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio K Qmax hQmax hin hscale oRet event hbody.2.2.2.2.2.1
-  exact ⟨S, hSbody.1.trans hbody.2.2.2.2.2.1, hSbody.2⟩
+    hbody.2.2.2.2.2.2.2.1, hbody.2.2.2.2.2.2.2.2.1, hbody.2.2.2.2.2.2.2.2.2,
+    fun K Qmax hQmax hin hscale =>
+      (MetricCutCapEvent.exists_controlled_restart_of_finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+        G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
+        hOriginal hrec d hmap hside w hw (fun j _ => (hCpos j).le) hratio K Qmax hQmax hin hscale oRet event
+        hbody.2.2.2.2.2.1).elim fun S hS => ⟨S, hS.1.trans hbody.2.2.2.2.2.1, hS.2⟩⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -378,11 +378,18 @@ theorem invCoeff_h2_lip_uniform
   have hvol : 0 ≤ vol := by
     dsimp only [vol]
     exact mul_nonneg (Real.sqrt_nonneg _) ENNReal.toReal_nonneg
-  have hCp : 0 ≤ Cp := by dsimp only [Cp]; positivity
-  have hZ : 0 ≤ Z := by dsimp only [Z]; positivity
+  have hCp : 0 ≤ Cp := by
+    dsimp only [Cp]
+    exact mul_nonneg (by norm_num) hCh
+  have hZ : 0 ≤ Z := by
+    dsimp only [Z]
+    exact mul_nonneg (by norm_num)
+      (add_nonneg (sq_nonneg (Cinv * ρ)) (mul_nonneg (by norm_num) hvol))
   have hA : 0 ≤ A := Real.sqrt_nonneg _
   have hAsq : A ^ 2 = Z := by simpa only [A] using Real.sq_sqrt hZ
-  have hC0 : 0 ≤ C0 := by dsimp only [C0]; positivity
+  have hC0 : 0 ≤ C0 := by
+    dsimp only [C0]
+    exact mul_nonneg (mul_nonneg (sq_nonneg Cmul) hCp) (sq_nonneg A)
   have hC : 0 ≤ C := by
     dsimp only [C]
     exact mul_nonneg (add_nonneg hCpt (by norm_num)) hC0
@@ -399,8 +406,6 @@ theorem invCoeff_h2_lip_uniform
   let NT : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
   let NU : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
-  have hNT : 0 ≤ NT := norm_nonneg _
-  have hNU : 0 ≤ NU := norm_nonneg _
   have hN : 0 ≤ N := norm_nonneg _
   have hid : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 2 2 j
@@ -446,8 +451,8 @@ theorem invCoeff_h2_lip_uniform
       (Cp * N) ^ 2 := by
     have hsum : ∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 0 2 j (T - U)‖ ≤ Ch * N := by
-      simpa only [Ch, N] using
-        (covsum_hs_two (I := I) (M := M) g 2 hact (T - U))
+      dsimp only [Ch, N]
+      exact covsum_hs_two (I := I) (M := M) g 2 hact (T - U)
     have hsq : (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 0 2 j (T - U)‖ ^ 2) ≤ (Ch * N) ^ 2 :=
       (Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)).trans
@@ -501,13 +506,19 @@ theorem invCoeff_h2_lip_uniform
         (inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU)‖ ^ 2) ≤ (C0 * N) ^ 2 := by
     rw [invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie]
-    simpa only [iteratedCovGrad_neg, norm_neg] using hOut
+    simp only [iteratedCovGrad_neg, norm_neg]
+    exact hOut
   have hC0C : C0 ≤ C := by
     dsimp only [C]
-    nlinarith [mul_nonneg hCpt hC0]
+    calc
+      C0 = 1 * C0 := by ring
+      _ ≤ (Cpt + 1) * C0 :=
+        mul_le_mul_of_nonneg_right (by linarith) hC0
   have hCptC : Cpt * C0 ≤ C := by
     dsimp only [C]
-    nlinarith
+    calc
+      Cpt * C0 ≤ Cpt * C0 + C0 := le_add_of_nonneg_right hC0
+      _ = (Cpt + 1) * C0 := by ring
   refine ⟨?_, ?_⟩
   · intro x
     have hpt := hpoint g hEq hjet1 hjet2

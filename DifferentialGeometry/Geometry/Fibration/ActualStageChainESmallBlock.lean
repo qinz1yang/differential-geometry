@@ -318,7 +318,7 @@ theorem cgp04_circle_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       (blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inl j)) w ≠ 0 →
         ρ (C.toChain.sel 0 y) ≤ 16 * ρ j.1) :=
-  C.cgp04_block_zeroSet_BASP (a := .inl j) (Finset.mem_univ _) hw
+  C.cgp04_block_zeroSet_BASP (st := 0) (a := .inl j) (Finset.mem_univ _) hw
 
 /-- **CGP04, edge markers at stage two** (whole-small-block form on `Z₂`). -/
 theorem cgp04_edge_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)

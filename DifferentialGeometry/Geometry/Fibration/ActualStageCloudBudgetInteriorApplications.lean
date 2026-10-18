@@ -156,26 +156,33 @@ theorem fc27_row_nb_cw_interior_GAFS3 {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (h
                       ballCutoff a (40 * bb st * (sg st * ρ (sel st a)))
                         (2 * (40 * bb st * (sg st * ρ (sel st a)))) y')) y‖) ≤
                   cw st / (sg st * ρ (sel st x))) := by
-  obtain ⟨cwf, hcwf⟩ := nb_cw_stage_selection_GAFS3
   obtain ⟨σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, hrow⟩ :=
     fc27_row_GAF2 hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
-  refine ⟨fun st => cwf st (bb st), fun st => (hcwf st (bb st) (hbb st)).1,
+  refine ⟨fun st => nb_cw_stage_selection_GAFS3.choose st (bb st),
+    fun st => (nb_cw_stage_selection_GAFS3.choose_spec st (bb st) (hbb st)).1,
     σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25
     t26 t27 t28 t29 t30 t31 s1 s2 s3 s4 s5 s6 s7 s8 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 sel hsel
-  obtain ⟨plane, hplane⟩ := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+  have hres := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz P t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22
     t23 t24 t25 t26 t27 t28 t29 t30 t31 s1 s2 s3 s4 s5 s6 s7 s8 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11
     sel hsel
-  refine ⟨plane, fun st => ⟨hplane st, ?_⟩⟩
+  refine ⟨hres.choose, ?_⟩
+  intro st
+  have hA := hres.choose_spec st
+  refine ⟨hA, ?_⟩
+  intro I hI hIS hdisj
   have hsgb : 128 * bb st * sg st ≤ 1 / 5 :=
     stage_buffer_radius_interior_GAFS3 (hbb st) (hΓ st).1
       (lt_of_lt_of_le (hsg st).2 (min_le_left _ _))
       (hΓb st)
-  exact (hcwf st (bb st) (hbb st)).2 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
-    δ εr e T V vs ζ Λz P t1 (by linarith) t2 t3 (by linarith) t4 (sel st) (hsel st) (sg st)
-    (hsg st).1 hsgb (Γ st) (hΓ st).1 (hΓb st) (plane st) (fun x hx => (hplane st x hx).1)
-    (fun x hx => (hplane st x hx).2.2)
+  have hpart := (nb_cw_stage_selection_GAFS3.choose_spec st (bb st) (hbb st)).2
+    X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+  have hpart2 := hpart t1 (le_trans (by norm_num : (1 : ℝ) ≤ 1200) hΔ) t2 t3
+    (le_of_lt (lt_trans t6 (by norm_num : (1 / 40 : ℝ) < 1 / 8))) t4 (sel st) (hsel st) (sg st)
+    (hsg st).1 hsgb (Γ st) (hΓ st).1 (hΓb st)
+  exact hpart2 (hres.choose st) (fun x hx => (hA x hx).1) (fun x hx => (hA x hx).2.2)
+    I hI hIS hdisj
 
 end DifferentialGeometry.Geometry.Collapse
