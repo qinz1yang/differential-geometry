@@ -160,8 +160,7 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall
             scalarH1ToContinuous g
               (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
                 (AddCircle.parameterDerivativeHsPi g 1 (f₀ + v.val) i)) x)) := by
-  let D : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+  let D :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
         (AddCircle.parameterDerivativeHs g 1))

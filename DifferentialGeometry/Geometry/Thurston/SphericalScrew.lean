@@ -829,7 +829,9 @@ theorem screwMarkLiftS3 (v : ModelCoordinates) (p : ℕ+) (q a b : ℤ) (ℓ : �
 
 theorem s3Diffeo_mul_apply (x y : S3Lift) (u : RoundThree) :
     s3Diffeo (x * y) u = s3Diffeo x (s3Diffeo y u) :=
-  Subtype.ext (s3Act_mul x y u)
+  Subtype.ext (by
+    rw [s3Diffeo_coe, s3Diffeo_coe, s3Diffeo_coe]
+    exact s3Act_mul x y ↑u)
 
 theorem s3Diffeo_mul_s3Period (x : S3Lift) (u : RoundThree) :
     s3Diffeo (x * s3Period) u = s3Diffeo x u := by

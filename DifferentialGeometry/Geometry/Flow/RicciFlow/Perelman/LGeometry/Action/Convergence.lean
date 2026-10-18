@@ -668,7 +668,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       (chartGramOp (I := I) GInf p
         (tau r, uLim.toFun r) (uLim.deriv r)) (uLim.deriv r)
   let kinFun : Nat → Real → Real := fun n ↦
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -684,7 +684,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         (lVelocity (I := I) (mapped n) s)
   let kin : Nat → Real := fun n ↦ ∫ s in a..b, kinFun n s
   let pot : Nat → Real := fun n ↦
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -697,7 +697,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     ∫ s in a..b, 2 * s ^ 2 *
       (X.term (subseq (co.φ n))).S.scalar (T - s ^ 2) (mapped n s)
   let act : Nat → Real := fun n ↦
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -784,7 +784,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     let : TopologicalSpace (TotalSpace E
         (TangentSpace I : SourceDomain (I := I) Phi (co.φ n) → Type uE)) :=
       inferInstance
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -899,7 +899,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     rw [Filter.liminf_congr hKinEq] at hKinRaw'
     exact hKinRaw'
   let scalarSeq : Nat → Icc a b → Real := fun n s ↦
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -931,7 +931,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     rw [← hScalarEq]
     exact hScalarRaw
   let F : Nat → Real → Real := fun n s ↦
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -965,7 +965,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   have hFMeas : ∀ᶠ n in atTop,
       AEStronglyMeasurable (F n) (volume.restrict (uIoc a b)) := by
     filter_upwards [hGrow] with n hn
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -1049,7 +1049,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     exact hDCT
   have hSplit : act =ᶠ[atTop] fun n ↦ kin n + pot n := by
     filter_upwards [hGrow, hKinEqInt] with n hn hkin
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted
@@ -1088,7 +1088,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     exact hAddInt
   have hKinNonneg : ∀ n, 0 ≤ kin n := by
     intro n
-    let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).charted

@@ -407,25 +407,29 @@ theorem height_derivative_comparison_KA5
     let _ := Ai.instY
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
-  set ε' := γ + γc + E₀ + β 2 with hε'
+  let ε' := γ + γc + E₀ + β 2
+  have hε' : ε' = γ + γc + E₀ + β 2 := rfl
   have hε0 : 0 ≤ ε' := by positivity
+  have hε1 : 0 ≤ 1 + ε' := by linarith only [hε0]
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; linarith only [this, hri]
   have hx100 : x ∈ ball i (100 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; linarith only [this, hri]
   have : ContinuousSMul ℝ ℝ¹ := IsBoundedSMul.continuousSMul
   have : ContinuousSMul ℝ ℝ² := IsBoundedSMul.continuousSMul
-  set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ :=
-    (mvfderiv 𝓘(ℝ, E3) t x).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) with hfdef
-  set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
-    mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x with hgdef
+  let f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ :=
+    (mvfderiv 𝓘(ℝ, E3) t x).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))
+  have hfdef : f = (mvfderiv 𝓘(ℝ, E3) t x).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) := rfl
+  let gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
+    mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x
+  have hgdef : gg = mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x := rfl
   have hfv : ∀ v, f v = EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) t x v) := fun v => by
     rw [hfdef, smulRight_single_apply_KA4]
-  have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ i * Real.sqrt (g.inner x v v) :=
-    fun v => abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 hdiff hlip v
+  have hlipd := fun v =>
+    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 hdiff hlip v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ hε1 fun v => ?_
     have hfa : ((EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f) v =
         mvfderiv 𝓘(ℝ, E3) t x v := by
       fin_cases a
@@ -435,23 +439,21 @@ theorem height_derivative_comparison_KA5
     rw [hfa, Real.norm_eq_abs, hnorm v]
     have hsq : (1 + γc) / ρ i * Real.sqrt (g.inner x v v) =
         (1 + γc) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-      rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
-      field_simp
-    have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
+      rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le, div_eq_mul_inv]
+      ring
     calc |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ i * Real.sqrt (g.inner x v v) := hlipd v
       _ = (1 + γc) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := hsq
-      _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γc ≤ 1 + ε' := by linarith
-          exact mul_le_mul_of_nonneg_right this hv0
+      _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hγc, hγ0, hE0, hβ0, hε'])
+            (Real.sqrt_nonneg _)
   have hgb : ‖gg‖ ≤ 1 + ε' := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ hε1 fun v => ?_
     have h := circleAdapted_gram_upper_KA2 P hγ0 hi hxi v
     rw [hnorm v]
-    have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
-      _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γ ≤ 1 + ε' := by linarith
-          exact mul_le_mul_of_nonneg_right this hv0
+      _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hγc, hE0, hβ0, hε'])
+            (Real.sqrt_nonneg _)
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
@@ -463,14 +465,15 @@ theorem height_derivative_comparison_KA5
       rw [this, Real.sqrt_one]
     · fin_cases a
       change 1 - ε' ≤ (f (ρ i • w₀)) 0
-      rw [hfv, map_smul, smul_eq_mul]
+      rw [hfv, ContinuousLinearMap.map_smul, smul_eq_mul]
       simpa using ho
     · fin_cases a
-      have hge : gg (ρ i • w₀) =
-          ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀ := map_smul _ _ _
+      have hge : gg (ρ i • w₀) = ρ i • gg w₀ :=
+        ContinuousLinearMap.map_smul gg (ρ i) w₀
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
-      rw [hge]
+      rw [hge, hgdef]
       exact hr
+  haveI : CompleteSpace (TangentSpace 𝓘(ℝ, E3) x) := FiniteDimensional.complete ℝ _
   have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w

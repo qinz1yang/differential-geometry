@@ -242,7 +242,8 @@ theorem exists_branch_deck_analytic_inverse_gauge
   have hδ : δ < 1 := (div_lt_one hden).mpr (by linarith only [hk])
   have hnear₀ : ∀ z ∈ closedBall (0 : ℂ) R, ‖P₀ z - 1‖ ≤ δ := by
     intro z hz
-    rw [show P₀ z = P ⟨z, hz⟩ from hPrep ⟨z, hz⟩]
+    have hzP : P₀ z = P ⟨z, hz⟩ := hPrep ⟨z, hz⟩
+    rw [hzP]
     exact ((P - 1).norm_coe_le_norm ⟨z, hz⟩).trans hnear
   have hballΩ : ball (0 : ℂ) R ⊆ Ω := ball_subset_closedBall.trans hRΩ
   have hSR : LocallyIntegrableOn S (ball (0 : ℂ) R) :=
@@ -264,15 +265,17 @@ theorem exists_branch_deck_analytic_inverse_gauge
     intro φ hφ hc hs
     have hφc : ContDiff ℝ ∞ (fun z => (φ z : ℂ)) :=
       Complex.ofRealCLM.contDiff.comp hφ
-    have hh := hintegral (fun z => (φ z : ℂ)) hφc (hc.comp_left Complex.ofReal_zero)
+    have hcC : HasCompactSupport (fun z : ℂ => (φ z : ℂ)) :=
+      hc.comp_left (f := φ) (g := fun x : ℝ => (x : ℂ)) (by simp)
+    have hh := hintegral (fun z => (φ z : ℂ)) hφc hcC
       ((tsupport_comp_subset Complex.ofReal_zero φ).trans hs)
     have heq (z : ℂ) := complexDbar_ofReal (hφ.differentiable (by simp) z)
     simpa only [heq] using hh
   have hsmallR : ball (0 : ℂ) (R / 2) ⊆ closedBall (0 : ℂ) R :=
     (ball_subset_ball (half_le_self hR.le)).trans ball_subset_closedBall
-  have hPcontinuous : ContinuousOn P₀ (closedBall (0 : ℂ) R) := by
-    rw [continuousOn_iff_continuous_domRestrict]
-    exact P.continuous.congr (fun z => (hPrep z).symm)
+  have hPcontinuous : ContinuousOn P₀ (closedBall (0 : ℂ) R) :=
+    continuousOn_iff_continuous_domRestrict.mpr
+      (P.continuous.congr (fun z => (hPrep z).symm))
   refine ⟨R, hR, hRΩ, A, hAmeas, hAeq, hAbound, P, hunit, hPrep, hanalytic, ?_⟩
   by_cases hgerm : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0
   · exact Or.inl hgerm

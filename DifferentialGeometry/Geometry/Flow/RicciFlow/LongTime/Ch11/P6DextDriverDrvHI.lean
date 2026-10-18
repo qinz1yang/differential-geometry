@@ -271,29 +271,12 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hResAll := hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  obtain ⟨qK, hRes1⟩ := hResAll
-  obtain ⟨T₀K, hRes2⟩ := hRes1
-  obtain ⟨recK, hBody⟩ := hRes2
-  have hsep := hBody.1
-  have hT₀K := hBody.2.1
-  have hcanK := hBody.2.2.1
-  have hacc := hBody.2.2.2.1
-  have hrad := hBody.2.2.2.2.1
-  have hord := hBody.2.2.2.2.2.1
-  obtain ⟨Cst, hS12⟩ := hBody.2.2.2.2.2.2
-  have hsurv := hS12.1
-  have hext := hS12.2.1
-  obtain ⟨Q, hQBody⟩ := hS12.2.2
-  have hscaleK := hQBody.1
-  have hbirthA := hQBody.2.1
-  have hslabK := hQBody.2.2.1
-  obtain ⟨hfin, hFinRest⟩ := hQBody.2.2.2.1
-  obtain ⟨G, hGBody⟩ := hFinRest
-  have hG := hGBody.1
-  have hderF := hGBody.2
-  obtain ⟨θ₀, hθBody⟩ := hQBody.2.2.2.2
-  have hθ₀ := hθBody.1
-  have hsepρ := hθBody.2
+  rcases hResAll with ⟨qK, T₀K, recK, hBody⟩
+  rcases hBody with ⟨hsep, hT₀K, hcanK, hacc, hrad, hord, hCst⟩
+  rcases hCst with ⟨Cst, hsurv, hext, hQ⟩
+  rcases hQ with ⟨Q, hscaleK, hbirthA, hslabK, hFin, hθ⟩
+  rcases hFin with ⟨hfin, G, hG, hderF⟩
+  rcases hθ with ⟨θ₀, hθ₀, hsepρ⟩
   -- T₁ := max (max 1 (T₀/c)) T₀K：records 定义域限制，使 1 ≤ T₁ 且 δ 阈值过
   let T₁ : ℕ → ℝ := fun n => max (max 1 (T₀ n / c n)) (T₀K n)
   have hT₁a : ∀ n, 1 ≤ T₁ n :=

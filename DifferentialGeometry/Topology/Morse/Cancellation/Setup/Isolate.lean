@@ -2023,33 +2023,33 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hidx1 : ∀ r hr, f r ∈ Ioo a₂ b₂ → (D.chart r hr).k = 1 := by
     intro r hr hrI
     rcases hkcases r hr with h | h | h
-    · exfalso; have := hv₀ r hr h; linarith [hrI.1]
+    · exfalso; have hle := hv₀ r hr h; linarith only [hle, hrI.1, ha₂def, hG0]
     · exact h
-    · exfalso; have := hw₂a r hr h; linarith [hrI.2]
+    · exfalso; have hge := hw₂a r hr h; linarith only [hge, hrI.2, hb₂def, hG0]
   have hval1 : ∀ r hr, (D.chart r hr).k = 1 → f r ∈ Ioo a₂ b₂ := fun r hr hk =>
-    ⟨by linarith [hv₀u r hr (by rw [hk])], by linarith [hw₂b r hr (by rw [hk])]⟩
+    ⟨by linarith only [hv₀u r hr (by rw [hk]), ha₂def, hG0], by linarith only [hw₂b r hr (by rw [hk]), hb₂def, hG0]⟩
   obtain ⟨g₁, D₂, ε', hε'0, hε'ε, hmod₁, hstrip₁, hcrit₁, hidx₁, hg₁q, hg₁other, hD₂c, hD₂r₀,
       hD₂rmO, hD₂rm, hε'p, hε'q, hD₂Rq, hgood₂⟩ :=
     exists_lower_q hf hsi hinj hcrit D hε hr'ε (fun r hr => ⟨(hD r hr).2.1, (hD r hr).2.2.1,
       (hD r hr).2.2.2⟩) hE2 hE3 hp hq hkp hkq hgood (a₂ := a₂) (b₂ := b₂)
-      (a₃ := a₃) (b₃ := b₃) (y₂ := y₂) (by linarith) (by linarith)
-      ⟨by linarith, by linarith⟩ hidx1
+      (a₃ := a₃) (b₃ := b₃) (y₂ := y₂) (by linarith only [hav₀, ha₂def, hG0]) (by linarith only [hw₂b', hb₂def, hG0])
+      ⟨by linarith only [ha₂def, ha₃def, hG0], by linarith only [hb₃def, hb₂def, hG0]⟩ hidx1
       (fun r hr hrI => by
         rcases hkcases r hr with h | h | h
-        · left; have := hv₀ r hr h; have := hRG r hr; linarith
+        · left; have hle := hv₀ r hr h; have hRG' := hRG r hr; linarith only [hle, hRG', ha₂def, hG0, hεG]
         · exact absurd (hval1 r hr h) hrI
-        · right; have := hw₂a r hr h; have := hRG r hr; linarith)
-      (hval1 q hq hkq) ⟨by linarith, by linarith⟩ (by linarith)
+        · right; have hge := hw₂a r hr h; have hRG' := hRG r hr; linarith only [hge, hRG', hb₂def, hG0, hεG])
+      (hval1 q hq hkq) ⟨by linarith only [ha₃def, hy₂def, hG0, hεG], by linarith only [hy₂def, hv₀u₁, hu₁q, hG0]⟩ (by linarith only [hw₂b q hq (by rw [hkq]), hb₃def, hG0, hεG])
       (fun x hx hc => by
         have hxab : f x ∈ Ioo a b := by
-          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith
+          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith only [hav₀, hv₀u₁, hu₁q, hfq', hw₂b', ha₂def, hb₂def, hG0]
         have hxc : x ∈ crit := (hcrit x).2 ⟨hxab, hc⟩
         rcases hkcases x hxc with h | h | h
-        · have := hv₀ x hxc h; rcases hx with hx | hx <;> linarith
-        · have := hval1 x hxc h; rcases hx with hx | hx <;> linarith [this.1, this.2]
-        · have := hw₂a x hxc h; rcases hx with hx | hx <;> linarith)
-      (c := u₁ - G / 2) ⟨by linarith, by linarith⟩
-      (fun r hr hrI => by have := hu₁ r hr (by rw [hidx1 r hr hrI]); linarith) (σ := 1) one_pos
+        · have hle := hv₀ x hxc h; rcases hx with hx | hx <;> linarith only [hle, hx, ha₂def, hb₂def, hG0, hv₀u₁, hu₁q, hfq']
+        · have hmem := hval1 x hxc h; rcases hx with hx | hx <;> linarith only [hmem.1, hmem.2, hx]
+        · have hge := hw₂a x hxc h; rcases hx with hx | hx <;> linarith only [hge, hx, ha₂def, hb₂def, hG0, hv₀u₁, hu₁q, hfq'])
+      (c := u₁ - G / 2) ⟨by linarith only [hv₀u₁, ha₂def, hG0], by linarith only [hu₁q, hfq', hb₂def, hG0]⟩
+      (fun r hr hrI => by have hle := hu₁ r hr (by rw [hidx1 r hr hrI]); linarith only [hle, hεG, hG0]) (σ := 1) one_pos
   have hne_q : ∀ r hr, (D.chart r hr).k = 0 → r ≠ q := fun r hr hk h => by
     subst h; exact one_ne_zero (hkq.symm.trans hk)
   have hne_p : ∀ r hr, 1 ≤ (D.chart r hr).k → r ≠ p := fun r hr hk h => by
@@ -2079,38 +2079,38 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     intro r hr hk
     by_cases hrq : r = q
     · subst hrq; rw [hg₁q]
-    · rw [hg₁val r hr hrq]; linarith [hu₁ r hr hk, hv₀u₁]
+    · rw [hg₁val r hr hrq]; linarith only [hu₁ r hr hk, hv₀u₁, hG0]
   obtain ⟨g₂, D₁, hmod₂, hstrip₂, hcrit₂, hidx₂, hg₂p, hg₂other, hD₁c, hD₁rm, hD₁rmO, hD₁rmp,
       hD₁Rp, hbasin₁⟩ :=
     exists_raise_p hstrip₁ hcritg₁ D₂ hp (by rw [hD₂k]; exact hkp) (a₁ := a₁) (b₁ := b₁)
-      (a₃ := a₃') (b₃ := b₃') (y₁ := y₁) (by linarith) (by linarith [hpab.2, hfp])
-      ⟨by linarith, by linarith⟩
+      (a₃ := a₃') (b₃ := b₃') (y₁ := y₁) (by linarith only [ha₁def, hG0]) (by linarith only [hpab.2, hfp, hb₁def, hG0, hv₀u₁, hu₁q, hfq', hw₂b'])
+      ⟨by linarith only [ha₁def, ha₃'def, hG0], by linarith only [hb₁def, hb₃'def, hG0]⟩
       (fun r hr hrI => by
         rcases Nat.eq_zero_or_pos (D.chart r hr).k with h | h
         · rw [hD₂k]; exact h
-        · exfalso; have := hg₁hi r hr h; linarith [hrI.2])
+        · exfalso; have hge := hg₁hi r hr h; linarith only [hge, hrI.2, hb₁def, hG0])
       (fun r hr hrI => by
         rcases Nat.eq_zero_or_pos (D.chart r hr).k with h | h
         · exfalso
           rw [hg₁lo r hr h] at hrI
-          exact hrI ⟨by linarith [(hab r hr).1], by linarith [hv₀ r hr h]⟩
-        · right; have := hg₁hi r hr h; have := hD₂R r hr; linarith)
-      (by rw [hg₁lo p hp hkp]; exact ⟨by linarith [hpab.1], by linarith⟩)
-      (by rw [hg₁lo p hp hkp]; linarith)
-      ⟨by rw [hg₁lo p hp hkp]; have := hD₂rmG p hp; linarith [hpab.1],
-        by have := hD₂rmG p hp; linarith⟩
+          exact hrI ⟨by linarith only [(hab r hr).1, ha₁def, hG0], by linarith only [hv₀ r hr h, hb₁def, hG0]⟩
+        · right; have hge := hg₁hi r hr h; have hRG' := hD₂R r hr; linarith only [hge, hRG', hb₁def, hG0])
+      (by rw [hg₁lo p hp hkp]; exact ⟨by linarith only [hpab.1, ha₁def, hG0], by linarith only [hfp, hb₁def, hG0]⟩)
+      (by rw [hg₁lo p hp hkp]; linarith only [hfp, hy₁def, hG0])
+      ⟨by rw [hg₁lo p hp hkp]; have hrm := hD₂rmG p hp; linarith only [hpab.1, hrm, ha₃'def, hG0],
+        by have hrm := hD₂rmG p hp; linarith only [hrm, hy₁def, hb₃'def, hG0]⟩
       (fun x hx hc => by
         have hxab : g₁ x ∈ Ioo a b := by
-          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith [hpab.2, hfp]
+          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith only [hpab.1, hpab.2, hfp, ha₁def, hb₁def, hG0, hv₀u₁, hu₁q, hfq', hw₂b']
         have hxc : x ∈ crit := (hcritg₁ x).2 ⟨hxab, hc⟩
         rcases Nat.eq_zero_or_pos (D.chart x hxc).k with h | h
         · rw [hg₁lo x hxc h] at hx
-          have := hv₀ x hxc h; have := (hab x hxc).1
-          rcases hx with hx | hx <;> linarith
-        · have := hg₁hi x hxc h; rcases hx with hx | hx <;> linarith)
+          have hle := hv₀ x hxc h; have hgt := (hab x hxc).1
+          rcases hx with hx | hx <;> linarith only [hle, hgt, hx, ha₁def, hb₁def, hG0]
+        · have hge := hg₁hi x hxc h; rcases hx with hx | hx <;> linarith only [hge, hx, ha₁def, hb₁def, hav₀, hG0])
       (fun r hr => by
         have := (hD₂r₀ r hr).2.2
-        have hn : (1 : ℝ) ≤ n + 1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
+        have hn : (1 : ℝ) ≤ n + 1 := by linarith only [Nat.cast_nonneg (α := ℝ) n]
         nlinarith only [this, hn, (D₂.chart r hr).hr₀])
   set a' : ℝ := v₀ + 2 * G with ha'def
   set b' : ℝ := v₀ + 10 * G with hb'def
@@ -2137,16 +2137,16 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hD₁c r hr).2.2.2.1.trans ((hD₂c r hr).2.2.1.trans (hD r hr).1)
   have hD₁RG : ∀ r hr, (D₁.chart r hr).R ^ 2 ≤ G := fun r hr =>
     pow_le_pow_left₀ (D₁.chart r hr).R_pos.le (hD₁R r hr) 2
-  have hqI₁ : g₁ q ∉ Ioo a₁ b₁ := by rw [hg₁q]; exact fun h => by linarith [h.2]
+  have hqI₁ : g₁ q ∉ Ioo a₁ b₁ := by rw [hg₁q]; exact fun h => by linarith only [h.2, hy₂def, hb₁def, hG0]
   have hD₁rmq : D₁.rm q hq = D₂.rm q hq := hD₁rmO q hq hqI₁
   have hn1 : (0 : ℝ) < n + 1 := by positivity
   have hR₁rm : ∀ r hr, D₁.rm r hr ≤ (D₁.chart r hr).R := fun r hr => (D₁.hrm r hr).2
   have hr₀ε' : ∀ r hr, (D₁.chart r hr).r₀ ^ 2 / 2 < ε' := fun r hr => by
-    rw [hD₁r₀]; linarith [(hD₂r₀ r hr).2.1]
+    rw [hD₁r₀]; linarith only [(hD₂r₀ r hr).2.1]
   have hpI₂ : f p ∉ Ioo a₂ b₂ := fun h => by have := hidx1 p hp h; omega
   have hrmp : D.rm p hp / 2 ≤ (D₁.chart p hp).R := by
     have h1 := hD₁rmp; have h2 := hD₂rmO p hp hpI₂; have h3 := hD₁Rp
-    linarith
+    linarith only [h1, h2, h3]
   have hrmq : D₂.rm q hq ≤ (D₁.chart q hq).R := by rw [← hD₁rmq]; exact hR₁rm q hq
   have hgood₁ : goodPair D₁ ε' p q hp hq :=
     goodPair_congr (hD₁c q hq).1 (hD₁c p hp).2.1 (hD₁c q hq).2.1 hbasin₁ hgood₂
@@ -2157,7 +2157,7 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     rw [hidx₂ x ((hcrit₁ x).2 hx), hidx₁ x hx]
   have hg₂other' : ∀ x, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → x ≠ p → x ≠ q → g₂ x = f x := fun x hx hxp hxq => by
     rw [hg₂other x ((hcrit₁ x).2 hx) hxp, hg₁other x hx hxq]
-  refine ⟨g₂, D₁, ε', v₀, G, hG0, hεG, hε'0, hε'ε, hav₀, by linarith, hmod, hstrip₂, hcritIff,
+  refine ⟨g₂, D₁, ε', v₀, G, hG0, hεG, hε'0, hε'ε, hav₀, by linarith only [hv₀u₁, hu₁q, hfq', hw₂b', hG0], hmod, hstrip₂, hcritIff,
     hidxEq,
     hg₂other', hg₂p, hg₂q, hg₂lo, hg₂hi, fun r hr => ⟨hD₁χ r hr, hD₁k r hr, hr₀ε' r hr,
     hD₁RG r hr⟩, fun r hr hrpq => ?_, hgood₁⟩
@@ -2165,11 +2165,11 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   · have h1 := (hD₂r₀ r hr).2.2
     rw [hD₂rmO r hr hpI₂] at h1
     refine ⟨?_, ?_, ?_⟩
-    · rw [hD₁r₀]; linarith
+    · rw [hD₁r₀]; linarith only [h1, hD₂rmO r hr hpI₂, hD₁Rp, hD₁rmp]
     · have h2 : (D.rm r hr / 2) ^ 2 ≤ (D₁.chart r hr).R ^ 2 :=
-        pow_le_pow_left₀ (by linarith [D.rm_pos r hr]) hrmp 2
+        pow_le_pow_left₀ (by linarith only [D.rm_pos r hr]) hrmp 2
       nlinarith only [h2, hε'p]
-    · rw [hD₁Rp]; linarith [(D₁.chart r hr).R_pos]
+    · rw [hD₁Rp]; linarith only [(D₁.chart r hr).R_pos]
   · have h1 := (hD₂r₀ r hr).2.2
     refine ⟨?_, ?_, ?_⟩
     · rw [hD₁r₀]; have := (D₂.chart r hr).hr₀; nlinarith only [h1, this, hn1, hrmq]
@@ -2177,8 +2177,8 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         pow_le_pow_left₀ (D₂.rm_pos r hr).le hrmq 2
       linarith only [h2, hε'q]
     · rw [hD₁rmq]
-      have := (hD₁c r hr).2.2.2.1
-      linarith [hD₂Rq, (D₁.chart r hr).R_pos]
+      have hD₁Rle := (hD₁c r hr).2.2.2.1
+      linarith only [hD₂Rq, (D₁.chart r hr).R_pos, hD₁Rle]
 
 theorem exists_isolated_pair [SigmaCompactSpace M] [DecidableEq M] (hf : MorseStrip I f a b)
     (hsi : isSelfIndexing I f a b) (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x})

@@ -296,14 +296,10 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
     have hcoef2 : sigma * (Real.sqrt sigma)⁻¹ ^ 2 = 1 := by
       rw [inv_pow, Real.sq_sqrt hsigma.le]
       field_simp
-    change localPullMetric (scaleMetric sigma hsigma g) cover hcoverld =
-      scaleMetric sigma hsigma
-        (Diffeomorph.pullbackMetricCross
-          ((scaleMetric (2 / sigma) (by positivity) (gS)).prod
-            (euclideanMetric (E := ℝ)))
-          (lineScale ((Real.sqrt sigma)⁻¹) hsneinv)) at h
+    dsimp only [down, lineScale] at h
     rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-      lineScale_pullback_prod, scaleMetric_prod, scaleMetric_scaleMetric,
+      Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl,
+      lineMul_pullback_euclidean, scaleMetric_prod, scaleMetric_scaleMetric,
       scaleMetric_scaleMetric] at h
     simp only [hcoef, hcoef2] at h
     rw [scaleMetric_one,

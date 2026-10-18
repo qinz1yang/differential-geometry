@@ -149,7 +149,7 @@ theorem exists_frontier_point_above_JN74
     rw [hFcomp] at h0
     ext w
     obtain ⟨v, rfl⟩ := hsubm w
-    exact congrArg (fun L : TangentSpace 𝓘(ℝ, E3) p₁.1 →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) _ => L v) h0
+    exact congrArg (fun L => L v) h0
   have hcl := Gaf02ChainE.mem_closure_neg_of_mfderiv_ne_zero_EFE (I := 𝓘(ℝ, E3)) hdF hp2
   have hW : IsOpen {y : X | C.edgeBlockProj_EFE y ∈ N} :=
     hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj_EFE

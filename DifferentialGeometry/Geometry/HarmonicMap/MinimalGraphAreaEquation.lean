@@ -62,7 +62,9 @@ omit [FiniteDimensional ℝ E] in
 private theorem chartMetricBilin_symmetric
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M) (x v w : E) :
     chartMetricBilin g a x v w = chartMetricBilin g a x w v :=
-  g.symm _ _ _
+  by
+    rw [chartMetricBilin_apply, chartMetricBilin_apply]
+    exact g.symm _ _ _
 
 omit [FiniteDimensional ℝ E] in
 /-- The explicit inverse-Gram flux really is the full derivative in the two

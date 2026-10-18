@@ -92,10 +92,19 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation_fixed_density
             (σ p * H k l p)) * φ p ∂ν) := by
   intro μ ν ρ σ r A
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hF, K, DR, DF,
-    hK, hDR, hDF, hDFformula, hFW, hFLp, htime, hKsym, S, hSformula, hS⟩ :=
-    hu.exists_lp_weak_hessian_equation hXcont hacont α hΩ hΩc hΩs hXsmooth
+  -- Only the Hessian tensor `H`, the third-order tensor `K`, the source `S`,
+  -- and their weak-derivative/symmetry conjuncts are needed below.
+  have hex := hu.exists_lp_weak_hessian_equation hXcont hacont α hΩ hΩc hΩs hXsmooth
       ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω
+  obtain ⟨_, H, _, hbase⟩ := hex
+  have hH := hbase.2.1
+  have hHsym := hbase.2.2.1
+  let hKbase := hbase.2.2.2.2.2
+  obtain ⟨K, _, _, hderivatives⟩ := hKbase
+  have hK := hderivatives.1
+  have hKsym := hderivatives.2.2.2.2.2.2.2.1
+  let hSbase := hderivatives.2.2.2.2.2.2.2.2
+  obtain ⟨S, _, hS⟩ := hSbase
   refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, ?_⟩
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=

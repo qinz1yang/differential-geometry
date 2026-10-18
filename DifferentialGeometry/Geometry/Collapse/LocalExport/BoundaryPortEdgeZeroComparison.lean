@@ -313,75 +313,31 @@ theorem EdgeFamilyOn.test_phys_KC3_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β
       ∀ c t : ℝ, c * t = 1 → intrinsicGeodesic gR hnR x (c • v) t = y) :
     |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v - (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x)| <
       σc * ((ρ j)⁻¹ * dist x y) := by
-  have hc := F.chart_center j hj
   have hr := hρ j
-  have hL : 0 < 100 * Δ * ρ j := pos_of_mem_ball hx
-  have hx' : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hx
-  have hy' : (ρ j)⁻¹ * dist y j < 1000 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hy
-  have hxy' : 100 * Δ < (ρ j)⁻¹ * dist x y := by
-    rw [lt_inv_mul_iff₀ hr]
-    linarith only [hxy]
-  have hd : 0 < dist x y := hL.trans hxy
-  set d := dist x y with hddef
-  set r := (ρ j)⁻¹ * d with hrdef
-  have hrpos : 0 < r := mul_pos (inv_pos.mpr hr) hd
-  have hct : ρ j / d * r = 1 := by
+  have hd : 0 < dist x y := (pos_of_mem_ball hx).trans hxy
+  set r := (ρ j)⁻¹ * dist x y with hrdef
+  have hrpos : 0 < r := by
+    rw [hrdef]
+    exact mul_pos (inv_pos.mpr hr) hd
+  have hct : ρ j / dist x y * r = 1 := by
     rw [hrdef]
     exact rescale_unit_product _ _ hr.ne' hd.ne'
-  have hcr : ρ j / d = r⁻¹ := by
+  have hcr : ρ j / dist x y = r⁻¹ := by
     rw [hrdef]
     exact rescale_length_inverse _ _ hr.ne' hd.ne'
-  have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / d) • v) ((ρ j / d) • v) = 1 := by
+  have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / dist x y) • v) ((ρ j / dist x y) • v) = 1 := by
     rw [gInner_smul_self, hvv]
     exact rescale_unit_factor _ _ hr.ne' hd.ne'
-  have hsm : mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x ((ρ j / d) • v) =
+  have hsm : mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x ((ρ j / dist x y) • v) =
       r⁻¹ * mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v := by
     rw [(mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x).map_smul, smul_eq_mul, hcr]
-  suffices hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x ((ρ j / d) • v) -
-      (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / r| < σc by
-    rw [hsm] at hT'
-    exact abs_sub_lt_of_normalized_SGP2 hrpos hT'
-  have hrawx : egpRaw_BAUGP F j x = egpChartRaw_BAUGP F hj x := egpRaw_of_mem_BAUGP F hj x
-  have hrawy : egpRaw_BAUGP F j y = egpChartRaw_BAUGP F hj y := egpRaw_of_mem_BAUGP F hj y
-  have hcoord : F.coord_BAUGA j = (let C := F.chart j hj
-      let hMc : CompleteSpace X := ‹CompleteSpace X›
-      letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-      letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-      letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-      letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-        radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-      letI : CompleteSpace X :=
-        (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-      C.coord) := by
-    unfold EdgeFamilyOn.coord_BAUGA EdgeFamilyOn.coord_BCG1
-    rw [dite_eq_left hj]
-  rw [hrawx, hrawy, hcoord]
-  let C := F.chart j hj
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-    scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
-  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-  have hc' : C.center = j := hc
-  let _ := C.instY
-  have hxC : x ∈ ball C.center (100 * Δ) := by
-    rw [hc']
-    exact hx'
-  have hyC : y ∈ ball C.center (1000 * Δ) := by
-    rw [hc']
-    exact hy'
-  have hw : gR.inner x ((ρ j / d) • v) ((ρ j / d) • v) = 1 := by
-    rw [scaleMetric_inner]
-    exact hw1
-  have hg : intrinsicGeodesic gR hnR x ((ρ j / d) • v) (dist x y) = y := hgeo _ _ hct
-  exact C.test x hxC y hyC hxy' _ hw hg
+  have hmain := F.test_at_scale_KC2_BAUGP hj (hρ j) hx hy hxy ((ρ j / dist x y) • v) hw1
+    (hgeo _ _ hct)
+  have hmain' : |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x ((ρ j / dist x y) • v) -
+      (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / r| < σc := by
+    simpa only [div_self hr.ne', one_mul, ← hrdef] using hmain
+  rw [hsm] at hmain'
+  exact abs_sub_lt_of_normalized_SGP2 hrpos hmain'
 
 /-- **Step A of EGP04's zero block** (one point `x ∈ D_i` in LC73's closed shell of the zero ball
 at `k`, with (ER0) of sign `a₀`): there is ONE unit vector of `ρ(i)⁻² g` at `x` on which

@@ -240,23 +240,45 @@ theorem normalizedUniversalCoverProjection_rayTo_neg_half_unit_geodesic
   dsimp only
   intro i y ξ
   let F := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
-  have hF : IsLocalDiffeomorph I₃ I ∞ F :=
-    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4) quarter_negative x₀ hsec i
-  have hpres (p : H₃) (v w : TangentSpace I₃ p) :
-      g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) =
-      4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
-        (mfderiv I₃ I₃ (Hyperboloid.hUpperDiffeomorph 3) p v)
-        (mfderiv I₃ I₃ (Hyperboloid.hUpperDiffeomorph 3) p w) := by
-    have h := normalizedUniversalCoverProjection_inner g hg (-1 / 4) quarter_negative x₀ hsec i p v w
-    have hfactor : (-(-1 / 4 : ℝ))⁻¹ = 4 := by norm_num
-    rw [hfactor] at h
-    exact h
-  have hc : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (rayTo y ξ) :=
-    (HorosphereProjection.contMDiff_rayTo ξ ∞).comp (contMDiff_const.prodMk contMDiff_id)
-  exact projected_affine_geodesic_properties g F hF hpres (rayTo y ξ) hc
-    (Hyperboloid.isGeodesic_hUpperIsometryEquiv_rayTo y ξ)
-    (Hyperboloid.hUpperIsometryEquiv_rayTo_unit_speed y ξ) (-1 / 2) 0 (by norm_num)
-    (fun t => -t / 2) (by funext t; ring)
+  let γh : ℝ → M := fun t => F (rayTo y ξ (t / 2))
+  let γn : ℝ → M := fun t => γh (-t)
+  have hh : ContMDiff 𝓘(ℝ, ℝ) I ∞ γh ∧ IsGeodesic g γh ∧
+      ∀ t : ℝ, g.inner (γh t) (mfderiv 𝓘(ℝ, ℝ) I γh t (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I γh t (1 : ℝ)) = 1 := by
+    simpa only [γh, F] using
+      (normalizedUniversalCoverProjection_rayTo_half_unit_geodesic g hg x₀ hsec i y ξ)
+  have hmfneg : ∀ t : ℝ,
+      mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γh (-s)) t (1 : ℝ) =
+        -(mfderiv 𝓘(ℝ, ℝ) I γh (-t) (1 : ℝ)) := by
+    intro t
+    have hmdγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γh (-t) :=
+      hh.1.mdifferentiableAt (by simp)
+    have hneg : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => -s)
+        t (-ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, ℝ) t)) := by
+      exact ((hasMFDerivAt_id (I := 𝓘(ℝ, ℝ)) t).neg).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun _ => rfl)
+    have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s : ℝ => γh (-s)) t
+        ((mfderiv 𝓘(ℝ, ℝ) I γh (-t)).comp
+          (-ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, ℝ) t))) :=
+      hmdγ.hasMFDerivAt.comp t hneg
+    rw [hcomp.mfderiv]
+    change (mfderiv 𝓘(ℝ, ℝ) I γh (-t))
+      ((-ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, ℝ) t)) 1) =
+        -(mfderiv 𝓘(ℝ, ℝ) I γh (-t) 1)
+    rw [neg_apply, ContinuousLinearMap.id_apply]
+    exact map_neg (mfderiv 𝓘(ℝ, ℝ) I γh (-t)) 1
+  change ContMDiff 𝓘(ℝ, ℝ) I ∞ γn ∧ IsGeodesic g γn ∧
+    ∀ t : ℝ, g.inner (γn t) (mfderiv 𝓘(ℝ, ℝ) I γn t (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I γn t (1 : ℝ)) = 1
+  refine ⟨?_, ?_, ?_⟩
+  · simpa only [γn, Function.comp_def] using hh.1.comp (contDiff_neg.contMDiff)
+  · simpa only [γn] using Riemannian.Geodesic.isGeodesic_comp_neg hh.2.1
+  · intro t
+    change g.inner (γh (-t))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γh (-s)) t (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γh (-s)) t (1 : ℝ)) = 1
+    rw [hmfneg t]
+    simpa only [map_neg, neg_apply, neg_neg] using hh.2.2 (-t)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

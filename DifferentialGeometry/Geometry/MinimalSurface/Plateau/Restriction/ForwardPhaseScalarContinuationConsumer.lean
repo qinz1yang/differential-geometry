@@ -416,36 +416,14 @@ theorem actual_morrey_forward_phase_scalar_continuation
                       (𝓝 ((r⁻¹ : ℝ) • rOuter yStar)) =
                     Filter.map (diskExtension aOrig) (𝓝 (rAlt yStar)) := by
   intro H ψAlt ψOuter UAlt UOuter aOriginal p B Qg P lift
-  have hdata := actual_morrey_forward_phase_graph_cauchy_data G hq aOrig hr hrb hb hd3
-    haOrig QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
-    t₀ α χ hseam
-  obtain ⟨N, hNdata⟩ := hdata
-  have hNN := hNdata.1
-  have hPN := hNdata.2.1
-  have hsplit := hNdata.2.2.1
-  obtain ⟨eOuter, eAlt, O, hchartData⟩ := hNdata.2.2.2
-  have h0eOuter := hchartData.1
-  have hchartData1 := hchartData.2
-  have h0eAlt := hchartData1.1
-  have hchartData2 := hchartData1.2
-  have heOuterBall := hchartData2.1
-  have hchartData3 := hchartData2.2
-  have heAltBall := hchartData3.1
-  have hchartData4 := hchartData3.2
-  have heOuter := hchartData4.1
-  have hchartData5 := hchartData4.2
-  have heAlt := hchartData5.1
-  have hchartData6 := hchartData5.2
-  have hInvOuter := hchartData6.1
-  have hchartData7 := hchartData6.2
-  have hInvAlt := hchartData7.1
-  have hchartData8 := hchartData7.2
-  have hO := hchartData8.1
-  have hchartData9 := hchartData8.2
-  have hy0 := hchartData9.1
-  have hchartData10 := hchartData9.2
-  have hOt := hchartData10.1
-  have hrest := hchartData10.2
+  obtain ⟨N, hNN, hPN, hsplit, eOuter, eAlt, O, h0eOuter, h0eAlt, heOuterBall, heAltBall,
+    heOuter, heAlt, hInvOuter, hInvAlt, hO, hy0, hOt,
+    hhOuter, hhAlt, hrOuter, hrAlt, hchartOuter, hchartAlt, hrightOuter, hrightAlt,
+    hsegment, hS, hSO, hSne, happroach, hfront, hparameters, hjets, hcurve,
+    hInner, hProper, hUnit, hScaled⟩ :=
+    actual_morrey_forward_phase_graph_cauchy_data G hq aOrig hr hrb hb hd3
+      haOrig QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
+      t₀ α χ hseam
   let rOuter := ψOuter ∘ eOuter.symm
   let rAlt := D ∘ ψAlt ∘ eAlt.symm
   let x0 := extChartAt 𝓘(ℝ, E) p p
@@ -455,78 +433,24 @@ theorem actual_morrey_forward_phase_scalar_continuation
     (extChartAt 𝓘(ℝ, E) p (A (rAlt y)) - x0)
   let S := O ∩ eAlt '' (eAlt.source ∩ {z : ℂ | 0 < z.im})
   let w : ℂ → ℝ := hOuter - hAlt
-  have hhOuter := hrest.1
-  have hgraphData1 := hrest.2
-  have hhAlt := hgraphData1.1
-  have hgraphData2 := hgraphData1.2
-  have hrOuter := hgraphData2.1
-  have hgraphData3 := hgraphData2.2
-  have hrAlt := hgraphData3.1
-  have hgraphData4 := hgraphData3.2
-  have hchartOuter := hgraphData4.1
-  have hgraphData5 := hgraphData4.2
-  have hchartAlt := hgraphData5.1
-  have hgraphData6 := hgraphData5.2
-  have hrightOuter := hgraphData6.1
-  have hgraphData7 := hgraphData6.2
-  have hrightAlt := hgraphData7.1
-  have hgraphData8 := hgraphData7.2
-  have hsegment := hgraphData8.1
-  have hgraphData9 := hgraphData8.2
-  have hS := hgraphData9.1
-  have hgraphData10 := hgraphData9.2
-  have hSO := hgraphData10.1
-  have hgraphData11 := hgraphData10.2
-  have hSne := hgraphData11.1
-  have hgraphData12 := hgraphData11.2
-  have happroach := hgraphData12.1
-  have hgraphData13 := hgraphData12.2
-  have hfront := hgraphData13.1
-  have hgraphData14 := hgraphData13.2
-  have hparameters := hgraphData14.1
-  have hgraphData15 := hgraphData14.2
-  have hjets := hgraphData15.1
-  have hgraphData16 := hgraphData15.2
-  have hcurve := hgraphData16.1
-  have hgraphData17 := hgraphData16.2
-  have hInner := hgraphData17.1
-  have hgraphData18 := hgraphData17.2
-  have hProper := hgraphData18.1
-  have hgraphData19 := hgraphData18.2
-  have hUnit := hgraphData19.1
-  have hScaled := hgraphData19.2
   have hbase : A (D (ψAlt 0)) = QOriginal aOriginal := by
     have hs := hseam
-    dsimp only at hs
     have htrace := hs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
     exact htrace 0 (by constructor <;> norm_num)
-  have hOuterGraph (y : ℂ) (hy : y ∈ O) :
-      extChartAt 𝓘(ℝ, E) p (QOriginal (rOuter y)) =
-        x0 + lift (y - P x0) + hOuter y • N :=
+  have hOuterGraph (y : ℂ) (hy : y ∈ O) :=
     scalar_graph_decomposition P (Qg N) lift N hsplit x0 _ y (hrightOuter y hy)
-  have hAltGraph (y : ℂ) (hy : y ∈ O) :
-      extChartAt 𝓘(ℝ, E) p (A (rAlt y)) =
-        x0 + lift (y - P x0) + hAlt y • N :=
+  have hAltGraph (y : ℂ) (hy : y ∈ O) :=
     scalar_graph_decomposition P (Qg N) lift N hsplit x0 _ y (hrightAlt y hy)
-  have hsegmentGraph : ∀ y ∈ O, ∀ t ∈ Icc (0 : ℝ) 1,
-      (1 - t) • (x0 + lift (y - P x0) + hAlt y • N) +
-        t • (x0 + lift (y - P x0) + hOuter y • N) ∈
-          (extChartAt 𝓘(ℝ, E) p).target := by
-    intro y hy t ht
-    rw [← hAltGraph y hy, ← hOuterGraph y hy]
-    exact hsegment y hy t ht
   obtain ⟨Aop, beta, c, hAop, hpos, hbeta, hc, hpdeRaw⟩ :=
     IMS03Embeddedness.actual_two_morrey_graph_height_difference_on hq haOrig
       QOriginal A hQOriginal hA aOriginal (D (ψAlt 0)) hbase p B N hNN hPN hsplit
       hO hS hSO hSne rOuter rAlt (hrOuter.mono hSO) (hrAlt.mono hSO)
-      hUnit hInner (fun y hy => hchartOuter y (hSO hy))
-      (fun y hy => hchartAlt y (hSO hy))
-      (fun y hy => hrightOuter y (hSO hy)) (fun y hy => hrightAlt y (hSO hy))
-      hhOuter hhAlt hsegmentGraph
-  have hw : ContDiffOn ℝ ∞ w O := hhOuter.sub hhAlt
-  have hpde : ∀ y ∈ S, planarScalarOperator Aop beta c w y = 0 := by
-    intro y hy
-    exact hpdeRaw y hy
+      hUnit hInner (hSO.trans hchartOuter)
+      (hSO.trans hchartAlt)
+      (hSO.trans hrightOuter) (hSO.trans hrightAlt)
+      hhOuter hhAlt (fun y hy t ht => by
+        rw [← hAltGraph y hy, ← hOuterGraph y hy]
+        exact hsegment y hy t ht)
   have hzero : ∀ y ∈ O ∩ frontier S, w y = 0 ∧ fderiv ℝ w y = 0 := by
     intro y hy
     obtain ⟨hvalue, hderiv⟩ := hjets y hy
@@ -536,11 +460,14 @@ theorem actual_morrey_forward_phase_scalar_continuation
       ((hhOuter.contDiffAt (hO.mem_nhds hy.1)).differentiableAt (by simp))
       ((hhAlt.contDiffAt (hO.mem_nhds hy.1)).differentiableAt (by simp)),
       hderiv, sub_self]
+  have hpde : ∀ y ∈ S, planarScalarOperator Aop beta c w y = 0 := by
+    intro y hy
+    simpa only [planarScalarOperator] using hpdeRaw y hy
   obtain ⟨eIso, lam, hyIso, hIsoO, hIso0, hIso, hIsoInv, hlam, hlamPos, hprincipal,
       hIsoApproach, hIsoOther, T, hT, hyT, hTIso, hTzero,
       K, hKeq, hK, hKne, hKside, hKO, hKzero⟩ :=
     scalar_continuation_from_regular_side hO hS hSO hy0 happroach.1 happroach.2
-      Aop beta c w hAop hbeta hc hw hpos hpde hzero hcurve
+      Aop beta c w hAop hbeta hc (hhOuter.sub hhAlt) hpos hpde hzero hcurve
   have hKS : K ⊆ S := hKside.trans inter_subset_left
   have hvalues : ∀ y ∈ K, QOriginal (rOuter y) = A (rAlt y) := by
     intro y hy
@@ -548,12 +475,13 @@ theorem actual_morrey_forward_phase_scalar_continuation
     apply (extChartAt 𝓘(ℝ, E) p).injOn
     · simpa only [extChartAt_source] using hchartOuter y (hKO hy)
     · simpa only [extChartAt_source] using hchartAlt y (hKO hy)
-    · rw [hOuterGraph y (hKO hy), hAltGraph y (hKO hy), hh]
+    · rw [hOuterGraph y (hKO hy), hAltGraph y (hKO hy)]
+      exact congrArg (fun c : ℝ => x0 + lift (y - P x0) + c • N) hh
   have hgerm := actual_subdisk_image_germ_of_projected_sections hq QOriginal A
     hQOriginal hA hr (hrb.trans hb) p P hK hKne hKO rOuter rAlt hrOuter hrAlt
     hchartOuter hchartAlt hrightOuter hrightAlt
-    (fun y hy => ⟨hProper (hKS hy), hUnit (hKS hy)⟩)
-    (fun y hy => hInner (hKS hy)) (fun y hy => hScaled (hKS hy)) hvalues
+    ((hProper.mono_left hKS).inter (hUnit.mono_left hKS))
+    (hInner.mono_left hKS) (hScaled.mono_left hKS) hvalues
   exact ⟨N, hNN, hPN, hsplit, eOuter, eAlt, O, h0eOuter, h0eAlt, heOuterBall, heAltBall,
     heOuter, heAlt, hInvOuter, hInvAlt, hO, hy0, hOt,
     hhOuter, hhAlt, hrOuter, hrAlt, hchartOuter, hchartAlt, hrightOuter, hrightAlt,

@@ -1190,39 +1190,79 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
   have hty : morseNorm n (t • y) = t * morseNorm n y := by
     rw [ModelField.morseNorm_smul, abs_of_pos ht0]
   have htyR : morseNorm n (t • y) < c.D.rm p c.hp := by
-    rw [hty]; nlinarith
-  have hy0 : y ≠ 0 := by
-    rintro rfl
-    have h := hx.1.1
-    rw [c.f_chart_p (by rw [morseNorm_zero]; exact c.e.R_pos.le), morseNorm_zero] at h
-    have := c.f_p_add_lt_c₁_sub_η
-    nlinarith [sq_nonneg c.e.r₀]
-  have hnypos : 0 < morseNorm n y :=
-    lt_of_le_of_ne hny fun h => hy0 ((ModelField.morseNorm_eq_zero_iff y).1 h.symm)
+    rw [hty]
+    calc
+      t * morseNorm n y ≤ 1 * morseNorm n y :=
+        mul_le_mul_of_nonneg_right ht1 hny
+      _ = morseNorm n y := one_mul _
+      _ < c.D.rm p c.hp := hy
   have hfx : f x = f p + morseNorm n y ^ 2 / 2 := c.f_chart_p hyR
   have hfxt : f xt = f p + t ^ 2 * morseNorm n y ^ 2 / 2 := by
-    rw [hxtdef, c.f_chart_p (htyR.le.trans hR), hty]; ring
+    rw [hxtdef, c.f_chart_p (htyR.le.trans hR), hty]
+    ring
   set s := f x - f xt with hs
   have ht2 : t ^ 2 ≤ 1 := by nlinarith
   have hs0 : 0 ≤ s := by
     rw [hs, hfx, hfxt]
     nlinarith [mul_nonneg (sq_nonneg (morseNorm n y)) (sub_nonneg.2 ht2)]
-  have hxt_flow : c.D.flow s x = xt := by
-    obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hy hs0
-    have hf1 : f (c.D.flow s x) = f x - s :=
-      c.f_flow_eq_sub_tube (Ioo_subset_Icc_self hx.1) (T := s)
-        (by rw [hs, sub_sub_cancel]; exact Ioo_subset_Icc_self hxt.1) s right_mem_uIcc
-    have hf2 : f (c.e.χ (l • y)) = f p + l ^ 2 * morseNorm n y ^ 2 / 2 := by
-      rw [c.f_chart_p (by rw [ModelField.morseNorm_smul, abs_of_pos hl0]; nlinarith),
-        ModelField.morseNorm_smul, abs_of_pos hl0]; ring
-    rw [hl, hf2, hs, hfxt] at hf1
-    have hny2 : 0 < morseNorm n y ^ 2 := by positivity
-    have hl2' : (l ^ 2 - t ^ 2) * morseNorm n y ^ 2 = 0 := by linarith
-    have hl2 : l ^ 2 = t ^ 2 := by
-      have := (mul_eq_zero.1 hl2').resolve_right hny2.ne'
-      linarith
-    have hlt : l = t := (sq_eq_sq₀ hl0.le ht0.le).1 hl2
-    rw [hl, hlt]
+  have hflow_scale : ∀ z : Fin n → ℝ, morseNorm n z = morseNorm n y →
+      f (c.e.χ z) = f x →
+      c.D.flow s (c.e.χ z) = c.e.χ (t • z) := by
+    intro z hzn hzf
+    by_cases hz0 : morseNorm n z = 0
+    · have hz_zero : z = 0 := (ModelField.morseNorm_eq_zero_iff z).1 hz0
+      rw [hz_zero, c.e.hχ0, c.D.flow_crit c.hp]
+      simp [c.e.hχ0]
+    · have hzpos : 0 < morseNorm n z :=
+        lt_of_le_of_ne (ModelField.morseNorm_nonneg z) (Ne.symm hz0)
+      have hzrm : morseNorm n z < c.D.rm p c.hp := by
+        rw [hzn]
+        exact hy
+      have hzR : morseNorm n z ≤ c.e.R := hzrm.le.trans hR
+      have hmz : 0 ≤ morseNorm n z := hzpos.le
+      obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hzrm hs0
+      have htz_le : morseNorm n (t • z) ≤ c.e.R := by
+        rw [ModelField.morseNorm_smul, abs_of_pos ht0]
+        calc
+          t * morseNorm n z ≤ 1 * morseNorm n z :=
+            mul_le_mul_of_nonneg_right ht1 hmz
+          _ = morseNorm n z := one_mul _
+          _ ≤ c.e.R := hzR
+      have hlz_le : morseNorm n (l • z) ≤ c.e.R := by
+        rw [ModelField.morseNorm_smul, abs_of_pos hl0]
+        calc
+          l * morseNorm n z ≤ 1 * morseNorm n z :=
+            mul_le_mul_of_nonneg_right hl1 hmz
+          _ = morseNorm n z := one_mul _
+          _ ≤ c.e.R := hzR
+      have hftz_chart : f (c.e.χ (t • z)) =
+          f p + t ^ 2 * morseNorm n z ^ 2 / 2 := by
+        rw [c.f_chart_p htz_le, ModelField.morseNorm_smul, abs_of_pos ht0]
+        ring
+      have hflz_chart : f (c.e.χ (l • z)) =
+          f p + l ^ 2 * morseNorm n z ^ 2 / 2 := by
+        rw [c.f_chart_p hlz_le, ModelField.morseNorm_smul, abs_of_pos hl0]
+        ring
+      have hsub : f (c.e.χ z) - s = f xt := by
+        rw [hzf, hs]
+        ring
+      have hflow_f : f (c.D.flow s (c.e.χ z)) = f (c.e.χ z) - s :=
+        c.f_flow_eq_sub_tube (Ioo_subset_Icc_self (by rw [hzf]; exact hx.1)) (T := s)
+          (by rw [hsub]; exact Ioo_subset_Icc_self hxt.1) s right_mem_uIcc
+      have hf_eq : f (c.e.χ (l • z)) = f (c.e.χ (t • z)) := by
+        rw [hl] at hflow_f
+        rw [hflow_f, hsub, hfxt, hftz_chart, hzn]
+      have hmz2 : morseNorm n z ^ 2 ≠ 0 := pow_ne_zero 2 hzpos.ne'
+      have hsq : l ^ 2 * morseNorm n z ^ 2 = t ^ 2 * morseNorm n z ^ 2 := by
+        have h2 : f p + l ^ 2 * morseNorm n z ^ 2 / 2 =
+            f p + t ^ 2 * morseNorm n z ^ 2 / 2 := by
+          rw [← hflz_chart, ← hftz_chart]
+          exact hf_eq
+        linarith
+      have hl2 : l ^ 2 = t ^ 2 := mul_right_cancel₀ hmz2 hsq
+      have hlt : l = t := (sq_eq_sq₀ hl0.le ht0.le).1 hl2
+      rw [hl, hlt]
+  have hxt_flow : c.D.flow s x = xt := hflow_scale y rfl rfl
   have hw : c.w xt = c.w x := by
     unfold w
     rw [← hxt_flow, c.π_flow_eq (c.openChartTube_subset_regularFlowDomain hx)
@@ -1232,33 +1272,31 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
     unfold levelDeformation
     rw [hw, flow_flow]
     congr 1
-    rw [hs]; ring
-  have hev : ∀ᶠ r in 𝓝 (0 : ℝ), c.e.χ.symm (c.levelDeformation r xt) = t • c.e.χ.symm (c.levelDeformation r x) := by
-    filter_upwards [c.eventually_f_levelDeformation hx, c.eventually_levelDeformation_mem_pBall hx ⟨y, hy, rfl⟩] with r hr hr'
+    rw [hs]
+    ring
+  have hev : ∀ᶠ r in 𝓝 (0 : ℝ),
+      c.e.χ.symm (c.levelDeformation r xt) = t • c.e.χ.symm (c.levelDeformation r x) := by
+    filter_upwards [c.eventually_f_levelDeformation hx,
+      c.eventually_levelDeformation_mem_pBall hx ⟨y, hy, rfl⟩] with r hr hr'
     obtain ⟨z, hz, hzG⟩ := hr'
-    have hz' : c.e.χ.symm (c.levelDeformation r x) = z := by rw [← hzG, c.chart_p_symm_eq hz]
-    have hfz : f (c.e.χ z) = f x := by rw [hzG, hr]
-    have hnz : morseNorm n z = morseNorm n y := by
-      rw [c.f_chart_p (hz.le.trans hR), hfx] at hfz
-      have h1 := ModelField.morseNorm_nonneg z
-      nlinarith
-    obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hz hs0
-    have hf1 : f (c.D.flow s (c.levelDeformation r x)) = f (c.levelDeformation r x) - s :=
-      c.f_flow_eq_sub_tube (by rw [hr]; exact Ioo_subset_Icc_self hx.1) (T := s)
-        (by rw [hr, hs, sub_sub_cancel]; exact Ioo_subset_Icc_self hxt.1) s right_mem_uIcc
-    have hf2 : f (c.e.χ (l • z)) = f p + l ^ 2 * morseNorm n y ^ 2 / 2 := by
-      rw [c.f_chart_p (by rw [ModelField.morseNorm_smul, abs_of_pos hl0, hnz]; nlinarith),
-        ModelField.morseNorm_smul, abs_of_pos hl0, hnz]; ring
-    rw [← hzG, hl, hf2, hfz, hs, hfxt, hfx] at hf1
-    have hny2 : 0 < morseNorm n y ^ 2 := by positivity
-    have hl2' : (l ^ 2 - t ^ 2) * morseNorm n y ^ 2 = 0 := by linarith
-    have hl2 : l ^ 2 = t ^ 2 := by
-      have := (mul_eq_zero.1 hl2').resolve_right hny2.ne'
-      linarith
-    have hlt : l = t := (sq_eq_sq₀ hl0.le ht0.le).1 hl2
+    have hz' : c.e.χ.symm (c.levelDeformation r x) = z := by
+      rw [← hzG, c.chart_p_symm_eq hz]
+    have hz_norm : morseNorm n z = morseNorm n y := by
+      have hfz : f (c.e.χ z) = f x := by rw [hzG, hr]
+      have hsq : morseNorm n z ^ 2 = morseNorm n y ^ 2 := by
+        rw [c.f_chart_p (hz.le.trans hR), hfx] at hfz
+        linarith
+      exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg z) hny).1 hsq
+    have hflow := hflow_scale z hz_norm (by rw [hzG, hr])
+    have hld : c.levelDeformation r xt = c.e.χ (t • z) := by
+      rw [hG r, ← hzG]
+      exact hflow
     have htz : morseNorm n (t • z) < c.D.rm p c.hp := by
-      rw [ModelField.morseNorm_smul, abs_of_pos ht0, hnz]; nlinarith
-    rw [hG r, ← hzG, hl, hlt, c.chart_p_symm_eq htz, c.chart_p_symm_eq hz]
+      have := htyR
+      rw [hty] at this
+      rw [ModelField.morseNorm_smul, abs_of_pos ht0, hz_norm]
+      exact this
+    rw [hld, hz', c.chart_p_symm_eq htz]
   have h1 := c.hasDerivAt_symm_levelDeformation_p htyR hxt
   have h2 := (c.hasDerivAt_symm_levelDeformation_p hy hx).const_smul t
   have h3 := h2.congr_of_eventuallyEq hev

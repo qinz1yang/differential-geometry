@@ -156,24 +156,24 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
       ((Module.finrank ℝ E - laplacian (LeviCivita g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x))) / 2 *
         (Real.sqrt (paramDensity g B.hom x))⁻¹) 1 := by
+  have hasDerivAt_inv_sqrt_radialDensity_aux
+      (f : ℝ → ℝ) (A N P : ℝ) (hf : HasDerivAt f ((A - N) * P) 1)
+      (hP : P = f 1) (hpos : 0 < P) :
+      HasDerivAt (fun t => (Real.sqrt (f t))⁻¹)
+        ((N - A) / 2 * (Real.sqrt P)⁻¹) 1 := by
+    have hf1 : 0 < f 1 := hP ▸ hpos
+    have hS : Real.sqrt (f 1) ≠ 0 := Real.sqrt_ne_zero'.mpr hf1
+    have hsqrt := hf.sqrt hf1.ne'
+    have hinv := hsqrt.inv hS
+    refine hinv.congr_deriv ?_
+    rw [← hP, Real.sq_sqrt hpos.le]
+    field_simp [Real.sqrt_ne_zero'.mpr hpos]
+    ring
   have hd := hasDerivAt_paramDensity_radial_one B hx
   have hpos : 0 < paramDensity g B.hom x := paramDensity_pos_branch B hx
-  have hjs : paramDensity g B.hom ((1 : ℝ) • x) ≠ 0 := by
-    simpa only [one_smul] using hpos.ne'
-  have hr : Real.sqrt (paramDensity g B.hom ((1 : ℝ) • x)) ≠ 0 := by
-    rw [one_smul]
-    exact Real.sqrt_ne_zero'.mpr hpos
-  have hsqrt := ((Real.hasDerivAt_sqrt hjs).comp 1 hd).inv hr
-  apply hsqrt.congr_deriv
-  simp only [Function.comp_apply, one_smul]
-  have hr' : Real.sqrt (paramDensity g B.hom x) ≠ 0 := Real.sqrt_ne_zero'.mpr hpos
-  have hs : (Real.sqrt (paramDensity g B.hom x)) ^ 2 = paramDensity g B.hom x :=
-    Real.sq_sqrt hpos.le
-  rw [hs]
-  first
-    | exact paramDensityInvSqrt_algebra_left hs hr'
-    | exact paramDensityInvSqrt_algebra_right hs hr'
-    | (field_simp; ring)
+  exact hasDerivAt_inv_sqrt_radialDensity_aux _ (laplacian (LeviCivita g) g (branchEnergy g B)
+      (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)))
+    (Module.finrank ℝ E : ℝ) _ hd (by rw [one_smul]) hpos
 
 
 theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one

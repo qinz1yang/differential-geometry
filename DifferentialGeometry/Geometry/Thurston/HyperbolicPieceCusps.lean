@@ -38,27 +38,28 @@ variable {N : Type*} [TopologicalSpace N] {p : E3 → N}
 omit [TopologicalSpace N] in
 theorem smul_connectedComponentIn (g : coveringDeckGroup p) (W : Set N) (e : E3) :
     g • connectedComponentIn (p ⁻¹' W) e = connectedComponentIn (p ⁻¹' W) (g • e) := by
+  change (coveringDeckGroupHomeomorph g) '' connectedComponentIn (p ⁻¹' W) e =
+    connectedComponentIn (p ⁻¹' W) ((coveringDeckGroupHomeomorph g) e)
+  have hHmap : ∀ x : E3, p ((coveringDeckGroupHomeomorph g) x) = p x :=
+    fun x => coveringDeckGroup_map (p := p) g x
+  have hHmap_symm : ∀ x : E3, p ((coveringDeckGroupHomeomorph g).symm x) = p x := by
+    intro x
+    simpa only [(coveringDeckGroupHomeomorph g).apply_symm_apply] using
+      (hHmap ((coveringDeckGroupHomeomorph g).symm x)).symm
   by_cases he : e ∈ p ⁻¹' W
-  · have h := (coveringDeckGroupHomeomorph g).image_connectedComponentIn he
-    have hpre : (coveringDeckGroupHomeomorph g) '' (p ⁻¹' W) = p ⁻¹' W := by
+  · have hpre : (coveringDeckGroupHomeomorph g) '' (p ⁻¹' W) = p ⁻¹' W := by
       ext y
       constructor
       · rintro ⟨z, hz, rfl⟩
-        change p (g • z) ∈ W
-        rw [coveringDeckGroup_map (p := p)]
-        exact hz
+        simpa only [Set.mem_preimage, hHmap] using hz
       · intro hy
-        refine ⟨g⁻¹ • y, ?_, by simp⟩
-        change p (g⁻¹ • y) ∈ W
-        rw [coveringDeckGroup_map (p := p)]
-        exact hy
-    rw [hpre] at h
-    exact h
-  · have he' : g • e ∉ p ⁻¹' W := by
-      change p (g • e) ∉ W
-      rw [coveringDeckGroup_map (p := p)]
-      exact he
-    rw [connectedComponentIn_eq_empty he, connectedComponentIn_eq_empty he', smul_set_empty]
+        refine ⟨(coveringDeckGroupHomeomorph g).symm y, ?_,
+          (coveringDeckGroupHomeomorph g).apply_symm_apply y⟩
+        simpa only [Set.mem_preimage, hHmap_symm] using hy
+    simpa only [hpre] using (coveringDeckGroupHomeomorph g).image_connectedComponentIn he
+  · have he' : (coveringDeckGroupHomeomorph g) e ∉ p ⁻¹' W := by
+      simpa only [Set.mem_preimage, hHmap] using he
+    rw [connectedComponentIn_eq_empty he, connectedComponentIn_eq_empty he', Set.image_empty]
 
 omit [TopologicalSpace N] in
 theorem smul_connectedComponentIn_eq_self_iff (g : coveringDeckGroup p) (W : Set N) {e : E3}

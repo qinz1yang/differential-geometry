@@ -793,7 +793,8 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   obtain ⟨hga, hgpq, hgb⟩ := hgap
   have hRd : ∀ x hx, (D.chart x hx).R ^ 2 / 2 < δ := fun x hx => by
     have := hR x hx; linarith only [this]
-  have hRnn : ∀ x hx, 0 ≤ (D.chart x hx).R ^ 2 / 2 := fun x hx => by positivity
+  have hRnn : ∀ x hx, 0 ≤ (D.chart x hx).R ^ 2 / 2 := fun x hx =>
+    div_nonneg (sq_nonneg _) zero_le_two
   have hP₁val : ∀ x ∈ crit, f p < f x → f x < f q → f p + 8 * δ < f x := by
     intro x hx h1 h2
     have hxp : x ≠ p := by rintro rfl; exact lt_irrefl _ h1
@@ -809,17 +810,22 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hsv : ∀ i : Fin m, f q + 2 * δ < sv i ∧ sv i < f q + 3 * δ := by
     intro i
     have hi : ((i : ℕ) : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast i.isLt
-    have hm0 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+    have hm0 : (0 : ℝ) < (m : ℝ) + 1 :=
+      add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_one
+    have hi1 : (0 : ℝ) < ((i : ℕ) : ℝ) + 1 :=
+      add_pos_of_nonneg_of_pos (Nat.cast_nonneg (i : ℕ)) zero_lt_one
     constructor
-    · have : 0 < δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) := by positivity
-      simp only [sv]; linarith only [this]
-    · have : δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) < δ := by
+    · have hdiv : 0 < δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) :=
+        div_pos (mul_pos hδ hi1) hm0
+      simp only [sv]; linarith only [hdiv]
+    · have hdiv : δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) < δ := by
         rw [div_lt_iff₀ hm0]; nlinarith only [hi, hm0, hδ]
-      simp only [sv]; linarith only [this]
+      simp only [sv]; linarith only [hdiv]
   have hsvmono : StrictMono sv := by
     intro i j hij
     have hij' : ((i : ℕ) : ℝ) < ((j : ℕ) : ℝ) := by exact_mod_cast hij
-    have hm0 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+    have hm0 : (0 : ℝ) < (m : ℝ) + 1 :=
+      add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_one
     have : δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) <
         δ * (((j : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) := by
       apply div_lt_div_of_pos_right _ hm0
@@ -847,13 +853,19 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     · have hxp : x ≠ p := by rintro rfl; linarith only [hx, hδ]
       have hxq : x ≠ q := by rintro rfl; linarith only [hx, hgpq, hδ]
       have h8 := (hsep x hxc hxp hxq).1
-      rw [hx, show f p + 4 * δ - f p = 4 * δ by ring, abs_of_pos (by linarith only [hδ])] at h8
-      linarith only [h8, hδ]
+      have h4 : f x - f p = 4 * δ := by rw [hx]; ring
+      have h8' : 8 * δ < 4 * δ := by
+        calc 8 * δ < |f x - f p| := h8
+          _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
+      linarith only [h8', hδ]
     · have hxp : x ≠ p := by rintro rfl; linarith only [hx, hgpq, hδ]
       have hxq : x ≠ q := by rintro rfl; linarith only [hx, hδ]
       have h8 := (hsep x hxc hxp hxq).2
-      rw [hx, show f q + 4 * δ - f q = 4 * δ by ring, abs_of_pos (by linarith only [hδ])] at h8
-      linarith only [h8, hδ]
+      have h4 : f x - f q = 4 * δ := by rw [hx]; ring
+      have h8' : 8 * δ < 4 * δ := by
+        calc 8 * δ < |f x - f q| := h8
+          _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
+      linarith only [h8', hδ]
   have hsep' : ∀ r hr, f r ∉ Ioo (f p + 4 * δ) (f q + 4 * δ) →
       f r + (D.chart r hr).R ^ 2 / 2 + ε < f p + 4 * δ ∨
         f q + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 := by
@@ -933,7 +945,10 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   refine ⟨g, D', ε', hε', hε'ε, hmod, hg, hcritg, hidx, ?_, ?_, hch, hout, ?_, ?_⟩
   · intro x hx h1 h2
     have h8 := hP₁val x hx h1 h2
-    rw [hmv x hx ⟨h1, h2⟩ ⟨by linarith only [h8, hδ], by linarith only [h2, hδ]⟩]
+    have hmem1 : f p + 4 * δ < f x := by linarith only [h8, hδ]
+    have hmem2 : f x < f q + 4 * δ := by linarith only [h2, hδ]
+    have hmvx : g x = ρ (f x) := hmv x hx ⟨h1, h2⟩ ⟨hmem1, hmem2⟩
+    rw [hmvx]
     exact hmoved x hx ⟨h1, h2⟩
   · intro x hx hxP
     exact hfix x hx (Or.inl hxP)

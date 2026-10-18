@@ -69,9 +69,9 @@ private theorem tendsto_bilin_apply_self {X : Type*} {l : Filter X}
     Tendsto (fun i => B i (u i) (u i)) l (𝓝 (B₀ u₀ u₀)) := by
   have h1 : Tendsto (fun i => B i (u i)) l (𝓝 (B₀ u₀)) :=
     ((isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E) (F := E →L[ℝ] ℝ)).continuous.tendsto
-      (B₀, u₀)).comp (hB.prodMk_nhds hu)
+      _).comp (hB.prodMk_nhds hu)
   exact ((isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E) (F := ℝ)).continuous.tendsto
-    (B₀ u₀, u₀)).comp (h1.prodMk_nhds hu)
+    _).comp (h1.prodMk_nhds hu)
 
 section Approximants
 

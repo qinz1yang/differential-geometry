@@ -366,10 +366,29 @@ theorem drvResE_DW_of_DJ {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  refine Exists.elim
+    (h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
+      hball hdistσ hev hlt) ?_
+  intro qK hh₁
+  refine Exists.elim hh₁ ?_
+  intro T₀K hh₂
+  refine Exists.elim hh₂ ?_
+  intro recK hh₃
+  refine And.elim ?_ hh₃
+  intro hsep hh₄
+  refine And.elim ?_ hh₄
+  intro hT₀K hh₅
+  refine And.elim ?_ hh₅
+  intro hcanK hh₆
+  refine And.elim ?_ hh₆
+  intro hacc hh₇
+  refine And.elim ?_ hh₇
+  intro hrad hh₈
+  refine And.elim ?_ hh₈
+  intro hord hh₉
+  refine And.elim ?_ hh₉
+  intro hJ hrest
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
     activeStage_eq_of_mem_slab_DJ (K n) (j n) (σ n) (hjt n).le (htj n)
@@ -593,7 +612,7 @@ theorem drvResE_DW_of_DJ {P : OrientedThreeStage.{u}} {g : P.Metric}
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_DJ
+  refine Exists.elim (ObservedHistory.drvSlots_K_of_J10_DJ
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)
@@ -612,7 +631,10 @@ theorem drvResE_DW_of_DJ {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hfinX := hfinX_e)
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
-    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK) ?_
+  intro Cst hSE
+  refine And.elim ?_ hSE
+  intro hsurv hext
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
 
 /-- **hDrvJ 桥孪生（`_DJ`）**：`hDrvJ_of_drvRes_DW` 陈述逐字，`hres : DrvResE_DJ`。 -/

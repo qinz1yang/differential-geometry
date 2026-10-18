@@ -773,20 +773,20 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
           ∀ᶠ v : Ico (0 : ℝ) rho in
               comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),
             Nonempty (SpatialNeck Pl.metric (1 / 4000000) (ray v)) := by
-  obtain ⟨ε₀, hε₀, hguardEscape⟩ := exists_guard_scalar_escape_bdd_C11SP P g
+  rcases exists_guard_scalar_escape_bdd_C11SP P g with ⟨ε₀, hε₀, hguardEscape⟩
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb hε A hA Λ hΛ
-  obtain ⟨Hbase, hHbase, hproduce⟩ :=
-    hguardEscape S F q hTower hdiag hacc hrad hord hb A hA Λ hΛ
+  rcases hguardEscape S F q hTower hdiag hacc hrad hord hb A hA Λ hΛ with
+    ⟨Hbase, hHbase, hproduce⟩
   have hHb : 0 < Hbase := by linarith only [hHbase]
   refine ⟨Hbase, hHbase, ?_⟩
   intro idx H t p x r htime hsmall hvol hx htlim hbad hguard hratio
-  obtain ⟨N, hrest⟩ := hproduce idx t p x r htime hsmall hvol hx htlim hbad hguard
+  rcases hproduce idx t p x r htime hsmall hvol hx htlim hbad hguard with ⟨N, hrest⟩
   let φ : ℕ → ℕ := fun i => i + N
-  obtain ⟨hφ, anchor, Q, hQ, hscale, hanchorR, hanchorDist, _hOldSegments,
+  rcases hrest with ⟨hφ, anchor, Q, hQ, hscale, hanchorR, hanchorDist, _hOldSegments,
     _hOldDistance, _hOldBlow, rho, hrho, hrhoBound, ind, hind, z,
     f, hf, rad, hrad, hradlim, Pl, maps, M, hbaseR, hcanonical,
-    hradial, hcompact, htarget, hmetric, hfinite, hdist, hhigh⟩ := hrest
+    hradial, hcompact, htarget, hmetric, hfinite, hdist, hhigh⟩
   let stage := fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
   let metric := fun i => (H (φ (ind i))).stageMetric
     ((H (φ (ind i))).activeStage (t (φ (ind i)))) (t (φ (ind i)))
@@ -836,22 +836,16 @@ theorem exists_guard_necked_missing_ray_bdd_C11SP
   have hfit : A + (rho + 1) / Real.sqrt Hbase < Awork := by
     dsimp only [Awork]
     linarith only [hrhoDiv, hA]
-  have hlower (eta : ℝ) (heta : 0 < eta) : ∀ᶠ n in atTop, ∀ y ∈ maps0.source n,
-      ∀ v : TangentSpace ThreeModel y,
-        (1 - eta) * Pl.metric.inner y v v ≤
-          (scaleMetric (Q' (f n)) (hQ' (f n)) (metric (f n))).inner (maps0.map n y)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v) := by
-    filter_upwards [hmetric eta heta] with n hn y hy v
-    exact (hn y hy v).1
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
-  obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
-    ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩ :=
-    exists_stage_escape_scalar_ray_CXSP hb Awork hAwork idx' t' p' anchor' r'
+  rcases exists_stage_escape_scalar_ray_CXSP hb Awork hAwork idx' t' p' anchor' r'
       htime' hsmall' hvol' htlim' Hbase hHb Q' hQ' hscaleMul A hA.le
       (fun i => hanchorDist (ind i)) rho hrho hfit f hf Pl maps0 M hcanonical
-      rad (fun n => (hrad n).1) hradlim htarget hlower hcompact hradial
-      (fun n => z (f n)) hfinite hdist hhigh
+      rad (fun n => (hrad n).1) hradlim htarget
+      (fun eta heta => (hmetric eta heta).mono (fun n hn y hy v => (hn y hy v).1))
+      hcompact hradial
+      (fun n => z (f n)) hfinite hdist hhigh with
+    ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
+      ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩
   let maps1 := maps0.compSubseq ψ hψ
   have hcanonical1 (n : ℕ) : (M.compSubseq ψ hψ).domain n =
       CanonicalMetricCompactness.canonicalSourceData maps1 n := by

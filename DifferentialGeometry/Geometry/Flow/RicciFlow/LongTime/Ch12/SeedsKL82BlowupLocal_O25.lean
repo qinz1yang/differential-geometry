@@ -93,6 +93,12 @@ theorem blowup_core_local_O25
   let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
     { obj := fun n =>
         { M := ((H n).stageAt (t n)).Carrier
+          topology := (H n).stageAt (t n) |>.topology
+          charted := (H n).stageAt (t n) |>.charts
+          smooth := OrientedThreeStage.smooth ((H n).stageAt (t n))
+          sigmaCompact := inferInstance
+          t2 := OrientedThreeStage.hausdorff ((H n).stageAt (t n))
+          t2TangentBundle := inferInstance
           basepoint := y n
           metric := scaleMetric (R n) (hR n)
             ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
@@ -167,7 +173,6 @@ theorem blowup_core_local_O25
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
         curvDerivNorm m (h k n s) x ≤ B := by
-    as_aux_lemma =>
       intro k m
       obtain ⟨B, hB0, hB⟩ := ObservedHistory.exists_curvDerivNorm_bound_of_window (hθ k) (K := K)
       refine ⟨B m, hB0 m, ?_⟩
@@ -188,7 +193,6 @@ theorem blowup_core_local_O25
   have hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((min k l + 1 : ℕ) : ℝ)) 0,
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by
-    as_aux_lemma =>
       intro k l
       filter_upwards [hsurv k, hsurv l] with n hk hl s hs
       obtain ⟨a₁, hat₁, ha₁, f₁, hf₁, hc₁, hl₁, hp₁⟩ := hk.2.2.2.2.2
@@ -226,7 +230,6 @@ theorem blowup_core_local_O25
         ENNReal.ofReal (κ' * a ^ Module.finrank ℝ ThreeSpace) ≤
           Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
-    as_aux_lemma =>
       intro r R' hr hrR' C hC
       set a := min (min (R' - r) 1) (1 / (C + 1)) with ha
       have ha0 : 0 < a := lt_min (lt_min (by linarith only [hrR']) one_pos) (by positivity)
@@ -261,7 +264,6 @@ theorem blowup_core_local_O25
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
         (Perelman.rescalePinchingFunction (ε n)⁻¹ (fun _ : ℝ => (1 : ℝ))
           (metricScalarAt (h k n q) x)) := by
-    as_aux_lemma =>
       intro k
       filter_upwards [hsurv k, hsec ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ)) (by positivity)
         (hθ k)] with n hn hsn q hq x
@@ -310,7 +312,6 @@ theorem blowup_core_local_O25
   set Bs : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K| with hBs
   have hscalW : ∀ k, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n,
       metricScalarAt (h k n s) z ≤ Bs := by
-    as_aux_lemma =>
       intro k
       filter_upwards [hsurv k] with n hn s hs z
       have hs' : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
@@ -321,7 +322,7 @@ theorem blowup_core_local_O25
         rw [← Real.sqrt_sq_eq_abs]
         exact Real.sqrt_le_sqrt hc
       exact (le_abs_self _).trans ((scalar_abs_le_rm (h k n s) z).trans
-        (mul_le_mul_of_nonneg_left hsq (by positivity)))
+        (mul_le_mul_of_nonneg_left hsq (by exact sq_nonneg _)))
   have hbound := metricScalarAt_le_of_local_flow_limit_O9 hf hV hψ hconv hscalW hconn
   -- time-zero volume growth of the limit, from the volume test
   have hsource : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,
@@ -346,7 +347,9 @@ theorem blowup_core_local_O25
           (riemannianBallOf (G 0) P.basepoint r) := by
     rw [hG0]
     exact hlimvol
-  have hBs0 : 0 ≤ Bs := by positivity
+  have hBs0 : 0 ≤ Bs := by
+    rw [hBs]
+    exact mul_nonneg (sq_nonneg _) (abs_nonneg _)
   have hall := ballVolume_lower_all_times_of_ancient_O9 (by simp [ThreeSpace]) G hG hcomplete
     hcone hBs0 hbound P.basepoint (ENNReal.ofReal v) hG0vol
   -- the limit is an ancient κ-solution

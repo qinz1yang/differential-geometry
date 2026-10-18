@@ -192,23 +192,18 @@ theorem ricci_lower_of_buffer_O23
   have hrpos : 0 < α / Real.sqrt (A * Q n) :=
     div_pos hα (Real.sqrt_pos.mpr (mul_pos hAp hQp))
   have hpB : p ∈ B.set := by rw [hBset]; exact mem_riemannianBallOf_self_O13 _ p hrpos
-  have hctl : B.radius ^ 4 * Perelman.FlowMetricBall.rmNormSq S (s n) p ≤ 1 :=
-    hB.2 (s n) ⟨sub_le_self _ (sq_nonneg _), le_rfl⟩ p hpB
+  have hctl := hB.2 (s n) ⟨sub_le_self _ (sq_nonneg _), le_rfl⟩ p hpB
   rw [hBr] at hctl
-  have hnorm : Perelman.FlowMetricBall.rmNormSq S (s n) p ≤
-      1 / (α / Real.sqrt (A * Q n)) ^ 4 :=
-    (le_div_iff₀ (pow_pos hrpos 4)).2 (by simpa only [mul_comm] using hctl)
+  have hnorm := (le_div_iff₀' (pow_pos hrpos 4)).2 hctl
   have hs2 : Real.sqrt (A * Q n) ^ 2 = A * Q n := Real.sq_sqrt (mul_pos hAp hQp).le
   have h1 : 1 / (α / Real.sqrt (A * Q n)) ^ 4 = (A * Q n / α ^ 2) ^ 2 := by
     rw [div_pow, one_div_div,
       show Real.sqrt (A * Q n) ^ 4 = (Real.sqrt (A * Q n) ^ 2) ^ 2 by ring, hs2, div_pow]
     ring
-  have hroot : Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (I := ThreeModel)
-      (S.base.metric (s n)) p 4 (metricRm04At (I := ThreeModel) (S.base.metric (s n)) p)) ≤
-      A * Q n / α ^ 2 := by
+  have hroot := by
     have h2 := Real.sqrt_le_sqrt (h := hnorm)
     rw [h1, Real.sqrt_sq (div_nonneg (mul_pos hAp hQp).le (sq_nonneg α))] at h2
-    simpa only [Perelman.FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using h2
+    exact h2
   have hR := fun v => Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeModel)
     (S.base.metric (s n)) hroot v
   rw [hSs] at hR

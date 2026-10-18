@@ -565,8 +565,8 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
               (hle (rho i)) j.castSucc hf hj (Phi (rho i) x).val.val := by
   obtain ⟨rho,hrho,hconv⟩ :=
     exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scalar_deriv_bound
-      hδ hδlim S hS (by norm_num : (0 : ℝ) < 3 / 2)
-      (by norm_num : (3 / 2 : ℝ) < 2) Subset.rfl Subset.rfl hterminal offset hcompat
+      hδ hδlim S hS (by norm_num : (0 : ℝ) < 1)
+      (by norm_num : (1 : ℝ) < 2) Subset.rfl Subset.rfl hterminal offset hcompat
       C q (fun i => (N i).scale) hq (fun i => (N i).scale_pos) hscale hderiv hphi hpinch
   refine ⟨rho,hrho,?_⟩
   apply eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
@@ -580,8 +580,7 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
   intro A hA r epsilon hepsilon
   obtain ⟨i0,hi0⟩ := hconv 0 A hA r epsilon hepsilon
   refine ⟨i0,fun i hi t ht => ?_⟩
-  have hh := hi0 i hi t ⟨by norm_num at *; linarith [ht.1],ht.2⟩
-  simpa only [hoffset,Nat.sub_zero] using hh
+  simpa only [hoffset,Nat.sub_zero] using hi0 i hi t ht
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

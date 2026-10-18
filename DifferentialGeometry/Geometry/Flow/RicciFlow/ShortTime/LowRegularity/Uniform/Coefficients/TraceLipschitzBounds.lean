@@ -759,7 +759,7 @@ theorem pairTrace_h2_lip_uniform
       (mul_le_mul_of_nonneg_left (add_le_add hQ₁ hQ₂) (by norm_num))
   have hend : 2 * ((K₁ * N) ^ 2 + (K₂ * N) ^ 2) ≤ (C * N) ^ 2 := by
     dsimp only [C]
-    nlinarith [sq_nonneg (K₁ * N - K₂ * N),
+    nlinarith only [hK₁, hK₂, hN, sq_nonneg (K₁ * N - K₂ * N),
       mul_nonneg (mul_nonneg hK₁ hN) (mul_nonneg hK₂ hN)]
   exact hfin.trans hend
 

@@ -370,62 +370,98 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
         ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e Lmax hc else 0
   have hthr : (0 : ℝ) < threeSplittingExclusionThreshold.{0, 0} :=
       threeSplittingExclusionThreshold_pos
-  refine ⟨{
+  let circleUpT : ClosedStage D → ℝ → ℝ → ℝ → ℝ := fun st θs θe θ₂ =>
+    min (U.circleUp st θs θe θ₂) (1 / 100)
+  let β₂UpT : ClosedStage D → ClosedCircleRequestsV2 → ℝ → ℝ := fun st ci β₃ =>
+    min (U.β₂Up st ci β₃) (B0 ci.γ)
+  let ΔLowT : ClosedStage D → ClosedCircleRequestsV2 → ℝ → ℝ → ℝ := fun st ci β₃ β₂ =>
+    max (U.ΔLow st ci β₃ β₂) (max (D0 ci.γ ci.βc ci.γc) (504000 * (4000 / ci.γc) ^ 2))
+  let errorsUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ℝ := fun st ci ex =>
+    min (U.errorsUp st ci ex) (min (S0 ci.γ ci.βc ci.γc) (min (1 / 10 ^ 10)
+      (posOr_VAL3 (ci.γc / 8000))))
+  let sectionUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
+      ℝ := fun st ci ex co => min (U.sectionUp st ci ex co) (min (T0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ)
+      (min (posOr_VAL3 ((co.ε ^ 2 / 2800) ^ 2)) (posOr_VAL3 ((ci.γc / 4000) ^ 2 / 3780))))
+  let lfr29WT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
+      ClosedBorderV2 → ℝ := fun st ci ex co bd =>
+    min (U.lfr29W st ci ex co bd) (min (posOr_VAL3 (1 / (1000000 * ex.Δ)))
+      (posOr_VAL3 (bd.τ * ex.Δ / 1000000000)))
+  let σcolUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrorsV2 →
+      ClosedBorderV2 → ClosedWeakV2 → ℝ → ℝ := fun st ci ex co bd wk s =>
+    min (U.σcolUp st ci ex co bd wk s) (min a₂ (min threeSplittingExclusionThreshold.{0, 0}
+      (A0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ co.qe co.ε bd.μ bd.τ s wk.b' wk.s')))
+  let scaleUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 → ℝ :=
+    fun st ci ex er => min (U.scaleUp st ci ex er) (posOr_VAL3 (ci.γc / (1200000 * ex.Δ)))
+  let wUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 → ℝ → ℝ :=
+    fun st ci ex er Λ => min (U.wUp st ci ex er Λ) (min (W0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ
+      er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol Λ) (WL er.σcol Λ))
+  let splitUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ := fun st ci ex er sc =>
+    min (U.splitUp st ci ex er sc) (min (posOr_VAL3 (er.s / 100000))
+      (min (BC ci.γ ci.βc ci.γc ex.β₂ ex.Δ)
+        (min (B1 ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
+          er.wk.s') (min (posOr_VAL3 (1 / (100 * ex.Δ)))
+          (BD ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
+            er.wk.s' er.σcol sc.Λ sc.w)))))
+  let β₁UpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ → ℝ := fun st ci ex er sc b =>
+    min (U.β₁Up st ci ex er sc b) (BZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
+      er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve)
+  let T₀LowT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ → ℝ → ℝ := fun st ci ex er sc b β₁ =>
+    max (U.T₀Low st ci ex er sc b β₁) (20 * LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε
+      er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve
+      (closedβV3 β₁ ex) er.co.ζ er.co.ε₀)
+  let lpa02VT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ T₀ =>
+    VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
+  let tailLowT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ClosedSplittings → ℝ → ℕ := fun st ci ex er sc sp Lmax =>
+    max (U.tailLow st ci ex er sc sp Lmax) (TL ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε
+      er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w sp.b er.co.qs er.co.ve
+      (closedβV3 sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
+  let T : ClosedThresholdsV2 D := {
     Nb := U.Nb, Nb_nonneg := U.Nb_nonneg, cw := U.cw, cw_nonneg := U.cw_nonneg
-    circleUp := fun st θs θe θ₂ => min (U.circleUp st θs θe θ₂) (1 / 100)
+    circleUp := circleUpT
     circleUp_pos := fun st θs θe θ₂ => lt_min (U.circleUp_pos st θs θe θ₂) (by norm_num)
     lc18 := min U.lc18 threeSplittingExclusionThreshold.{0, 0}
     lc18_pos := lt_min U.lc18_pos hthr
-    β₂Up := fun st ci β₃ => min (U.β₂Up st ci β₃) (B0 ci.γ)
+    β₂Up := β₂UpT
     β₂Up_pos := fun st ci β₃ => lt_min (U.β₂Up_pos st ci β₃) (B0_pos ci.γ)
-    ΔLow := fun st ci β₃ β₂ => max (U.ΔLow st ci β₃ β₂) (max (D0 ci.γ ci.βc ci.γc) (504000 * (4000 /
-        ci.γc) ^ 2))
-    errorsUp := fun st ci ex => min (U.errorsUp st ci ex) (min (S0 ci.γ ci.βc ci.γc) (min (1 / 10 ^
-        10) (posOr_VAL3 (ci.γc / 8000))))
+    ΔLow := ΔLowT
+    errorsUp := errorsUpT
     errorsUp_pos := fun st ci ex => lt_min (U.errorsUp_pos st ci ex) (lt_min (S0_pos _ _ _) (lt_min
         (by norm_num) (posOr_pos_VAL3 _)))
-    sectionUp := fun st ci ex co => min (U.sectionUp st ci ex co) (min (T0 ci.γ ci.βc ci.γc ex.β₂
-        ex.Δ) (min (posOr_VAL3 ((co.ε ^ 2 / 2800) ^ 2)) (posOr_VAL3 ((ci.γc / 4000) ^ 2 / 3780))))
+    sectionUp := sectionUpT
     sectionUp_pos := fun st ci ex co => lt_min (U.sectionUp_pos st ci ex co) (lt_min (T0_pos _ _ _ _
         _) (lt_min (posOr_pos_VAL3 _) (posOr_pos_VAL3 _)))
-    lfr29W := fun st ci ex co bd => min (U.lfr29W st ci ex co bd) (min (posOr_VAL3 (1 / (1000000 *
-        ex.Δ))) (posOr_VAL3 (bd.τ * ex.Δ / 1000000000)))
+    lfr29W := lfr29WT
     lfr29W_pos := fun st ci ex co bd => lt_min (U.lfr29W_pos st ci ex co bd) (lt_min (posOr_pos_VAL3
         _) (posOr_pos_VAL3 _))
     endpointUp := U.endpointUp, endpointUp_pos := U.endpointUp_pos
-    σcolUp := fun st ci ex co bd wk s => min (U.σcolUp st ci ex co bd wk s) (min a₂ (min
-        threeSplittingExclusionThreshold.{0, 0} (A0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ co.qe co.ε bd.μ bd.τ
-        s wk.b' wk.s')))
+    σcolUp := σcolUpT
     σcolUp_pos := fun st ci ex co bd wk s => lt_min (U.σcolUp_pos st ci ex co bd wk s) (lt_min ha₂
         (lt_min hthr (A0_pos _ _ _ _ _ _ _ _ _ _ _ _)))
     I₁ := U.I₁, I₁_pos := U.I₁_pos
-    scaleUp := fun st ci ex er => min (U.scaleUp st ci ex er) (posOr_VAL3 (ci.γc / (1200000 *
-        ex.Δ)))
+    scaleUp := scaleUpT
     scaleUp_pos := fun st ci ex er => lt_min (U.scaleUp_pos st ci ex er) (posOr_pos_VAL3 _)
-    wUp := fun st ci ex er Λ => min (U.wUp st ci ex er Λ) (min (W0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ
-        er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol Λ) (WL er.σcol Λ))
+    wUp := wUpT
     wUp_pos := fun st ci ex er Λ => lt_min (U.wUp_pos st ci ex er Λ) (lt_min (W0_pos _ _ _ _ _ _ _ _
         _ _ _ _ _ _) (WL_pos _ _))
-    splitUp := fun st ci ex er sc => min (U.splitUp st ci ex er sc) (min (posOr_VAL3 (er.s /
-        100000)) (min (BC ci.γ ci.βc ci.γc ex.β₂ ex.Δ) (min (B1 ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe
-        er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s') (min (posOr_VAL3 (1 / (100 * ex.Δ))) (BD
-        ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol
-        sc.Λ sc.w)))))
+    splitUp := splitUpT
     splitUp_pos := fun st ci ex er sc => lt_min (U.splitUp_pos st ci ex er sc) (lt_min
         (posOr_pos_VAL3 _) (lt_min (BC_pos _ _ _ _ _) (lt_min (B1_pos _ _ _ _ _ _ _ _ _ _ _ _)
         (lt_min (posOr_pos_VAL3 _) (BD_pos _ _ _ _ _ _ _ _ _ _ _ _ _ _ _)))))
-    β₁Up := fun st ci ex er sc b => min (U.β₁Up st ci ex er sc b) (BZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ
-        er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs
-        er.co.ve)
+    β₁Up := β₁UpT
     β₁Up_pos := fun st ci ex er sc b => lt_min (U.β₁Up_pos st ci ex er sc b) (BZ_pos _ _ _ _ _ _ _ _
         _ _ _ _ _ _ _ _ _ _)
-    T₀Low := fun st ci ex er sc b β₁ => max (U.T₀Low st ci ex er sc b β₁) (20 * LZ ci.γ ci.βc ci.γc
-        ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b
-        er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀)
-    lpa02V := fun _ ci ex er sc b β₁ T₀ => VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
-        er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex)
-        er.co.ζ er.co.ε₀ T₀ er.co.e₀
+    T₀Low := T₀LowT
+    lpa02V := lpa02VT
     T₀_le_lpa02V := fun _ ci ex er sc b β₁ T₀ => by
+      change T₀ ≤ VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
+        er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀
+        er.co.e₀
       by_cases hc : C9 ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
           er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀
@@ -439,94 +475,80 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
           er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀
           er.co.e₀ = T₀ from dite_eq_right hc]
     LmaxLow := U.LmaxLow
-    tailLow := fun st ci ex er sc sp Lmax => max (U.tailLow st ci ex er sc sp Lmax) (TL ci.γ ci.βc
-        ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w
-        sp.b er.co.qs er.co.ve (closedβV3 sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
+    tailLow := tailLowT
     H := fun m => (m : ℝ) + 2
-    H_tendsto := htend }, ?_, fun _ => rfl, min_le_right _ _, ?_⟩
-  · exact ⟨rfl, rfl, rfl, rfl, rfl, fun _ _ _ _ => min_le_left _ _, min_le_left _ _,
+    H_tendsto := htend }
+  have hTU : ClosedStrategyRefinesV2 T U := ⟨rfl, rfl, rfl, rfl, rfl,
+      fun _ _ _ _ => min_le_left _ _, min_le_left _ _,
       fun _ _ _ => min_le_left _ _, fun _ _ _ _ => le_max_left _ _, fun _ _ _ => min_le_left _ _,
       fun _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ => min_le_left _ _,
       fun _ _ _ _ _ _ _ => min_le_left _ _, fun _ _ _ _ => min_le_left _ _,
       fun _ _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ => min_le_left _ _,
       fun _ _ _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ _ _ => le_max_left _ _,
       fun _ _ _ _ _ _ _ => le_max_left _ _⟩
+  have hH : ∀ m, T.H m = (m : ℝ) + 2 := fun _ => rfl
+  have hlc18 : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} := min_le_right _ _
+  refine ⟨T, hTU, hH, hlc18, ?_⟩
   unfold PartialClosedFamilyAtV2
-  refine ⟨fun _ ci ex er sc b β₁ => ER ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ
-      er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ
-      er.co.ε₀, fun _ ci ex er sc b β₁ => DP ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
-      er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ
-      er.co.ε₀,
-    fun _ ci ex er sc b β₁ => LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s
-        er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀,
-        fun R => ?_⟩
-  let γ := R.later.circle.γ
-  let βc := R.later.circle.βc
-  let γc := R.later.circle.γc
-  let Δ := R.later.excl.Δ
-  let qe := R.later.err.co.qe
-  let ε := R.later.err.co.ε
-  let μ := R.later.err.bd.μ
-  let τ := R.later.err.bd.τ
-  let s := R.later.err.s
-  let b' := R.later.err.wk.b'
-  let σcol := R.later.err.σcol
-  let Λ := R.later.scale.Λ
-  let w := R.later.scale.w
-  let b := R.later.split.b
-  let qs := R.later.err.co.qs
-  let ve := R.later.err.co.ve
-  let ζ := R.later.err.co.ζ
-  let ε₀ := R.later.err.co.ε₀
-  let T₀ := R.later.split.T₀
-  let e₀ := R.later.err.co.e₀
-  let Lmax := R.later.Lmax
-  have hΔ0 : 0 < Δ := R.later.Δ_pos_VAL2
-  have hγc0 : 0 < γc := R.later.γc_pos
-  have hε0 : 0 < ε := R.later.ε_pos
-  have hτ0 : 0 < τ := R.later.τ_pos
-  have hε10 : ε < 1 / 10 ^ 10 :=
+  let erF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
+    ER ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
+  let dpF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
+    DP ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
+  let lzF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+      ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
+    LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
+      er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
+  refine ⟨erF, dpF, lzF, fun R => ?_⟩
+  have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos_VAL2
+  have hγc0 : 0 < R.later.circle.γc := R.later.γc_pos
+  have hε0 : 0 < R.later.err.co.ε := R.later.ε_pos
+  have hτ0 : 0 < R.later.err.bd.τ := R.later.τ_pos
+  have hε10 : R.later.err.co.ε < 1 / 10 ^ 10 :=
     R.later.ε_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hζ10 : ζ < 1 / 10 ^ 10 :=
+  have hζ10 : R.later.err.co.ζ < 1 / 10 ^ 10 :=
     R.later.ζ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hε8000 : ε < γc / 8000 :=
+  have hε8000 : R.later.err.co.ε < R.later.circle.γc / 8000 :=
     (R.later.ε_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_right _ _)))).trans_eq (posOr_eq_VAL3 (by positivity))
-  have hroot : 504000 * (4000 / γc) ^ 2 < Δ :=
+  have hroot : 504000 * (4000 / R.later.circle.γc) ^ 2 < R.later.excl.Δ :=
     (((le_max_right _ _).trans (le_max_right _ _)).trans ((le_max_right _ _).trans
       (le_max_right _ _))).trans_lt R.later.Δ_gt
-  have hτε : τ < (ε ^ 2 / 2800) ^ 2 :=
+  have hτε : R.later.err.bd.τ < (R.later.err.co.ε ^ 2 / 2800) ^ 2 :=
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
       (min_le_left _ _))))).trans_eq (posOr_eq_VAL3 (by positivity))
-  have hτγc : τ < (γc / 4000) ^ 2 / 3780 :=
+  have hτγc : R.later.err.bd.τ < (R.later.circle.γc / 4000) ^ 2 / 3780 :=
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
       (min_le_right _ _))))).trans_eq (posOr_eq_VAL3 (by positivity))
-  have hΛγc : Λ < γc / (1200000 * Δ) :=
+  have hΛγc : R.later.scale.Λ < R.later.circle.γc / (1200000 * R.later.excl.Δ) :=
     (R.later.Λ_lt.trans_le (min_le_right _ _)).trans_eq (posOr_eq_VAL3 (by positivity))
   have hβ1 : closedβV3 R.later.split.β₁ R.later.excl 1 = R.later.split.β₁ := by simp [closedβV3]
   have hβ2 : closedβV3 R.later.split.β₁ R.later.excl 2 = R.later.excl.β₂ := by simp [closedβV3]
   have hβ3 : closedβV3 R.later.split.β₁ R.later.excl 3 = R.later.excl.β₃ := by simp [closedβV3]
-  have hb100 : b < 1 / (100 * Δ) :=
+  have hb100 : R.later.split.b < 1 / (100 * R.later.excl.Δ) :=
     (R.later.b_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _
         _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))))).trans_eq
       (posOr_eq_VAL3 (by positivity))
-  have h1 : C1 γ := ⟨R.later.γ_pos, R.later.γ_lt.trans_le
+  have h1 : C1 R.later.circle.γ := ⟨R.later.γ_pos, R.later.γ_lt.trans_le
     (((min_le_right _ _).trans (min_le_right _ _)).trans (by norm_num))⟩
-  have h2 : C2 γ βc γc := ⟨h1, R.later.βc_pos,
+  have h2 : C2 R.later.circle.γ R.later.circle.βc R.later.circle.γc := ⟨h1, R.later.βc_pos,
       R.later.βc_lt_γc_VAL2, hγc0,
     R.later.γc_lt.trans_le (min_le_right _ _)⟩
-  have h3 : C3 γ βc γc R.later.excl.β₂ Δ
+  have h3 : C3 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       := ⟨h2, R.later.β₂_pos,
     (R.later.β₂_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _))).le,
     R.later.β₂_lt_audit_VAL2.trans (by norm_num), R.later.hundred_div_β₂_lt_Δ_VAL2,
     (((le_max_left _ _).trans (le_max_right _ _)).trans ((le_max_right _ _).trans
       (le_max_right _ _))).trans R.later.Δ_gt.le⟩
-  have h4 : C4 γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' := ⟨h3, ⟨R.later.qe_pos,
+  have h4 : C4 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' := ⟨h3, ⟨R.later.qe_pos,
     (R.later.qe_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).le,
     R.later.qe_lt_one_VAL2, hε0, hε10.trans (by norm_num), R.later.μ_pos,
@@ -549,9 +571,9 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
         _)))).trans_eq
       (posOr_eq_VAL3 (by positivity))⟩
   have hσlt := R.later.σcol_lt
-  have h5 : C5 γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ := ⟨h4,
+  have h5 : C5 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ := ⟨h4,
       ⟨R.later.σcol_pos,
     (hσlt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))).le,
     (hσlt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
@@ -566,18 +588,18 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       nlinarith only [h],
     (R.later.regScale_100.trans (by norm_num)).le,
     c14_staged_budget_FAM2b hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
-    R.later.lfr29_Λ.trans_eq (by rw [show Δ = R.later.excl.Δ from rfl]; norm_num), R.later.regScale_100.le⟩
-  have h6 : C6 γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w := ⟨h5,
+    R.later.lfr29_Λ.trans_eq (by rw [show R.later.excl.Δ = R.later.excl.Δ from rfl]; norm_num), R.later.regScale_100.le⟩
+  have h6 : C6 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w := ⟨h5,
       R.later.w_pos,
     R.later.w_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _))),
     R.later.w_lt.trans_le (min_le_right _ _)⟩
   have hblt := R.later.b_lt
-  have h7 : C7 γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve := ⟨h6, ⟨R.later.b_pos,
+  have h7 : C7 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve := ⟨h6, ⟨R.later.b_pos,
     (hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))).trans_eq
       (posOr_eq_VAL3 (by have := R.later.s_pos; positivity)),
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
@@ -586,82 +608,73 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       ((min_le_right _ _).trans (min_le_left _ _))))),
     by
       have hb0 := R.later.b_pos
-      have hb' : b < (100 * Δ)⁻¹ := hb100.trans_eq (one_div _)
+      have hb' : R.later.split.b < (100 * R.later.excl.Δ)⁻¹ := hb100.trans_eq (one_div _)
       exact (lt_inv_comm₀ (by positivity) hb0).mpr hb',
     hblt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))))⟩,
     R.later.qs_pos, R.later.qs_le_hundredth_VAL2, R.later.ve_pos⟩
-  have h8 : C8 γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
+  have h8 : C8 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.err.co.ζ R.later.err.co.ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
     hβ1 ▸ R.later.β₁_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _)),
     hβ1 ▸ R.later.β₁_lt_β₂_VAL2.trans (R.later.β₂_lt_audit_VAL2.trans (by norm_num)),
     hβ3 ▸ (R.later.β₃_lt.trans_le (min_le_right _ _)).le⟩,
     hβ1 ▸ R.later.β₁_lt_ζ_VAL2, hζ10.trans (by norm_num), R.later.ε₀_pos⟩
-  have h9 : C9 γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ T₀ e₀ := ⟨h8,
+  have h9 : C9 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ := ⟨h8,
       ⟨R.later.T₀_pos_VAL2,
     (le_max_right _ _).trans ((le_max_right _ _).trans R.later.T₀_ge)⟩,
     R.later.e₀_pos, R.later.e₀_lt_VAL2⟩
-  have hCT : CT γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ T₀ e₀ Lmax := ⟨h9,
+  have hCT : CT R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax := ⟨h9,
       R.later.Lmax_pos_VAL2,
     ⟨R.later.σcol_pos, R.later.σcol_lt_one_VAL2, R.later.Λ_pos⟩, R.later.w_pos,
     R.later.w_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_right _ _))),
     R.later.w_lt.trans_le (min_le_right _ _)⟩
-  have eER : ER γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ = εr γ βc γc
-      R.later.excl.β₂ Δ qe ε μ
-      τ s b' R.later.err.wk.s' σcol
-      Λ w b qs ve (closedβV3
-      R.later.split.β₁ R.later.excl) ζ ε₀ h8 := dite_eq_left h8
-  have eDP : DP γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ = δ' γ βc γc
-      R.later.excl.β₂ Δ qe ε μ
-      τ s b' R.later.err.wk.s' σcol
-      Λ w b qs ve (closedβV3
-      R.later.split.β₁ R.later.excl) ζ ε₀ h8 := dite_eq_left h8
-  have eLZ : LZ γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ = Λ' γ βc γc
-      R.later.excl.β₂ Δ qe ε μ
-      τ s b' R.later.err.wk.s' σcol
-      Λ w b qs ve (closedβV3
-      R.later.split.β₁ R.later.excl) ζ ε₀ h8 := dite_eq_left h8
-  have eV : R.later.split.V = V γ βc γc R.later.excl.β₂
-      Δ qe ε μ τ
-      s b' R.later.err.wk.s' σcol Λ
-      w b qs ve (closedβV3
-      R.later.split.β₁ R.later.excl) ζ ε₀ T₀
-      e₀ h9 := R.later.V_eq.trans (dite_eq_left h9)
-  have eTL : TL γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ T₀ e₀ Lmax = TLd
-      γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ T₀ e₀ Lmax hCT :=
+  have eER : erF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
+      R.later.split.β₁ = εr R.later.circle.γ R.later.circle.βc R.later.circle.γc
+      R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
+      R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
+  have eDP : dpF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
+      R.later.split.β₁ = δ' R.later.circle.γ R.later.circle.βc R.later.circle.γc
+      R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
+      R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
+  have eLZ : lzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
+      R.later.split.β₁ = Λ' R.later.circle.γ R.later.circle.βc R.later.circle.γc
+      R.later.excl.β₂ R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ
+      R.later.err.bd.τ R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol
+      R.later.scale.Λ R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ h8 := dite_eq_left h8
+  have eV : R.later.split.V = V R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂
+      R.later.excl.Δ R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ
+      R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ
+      R.later.scale.w R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3
+      R.later.split.β₁ R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀
+      R.later.err.co.e₀ h9 := R.later.V_eq.trans (dite_eq_left h9)
+  have eTL : TL R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax = TLd
+      R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax hCT :=
       dite_eq_left hCT
-  have hσthr : σcol ≤ threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
+  have hσthr : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
   have hβthr : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0} := hβ3 ▸ h8.2.1.2.2.2.2
   simp only [PartialClosedFamilyOnTailV2]
   refine ⟨eER ▸ hεr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
@@ -669,18 +682,18 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     eER ▸ hεrcap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     eDP ▸ hδ' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     eLZ ▸ hΛ' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8, le_max_right _ _,
-    δ γ βc γc R.later.excl.β₂ Δ
-        qe ε μ τ s
-        b' R.later.err.wk.s' σcol Λ w
-        b qs ve (closedβV3 R.later.split.β₁
-        R.later.excl) ζ ε₀ T₀ e₀ h9, hδ _
+    δ R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+        R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+        R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+        R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁
+        R.later.excl) R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ h9, hδ _
         _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h9,
     eDP ▸ hδδ' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h9, fun m hm => ?_⟩
-  have hmT : TLd γ βc γc R.later.excl.β₂ Δ
-      qe ε μ τ s
-      b' R.later.err.wk.s' σcol Λ w
-      b qs ve (closedβV3 R.later.split.β₁ R.later.excl)
-      ζ ε₀ T₀ e₀ Lmax hCT ≤ m :=
+  have hmT : TLd R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
+      R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
+      R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
+      R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ R.later.Lmax hCT ≤ m :=
     (le_of_eq eTL.symm).trans ((le_max_right _ _).trans (R.later.tail_ge.trans hm))
   obtain ⟨⟨ρ, hρ, hwin, ⟨fam⟩⟩, hlc⟩ := hTLd _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hCT m
       hmT

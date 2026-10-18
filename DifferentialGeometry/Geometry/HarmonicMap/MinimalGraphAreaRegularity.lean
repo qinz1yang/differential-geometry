@@ -31,13 +31,16 @@ private theorem chartMetricBilin_contDiffOn
   have heq (z : Z) : chartMetricBilin g a (X z) (V z) (W z) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         Operator.chartGramOnE g a i j (X z) * chartCoord (E := E) i (V z) *
-          chartCoord (E := E) j (W z) :=
-    inner_eq_chartGramOnE_bilinear_on_baseSet g a (V z) (W z)
+          chartCoord (E := E) j (W z) := by
+    rw [chartMetricBilin_apply]
+    exact inner_eq_chartGramOnE_bilinear_on_baseSet g a (V z) (W z)
   simp_rw [heq]
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
   have hG := ((Operator.chartGramOnE_contDiffOn g a i j).of_le hn).comp hX hchart
-  have hVi := ((chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hV
-  have hWj := ((chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hW
+  have hVi : ContDiffOn ℝ n (fun z => chartCoord (E := E) i (V z)) s :=
+    (chartCoordCLM E i).contDiff.comp_contDiffOn hV
+  have hWj : ContDiffOn ℝ n (fun z => chartCoord (E := E) j (W z)) s :=
+    (chartCoordCLM E j).contDiff.comp_contDiffOn hW
   exact (hG.mul hVi).mul hWj
 
 /-- Smoothness of the original metric's Christoffel contraction on its actual chart. -/
@@ -89,7 +92,7 @@ theorem chartGraphArea_determinant_pos
       have hh := congrArg (T.continuousLinearMapAt ℝ b) h
       rw [T.continuousLinearMapAt_symmL hb, map_zero] at hh
       exact hv hh
-    exact g.pos b _ hne
+    exact g.pos b (T.symmL ℝ b v) hne
   let G : LinearMap.BilinForm ℝ ℂ :=
     LinearMap.BilinForm.comp B.toLinearMap₁₂ D.toLinearMap D.toLinearMap
   have hsym : G.IsSymm := by
@@ -111,7 +114,8 @@ theorem chartGraphArea_determinant_pos
   rw [Matrix.det_fin_two] at hp
   simp only [he, Complex.coe_basisOneI, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one] at hp
-  have hsymB : B (D Complex.I) (D 1) = B (D 1) (D Complex.I) := g.symm _ _ _
+  have hsymB : B (D Complex.I) (D 1) = B (D 1) (D Complex.I) :=
+    hsym.eq Complex.I 1
   rw [hsymB] at hp
   simpa only [B, D, add_apply, ContinuousLinearMap.smulRight_apply,
     pow_two] using hp

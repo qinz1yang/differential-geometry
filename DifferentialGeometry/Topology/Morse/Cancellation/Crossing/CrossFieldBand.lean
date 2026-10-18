@@ -157,21 +157,29 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     (hbC.continuousOn_fderiv_of_isOpen hWo (by simp)).continuousAt (hWo.mem_nhds hy₀W)
   have hdN : ContinuousAt (fun y => fderiv ℝ (morseNormalForm c.dp.hk (f p)) y) c.y₀ :=
     ((ModelField.contDiff_nf c.dp.hk (f p)).continuous_fderiv (by simp)).continuousAt
-  set Lm : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ]
+  -- Bundle the three components as a product map whose definition *is* the composition
+  -- with `ContinuousLinearMap.prodₗᵢ`, so that continuity in `y` is definitional.
+  let Lm : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ]
       ℝ × EuclideanSpace ℝ (Fin c.dp.k) × EuclideanSpace ℝ (Fin (n - c.dq.k))) :=
-    fun y => (fderiv ℝ (morseNormalForm c.dp.hk (f p)) y).prod
-      ((ModelField.negPartL c.dp.hk).prod
-        (fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y)) with hLm
-  have hLc : ContinuousAt Lm c.y₀ := by
-    have h1 : ContinuousAt (fun y => ContinuousLinearMap.prodₗᵢ ℝ
-        (ModelField.negPartL c.dp.hk,
-          fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y)) c.y₀ :=
-      (ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp
-        (continuousAt_const.prodMk hdb)
-    exact (ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp (hdN.prodMk h1)
+    fun y => ContinuousLinearMap.prodₗᵢ ℝ
+      ((fderiv ℝ (morseNormalForm c.dp.hk (f p)) y),
+        ContinuousLinearMap.prodₗᵢ ℝ
+          (ModelField.negPartL c.dp.hk,
+            fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y))
+  -- Pointwise, `Lm` is the expected triple of derivatives.
+  have hLm_eq : ∀ y : Fin n → ℝ, Lm y =
+      (fderiv ℝ (morseNormalForm c.dp.hk (f p)) y).prod
+        ((ModelField.negPartL c.dp.hk).prod
+          (fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y)) := by
+    intro y
+    rfl
+  have hLc : ContinuousAt Lm c.y₀ :=
+    (ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp
+      (hdN.prodMk ((ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp
+        (continuousAt_const.prodMk hdb)))
   have hL₀ : Function.Injective (Lm c.y₀) := by
-    intro w₁ w₂ h
-    exact c.transversal_y₀.2 h
+    rw [hLm_eq]
+    exact c.transversal_y₀.2
   have hev : ∀ᶠ y in 𝓝 c.y₀, Function.Injective (Lm y) :=
     hLc.eventually_mem (ContinuousLinearMap.isOpen_injective.mem_nhds hL₀)
   obtain ⟨δ, hδ, hδinj⟩ := Metric.eventually_nhds_iff.1 hev
@@ -205,8 +213,8 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
       constructor <;> linarith [hs.1, hs.2, min_le_right c.βmax (β₁ / 4)]
     have hinj : Function.Injective (Lm (c.pRayAt s)) := hδinj (hy₀ ▸ hβ₁δ hds)
     apply hinj
-    rw [map_zero]
-    simp only [hLm, ContinuousLinearMap.prod_apply, ModelField.negPartL_apply, h1, h2, h3]
+    rw [map_zero, hLm_eq]
+    simp only [ContinuousLinearMap.prod_apply, ModelField.negPartL_apply, h1, h2, h3]
     rfl
 
 theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ β₀ ≤ c.βmax ∧ 0 < r₀ ∧

@@ -50,29 +50,24 @@ theorem torC1_register_rows_OFC (K : ℕ) :
               type_of% (torRegChain_gaf07_strong_OFC R hT hlc C le_rfl oM) ∧
               type_of% (torRegChain_zsp02_strong_OFC R hT hlc C (by norm_num) oM) := by
   have h0 := exists_torus_register_chainEJA_OFC K
-  obtain ⟨T, h1⟩ := h0
-  -- (`obtain ⟨R⟩` on the `Nonempty` times out at `whnf`; use `Classical.choice`)
+  choose T h1 using h0
+  choose hT hlc hrest using h1
   have R : ClosedRegisterV4 (earlyDataSharedV4 K) T :=
     Classical.choice (exists_closedRegisterV4 (earlyDataSharedV4 K) T)
-  refine ⟨T, Classical.choose h1, Classical.choose (Classical.choose_spec h1), R, ?_⟩
+  refine ⟨T, hT, hlc, R, ?_⟩
   have hΛz : 20 * (T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ / 20) ≤ T.T₀Low R.stage R.later.circle R.later.excl
       R.later.err R.later.scale R.later.split.b R.later.split.β₁ := le_of_eq (by
     rw [mul_comm (20 : ℝ), div_mul_cancel₀ _ (by norm_num)])
-  have hR := (Classical.choose_spec (Classical.choose_spec h1))
-      R 5 R.later.circle.γ 0 _ le_rfl R.later.ε₀_pos hΛz (torRegOrigin_OFC R)
-  obtain ⟨C, hC, -⟩ := hR
+  have hR := hrest R 5 R.later.circle.γ 0 _ le_rfl R.later.ε₀_pos hΛz (torRegOrigin_OFC R)
+  choose C hCrest using hR
+  have hC : C.x₀ = torRegOrigin_OFC R := hCrest.1
   refine ⟨C, hC, ?_, ?_, ?_, ?_⟩
-  · exact torRegChain_records_OFC R (Classical.choose h1)
-      (Classical.choose (Classical.choose_spec h1)) C
-  · exact torRegChain_gaf07_circle_OFC R (Classical.choose h1)
-      (Classical.choose (Classical.choose_spec h1)) C
-  · exact torRegChain_edp01_OFC R (Classical.choose h1)
-      (Classical.choose (Classical.choose_spec h1)) C
+  · exact torRegChain_records_OFC R hT hlc C
+  · exact torRegChain_gaf07_circle_OFC R hT hlc C
+  · exact torRegChain_edp01_OFC R hT hlc C
   · intro oM
-    exact ⟨torRegChain_gaf07_strong_OFC R (Classical.choose h1)
-        (Classical.choose (Classical.choose_spec h1)) C le_rfl oM,
-      torRegChain_zsp02_strong_OFC R (Classical.choose h1)
-        (Classical.choose (Classical.choose_spec h1)) C (by norm_num) oM⟩
+    exact ⟨torRegChain_gaf07_strong_OFC R hT hlc C le_rfl oM,
+      torRegChain_zsp02_strong_OFC R hT hlc C (by norm_num) oM⟩
 
 end DifferentialGeometry.Geometry.Collapse

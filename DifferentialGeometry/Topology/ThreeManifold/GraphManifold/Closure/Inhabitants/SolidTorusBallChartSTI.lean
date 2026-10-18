@@ -116,7 +116,20 @@ theorem contMDiff_graphInv_STI :
     Complex.imCLM.contDiff.contMDiff.comp contMDiff_sphereFirst
   have him2 : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun p : SphereCarrier.{0} => (sphereSecond p).im) :=
     Complex.imCLM.contDiff.contMDiff.comp contMDiff_sphereSecond
-  exact contDiff_ofCoords_STI.contMDiff.comp (hre.prodMk_space (him.prodMk_space him2))
+  have hF : ContMDiff (𝓡 3) 𝓘(ℝ, Fin 3 → ℝ) ∞
+      (fun p : SphereCarrier.{0} => fun i => graphInv_STI p i) := by
+    rw [contMDiff_pi_space]
+    intro i
+    fin_cases i
+    · simpa [graphInv_STI, ofCoords_STI] using hre
+    · simpa [graphInv_STI, ofCoords_STI] using him
+    · simpa [graphInv_STI, ofCoords_STI] using him2
+  have hE := (EuclideanSpace.equiv (Fin 3) ℝ).symm.contDiff.contMDiff.comp hF
+  rw [show ((EuclideanSpace.equiv (Fin 3) ℝ).symm ∘
+      (fun p : SphereCarrier.{0} => fun i => (graphInv_STI p).ofLp i)) = graphInv_STI from by
+    funext p
+    rfl] at hE
+  exact hE
 
 
 theorem graphFirst_contDiff_STI :

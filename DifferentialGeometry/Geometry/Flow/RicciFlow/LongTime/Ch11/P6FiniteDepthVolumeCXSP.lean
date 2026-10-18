@@ -111,7 +111,10 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
   have hsqrtA : 0 < Real.sqrt A := Real.sqrt_pos.mpr hAp
   have hgap : 0 < R - r := sub_pos.mpr hrR
   let a0 := min (b / 2) (min (R - r) (min σ₀ (min 1 (1 / (J + 1)))))
-  have ha0 : 0 < a0 := by dsimp [a0]; positivity
+  have ha0 : 0 < a0 := by
+    dsimp [a0]
+    exact lt_min (half_pos hb)
+      (lt_min hgap (lt_min hσ₀ (lt_min one_pos (one_div_pos.mpr (by linarith only [hJ])))))
   have ha0b : a0 ≤ b / 2 := min_le_left _ _
   have ha0R : a0 ≤ R - r := (min_le_right _ _).trans (min_le_left _ _)
   have ha0σ : a0 ≤ σ₀ :=
@@ -123,33 +126,38 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
     (((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_right _ _)).trans
       (min_le_right _ _)
   let θ := min (A * θ0) (min ((a0 * Real.sqrt A) ^ 2) (A * β / 2))
-  have hθ : 0 < θ := by dsimp [θ]; positivity
+  have hθ : 0 < θ := by
+    dsimp [θ]
+    exact lt_min (mul_pos hAp hθ0)
+      (lt_min (pow_pos (mul_pos ha0 hsqrtA) 2) (half_pos (mul_pos hAp hβ)))
   have hθA : θ ≤ A * θ0 := min_le_left _ _
   have hθsq : θ ≤ (a0 * Real.sqrt A) ^ 2 :=
     (min_le_right _ _).trans (min_le_left _ _)
   have hθβ : θ ≤ A * β / 2 := (min_le_right _ _).trans (min_le_right _ _)
   have hθdiv : θ / A ≤ β := by
     apply (div_le_iff₀ hAp).mpr
-    nlinarith [mul_pos hAp hβ]
+    linarith only [hθβ, mul_pos hAp hβ]
   obtain ⟨α, hα, _, hαθ, hball⟩ :=
     exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window_P6WA
       hPhi hθ
   have hαa0 : α ≤ a0 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (a0 * Real.sqrt A) ^ 2 := hαθ.trans hθsq
-    nlinarith [mul_pos ha0 hsqrtA]
+    calc α = Real.sqrt (α ^ 2) := (Real.sqrt_sq hα.le).symm
+      _ ≤ Real.sqrt ((a0 * Real.sqrt A) ^ 2) := Real.sqrt_le_sqrt hh
+      _ = a0 * Real.sqrt A := Real.sqrt_sq (mul_nonneg ha0.le hsqrtA.le)
   let a := α / Real.sqrt A
   have ha : 0 < a := div_pos hα hsqrtA
   have haa0 : a ≤ a0 := (div_le_iff₀ hsqrtA).mpr hαa0
-  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith)
+  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith only [hb])
   have haJ : a * (J + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (haa0.trans ha0J)
   have ha1 : a ≤ 1 := haa0.trans ha01
   have hasmall : a ^ 4 * J ^ 2 ≤ 1 := by
-    have h1 : a ^ 2 ≤ a := by nlinarith
+    have h1 : a ^ 2 ≤ a := by nlinarith only [ha.le, ha1]
     have h2 : a ^ 2 * J ≤ 1 :=
-      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith)
+      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith only [haJ, ha.le])
     have hh := pow_le_pow_left₀ (mul_nonneg (sq_nonneg a) hJ) h2 2
     nlinarith only [hh]
-  refine ⟨a, κ, ha, hκ, by linarith [haa0.trans ha0R], hasmall, ?_⟩
+  refine ⟨a, κ, ha, hκ, by linarith only [haa0.trans ha0R], hasmall, ?_⟩
   filter_upwards [hbuf, hdepth] with n hn hβn y hy
   have hcn : θ / A ≤ Q n * (s n - c n) := hθdiv.trans hβn
   obtain ⟨first, htrace, hstart⟩ := hn.2.2
@@ -162,7 +170,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
         riemannianClosedBallOf (scaleMetric (Q n) hQp (L n).metric) y b := by
       rw [← riemannianClosedBallOf_scaleMetric (Q n) hQp]
       congr 1
-      field_simp
+      exact mul_div_cancel₀ b hsqrtQ.ne'
     rw [heq]
     exact riemannianClosedBallOf_subset_of_add_radius_le _ hr.le hb.le le_rfl hy
   have hrho : 0 < rho := hr.trans (hrR.trans hRrho)
@@ -175,23 +183,23 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
   have hradius : α / Real.sqrt (A * Q n) = a / Real.sqrt (Q n) := by
     rw [Real.sqrt_mul hAp.le]
     dsimp [a]
-    field_simp
+    rw [div_div]
   have hstart' : (H n).time first ≤ s n - θ / (A * Q n) := by
     have hh : θ / (A * Q n) ≤ θ0 / Q n := by
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
       have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
       rwa [heq] at hh
-    linarith
+    exact hstart.trans (sub_le_sub_left hh _)
   have hwn : c n ≤ s n - θ / (A * Q n) := by
     have h1 : θ ≤ Q n * (s n - c n) * A := (div_le_iff₀ hAp).mp hcn
     have h2 : θ / (A * Q n) ≤ s n - c n := by
       rw [div_le_iff₀ (mul_pos hAp hQp)]
       calc θ ≤ Q n * (s n - c n) * A := h1
         _ = (s n - c n) * (A * Q n) := by ring
-    linarith
+    linarith only [h2]
   have hIci : Ici (s n - θ / (A * Q n)) ⊆ Ici (c n) := Ici_subset_Ici.mpr hwn
   have hbudget' : 6 * C * θ ≤ 1 :=
-    (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
+    (mul_le_mul_of_nonneg_left hθA (mul_nonneg (by norm_num) C.coe_nonneg)).trans hbudget
   obtain ⟨p, S, _, _, _, _, hslabs, hlast, B, _, hBRadius, hB, _, himage, _, _⟩ :=
     hball (H n).toHistory first (Fin.last (H n).eventCount) (Fin.le_last first) (G n) (L n) y
       hAQ (hinit n) (div_pos hb hsqrtQ) hcompact (U n) hyU (hq n)
@@ -215,7 +223,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth_CXSP
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (U n) (x n) y
     (hU n y (riemannianClosedBallOf_subset_riemannianBallOf_P6L _ _ (hrR.trans hRrho) hrho hy))
     hQp hr.le
-    (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
+    (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => htested n t ht hts (hwn.trans hct))
 
 

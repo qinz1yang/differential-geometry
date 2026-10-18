@@ -114,37 +114,28 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
     have h0 := nk.comparison.jet_zero u z.1 (fun i => (show TangentSpace IC z.1 from w i))
     have hp := nk.comparison.pullback_eq u z.1 hdomain
       (fun i => (show TangentSpace IC z.1 from w i))
-    calc
-      _ = _ := h0
-      _ = _ := by
-        rw [hp]
-      _ = F 0 u := by
-        change (Perelman.CanonicalNeighborhood.rescaledMetric G.flow t Q nk.Q_pos u).inner
-          (nk.map z.1)
-          (mfderiv IC I3 nk.map z.1 (w 0)) (mfderiv IC I3 nk.map z.1 (w 1)) -
-          (nk.cylinder.metric u).inner z.1 (w 0) (w 1) = F 0 u
-        dsimp [F]
-        rw [pow_zero, mul_one, hzero, L.extendedMetric_before (htime u hu).2,
-          metricTensorField_apply, SmoothRiemannianMetric.restrictOpen_inner,
-          shrinkingCylinderTimeJet, ite_eq_left rfl]
-        have hmodel := cylinderReference_inner_eq_background nk.cylinder δ u hu.2 z w
-        change _ - _ = _ - (strongNeckBackgroundMetric δ u).inner z (w 0) (w 1)
-        apply congrArg₂ (fun a b : ℝ => a - b) ?_ hmodel
-        dsimp [slots]
-        have hder0 := normalizedNeck_map_mfderiv_eq L nk N hfit hmap z
-          (show TangentSpace NeckCylinderModel z from w 0)
-        have hder1 := normalizedNeck_map_mfderiv_eq L nk N hfit hmap z
-          (show TangentSpace NeckCylinderModel z from w 1)
-        have hinner := congrArg₂ (fun (V W : ThreeSpace) =>
-          Q * (G.flow.base.metric (parabolicTime t Q u)).inner (N.chart z).1 V W)
-          hder0 hder1
-        apply Eq.trans ?_ hinner.symm
-        have hpos := hmap z
-        have heq := congrArg (fun y : P.Carrier =>
-          Q * (G.flow.base.metric (parabolicTime t Q u)).inner y
-            (mfderiv IC I3 nk.map z.1 (show TangentSpace IC z.1 from w 0))
-            (mfderiv IC I3 nk.map z.1 (show TangentSpace IC z.1 from w 1))) hpos
-        exact heq.symm
+    rw [h0, hp]
+    dsimp [F]
+    conv_rhs =>
+      rw [pow_zero, mul_one, hzero, L.extendedMetric_before (htime u hu).2,
+        metricTensorField_apply, SmoothRiemannianMetric.restrictOpen_inner]
+    rw [cylinderReference_inner_eq_background nk.cylinder δ u hu.2 z w]
+    change _ - _ = _ - (strongNeckBackgroundMetric δ u).inner z (w 0) (w 1)
+    rw [sub_left_inj]
+    have hder0 := normalizedNeck_map_mfderiv_eq L nk N hfit hmap z
+      (show TangentSpace NeckCylinderModel z from w 0)
+    have hder1 := normalizedNeck_map_mfderiv_eq L nk N hfit hmap z
+      (show TangentSpace NeckCylinderModel z from w 1)
+    have hinner := congrArg₂ (fun (V W : ThreeSpace) =>
+      Q * (G.flow.base.metric (parabolicTime t Q u)).inner (N.chart z).1 V W)
+      hder0 hder1
+    apply Eq.trans ?_ hinner.symm
+    have hpos := hmap z
+    have heq := congrArg (fun y : P.Carrier =>
+      Q * (G.flow.base.metric (parabolicTime t Q u)).inner y
+        (mfderiv IC I3 nk.map z.1 (show TangentSpace IC z.1 from w 0))
+        (mfderiv IC I3 nk.map z.1 (show TangentSpace IC z.1 from w 1))) hpos
+    exact heq.symm
 
 
 

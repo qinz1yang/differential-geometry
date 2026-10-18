@@ -730,11 +730,13 @@ theorem hrerunE8_P6R8 {η₁ : ℝ}
     hRpos hRr hL hsel hgood hwin hwin' hroom hradii hev hlt
   let K : ℕ → RetainedCoreHistory.{u} := fun k =>
     (F.tower.history (ind k)).rescale_P6N (c k) (hc k)
-  obtain ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-    hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, ⟨d⟩, hdistQ,
-    ⟨κ, Aκ, r, ρV, hκ, hρV, hroomκ, hdistσ, hκR⟩, hscalU⟩ :=
+  obtain ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, rest1⟩ :=
     hgapSS8 ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL
       hsel hgood hwin hwin' hroom hradii hev hlt
+  obtain ⟨⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, rest2⟩ := rest1
+  obtain ⟨hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, rest3⟩ := rest2
+  obtain ⟨⟨d⟩, hdistQ, rest4⟩ := rest3
+  obtain ⟨⟨κ, Aκ, r, ρV, hκ, hρV, hroomκ, hdistσ, hκR⟩, hscalU⟩ := rest4
   obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
     hK (fun k => F.tower.history (ind k)) c hc Ctime₀ Q T₀ p pF recordsK a₀ recordsF ha₀ hHI
       hcanK hδF hscaleK hbirthA hslabK

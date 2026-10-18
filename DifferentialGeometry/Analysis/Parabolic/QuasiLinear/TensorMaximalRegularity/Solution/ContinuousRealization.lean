@@ -155,23 +155,18 @@ theorem maximalRegularityDuhamelVectorMap_exists_continuousOn_parameterDerivativ
                 tensorHsInclusion (g := g) (r := 0) (s := 0)
                   (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ (1 : ℝ) + 2)) (v t)))) := by
   dsimp only
-  apply exists_continuousOn_parameterDerivative_representative g hT
-    (maximalRegularityDuhamelVectorMap hT u₀ F)
-    (maximalRegularityDuhamelVectorField hT u₀ F)
+  let u := maximalRegularityDuhamelVectorMap hT u₀ F
+  let v := maximalRegularityDuhamelVectorField hT u₀ F
+  apply exists_continuousOn_parameterDerivative_representative g hT u v
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
   have hpin := maximalRegularityDuhamelVectorField_toFunL2 hT
     (tensorResolventL2_isCompactOperator
       (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
-  have ha := L.coeFn_compLpL (p := 2) (μ := timeMeasure T)
-    (maximalRegularityDuhamelVectorField hT u₀ F)
-  have hb := coeFn_ofContinuousOn (maximalRegularityDuhamelVectorMap hT u₀ F).continuousOn_toFun
-  filter_upwards [ha, hb] with t hta htb
-  change (L.compLpL 2 (timeMeasure T) (maximalRegularityDuhamelVectorField hT u₀ F)) t = _ at hta
-  change (maximalRegularityDuhamelVectorMap hT u₀ F).toFunL2 t = _ at htb
-  rw [show L.compLpL 2 (timeMeasure T) (maximalRegularityDuhamelVectorField hT u₀ F) =
-    (maximalRegularityDuhamelVectorMap hT u₀ F).toFunL2 from hpin] at hta
-  exact hta.symm.trans htb
+  have ha := L.coeFn_compLpL (p := 2) (μ := timeMeasure T) v
+  have hb := coeFn_ofContinuousOn u.continuousOn_toFun
+  filter_upwards [(hpin ▸ ha).symm.trans hb] with t ht
+  exact ht
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

@@ -63,7 +63,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
   refine ⟨δS, hδS, fun D hD W _ g B hs => ?_⟩
   let C1 : ℝ → Prop := fun γ =>
     0 < γ ∧ γ < 1 / 10
-  have hP1 : ∀ (γ : ℝ) (hc : C1 γ), _ := fun γ hc =>
+  have hP1 := fun (γ : ℝ) (hc : C1 γ) =>
     hP γ hc.1 hc.2
   choose β₀ hβ₀ hβ₀a hP using hP1
   let B0 : ℝ → ℝ := fun γ =>
@@ -76,7 +76,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       exact one_pos
   let C2 : ℝ → ℝ → ℝ → Prop := fun γ βc γc =>
     C1 γ ∧ (0 < βc ∧ βc < γc / 1000 ∧ 0 < γc ∧ γc < 1 / 100)
-  have hP2 : ∀ (γ βc γc : ℝ) (hc : C2 γ βc γc), _ := fun γ βc γc hc =>
+  have hP2 := fun (γ βc γc : ℝ) (hc : C2 γ βc γc) =>
     hP γ hc.1 βc γc hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2
   choose σ₀ hσ₀ Δ₀ hΔ₀ hP using hP2
   let S0 : ℝ → ℝ → ℝ → ℝ := fun γ βc γc =>
@@ -89,15 +89,9 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       exact one_pos
   let D0 : ℝ → ℝ → ℝ → ℝ := fun γ βc γc =>
     if hc : C2 γ βc γc then Δ₀ γ βc γc hc else 1
-  have D0_pos : ∀ (γ βc γc : ℝ), 0 < D0 γ βc γc := fun γ βc γc => by
-    by_cases hc : C2 γ βc γc
-    · rw [show D0 γ βc γc = Δ₀ γ βc γc hc from dite_eq_left hc]
-      exact hΔ₀ γ βc γc hc
-    · rw [show D0 γ βc γc = 1 from dite_eq_right hc]
-      exact one_pos
   let C3 : ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc γc β₂ Δ =>
     C2 γ βc γc ∧ (0 < β₂ ∧ β₂ ≤ B0 γ ∧ β₂ < 1 / 100 ∧ 100 / β₂ < Δ ∧ D0 γ βc γc ≤ Δ)
-  have hP3 : ∀ (γ βc γc β₂ Δ : ℝ) (hc : C3 γ βc γc β₂ Δ), _ := fun γ βc γc β₂ Δ hc =>
+  have hP3 := fun (γ βc γc β₂ Δ : ℝ) (hc : C3 γ βc γc β₂ Δ) =>
     hP γ βc γc hc.1 β₂ Δ hc.2.1 ((hc.2.2.1).trans_eq (dite_eq_left hc.1.1)) hc.2.2.2.1 hc.2.2.2.2.1
         ((dite_eq_left hc.1).symm.trans_le (hc.2.2.2.2.2))
   choose τ₀ hτ₀ bc₀ hbc₀ hP using hP3
@@ -123,8 +117,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
         1000000 ∧ 0 < τ ∧ τ ≤ T0 γ βc γc β₂ Δ ∧ 140 * Real.sqrt τ < ε ^ 2 / 20 ∧ ε ≤ 1 / 10 ^ 8 ∧ μ
         ≤ 1 / 10 ^ 8) ∧ (0 < s ∧ s < 1 / 100 ∧ s < b' / 100000 ∧ s < s' / 100000 ∧ b' < 1 / (1000000
         * Δ) ∧ s' < 1 / (1000000 * Δ) ∧ b' < τ * Δ / 1000000000 ∧ s' < τ * Δ / 1000000000)
-  have hP4 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' : ℝ) (hc : C4 γ βc γc β₂ Δ σc ε μ τ s b' s'), _ := fun
-      γ βc γc β₂ Δ σc ε μ τ s b' s' hc =>
+  have hP4 := fun (γ βc γc β₂ Δ σc ε μ τ s b' s' : ℝ) (hc : C4 γ βc γc β₂ Δ σc ε μ τ s b' s') =>
     hP γ βc γc β₂ Δ hc.1 σc ε μ τ hc.2.1.1 ((hc.2.1.2.1).trans_eq (dite_eq_left hc.1.1))
         hc.2.1.2.2.1 hc.2.1.2.2.2.1 hc.2.1.2.2.2.2.1 hc.2.1.2.2.2.2.2.1 hc.2.1.2.2.2.2.2.2.1
         hc.2.1.2.2.2.2.2.2.2.1 ((hc.2.1.2.2.2.2.2.2.2.2.1).trans_eq (dite_eq_left hc.1))
@@ -158,8 +151,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
         ∧ σ ≤ A0 γ βc γc β₂ Δ σc ε μ τ s b' s') ∧ (0 < Λ ∧ Δ * Λ * 2000000 ≤ 1 / 100 ∧ Λ < 1 /
         (1000000 * Δ) ∧ 100 * Δ * Λ ≤ 1 / 1000000 ∧ 2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ +
         3780 * τ) < γc / 1000 ∧ Λ < s' / (100000000 * Δ ^ 2) ∧ 100 * Δ * Λ ≤ 1 / 10 ^ 8)
-  have hP5 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ : ℝ) (hc : C5 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ),
-      _ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ hc =>
+  have hP5 := fun (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ : ℝ) (hc : C5 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ) =>
     hP γ βc γc β₂ Δ σc ε μ τ s b' s' hc.1 σ hc.2.1.1 hc.2.1.2.1 hc.2.1.2.2.1
         ((hc.2.1.2.2.2).trans_eq (dite_eq_left hc.1)) Λ hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2.1
         hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2
@@ -179,8 +171,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       μ τ s b' s' σ Λ w =>
     C5 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ ∧ (0 < w ∧ w < W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ ∧ w < 4
         * Real.pi / 3)
-  have hP6 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w : ℝ) (hc : C6 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
-      w), _ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w hc =>
+  have hP6 := fun (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w : ℝ) (hc : C6 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w) =>
     hP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ hc.1 w hc.2.1 ((hc.2.2.1).trans_eq (dite_eq_left hc.1))
         hc.2.2.2
   choose bd₀ hbd₀ hP using hP6
@@ -201,8 +192,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
     C6 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w ∧ (0 < b ∧ b < s / 100000 ∧ b < BC γ βc γc β₂ Δ ∧ b < B1
         γ βc γc β₂ Δ σc ε μ τ s b' s' ∧ 100 * Δ < b⁻¹ ∧ b < BD γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w)
         ∧ (0 < σs ∧ σs ≤ 1 / 100 ∧ 0 < vs)
-  have hP7 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (hc : C7 γ βc γc β₂ Δ σc ε μ τ s b'
-      s' σ Λ w b σs vs), _ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs hc =>
+  have hP7 := fun (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (hc : C7 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs) =>
     hP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w hc.1 b hc.2.1.1 hc.2.1.2.1 ((hc.2.1.2.2.1).trans_eq
         (dite_eq_left hc.1.1.1.1)) ((hc.2.1.2.2.2.1).trans_eq (dite_eq_left hc.1.1.1))
         hc.2.1.2.2.2.2.1 ((hc.2.1.2.2.2.2.2).trans_eq (dite_eq_left hc.1)) σs vs hc.2.2.1 hc.2.2.2.1
@@ -225,9 +215,7 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
     C7 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs ∧ (β 2 = β₂ ∧ 0 < β 1 ∧ β 1 < BZ γ βc γc β₂ Δ σc
         ε μ τ s b' s' σ Λ w b σs vs ∧ β 1 < 1 ∧ β 3 ≤ threeSplittingExclusionThreshold.{0, 0}) ∧ (β
         1 < ζ ∧ ζ < 1 ∧ 0 < cap)
-  have hP8 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap : ℝ) (hc : C8 γ
-      βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap), _ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
-      w b σs vs β ζ cap hc =>
+  have hP8 := fun (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap : ℝ) (hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap) =>
     hP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs hc.1 β hc.2.1.1 hc.2.1.2.1
         ((hc.2.1.2.2.1).trans_eq (dite_eq_left hc.1)) hc.2.1.2.2.2.1 hc.2.1.2.2.2.2 ζ cap hc.2.2.1
         hc.2.2.2.1 hc.2.2.2.2
@@ -236,48 +224,19 @@ theorem exists_boundary_sequence_realization_core_BQ3 (K : ℕ) (hK : 10 ≤ K) 
       ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     if hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap then εr γ βc γc β₂ Δ σc ε μ τ s
         b' s' σ Λ w b σs vs β ζ cap hc else 1
-  have ER_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap : ℝ), 0 < ER
-      γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
-      b σs vs β ζ cap => by
-    by_cases hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap
-    · rw [show ER γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = εr γ βc γc β₂ Δ σc ε μ τ s
-        b' s' σ Λ w b σs vs β ζ cap hc from dite_eq_left hc]
-      exact hεr γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
-    · rw [show ER γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc]
-      exact one_pos
   let DP : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     if hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap then δ' γ βc γc β₂ Δ σc ε μ τ s
         b' s' σ Λ w b σs vs β ζ cap hc else 1
-  have DP_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap : ℝ), 0 < DP
-      γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
-      b σs vs β ζ cap => by
-    by_cases hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap
-    · rw [show DP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = δ' γ βc γc β₂ Δ σc ε μ τ s
-        b' s' σ Λ w b σs vs β ζ cap hc from dite_eq_left hc]
-      exact hδ' γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
-    · rw [show DP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc]
-      exact one_pos
   let LZ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     if hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap then Λ' γ βc γc β₂ Δ σc ε μ τ s
         b' s' σ Λ w b σs vs β ζ cap hc else 1
-  have LZ_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap : ℝ), 0 < LZ
-      γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
-      b σs vs β ζ cap => by
-    by_cases hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap
-    · rw [show LZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = Λ' γ βc γc β₂ Δ σc ε μ τ s
-        b' s' σ Λ w b σs vs β ζ cap hc from dite_eq_left hc]
-      exact hΛ' γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
-    · rw [show LZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc]
-      exact one_pos
   let C9 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ → ℝ → Prop := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e =>
     C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap ∧ (0 < T ∧ 20 * LZ γ βc γc β₂ Δ σc ε μ τ
         s b' s' σ Λ w b σs vs β ζ cap ≤ T) ∧ (0 < e ∧ e < 1 / 40)
-  have hP9 : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap T e : ℝ) (hc :
-      C9 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e), _ := fun γ βc γc β₂ Δ σc ε μ τ s
-      b' s' σ Λ w b σs vs β ζ cap T e hc =>
+  have hP9 := fun (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ) (β : ℕ → ℝ) (ζ cap T e : ℝ) (hc : C9 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e) =>
     hP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc.1 T hc.2.1.1 ((congrArg (fun x => 20 *
         x) (dite_eq_left hc.1)).symm.trans_le (hc.2.1.2)) e hc.2.2.1 hc.2.2.2 D.δStar D.δStar_pos hD
         W g B (fun n => (hs n).1) (fun n => (hs n).2)

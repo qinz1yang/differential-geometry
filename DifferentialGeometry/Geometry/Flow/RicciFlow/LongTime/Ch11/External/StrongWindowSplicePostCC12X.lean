@@ -120,39 +120,44 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   let Θ : ℝ := max θ₀ 0
   have hΘ0 : 0 ≤ Θ := le_max_right _ _
   have hΘ1 : Θ < 1 := max_lt hθ₀ one_pos
-  obtain ⟨εc, hεc, D₁, hD₁, hcore⟩ :=
-    exists_far_window_cylinder_close_C12X hΘ0 hΘ1 r (half_pos hη) hL
+  have hcorex := exists_far_window_cylinder_close_C12X hΘ0 hΘ1 r (half_pos hη) hL
+  obtain ⟨εc, hεc, D₁, hD₁, hcore⟩ := hcorex
   refine ⟨max D₁ (standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
   intro P₀ g₀ Ctime Dw θw hDw hθw
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
+  have hHIx := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
+  obtain ⟨a₀, ha₀, hHI⟩ := hHIx
   let Θc : ℝ := max θw (1 / 2)
   have hΘc1 : Θc < 1 := max_lt hθw (by norm_num)
   have hΘc0 : 0 < Θc := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
-  obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
-    exists_standard_comparison_of_cap_window_trace.{u} Θc Ctime hΘc0 hΘc1
+  have hbridge0 := exists_standard_comparison_of_cap_window_trace.{u} Θc Ctime hΘc0 hΘc1
+  obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ := hbridge0
   have hDc : 0 < Dw + L + 3 := by linarith only [hDw, hL]
-  obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ :=
-    hbridge (Dw + L + 3) εc 1 hDc hεc one_pos (max r 2)
+  have hbridgex := hbridge (Dw + L + 3) εc 1 hDc hεc one_pos (max r 2)
+  obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridgex
   refine ⟨R, m, by linarith only [hR, hL], fun qcan hqcan => ?_⟩
   let ρmax : ℝ := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))
-  obtain ⟨hρmax, hρ₁, hρ₂⟩ := splicePost_radius_bounds_C12X hCb hqcan ha₀
+  have hρb' := splicePost_radius_bounds_C12X hCb hqcan ha₀
+  obtain ⟨hρmax, hρ₁, hρ₂⟩ := hρb'
   refine ⟨δ₀, ρmax, ζ, hδ₀, hρmax, hζ, ?_⟩
   intro p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec hradial k s Gk hGk
     hderiv hderG y t ht d hfar hT θ D Sv P u ys hys hwin hu
   obtain ⟨hkt, hts⟩ := ht
   have hcur := Gk.derivativeBoundBefore_mono hts.le hderG
-  obtain ⟨hHI1, hHI2⟩ := hHI H.toHistory hId.some
+  have hHIw := hHI H.toHistory hId.some
+  obtain ⟨hHI1, hHI2⟩ := hHIw
   have hq : 0 < d.scale := d.scale_pos
-  obtain ⟨hbirth, haq⟩ := hrec.birth_scale_bounds hΛδ d.j d.b hqcan hCb ha₀ hρb hρ₁ hρ₂
+  have hbirthx := hrec.birth_scale_bounds hΛδ d.j d.b hqcan hCb ha₀ hρb hρ₁ hρ₂
+  obtain ⟨hbirth, haq⟩ := hbirthx
   have hbirth1 : qcan ≤ Cb * d.scale := by
     change qcan ≤ Cb * ((records d.j).static d.b).neck.scale
     linarith only [hbirth, hqcan]
   have hθΘ : θw ≤ Θc := le_max_left _ _
-  obtain ⟨hxD', hfit⟩ := splicePost_window_bounds_C12X d.hnorm hL
-  obtain ⟨G, L', hG, _, hL', _, _, _, _, _, _, _, z, hzx, _, Ξ, _, hΞwin, hΞmark, hΞ, _,
-      S, hS1, hS2, _, _, hS5, _, _, Q, _, hclose⟩ :=
-    hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
+  have hwinb := splicePost_window_bounds_C12X d.hnorm hL
+  obtain ⟨hxD', hfit⟩ := hwinb
+  have hbrx := hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
       Gk hGk hderiv t hkt hts hcur d.j d.hl y d.A d.b d.x d.hx d.htime hxD' hbirth1 haq
+  obtain ⟨G, L', hG, _, hL', _, _, _, _, _, _, _, z, hzx, _, Ξ, _, hΞwin, hΞmark, hΞ, _,
+      S, hS1, hS2, _, _, hS5, _, _, Q, _, hclose⟩ := hbrx
   let q : ℝ := d.scale
   have hjk : H.time d.j.succ ≤ H.time k := H.time_strictMono.monotone d.hl
   let T : ℝ := q * (t - H.time d.j.succ)
@@ -163,16 +168,19 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   have hTΘ : T ≤ Θ := hTθ.trans (le_max_left _ _)
   have hTmem : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
   have htT : H.time d.j.succ + T / q = t := splicePost_rescaled_time_C12X hq.ne'
-  obtain ⟨hxD₁, hxbig⟩ := splicePost_far_bounds_C12X hfar
+  have hfarb := splicePost_far_bounds_C12X hfar
+  obtain ⟨hxD₁, hxbig⟩ := hfarb
   have hΞ' := H.isLocalDiffeomorph_incoming_val_C12X d.hl hΞ
-  obtain ⟨P'⟩ := H.toHistory.nonempty_survivorNeckPackage_C12X Gk d.j.succ d.hl hGk
+  have hP' := H.toHistory.nonempty_survivorNeckPackage_C12X Gk d.j.succ d.hl hGk
+  obtain ⟨P'⟩ := hP'
   have hSw : ∀ τ ∈ Icc 0 T, S.base.metric τ = localPullMetric (scaleMetric q hq
       (P'.gflow (H.time d.j.succ + τ / q))) (fun w => (Ξ w).val) hΞ' := fun τ hτ => by
     rw [hS5 τ]
     exact H.window_model_metric_eq_C12X Gk d.hl P' hts hG hL' hΞ hS1 hS2 hq hτ.1 hτ.2
   -- the scalar clause
   have hscal : |q⁻¹ * Gk.flow.scalar t y - (1 - T)⁻¹| ≤ η := by
-    obtain ⟨f, hf, -, hcl⟩ := hcore Q T ⟨hT0, hTΘ⟩ d.x.val hxD₁ (Dw + L + 3) hfit
+    have hcoreT := hcore Q T ⟨hT0, hTΘ⟩ d.x.val hxD₁ (Dw + L + 3) hfit
+    obtain ⟨f, hf, -, hcl⟩ := hcoreT
     have hxw : d.x.val ∈ standardCapWindow (Dw + L + 3) := hxD'
     have h2 := (hcl (S.base.metric T) fun i hi v => (hclose T hTmem).1 i hi v).2 hxw
     have hz : (⟨d.x.val, hxw⟩ : standardCapWindow (Dw + L + 3)) = z := Subtype.ext hzx.symm
@@ -186,7 +194,8 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
     rw [hz, hRS] at h2
     exact h2.trans (half_lt_self hη).le
   refine ⟨hscal, fun τ hτ w hw => ?_⟩
-  obtain ⟨hσ2, hσabs⟩ := splicePost_sign_C12X d.b.1.2
+  have hσ' := splicePost_sign_C12X d.b.1.2
+  obtain ⟨hσ2, hσabs⟩ := hσ'
   have hmod : ‖d.x.val‖ + L + 1 ≤ p.modelRadius + 1 := by
     linarith only [hR, hrad, d.hnorm, hrec.2.1]
   have hpts := splicePost_band_points_C12X d hL (hrec.2.2.2.2.2.1 d.j d.b) (hradial d.j d.b) hxbig
@@ -197,7 +206,8 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   refine ⟨hwU, fun q' hq' => ?_⟩
   have hτΘ : τ ∈ Icc 0 Θ := ⟨hτ.1, hτ.2.trans hTΘ⟩
   have hτ1 : τ < 1 := hτΘ.2.trans_lt hΘ1
-  obtain ⟨f, hf, hform, hcl⟩ := hcore Q τ hτΘ d.x.val hxD₁ (Dw + L + 3) hfit
+  have hcoretau := hcore Q τ hτΘ d.x.val hxD₁ (Dw + L + 3) hfit
+  obtain ⟨f, hf, hform, hcl⟩ := hcoretau
   have hcl1 := (hcl (S.base.metric τ) fun i hi v => (hclose τ hτ).1 i hi v).1
   rw [hSw τ hτ] at hcl1
   have hτ' : H.time d.j.succ + τ / q ∈ Ico (H.time d.j.succ) s :=

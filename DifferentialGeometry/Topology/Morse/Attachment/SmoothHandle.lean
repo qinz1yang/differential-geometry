@@ -581,20 +581,10 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     dsimp [g] at hx ⊢
     exact no_critical_point_morseModifiedFunction (H := H) (M := M) hk c ε₀ δ₀ R R' a hε₀ hδ₀ hδε
       hR' hΦr hRpos hR'pos hεa I f p χ hχ0val hnorm hχsource hχsymmOn hχon hunique hx
-  have hreg_low : ∀ x : M, g x = c - ε₀ → ¬ IsCriticalPointAt I g x := by
-    intro x hx
-    exact hregularG x (by
-      change g x ∈ Set.Icc (c - ε₀) (c + ε₀)
-      exact ⟨le_of_eq hx.symm, by linarith⟩)
-  have hreg_up : ∀ x : M, g x = c + ε₀ → ¬ IsCriticalPointAt I g x := by
-    intro x hx
-    exact hregularG x (by
-      change g x ∈ Set.Icc (c - ε₀) (c + ε₀)
-      exact ⟨by linarith, le_of_eq hx⟩)
-  rcases no_critical_value_transport (I := I) (f := g) hgmd (by linarith : c - ε₀ ≤ c + ε₀)
-      hcompactG hregularG with
-    ⟨v, Φ, hv, hsupp, hdfOn, hrate, ⟨hcomplete, htransport, htie⟩,
-      _, _, _, _⟩
+  obtain ⟨v, Φ, hv, hsupp, hdfOn, hrate, hrest⟩ :=
+    no_critical_value_transport (I := I) (f := g) hgmd (by linarith : c - ε₀ ≤ c + ε₀)
+      hcompactG hregularG
+  obtain ⟨hcomplete, htransport, htie⟩ := hrest.1
   let r₀ : ℝ := Real.sqrt (2 * ε₀)
   let δ₁ : ℝ := 3 * ε₀ / 2
   have hr₀ : r₀ ≠ 0 := by
@@ -644,32 +634,29 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
       (Subtype.ext h')
   have hcontModel : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
       (cocoreModelPoint hk ε₀ r₀ p : MorseModel (m + 1))) := by
-    have hrew : (fun p : AttachingRegion k (m + 1 - k) =>
-        (cocoreModelPoint hk ε₀ r₀ p : MorseModel (m + 1))) =
-        fun p : AttachingRegion k (m + 1 - k) =>
-          recombine hk
-            ((Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2)) •
-              (p.1 : EuclideanSpace ℝ (Fin k)))
-            (r₀ • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))) := by
-      funext p
-      dsimp [cocoreModelPoint]
-      rw [negPart_cellMap_smul hk]
-    rw [hrew]
-    have hpair : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
-        ((Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2)) •
-          (p.1 : EuclideanSpace ℝ (Fin k)),
-         r₀ • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))))) := by
-      fun_prop
-    exact continuous_recombine hk |>.comp hpair
+    have hu : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        (p.1 : EuclideanSpace ℝ (Fin k))) :=
+      continuous_subtype_val.comp continuous_fst
+    have hv : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))) :=
+      continuous_subtype_val.comp continuous_snd
+    have hs : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2)) :=
+      Real.continuous_sqrt.comp
+        ((continuous_const (y := 2 * ε₀)).add ((continuous_const (y := r₀ ^ 2)).mul (hv.norm.pow 2)))
+    have hp : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        (Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2) •
+          (p.1 : EuclideanSpace ℝ (Fin k)), r₀ • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))))) :=
+      (hs.smul hu).prodMk ((continuous_const (y := r₀)).smul hv)
+    dsimp [cocoreModelPoint]
+    simp only [negPart_cellMap_smul]
+    exact (continuous_recombine hk).comp hp
   have hφ_cont : Continuous φ := by
     have hχon : ContinuousOn χ (Set.range (fun p : AttachingRegion k (m + 1 - k) =>
-        cocoreModelPoint hk ε₀ r₀ p)) := by
-      refine χ.continuousOn_toFun.mono ?_
-      intro y hy
-      rcases hy with ⟨p, hp⟩
-      rw [← hp]
-      exact data.closedBall_subset_source (cocoreModelPoint hk ε₀ r₀ p)
-        (le_trans (cocoreModelPoint_norm_le hk ε₀ r₀ (le_of_lt hε₀) p) hεr₀)
+        cocoreModelPoint hk ε₀ r₀ p)) :=
+      χ.continuousOn_toFun.mono (Set.range_subset_iff.mpr fun p =>
+        data.closedBall_subset_source (cocoreModelPoint hk ε₀ r₀ p)
+          (le_trans (cocoreModelPoint_norm_le hk ε₀ r₀ (le_of_lt hε₀) p) hεr₀))
     have hmap : Set.MapsTo (fun p : AttachingRegion k (m + 1 - k) =>
         cocoreModelPoint hk ε₀ r₀ p) Set.univ
         (Set.range (fun p : AttachingRegion k (m + 1 - k) => cocoreModelPoint hk ε₀ r₀ p)) := by
@@ -731,15 +718,8 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
       have hle : m ≤ g x := hgm x hxv
       have hlt : c - ε₀ - η < m := by
         dsimp [η]
-        by_cases hm : c - ε₀ - m ≤ 0
-        · have hmax : max (c - ε₀ - m) 0 = 0 := by
-            rw [max_eq_right hm]
-          rw [hmax]
-          linarith
-        · have hmax : max (c - ε₀ - m) 0 = c - ε₀ - m := by
-            rw [max_eq_left (le_of_not_ge hm)]
-          rw [hmax]
-          linarith
+        have hmax : c - ε₀ - m ≤ max (c - ε₀ - m) 0 := le_max_left _ _
+        linarith
       exact (not_lt_of_ge hle) (lt_of_le_of_lt hx hlt)
     have hflow : curveAt v hcomplete x ((c - ε₀) - (c + ε₀)) = x := by
       exact curveAt_eq_self_of_not_mem_tsupport v hv hcomplete hnot _

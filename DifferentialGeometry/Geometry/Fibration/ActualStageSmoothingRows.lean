@@ -214,12 +214,16 @@ theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
   have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hεa hsg
     hmo
   have h3 := hin.2.2.1
-  obtain ⟨rmin, h3'⟩ := h3
-  obtain ⟨R, h3''⟩ := h3'
-  have hO := hker (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-    hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R δc h3''.1 h3''.2.1 h3''.2.2 hδc hδcd hin.2.2.2
-    hcloud
+  have hO : Nonempty (Cfs15StageOutput (gafStageDim st) Kj εa cw
+      (gafCloud P.toLocalChartFamily P.zero st)
+      (gafCloudEnlarged P.toLocalChartFamily P.zero st)
+      (fun x => sg * ρ (sel x)) plane) := by
+    obtain ⟨rmin, h3'⟩ := h3
+    obtain ⟨R, h3''⟩ := h3'
+    exact hker (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+      (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
+      hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R δc h3''.1 h3''.2.1 h3''.2.2 hδc hδcd
+      hin.2.2.2 hcloud
   exact hO.elim fun O => ⟨O, O.cfs14_clauses_CFSA⟩
 
 /-- `(MO)`: `Σ ≤ Ξ/640` gives the buffer bound `128 Ξ⁻¹ Σ ≤ 1/5` of (MCb). -/

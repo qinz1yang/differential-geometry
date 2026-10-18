@@ -431,21 +431,29 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
   have hw : W p = w := Prod.ext rfl hY
   have hr := riemannSec_difference (LeviCivita B) (LeviCivita G)
     V.contMDiff W.contMDiff W.contMDiff (LeviCivita_torsion_eq_zero B) p
-  change riemannSec (LeviCivita G) V W W p =
-    riemannSec (LeviCivita B) V W W p +
-      (covDerivDiff (LeviCivita B) (LeviCivita G) V W W p -
-        covDerivDiff (LeviCivita B) (LeviCivita G) W V W p) + _ at hr
-  rw [show V = realBaseField v.1 X from rfl,
-    show W = realBaseField w.1 Y from rfl,
-    covDerivDiff_exponential G h hG, covDerivDiff_exponential G h hG] at hr
-  change riemannSec (LeviCivita G) V W W p = _ at hr
-  rw [← riemannOp_apply_smooth (cov := LeviCivita G) V.contMDiff W.contMDiff W.contMDiff,
-    ← riemannOp_apply_smooth (cov := LeviCivita B) V.contMDiff W.contMDiff W.contMDiff,
-    hv, hw, hX, hY] at hr
+  have hcovVWW : covDerivDiff (LeviCivita B) (LeviCivita G) V W W p =
+      (-Real.exp (-p.1) / 2 * v.1 * h.inner p.2 w.2 w.2, 0) := by
+    have h := covDerivDiff_exponential G h hG v.1 w.1 w.1 X Y Y p
+    simpa only [hX, hY] using h
+  have hcovWVW : covDerivDiff (LeviCivita B) (LeviCivita G) W V W p =
+      (-Real.exp (-p.1) / 2 * w.1 * h.inner p.2 v.2 w.2, 0) := by
+    have h := covDerivDiff_exponential G h hG w.1 v.1 w.1 Y X Y p
+    simpa only [hX, hY] using h
+  have hGop : riemannSec (LeviCivita G) V W W p =
+      riemannOp (LeviCivita G) p v w w := by
+    rw [← riemannOp_apply_smooth (cov := LeviCivita G) V.contMDiff W.contMDiff W.contMDiff,
+      hv, hw]
+  have hBop : riemannSec (LeviCivita B) V W W p =
+      riemannOp (LeviCivita B) p v w w := by
+    rw [← riemannOp_apply_smooth (cov := LeviCivita B) V.contMDiff W.contMDiff W.contMDiff,
+      hv, hw]
+  rw [hGop, hBop, hcovVWW, hcovWVW] at hr
   simp only [diffSec, B, connectionDifference_exponential G h hG,
-    realBaseField_apply, hX, hY] at hr
-  rw [riemannOp_productMetric, riemannOp_line_eq_zero] at hr
+    realBaseField_apply, hX, hY, hv, hw] at hr
   set R : E := (riemannOp (LeviCivita h) p.2) v.2 w.2 w.2 with hR
+  have hB : riemannOp (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p v w w = (0, R) := by
+    rw [riemannOp_productMetric, riemannOp_line_eq_zero]
+  rw [hB] at hr
   have hr1 : ((riemannOp (LeviCivita G) p) v w w).1 =
       0 + (-Real.exp (-p.1) / 2 * v.1 * h.inner p.2 w.2 w.2 -
         -Real.exp (-p.1) / 2 * w.1 * h.inner p.2 v.2 w.2) +
@@ -479,10 +487,13 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
     ring
   have hRS : h.inner p.2 v.2 (R + S) = h.inner p.2 v.2 R + h.inner p.2 v.2 S := hadd _ _ _
   rw [rm04_eq_inner_riem]
-  erw [hG p v ((riemannOp (LeviCivita G) p) v w w), hr1, hr2]
+  rw [show G.inner p v ((riemannOp (LeviCivita G) p) v w w) =
+      v.1 * ((riemannOp (LeviCivita G) p) v w w).1 +
+        Real.exp (-p.1) * h.inner p.2 v.2 ((riemannOp (LeviCivita G) p) v w w).2
+      from hG p v _, hr1, hr2]
   rw [rm04_eq_inner_riem]
-  erw [hG, hG, hG]
-  erw [hRS, hS]
+  simp only [hG]
+  rw [hRS, hS]
   simp only [hadd, hsm]
   rw [h.symm p.2 w.2 v.2, ← hR]
   ring_nf

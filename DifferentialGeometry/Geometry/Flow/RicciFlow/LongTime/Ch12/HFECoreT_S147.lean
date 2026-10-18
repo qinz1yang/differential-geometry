@@ -332,16 +332,18 @@ theorem hFEcore_of_trace_T_S147
   have hDc : (Dcap - 1) + 2 ≤ pp.modelRadius := by linarith only [hmr, hD3]
   have hFr' := hFr s hsTf T₀ hTf₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₃ hord hlink
   clear hFr
+  have hHs' := hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH
+    hev hnn hsec hvol hRb (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
+    hq hnc θ' hθ' hθ'H τB hτBpos hτB9
   have hbarP := hbarP_S137 s (Dc := Dcap - 1) (K := K') (c₀ := c₀) records
     (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
     hT₀b hτr hr hτBpos hc₀ hτK hDc hacc₁ hFr'
     (fun j hj b x hx => hscaleR hacc₂ hord (records j hj) b x
       (by linarith only [hx, hmr, hD3]))
-    (fun j hj B htube b x hx hmem hsc hage' =>
-      hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH hev hnn hsec
-        hvol hRb _ hq hnc θ' hθ' hθ'H τB hτBpos hτB9 j hj B htube b x hx hmem hsc hage')
-    (fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
-      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩)
+    hHs'
+    (fun h => by
+      rcases h with ⟨j, hj, hl, B, b, x, he, hx, hag⟩
+      exact hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩)
   clear hHs hscaleR hFr'
   have hl₀ : (a₀ : ℝ) ≤ s.time - τB * (θ' * ρ / 40) ^ 2 := by
     rw [ha₀, hτB, tube_time_scale_S147]
@@ -369,24 +371,21 @@ theorem hFEcore_of_trace_T_S147
   refine ⟨a', ha't, X.restrictFirst (s.history.activeStage_mono ha₀a') (s.history.activeStage_mono ha't),
     rfl, ?_⟩
   intro u hau hut
-  let H := sliceTowerHistory_CX2 s
-  let cut := sliceTowerTime_CX2 s
-  let ru := restrictTime_CX2 H cut u
   have ha₀u : a₀ ≤ u := ha₀a'.trans hau
-  have hau' : (restrictTime_CX2 H cut a₀).val + τG * (θ' * ρ / 40) ^ 2 ≤ ru.val := by
+  have hau' : (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀).val + τG * (θ' * ρ / 40) ^ 2 ≤ (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u).val := by
     change (a₀ : ℝ) + τG * (θ' * ρ / 40) ^ 2 ≤ (u : ℝ)
     have h0 : (a₀ : ℝ) + τG * (θ' * ρ / 40) ^ 2 = s.time - τs * (θ' * ρ) ^ 2 := by
       rw [ha₀, hτG]; ring
     have hau2 : s.time - τs * (θ' * ρ) ^ 2 ≤ (u : ℝ) := hau
     linarith only [h0, hau2]
-  have hut' : ru ≤ restrictTime_CX2 H cut (sliceTop_S8 s) := hut
-  have hevent : ∀ (i : Fin H.eventCount)
-      (hf : H.activeStage (restrictTime_CX2 H cut a₀) ≤ i.castSucc)
-      (hl : i.succ ≤ H.activeStage (restrictTime_CX2 H cut (sliceTop_S8 s))),
-      H.time i.succ ∈ Ioc (s.time - τB * (θ' * ρ / 40) ^ 2) s.time := by
+  have hut' : (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u) ≤ restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) := hut
+  have hevent : ∀ (i : Fin (sliceTowerHistory_CX2 s).eventCount)
+      (hf : (sliceTowerHistory_CX2 s).activeStage (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀) ≤ i.castSucc)
+      (hl : i.succ ≤ (sliceTowerHistory_CX2 s).activeStage (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s))),
+      (sliceTowerHistory_CX2 s).time i.succ ∈ Ioc (s.time - τB * (θ' * ρ / 40) ^ 2) s.time := by
     intro i hf hl
-    have h := (H.crossed_event_iff_mem_Ioc (restrictTime_CX2 H cut a₀)
-      (restrictTime_CX2 H cut (sliceTop_S8 s)) i).mp ⟨hf, hl⟩
+    have h := ((sliceTowerHistory_CX2 s).crossed_event_iff_mem_Ioc (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀)
+      (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s)) i).mp ⟨hf, hl⟩
     refine ⟨?_, h.2⟩
     have h1 := h.1
     change (a₀ : ℝ) < _ at h1
@@ -394,20 +393,20 @@ theorem hFEcore_of_trace_T_S147
       rw [ha₀, hτB, tube_time_scale_S147]
     rw [h0] at h1
     exact h1
-  have htr := traced_family_of_trace_S130 H
-    (show restrictTime_CX2 H cut a₀ ≤ restrictTime_CX2 H cut (sliceTop_S8 s) from hat)
-    hτGpos hr hK' hexpG (traceAtOfRestriction_CX2 H cut (hat := hat) X) hbound'
-    (fun i hf hl U hU => hbarT i hf hl (hevent i hf hl) U hU) ru hau' hut'
-  have hpt : (traceAtOfRestriction_CX2 H cut (hat := hat) X).point (H.activeStage ru)
-      (H.activeStage_mono (show restrictTime_CX2 H cut a₀ ≤ ru from ha₀u))
-      (H.activeStage_mono hut') =
-      restrictPoint_CX2 H cut u (X.point (s.history.activeStage u)
+  have htr := traced_family_of_trace_S130 (sliceTowerHistory_CX2 s)
+    (show restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀ ≤ restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) from hat)
+    hτGpos hr hK' hexpG (traceAtOfRestriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (hat := hat) X) hbound'
+    (fun i hf hl U hU => hbarT i hf hl (hevent i hf hl) U hU) (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u) hau' hut'
+  have hpt : (traceAtOfRestriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (hat := hat) X).point ((sliceTowerHistory_CX2 s).activeStage (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u))
+      ((sliceTowerHistory_CX2 s).activeStage_mono (show restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a₀ ≤ (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u) from ha₀u))
+      ((sliceTowerHistory_CX2 s).activeStage_mono hut') =
+      restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u (X.point (s.history.activeStage u)
         (s.history.activeStage_mono ha₀u) (s.history.activeStage_mono hut)) :=
-    eq_of_heq ((traceAtOfRestriction_point_heq_CX2 H cut (hat := hat) X u ha₀u hut).trans
-      (restrictPoint_heq_CX2 H cut u _).symm)
+    eq_of_heq ((traceAtOfRestriction_point_heq_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (hat := hat) X u ha₀u hut).trans
+      (restrictPoint_heq_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u _).symm)
   rw [slice_isTracedRegion_iff_CX2 s u]
-  have key : H.isTracedRegion ru
-      (restrictPoint_CX2 H cut u (X.point (s.history.activeStage u)
+  have key : (sliceTowerHistory_CX2 s).isTracedRegion (restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u)
+      (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) u (X.point (s.history.activeStage u)
         (s.history.activeStage_mono ha₀u) (s.history.activeStage_mono hut)))
       (θ' * ρ / 40) (τs * (θ' * ρ) ^ 2) (1600 * K' * ((θ' * ρ) ^ 2)⁻¹) := by
     rw [← hpt]

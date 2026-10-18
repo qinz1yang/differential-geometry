@@ -96,21 +96,37 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
                           ∀ᶠ n in atTop,
                             Nonempty (StrongNeck (X.term (f (phi n))).S
                               (2 * alpha) (γ n tau) 0) := by
-  obtain ⟨B, epsNeck, hB, hepsNeck, hneck⟩ :=
+  let hstrong :=
     exists_eventually_strongNeck_near_scalar_blowup_endpoint.{u} kappa ha hsmall
-  obtain ⟨epsEscape, c, hepsEscape, hc, hescape⟩ :=
+  let B := Classical.choose hstrong
+  let hstrongTail := Classical.choose_spec hstrong
+  let epsNeck := Classical.choose hstrongTail
+  let hstrongData := Classical.choose_spec hstrongTail
+  let hB := hstrongData.1
+  let hepsNeck := hstrongData.2.1
+  let hneck := hstrongData.2.2
+  let hescape0 :=
     exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDistance.{u}
       hkappa (A := max A B) (hA.trans (le_max_left _ _))
+  let epsEscape := Classical.choose hescape0
+  let hescapeTail := Classical.choose_spec hescape0
+  let c := Classical.choose hescapeTail
+  let hescapeData := Classical.choose_spec hescapeTail
+  let hepsEscape := hescapeData.1
+  let hc := hescapeData.2.1
+  let hescape := hescapeData.2.2
   refine ⟨min epsEscape epsNeck, c, lt_min hepsEscape hepsNeck, hc, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hnot
-  obtain ⟨f, hf, F, r, hr, hrT, L, hL, maps, C, hcanonical, htargets, hmetrics,
-    hcompact, hbase, hsec, phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow,
-    q, hq, hdist, hmissing, hquant⟩ := hescape eps heps (hle.trans (min_le_left _ _))
+  obtain ⟨f, hf, F, r, hr, hrT, hrest1⟩ := hescape eps heps (hle.trans (min_le_left _ _))
       sigma hsigma Phi hPhi X hnot
+  obtain ⟨L, hL, hrest2⟩ := hrest1
   let _ : PathConnectedSpace L.M := hL
   let _ : EMetricSpace L.M := L.emetricSpace
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x y => riemannianEDistOf_ne_top L.metric x y)
+  obtain ⟨maps, C, hcanonical, htargets, hmetrics, hcompact, hbase, hsec, hrest3⟩ := hrest2
+  obtain ⟨phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow, hrest4⟩ := hrest3
+  obtain ⟨q, hq, hdist, hmissing, hquant⟩ := hrest4
   let ell : ℕ → ℝ := fun n => metricDistance ((X.term (f (phi n))).S.base.metric 0)
     (X.term (f (phi n))).basepoint (F.points (phi n))
   have hell : Tendsto ell atTop (𝓝 F.radius) := F.distance_limit.comp hphi.tendsto_atTop
@@ -138,9 +154,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_necks
     rw [hdist'] at heq
     rw [heq]
     exact ENNReal.ofReal_lt_ofReal_iff (hr (phi n)).1 |>.mpr hn
-  have hscalar (tau : Ico 0 F.radius) :
-      Tendsto (fun n => (X.term (f (phi n))).S.scalar 0 (γ n tau)) atTop
-        (𝓝 (metricScalarAt L.metric (g tau))) :=
+  have hscalar (tau : Ico 0 F.radius) :=
     pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
       (fun n => γ n tau) (hstay tau)
       ((hconv {tau} isCompact_singleton).tendsto_at (mem_singleton tau))

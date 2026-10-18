@@ -266,12 +266,14 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
       (fun n => z (f n)) hfinite hdist hhigh
   let maps1 := maps0.compSubseq ψ hψ
   have hcanonical1 (n : ℕ) : (M.compSubseq ψ hψ).domain n =
-      CanonicalMetricCompactness.canonicalSourceData maps1 n :=
-    congrArg (fun D => D.compSubseq ψ hψ n) (hcanonical (ψ n))
+      CanonicalMetricCompactness.canonicalSourceData maps1 n := by
+    change (M.domain (ψ n)).compSubseq ψ hψ n = _
+    rw [hcanonical (ψ n)]
+    rfl
   have hhighSegment : Tendsto (fun n =>
       metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop := by
-    convert hhigh using 1
-    funext n
+    refine Tendsto.congr' (Eventually.of_forall fun n => ?_) hhigh
+    dsimp only
     rw [(hends n).2.1]
   have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'

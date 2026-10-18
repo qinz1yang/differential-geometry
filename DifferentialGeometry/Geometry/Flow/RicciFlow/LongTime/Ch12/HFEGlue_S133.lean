@@ -331,8 +331,9 @@ theorem hFEcore_of_trace_S133
         ‖x.val‖ < (Dcap - 1) + 2 ∧
         s.time - (sliceHistoryR_O3 F s).time j.succ ≤
           θ * (((records j hj).static b).neck.scale)⁻¹ :=
-    fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
-      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
+    by
+      rintro ⟨j, hj, hl, B, b, x, he, hx, hag⟩
+      exact hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
   have hbarP := hbarP_S113 s (T₀ := T₀) (θ := θ) (Dc := Dcap - 1) (r := θ' * ρ / 40)
     (τ := τB) (K := K') (c₀ := c₀) records
     (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')

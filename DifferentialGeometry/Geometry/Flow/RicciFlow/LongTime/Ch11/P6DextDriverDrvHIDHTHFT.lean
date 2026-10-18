@@ -280,30 +280,21 @@ theorem hDrvJ_of_drvRes3_DT_HFT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hconj⟩ :=
-    hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  have hres' := hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  obtain ⟨Cst, hd3⟩ := hconj.right.right.right.right.right.right
-  obtain ⟨θ₀, hθ₃⟩ := hd3.right.right.right.right
-  have hsep := hconj.left
-  have hT₀K := hconj.right.left
-  have hcanK := hconj.right.right.left
-  have hacc := hconj.right.right.right.left
-  have hrad := hconj.right.right.right.right.left
-  have hord := hconj.right.right.right.right.right.left
-  have hsurv := hd3.left
-  have hext := hd3.right.left
-  have hscaleK := hd3.right.right.left
-  have hbirthA := hd3.right.right.right.left
-  have hθ₀ := hθ₃.left
-  have hsepρ := hθ₃.right
+  obtain ⟨qK, T₀K, recK, hconj⟩ := hres'
+  obtain ⟨hsep, hT₀K, hcanK, hrest₁⟩ := hconj
+  obtain ⟨hacc, hrad, hord, hrest₂⟩ := hrest₁
+  obtain ⟨Cst, hsurv, hext, hscaleK, hbirthA, hrest₃⟩ := hrest₂
+  obtain ⟨θ₀, hθ₀, hsepρ⟩ := hrest₃
   -- final 数据条件形：G := finalSlab（只在 time last < horizon 时有定义）
-  obtain ⟨G, hG⟩ : ∃ G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
+  let G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
       ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
-        ((K n).time (Fin.last (K n).eventCount)) (K n).horizon,
-      ∀ n h, G n h = ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl :=
-    ⟨fun n h => ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl, fun _ _ => rfl⟩
+        ((K n).time (Fin.last (K n).eventCount)) (K n).horizon :=
+    fun n h => ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl
+  have hG : ∀ n h, G n h = ((K n).finalSlab h).restrictIncoming le_rfl h le_rfl :=
+    fun _ _ => rfl
   -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
   obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
@@ -329,12 +320,11 @@ theorem hDrvJ_of_drvRes3_DT_HFT {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hG n hf]
     exact h
   -- T₁ := max (max 1 (T₀/c)) T₀K：records 定义域限制，使 1 ≤ T₁ 且 δ 阈值过
-  obtain ⟨T₁, hT₁a, hT₁b, hT₁c, hT₁ev⟩ : ∃ T₁ : ℕ → ℝ, (∀ n, 1 ≤ T₁ n) ∧
-      (∀ n, T₀ n / c n ≤ T₁ n) ∧ (∀ n, T₀K n ≤ T₁ n) ∧
-      ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₁ n ≤ (σ n : ℝ) - T / R n := by
-    refine ⟨fun n => max (max 1 (T₀ n / c n)) (T₀K n),
-      fun n => (le_max_left _ _).trans (le_max_left _ _),
-      fun n => (le_max_right _ _).trans (le_max_left _ _), fun n => le_max_right _ _, ?_⟩
+  let T₁ : ℕ → ℝ := fun n => max (max 1 (T₀ n / c n)) (T₀K n)
+  have hT₁a : ∀ n, 1 ≤ T₁ n := fun n => (le_max_left _ _).trans (le_max_left _ _)
+  have hT₁b : ∀ n, T₀ n / c n ≤ T₁ n := fun n => (le_max_right _ _).trans (le_max_left _ _)
+  have hT₁c : ∀ n, T₀K n ≤ T₁ n := fun n => le_max_right _ _
+  have hT₁ev : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₁ n ≤ (σ n : ℝ) - T / R n := by
     intro T hT
     filter_upwards [hT₀K T hT, hwin T hT] with n hn1 hn2
     refine max_le (max_le ?_ ?_) hn1

@@ -206,6 +206,16 @@ private theorem universalCrossingContinuation :
           ∃ η : ℝ, 0 < η ∧ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
             fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
               ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap := by
+  -- Cache the manifold and bundle-topology instances that are re-synthesized
+  -- for the bound history and slab variables in the large existential package.
+  have stageManifold : ∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1)),
+      IsManifold ThreeModel 1 (H.stage k).Carrier := fun H k =>
+    IsManifold.of_le (I := ThreeModel) (M := (H.stage k).Carrier)
+      (n := ((⊤ : ℕ∞) : WithTop ℕ∞)) (by decide)
+  have observedStageManifold : ∀ (O : ObservedHistory.{u}) (k : Fin (O.eventCount + 1)),
+      IsManifold ThreeModel 1 (O.stage k).Carrier := fun O k =>
+    IsManifold.of_le (I := ThreeModel) (M := (O.stage k).Carrier)
+      (n := ((⊤ : ℕ∞) : WithTop ℕ∞)) (by decide)
   obtain ⟨epsW, hepsW, hX5⟩ :=
     ObservedHistory.exists_eventually_canonical_clauses_of_isTracedRegion.{u}
   obtain ⟨CsS, hsliceC⟩ := RetainedCoreHistory.exists_uniform_slice_bounds_at_slab_start.{u}

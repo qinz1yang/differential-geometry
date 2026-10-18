@@ -271,21 +271,23 @@ theorem slim_face_chart_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hε
         (C.toChain.gaf07SlimCoord_GAFC i q) ≠ 0 ∧
       zspBaseFun_ZSP35 P k (C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i q)) = 0 := by
   obtain ⟨i, hY, -, hloc⟩ := C.slim_chart_local_ZSP35 hqU
-  obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, hdne⟩ := C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k
-  have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
+  obtain ⟨O, -, hFO, hOprop, hdne⟩ :=
+    (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).2.2.2.2.2.2
+  have hR : (0 : ℝ) < (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius :=
+    (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
+  have h1 : 99 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
+      (C.E q (.inr (.inr (.inr (.inl k))))).snd := (hOprop q (hFO hqF)).1
   have hvq : 0 < (C.E q (.inr (.inr (.inr (.inl k))))).snd := by
-    have := (hOprop q (hFO hqF)).1
-    nlinarith
+    linarith only [hR, h1]
   have hfq : C.slimParam_ZSP35 i (C.toChain.gaf07SlimCoord_GAFC i q) = C.slimMap_ZSP35 q :=
     (hloc q hY).2
   have hzero : zspBaseFun_ZSP35 P k (C.slimMap_ZSP35 q) = 0 := by
     rw [C.baseFun_slimMap_ZSP35 k q, hqF.2, mul_div_assoc, div_self hvq.ne', mul_one, sub_self]
-  have hbk : ContDiffAt ℝ ∞ (zspBaseFun_ZSP35 P k) (C.slimMap_ZSP35 q) := by
-    refine zero_base_function_smooth_ZSP35 _ _ ?_
-    change ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E q)
-      (.inr (.inr (.inr (.inl k))))).snd ≠ 0
-    rw [gafStageQ_starProjection_zeroTag_GAF8 P 2 k]
-    exact hvq.ne'
+  have hbk : ContDiffAt ℝ ∞ (zspBaseFun_ZSP35 P k) (C.slimMap_ZSP35 q) :=
+    zero_base_function_smooth_ZSP35 (κ := CGPTag P.toLocalChartFamily P.zero)
+      (.inr (.inr (.inr (.inl k)))) (C.slimMap_ZSP35 q) (by
+        simp only [Gaf02ChainE.slimMap_ZSP35, gafStageQ_starProjection_zeroTag_GAF8 P 2 k]
+        exact hvq.ne')
   have hψ : DifferentiableAt ℝ (C.slimParam_ZSP35 i) (C.toChain.gaf07SlimCoord_GAFC i q) :=
     ((C.slimParam_spec_ZSP35 i).1.contDiffAt (isOpen_ball.mem_nhds (hloc q hY).1)).differentiableAt
       (by simp)
@@ -305,9 +307,10 @@ theorem slim_face_chart_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hε
       (C.baseFun_slimMap_ZSP35 k y)).symm
   have hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.toChain.gaf07SlimCoord_GAFC i) q :=
     ((C.contMDiff_slimCoord_ZSP35 i) q).mdifferentiableAt (by simp)
-  refine ⟨i, hY, hloc, hh, deriv_ne_zero_of_eventuallyEq_comp_ZSP35 heq hg hh (hdne q hqF), ?_⟩
-  rw [hfq]
-  exact hzero
+  refine ⟨i, hY, hloc, hh, ?_, ?_⟩
+  · exact deriv_ne_zero_of_eventuallyEq_comp_ZSP35 heq hg hh (hdne q hqF)
+  · rw [hfq]
+    exact hzero
 
 /-- **Whole fibres over `Bs` do not cross the zero region** (B:6503–6507, slim stage): for
 `w ∈ Bs` the WHOLE fibre `f⁻¹(w)` (connected, C14-GAF-C) lies in `int Z` or in `M₁`. -/

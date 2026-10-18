@@ -98,6 +98,10 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC O.isOpen)
+  let _ : T2Space O := inferInstance
+  let _ : IsManifold IC ∞ O := inferInstance
+  let _ : IsManifold IC 1 O := IsManifold.of_le (n := ∞) (by decide)
+  let _ : BoundarylessManifold IC O := inferInstance
   let f : O → M := fun z => nk.map z.val
   have hf : IsLocalDiffeomorph IC I3 ∞ f := by
     intro z
@@ -117,7 +121,7 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
   have hG (z : O) (v w : TangentSpace IC z) :
       G.inner z v w = (rescaledMetric S t Q hQ r).inner (nk.map z.val)
         (mfderiv IC I3 nk.map z.val v) (mfderiv IC I3 nk.map z.val w) := by
-    change (localPullMetric (rescaledMetric S t Q hQ r) f hf).inner z v w = _
+    dsimp only [G]
     rw [localPullMetric_inner, hfd, hfd]
   let gRef : SmoothRiemannianMetric IC O := (nk.cylinder.metric r).restrictOpen O
   let y : O := ⟨z, hz⟩
@@ -129,8 +133,11 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
     exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   have hclose : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k G gRef gRef y ≤ eps := by
     intro k hk
-    rw [nk.comparison.metricDerivNorm_of_local_metric O subset_rfl r G hG k y]
-    exact nk.comparison.close k 0 (by simpa using hk.trans horder) r hr y.val y.property
+    calc
+      metricDerivNorm k G gRef gRef y = _ :=
+        nk.comparison.metricDerivNorm_of_local_metric O subset_rfl r G hG k y
+      _ ≤ eps :=
+        nk.comparison.close k 0 (by simpa using hk.trans horder) r hr y.val y.property
   have hcyl : nk.cylinder.metric r = cylinderReferenceMetric r :=
     nk.cylinder.metric_eq_cylinderReferenceMetric hr.2
   have hrefSharp (w : TangentSpace IC y) :
@@ -138,56 +145,48 @@ theorem strongNeck_scalar_sub_le_O48 (nk : StrongNeck S eps x t) {r : ℝ}
     have hh := ricciSharp_restrictOpen (nk.cylinder.metric r) O y w
     rw [mfderiv_subtype_val] at hh
     exact hh
-  have hbound (v : TangentSpace IC y) :
-      Real.sqrt (gRef.inner y (ricciSharp G y v - ricciSharp gRef y v)
-          (ricciSharp G y v - ricciSharp gRef y v)) ≤
-        (800 * eps) * Real.sqrt (gRef.inner y v v) := by
-    have h := ricciSharp_difference_bound_of_small_metric_derivatives G gRef y eps
-      (by linarith) hclose v
-    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
-    dsimp only at h
+  have hrefBound (v : TangentSpace IC y) :
+      Real.sqrt (gRef.inner y (ricciSharp gRef y v) (ricciSharp gRef y v)) ≤
+        (1 / 2) * Real.sqrt (gRef.inner y v v) := by
+    have hh := sqrt_inner_ricciSharp_cylinderReferenceMetric_le hr.2 (y : Cylinder) v
+    rw [← hcyl] at hh
+    change Real.sqrt ((nk.cylinder.metric r).inner (y : Cylinder) (ricciSharp gRef y v)
+        (ricciSharp gRef y v)) ≤ (1 / 2) * Real.sqrt ((nk.cylinder.metric r).inner
+          (y : Cylinder) v v)
+    rw [hrefSharp]
+    exact hh
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
+  have htrace : |metricScalarAt G y - metricScalarAt gRef y| ≤ 2400 * eps := by
+    have h := abs_scalar_curvature_sub_le_of_small_metric_derivatives
+      G gRef y eps (by linarith only [heps0, heps1]) hclose (1 / 2) hrefBound
     rw [hdim] at h
     push_cast at h
-    have hb : Real.sqrt (gRef.inner y (ricciSharp gRef y v) (ricciSharp gRef y v)) ≤
-        (1 / 2) * Real.sqrt (gRef.inner y v v) := by
-      have hh := sqrt_inner_ricciSharp_cylinderReferenceMetric_le hr.2 (y : Cylinder) v
-      rw [← hcyl] at hh
-      change Real.sqrt ((nk.cylinder.metric r).inner (y : Cylinder) (ricciSharp gRef y v)
-          (ricciSharp gRef y v)) ≤ (1 / 2) * Real.sqrt ((nk.cylinder.metric r).inner
-            (y : Cylinder) v v)
-      rw [hrefSharp]
-      exact hh
-    have hs0 : 0 ≤ Real.sqrt (gRef.inner y v v) := Real.sqrt_nonneg _
-    have hden : 0 < 1 - eps := by linarith
-    apply h.trans
-    rw [div_le_iff₀ hden]
-    have hb' := mul_le_mul_of_nonneg_left hb heps0.le
-    have h2 : eps * (eps * Real.sqrt (gRef.inner y v v)) ≤
-        (1 / 11) * (eps * Real.sqrt (gRef.inner y v v)) :=
-      mul_le_mul_of_nonneg_right heps1.le (mul_nonneg heps0.le hs0)
-    have h3 : 0 ≤ eps * Real.sqrt (gRef.inner y v v) := mul_nonneg heps0.le hs0
-    linarith
-  have htrace := abs_trace_le_of_sqrt_inner_bound_O48 gRef y
-    ((ricciSharp G y).toLinearMap - (ricciSharp gRef y).toLinearMap) (800 * eps)
-    (fun v => by simpa only [LinearMap.sub_apply, ContinuousLinearMap.coe_coe] using hbound v)
-  rw [map_sub, ← metricScalar_eq_trace_ricciSharp, ← metricScalar_eq_trace_ricciSharp] at htrace
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
-  rw [hdim] at htrace
+    have hden : 0 < 1 - eps := by linarith only [heps0, heps1]
+    have hle : (3 : ℝ) * ((240 * 3 * eps + eps * (1 / 2)) / (1 - eps)) ≤ 2400 * eps := by
+      rw [← mul_div_assoc, div_le_iff₀ hden]
+      have hsq : eps * eps ≤ eps * (1 / 11) :=
+        mul_le_mul_of_nonneg_left heps1.le heps0.le
+      have hsq2400 : 2400 * (eps * eps) ≤ 2400 * (eps * (1 / 11)) :=
+        mul_le_mul_of_nonneg_left hsq (by norm_num)
+      have hconst : 2400 * (eps * (1 / 11)) ≤ (477 / 2) * eps := by
+        rw [show 2400 * (eps * (1 / 11)) = (2400 / 11) * eps by ring]
+        nlinarith [heps0]
+      linarith only [hsq2400, hconst]
+    exact h.trans hle
   have hGscalar : metricScalarAt G y = Q⁻¹ * S.scalar (t + r / Q) (nk.map z) := by
-    change metricScalarAt (localPullMetric (rescaledMetric S t Q hQ r) f hf) y = _
+    dsimp only [G]
     rw [metricScalarAt_localPull]
     change metricScalarAt (scaleMetric Q hQ (S.base.metric (parabolicTime t Q r)))
       (nk.map z) = _
     rw [metricScalarAt_scaleMetric]
     rfl
   have hRscalar : metricScalarAt gRef y = (1 - r)⁻¹ := by
-    change metricScalarAt ((nk.cylinder.metric r).restrictOpen O) y = _
+    dsimp only [gRef]
     rw [metricScalarAt_restrictOpen, hcyl]
     exact cylinderReferenceMetric_scalar r hr.2 _
   rw [hGscalar, hRscalar] at htrace
   change |Q⁻¹ * S.scalar (t + r / Q) (nk.map z) - (1 - r)⁻¹| ≤ 2400 * eps
-  push_cast at htrace
-  linarith
+  exact htrace
 
 /-- Window scalar bound on the strong-neck region: `R ≤ (1 + 2400 ε) Q` on `[t - Q⁻¹, t]`. -/
 theorem strongNeck_scalar_le_O48 (nk : StrongNeck S eps x t) {z : Cylinder}

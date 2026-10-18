@@ -444,7 +444,7 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
   have hdelta0_half : delta0 < 1 / 2 := by
     dsimp only [delta0]
     apply (div_lt_iff₀ hden).2
-    nlinarith
+    nlinarith only [hB]
   have hK : 0 ≤ K := by dsimp only [K]; positivity
   refine ⟨delta0, K, hdelta0, hdelta0_half, hK, ?_⟩
   intro W hWsymm delta hdelta0' hdelta_cap hdelta hdeltaZ
@@ -543,13 +543,13 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
         ring
       _ ≤ 1 / 8 := by
         apply (div_le_iff₀ hden).2
-        nlinarith
+        nlinarith only [hB]
   have hdelta_sq : delta ^ 2 ≤ 1 := by
-    nlinarith [sq_nonneg (delta - 1)]
+    nlinarith only [hdelta0', hdelta_cap, hdelta0_half.le, sq_nonneg (delta - 1)]
   have hcross : A * delta * ‖W‖ * ‖D‖ ≤
       (1 / 8 : Real) * ‖D‖ ^ 2 +
         2 * A ^ 2 * delta ^ 2 * ‖W‖ ^ 2 := by
-    nlinarith [sq_nonneg (‖D‖ - 4 * (A * delta * ‖W‖))]
+    nlinarith only [sq_nonneg (‖D‖ - 4 * (A * delta * ‖W‖))]
   have hgrad : B * delta * ‖D‖ ^ 2 ≤
       (1 / 8 : Real) * ‖D‖ ^ 2 :=
     mul_le_mul_of_nonneg_right hBdelta (sq_nonneg ‖D‖)
@@ -580,7 +580,7 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
       add_le_add hcross hgrad
     _ ≤ (1 / 4 : Real) *
           ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 +
-        K * ‖W‖ ^ 2 := by linarith
+        K * ‖W‖ ^ 2 := by linarith only [hzeroTerm]
 
 theorem ricciDeTurckRhsSlope_pairing_upper_bound
     (g : SmoothRiemannianMetric I M) :

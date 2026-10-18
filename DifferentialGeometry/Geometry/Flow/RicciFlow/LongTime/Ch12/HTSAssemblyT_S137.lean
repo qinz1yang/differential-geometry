@@ -217,28 +217,16 @@ theorem hbar_tower_S137
     (hat := hlt) A
   let B := prefixTrace_S106 (F.tower.history (sliceIndexR_O3 F s)) (sliceStageR_O3 F s) Y' j
     (hf.trans i.castSucc_lt_succ.le)
-  have htube : ∀ (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon)
-        (hav : towerIdx_S137 s j.succ ≤ (sliceTowerHistory_CX2 s).activeStage v)
-        (hvt : (sliceTowerHistory_CX2 s).activeStage v ≤
-          towerIdx_S137 s (Fin.last (sliceHistoryR_O3 F s).eventCount)),
-        v.val ≤ s.time →
-        ∀ q ∈ riemannianBallOf
-          ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v)
-          ((towerTrace_S137 s B).point ((sliceTowerHistory_CX2 s).activeStage v) hav hvt) (20 * r),
-        Real.sqrt (normSq0S
-          ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v) q 4
-          (metricRm04At
-            ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v) q)) ≤ K / r ^ 2 := by
-    intro v hav hvt hvs q hq
-    have hv1 : (sliceTowerHistory_CX2 s).time i.succ ≤ v.val :=
-      ((sliceTowerHistory_CX2 s).time_strictMono.monotone hav).trans
-        ((sliceTowerHistory_CX2 s).activeStage_time_le v)
-    have hlv : restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) l ≤ v := by
-      change l.val ≤ v.val
-      exact hl.trans (ht.1.le.trans hv1)
-    exact seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s)
-      (hat := hlt) A hbd v hlv hvs q hq
-  exact hbarP j B htube ht U hUb hU hs x z hz hc
+  refine hbarP j B ?_ ht U hUb hU hs x z hz hc
+  intro v hav hvt hvs q hq
+  have hv1 : (sliceTowerHistory_CX2 s).time i.succ ≤ v.val :=
+    ((sliceTowerHistory_CX2 s).time_strictMono.monotone hav).trans
+      ((sliceTowerHistory_CX2 s).activeStage_time_le v)
+  have hlv : restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) l ≤ v := by
+    change l.val ≤ v.val
+    linarith only [hl, ht.1, hv1]
+  exact seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s)
+    (hat := hlt) A hbd v hlv hvs q hq
 
 variable {δ : ℝ → ℝ}
 

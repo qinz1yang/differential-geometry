@@ -58,23 +58,27 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   obtain ⟨Cw, hCw, hM4⟩ := exists_window_spatialCanonicalWitness_of_standard_close hε hε'
   refine ⟨Cw, hCw, ?_⟩
   intro Ctime Cgrad Dw θcap hDw hθcap
-  set Θ := max θcap (1 / 2) with hΘdef
+  let Θ := max θcap (1 / 2)
   have hΘ1 : Θ < 1 := max_lt hθcap (by norm_num)
   have hΘ0 : 0 < Θ := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
   obtain ⟨eta, heta, hlower⟩ :=
     exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ0.le hΘ1
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_window_ball_placement hΘ1
-  set L := 4 * Cw + 1 with hLdef
+  let L := 4 * Cw + 1
+  have hLdef : L = 4 * Cw + 1 := rfl
   have hL0 : 0 ≤ L := by positivity
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
   obtain ⟨D, N, e, hrD, he, hwin⟩ := hM4 Θ (Dw + 1 + Λ * (L + 1)) hΘ1
   have hD : 0 < D := by linarith only [hDw, hrD, hΛL]
+  letI : T2Space (standardCapWindow D) := instT2SpaceSubtype
+  letI : IsManifold I3 ∞ (standardCapWindow D) := inferInstance
+  letI : ChartedSpace ThreeSpace (standardCapWindow D) := (standardCapWindow D).instChartedSpace
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ Ctime hΘ0 hΘ1
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridge D e eta hD he heta N
   refine ⟨R, m, by linarith only [hR, hrD, hΛL], ?_⟩
   intro qcan hqcan
-  set ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) with hρdef
+  let ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))
   have hρmax : 0 < ρmax := lt_min (Real.sqrt_pos.mpr (by positivity))
     (Real.sqrt_pos.mpr (by positivity))
   have hρ₁ : ρmax ^ 2 ≤ Cb / (4 * qcan) := by
@@ -88,7 +92,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     hts hcur y hcap hRy hgrad
   obtain ⟨j, hl, A, b, x, hanchor, hxD, hage⟩ := hcap
   obtain ⟨hHI1, hHI2⟩ := hHI H.toHistory hId.some
-  set q := ((records j).static b).neck.scale with hqdef
+  let q := ((records j).static b).neck.scale
   have hq : 0 < q := ((records j).static b).neck.scale_pos
   obtain ⟨hbirth, haq⟩ := hrec.birth_scale_bounds hΛδ j b hqcan hCb ha₀ hρb hρ₁ hρ₂
   have hbirth1 : qcan ≤ Cb * q := by linarith only [hbirth, hqcan]
@@ -113,7 +117,8 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   obtain ⟨Q, hstandard⟩ := hsolution.2.2.2.2.2.2.2
   have hclose := hstandard.2
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
-  set T := q * (t - H.time j.succ) with hTdef
+  let T := q * (t - H.time j.succ)
+  have hTdef : T = q * (t - H.time j.succ) := rfl
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hkt.le))
   have hTθ : T ≤ θcap := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le
@@ -129,7 +134,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
   rw [← hyz] at hgrad hRy ⊢
-  set C2 := max Cw (Cgrad : ℝ) with hC2def
+  let C2 := max Cw (Cgrad : ℝ)
   have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
         (Ξ z).val.val w)| ≤
