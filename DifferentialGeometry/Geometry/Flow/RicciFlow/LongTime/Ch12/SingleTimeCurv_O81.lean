@@ -64,21 +64,34 @@ theorem metric_abs_le_single_O81 (hs : 0 < s)
     |(scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) -
         Hm.metric.inner p v v| ≤ δ * Hm.metric.inner p v v := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis Hm.metric p
   have herr := hck 0 (Nat.zero_le _) p hp
-  set E : Tensor0SSpace 2 (𝓡 3) p :=
-    ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
-          ((s⁻¹ : ℝ) • localPullInner (postMetric F.observation s) φ p -
-            Hm.metric.inner p)).uncurryLeft with hE
-  change Real.sqrt (normSq0S Hm.metric p 2 E) < _ at herr
-  have hbound := abs_apply_le_sqrt_normSq0S Hm.metric p 2 basis hON E (fun _ => v)
-  have heval : E (fun _ => v) =
+  have hscale : ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ 0 p =
+      tensor0SFiberNorm Hm.metric p 2
+        (rawPullbackError_C4 (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
+          Hm.metric φ p) := by
+    rw [show ckErr_S45 Hm (postMetric F.observation s) s⁻¹ φ 0 p =
+        ckErr_O19 Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
+      ckErr_eq_scale_O19 Hm (postMetric F.observation s) s⁻¹ (inv_pos.mpr hs) φ 0 p,
+      ckErr_one_eq_raw_O19 Hm
+        (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) φ 0 p]
+    rfl
+  rw [hscale] at herr
+  have hbound := abs_tensor02_apply_le_norm_mul Hm.metric
+    (rawPullbackError_C4 (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
+      Hm.metric φ p) v
+  have h0 : ∀ (L : TangentSpace (𝓡 3) p →L[ℝ] TangentSpace (𝓡 3) p →L[ℝ] ℝ),
+      (((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp L).uncurryLeft :
+        Tensor0SSpace 2 (𝓡 3) p) ![v, v] = L v v := fun L => by rfl
+  have heval : rawPullbackError_C4
+        (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) Hm.metric φ p
+        ![v, v] =
       (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) -
-        Hm.metric.inner p v v := rfl
-  have hprod : (∏ _a : Fin 2, Real.sqrt (Hm.metric.inner p v v)) = Hm.metric.inner p v v := by
-    rw [Fin.prod_univ_two, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)]
-  rw [heval, hprod] at hbound
+        Hm.metric.inner p v v := by
+    rw [rawPullbackError_C4]
+    exact (h0 _).trans (by
+      simp only [sub_apply, localPullInner_apply, scaleMetric_inner])
+  rw [heval] at hbound
   exact hbound.trans (mul_le_mul_of_nonneg_right herr.le (metric_inner_self_nonneg _ _ _))
 
 theorem metric_lower_single_O81 (hs : 0 < s)

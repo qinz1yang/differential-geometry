@@ -48,21 +48,21 @@ theorem halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero {A : ℝ}
       h.halfClosedCovDeriv gRef m q hq := by
   obtain ⟨U, hqU, _, k, hk⟩ :=
     exists_local_metric_extension_of_halfClosed_cylinder_section
+      (S := S2) (I := 𝓡 2) (A := A)
       h.inner h.contMDiffOn h.symm h.pos q hq
   let F : U → ℝ := fun y => conformalFactor (y : S2 × ℝ).2
   have hF : ContMDiff IC 𝓘(ℝ) ∞ F :=
-    factor_smooth.comp (contMDiff_subtype_val (I := IC) (U := U))
+    contDiff_conformalFactor.contMDiff.comp
+      (contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := U)))
   let kt := conformalMetricOfContDiff k F hF
-  have hkt : ∀ y : U, (y : S2 × ℝ) ∈ D A → ∀ v w : TangentSpace IC y,
-      kt.inner y v w = (roundingMetricOn h).inner (y : S2 × ℝ) v w := by
-    intro y hy v w
-    exact (conformalMetricOfContDiff_inner k F hF y v w).trans
-      ((congrArg (fun a : ℝ => Real.exp (2 * F y) * a) (hk y hy v w)).trans
-        (roundingMetricOn_inner h (y : S2 × ℝ) v w).symm)
-  rw [(roundingMetricOn h).halfClosedCovDeriv_eq_local gRef U kt hkt m q hq hqU,
-    h.halfClosedCovDeriv_eq_local gRef U k hk m q hq hqU]
-  exact metricCovDeriv_conformalFactor_eq_at_height_zero U k (gRef.restrictOpen U)
-    ⟨q, hqU⟩ hz m
+  exact ((roundingMetricOn h).halfClosedCovDeriv_eq_local gRef U kt
+      (fun y hy v w => (conformalMetricOfContDiff_inner k F hF y v w).trans
+        ((congrArg (fun a : ℝ => Real.exp (2 * F y) * a) (hk y hy v w)).trans
+          (roundingMetricOn_inner h (y : S2 × ℝ) v w).symm))
+      m q hq hqU).trans
+    ((metricCovDeriv_conformalFactor_eq_at_height_zero U k (gRef.restrictOpen U)
+        ⟨q, hqU⟩ hz m).trans
+      (h.halfClosedCovDeriv_eq_local gRef U k hk m q hq hqU).symm)
 
 theorem halfClosedDerivENormSup_eq_roundingCollar {A : ℝ}
     (h : SmoothRiemannianMetricOn (I := IC) (D A)) (p : ℕ) :

@@ -69,9 +69,33 @@ def FineCutNeckSupply (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Pro
 theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hfine : FineCutNeckSupply P₀ g₀) :
     UniformDebitSurgeryStepStrong P₀ g₀ := by
-  obtain ⟨eta, εcone, heta, hεcone, hsupply⟩ := hfine
-  obtain ⟨fixed, c, hc, εP, εF, hεP, hεPη, hεF, hεF11, hF⟩ :=
-    exists_horn_cutoff_record_of_fineCutNecks_of_le P₀ g₀ eta heta
+  cases hfine
+  rename_i eta h1
+  cases h1
+  rename_i εcone h2
+  cases h2
+  rename_i heta h3
+  cases h3
+  rename_i hεcone hsupply
+  have hhorn := exists_horn_cutoff_record_of_fineCutNecks_of_le P₀ g₀ eta heta
+  cases hhorn
+  rename_i fixed h1
+  cases h1
+  rename_i c h2
+  cases h2
+  rename_i hc h3
+  cases h3
+  rename_i εP h4
+  cases h4
+  rename_i εF h5
+  cases h5
+  rename_i hεP h6
+  cases h6
+  rename_i hεPη h7
+  cases h7
+  rename_i hεF h8
+  cases h8
+  rename_i hεF11 hF
   intro B εbar hB hεbar
   refine ⟨c, by linarith only [hc], ?_⟩
   intro Ctime
@@ -80,28 +104,89 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
   refine ⟨min εbar (min εF εcone), hε, hεεF.trans_lt hεF11, min_le_left _ _, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ _ _ hC1s hC2s hqcan _
     hδmax hρmax hεcap hDcap hκ ha₀
-  obtain ⟨Rrad, ζ₀, δ₀, ρ₀, m₀, hζ₀, hδ₀, hρ₀, hsupply⟩ :=
-    hsupply κ C1s C2s qcan a₀ Ctime Cgrad (min εbar (min εF εcone)) hκ hC1s hC2s hqcan ha₀ hε
-      ((min_le_right _ _).trans (min_le_right _ _))
-  obtain ⟨r, hr⟩ : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
+  have hsupply0 := hsupply κ C1s C2s qcan a₀ Ctime Cgrad (min εbar (min εF εcone)) hκ hC1s hC2s
+    hqcan ha₀ hε ((min_le_right _ _).trans (min_le_right _ _))
+  cases hsupply0
+  rename_i Rrad h1
+  cases h1
+  rename_i ζ₀ h2
+  cases h2
+  rename_i δ₀ h3
+  cases h3
+  rename_i ρ₀ h4
+  cases h4
+  rename_i m₀ h5
+  cases h5
+  rename_i hζ₀ h6
+  cases h6
+  rename_i hδ₀ h7
+  cases h7
+  rename_i hρ₀ hsupply
+  have hr0 : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
     ⟨_, lt_add_one _⟩
-  obtain ⟨Dtrace, hDtrace⟩ : ∃ Dtrace : ℝ, 64 * (r + (1 / 1000 : ℝ)⁻¹) < Dtrace :=
+  cases hr0
+  rename_i r hr
+  have hDtrace0 : ∃ Dtrace : ℝ, 64 * (r + (1 / 1000 : ℝ)⁻¹) < Dtrace :=
     ⟨_, lt_add_one _⟩
-  obtain ⟨εold, δold, hεold, hδold, hF⟩ := hF Dtrace (max (max Dcap (Dtrace + 1)) Rrad) r
-    (1 / 1000) Ctime ((le_max_right _ _).trans (le_max_left _ _)) (by norm_num) le_rfl hr hDtrace
+  cases hDtrace0
+  rename_i Dtrace hDtrace
+  have hF0 := hF Dtrace (max (max Dcap (Dtrace + 1)) Rrad) r (1 / 1000) Ctime
+    ((le_max_right _ _).trans (le_max_left _ _)) (by norm_num) le_rfl hr hDtrace
+  cases hF0
+  rename_i εold h1
+  cases h1
+  rename_i δold h2
+  cases h2
+  rename_i hεold h3
+  cases h3
+  rename_i hδold hF
   have hacc : 0 < min (min εold εcap) ζ₀ := lt_min (lt_min hεold hεcap) hζ₀
   have hδb : 0 < min (min δold δmax) δ₀ := lt_min (lt_min hδold hδmax) hδ₀
-  obtain ⟨δ, εcut, -, -, hδη, hεcut, -, hF⟩ :=
-    hF (max (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) m₀) (min (min εold εcap) ζ₀) hacc
-      (min (min δold δmax) δ₀) hδb
+  have hF1 := hF (max (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) m₀) (min (min εold εcap) ζ₀) hacc
+    (min (min δold δmax) δ₀) hδb
+  cases hF1
+  rename_i δ h1
+  cases h1
+  rename_i εcut h2
+  cases h2
+  rename_i _hδpos h3
+  cases h3
+  rename_i _hδlt1 h4
+  cases h4
+  rename_i hδη h5
+  cases h5
+  rename_i hεcut h6
+  cases h6
+  rename_i _hεcutle hF
   have hεc : 0 < min εcut (1 / 4) := lt_min hεcut (by norm_num)
-  obtain ⟨Kfine, hK, hsupply⟩ :=
-    hsupply (min εcut (1 / 4)) hεc ((min_le_right _ _).trans_lt (by norm_num))
-  obtain ⟨C, Λ, -, -, hF⟩ := hF C1s C2s hC2s
+  have hsupply1 := hsupply (min εcut (1 / 4)) hεc ((min_le_right _ _).trans_lt (by norm_num))
+  cases hsupply1
+  rename_i Kfine h1
+  cases h1
+  rename_i hK hsupply
+  have hF2 := hF C1s C2s hC2s
+  cases hF2
+  rename_i C h1
+  cases h1
+  rename_i Λ h2
+  cases h2
+  rename_i _hC1 h3
+  cases h3
+  rename_i _hΛ1 hF
   have hρb : 0 < min (min ρmax 1) ρ₀ := lt_min (lt_min hρmax one_pos) hρ₀
-  obtain ⟨Q, v, -, hv, -, hF⟩ := hF qcan (1 / 2 * min (min ρmax 1) ρ₀) 1 Kfine hqcan
-    (by positivity) one_pos (zero_le_one.trans hK)
-  obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : CutoffParameters,
+  have hF3 := hF qcan (1 / 2 * min (min ρmax 1) ρ₀) 1 Kfine hqcan (by positivity) one_pos
+    (zero_le_one.trans hK)
+  cases hF3
+  rename_i Q h1
+  cases h1
+  rename_i v h2
+  cases h2
+  rename_i _hQpos h3
+  cases h3
+  rename_i hv h4
+  cases h4
+  rename_i _hvQ hF
+  have hp0 : ∃ p₀ : CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = max (max Dcap (Dtrace + 1)) Rrad ∧
       p₀.modelOrder = max (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) m₀ ∧
       p₀.modelAccuracy = min (min εold εcap) ζ₀ ∧ p₀.recenterConstant = c ∧
@@ -122,6 +207,22 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
        modelAccuracy_pos := hacc
        recenterConstant := c
        recenterConstant_ge_four := hc }, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  cases hp0
+  rename_i p₀ h1
+  cases h1
+  rename_i hpf h2
+  cases h2
+  rename_i hpD h3
+  cases h3
+  rename_i hpm h4
+  cases h4
+  rename_i hpa h5
+  cases h5
+  rename_i hpc h6
+  cases h6
+  rename_i hpδ h7
+  cases h7
+  rename_i hpρ hpp
   refine ⟨p₀, min (min δold δmax) δ₀, min (min ρmax 1) ρ₀, v,
     hpa ▸ (min_le_left _ _).trans (min_le_right _ _),
     hpD ▸ (le_max_left _ _).trans (le_max_left _ _),
@@ -130,7 +231,9 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
     (min_le_left _ _).trans (min_le_left _ _), hpc.le, hv, ?_⟩
   intro H initial hend hhor hclass hderH hgradH _ hspatH hHI hncH s G hs hG hsing hderG hgradG _
     hspatG hncG
-  obtain ⟨L⟩ := G.nonempty_terminalLimitMetric
+  have hL0 := G.nonempty_terminalLimitMetric
+  cases hL0
+  rename_i L
   have hclassF : H.hasCanonicalCutoffRecords p₀ δold (min (min ρmax 1) ρ₀) :=
     hasCanonicalCutoffRecords_of_le ((min_le_left _ _).trans (min_le_left _ _)) le_rfl hclass
   have hspatF : G.SpatiallyCanonicalBefore εF C1s C2s qcan s :=
@@ -152,21 +255,96 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
           (fun y t ht hy => hderG y t ht hy) hgradG hspatG hncG P' hεPη Q hKQ))
   have hρle := hρdata.1
   obtain ⟨P, hPdata⟩ := hρdata.2.2.2.2.2
-  obtain ⟨Qout, E, hOld, K', initialK, i, parameters, n, δO, kO, NO, hδO, rot, hmark,
-      side, hord, hδ1, Nrec, eO, hStepData⟩ := hPdata.2.2.2.2.2
+  have hQ0 := hPdata.2.2.2.2.2
+  cases hQ0
+  rename_i Qout h1
+  cases h1
+  rename_i E h2
+  cases h2
+  rename_i hOld h3
+  cases h3
+  rename_i K' h4
+  cases h4
+  rename_i initialK h5
+  cases h5
+  rename_i i h6
+  cases h6
+  rename_i parameters h7
+  cases h7
+  rename_i n h8
+  cases h8
+  rename_i δO h9
+  cases h9
+  rename_i kO h10
+  cases h10
+  rename_i NO h11
+  cases h11
+  rename_i hδO h12
+  cases h12
+  rename_i rot h13
+  cases h13
+  rename_i hmark h14
+  cases h14
+  rename_i side h15
+  cases h15
+  rename_i hord h16
+  cases h16
+  rename_i hδ1 h17
+  cases h17
+  rename_i Nrec h18
+  cases h18
+  rename_i eO hStepData
   have hEG := hStepData.2.1
   have hEL := hStepData.2.2.1
   have hbfr := hStepData.2.2.2.1
   have hTail := hStepData.2.2.2.2.2.2.2.2.2.2
   have hi := hTail.1
   have happend := hTail.2.2.2.2.2.2.1
-  obtain ⟨hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', hRest⟩ :=
-    hTail.2.2.2.2.2.2.2
+  have hT0 := hTail.2.2.2.2.2.2.2
+  cases hT0
+  rename_i hpδ' h1
+  cases h1
+  rename_i _hprot h2
+  cases h2
+  rename_i hpρ' h3
+  cases h3
+  rename_i hpf' h4
+  cases h4
+  rename_i hpc' h5
+  cases h5
+  rename_i hpm' h6
+  cases h6
+  rename_i hpD' h7
+  cases h7
+  rename_i hpa' hRest
   have hrecord := hRest.2.2.2.2.2.2.1
   have hvol := hRest.2.2.2.2.2.2.2.1
   clear hρdata hPdata hStepData hTail hRest
-  obtain ⟨Record, -, -, -, -, hwin, hstdE, -, -⟩ := hrecord
-  obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
+  cases hrecord
+  rename_i Record h1
+  cases h1
+  rename_i _hdA h2
+  cases h2
+  rename_i _hdB h3
+  cases h3
+  rename_i _hdC h4
+  cases h4
+  rename_i _hdD h5
+  cases h5
+  rename_i hwin h6
+  cases h6
+  rename_i hstdE h7
+  cases h7
+  rename_i _hdG _hdH
+  cases happend
+  rename_i Eappend h1
+  cases h1
+  rename_i hOldAppend h2
+  cases h2
+  rename_i hInitial h3
+  cases h3
+  rename_i hHEq hK
+  clear _hprot _hdA _hdB _hdC _hdD _hdG _hdH _hδpos _hδlt1 _hεcutle _hC1 _hΛ1 _hQpos _hvQ
   clear hδO hmark hord hδ1 eO Nrec NO rot side δO kO n initialK hOld P
   have hEE := eq_of_heq hHEq
   subst hEE

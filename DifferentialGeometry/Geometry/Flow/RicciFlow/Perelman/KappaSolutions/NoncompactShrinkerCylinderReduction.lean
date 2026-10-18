@@ -151,9 +151,10 @@ private theorem localPullMetric_comp_diffeomorph
       Diffeomorph.pullbackMetricCross (localPullMetric g Phi hPhi) e := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner, localPullMetric_inner,
-    mfderiv_comp x (hPhi.contMDiff.mdifferentiableAt (by simp))
-      (e.contMDiff.mdifferentiableAt (by simp))]
+  simp only [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
+    mfderiv_comp (x := x) (f := (e : Cylinder → N₁)) (g := Phi)
+      (hPhi.contMDiff.mdifferentiableAt infty_ne_zero)
+      (e.contMDiff.mdifferentiableAt infty_ne_zero)]
   rfl
 
 private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :

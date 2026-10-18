@@ -322,6 +322,12 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (L.atTime 0).M := by
     change IsManifold I ∞ (L.atTime 0).M
     infer_instance
+  let : IsManifold I 1 (L.atTime 0).M :=
+    IsManifold.of_le (I := I) (M := (L.atTime 0).M) (n := ∞)
+      (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : IsManifold I 2 (L.atTime 0).M :=
+    IsManifold.of_le (I := I) (M := (L.atTime 0).M) (n := ∞)
+      (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -330,6 +336,12 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.M := by
     change IsManifold I ∞ L.M
     infer_instance
+  let : IsManifold I 1 L.M :=
+    IsManifold.of_le (I := I) (M := L.M) (n := ∞)
+      (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : IsManifold I 2 L.M :=
+    IsManifold.of_le (I := I) (M := L.M) (n := ∞)
+      (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let Phi' := Phi.compSubseq co.φ co.strictMono
   let scalarSeq : Nat → Real → Real := fun k s ↦
@@ -426,6 +438,10 @@ theorem FlowMetricConvergenceData.tendsto_lLength_map
       (X.term (subseq (co.φ k))).t2
     let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).smooth
+    let : IsManifold I 1 (X.term (subseq (co.φ k))).M :=
+      IsManifold.of_le (I := I) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+    let : IsManifold I 2 (X.term (subseq (co.φ k))).M :=
+      IsManifold.of_le (I := I) (n := ∞) (by decide : (2 : WithTop ℕ∞) ≤ ∞)
     let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).sigmaCompact
     have hphi : kgrow ≤ co.φ k := hk.trans (co.strictMono.id_le k)

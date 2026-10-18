@@ -291,8 +291,13 @@ theorem exists_scalar_bound_at_distance_local_O3
   have hcmem (n : ℕ) : max (q n) ((S n).flow.scalar (t n) (y n)) ∈
       Icc ((S n).flow.scalar (t n) (y n)) ((S n).flow.scalar (t n) (z n)) := by
     refine ⟨le_max_right _ _, max_le ?_ ?_⟩
-    · nlinarith only [hbad n, hqK n, hRpos n, hn0 n]
-    · nlinarith only [hbad n, hRpos n, hn0 n, hK]
+    · have hqR : q n ≤ ((n : ℝ) + K + 1) * (S n).flow.scalar (t n) (y n) :=
+        (hqK n).trans (mul_le_mul_of_nonneg_right (by linarith only [hn0 n, hK]) (hRpos n).le)
+      exact (hqR.trans_lt (hbad n)).le
+    · have hRle : (S n).flow.scalar (t n) (y n) ≤
+          ((n : ℝ) + K + 1) * (S n).flow.scalar (t n) (y n) :=
+        le_mul_of_one_le_left (hRpos n).le (by linarith only [hn0 n, hK])
+      exact (hRle.trans_lt (hbad n)).le
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
   choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar_O3
@@ -342,7 +347,7 @@ theorem exists_scalar_bound_at_distance_local_O3
         ρ n * Real.sqrt ((S n).flow.scalar (t n) (y n)) - 2 * A := by
       change (ρ n - 2 * (A / Real.sqrt ((S n).flow.scalar (t n) (y n)))) *
         Real.sqrt ((S n).flow.scalar (t n) (y n)) = _
-      field_simp
+      rw [sub_mul, mul_assoc, div_mul_cancel₀ _ hsy.ne']
     have h2A : 2 * A ≤ (n : ℝ) := (Nat.le_ceil (2 * A)).trans (by exact_mod_cast hn)
     have hρn := hρ n
     have hlow : (n : ℝ) + (K + 1 - 2 * A) ≤ σ n * Real.sqrt ((S n).flow.scalar (t n) (y n)) := by
@@ -350,8 +355,8 @@ theorem exists_scalar_bound_at_distance_local_O3
       linarith only [hρn]
     have hσ0 : 0 ≤ σ n := by
       by_contra hneg
-      push Not at hneg
-      have := mul_neg_of_neg_of_pos hneg hsy
+      have hneg' : σ n < 0 := not_le.mp hneg
+      have := mul_neg_of_neg_of_pos hneg' hsy
       linarith only [this, hlow, h2A, hK]
     exact hlow.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hyx n)) hσ0)
   have hloc : ∀ n (zz : ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen),
@@ -391,7 +396,8 @@ theorem exists_scalar_bound_at_distance_local_O3
         _ < (ENNReal.ofReal a' + ENNReal.ofReal a') + ENNReal.ofReal (σ n) :=
             ENNReal.add_lt_add (ENNReal.add_lt_add h1 h2) hzz
         _ = ENNReal.ofReal (ρ n) := by
-            rw [← ENNReal.ofReal_add ha'0 ha'0, ← ENNReal.ofReal_add (by positivity) hσpos.le]
+            rw [← ENNReal.ofReal_add ha'0 ha'0,
+              ← ENNReal.ofReal_add (add_nonneg ha'0 ha'0) hσpos.le]
             congr 1
             change a' + a' + (ρ n - 2 * a') = ρ n
             ring
@@ -418,10 +424,9 @@ theorem exists_scalar_bound_at_distance_local_O3
     exists_normalized_scalar_bound_local_O3
     H t S hS (fun n => by rw [← hend n]; exact (S n).lt) Ctime Cgrad q hq
     (fun n j y' t' ht hqy' => hderiv n j (Fin.castSucc_lt_last j) y' t' ht hqy')
-    (fun n y' t' ht hqy' => hfinal n y' t' ht hqy')
-    (fun n y' t' ht hqy' => hgrad n y' t' ht hqy') x hQ hqQ hQlim one_pos hwindow hphi
-    (fun n => hpinch n) (fun n => hpinchF n) σ hκ hσlim hloc
-    heps (fun n => hW n) (A * Real.sqrt K + 1) (by positivity)
+    hfinal hgrad x hQ hqQ hQlim one_pos hwindow hphi
+    hpinch hpinchF σ hκ hσlim hloc
+    heps hW (A * Real.sqrt K + 1) (by positivity)
   obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
   let z' : ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen :=
     ⟨z n, by
@@ -451,7 +456,10 @@ theorem exists_scalar_bound_at_distance_local_O3
       _ ≤ ENNReal.ofReal (A * Real.sqrt K) := by
           apply ENNReal.ofReal_le_ofReal
           rw [mul_div_assoc', div_le_iff₀ hsy]
-          nlinarith only [mul_le_mul_of_nonneg_left hratio hA.le]
+          calc Real.sqrt ((S n).flow.scalar (t n) (x n).val) * A
+              ≤ (Real.sqrt K * Real.sqrt ((S n).flow.scalar (t n) (y n))) * A :=
+                mul_le_mul_of_nonneg_right hratio hA.le
+            _ = A * Real.sqrt K * Real.sqrt ((S n).flow.scalar (t n) (y n)) := by ring
       _ < ENNReal.ofReal (A * Real.sqrt K + 1) :=
           (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (lt_add_one _)
   have hle := hn z' hdist
@@ -468,10 +476,18 @@ theorem exists_scalar_bound_at_distance_local_O3
         B * (K * (S n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hxKn hB0
     have h2 : B * K * (S n).flow.scalar (t n) (y n) ≤ n * (S n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    nlinarith only [hle, hbig, h1, h2, hRyn, hK]
+    have hZR : (S n).flow.scalar (t n) (z n) ≤ n * (S n).flow.scalar (t n) (y n) :=
+      hle.trans (h1.trans (by simpa only [mul_assoc] using h2))
+    have hlt : n * (S n).flow.scalar (t n) (y n) <
+        ((n : ℝ) + K + 1) * (S n).flow.scalar (t n) (y n) :=
+      mul_lt_mul_of_pos_right (by linarith only [hK]) hRyn
+    exact (not_lt_of_ge hZR) (hlt.trans hbig)
   · have h1 : B * (S n).flow.scalar (t n) (x n).val ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hB0.le (zero_le_one.trans (hQ n))
-    nlinarith only [hle, hbig, h1, hRyn, hn1, hK]
+    have hZ0 : (S n).flow.scalar (t n) (z n) ≤ 0 := hle.trans h1
+    have h0 : 0 ≤ ((n : ℝ) + K + 1) * (S n).flow.scalar (t n) (y n) :=
+      mul_nonneg (by linarith only [hn1, hK]) hRyn.le
+    exact (not_lt_of_ge hZ0) (h0.trans_lt hbig)
 
 
 end GC.LongTime.Ch12

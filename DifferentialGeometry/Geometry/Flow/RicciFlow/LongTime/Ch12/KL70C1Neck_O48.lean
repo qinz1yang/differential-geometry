@@ -286,12 +286,10 @@ theorem C1_neck_region_O48 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   refine ⟨U', hxU', S.localPullback ι hι, hS.localPullback ι hι, ?_, ?_⟩
-  · rw [SolutionOn.localPullback_metric, hterm]
-    apply SmoothRiemannianMetric.ext_inner
-    intro z v w
-    rw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-      SmoothRiemannianMetric.restrictOpen_inner, mfderiv_opens_incl]
-    rfl
+  · rw [SolutionOn.localPullback_metric, hterm,
+      ← localPullMetric_subtype_val (I := ThreeModel) s.metric U,
+      localPullMetric_comp]
+    exact localPullMetric_subtype_val (I := ThreeModel) s.metric U'
   · intro v hv q
     rw [SolutionOn.localPullback_metric]
     apply sectionalBoundedBelowAt_localPull_O48

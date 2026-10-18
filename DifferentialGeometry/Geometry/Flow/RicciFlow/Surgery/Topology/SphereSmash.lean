@@ -1702,19 +1702,25 @@ theorem sphereTwo_parameter_positive (x : EuclideanSpace ℝ (Fin 2))
     fderiv_two_one_zero x hx, fderiv_two_one_one x hx, fderiv_two_one_two x hx,
     orientedSphereTwoInterior_eq_param, sphereTwoInteriorParam, PiLp.toLp_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  have hdu : 0 < (2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2 := by
+  -- The two Jacobian factors `du`, `dv` are compound rational expressions; keeping them as
+  -- opaque atoms leaves `field_simp`/`ring` a polynomial identity in two variables instead
+  -- of one in six atoms.
+  generalize hdu_def : ((2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2) = du
+  generalize hdv_def : ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) = dv
+  have hdu : 0 < du := by
+    rw [← hdu_def]
     apply div_pos
     · nlinarith only [sq_nonneg ((x 0) - 1 / 2)]
     · exact pow_pos (mul_pos (hx 0).1 (by linarith only [(hx 0).2])) 2
-  have hdv : 0 < (2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2 := by
+  have hdv : 0 < dv := by
+    rw [← hdv_def]
     apply div_pos
     · nlinarith only [sq_nonneg ((x 1) - 1 / 2)]
     · exact pow_pos (mul_pos (hx 1).1 (by linarith only [(hx 1).2])) 2
   have hDpos : 0 < 1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 := by
     positivity
-  have hpos : 0 < (2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2 *
-      ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) *
-      (4 / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) ^ 2) :=
+  have hpos : 0 < du * dv * (4 / (1 + openCubeCoordinate (x 0) ^ 2 +
+      openCubeCoordinate (x 1) ^ 2) ^ 2) :=
     mul_pos (mul_pos hdu hdv) (div_pos (by norm_num) (pow_pos hDpos 2))
   convert hpos using 1
   field_simp

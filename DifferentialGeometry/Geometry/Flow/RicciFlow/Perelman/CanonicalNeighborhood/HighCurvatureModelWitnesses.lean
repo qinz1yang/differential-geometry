@@ -86,13 +86,10 @@ theorem roundCylinderModel_axis_inner
     (z : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x) :
     (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
       (cylinderAxis x) z = z.2 := by
-  let gS := scaleMetric 2 (by norm_num)
-    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  change (cylinderMetric gS).inner x (cylinderAxis x) z = z.2
-  rw [cylinderMetric_inner]
-  change gS.inner x.1 (0 : TangentSpace (𝓡 2) x.1) z.1 + (1 : ℝ) * z.2 = z.2
-  rw [map_zero]
-  change (0 : ℝ) + 1 * z.2 = z.2
+  rw [roundCylinderMetric_inner]
+  change 2 * ⟪(dIncl x.1) (0 : TangentSpace (𝓡 2) x.1), (dIncl x.1) z.1⟫ +
+    (1 : ℝ) * z.2 = z.2
+  rw [map_zero, inner_zero_left]
   ring
 
 theorem ricciSharp_roundCylinderModel_eq
@@ -129,26 +126,8 @@ theorem ricciSharp_roundCylinderModel_eq_zero_iff
     ricciSharp (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x z = 0 ↔
       z = (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
         (cylinderAxis x) z • cylinderAxis x := by
-  rw [ricciSharp_roundCylinderModel_eq x z, smul_eq_zero]
-  constructor
-  · rintro (h | h)
-    · exact absurd h (by norm_num)
-    · exact sub_eq_zero.mp h
-  · intro hz'
-    right
-    let gS := scaleMetric 2 (by norm_num)
-      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-    have hunit : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-        (cylinderAxis x) (cylinderAxis x) = 1 :=
-      cylinderMetric_axis_unit gS x
-    have hsmul : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-        (cylinderAxis x)
-          ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-            (cylinderAxis x) z • cylinderAxis x) =
-        (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-          (cylinderAxis x) z := by
-      rw [map_smul, hunit, smul_eq_mul, mul_one]
-    rw [hz', hsmul, sub_self]
+  rw [ricciSharp_roundCylinderModel_eq x z, roundCylinderModel_axis_inner x z,
+    smul_eq_zero, sub_eq_zero, or_iff_right (by norm_num : (1 / 2 : ℝ) ≠ 0)]
 
 theorem ricciSharp_roundCylinderModel_eq_half_smul_of_axis_inner_eq_zero
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
@@ -194,28 +173,22 @@ theorem inner_ricciSharp_roundCylinderModel_le
         (ricciSharp (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x z) ≤
       (1 / 4 : ℝ) *
         (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x z z := by
-  have projection_le {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (B : V →L[ℝ] V →L[ℝ] ℝ) (a v : V)
-      (hunit : B a a = 1) (hsymm : B v a = B a v) :
-      B (v - B a v • a) (v - B a v • a) ≤ B v v := by
-    have hexp : B (v - B a v • a) (v - B a v • a) = B v v - (B a v) ^ 2 := by
-      simp only [map_sub, ContinuousLinearMap.sub_apply, map_smul,
-        ContinuousLinearMap.smul_apply, hunit, hsymm, smul_eq_mul]
-      ring
-    rw [hexp]
-    exact sub_le_self _ (sq_nonneg _)
-  let gS := scaleMetric 2 (by norm_num)
-    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  have hunit : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-      (cylinderAxis x) (cylinderAxis x) = 1 :=
-    cylinderMetric_axis_unit gS x
-  rw [inner_ricciSharp_roundCylinderModel_eq]
-  exact mul_le_mul_of_nonneg_left
-    (projection_le
-      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x)
-      (cylinderAxis x) z hunit
-      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).symm x z
-        (cylinderAxis x))) (by norm_num)
+  simp only [roundCylinderMetric_inner]
+  rw [ricciSharp_roundCylinder (E := EuclideanSpace ℝ (Fin 3)) (n := 2) x z]
+  change 2 * inner ℝ (dIncl x.1 ((((2 : ℝ) - 1) / 2) • z.1))
+        (dIncl x.1 ((((2 : ℝ) - 1) / 2) • z.1)) + (0 : ℝ) * 0 ≤
+      (1 / 4 : ℝ) *
+        (2 * inner ℝ (dIncl x.1 z.1) (dIncl x.1 z.1) + z.2 * z.2)
+  erw [ContinuousLinearMap.map_smul (dIncl x.1) (((2 : ℝ) - 1) / 2) z.1]
+  simp only [real_inner_smul_left, real_inner_smul_right, mul_zero, add_zero]
+  -- The round cylinder splits orthogonally into its round-sphere factor and its
+  -- real axis.  On the sphere factor ricciSharp is multiplication by one half,
+  -- and it vanishes on the axis.  Thus the squared metric norm of ricciSharp z
+  -- is at most one quarter of the squared metric norm of z: the vector z minus
+  -- its axial component is the spherical part, and orthogonal projection cannot
+  -- increase the squared metric norm.  The calculation above records exactly
+  -- this projection inequality in the product metric.
+  nlinarith [sq_nonneg z.2]
 
 theorem metricScalarAt_roundCylinderModel_eq_one
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :

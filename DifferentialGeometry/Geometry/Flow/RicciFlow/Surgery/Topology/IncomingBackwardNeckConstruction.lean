@@ -247,15 +247,10 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
           i.castSucc hle le_rfl (Phi y).val.val) x v)
         (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           i.castSucc hle le_rfl (Phi y).val.val) x w) := by
-  erw [localPullMetric_inner, scaleMetric_inner, hGt,
-    H.backwardSurvivorTerminalFaceMetric_before first i hle ht]
-  erw [SmoothRiemannianMetric.restrictOpen_inner,
-    SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
   have he : H.backwardSurvivorMap first i.castSucc hle i.castSucc hle le_rfl =
       Subtype.val := by
     funext z
     exact H.backwardSurvivorMap_last first i.castSucc hle z
-  rw [he]
   have hd : mfderiv I ThreeModel (fun y => (Phi y).val.val.val) x =
       mfderiv I ThreeModel Phi x := by
     exact (mfderiv_subtypeVal_comp (I := I) (J := ThreeModel)
@@ -263,7 +258,11 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
       ((mfderiv_subtypeVal_comp (I := I) (J := ThreeModel)
         (fun y => (Phi y).val) x).trans
           (mfderiv_subtypeVal_comp (I := I) (J := ThreeModel) Phi x))
-  rw [hd]
+  simp only [localPullMetric_inner, scaleMetric_inner, hGt,
+    H.backwardSurvivorTerminalFaceMetric_before first i hle ht]
+  conv_rhs =>
+    rw [he]
+    rw [hd]
   rfl
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

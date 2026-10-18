@@ -327,10 +327,7 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
   intro δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
   obtain ⟨εL, κL, κKplus, _, _, _, _, make⟩ :=
     oldExtension K IK pK recordsK hKB hclassK hcontrolK
-  obtain ⟨L, IL, pB, pF, δbound, ρbound, v, native,
-    hLB, hIL, hcertificateL, hcontrolL, hncLlocal, hfixedF, hrcF, hacc, hrad, hord,
-    hδbound, hδ, hρbound, hρ, hrecF, hv, hfamily, hdebit,
-    hwin, hrecK, hDK, hmK, haccK, joinK⟩ :=
+  obtain ⟨L, IL, pB, pF, δbound, ρbound, v, native, restK⟩ :=
     make (min δNew δcut) (min ρNew (min r ρcut))
       (min pH.modelAccuracy (min pNew.modelAccuracy εcut))
       (max pH.modelRadius (max pNew.modelRadius Dcut))
@@ -338,6 +335,43 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
       (lt_min hδNew hδcut) (lt_min hρNew (lt_min hr hρcut))
       (lt_min pH.modelAccuracy_pos (lt_min pNew.modelAccuracy_pos hεcut))
       (lt_max_of_lt_left pH.modelRadius_pos)
+  have hLB := restK.1
+  have restK1 := restK.2
+  have hIL := restK1.1
+  have restK2 := restK1.2
+  have hcertificateL := restK2.1
+  have restK3 := restK2.2
+  have hcontrolL := restK3.1
+  have restK4 := restK3.2
+  have hncLlocal := restK4.1
+  have restK5 := restK4.2
+  have hfixedF := restK5.1
+  have restK6 := restK5.2
+  have hrcF := restK6.1
+  have restK7 := restK6.2
+  have hacc := restK7.1
+  have restK8 := restK7.2
+  have hrad := restK8.1
+  have restK9 := restK8.2
+  have hord := restK9.1
+  have restK10 := restK9.2
+  have hδbound := restK10.1
+  have restK11 := restK10.2
+  have hδ := restK11.1
+  have restK12 := restK11.2
+  have hρbound := restK12.1
+  have restK13 := restK12.2
+  have hρ := restK13.1
+  have restK14 := restK13.2
+  have hrecF := restK14.1
+  have restK15 := restK14.2
+  have hv := restK15.1
+  have restK16 := restK15.2
+  have hfamily := restK16.1
+  have restK17 := restK16.2
+  have hdebit := restK17.1
+  have restK18 := restK17.2
+  obtain ⟨hwin, hrecK, hDK, hmK, haccK, joinK⟩ := restK18
   have hDH : pH.modelRadius ≤ pF.modelRadius := (le_max_left _ _).trans hrad
   have hmH : pH.modelOrder ≤ pF.modelOrder := (le_max_left _ _).trans hord
   have haccH : pF.modelAccuracy ≤ pH.modelAccuracy := hacc.trans (min_le_left _ _)
@@ -378,9 +412,29 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
   have hLFuture : L.horizon ≤ Bfuture - a :=
     hLB.trans_le (sub_le_sub_right hBfuture.le a)
   have hncL := newNoncollapse L IL pReserve reserved hLFuture hclassNew
-  obtain ⟨Kplus, AK, IoldK, hnK, joinedK, hpK, IKplus, hIKplus, hKplusB,
-    hcontrolKplus, hncKplusLocal, hclassKplus, hncKplusClass, hstaticKplus,
-    hfinalKplus, hpastK, hwinKplus, hOldK, hTailK⟩ := joinK
+  obtain ⟨Kplus, AK, IoldK, hnK, joinedK, hpK, IKplus, restJ⟩ := joinK
+  have hIKplus := restJ.1
+  have restJ1 := restJ.2
+  have hKplusB := restJ1.1
+  have restJ2 := restJ1.2
+  have hcontrolKplus := restJ2.1
+  have restJ3 := restJ2.2
+  have hncKplusLocal := restJ3.1
+  have restJ4 := restJ3.2
+  have hclassKplus := restJ4.1
+  have restJ5 := restJ4.2
+  have hncKplusClass := restJ5.1
+  have restJ6 := restJ5.2
+  have hstaticKplus := restJ6.1
+  have restJ7 := restJ6.2
+  have hfinalKplus := restJ7.1
+  have restJ8 := restJ7.2
+  have hpastK := restJ8.1
+  have restJ9 := restJ8.2
+  have hwinKplus := restJ9.1
+  have restJ10 := restJ9.2
+  have hOldK := restJ10.1
+  have hTailK := restJ10.2
   have hncKplus := oldNoncollapse Kplus IKplus qK joinedK hKplusB.le hclassKplus
   have hKhor : Kplus.horizon = L.horizon + a := by rw [hKplusB, hLB]; ring
   have hsL : L.stage 0 = K.stage (Fin.last K.eventCount) := by
@@ -401,24 +455,39 @@ private theorem exists_ready_two_overlap_geometric_extension_with_native_certifi
     intro i z
     exact (native i).hasCanonicalWindow_restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
       pH.modelRadius_pos hDH hmH haccH hcapH z
-  obtain ⟨J, AJ, IoldH, hnH, joinedH, hpH, hJhor, hcontrolJ,
-    hfinalJ, hpastH, hwinJ, hOldH, hTailH⟩ :=
+  obtain ⟨J, AJ, IoldH, hnH, joinedH, restH⟩ :=
     finite_history_concatenation_with_cutoff_records_and_raw_prefix H L hcontrolH hcontrolL
       (hsL.trans hstage.symm) (hmL.trans hinit.symm) hreach
       recordsH coarseH hstaticH hwinH hwinCoarseH
+  have hpH := restH.1
+  have restH1 := restH.2
+  have hJhor := restH1.1
+  have restH2 := restH1.2
+  have hcontrolJ := restH2.1
+  have restH3 := restH2.2
+  have hfinalJ := restH3.1
+  have restH4 := restH3.2
+  have hpastH := restH4.1
+  have restH5 := restH4.2
+  have hwinJ := restH5.1
+  have restH6 := restH5.2
+  have hOldH := restH6.1
+  have hTailH := restH6.2
   obtain ⟨IJ, hIJ⟩ := marking_of_actual_prefix IH hpH
   have hncJ := joinNC H L J IL b H.eventCount AJ (fun i => (hcontrolL i).1)
     hpH H.time_le_horizon hJhor hfinalJ hncH hncL
   refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-    hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIL,
-    hLB, hKplusB, hJhor.trans hsum, hIKplus, hIJ, hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ,
-    hclassNew, hclassKplus, hncL, hncKplus, hncJ,
+    hDNew, hmNew, haccNew, ?_⟩
+  refine ⟨Kplus, IKplus, AK, IoldK, joinedK,
+    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
+  refine ⟨hIL,
+    hLB, hKplusB, hJhor.trans hsum, hIKplus, hIJ, hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ, ?_⟩
+  refine ⟨hclassNew, hclassKplus, hncL, hncKplus, hncJ,
     hfixedFine, hrcFine,
     hacc.trans ((min_le_right _ _).trans (min_le_right _ _)),
     (le_max_right _ _).trans ((le_max_right _ _).trans hrad),
-    (le_max_right _ _).trans ((le_max_right _ _).trans hord),
-    ?_, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH, ?_⟩
+    (le_max_right _ _).trans ((le_max_right _ _).trans hord), ?_⟩
+  refine ⟨?_, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH, ?_⟩
   · intro i
     exact ⟨(hfamily.2.2.2.2.2.2.1 i).trans (hδ.trans (min_le_right _ _)),
       (hfamily.2.2.2.2.2.2.2 i).trans (hρ.trans (min_le_right _ _))⟩
@@ -1017,11 +1086,64 @@ theorem exists_prepared_two_overlap_extension
     J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, properties⟩ := geometry
   refine ⟨Kplus, IKplus, AK, IoldK, joinedK,
     J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
-  obtain ⟨hIL, hLB, hKplusB, hJB,
-    hIKplus, hIJ, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
-    hncL, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
-    hfine, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH,
-    hsame⟩ := properties
+  have hIL := properties.1
+  have propertiesRest1 := properties.2
+  have hLB := propertiesRest1.1
+  have propertiesRest2 := propertiesRest1.2
+  have hKplusB := propertiesRest2.1
+  have propertiesRest3 := propertiesRest2.2
+  have hJB := propertiesRest3.1
+  have propertiesRest4 := propertiesRest3.2
+  have hIKplus := propertiesRest4.1
+  have propertiesRest5 := propertiesRest4.2
+  have hIJ := propertiesRest5.1
+  have propertiesRest6 := propertiesRest5.2
+  have hcontrolL := propertiesRest6.1
+  have propertiesRest7 := propertiesRest6.2
+  have hcontrolKplus := propertiesRest7.1
+  have propertiesRest8 := propertiesRest7.2
+  have hcontrolJ := propertiesRest8.1
+  have propertiesRest9 := propertiesRest8.2
+  have hclassNew := propertiesRest9.1
+  have propertiesRest10 := propertiesRest9.2
+  have hclassKplus := propertiesRest10.1
+  have propertiesRest11 := propertiesRest10.2
+  have hncL := propertiesRest11.1
+  have propertiesRest12 := propertiesRest11.2
+  have hncKplus := propertiesRest12.1
+  have propertiesRest13 := propertiesRest12.2
+  have hncJ := propertiesRest13.1
+  have propertiesRest14 := propertiesRest13.2
+  have hfixedFine := propertiesRest14.1
+  have propertiesRest15 := propertiesRest14.2
+  have hrcFine := propertiesRest15.1
+  have propertiesRest16 := propertiesRest15.2
+  have haccFine := propertiesRest16.1
+  have propertiesRest17 := propertiesRest16.2
+  have hradFine := propertiesRest17.1
+  have propertiesRest18 := propertiesRest17.2
+  have horderFine := propertiesRest18.1
+  have propertiesRest19 := propertiesRest18.2
+  have hfine := propertiesRest19.1
+  have propertiesRest20 := propertiesRest19.2
+  have hfinalKplus := propertiesRest20.1
+  have propertiesRest21 := propertiesRest20.2
+  have hfinalJ := propertiesRest21.1
+  have propertiesRest22 := propertiesRest21.2
+  have hpastK := propertiesRest22.1
+  have propertiesRest23 := propertiesRest22.2
+  have hpastH := propertiesRest23.1
+  have propertiesRest24 := propertiesRest23.2
+  have hwinJ := propertiesRest24.1
+  have propertiesRest25 := propertiesRest24.2
+  have hOldK := propertiesRest25.1
+  have propertiesRest26 := propertiesRest25.2
+  have hOldH := propertiesRest26.1
+  have propertiesRest27 := propertiesRest26.2
+  have hTailK := propertiesRest27.1
+  have propertiesRest28 := propertiesRest27.2
+  have hTailH := propertiesRest28.1
+  have hsame := propertiesRest28.2
   have hLFuture : L.horizon ≤ Bfuture - a :=
     hLB.trans_le (sub_le_sub_right hBfuture.le a)
   have hestL : NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad :=

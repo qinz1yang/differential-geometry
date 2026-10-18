@@ -90,49 +90,48 @@ theorem regularizedCost_lt_action_budget_of_weighted_bootstrap
       H.regularizedCost first last hle T B 0 v x q = (L : WithTop ℝ) ∧
       L ≤ (D - 1) * r ∧
       H.regularizedCost first last hle T B 0 v x q < ((D * r : ℝ) : WithTop ℝ) := by
-  have hinside : riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q <
-      ENNReal.ofReal (r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10)) := by
-    by_contra hn
-    have htop : H.physicalWeightedCost first last hle T B r A v x O q = ⊤ := by
-      simp only [physicalWeightedCost, ite_eq_right hn]
-    rw [htop] at hbootstrap
-    exact WithTop.not_top_le_coe _ hbootstrap
-  have hfinite : H.regularizedCost first last hle T B 0 v x q ≠ ⊤ := by
-    intro htop
-    simp only [physicalWeightedCost, ite_eq_left hinside, htop, WithTop.map_top] at hbootstrap
-    exact WithTop.not_top_le_coe _ hbootstrap
-  obtain ⟨L, hL⟩ := WithTop.ne_top_iff_exists.mp hfinite
-  have hcost : H.regularizedCost first last hle T B 0 v x q = (L : WithTop ℝ) := hL.symm
-  have harg : (riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
-      A * (1 - 2 * v ^ 2 / r ^ 2) < 1 / 10 := by
-    have hd := ENNReal.toReal_lt_of_lt_ofReal hinside
-    apply (sub_lt_iff_lt_add).mpr
-    apply (div_lt_iff₀ hr).mpr
-    nlinarith only [hd]
-  have hphi := DifferentialGeometry.Analysis.SingularBarrier.one_le harg
-  have hpositive : 0 < 2 * v * L + 2 * r * v := by
-    have hh := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hv) (hshifted L hcost)
-    nlinarith only [hh]
-  have hbound : DifferentialGeometry.Analysis.SingularBarrier.value
-      ((riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
-        A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) ≤ 2 * r * v * D := by
-    simpa only [physicalWeightedCost, ite_eq_left hinside, hcost, WithTop.map_coe,
-      WithTop.coe_le_coe] using hbootstrap
-  have hplain : 2 * v * L + 2 * r * v ≤ 2 * r * v * D := by
-    have hh := mul_le_mul_of_nonneg_right hphi hpositive.le
-    have hbase : 2 * v * L + 2 * r * v ≤
-        DifferentialGeometry.Analysis.SingularBarrier.value
-          ((riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
-            A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) := by
-      simpa only [one_mul] using hh
-    exact hbase.trans hbound
-  have hLbound : L ≤ (D - 1) * r := by
-    have hh : 2 * v * (L + r) ≤ 2 * v * (r * D) := by nlinarith only [hplain]
-    have hcancel := le_of_mul_le_mul_left hh (mul_pos (by norm_num : (0 : ℝ) < 2) hv)
-    nlinarith only [hcancel]
-  refine ⟨hinside, L, hcost, hLbound, ?_⟩
-  rw [hcost]
-  exact WithTop.coe_lt_coe.mpr (by nlinarith only [hLbound, hr])
+  -- Unfold the weighted cost once: the bootstrap bound then fixes the branch.
+  dsimp only [physicalWeightedCost] at hbootstrap
+  split_ifs at hbootstrap with hinside
+  · have hfinite : H.regularizedCost first last hle T B 0 v x q ≠ ⊤ := by
+      intro htop
+      rw [htop, WithTop.map_top] at hbootstrap
+      exact WithTop.not_top_le_coe _ hbootstrap
+    obtain ⟨L, hL⟩ := WithTop.ne_top_iff_exists.mp hfinite
+    have hcost : H.regularizedCost first last hle T B 0 v x q = (L : WithTop ℝ) := hL.symm
+    rw [hcost, WithTop.map_coe] at hbootstrap
+    have harg : (riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
+        A * (1 - 2 * v ^ 2 / r ^ 2) < 1 / 10 := by
+      have hd := ENNReal.toReal_lt_of_lt_ofReal hinside
+      have hflip : (1 / 10 + A * (1 - 2 * v ^ 2 / r ^ 2)) * r
+          = r * (A * (1 - 2 * v ^ 2 / r ^ 2) + 1 / 10) := by ring
+      rw [← hflip] at hd
+      apply sub_lt_iff_lt_add.mpr
+      rw [div_lt_iff₀ hr]
+      exact hd
+    have hphi := DifferentialGeometry.Analysis.SingularBarrier.one_le harg
+    have hpositive : 0 < 2 * v * L + 2 * r * v := by
+      have hh : 0 < 2 * v * (L + r) :=
+        mul_pos (by positivity : (0 : ℝ) < 2 * v) (hshifted L hcost)
+      have hh' : 2 * v * (L + r) = 2 * v * L + 2 * r * v := by ring
+      rw [hh'] at hh
+      exact hh
+    have hplain : 2 * v * L + 2 * r * v ≤ 2 * r * v * D := by
+      have hh := mul_le_mul_of_nonneg_right hphi hpositive.le
+      rw [one_mul] at hh
+      exact hh.trans (WithTop.coe_le_coe.mp hbootstrap)
+    have hLbound : L ≤ (D - 1) * r := by
+      have hh : 2 * v * (L + r) ≤ 2 * v * (r * D) := by
+        have h1 : 2 * v * (L + r) = 2 * v * L + 2 * r * v := by ring
+        have h2 : 2 * v * (r * D) = 2 * r * v * D := by ring
+        rw [h1, h2]
+        exact hplain
+      have hcancel := le_of_mul_le_mul_left hh (by positivity : (0 : ℝ) < 2 * v)
+      linarith only [hcancel]
+    refine ⟨hinside, L, hcost, hLbound, ?_⟩
+    rw [hcost]
+    exact WithTop.coe_lt_coe.mpr (by linarith only [hLbound, hr])
+  · exact (WithTop.not_top_le_coe _ hbootstrap).elim
 
 private theorem exists_nonpositive_clock_upper_support
     (T r C v L phi : ℝ) (m W : ℝ → ℝ)

@@ -104,18 +104,22 @@ theorem bufferedMap_metric_abs_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ 
         (mp t ht p) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v)
         (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v) - (Hm).metric.inner p v v| ≤
       acc t * (Hm).metric.inner p v v := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (Hm).metric p
+  rw [scaleMetric_inner, ← localPullInner_apply]
   have herr := hD.2.2.2.1 t ht 0 (Nat.zero_le _) p hp
-  set E : Tensor0SSpace 2 (𝓡 3) p :=
-    ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
-          ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (mp t ht) p -
-            (Hm).metric.inner p)).uncurryLeft with hE
-  change Real.sqrt (normSq0S (Hm).metric p 2 E) < _ at herr
-  have hbound := abs_apply_le_sqrt_normSq0S (Hm).metric p 2 basis hON E (fun _ => v)
+  generalize hE : (fun q : Hm.Carrier =>
+      (((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
+        ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (mp t ht) q -
+          (Hm).metric.inner q)).uncurryLeft : Tensor0SSpace 2 (𝓡 3) q)) = error at herr
+  let E : Tensor0SSpace 2 (𝓡 3) p := error p
+  have hbound := abs_apply_le_norm0S (Hm).metric p 2 E (fun _ => v)
   have heval : E (fun _ => v) =
-      (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t)).inner
-        (mp t ht p) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v)
-        (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v) - (Hm).metric.inner p v v := rfl
+      t⁻¹ * localPullInner (postMetric F.observation t) (mp t ht) p v v -
+        (Hm).metric.inner p v v := by
+    dsimp only [E]
+    rw [← hE]
+    refine (ContinuousLinearMap.uncurryLeft_apply _ _).trans ?_
+    simp [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+      continuousMultilinearCurryFin1_symm_apply, Fin.tail]
   have hprod : (∏ _a : Fin 2, Real.sqrt ((Hm).metric.inner p v v)) =
       (Hm).metric.inner p v v := by
     rw [Fin.prod_univ_two, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)]
@@ -262,70 +266,61 @@ theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st �
         DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) (Hm).Carrier
           (Hm).metric (riemannianClosedBallOf (Hm).metric y R) := by
   classical
-  let : MeasurableSpace (Hm).Carrier := borel _
-  have : BorelSpace (Hm).Carrier := ⟨rfl⟩
-  let : MeasurableSpace (postStage F.observation t).Carrier := borel _
-  have : BorelSpace (postStage F.observation t).Carrier := ⟨rfl⟩
-  let : MeasurableSpace (dom t) := borel _
-  have : BorelSpace (dom t) := ⟨rfl⟩
-  let : SigmaCompactSpace (dom t) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (dom t).isOpen)
+  let U : Set (Hm).Carrier :=
+    riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹)
+  have hU : IsOpen U := by
+    dsimp only [U]
+    exact isOpen_riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹)
+  have hsub : riemannianClosedBallOf (Hm).metric y R ⊆ U := by
+    dsimp only [U]
+    exact closedBall_subset_buffer_O27 hD t ht y hy hRn
+  have hAU : U ⊆ (dom t : Set _) := by
+    dsimp only [U]
+    exact hD.2.2.1 t ht
   obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo_O27 hD t ht
-  have hsub := closedBall_subset_buffer_O27 hD t ht y hy hRn
-  have hAU : riemannianClosedBallOf (Hm).metric y R ⊆ (dom t : Set _) :=
-    fun x hx => hD.2.2.1 t ht (hsub hx)
-  have hAclosed : IsClosed (riemannianClosedBallOf (Hm).metric y R) :=
-    isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (Hm).metric y) continuous_const
-  have hSclosed : IsClosed ((Subtype.val : dom t → _) ⁻¹'
-      riemannianClosedBallOf (Hm).metric y R) :=
-    hAclosed.preimage continuous_subtype_val
-  let f : dom t → (postStage F.observation t).Carrier := fun x => mp t ht x
-  set gb := scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t)
-    with hgb
-  let gp := DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph gb f hf hinj
-  have hmetric : ∀ (x : dom t) (v w : TangentSpace (𝓡 3) x), gp.inner x v w =
-      gb.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x w) :=
-    DifferentialGeometry.Geometry.Metric.pullbackMetricOfInjectiveLocalDiffeomorph_inner gb f hf hinj
-  have h1 := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    gp gb f hf hinj hmetric hSclosed.measurableSet
-  have himg : f '' (Subtype.val ⁻¹' riemannianClosedBallOf (Hm).metric y R) =
-      mp t ht '' riemannianClosedBallOf (Hm).metric y R := by
-    ext z
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨x.val, hx, rfl⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, hAU hx⟩, hx, rfl⟩
-  rw [← himg, ← h1]
-  have hS2 := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-    (Hm).metric (dom t) hAclosed.measurableSet hAU
-  have hcomp : ∀ x ∈ (Subtype.val ⁻¹' riemannianClosedBallOf (Hm).metric y R :
-      Set (dom t)), ∀ v : TangentSpace (𝓡 3) x,
-      gp.inner x v v ≤ (5 / 4 : ℝ) * ((Hm).metric.restrictOpen (dom t)).inner x v v := by
-    intro x hx v
-    have hmd : MDifferentiableAt (𝓡 3) (𝓡 3) (mp t ht) x.val :=
-      ((hD.1 t ht).mdifferentiableOn (by simp) x.val x.2).mdifferentiableAt
-        ((dom t).isOpen.mem_nhds x.2)
-    have hcomp : mfderiv (𝓡 3) (𝓡 3) f x =
-        (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x.val).comp
-          (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : dom t → _) x) :=
-      mfderiv_comp x hmd (hasMFDerivAt_subtype_val (I := 𝓡 3) (dom t) x).mdifferentiableAt
-    rw [hmetric, hcomp]
-    simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
-    have hup := bufferedMap_metric_upper_O27 hst hD t ht x.val (hsub hx) v
-    have hnn := metric_inner_self_nonneg (Hm).metric x.val v
-    have hδ' : (1 + acc t) ≤ 5 / 4 := by linarith only [hδ]
-    calc _ ≤ (1 + acc t) * (Hm).metric.inner x.val v v := hup
-      _ ≤ _ := mul_le_mul_of_nonneg_right hδ' hnn
-  have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on ((Hm).metric.restrictOpen (dom t)) gp
-    hSclosed.measurableSet (by norm_num : (0 : ℝ) < 5 / 4) hcomp
-  rw [hS2] at hle
-  refine hle.trans (mul_le_mul' ?_ le_rfl)
+  have hloc : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ (mp t ht) U := by
+    intro z
+    have hz : (z : (Hm).Carrier) ∈ dom t := hAU z.2
+    exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp
+      (f := (Subtype.val : dom t → (Hm).Carrier)) (g := mp t ht)
+      (x := ⟨z, hz⟩) (hf ⟨z, hz⟩)
+      ((DifferentialGeometry.isLocalDiffeomorph_subtype_val (dom t)) ⟨z, hz⟩)
+  have hinjU : InjOn (mp t ht) U := by
+    intro x hx y hy hxy
+    have hx' : x ∈ dom t := hAU hx
+    have hy' : y ∈ dom t := hAU hy
+    have heq : (⟨x, hx'⟩ : dom t) = ⟨y, hy'⟩ := by
+      exact hinj hxy
+    exact congrArg Subtype.val heq
+  obtain ⟨Φ, hΦsrc, _, hΦfun⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn
+      (f := mp t ht) (S := U) hU hloc hinjU
+  have hK : IsCompact (riemannianClosedBallOf (Hm).metric y R) :=
+    (Hm).complete.closedEBall_isCompact y R
+  have hpos : 0 < 1 - acc t := by linarith only [hδ]
+  have hs :=
+    DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.riemannianVolumeMeasure_image_sandwich
+      (k := (Hm).metric)
+      (g := scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
+      Φ hU (by rw [hΦsrc]) hK hsub
+      (inv_pos.mpr hpos) (by norm_num : (0 : ℝ) < 5 / 4)
+      (fun z hz v => by
+        rw [hΦfun]
+        rw [le_inv_mul_iff₀ hpos]
+        exact bufferedMap_metric_lower_O27 hst hD t ht z (by simpa only [U] using hz) v)
+      (fun z hz v => by
+        rw [hΦfun]
+        have hup := bufferedMap_metric_upper_O27 hst hD t ht z (by simpa only [U] using hz) v
+        have hnn := metric_inner_self_nonneg (Hm).metric z v
+        have hδ' : 1 + acc t ≤ 5 / 4 := by linarith only [hδ]
+        exact hup.trans (mul_le_mul_of_nonneg_right hδ' hnn))
+  rw [hΦfun] at hs
+  refine hs.2.trans (mul_le_mul' ?_ le_rfl)
   refine ENNReal.ofReal_le_ofReal ?_
   rw [Real.sqrt_le_iff]
   refine ⟨by norm_num, ?_⟩
-  have : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
-  rw [this]
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  rw [hdim]
   norm_num
 
 theorem bufferedMap_ballVolume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧

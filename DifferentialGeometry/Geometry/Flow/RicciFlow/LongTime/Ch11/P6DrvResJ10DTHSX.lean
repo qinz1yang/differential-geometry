@@ -509,13 +509,32 @@ theorem drvResE_DT_of_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  refine Exists.elim
+    (h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
-  obtain ⟨Cst, hsurv, hext⟩ :=
-    drvSlots_of_J10ResE_HSX K σ y R hJ hRdef hRpos hRr hev
-  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
+      hball hdistσ hev hlt) ?_
+  intro qK h1
+  refine Exists.elim h1 ?_
+  intro T₀K h2
+  refine Exists.elim h2 ?_
+  intro recK h3
+  refine And.elim ?_ h3
+  intro hsep h4
+  refine And.elim ?_ h4
+  intro hT₀K h5
+  refine And.elim ?_ h5
+  intro hcanK h6
+  refine And.elim ?_ h6
+  intro hacc h7
+  refine And.elim ?_ h7
+  intro hrad h8
+  refine And.elim ?_ h8
+  intro hord h9
+  refine And.elim ?_ h9
+  intro hJ hrest
+  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord,
+    Exists.elim (drvSlots_of_J10ResE_HSX K σ y R hJ hRdef hRpos hRr hev)
+      fun Cst hse => ⟨Cst, hse.1, hse.2, hrest⟩⟩
 
 /-- **hDrvJ 桥孪生 DT 线（`_HSX`）**：`hDrvJ_of_drvRes_DT` 陈述逐字，`hres : DrvResE_DT_HSX`。 -/
 theorem hDrvJ_of_drvRes_DT_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}

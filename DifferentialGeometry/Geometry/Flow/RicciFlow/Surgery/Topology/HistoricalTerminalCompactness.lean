@@ -269,33 +269,32 @@ private theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_
   refine ⟨a₀, ha₀, ?_⟩
   intro a ha haa₀ H s G L hinit hs first K gflow hslabs hlast p Q κ hQ hcpt hroom hbound htested x hx
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
-  have hphysical : ∀ v ∈ Ico (s - θ / Q) s, ∀ z : H.toHistory.backwardSurvivorIncomingFootprint
-      first (Fin.last H.eventCount) (Fin.le_last first) G K,
-      normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) ≤ C * Q ^ 2 := by
-    intro v hv z
-    have hu : Q * (v - s) ∈ Ico (-θ) 0 := by
-      constructor
-      · have hh := mul_le_mul_of_nonneg_left hv.1 hQpos.le
-        field_simp at hh
-        nlinarith
-      · exact mul_neg_of_pos_of_neg hQpos (sub_neg.mpr hv.2)
-    have hclock : s + (Q * (v - s)) / Q = v := by field_simp; ring
-    have hb := hbound (Q * (v - s)) hu z
-    rw [hclock] at hb
-    have hscale : normSq0S (scaleMetric Q hQpos (gflow v)) z 4
-        (metricRm04At (scaleMetric Q hQpos (gflow v)) z) =
-        Q⁻¹ ^ 2 * normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) := by
-      change CheegerGromovCompactness.curvDerivNormSq 0 (scaleMetric Q hQpos (gflow v)) z =
-        Q⁻¹ ^ 2 * CheegerGromovCompactness.curvDerivNormSq 0 (gflow v) z
-      rw [CheegerGromovCompactness.curvDerivNormSq_scaleMetric]
-    rw [hscale] at hb
-    have hh := mul_le_mul_of_nonneg_left hb (sq_nonneg Q)
-    have heq : Q ^ 2 * (Q⁻¹ ^ 2 * normSq0S (gflow v) z 4 (metricRm04At (gflow v) z)) =
-        normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) := by field_simp
-    rw [heq] at hh
-    simpa only [mul_comm C] using hh
-  exact hvol a ha haa₀ H G L hinit hs first K gflow hslabs hlast p hQ
-    hcpt hroom hphysical htested x hx
+  refine hvol a ha haa₀ H G L hinit hs first K gflow hslabs hlast p hQ hcpt hroom ?_ htested x hx
+  intro v hv z
+  have hu : Q * (v - s) ∈ Ico (-θ) 0 := by
+    constructor
+    · have h1 : s - v ≤ θ / Q := by linarith only [hv.1]
+      have h2 : (s - v) * Q ≤ θ := (le_div_iff₀ hQpos).mp h1
+      have h3 : (s - v) * Q = -(Q * (v - s)) := by ring
+      linarith only [h2, h3]
+    · exact mul_neg_of_pos_of_neg hQpos (sub_neg.mpr hv.2)
+  have hclock : s + (Q * (v - s)) / Q = v := by
+    rw [mul_div_cancel_left₀ (v - s) hQpos.ne']
+    ring
+  have hb := hbound (Q * (v - s)) hu z
+  change CheegerGromovCompactness.curvDerivNormSq 0
+      (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow (s + (Q * (v - s)) / Q))) z ≤ C at hb
+  rw [CheegerGromovCompactness.curvDerivNormSq_scaleMetric] at hb
+  rw [hclock] at hb
+  change CheegerGromovCompactness.curvDerivNormSq 0 (gflow v) z ≤ C * Q ^ 2
+  have hcancel : Q ^ 2 * Q⁻¹ ^ (0 + 2) = 1 := by
+    rw [show (0 : ℕ) + 2 = 2 by rfl, ← mul_pow, mul_inv_cancel₀ hQpos.ne', one_pow]
+  have hkey : Q ^ 2 * (Q⁻¹ ^ (0 + 2) * CheegerGromovCompactness.curvDerivNormSq 0 (gflow v) z) =
+      CheegerGromovCompactness.curvDerivNormSq 0 (gflow v) z := by
+    rw [← mul_assoc, hcancel, one_mul]
+  have hmul := mul_le_mul_of_nonneg_left hb (sq_nonneg Q)
+  rw [hkey] at hmul
+  exact hmul.trans (le_of_eq (by ring))
 
 
 theorem exists_pointed_convergence_of_tested_incomingFootprint_flows
