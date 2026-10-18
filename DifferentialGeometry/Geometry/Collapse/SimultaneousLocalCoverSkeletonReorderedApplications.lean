@@ -76,9 +76,35 @@ theorem eventually_covering_balls_exhaust_reordered (hdim : Module.finrank ℝ E
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand => ?_⟩
-  filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand] with i hi
-  obtain ⟨ρ, hρpos, -, -, -, -, -, -, -, -, -, J, hJfin, -, -, -, -, Js, Je, hJsfin, -, -, -, -,
-    hJefin, -, -, -, -, -, hcov, -⟩ := hi
-  exact ⟨ρ, hρpos, J, Js, Je, hJfin, hJsfin, hJefin, hcov⟩
+  exact (h T V hT hTΛ hTV X g hmetric α hα hstand).mono (fun i hi => by
+    obtain ⟨ρ, hρpos, hrest⟩ := hi
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨J, hJfin, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨Js, Je, hrest⟩ := hrest
+    obtain ⟨hJsfin, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨hJefin, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨-, hrest⟩ := hrest
+    obtain ⟨hcov, -⟩ := hrest
+    exact ⟨ρ, hρpos, J, Js, Je, hJfin, hJsfin, hJefin, hcov⟩)
 
 end DifferentialGeometry.Geometry.Collapse

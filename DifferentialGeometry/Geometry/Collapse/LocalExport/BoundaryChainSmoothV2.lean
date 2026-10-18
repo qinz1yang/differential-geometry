@@ -184,7 +184,21 @@ theorem g₂_apply_V2_BAUGD (p : W.Carrier) :
 /-- `E = Ψ₂ ∘ g₂` pointwise on the v2 slot. -/
 theorem E_apply_V2_BAUGD (p : W.Carrier) :
     C.E p = (actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.g₂ p) := by
-  unfold BoundaryGaf02Chain.E BoundaryGaf02Chain.Ψ
+  have hE_eq_comp_g₂_V2_BAUGD :
+      ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+        (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ),
+        C'.E = C'.Ψ 2 ∘ C'.g₂ := by
+    intro Φ' D' C'
+    rfl
+  have hΨ_eq_comp_V2_BAUGD :
+      ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+        (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ)
+        (f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+        C'.Ψ 2 ∘ f = Φ'.adjust 2 (C'.slot 2).map ∘ f := by
+    intro Φ' D' C' f
+    rfl
+  rw [hE_eq_comp_g₂_V2_BAUGD (actualSlotsV2_BAUGD S) DP.toBoundaryAugmentedData C,
+    hΨ_eq_comp_V2_BAUGD (actualSlotsV2_BAUGD S) DP.toBoundaryAugmentedData C (C.g₂)]
   rfl
 
 include C in

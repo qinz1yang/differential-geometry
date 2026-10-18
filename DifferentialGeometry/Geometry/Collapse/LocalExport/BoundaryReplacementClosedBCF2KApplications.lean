@@ -329,44 +329,61 @@ theorem BoundarySupplyCore.bcf02_isClosed_edgePiece_original_BCF2K {Δ : ℝ} (h
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   intro M₂ hM hM₂
-  have hΔ0 : 0 < Δ := by linarith
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by linarith only [hLΛ]
   obtain ⟨hTc, hc⟩ :=
-    S.continuous_edgeBlock_BCF2K hΛ hΔ0 (by linarith) (by linarith) hΔΛ hV hβ1 hb0 he
+    S.continuous_edgeBlock_BCF2K hΛ hΔ0 (le_trans hμ (by norm_num))
+      (le_trans hτ (by norm_num)) hΔΛ hV hβ1 hb0 he
   have hVc : IsClosed S.heightSet_BCF2K := isClosed_le hTc continuous_const
   have hblock := fun x j hj => S.edgeBlock_boundaryOriginalMap_BCF2K x j hj
+  have hERRu : ∀ j ∈ S.family.edgeB.centres, ∀ x,
+      |S.edgeBlockU_BCF2K j (S.boundaryOriginalMap x.val) -
+        S.rho j * (S.family.edgeB.coord_BAUGA j x * S.family.edgeB.cutoff_BAUGA j x)| <
+        (1 / 1000 : ℝ) * S.rho x := by
+    intro j hj x
+    rw [(hblock x j hj).1, sub_self, abs_zero]
+    exact mul_pos (by norm_num) (S.rho_pos x)
+  have hERRv : ∀ j ∈ S.family.edgeB.centres, ∀ x,
+      |S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val) -
+        S.rho j * S.family.edgeB.cutoff_BAUGA j x| < (1 / 1000 : ℝ) * S.rho x := by
+    intro j hj x
+    rw [(hblock x j hj).2, sub_self, abs_zero]
+    exact mul_pos (by norm_num) (S.rho_pos x)
+  have hFM : ∀ j ∈ S.family.edgeB.centres, ∀ x, dist x j < 100 * Δ * S.rho j →
+      |S.family.edgeB.coord_BAUGA j x| < 6 * Δ →
+      S.family.edgeB.smoothing x / S.rho x < 6 * Δ →
+      S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val) = S.rho j := by
+    intro j hj x hx hη ht
+    rw [(hblock x j hj).2,
+      S.family.edgeB.cutoff_eq_one_of_le_BCF2K hΔ0 hj (mem_ball.mpr hx)
+        (le_of_lt (lt_trans hη (by linarith only [hΔ0])))
+        (le_of_lt (lt_trans ht (by linarith only [hΔ0]))), mul_one]
+  have hAM0 : ∀ j ∈ S.family.edgeB.centres, ∀ x, S.family.edgeB.cutoff_BAUGA j x = 0 →
+      |S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val)| ≤ S.rho j / 32 := by
+    intro j hj x h0
+    rw [(hblock x j hj).2, h0, mul_zero, abs_zero]
+    exact div_nonneg (le_of_lt (S.rho_pos j)) (by norm_num)
+  have hEZ : ∀ x ∈ S.heightSet_BCF2K, ∀ i ∈ S.family.edgeB.centres,
+      S.edgeBlockV_BCF2K i (S.boundaryOriginalMap x.val) = S.rho i →
+      |S.edgeBlockU_BCF2K i (S.boundaryOriginalMap x.val)| ≤ 4 * Δ * S.rho i →
+      S.family.edgeB.smoothing x / S.rho x < 401 / 100 * Δ := by
+    intro x hxV i hi hvi _
+    exact S.heightEZ_original_BCF2K (le_trans (by norm_num) hΔ) x i hi hxV hvi
+  have hEntry : ∀ x ∈ M₂, x ∈ S.heightSet_BCF2K →
+      (∃ j ∈ S.family.edgeB.centres,
+        S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val) = S.rho j ∧
+        |S.edgeBlockU_BCF2K j (S.boundaryOriginalMap x.val)| < 3 * Δ * S.rho j) →
+      x ∈ S.edgePieceOriginal_BCF2K M₂ := by
+    intro x hx hxV ⟨j, hj, hvj, huj⟩
+    exact ⟨hx, hxV, j, hj, hvj,
+      lt_trans huj (mul_lt_mul_of_pos_right (by linarith only [hΔ0]) (S.rho_pos j))⟩
   have hres := hK W g S.completion.metric S.completion.inner_le S.rho S.rho_pos
     S.scale_spec.2.2.2.2 (c₃ := 1 / 1000) hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 (by norm_num)
     hσL hbη h3b hbH hLΛ hμΔ oM S.family (fun x => S.boundaryOriginalMap x.val) id
-    S.edgeBlockU_BCF2K S.edgeBlockV_BCF2K
-    (fun j hj x => by
-      change |S.edgeBlockU_BCF2K j (S.boundaryOriginalMap x.val) - _| < _
-      rw [(hblock x j hj).1, sub_self, abs_zero]
-      have := S.rho_pos x
-      positivity)
-    (fun j hj x => by
-      change |S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val) - _| < _
-      rw [(hblock x j hj).2, sub_self, abs_zero]
-      have := S.rho_pos x
-      positivity)
-    (fun j hj x hx hη ht => by
-      change S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val) = _
-      rw [(hblock x j hj).2, S.family.edgeB.cutoff_eq_one_of_le_BCF2K hΔ0 hj (mem_ball.mpr hx)
-        (by linarith) (by linarith), mul_one])
-    (fun j hj x h0 => by
-      change |S.edgeBlockV_BCF2K j (S.boundaryOriginalMap x.val)| ≤ _
-      rw [(hblock x j hj).2, h0, mul_zero, abs_zero]
-      have := S.rho_pos j
-      positivity)
+    S.edgeBlockU_BCF2K S.edgeBlockV_BCF2K hERRu hERRv hFM hAM0
     M₂ S.heightSet_BCF2K (S.edgePieceOriginal_BCF2K M₂) hM hVc
     (fun j hj => ((hc j hj).1).continuousOn) (fun j hj => ((hc j hj).2).continuousOn) hM₂
-    (fun x hxV i hi hvi _ => S.heightEZ_original_BCF2K (by linarith) x i hi hxV hvi)
-    (fun x hx => hx)
-    (fun x hx hxV ⟨j, hj, hvj, huj⟩ => ⟨hx, hxV, j, hj, hvj, by
-      have := S.rho_pos j
-      change |S.edgeBlockU_BCF2K j (S.boundaryOriginalMap x.val)| < 4 * Δ * S.rho j
-      change |S.edgeBlockU_BCF2K j (S.boundaryOriginalMap x.val)| < 3 * Δ * S.rho j at huj
-      nlinarith⟩)
+    hEZ (fun x hx => hx) hEntry
   exact ⟨hres.2.1, hres.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

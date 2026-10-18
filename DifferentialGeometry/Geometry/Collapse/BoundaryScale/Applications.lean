@@ -37,7 +37,7 @@ theorem curvatureRadius_cusp_lt_three (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   apply curvatureRadius_lt_three_of_negative_plane Hc.metric p v w hgram
   rw [cusp_constant_sectional_curvature_of_fields Hc.torusMetric Hc.torus_flat Hc.metric
     Hc.metric_formula p v w]
-  nlinarith
+  linarith only [hgram]
 
 section Carrier
 

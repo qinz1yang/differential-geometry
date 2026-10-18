@@ -122,10 +122,9 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   let jm (i : ℕ) := dihedralInteriorPartial.{u} ε (L i) hε (hL i) (s i) (hs i) (hsL i) (A i)
   let n := sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)
-  have hanchor (i : ℕ) : jm i n = dihedralCylinderMap (L i) (hL i) (s i) (A i) n := by
-    obtain ⟨_hjm, hfun, _hmetric, _hballs⟩ :=
-      dihedralInteriorPartial_data.{u} ε (L i) hε (hL i) (s i) (hs i) (hsL i) (A i)
-    exact congrFun hfun n
+  have hanchor (i : ℕ) : jm i n = dihedralCylinderMap (L i) (hL i) (s i) (A i) n :=
+    congrFun (Classical.choose_spec (dihedralInteriorPartial_data.{u} ε (L i) hε (hL i)
+      (s i) (hs i) (hsL i) (A i))).1 n
   refine ⟨jm, hanchor, ?_⟩
   intro r hr
   obtain ⟨i0, hi0⟩ := Filter.eventually_atTop.mp
@@ -135,9 +134,9 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
   have hsub : ∀ l, (U : Set sphereCylinderRechart) ⊆ (jm (l + i0)).source := by
     intro l x hx
     have hb := hi0 (l + i0) (by omega)
-    obtain ⟨_hjm, _hfun, _hmetric, hballs⟩ :=
-      dihedralInteriorPartial_data.{u} ε (L (l + i0)) hε (hL (l + i0)) (s (l + i0))
-        (hs (l + i0)) (hsL (l + i0)) (A (l + i0))
+    have hballs := (Classical.choose_spec
+      (dihedralInteriorPartial_data.{u} ε (L (l + i0)) hε (hL (l + i0)) (s (l + i0))
+        (hs (l + i0)) (hsL (l + i0)) (A (l + i0)))).2.2
     apply hballs r hr hb.1 hb.2
     change x ∈ Metric.ball n r at hx
     rwa [inducedMetricSpace_ball (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)) n] at hx
@@ -146,12 +145,9 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
   refine ⟨0, ?_⟩
   intro l _hl
   have heq := dihedralInteriorPartial_pullback_on.{u} ε (L (l + i0)) hε (hL (l + i0))
-    (s (l + i0)) (hs (l + i0)) (hsL (l + i0)) (A (l + i0)) U (hsub l)
-  change CheegerGromovCompactness.metricDerivNormSupOn K 1
-    (PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) U (hsub l)
-      (dihedralMetric ε (L (l + i0)) hε (hL (l + i0))))
-    ((dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen U)
-    ((dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen U) < δ
+    (s (l + i0)) (hs (l + i0)) (hsL (l + i0)) (A (l + i0))
+    ⟨Metric.ball n r, Metric.isOpen_ball⟩ (hsub l)
+  dsimp only [jm]
   rw [heq, CheegerGromovCompactness.metricDerivNormSupOn_self]
   exact hδ
 

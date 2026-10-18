@@ -50,9 +50,12 @@ theorem exists_finite_soul_diffeomorph_dim_three [NoncompactSpace M] [ConnectedS
       Module.finrank ℝ EB + Module.finrank ℝ F = 3 ∧
       Nonempty (TotalSpace F V ≃ₘ^((r - 2 : ℕ∞) : ℕ∞ω)⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), I⟯ M) := by
   have instNZ_LFR49 : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
-  obtain ⟨S, ε, ψ, EB, i1, i2, i3, B, i4, i5, i6, i7, F, i8, i9, i10, V, i11, i12, i13, i14, i15,
-      i16, i17, b, ι, hbody⟩ := exists_finite_soul_tube_bundle_data_dim_three
-        (E := E) (H := H) (I := I) (M := M) (r := r) hdim hr g hnorm hsec
+  obtain ⟨S, ε, ψ, EB, i1, i2, i3, soulData⟩ :=
+    exists_finite_soul_tube_bundle_data_dim_three
+      (E := E) (H := H) (I := I) (M := M) (r := r) hdim hr g hnorm hsec
+  obtain ⟨B, i4, i5, i6, i7, bundleData⟩ := soulData
+  obtain ⟨F, i8, i9, i10, vectorData⟩ := bundleData
+  obtain ⟨V, i11, i12, i13, i14, i15, i16, i17, b, ι, hbody⟩ := vectorData
   obtain ⟨_, _, _, _, _, _, hflow⟩ :=
     exists_finite_normalFlowMap_tube (E := E) (I := I) (M := M) (EB := EB) (B := B) (F := F)
       (V := V) (S := S) (ε := ε) (H := H) (r := r)
