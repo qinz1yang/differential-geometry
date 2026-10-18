@@ -239,10 +239,10 @@ theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace
       refine norm_prod_le_iff.mpr ⟨?_, ?_⟩
       · have := norm_nonneg (L z₀ v)
         change ‖π v‖ ≤ _
-        linarith
+        linarith only [this]
       · have := norm_nonneg (π v)
         change ‖L z₀ v‖ ≤ _
-        linarith
+        linarith only [this]
     obtain ⟨CΦ, UΦ, hUΦ, hΦlip⟩ := (hΦ₀.contDiffAt (hZ.mem_nhds hz₀)).exists_lipschitzOnWith
     obtain ⟨CL, UL, hUL, hLlip⟩ := (hL.contDiffAt (hZ.mem_nhds hz₀)).exists_lipschitzOnWith
     set ε : ℝ := 1 / (2 * ((A : ℝ) + 1)) with hε
@@ -250,7 +250,7 @@ theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace
     have hεpos : 0 < ε := by positivity
     have hAε : (A : ℝ) * ε ≤ 1 / 2 := by
       rw [hε, mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith
+      nlinarith only [hA0']
     have hLcont : ∀ᶠ z in 𝓝 z₀, L z ∈ Metric.ball (L z₀) ε :=
       (hL.continuousOn.continuousAt (hZ.mem_nhds hz₀)).eventually (Metric.ball_mem_nhds _ hεpos)
     have hev : ∀ᶠ z in 𝓝 z₀, z ∈ Z ∧ z ∈ UΦ ∧ z ∈ UL ∧ L z ∈ Metric.ball (L z₀) ε :=
@@ -275,7 +275,7 @@ theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace
         exact h3
       · rw [dist_eq_norm] at hd2
         have := norm_le_insert' x.2 w₀
-        linarith [norm_sub_norm_le x.2 w₀]
+        linarith only [this, norm_sub_norm_le x.2 w₀, hd2.le]
     set B : ℝ := (CL : ℝ) * (‖w₀‖ + 1) + CΦ with hB
     have hB0 : 0 ≤ B := by positivity
     have hkey : ∀ x ∈ t, ∀ y ∈ t,
@@ -305,13 +305,13 @@ theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace
         rw [hid]
         refine (norm_add₃_le).trans ?_
         rw [hB]
-        nlinarith
+        nlinarith only [hn1, hn2, hn3]
       have hv := hAv (x.2 - y.2)
       have h4 : (A : ℝ) * ‖L z₀ (x.2 - y.2)‖ ≤ (A : ℝ) * (ε * ‖x.2 - y.2‖ + B * ‖x.1 - y.1‖) :=
         mul_le_mul_of_nonneg_left hLn hA0'
       have h5 : (A : ℝ) * ε * ‖x.2 - y.2‖ ≤ 1 / 2 * ‖x.2 - y.2‖ :=
         mul_le_mul_of_nonneg_right hAε (norm_nonneg _)
-      nlinarith
+      nlinarith only [hv, h4, h5]
     have hdt : dimH t ≤ (m : ENNReal) := by
       set C : ℝ := 2 * A * (1 + B) + 1 with hC
       have hC0 : 0 ≤ C := by positivity
@@ -331,9 +331,31 @@ theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace
         have h2AB : (0 : ℝ) ≤ 2 * A * B := by positivity
         have hb' := mul_le_mul_of_nonneg_left hb h2A
         have ha' := mul_le_mul_of_nonneg_left ha h2AB
+        have h2A1B : (0 : ℝ) ≤ 2 * A * (1 + B) := by
+          have h2A' : (0 : ℝ) ≤ 2 * A := by positivity
+          have h1B : (0 : ℝ) ≤ 1 + B := by linarith only [hB0]
+          exact mul_nonneg h2A' h1B
+        have hC1 : 1 ≤ C := by
+          rw [hC]
+          linarith only [h2A1B]
+        have hC2 : 2 * A + 2 * A * B ≤ C := by
+          rw [hC]
+          have h2A1B' : 2 * A * (1 + B) = 2 * A + 2 * A * B := by ring
+          rw [h2A1B']
+          linarith only []
         refine max_le ?_ ?_
-        · nlinarith
-        · nlinarith
+        · calc ‖x.1.1 - y.1.1‖ ≤ max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ := ha
+            _ = 1 * max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ := by ring
+            _ ≤ C * max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ :=
+                mul_le_mul_of_nonneg_right hC1 hm0
+        · calc ‖x.1.2 - y.1.2‖ ≤ 2 * A * ‖π x.1.2 - π y.1.2‖ +
+              2 * A * B * ‖x.1.1 - y.1.1‖ := hk
+            _ ≤ 2 * A * max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ +
+                2 * A * B * max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ :=
+                add_le_add hb' ha'
+            _ = (2 * A + 2 * A * B) * max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ := by ring
+            _ ≤ C * max ‖x.1.1 - y.1.1‖ ‖π x.1.2 - π y.1.2‖ :=
+                mul_le_mul_of_nonneg_right hC2 hm0
       have h1 : dimH t = dimH (univ : Set t) := by
         have hi := (isometry_subtype_coe (s := t)).dimH_image univ
         rw [Subtype.coe_image_univ] at hi
