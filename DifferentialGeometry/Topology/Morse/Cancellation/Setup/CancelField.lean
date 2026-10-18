@@ -530,7 +530,7 @@ theorem flow_mem_qBall_of_nonpos {y : Fin n → ℝ} (hy : morseNorm n y < c.D.r
     change morseNorm n (c.d.χ.symm (c.D.flow s' x)) ^ 2 ≤ B
     rw [morseNorm_sq_eq_negPart_add_posPart c.d.hk]
     have h2 := morseNorm_sq_eq_negPart_add_posPart c.d.hk y
-    nlinarith
+    linarith
 
 theorem flow_mem_qBall_of_sq_lt {y : Fin n → ℝ} (hy : morseNorm n y < c.D.rm q c.hq) {t : ℝ}
     (ht : morseNorm n y ^ 2 + 2 * |t| < c.D.rm q c.hq ^ 2) :
@@ -1825,13 +1825,13 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         unfold qTransverseField; rw [(c.transverseField_eq_zero_iff hT.1).2 hζ, map_zero]; rfl
       have hβm := k.βm_eq_one_of_ζ_eq_zero hζ
       have hβq : βq c.d.hk c.hkq k.δ k.τ c.σ y = 1 :=
-        βq_axis c.d.hk c.hkq hδ hv (by linarith)
+        βq_axis c.d.hk c.hkq hδ hv (by linarith only [hσu, hδ])
       have hlo : c.lo₂ ≤ f (c.d.χ y) := by
         by_contra hlt
         push Not at hlt
         have h := c.eq_flow_z₀_of_ζ_eq_zero hT hζ
         have hs : c.transitTime ≤ f q - c.ε - f (c.d.χ y) := by
-          have := c.lo₂_lt_f_p_add_ε; unfold transitTime; linarith
+          have := c.lo₂_lt_f_p_add_ε; unfold transitTime; linarith only [this, hlt]
         have := c.flow_z₀_mem_pBall' hs
         rw [← h] at this
         exact c.disjoint_pBall'_qBall'.notMem_of_mem_left this ⟨y, hy, rfl⟩
@@ -1842,7 +1842,7 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       have hψm : c.ψm (c.d.χ y) =
           plateau c.lo₁ c.lo₂ c.hi₁ c.hi₂ (f q - uq c.d.hk c.hkq y ^ 2 / 2) := by
         unfold IndexZeroCancellingPair.ψm; rw [hfx']
-      have hψq : ψq c.d.hk c.hkq c.uA c.uB y = 1 - c.ψm (c.d.χ y) := by rw [hψm]; linarith
+      have hψq : ψq c.d.hk c.hkq c.uA c.uB y = 1 - c.ψm (c.d.χ y) := by rw [hψm]; linarith only [hψ]
       intro h0
       have hu := congrArg (uq c.d.hk c.hkq) h0
       rw [hZ, hβm, hYq, hβq] at hu
@@ -1853,11 +1853,11 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         rcases hσ with h | h
         · rw [h, one_mul]; rw [h, one_mul] at hσu; exact (abs_of_pos hσu).symm
         · rw [h, neg_one_mul]; rw [h, neg_one_mul] at hσu
-          exact (abs_of_neg (by linarith)).symm
+          exact (abs_of_neg (by linarith only [hσu])).symm
       have hpos : 0 < ModelField.theta c.d.r₀ y * morseNorm n y := by
-        have : 0 < morseNorm n y := by
+        have hmorse : 0 < morseNorm n y := by
           rw [← habs]; exact hσu
-        positivity
+        exact mul_pos hθ hmorse
       have hlt := axis_ineq_q hpos (hm y) (ψq_nonneg c.d.hk c.hkq (ua := c.uA) (ub := c.uB) y)
         (ψq_le_one c.d.hk c.hkq (ua := c.uA) (ub := c.uB) y)
       rw [hψq] at hlt
@@ -1867,16 +1867,15 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         linear_combination c.σ * hu -
           ModelField.theta c.d.r₀ y * (1 - 2 * c.ψm (c.d.χ y)) * habs +
           c.m' * (1 - c.ψm (c.d.χ y)) * hσ2
-      linarith
-    · set C := k.βm (c.d.χ y) * c.ψm (c.d.χ y) with hC
+      linarith only [this, hlt]
+    · clear hδ hσ hσ2 hfx hstayπ hσu hm
+      set C := k.βm (c.d.χ y) * c.ψm (c.d.χ y) with hC
       set Bc := k.βm' (c.d.χ y) * c.ψm' (c.d.χ y) with hBc
       have hBc0 : 0 ≤ Bc := mul_nonneg (k.βm'_nonneg _) (c.ψm'_nonneg _)
-      have hC0 : 0 ≤ C := mul_nonneg (k.βm_nonneg _) (c.ψm_nonneg _)
       have hC1 : C ≤ 1 :=
         (mul_le_mul (k.βm_le_one _) (c.ψm_le_one _) (c.ψm_nonneg _) zero_le_one).trans_eq
           (one_mul 1)
       have hpv := posPart_transverseField_chart_q (c := c) hyrm hT.1 hstay
-      have hcoef := posPart_transverseField_chart_q_coeff_neg (c := c) hyR hT.1
       set b := ‖negPart c.d.hk y‖ ^ 2 / (‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2)
         with hb
       intro h0
@@ -1895,7 +1894,10 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         have hu2 := (c.normSq_negPart_of_mem hyR hT.1).1
         have hsum := morseNorm_sq_eq_negPart_add_posPart c.d.hk y
         have hb' : b * morseNorm n y ^ 2 = ‖negPart c.d.hk y‖ ^ 2 := by
-          rw [hb, hsum]; field_simp
+          have hden : ‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2 ≠ 0 := by
+            have hpos := (c.normSq_negPart_of_mem hyR hT.1).2
+            exact ne_of_gt (add_pos_of_pos_of_nonneg hpos (sq_nonneg _))
+          rw [hb, hsum, div_mul_cancel₀ _ hden]
         have hθy := theta_mul_sq_le c.d.hr₀ y
         have hy2 : 0 < morseNorm n y ^ 2 := by
           have := (c.normSq_negPart_of_mem hyR hT.1).2
@@ -1904,14 +1906,17 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         rcases le_or_gt C (1 / 2) with hCle | hCgt
         · intro hK0
           have h1 : 0 ≤ (1 - 2 * C) * ModelField.theta c.d.r₀ y := by
-            apply mul_nonneg _ hθ.le; linarith
+            apply mul_nonneg _ hθ.le; linarith only [hCle]
           have hb0 : 0 ≤ b := by rw [hb]; positivity
           have hκ0 := c.κ_pos (c.d.χ y)
-          have h2 : 0 ≤ 2 * (c.lam * Bc) * (c.κ (c.d.χ y) * b) := by positivity
-          have h3 : (1 - 2 * C) * ModelField.theta c.d.r₀ y = 0 := by linarith
+          have h2 : 0 ≤ 2 * (c.lam * Bc) * (c.κ (c.d.χ y) * b) :=
+            mul_nonneg (mul_nonneg (by norm_num) (mul_nonneg hlam.le hBc0))
+              (mul_nonneg hκ0.le hb0)
+          have h3 : (1 - 2 * C) * ModelField.theta c.d.r₀ y = 0 := by
+            linarith only [hK0, h1, h2]
           have h4 : C = 1 / 2 := by
             rcases mul_eq_zero.1 h3 with h | h
-            · linarith
+            · linarith only [h]
             · exact absurd h hθ.ne'
           have hBc1 : Bc = 1 := k.βm'_mul_ψm'_eq_one (by rw [← hC, h4]; norm_num)
           rw [hBc1, h4] at hK0
@@ -1919,9 +1924,9 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
             rw [hb]
             exact div_pos (c.normSq_negPart_of_mem hyR hT.1).2 (by rw [← hsum]; exact hy2)
           have := mul_pos hlam (mul_pos hκ0 hbpos)
-          linarith
+          linarith only [hK0, this]
         · have hBc1 : Bc = 1 :=
-            k.βm'_mul_ψm'_eq_one (by rw [← hC]; intro h; rw [h] at hCgt; linarith)
+            k.βm'_mul_ψm'_eq_one (by rw [← hC]; intro h; rw [h] at hCgt; linarith only [hCgt])
           rw [hBc1]
           intro hK0
           have e1 : (2 * C - 1) * (ModelField.theta c.d.r₀ y * morseNorm n y ^ 2) =
@@ -1929,14 +1934,15 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
             linear_combination (morseNorm n y ^ 2) * hK0
           rw [hb'] at e1
           have h6 : (2 * C - 1) * (ModelField.theta c.d.r₀ y * morseNorm n y ^ 2) ≤ 1 * 1 :=
-            mul_le_mul (by linarith) hθy (by positivity) (by norm_num)
+            mul_le_mul (by linarith only [hC1]) hθy (mul_nonneg hθ.le (sq_nonneg _)) (by norm_num)
           have hκ0 := c.κ_pos (c.d.χ y)
           have h7 : 2 * c.lam * 1 * (2 * (c.ε₂ - c.η)) ≤
               2 * c.lam * c.κ (c.d.χ y) * ‖negPart c.d.hk y‖ ^ 2 :=
             mul_le_mul (mul_le_mul_of_nonneg_left hκ (by positivity)) hu2
-              (by linarith [c.ε₂_sub_η_pos]) (by positivity)
+              (by linarith only [c.ε₂_sub_η_pos])
+              (mul_nonneg (mul_nonneg (by norm_num) hlam.le) hκ0.le)
           have hlm := c.lam_mul
-          linarith
+          linarith only [h6, h7, e1, hlm]
       exact hv ((smul_eq_zero.1 hp').resolve_left hK)
   · rw [ite_eq_right hT, add_zero]
     by_cases hcase : posPart c.d.hk y ≠ 0 ∨ c.σ * uq c.d.hk c.hkq y ≤ 0 ∨
@@ -1958,7 +1964,7 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
     · push Not at hf
       have huB : c.uB ^ 2 ≤ uq c.d.hk c.hkq y ^ 2 := by
         have := c.uB_sq_lt_of_le hf
-        rw [hfx'] at this; linarith
+        rw [hfx'] at this; linarith only [this]
       have hψ0 : ψq c.d.hk c.hkq c.uA c.uB y = 0 :=
         ψq_eq_zero c.d.hk c.hkq c.uA_pos.le c.uA_lt_uB huB
       rw [hYq, hψ0, mul_zero, mul_zero, neg_zero, zero_smul, add_zero]
