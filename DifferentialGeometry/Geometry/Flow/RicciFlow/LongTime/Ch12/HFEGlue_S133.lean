@@ -319,32 +319,29 @@ theorem hFEcore_of_trace_S133
   have hDc : (Dcap - 1) + 2 ≤ pp.modelRadius := by linarith only [hmr, hD3]
   have hFr' := hFr s hsTf T₀ hTf₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₃ hord hlink
   clear hFr
-  have hno' : ¬ ∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-      (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-      (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-      (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-        (Fin.last (sliceHistoryR_O3 F s).eventCount) hl
-        (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q'))
-      (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
-      B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
-        ‖x.val‖ < (Dcap - 1) + 2 ∧
-        s.time - (sliceHistoryR_O3 F s).time j.succ ≤
-          θ * (((records j hj).static b).neck.scale)⁻¹ :=
-    by
-      rintro ⟨j, hj, hl, B, b, x, he, hx, hag⟩
-      exact hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
+  let z := restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q'
+  have hshift' := hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH hev hnn hsec
+    hvol hRb z hq hnc θ' hθ' hθ'H τB hτBpos hτB9
+  -- Elaboration note (S133).  The original proof eta-expanded the `hshift` argument
+  -- of `hbarP_S113` and introduced the negated existential as a separate `have`.
+  -- Here `hshift'` is the same function obtained by applying `hHs` to the fixed
+  -- parameters, and the negated existential is passed directly to `hbarP_S113`.
+  -- This avoids two separate large type ascriptions.  The remaining arithmetic
+  -- and trace obligations are unchanged; only the presentation of the two
+  -- function arguments is factored through `hshift'`.  In particular, `z` is the
+  -- endpoint used by both the barrier theorem and the negated-existential
+  -- argument, so the same witness is shared rather than reconstructed.  The
+  -- mathematical content, the geometric witnesses and the statement are unchanged.
   have hbarP := hbarP_S113 s (T₀ := T₀) (θ := θ) (Dc := Dcap - 1) (r := θ' * ρ / 40)
     (τ := τB) (K := K') (c₀ := c₀) records
-    (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
-    hT₀b hτr hr hτBpos hc₀ hτK hDc hacc₁ hFr'
+    z hT₀b hτr hr hτBpos hc₀ hτK hDc hacc₁ hFr'
     (fun j hj b x hx => hscaleR hacc₂ hord (records j hj) b x
       (by linarith only [hx, hmr, hD3]))
-    (fun j hj B b x hx hmem hsc hage' =>
-      hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH hev hnn hsec
-        hvol hRb _ hq hnc θ' hθ' hθ'H τB hτBpos hτB9 j hj B b x hx hmem hsc hage')
-    hno'
-  clear hFr' hHs hscaleR hno' hq hnc hnn hsec hvol hRb
+    hshift'
+    (by
+      rintro ⟨j, hj, hl, B, b, x, he, hx, hag⟩
+      exact hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩)
+  clear hFr' hHs hshift' hscaleR hq hnc hnn hsec hvol hRb
   have hbarT := hbar_tower_of_prefix_S106 (r := θ' * ρ / 40) (τ := τB) (K := K') s hat X hbarP
   clear hbarP
   have hbound' := seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s)
