@@ -284,11 +284,6 @@ private theorem actualPullback_barrier_data
       (fun q : sourceStrip H T i d => Real.exp (-q.val.2) - 1) p =
         Real.exp (-2 * p.val.2) := by
   let U := sourceStrip H T i d
-  haveI : T2Space Torus := inferInstance
-  haveI : T2Space (Torus × ℝ) := inferInstance
-  haveI : T2Space U := inferInstance
-  haveI : IsManifold signedCollarModel ∞ (Torus × ℝ) := inferInstance
-  haveI : IsManifold signedCollarModel ∞ U := inferInstance
   let G := signedModelMetric (T.cusp i).torusMetric
   let g := G.restrictOpen U
   let h := actualPullbackMetric H T i d
