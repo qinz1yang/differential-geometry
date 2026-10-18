@@ -84,7 +84,7 @@ theorem graphCurveShorteningN_zero_eq
     {R : ℝ} (hR : 0 ≤ R) (t : ℝ) :
     graphCurveShorteningN g reaction (R := R) t
       ⟨0, by simpa using hR⟩ = reaction t 0 0 := by
-  simp [graphCurveShorteningN]
+  simp only [graphCurveShorteningN, ContinuousLinearMap.map_zero, zero_add]
 
 theorem graphCurveShorteningN_zero_norm_le
     {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

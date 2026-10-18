@@ -50,27 +50,23 @@ theorem modelReconstruct_proj (r s : ℕ)
         (modelReconstruct (E := E) r s u y) =
       u P y := by
   classical
-  rw [modelReconstruct, map_sum, Finset.sum_eq_single P.1]
-  · rw [map_sum, Finset.sum_eq_single P.2]
-    · rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s P.1 P.1 P.2 P.2]
-      simp
-    · intro Jdx _ hJdx
-      rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s P.1 P.1 P.2 Jdx, ite_eq_left rfl, ite_eq_right hJdx,
-        mul_zero, mul_zero]
-    · simp
-  · intro Idx _ hIdx
-    rw [map_sum]
-    refine Finset.sum_eq_zero ?_
-    intro Jdx _
+  rw [modelReconstruct, ← Finset.sum_product', map_sum,
+    Finset.sum_eq_single_of_mem P
+      (Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩)]
+  · rw [map_smul, smul_eq_mul,
+      tensorChartComponentProjection_basisElement (E := E)
+        r s P.1 P.1 P.2 P.2, ite_eq_left rfl, ite_eq_left rfl,
+      mul_one, mul_one]
+  · intro p _ hp
     rw [map_smul, smul_eq_mul,
       tensorChartComponentProjection_basisElement (E := E)
-        r s P.1 Idx P.2 Jdx, ite_eq_right (Ne.symm hIdx),
-      zero_mul, mul_zero]
-  · simp
+        r s P.1 p.1 P.2 p.2]
+    by_cases h1 : p.1 = P.1
+    · have h2 : p.2 ≠ P.2 := by
+        intro h2
+        exact hp (Prod.ext h1 h2)
+      rw [ite_eq_left h1.symm, ite_eq_right h2, mul_zero, mul_zero]
+    · rw [ite_eq_right (Ne.symm h1), zero_mul, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem modelReconstruct_eq (r s : ℕ) (T : TensorRSModel r s ℝ E)
