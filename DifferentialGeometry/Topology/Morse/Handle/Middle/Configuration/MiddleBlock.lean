@@ -2192,10 +2192,10 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     intro y h1 h2 h3
     change morseNorm n y ^ 2 ≤ B₀
     have := ModelField.morseNorm_sq_le_of_scaledNegativePart_le (D.chart p hp).hk (η := η) hε
-      (by rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p)]; linarith)
-      (by rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p)]; linarith) h3
+      (by rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p)]; linarith only [h1])
+      (by rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p)]; linarith only [h2]) h3
     have e : (3 * ρ) ^ 2 / ε = 9 * ρ ^ 2 / ε := by ring
-    rw [hB₀]; linarith
+    rw [hB₀]; linarith only [this, e]
   clear hB hη hηrm hr₀η hrmq hrmqR hYK hKmodc hrm hrmR' hSsub hSsub'
     hSclosed htwR hKmod hS hO hB₀ hDtV
   have starD : ∀ y₁ ∈ Kmod, ∀ τ : ℝ, 0 ≤ τ →
@@ -2209,7 +2209,7 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hy₁R' : morseNorm n y₁ ≤ (D.chart p hp).R := hy₁R.trans (twistR_lt_R hsupp).le
     have hfx₀ : f ((D.chart p hp).χ y₁) = morseNormalForm (D.chart p hp).hk (f p) y₁ :=
       (D.chart p hp).hnorm y₁ hy₁R'
-    have hy₁S : y₁ ∈ S := hbound y₁ (by linarith) hy₁b hy₁J
+    have hy₁S : y₁ ∈ S := hbound y₁ (by linarith only [hnfτ, hτ]) hy₁b hy₁J
     have hγ0 : (D.chart p hp).χ.symm (D.flow 0 ((D.chart p hp).χ y₁)) = y₁ := by
       rw [flow_zero, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₁ hy₁R')]
     have hQc : IsClosed {s : ℝ | D.flow s ((D.chart p hp).χ y₁) ∈ (D.chart p hp).χ '' S} :=
@@ -2223,14 +2223,14 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         obtain ⟨δ, hδ, hδO⟩ := D.exists_Icc_flow_mem_open hOopen htO
         refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (t + δ) τ, ?_, fun s hs => ?_⟩
         · change t < min (t + δ) τ
-          exact lt_min (by linarith) ht.2
+          exact lt_min (by linarith only [hδ]) ht.2
         change D.flow s ((D.chart p hp).χ y₁) ∈ (D.chart p hp).χ '' S
         have hs0 : 0 ≤ s := ht.1.trans hs.1.le
         have hsτ : s ≤ τ := hs.2.trans (min_le_right _ _)
         have hODE : ∀ u ∈ Icc 0 s, D.flow u ((D.chart p hp).χ y₁) ∈ O := fun u hu => by
           rcases le_or_gt u t with h | h
           · exact hKO (hIcc ⟨hu.1, h⟩)
-          · exact hδO u ⟨by linarith, hu.2.trans (hs.2.trans (min_le_left _ _))⟩
+          · exact hδO u ⟨by linarith only [h, hδ], hu.2.trans (hs.2.trans (min_le_left _ _))⟩
         have hγ := hasDerivAt_symm_flow_Icc hp hODE
         have hprod := ModelField.normSq_negPart_mul_posPart_const (D.chart p hp).hk hγ s
           (right_mem_Icc.2 hs0)
@@ -2241,7 +2241,8 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
           (D.chart p hp).f_eq_nf_symm (hOle hsO)
         rw [hunit s ⟨hs0, hsτ⟩, hfx₀] at hnf
         refine (D.chart p hp).mem_image_of_symm_mem (hOball hsO)
-          (hbound _ (by linarith) (by linarith) ?_)
+          (hbound _ (by linarith only [hnf, hnfτ, hs0, hsτ])
+            (by linarith only [hnf, hy₁b, hs0]) ?_)
         rw [ModelField.norm_scaledNegativePart]
         rw [ModelField.norm_scaledNegativePart] at hy₁J
         have h3 : (‖negPart (D.chart p hp).hk y₁‖ *
@@ -2276,12 +2277,12 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     intro E hEs x hfx s hs
     refine f_flow_eq_sub_of_levels hf (D := E) (x := x) (T := T) ?_ ?_ ?_ s
       (by rw [uIcc_of_le hTnn]; exact hs)
-    · rw [hfx]; constructor <;> linarith
-    · rw [hfx]; constructor <;> linarith
+    · rw [hfx]; constructor <;> linarith only [hpa, hqb, hlevel, hε, hlev']
+    · rw [hfx]; constructor <;> linarith only [hpa, hqb, hlevel, hε, hlev', hT]
     · intro w hw r hr
       rw [hEs]
-      rw [hfx, uIcc_of_ge (by linarith)] at hw
-      exact hfree w ⟨by linarith [hw.1], hw.2⟩ r hr
+      rw [hfx, uIcc_of_ge (by linarith only [hTnn])] at hw
+      exact hfree w ⟨by linarith only [hw.1, hT], hw.2⟩ r hr
   have star : ∀ E : GradientLikeStrip I f a b crit,
       (∀ x ∈ ((D.chart p hp).χ '' Kmod)ᶜ, E.V x = D.V x) →
       ∀ x : M, f x = f q - ε → (∀ s ∈ Icc 0 T, f (E.flow s x) = f x - s) →
@@ -2306,7 +2307,8 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hf₁' : f (E.flow s₁ x) = f x - s₁ := hunitE s₁ ⟨hs₁0, hs₁T⟩
     rw [← hy₁x, hf₁] at hf₁'
     have hnf₁ : f p + η / 2 ≤ morseNormalForm (D.chart p hp).hk (f p) y₁ := hy₁.2.1
-    have hs₁T' : s₁ < T := by linarith
+    have hs₁T' : s₁ < T := by
+      linarith only [hf₁', hfx, hnf₁, hT, hlevel, hεη, hε]
     have hC : IsClosed {s : ℝ | D.flow (T - s) (E.flow s x) = E.flow T x} := by
       refine isClosed_eq ?_ continuous_const
       exact D.continuous_flow_joint.comp
@@ -2318,10 +2320,10 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         intro u hu
         rw [flow_flow]
         intro hmemK
-        have := hs₁le (s + u) ⟨⟨by linarith [hs.1, hu.1], by linarith [hu.2]⟩, hmemK⟩
-        linarith [hs.1, hu.1]
+        have := hs₁le (s + u) ⟨⟨by linarith only [hs.1, hu.1, hs₁0], by linarith only [hu.2]⟩, hmemK⟩
+        linarith only [this, hs.1, hu.1]
       have := flow_eq_of_agree (D₁ := E) (D₂ := D) hUo hEV hmem (T - s)
-        ⟨by linarith [hs.2], le_rfl⟩
+        ⟨by linarith only [hs.2], le_rfl⟩
       rw [this, flow_flow]
       congr 1
       ring
@@ -2336,13 +2338,15 @@ theorem sardAgree_twisted_of_ne (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have h := f_flow_eq_sub_of_levels hf (D := D) (x := (D.chart p hp).χ y₁) (T := T - s₁)
         ?_ ?_ ?_
       · intro s hs
-        exact h s (by rw [uIcc_of_le (by linarith)]; exact hs)
-      · rw [hf₁]; constructor <;> linarith
-      · rw [hf₁]; constructor <;> linarith
+        exact h s (by rw [uIcc_of_le (by linarith only [hs₁T'.le])]; exact hs)
+      · rw [hf₁]; constructor <;> linarith only [hf₁', hfx, hnf₁, hpa, hqb, hlevel, hε, hεη, hs₁0]
+      · rw [hf₁]; constructor <;> linarith only [hf₁', hfx, hT, hlevel, hpa, hqb, hε, hlev']
       · intro w hw
-        rw [hf₁, uIcc_of_ge (by linarith)] at hw
-        exact hfree w ⟨by linarith [hw.1], by linarith [hw.2]⟩
-    have hland := starD y₁ hy₁ (T - s₁) (by linarith) (by linarith) hunitD
+        rw [hf₁, uIcc_of_ge (by linarith only [hs₁T'.le])] at hw
+        exact hfree w ⟨by linarith only [hw.1, hf₁', hfx, hT, hlevel],
+          by linarith only [hw.2, hf₁', hfx, hs₁0]⟩
+    have hland := starD y₁ hy₁ (T - s₁) (by linarith only [hs₁T'.le])
+      (by linarith only [hf₁', hfx, hT, hlevel]) hunitD
     rw [hs₁C'] at hland
     have h1 : E.flow T x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
       hOball (hKO hland)
