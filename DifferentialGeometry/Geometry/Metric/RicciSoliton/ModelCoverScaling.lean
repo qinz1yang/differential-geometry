@@ -63,31 +63,22 @@ private theorem cylinderDilation_pullbackMetric {sigma : ℝ} (hsigma : 0 < sigm
       (euclideanMetric (E := ℝ)) := by
   let T := (LinearEquiv.smulOfNeZero ℝ ℝ (Real.sqrt sigma)
     (Real.sqrt_pos.mpr hsigma).ne').toContinuousLinearEquiv
-  have hT (x : ℝ) : T x = Real.sqrt sigma * x := rfl
-  have hderiv (x : ℝ) : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) T.toDiffeomorph x =
-      T.toContinuousLinearMap := by
-    rw [mfderiv_eq_fderiv]
-    change fderiv ℝ (T.toContinuousLinearMap : ℝ → ℝ) x = _
-    exact T.toContinuousLinearMap.fderiv
-  have hline : Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) T.toDiffeomorph =
+  have hline : Diffeomorph.pullbackMetricCross (euclideanMetric (E := ℝ)) T.toDiffeomorph =
       scaleMetric sigma hsigma (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetric_inner, hderiv, scaleMetric_inner,
-      euclideanMetric_inner, euclideanMetric_inner]
+    rw [Diffeomorph.pullbackMetricCross_inner, ContinuousLinearEquiv.coe_toDiffeomorph,
+      T.mfderiv_eq, scaleMetric_inner, euclideanMetric_inner, euclideanMetric_inner]
     change inner ℝ (Real.sqrt sigma • v) (Real.sqrt sigma • w) = sigma * inner ℝ v w
     rw [real_inner_smul_left, real_inner_smul_right]
     rw [← mul_assoc, ← sq, Real.sq_sqrt hsigma.le]
   rw [Diffeomorph.pullbackMetricCross_scaleMetric,
-    Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     roundThreeCylinderShrinkerMetric, cylinderDilation,
-    Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl]
-  change scaleMetric sigma⁻¹ (inv_pos.mpr hsigma)
-      (roundTwoSphereShrinkerMetric.prod (Diffeomorph.pullbackMetric euclideanMetric T.toDiffeomorph)) = _
-  rw [hline]
+    Diffeomorph.pullbackMetricCross_prodCongr,
+    Diffeomorph.pullbackMetricCross_refl, hline]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  simp only [scaleMetric_inner, SmoothRiemannianMetric.prod_inner_mfderiv]
+  simp only [scaleMetric_inner, SmoothRiemannianMetric.prod_inner]
   rw [mul_add, ← mul_assoc, inv_mul_cancel₀ hsigma.ne', one_mul]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

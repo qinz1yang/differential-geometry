@@ -84,16 +84,18 @@ private theorem projected_affine_geodesic_properties
   subst φ
   let J := Hyperboloid.hUpperDiffeomorph 3
   let d : ℝ → H₃ := fun t => c (a * t + b)
-  let Hmetric := Diffeomorph.pullbackMetricCross Hyperboloid.riemannianMetric J
+  let Hmetric : SmoothRiemannianMetric I₃ H₃ :=
+    Diffeomorph.pullbackMetricCross Hyperboloid.riemannianMetric J
   have hd : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ d :=
     hc.comp ((contDiff_const.mul contDiff_id).add contDiff_const).contMDiff
-  have hcgeoH : IsGeodesic Hmetric c := by
-    intro t
-    exact Riemannian.Geodesic.geoEq_of_mapCrossAt Hyperboloid.riemannianMetric J c t
-      hc.contMDiffAt (hcgeo t)
-  have hdgeo : IsGeodesic Hmetric d := by
-    intro t
-    exact Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
+  have hcgeoH : IsGeodesic Hmetric c := fun t =>
+    Riemannian.Geodesic.geoEq_of_map_localIso Hmetric Hyperboloid.riemannianMetric
+      J.isLocalDiffeomorph
+      (fun p v w =>
+        Diffeomorph.pullbackMetricCross_inner Hyperboloid.riemannianMetric J p v w)
+      c t hc.contMDiffAt (hcgeo t)
+  have hdgeo : IsGeodesic Hmetric d := fun t =>
+    Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
       (c := a) (d := b) (t := t) (hcgeoH (a * t + b))
   have hdgeo4 := isGeodesic_scale Hmetric 4 (by norm_num) d hd hdgeo
   have hmetric (p : H₃) (v w : TangentSpace I₃ p) :

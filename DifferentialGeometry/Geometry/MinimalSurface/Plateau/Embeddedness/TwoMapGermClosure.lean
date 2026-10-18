@@ -88,6 +88,9 @@ private theorem bounded_measurable_unit_gauge_with_weak_equation
     exact (congrArg (fun T : V →L[ℂ] V => IsUnit T)
       (hintegral ⟨z, hz⟩)).mp (hunit ⟨z, hz⟩)
   · intro φ hφ hc hs
+    have hPsm : StronglyMeasurable (fun w : closedBall a R => P w) :=
+      Continuous.stronglyMeasurable
+        (h := secondCountableTopologyEither_of_left _ _) P.continuous
     have hprod : ∀ᵐ w : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
         ‖A w * P w‖ ≤ B * ‖P‖ := by
       filter_upwards [hbound] with w hw
@@ -95,18 +98,19 @@ private theorem bounded_measurable_unit_gauge_with_weak_equation
         (mul_le_mul hw (P.norm_coe_le_norm w) (norm_nonneg _) hB)
     obtain ⟨hCi, hC⟩ := integrable_and_weak_equation_diskCauchyIntegral
       (fun w => A w * P w)
-      (hA.mul P.continuous.stronglyMeasurable.aestronglyMeasurable) hprod hφ hc hs
+      (hA.mul hPsm.aestronglyMeasurable) hprod hφ hc hs
     obtain ⟨hDi, hDzero⟩ := integrable_and_integral_realTestDbar_eq_zero hφ hc
     let D (z : ℂ) : ℂ :=
       ((fderiv ℝ φ z (1 : ℂ) : ℂ) + Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2
-    have hconst : Integrable (fun z : ℂ => D z • (1 : V →L[ℂ] V)) := hDi.smul_const 1
+    have hconst := hDi.smul_const (1 : V →L[ℂ] V)
     constructor
     · apply (hconst.add hCi).congr
       exact Eventually.of_forall fun z =>
         (smul_add (D z) 1 (diskCauchyIntegral (fun w => A w * P w) z)).symm
     · change (∫ z : ℂ, D z • (1 + diskCauchyIntegral (fun w => A w * P w) z)) = _
       simp_rw [smul_add]
-      rw [integral_add hconst hCi, integral_smul_const, hDzero, zero_smul, zero_add]
+      rw [integral_add hconst hCi, integral_smul_const (f := D) (c := (1 : V →L[ℂ] V)),
+        hDzero, zero_smul, zero_add]
       exact hC
 
 

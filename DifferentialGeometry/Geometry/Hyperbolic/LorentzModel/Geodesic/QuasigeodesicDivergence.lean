@@ -374,63 +374,38 @@ theorem eq_geodFromTo_of_onSegment {x y w : HUpper n} (hd : x ≠ y)
     rw [geodFromTo_dist hd] at h2
     exact h2
   have hge1 : |t₀| ≤ dist x w := by
-    have h1 : Real.cosh |t₀| ≤ Real.cosh (dist x w) := by
-      rw [Real.cosh_abs, hend1]
-      calc Real.cosh t₀ = 1 * Real.cosh t₀ := by ring
-        _ ≤ R * Real.cosh t₀ :=
-          mul_le_mul_of_nonneg_right hR1 (Real.cosh_pos _).le
-    have h3 := Real.cosh_le_cosh.mp h1
-    rwa [abs_abs, abs_of_nonneg dist_nonneg] at h3
+    have h1 : Real.cosh t₀ ≤ Real.cosh (dist x w) := by
+      rw [hend1]
+      exact le_mul_of_one_le_left (Real.cosh_pos t₀).le hR1
+    have h2 := Real.cosh_le_cosh.mp h1
+    rwa [abs_of_nonneg dist_nonneg] at h2
   have hge2 : |dist x y - t₀| ≤ dist w y := by
-    have h1 : Real.cosh |dist x y - t₀| ≤ Real.cosh (dist w y) := by
-      rw [Real.cosh_abs, hend2]
-      calc Real.cosh (dist x y - t₀) = 1 * Real.cosh (dist x y - t₀) := by ring
-        _ ≤ R * Real.cosh (dist x y - t₀) :=
-          mul_le_mul_of_nonneg_right hR1 (Real.cosh_pos _).le
-    have h3 := Real.cosh_le_cosh.mp h1
-    rwa [abs_abs, abs_of_nonneg dist_nonneg] at h3
-  have hsum : dist x y ≤ |t₀| + |dist x y - t₀| := by
-    have h1 : |t₀ + (dist x y - t₀)| ≤ |t₀| + |dist x y - t₀| := abs_add_le _ _
-    rw [add_sub_cancel] at h1
-    rwa [abs_of_nonneg dist_nonneg] at h1
-  have ht₀0 : 0 ≤ t₀ := by
-    by_contra hc
-    push Not at hc
-    have h1 : |t₀| = -t₀ := abs_of_neg hc
-    have h2 : |dist x y - t₀| = dist x y - t₀ :=
-      abs_of_nonneg (by linarith [hc, dist_nonneg (x := x) (y := y)])
-    nlinarith [hab, hge1, hge2, hsum, h1, h2, dist_nonneg (x := x) (y := w),
-      dist_nonneg (x := w) (y := y)]
-  have ht₀T : t₀ ≤ dist x y := by
-    by_contra hc
-    push Not at hc
-    have h1 : |t₀| = t₀ := abs_of_pos (by linarith [hc, dist_nonneg (x := x) (y := y)])
-    have h2 : |dist x y - t₀| = -(dist x y - t₀) := abs_of_neg (by linarith [hc])
-    nlinarith [hab, hge1, hge2, hsum, h1, h2, dist_nonneg (x := x) (y := w),
-      dist_nonneg (x := w) (y := y)]
-  have hta : t₀ = dist x w := by
-    have h1 : |t₀| = t₀ := abs_of_nonneg ht₀0
-    have h2 : |dist x y - t₀| = dist x y - t₀ := abs_of_nonneg (by linarith [ht₀T])
-    have h3 : dist x w = t₀ := by
-      linarith [hab, hge1, hge2, h1, h2]
-    rw [h3]
+    have h1 : Real.cosh (dist x y - t₀) ≤ Real.cosh (dist w y) := by
+      rw [hend2]
+      exact le_mul_of_one_le_left (Real.cosh_pos _).le hR1
+    have h2 := Real.cosh_le_cosh.mp h1
+    rwa [abs_of_nonneg dist_nonneg] at h2
+  have hle1 : t₀ ≤ dist x w := (le_abs_self t₀).trans hge1
+  have hle2 : dist x w ≤ t₀ := by
+    have h : dist x y - t₀ ≤ dist w y := (le_abs_self _).trans hge2
+    linarith [hab, h]
+  have hta : t₀ = dist x w := le_antisymm hle1 hle2
   have hR : R = 1 := by
     rw [hta] at hend1
-    have h1 : Real.cosh (dist x w) = R * Real.cosh (dist x w) := hend1
-    have h2 : R * Real.cosh (dist x w) = 1 * Real.cosh (dist x w) := by
-      rw [← h1, one_mul]
-    exact mul_right_cancel₀ (ne_of_gt (Real.cosh_pos _)) h2
+    have h1 : R * Real.cosh (dist x w) = 1 * Real.cosh (dist x w) := by
+      rw [one_mul]
+      exact hend1.symm
+    exact mul_right_cancel₀ (ne_of_gt (Real.cosh_pos (dist x w))) h1
   have hwt : w = geodFromTo x y hd t₀ := by
     have h1 := hform t₀
     rw [sub_self, Real.cosh_zero, mul_one, hR] at h1
-    have hpos : 0 ≤ dist w (geodFromTo x y hd t₀) := dist_nonneg
     have h2 : dist w (geodFromTo x y hd t₀) = 0 := by
       calc dist w (geodFromTo x y hd t₀)
           = Real.arcosh (Real.cosh (dist w (geodFromTo x y hd t₀))) :=
-            (Real.arcosh_cosh hpos).symm
+            (Real.arcosh_cosh dist_nonneg).symm
         _ = Real.arcosh 1 := by rw [h1]
-        _ = 0 := by simp [Real.arcosh]
-    exact dist_eq_zero.mp (dist_comm w _ ▸ h2)
+        _ = 0 := Real.arcosh_zero
+    exact (dist_eq_zero.mp (by rwa [dist_comm] at h2)).symm
   exact hwt.trans (congrArg (geodFromTo x y hd) hta)
 
 theorem onSegment_symm {x y w : HUpper n} (h : OnSegment x y w) : OnSegment y x w := by

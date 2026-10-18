@@ -516,16 +516,21 @@ theorem projectedSliceCovDerivAlong_metric_compat_of_mdifferentiableAt [I.Bounda
     exact inducedSliceMetric_inner g hS (γ s) (V s) (W s)
   have hleft : (inducedSliceMetric g hS).inner (γ t)
       (projectedSliceCovDerivAlong g hS γ V t) (W t) =
-      g.inner (γM t) (covDerivAlong (I := I) g γM VM t) (WM t) := by
-    rw [inducedSliceMetric_inner]
-    exact embeddedSliceTangentProjection_inner g hS (γ t)
-      (covDerivAlong (I := I) g γM VM t) (W t)
+      g.inner (γM t) (covDerivAlong (I := I) g γM VM t) (WM t) :=
+    (inducedSliceMetric_inner g hS (γ t)
+      (projectedSliceCovDerivAlong g hS γ V t) (W t)).trans
+      (embeddedSliceTangentProjection_inner g hS (γ t)
+        (covDerivAlong (I := I) g γM VM t) (W t))
   have hright : (inducedSliceMetric g hS).inner (γ t) (V t)
       (projectedSliceCovDerivAlong g hS γ W t) =
-      g.inner (γM t) (VM t) (covDerivAlong (I := I) g γM WM t) := by
-    rw [(inducedSliceMetric g hS).symm, inducedSliceMetric_inner]
-    exact (embeddedSliceTangentProjection_inner g hS (γ t)
-      (covDerivAlong (I := I) g γM WM t) (V t)).trans (g.symm (γM t) _ _)
+      g.inner (γM t) (VM t) (covDerivAlong (I := I) g γM WM t) :=
+    ((inducedSliceMetric g hS).symm (γ t) (V t)
+      (projectedSliceCovDerivAlong g hS γ W t)).trans
+      ((inducedSliceMetric_inner g hS (γ t)
+        (projectedSliceCovDerivAlong g hS γ W t) (V t)).trans
+        ((embeddedSliceTangentProjection_inner g hS (γ t)
+          (covDerivAlong (I := I) g γM WM t) (V t)).trans
+          (g.symm (γM t) _ _)))
   rw [hfun, hleft, hright]
   exact h
 

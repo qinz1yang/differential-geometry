@@ -379,11 +379,6 @@ theorem exists_bounded_branch_isothermal_lower_fields
   have hEB (j : Fin 2) : Measurable (fun y : e.target =>
       E y ((![1, Complex.I] : Fin 2 → ℂ) j)) :=
     (hE.clm_apply continuousOn_const).domRestrict.measurable
-  have hBmeas : Measurable (fun y : e.target => B y) := by
-    change Measurable (fun y : e.target => J y •
-      (∑ j : Fin 2, d (e.symm y) j • E y ((![1, Complex.I] : Fin 2 → ℂ) j)))
-    exact hJ.domRestrict.measurable.smul
-      (Finset.measurable_sum _ (fun j _ => (hd j).smul (hEB j)))
   have hqmeas : Measurable (fun y : e.target => q y) :=
     (hc.comp hInvMap).div hdet.domRestrict.measurable
   have htarget0 : (0 : ℂ) ∈ e.target := by rw [← hezero]; exact e.map_source he0
@@ -400,10 +395,24 @@ theorem exists_bounded_branch_isothermal_lower_fields
   let B₀ : ℝ := CJ * ((2 * b₀ + CT) * CE)
   let Q₀ : ℝ := c₀ * CJ
   have hballT : ball (0 : ℂ) r ⊆ e.target := ball_subset_closedBall.trans hrT
+  -- Measurability is proved directly on the ball.  Composing the
+  -- target-level measurability with `measurable_inclusion` makes the
+  -- elaborator unfold the large definition of `B` during the final defeq
+  -- check; the restricted component proofs avoid that unfolding.
+  have hd_ball (j : Fin 2) : Measurable (fun z : ball (0 : ℂ) r => d (e.symm z) j) :=
+    (hd j).comp (measurable_inclusion hballT)
+  have hEB_ball (j : Fin 2) : Measurable (fun z : ball (0 : ℂ) r =>
+      E z ((![1, Complex.I] : Fin 2 → ℂ) j)) :=
+    (hEB j).comp (measurable_inclusion hballT)
+  have hBmeas_ball : Measurable (fun z : ball (0 : ℂ) r => B z) := by
+    change Measurable (fun z : ball (0 : ℂ) r => J z •
+      (∑ j : Fin 2, d (e.symm z) j • E z ((![1, Complex.I] : Fin 2 → ℂ) j)))
+    exact (hJ.mono hballT).domRestrict.measurable.smul
+      (Finset.measurable_sum _ (fun j _ => (hd_ball j).smul (hEB_ball j)))
   refine ⟨r, B₀, Q₀, hr,
     mul_nonneg hCJ0 (mul_nonneg (add_nonneg (mul_nonneg (by norm_num) hb₀) hCT0) hCE0),
     mul_nonneg hc₀ hCJ0,
-    hrT, hBmeas.comp (measurable_inclusion hballT),
+    hrT, hBmeas_ball,
     hqmeas.comp (measurable_inclusion hballT), ?_, ?_⟩
   · intro y hy
     have hyc := ball_subset_closedBall hy

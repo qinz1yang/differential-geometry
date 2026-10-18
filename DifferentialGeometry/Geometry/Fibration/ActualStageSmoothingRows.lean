@@ -273,28 +273,36 @@ theorem cfs15_row_CFSA (st : Fin 3) (Kj : ℕ) :
         Nonempty (Cfs15StageOutput (gafStageDim st) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero st)
           (gafCloudEnlarged P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)) plane) := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_cfs15StageOutput_with_mean (gafStageDim st) Kj
-  refine ⟨θ₁, hθ₁, Ξ, hΞ, fun Γ hΓ hΓθ => ?_⟩
+  have hθ := exists_cfs15StageOutput_with_mean (gafStageDim st) Kj
+  have hΞex := hθ.choose_spec.2
+  have hΞspec := hΞex.choose_spec
+  have h := hΞspec.2
+  refine ⟨hθ.choose, hθ.choose_spec.1, hΞex.choose, hΞspec.1, ?_⟩
+  intro Γ hΓ hΓθ
   have hh := h Γ hΓ hΓθ
-  obtain ⟨m, hm⟩ := hh.1
-  have hcwex := hh.2.2.2
-  have hΞpos : 0 < Ξ Γ := by rw [hm]; positivity
-  have hΞ10 : Ξ Γ ≤ 1 / 10 := by
+  have hmex := hh.1
+  have hm := hmex.choose_spec
+  have hat := hh.2.1
+  have hint := hh.2.2.1
+  have hΞpos : 0 < hΞex.choose Γ := by
     rw [hm]
-    calc (1 / 2 : ℝ) ^ (m + 4) ≤ (1 / 2 : ℝ) ^ 4 :=
-          pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+    exact pow_pos (by norm_num) _
+  have hΞ10 : hΞex.choose Γ ≤ 1 / 10 := by
+    rw [hm]
+    calc (1 / 2 : ℝ) ^ (hmex.choose + 4) ≤ (1 / 2 : ℝ) ^ 4 :=
+          pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.le_add_left 4 hmex.choose)
       _ ≤ 1 / 10 := by norm_num
-  refine ⟨hΞpos, hΞ10, hcwex.choose, hcwex.choose_spec.1, ?_⟩
+  have hcwex := cfs15StageOutput_of_modulusAtV2_C15 hΓ hat hint
+  have hcwspec := hcwex.choose_spec
+  refine ⟨hΞpos, hΞ10, hcwex.choose, hcwspec.1, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
   have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞpos
     hsg (mo_buffer_CFSA hΞpos hsgΞ)
-  have h3 := hin.2.2.1
-  obtain ⟨rmin, h3'⟩ := h3
-  obtain ⟨R, h3''⟩ := h3'
-  have hO := hcwex.choose_spec.2 (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-    hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R h3''.1 h3''.2.1 h3''.2.2 hin.2.2.2 hcloud
-  exact hO.elim fun O _ => ⟨O⟩
+  have hrm := hin.2.2.1
+  have hrmspec := hrm.choose_spec
+  exact hcwspec.2 _ _ _ hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim
+    hrm.choose hrmspec.choose hrmspec.choose_spec.1 hrmspec.choose_spec.2.1
+    hrmspec.choose_spec.2.2 hin.2.2.2 hcloud
 
 end DifferentialGeometry.Geometry.Collapse

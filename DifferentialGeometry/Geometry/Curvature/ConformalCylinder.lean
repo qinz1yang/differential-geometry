@@ -48,21 +48,11 @@ private theorem metricRm04_tangential (q : S2 × ℝ) (u v : TangentSpace IC q)
     (huz : u.2 = 0) (hvz : v.2 = 0) :
     metricRm04StandardAt gC q u v v u =
       (1 / 2 : ℝ) * ((gC).inner q u u * (gC).inner q v v - ((gC).inner q u v) ^ 2) := by
-  calc
-    metricRm04StandardAt gC q u v v u =
-        metricRm04StandardAt gS2 q.1 u.1 v.1 v.1 u.1 :=
-      metricRm04_tangential_base q u v
-    _ = 2 * metricRm04StandardAt gS q.1 u.1 v.1 v.1 u.1 :=
-      metricRmStandard_scale 2 (by norm_num) gS q.1 u.1 v.1 v.1 u.1
-    _ = 2 * ((gS).inner q.1 u.1 u.1 * (gS).inner q.1 v.1 v.1 -
-        (gS).inner q.1 u.1 v.1 * (gS).inner q.1 u.1 v.1) := by
-      rw [roundMetric_sec_value (E := E3) (n := 2) q.1 u.1 v.1]
-    _ = (1 / 2 : ℝ) *
-        ((gC).inner q u u * (gC).inner q v v - ((gC).inner q u v) ^ 2) := by
-      rw [roundCylinder_inner_tangential q u u huz,
-        roundCylinder_inner_tangential q v v hvz,
-        roundCylinder_inner_tangential q u v hvz]
-      ring
+  rw [metricRm04_tangential_base q u v,
+    metricRmStandard_scale 2 (by norm_num) gS q.1 u.1 v.1 v.1 u.1,
+    roundMetric_sec_value (E := E3) (n := 2) q.1 u.1 v.1]
+  simp only [roundCylinder_inner_tangential, huz, hvz]
+  ring
 
 theorem sectionalCurvature_roundCylinder_radial (q : S2 × ℝ) (v : TangentSpace IC q)
     (hv : (gC).inner q v v = 1) (hvz : v.2 = 0) :

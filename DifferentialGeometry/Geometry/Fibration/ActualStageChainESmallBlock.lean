@@ -114,10 +114,10 @@ theorem blockProj_eq_zero_of_large_BASP (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {s
   have hz : cgpMarkerCutoff P.toLocalChartFamily a q₀ = 0 := by
     by_contra hz
     have hs := cgpMarkerCutoff_scale_lip_GAF4 P.toLocalChartFamily hΔ hΛ C.small_BAS a q₀ hz
-    linarith [hs.2, hratio.2]
+    linarith only [hs.2, hratio.2, hlarge, hc]
   have hb := markerBlock_projMap_BAS P.toLocalChartFamily P.zero ha
     (ContinuousLinearMap.id ℝ ℝ²) q₀
-  rw [hz, mul_zero, zero_smul, hq₀'] at hb
+  simp only [hz, mul_zero, zero_smul, hq₀'] at hb
   rw [blockProjCLM_apply_PLN]
   exact withLp_prod_eq_zero_BASP hb.1 hb.2
 
