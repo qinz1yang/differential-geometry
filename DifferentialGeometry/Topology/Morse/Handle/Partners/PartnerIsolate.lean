@@ -788,13 +788,8 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
             D.flow t x ∈ D.smallBall q hq) →
         g x = f x ∧ D'.V x = D.V x := by
   classical
-  have _ : 0 < r' := hr'
   have hδ : 0 < δ := hε.trans hεδ
   obtain ⟨hga, hgpq, hgb⟩ := hgap
-  have hRd : ∀ x hx, (D.chart x hx).R ^ 2 / 2 < δ := fun x hx => by
-    have := hR x hx; linarith only [this]
-  have hRnn : ∀ x hx, 0 ≤ (D.chart x hx).R ^ 2 / 2 := fun x hx =>
-    div_nonneg (sq_nonneg _) zero_le_two
   have hP₁val : ∀ x ∈ crit, f p < f x → f x < f q → f p + 8 * δ < f x := by
     intro x hx h1 h2
     have hxp : x ≠ p := by rintro rfl; exact lt_irrefl _ h1
@@ -819,7 +814,9 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         div_pos (mul_pos hδ hi1) hm0
       simp only [sv]; linarith only [hdiv]
     · have hdiv : δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) < δ := by
-        rw [div_lt_iff₀ hm0]; nlinarith only [hi, hm0, hδ]
+        have hi' : ((i : ℕ) : ℝ) + 1 < (m : ℝ) + 1 := hi.trans_lt (lt_add_one _)
+        rw [div_lt_iff₀ hm0]
+        exact mul_lt_mul_of_pos_left hi' hδ
       simp only [sv]; linarith only [hdiv]
   have hsvmono : StrictMono sv := by
     intro i j hij
@@ -829,7 +826,7 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     have : δ * (((i : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) <
         δ * (((j : ℕ) : ℝ) + 1) / ((m : ℝ) + 1) := by
       apply div_lt_div_of_pos_right _ hm0
-      nlinarith only [hij', hδ]
+      exact mul_lt_mul_of_pos_left (add_lt_add_of_lt_of_le hij' le_rfl) hδ
     simp only [sv]; linarith only [this]
   have hTmem : ∀ v ∈ T, ∃ x ∈ crit, f p < f x ∧ f x < f q ∧ f x = v := by
     intro v hv
@@ -844,76 +841,6 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     obtain ⟨hs1, hs2⟩ := hsv i
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith only [h8, hxv, hx2, hgpq, hs1, hs2, hδ]
   obtain ⟨σ, hσ, ρ, hρ, hρ', hρid, hρtr⟩ := exists_multiShift t.strictMono hsvmono hts
-  have hreg : ∀ x, f x = f p + 4 * δ ∨ f x = f q + 4 * δ → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
-    intro x hx hc
-    have hxab : f x ∈ Ioo a b := by
-      rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith only [hga, hgpq, hgb, hδ]
-    have hxc : x ∈ crit := (hcrit x).2 ⟨hxab, hc⟩
-    rcases hx with hx | hx
-    · have hxp : x ≠ p := by rintro rfl; linarith only [hx, hδ]
-      have hxq : x ≠ q := by rintro rfl; linarith only [hx, hgpq, hδ]
-      have h8 := (hsep x hxc hxp hxq).1
-      have h4 : f x - f p = 4 * δ := by rw [hx]; ring
-      have h8' : 8 * δ < 4 * δ := by
-        calc 8 * δ < |f x - f p| := h8
-          _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
-      linarith only [h8', hδ]
-    · have hxp : x ≠ p := by rintro rfl; linarith only [hx, hgpq, hδ]
-      have hxq : x ≠ q := by rintro rfl; linarith only [hx, hδ]
-      have h8 := (hsep x hxc hxp hxq).2
-      have h4 : f x - f q = 4 * δ := by rw [hx]; ring
-      have h8' : 8 * δ < 4 * δ := by
-        calc 8 * δ < |f x - f q| := h8
-          _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
-      linarith only [h8', hδ]
-  have hsep' : ∀ r hr, f r ∉ Ioo (f p + 4 * δ) (f q + 4 * δ) →
-      f r + (D.chart r hr).R ^ 2 / 2 + ε < f p + 4 * δ ∨
-        f q + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 := by
-    intro r hr hrb
-    have h1 := hRd r hr
-    by_cases hrp : r = p
-    · subst hrp; left; linarith only [h1, hε, hεδ, hδ]
-    by_cases hrq : r = q
-    · subst hrq; exact absurd ⟨by linarith only [hgpq, hδ], by linarith only [hδ]⟩ hrb
-    obtain ⟨h8p, h8q⟩ := hsep r hr hrp hrq
-    rcases le_or_gt (f r) (f p + 4 * δ) with hle | hlt
-    · left
-      rcases le_or_gt (f r) (f p) with hle' | hlt'
-      · rw [abs_of_nonpos (by linarith only [hle'])] at h8p; linarith only [h8p, h1, hε, hεδ, hδ]
-      · rw [abs_of_pos (by linarith only [hlt'])] at h8p; linarith only [h8p, hle, h1, hε, hεδ, hδ]
-    · right
-      have hge : f q + 4 * δ ≤ f r := by
-        by_contra hcon; exact hrb ⟨hlt, lt_of_not_ge hcon⟩
-      rw [abs_of_pos (by linarith only [hge, hδ])] at h8q; linarith only [h8q, h1, hε, hεδ, hδ]
-  have hin : ∀ r hr, f r ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
-      f p + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 ∧
-        f r + (D.chart r hr).R ^ 2 / 2 + ε < f q + 4 * δ := by
-    intro r hr hrb
-    obtain ⟨hrb1, hrb2⟩ := hrb
-    have h1 := hRd r hr
-    by_cases hrq : r = q
-    · subst hrq; constructor <;> linarith only [hgpq, h1, hε, hεδ, hδ]
-    have hrp : r ≠ p := by rintro rfl; linarith only [hrb1, hδ]
-    obtain ⟨h8p, h8q⟩ := hsep r hr hrp hrq
-    rw [abs_of_pos (by linarith only [hrb1, hδ])] at h8p
-    rcases le_or_gt (f r) (f q) with hle | hlt
-    · rw [abs_of_nonpos (by linarith only [hle])] at h8q; constructor <;> linarith only [h8p, h8q, hrb1, hrb2, h1, hε, hεδ, hδ]
-    · rw [abs_of_pos (by linarith only [hlt])] at h8q; linarith only [h8q, hrb2, hδ]
-  have hnoc : ∀ r hr s hs, r ∉ {x | f p < f x ∧ f x < f q} → s ∈ {x | f p < f x ∧ f x < f q} →
-      f r ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) → f s ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
-      ∀ x ∈ (D.chart r hr).χ '' {y | morseNorm n y < r'}, ∀ t,
-        D.flow t x ∉ (D.chart s hs).χ '' {y | morseNorm n y < r'} := by
-    intro r hr s hs hrP hsP hrb _
-    by_cases hrq : r = q
-    · subst hrq
-      exact hnocommon s hs hsP.1 hsP.2
-    exfalso
-    obtain ⟨hrb1, hrb2⟩ := hrb
-    have hrp : r ≠ p := by rintro rfl; linarith only [hrb1, hδ]
-    obtain ⟨-, h8q⟩ := hsep r hr hrp hrq
-    have hge : f q ≤ f r := by
-      by_contra hcon; exact hrP ⟨by linarith only [hrb1, hδ], lt_of_not_ge hcon⟩
-    rw [abs_of_nonneg (by linarith only [hge])] at h8q; linarith only [h8q, hrb2, hδ]
   have hρtr' : ∀ s ∈ crit, s ∈ {x | f p < f x ∧ f x < f q} →
       f s ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
       ∀ τ ∈ Icc (f s - σ) (f s + σ), ρ τ = τ + (ρ (f s) - f s) := by
@@ -940,7 +867,7 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   obtain ⟨g, D', ε', hε', hε'ε, hmod, hg, hcritg, hidx, hmv, hfix, hch, hout, hmodel, hlast⟩ :=
     exists_move hf hcrit D hε hr'ε hD (a₂ := f p + 4 * δ) (b₂ := f q + 4 * δ)
       (a₃ := f p + 5 * δ) (b₃ := f q + 7 * δ / 2) (by linarith only [hga, hδ]) (by linarith only [hgb, hδ])
-      ⟨by linarith only [hδ], by linarith only [hgpq, hδ], by linarith only [hδ]⟩ hreg hsep' hin {x | f p < f x ∧ f x < f q} hnoc
+      ⟨by linarith only [hδ], by linarith only [hgpq, hδ], by linarith only [hδ]⟩ exists_raise_between_reg exists_raise_between_sep exists_raise_between_in {x | f p < f x ∧ f x < f q} exists_raise_between_nocommon
       ρ hρ hρ' hρid hσ hρtr'
   refine ⟨g, D', ε', hε', hε'ε, hmod, hg, hcritg, hidx, ?_, ?_, hch, hout, ?_, ?_⟩
   · intro x hx h1 h2
@@ -959,6 +886,92 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     rcases hcase with hc | ⟨τ, hτ, hτq⟩
     · exact Or.inl hc
     · exact Or.inr ⟨τ, hτ, q, hq, fun h => lt_irrefl _ h.2, ⟨by linarith only [hgpq, hδ], by linarith only [hδ]⟩, hτq⟩
+
+where
+  exists_raise_between_reg : ∀ x, f x = f p + 4 * δ ∨ f x = f q + 4 * δ → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
+    have hδ : 0 < δ := hε.trans hεδ
+    obtain ⟨hga, hgpq, hgb⟩ := hgap
+    intro x hx hc
+    have hxab : f x ∈ Ioo a b := by
+      rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith only [hga, hgpq, hgb, hδ]
+    have hxc : x ∈ crit := (hcrit x).2 ⟨hxab, hc⟩
+    rcases hx with hx | hx
+    · have hxp : x ≠ p := by rintro rfl; linarith only [hx, hδ]
+      have hxq : x ≠ q := by rintro rfl; linarith only [hx, hgpq, hδ]
+      have h8 := (hsep x hxc hxp hxq).1
+      have h4 : f x - f p = 4 * δ := by rw [hx]; ring
+      have h8' : 8 * δ < 4 * δ := by
+        calc 8 * δ < |f x - f p| := h8
+          _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
+      linarith only [h8', hδ]
+    · have hxp : x ≠ p := by rintro rfl; linarith only [hx, hgpq, hδ]
+      have hxq : x ≠ q := by rintro rfl; linarith only [hx, hδ]
+      have h8 := (hsep x hxc hxp hxq).2
+      have h4 : f x - f q = 4 * δ := by rw [hx]; ring
+      have h8' : 8 * δ < 4 * δ := by
+        calc 8 * δ < |f x - f q| := h8
+          _ = 4 * δ := by rw [h4, abs_of_pos (by linarith only [hδ])]
+      linarith only [h8', hδ]
+
+  exists_raise_between_sep : ∀ r hr, f r ∉ Ioo (f p + 4 * δ) (f q + 4 * δ) →
+      f r + (D.chart r hr).R ^ 2 / 2 + ε < f p + 4 * δ ∨
+        f q + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 := by
+    have hδ : 0 < δ := hε.trans hεδ
+    have hgpq : f p + 8 * δ < f q := hgap.2.1
+    have hRd : ∀ x hx, (D.chart x hx).R ^ 2 / 2 < δ := fun x hx => by
+      have := hR x hx; linarith only [this]
+    intro r hr hrb
+    have h1 := hRd r hr
+    by_cases hrp : r = p
+    · subst hrp; left; linarith only [h1, hε, hεδ, hδ]
+    by_cases hrq : r = q
+    · subst hrq; exact absurd ⟨by linarith only [hgpq, hδ], by linarith only [hδ]⟩ hrb
+    obtain ⟨h8p, h8q⟩ := hsep r hr hrp hrq
+    rcases le_or_gt (f r) (f p + 4 * δ) with hle | hlt
+    · left
+      rcases le_or_gt (f r) (f p) with hle' | hlt'
+      · rw [abs_of_nonpos (by linarith only [hle'])] at h8p; linarith only [h8p, h1, hε, hεδ, hδ]
+      · rw [abs_of_pos (by linarith only [hlt'])] at h8p; linarith only [h8p, hle, h1, hε, hεδ, hδ]
+    · right
+      have hge : f q + 4 * δ ≤ f r := by
+        by_contra hcon; exact hrb ⟨hlt, lt_of_not_ge hcon⟩
+      rw [abs_of_pos (by linarith only [hge, hδ])] at h8q; linarith only [h8q, h1, hε, hεδ, hδ]
+
+  exists_raise_between_in : ∀ r hr, f r ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
+      f p + 4 * δ + ε < f r - (D.chart r hr).R ^ 2 / 2 ∧
+        f r + (D.chart r hr).R ^ 2 / 2 + ε < f q + 4 * δ := by
+    have hδ : 0 < δ := hε.trans hεδ
+    have hgpq : f p + 8 * δ < f q := hgap.2.1
+    have hRd : ∀ x hx, (D.chart x hx).R ^ 2 / 2 < δ := fun x hx => by
+      have := hR x hx; linarith only [this]
+    intro r hr hrb
+    obtain ⟨hrb1, hrb2⟩ := hrb
+    have h1 := hRd r hr
+    by_cases hrq : r = q
+    · subst hrq; constructor <;> linarith only [hgpq, h1, hε, hεδ, hδ]
+    have hrp : r ≠ p := by rintro rfl; linarith only [hrb1, hδ]
+    obtain ⟨h8p, h8q⟩ := hsep r hr hrp hrq
+    rw [abs_of_pos (by linarith only [hrb1, hδ])] at h8p
+    rcases le_or_gt (f r) (f q) with hle | hlt
+    · rw [abs_of_nonpos (by linarith only [hle])] at h8q; constructor <;> linarith only [h8p, h8q, hrb1, hrb2, h1, hε, hεδ, hδ]
+    · rw [abs_of_pos (by linarith only [hlt])] at h8q; linarith only [h8q, hrb2, hδ]
+
+  exists_raise_between_nocommon : ∀ r hr s hs, r ∉ {x | f p < f x ∧ f x < f q} → s ∈ {x | f p < f x ∧ f x < f q} →
+      f r ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) → f s ∈ Ioo (f p + 4 * δ) (f q + 4 * δ) →
+      ∀ x ∈ (D.chart r hr).χ '' {y | morseNorm n y < r'}, ∀ t,
+        D.flow t x ∉ (D.chart s hs).χ '' {y | morseNorm n y < r'} := by
+    have hδ : 0 < δ := hε.trans hεδ
+    intro r hr s hs hrP hsP hrb _
+    by_cases hrq : r = q
+    · subst hrq
+      exact hnocommon s hs hsP.1 hsP.2
+    exfalso
+    obtain ⟨hrb1, hrb2⟩ := hrb
+    have hrp : r ≠ p := by rintro rfl; linarith only [hrb1, hδ]
+    obtain ⟨-, h8q⟩ := hsep r hr hrp hrq
+    have hge : f q ≤ f r := by
+      by_contra hcon; exact hrP ⟨by linarith only [hrb1, hδ], lt_of_not_ge hcon⟩
+    rw [abs_of_nonneg (by linarith only [hge])] at h8q; linarith only [h8q, hrb2, hδ]
 
 private theorem isolate_small_ball_bound {g : M → ℝ}
     (D' : GradientLikeStrip I g a b crit) {δ : ℝ}
