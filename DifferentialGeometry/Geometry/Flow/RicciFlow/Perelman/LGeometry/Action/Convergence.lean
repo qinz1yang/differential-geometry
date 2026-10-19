@@ -675,10 +675,12 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     (lcMetricFamily (I := I) (M := (L.atTime 0).M) co.gInf).restrict X.D
   let mapped (n : Nat) : Real → (X.term (subseq (co.φ n))).M :=
     fun s ↦ Phi.map (co.φ n) (alpha n s)
-  let kinChart : Nat → Real := fun n ↦
-    ∫ r in (0 : Real)..len, (1 / 2 : Real) * inner Real
+  let chartIntegrand : Nat → Real → Real := fun n r ↦
+    (1 / 2 : Real) * inner Real
       (chartGramOp (I := I) (GSeq n) p
         (tau r, (u n).toFun r) ((u n).deriv r)) ((u n).deriv r)
+  let kinChart : Nat → Real := fun n ↦
+    ∫ r in (0 : Real)..len, chartIntegrand n r
   let kinLimChart : Real :=
     ∫ r in (0 : Real)..len, (1 / 2 : Real) * inner Real
       (chartGramOp (I := I) GInf p
@@ -818,14 +820,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       rw [← restrict_Ioo_eq_restrict_Icc]
       exact ae_restrict_mem measurableSet_Ioo
     have hPoint :
-        (fun r ↦ (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) (GSeq n) p
-            (tau r, (u n).toFun r) ((u n).deriv r)) ((u n).deriv r))
-          =ᵐ[timeMeasure len]
-        fun r ↦ (1 / 2 : Real) *
-          ((X.term (subseq (co.φ n))).S.base.metric (T - (r + a) ^ 2)).inner
-            (mapped n (r + a)) (lVelocity (I := I) (mapped n) (r + a))
-            (lVelocity (I := I) (mapped n) (r + a)) := by
+        (fun r ↦ chartIntegrand n r) =ᵐ[timeMeasure len]
+        fun r ↦ kinFun n (r + a) := by
       filter_upwards [hChartAE, hDiff n, hMem] with r hChartR hDiffR hr
       have hrcc : r ∈ Icc (0 : Real) len := ⟨hr.1.le, hr.2.le⟩
       have hsab : r + a ∈ Icc a b := by
@@ -842,6 +838,14 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         hOne _ (hGrowW hGrowAt)
       have hDiffR' : MDiffAt (alpha n) (r + a) := by
         simpa only [add_comm r a] using hDiffR
+      /- On the bump support the extension metric agrees with the source metric,
+      and the source metric pulls back to the ambient solution metric along the
+      comparison map. Composing these two equalities gives the chart-to-intrinsic
+      metric comparison used in the kinetic integral identity. The intrinsic
+      kinetic integrand is kept packaged as `kinFun` and the chart integrand as
+      `chartIntegrand`, so that the chart-to-intrinsic integral identity below
+      does not need to restate either full unfolded form. Both packagings are
+      definitional and leave the two integrals unchanged. -/
       have hExt := gSeqExt_inner_of_mem (I := I) Phi R bf hSrc hTgt
         (co.φ n) (T - (r + a) ^ 2) (alpha n (r + a)) hSource
         (lVelocity (I := I) (alpha n) (r + a))
@@ -849,35 +853,16 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       have hMap := PointedCGHMaps.sourceMetric_inner_lVelocity (I := I) Phi hSrc hTgt
         (co.φ n) (T - (r + a) ^ 2)
         (alpha n) (r + a) hSource hDiffR'
-      have hExt' :
-          (gSeqExt (I := I) Phi R bf hSrc hTgt
-            (co.φ n) (T - (r + a) ^ 2)).inner
-              (alpha n (r + a)) (lVelocity (I := I) (alpha n) (r + a))
-              (lVelocity (I := I) (alpha n) (r + a)) =
-            (sourceMetric (I := I) Phi hSrc hTgt
-              (co.φ n) (T - (r + a) ^ 2)).inner
-              ⟨alpha n (r + a), hSource⟩
-              (lVelocity (I := I) (alpha n) (r + a))
-              (lVelocity (I := I) (alpha n) (r + a)) := by
+      have hExt' := by
         simpa only [hChi, one_smul, sub_self, zero_smul, add_zero] using hExt
-      have hPhys :
-          ((GSeq n).metric (T - (r + a) ^ 2)).inner
-              (alpha n (r + a)) (lVelocity (I := I) (alpha n) (r + a))
-              (lVelocity (I := I) (alpha n) (r + a)) =
-            ((X.term (subseq (co.φ n))).S.base.metric (T - (r + a) ^ 2)).inner
-              (mapped n (r + a)) (lVelocity (I := I) (mapped n) (r + a))
-              (lVelocity (I := I) (mapped n) (r + a)) := by
-        exact hExt'.trans hMap
-      dsimp only [tau]
+      have hPhys := hExt'.trans hMap
+      dsimp only [chartIntegrand, tau]
       rw [add_comm a r] at hChartR ⊢
-      exact congrArg ((1 / 2 : Real) * ·) (hChartR.trans hPhys)
-    have hInt : kinChart n =
-        ∫ r in (0 : Real)..len, (1 / 2 : Real) *
-          ((X.term (subseq (co.φ n))).S.base.metric (T - (r + a) ^ 2)).inner
-            (mapped n (r + a)) (lVelocity (I := I) (mapped n) (r + a))
-            (lVelocity (I := I) (mapped n) (r + a)) := by
+      simpa only [kinFun, mapped, SolutionOn.family_metric] using
+        congrArg ((1 / 2 : Real) * ·) (hChartR.trans hPhys)
+    have hInt : kinChart n = ∫ r in (0 : Real)..len, kinFun n (r + a) := by
       apply intervalIntegral.integral_congr_ae_restrict
-      simpa only [kinChart, timeMeasure, uIoc_of_le hLen,
+      simpa only [timeMeasure, uIoc_of_le hLen,
         restrict_Ioc_eq_restrict_Icc] using hPoint
     let A : ℝ → E →L[ℝ] E := fun r =>
       (1 / 2 : ℝ) • chartGramOp (I := I) (GSeq n) p (tau r, (u n).toFun r)
@@ -898,7 +883,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         (fun r => inner ℝ (A r ((u n).deriv r)) ((u n).deriv r))
           =ᵐ[volume.restrict (Ι (0 : ℝ) len)] fun r => kinFun n (r + a) := by
       rw [uIoc_of_le hLen, restrict_Ioc_eq_restrict_Icc]
-      simpa only [A, smul_apply, real_inner_smul_left, timeMeasure, kinFun] using hPoint
+      simpa only [A, chartIntegrand, smul_apply, real_inner_smul_left,
+        timeMeasure] using hPoint
     have hShiftInt := hQuad.congr_ae hPoint'
     refine ⟨?_, ?_⟩
     · rw [hInt]
@@ -946,21 +932,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   have hScalar : TendstoUniformly scalarSeq scalarLim atTop := by
     rw [← hScalarEq]
     exact hScalarRaw
-  let F : Nat → Real → Real := fun n s ↦
-    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
-      (X.term (subseq (co.φ n))).topology
-    let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
-      (X.term (subseq (co.φ n))).charted
-    let : T2Space (X.term (subseq (co.φ n))).M :=
-      (X.term (subseq (co.φ n))).t2
-    let : IsManifold I ∞ (X.term (subseq (co.φ n))).M :=
-      (X.term (subseq (co.φ n))).smooth
-    let : SigmaCompactSpace (X.term (subseq (co.φ n))).M :=
-      (X.term (subseq (co.φ n))).sigmaCompact
-    2 * s ^ 2 * (X.term (subseq (co.φ n))).S.scalar
-      (T - s ^ 2) (mapped n s)
-  let f : Real → Real := fun s ↦
-    2 * s ^ 2 * L.S.scalar (T - s ^ 2) (alphaLim s)
+  let weight : Real → Real := fun s ↦ 2 * s ^ 2
+  have hWeightCont : ContinuousOn weight (Icc a b) :=
+    (continuous_const.mul (continuous_id.pow 2)).continuousOn
   have hScalarLimCont : ContinuousOn
       (fun s : Real ↦ L.S.scalar (T - s ^ 2) (alphaLim s)) (Icc a b) := by
     have hPair : ContinuousOn (fun s : Real ↦ (T - s ^ 2, alphaLim s))
@@ -971,15 +945,31 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       fun _ hs ↦ ⟨hTime (hBack hs), mem_univ _⟩
     simpa only [Function.comp_def] using
       L.isSolution.scalarCont.comp hPair hMaps
-  have hPotLimInt : IntervalIntegrable f volume a b := by
-    have hCont : ContinuousOn f (Icc a b) := by
-      exact (continuous_const.mul (continuous_id.pow 2)).continuousOn.mul
-        hScalarLimCont
-    have hCont' : ContinuousOn f [[a, b]] := by
+  have hPotLimInt : IntervalIntegrable
+      (fun s : Real ↦ weight s * L.S.scalar (T - s ^ 2) (alphaLim s)) volume a b := by
+    have hCont : ContinuousOn
+        (fun s : Real ↦ weight s * L.S.scalar (T - s ^ 2) (alphaLim s))
+        (Icc a b) :=
+      hWeightCont.mul hScalarLimCont
+    have hCont' : ContinuousOn
+        (fun s : Real ↦ weight s * L.S.scalar (T - s ^ 2) (alphaLim s))
+        [[a, b]] := by
       simpa only [uIcc_of_le hab] using hCont
     exact hCont'.intervalIntegrable
-  have hFMeas : ∀ᶠ n in atTop,
-      AEStronglyMeasurable (F n) (volume.restrict (uIoc a b)) := by
+  let G : Nat → Real → Real := fun n s ↦
+    letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+      (X.term (subseq (co.φ n))).topology
+    let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
+      (X.term (subseq (co.φ n))).charted
+    let : T2Space (X.term (subseq (co.φ n))).M :=
+      (X.term (subseq (co.φ n))).t2
+    let : IsManifold I ∞ (X.term (subseq (co.φ n))).M :=
+      (X.term (subseq (co.φ n))).smooth
+    let : SigmaCompactSpace (X.term (subseq (co.φ n))).M :=
+      (X.term (subseq (co.φ n))).sigmaCompact
+    (X.term (subseq (co.φ n))).S.scalar (T - s ^ 2) (mapped n s)
+  let g : Real → Real := fun s ↦ L.S.scalar (T - s ^ 2) (alphaLim s)
+  have hScalarSeqCont : ∀ᶠ n in atTop, ContinuousOn (G n) (Icc a b) := by
     filter_upwards [hGrow] with n hn
     letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
@@ -1004,65 +994,16 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         (Icc a b)
         (X.D.carrier ×ˢ (univ : Set (X.term (subseq (co.φ n))).M)) :=
       fun _ hs ↦ ⟨hTime (hBack hs), mem_univ _⟩
-    have hScCont : ContinuousOn
-        (fun s : Real ↦ (X.term (subseq (co.φ n))).S.scalar
-          (T - s ^ 2) (mapped n s)) (Icc a b) := by
-      simpa only [Function.comp_def] using
-        (X.term (subseq (co.φ n))).isSolution.scalarCont.comp hPair hMaps
-    have hCont : ContinuousOn (F n) (Icc a b) := by
-      exact (continuous_const.mul (continuous_id.pow 2)).continuousOn.mul hScCont
-    simpa only [uIoc_of_le hab, F, mapped] using
-      (hCont.mono Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc
-  obtain ⟨cSc, hcSc⟩ := isCompact_Icc.bddAbove_image hScalarLimCont.norm
-  let CSc : Real := max cSc 0
-  have hCSc : ∀ s : Icc a b, ‖scalarLim s‖ ≤ CSc := by
-    intro s
-    exact (hcSc ⟨s.1, s.2, rfl⟩).trans (le_max_left _ _)
-  let weight : Real → Real := fun s ↦ 2 * s ^ 2
-  have hWeightCont : ContinuousOn weight (Icc a b) :=
-    (continuous_const.mul (continuous_id.pow 2)).continuousOn
-  obtain ⟨cW, hcW⟩ := isCompact_Icc.bddAbove_image hWeightCont.norm
-  let CW : Real := max cW 0
-  have hCW0 : 0 ≤ CW := le_max_right _ _
-  have hCW : ∀ s : Icc a b, ‖weight s.1‖ ≤ CW := by
-    intro s
-    exact (hcW ⟨s.1, s.2, rfl⟩).trans (le_max_left _ _)
-  let dom : Real → Real := fun _ ↦ CW * (CSc + 1)
-  have hDomInt : IntervalIntegrable dom volume a b := intervalIntegrable_const
-  have hClose := (Metric.tendstoUniformly_iff.mp hScalar) 1 zero_lt_one
-  have hDom : ∀ᶠ n in atTop, ∀ᵐ s ∂volume,
-      s ∈ uIoc a b → ‖F n s‖ ≤ dom s := by
-    filter_upwards [hClose] with n hn
-    exact ae_of_all _ fun s hs ↦ by
-      have hsIcc : s ∈ Icc a b := by
-        simpa only [uIcc_of_le hab] using uIoc_subset_uIcc hs
-      let ss : Icc a b := ⟨s, hsIcc⟩
-      have hd := (hn ss).le
-      have hSeq : ‖scalarSeq n ss‖ ≤ CSc + 1 := by
-        calc
-          ‖scalarSeq n ss‖ ≤ ‖scalarLim ss‖ +
-              ‖scalarSeq n ss - scalarLim ss‖ := norm_le_norm_add_norm_sub' _ _
-          _ ≤ CSc + 1 := add_le_add (hCSc ss) (by
-            simpa only [Real.dist_eq, Real.norm_eq_abs, abs_sub_comm] using hd)
-      change ‖weight s * scalarSeq n ss‖ ≤ CW * (CSc + 1)
-      rw [norm_mul]
-      exact mul_le_mul (hCW ss) hSeq (norm_nonneg _) hCW0
-  have hPointPot : ∀ᵐ s ∂volume, s ∈ uIoc a b →
-      Tendsto (fun n ↦ F n s) atTop (nhds (f s)) := by
-    exact ae_of_all _ fun s hs ↦ by
-      have hsIcc : s ∈ Icc a b := by
-        simpa only [uIcc_of_le hab] using uIoc_subset_uIcc hs
-      let ss : Icc a b := ⟨s, hsIcc⟩
-      have hAt := hScalar.tendsto_at ss
-      change Tendsto (fun n ↦ weight s * scalarSeq n ss) atTop
-        (nhds (weight s * scalarLim ss))
-      exact tendsto_const_nhds.mul hAt
+    simpa only [G, Function.comp_def] using
+      (X.term (subseq (co.φ n))).isSolution.scalarCont.comp hPair hMaps
+  have hScalarConv : TendstoUniformly
+      (fun n (s : Icc a b) ↦ G n s.1) (fun s : Icc a b ↦ g s.1) atTop := by
+    simpa only [G, g, scalarSeq, scalarLim] using hScalar
   have hPot : Tendsto pot atTop (nhds potLim) := by
-    change Tendsto (fun n ↦ ∫ s in a..b, F n s) atTop
-      (nhds (∫ s in a..b, f s))
-    have hDCT := intervalIntegral.tendsto_integral_filter_of_dominated_convergence
-      (μ := volume) dom hFMeas hDom hDomInt hPointPot
-    exact hDCT
+    change Tendsto (fun n ↦ ∫ s in a..b, weight s * G n s) atTop
+      (nhds (∫ s in a..b, weight s * g s))
+    exact lRegularizedAction_potential_integral_tendsto_of_tendstoUniformly
+      hWeightCont hScalarLimCont hScalarSeqCont hScalarConv hab
   have hSplit : act =ᶠ[atTop] fun n ↦ kin n + pot n := by
     filter_upwards [hGrow, hKinEqInt] with n hn hkin
     letI : TopologicalSpace (X.term (subseq (co.φ n))).M :=
@@ -1153,7 +1094,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     have hb := isBoundedUnder_norm_integral_inner_of_tendstoUniformlyOn
       A ALim hACont hALimCont hconv hLen (fun n => (u n).deriv) uLim.deriv hdu
     have hb' : IsBoundedUnder (· ≤ ·) atTop (fun n => ‖kinChart n‖) := by
-      simpa only [kinChart, A, smul_apply, real_inner_smul_left] using hb
+      simpa only [kinChart, chartIntegrand, A, smul_apply,
+        real_inner_smul_left] using hb
     obtain ⟨B, hB⟩ := hb'
     refine ⟨B, ?_⟩
     change ∀ᶠ n in atTop, kin n ≤ B
@@ -1184,6 +1126,56 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   change lRegularizedAction L.S T alphaLim a b ≤ liminf act atTop
   rw [hLimSplit]
   exact hSum
+where
+  /-- Weighted interval integrals of a uniformly convergent sequence of continuous
+  functions converge to the weighted integral of the limit. This isolates the
+  dominated-convergence step in the lower-semicontinuity proof for the regularized
+  action. -/
+  lRegularizedAction_potential_integral_tendsto_of_tendstoUniformly
+      {G : Nat → Real → Real} {g w : Real → Real} {a b : Real}
+      (hw : ContinuousOn w (Icc a b))
+      (hg : ContinuousOn g (Icc a b))
+      (hG : ∀ᶠ n in atTop, ContinuousOn (G n) (Icc a b))
+      (hconv : TendstoUniformly (fun n (s : Icc a b) ↦ G n s.1)
+        (fun s : Icc a b ↦ g s.1) atTop)
+      (hab : a ≤ b) :
+      Tendsto (fun n ↦ ∫ s in a..b, w s * G n s) atTop
+        (nhds (∫ s in a..b, w s * g s)) := by
+    have hboundCont : ContinuousOn (fun s ↦ ‖w s‖ * (‖g s‖ + 1)) (Icc a b) :=
+      hw.norm.mul (hg.norm.add continuousOn_const)
+    have hboundInt : IntervalIntegrable (fun s ↦ ‖w s‖ * (‖g s‖ + 1)) volume a b := by
+      have hcont' : ContinuousOn (fun s ↦ ‖w s‖ * (‖g s‖ + 1)) [[a, b]] := by
+        simpa only [uIcc_of_le hab] using hboundCont
+      exact hcont'.intervalIntegrable
+    have hclose : ∀ᶠ n in atTop, ∀ s ∈ Icc a b, ‖G n s - g s‖ ≤ 1 := by
+      have h := Metric.tendstoUniformly_iff.mp hconv 1 zero_lt_one
+      filter_upwards [h] with n hn s hs
+      have hns := hn ⟨s, hs⟩
+      simpa only [dist_eq_norm, norm_sub_rev] using hns.le
+    refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence
+      (fun s ↦ ‖w s‖ * (‖g s‖ + 1)) ?_ ?_ hboundInt ?_
+    · filter_upwards [hG] with n hn
+      have hcont : ContinuousOn (fun s ↦ w s * G n s) (Icc a b) := hw.mul hn
+      have hmeas : AEStronglyMeasurable (fun s ↦ w s * G n s)
+          (volume.restrict (Ι a b)) := by
+        simpa only [uIoc_of_le hab] using
+          (hcont.mono Ioc_subset_Icc_self).aestronglyMeasurable
+            (μ := volume) measurableSet_Ioc
+      exact hmeas
+    · filter_upwards [hG, hclose] with n hn hcl
+      refine Eventually.of_forall fun s hs ↦ ?_
+      have hs' : s ∈ Ioc a b := by simpa only [uIoc_of_le hab] using hs
+      have hsIcc : s ∈ Icc a b := ⟨hs'.1.le, hs'.2⟩
+      have hGs : ‖G n s‖ ≤ ‖g s‖ + 1 := by
+        have h := hcl s hsIcc
+        linarith [norm_le_norm_add_norm_sub' (G n s) (g s)]
+      rw [norm_mul]
+      exact mul_le_mul_of_nonneg_left hGs (norm_nonneg (w s))
+    · refine Eventually.of_forall fun s hs ↦ ?_
+      have hs' : s ∈ Ioc a b := by simpa only [uIoc_of_le hab] using hs
+      have hgs : Tendsto (fun n ↦ G n s) atTop (nhds (g s)) := by
+        simpa only using hconv.tendsto_at ⟨s, Ioc_subset_Icc_self hs'⟩
+      exact tendsto_const_nhds.mul hgs
 
 end Sobolev
 
