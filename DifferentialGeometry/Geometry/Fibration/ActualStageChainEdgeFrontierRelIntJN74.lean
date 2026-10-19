@@ -115,54 +115,98 @@ theorem exists_frontier_point_above_JN74
   have hF : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => hh (C.edgeBlockProj_EFE y)) x :=
     ((hhN.contDiffAt (hN.mem_nhds hxN)).contMDiffAt).comp x
       ((C.contMDiff_edgeBlockProj_EFE A) x)
-  have hΨ : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) 1
-      (fun y : X => (C.edgeHeightGlobal_EFE y - 4 * Δ, hh (C.edgeBlockProj_EFE y))) x :=
-    (((hTg.contMDiffAt.sub contMDiffAt_const).prodMk_space hF)).of_le (by simp)
-  have hmap := map_nhds_eq_of_mfderiv_surjective_at hΨ hrank
   have hOs : O ∩ Subtype.val '' (C.edgeProj_EFE ⁻¹' (U' : Set C.edgeBaseOpens_EFE)) ∈ 𝓝 x :=
     (hO.inter hO₁).mem_nhds ⟨hxO, hxO₁⟩
-  have himg : (fun y : X => (C.edgeHeightGlobal_EFE y - 4 * Δ, hh (C.edgeBlockProj_EFE y))) ''
-      (O ∩ Subtype.val '' (C.edgeProj_EFE ⁻¹' (U' : Set C.edgeBaseOpens_EFE))) ∈
-      𝓝 ((C.edgeHeightGlobal_EFE x - 4 * Δ, hh (C.edgeBlockProj_EFE x))) := by
-    rw [← hmap]
-    exact Filter.image_mem_map hOs
-  have hx0 : ((C.edgeHeightGlobal_EFE x - 4 * Δ, hh (C.edgeBlockProj_EFE x))) = (0, 0) := by
-    rw [hxT, hzero, sub_self]
-  rw [hx0] at himg
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp himg
-  have hv : ((r / 2, 0) : ℝ × ℝ) ∈ Metric.ball ((0, 0) : ℝ × ℝ) r := by
-    rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero,
-      abs_of_pos (half_pos hr), abs_zero]
-    exact max_lt (half_lt_self hr) hr
-  obtain ⟨p, ⟨hpO, p₁, hp₁U, rfl⟩, hpΨ⟩ := hball hv
-  have hp1 : C.edgeHeightGlobal_EFE p₁.1 - 4 * Δ = r / 2 := congrArg Prod.fst hpΨ
-  have hp2 : hh (C.edgeBlockProj_EFE p₁.1) = 0 := congrArg Prod.snd hpΨ
+  obtain ⟨p, hpOS, hpT, hpF0⟩ :=
+    exists_above_level_of_submersion_JN74 (T := C.edgeHeightGlobal_EFE)
+      (F := fun y => hh (C.edgeBlockProj_EFE y)) (x := x) (c := 4 * Δ)
+      (A := O ∩ Subtype.val '' (C.edgeProj_EFE ⁻¹' (U' : Set C.edgeBaseOpens_EFE)))
+      hTg.contMDiffAt hF hrank hxT hzero hOs
+  obtain ⟨hpO, p₁, hp₁U, rfl⟩ := hpOS
   have hpN : C.edgeBlockProj_EFE p₁.1 ∈ N := by
     rw [← C.edgeValB_edgeProj_EFE p₁]
     exact hU'U hp₁U
   obtain ⟨-, hFcomp⟩ := C.edge_descended_mfderiv_EFE A hN hhN
     (F := fun y => hh (C.edgeBlockProj_EFE y)) (fun _ => rfl) p₁ hpN
-  have hsubm := C.edge_proj_submersion_EFE A p₁
-  have hdF : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (C.edgeBlockProj_EFE y)) p₁.1 ≠ 0 := by
-    intro h0
-    apply hreg' _ hp₁U
-    rw [hFcomp] at h0
-    ext w
-    obtain ⟨v, rfl⟩ := hsubm w
-    exact congrArg (fun L => L v) h0
-  have hcl := Gaf02ChainE.mem_closure_neg_of_mfderiv_ne_zero_EFE (I := 𝓘(ℝ, E3)) hdF hp2
+  have hsubm : Function.Surjective (mfderiv 𝓘(ℝ, E3) (𝓡 1) C.edgeProj_EFE p₁) :=
+    C.edge_proj_submersion_EFE A p₁
+  have hdF : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (C.edgeBlockProj_EFE y)) p₁.1 ≠ 0 :=
+    mfderiv_ne_zero_of_comp_eq_of_surjective_JN74 C hFcomp hsubm (hreg' _ hp₁U)
+  have hcl := Gaf02ChainE.mem_closure_neg_of_mfderiv_ne_zero_EFE (I := 𝓘(ℝ, E3)) hdF hpF0
   have hW : IsOpen {y : X | C.edgeBlockProj_EFE y ∈ N} :=
     hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj_EFE
-  have hclM : p₁.1 ∈ closure ((edgeM2_EFE C K₃)ᶜ) := by
-    refine closure_mono ?_ (hW.closure_inter ⟨hcl, hpN⟩)
-    rintro y ⟨hy1, hy2⟩ hyM
-    have h1 := (hdef y hy2).mp hyM
+  have hpM : p₁.1 ∈ edgeM2_EFE C K₃ := (hdef p₁.1 hpN).mpr hpF0.ge
+  have hclM : p₁.1 ∈ closure ((edgeM2_EFE C K₃)ᶜ) :=
+    mem_closure_compl_of_mem_closure_neg_JN74 hW hpN hdef hcl
+  exact ⟨p₁.1, hpO, mem_frontier_of_mem_closure_compl_JN74 hpM hclM, hpT, p₁.2⟩
+where
+  /-- A `C^∞` submersion to `ℝ²` through `(c, 0)` meets the level
+  `{second coordinate = 0, first coordinate > c}` in every neighborhood. -/
+  exists_above_level_of_submersion_JN74
+      {T F : X → ℝ} {x : X} {c : ℝ} {A : Set X}
+      (hT : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ T x)
+      (hF : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F x)
+      (hsurj : Function.Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+        (fun y : X => (T y - c, F y)) x))
+      (hTx : T x = c) (hFx : F x = 0) (hA : A ∈ 𝓝 x) :
+      ∃ z ∈ A, c < T z ∧ F z = 0 := by
+    have hΨ : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) 1
+        (fun y : X => (T y - c, F y)) x :=
+      ((hT.sub contMDiffAt_const).prodMk_space hF).of_le (by simp)
+    have hmap := map_nhds_eq_of_mfderiv_surjective_at hΨ hsurj
+    have himg : (fun y : X => (T y - c, F y)) '' A ∈ 𝓝 ((T x - c, F x)) := by
+      rw [← hmap]
+      exact Filter.image_mem_map hA
+    have hx0 : (T x - c, F x) = (0, 0) := by rw [hTx, hFx, sub_self]
+    rw [hx0] at himg
+    obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp himg
+    have hv : ((r / 2, 0) : ℝ × ℝ) ∈ Metric.ball ((0, 0) : ℝ × ℝ) r := by
+      rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero,
+        abs_of_pos (half_pos hr), abs_zero]
+      exact max_lt (half_lt_self hr) hr
+    obtain ⟨z, hzA, hzΨ⟩ := hball hv
+    refine ⟨z, hzA, ?_, ?_⟩
+    · have h1 : T z - c = r / 2 := congrArg Prod.fst hzΨ
+      exact sub_pos.mp (h1.symm ▸ half_pos hr)
+    · exact congrArg Prod.snd hzΨ
+  /-- If `z` is a limit of points where `F < 0`, and near `z` the set `s` is
+  `{F ≥ 0}`, then `z` is a limit of points outside `s`. -/
+  mem_closure_compl_of_mem_closure_neg_JN74 {s W : Set X} {F : X → ℝ} {z : X}
+      (hW : IsOpen W) (hzW : z ∈ W)
+      (hdef : ∀ y : X, y ∈ W → (y ∈ s ↔ 0 ≤ F y))
+      (hcl : z ∈ closure {y : X | F y < 0}) :
+      z ∈ closure sᶜ := by
+    refine closure_mono ?_ (hW.closure_inter ⟨hcl, hzW⟩)
+    rintro y ⟨hy1, hy2⟩ hyS
+    have h1 := (hdef y hy2).mp hyS
     exact absurd hy1 (not_lt.mpr h1)
-  have hpM : p₁.1 ∈ edgeM2_EFE C K₃ := (hdef p₁.1 hpN).mpr hp2.ge
-  refine ⟨p₁.1, hpO, ⟨subset_closure hpM, ?_⟩, ?_, p₁.2⟩
-  · rw [interior_eq_compl_closure_compl]
-    exact not_not.mpr hclM
-  · exact sub_pos.mp (hp1.symm ▸ half_pos hr)
+  /-- A point of `s` that is also a limit of points outside `s` lies in `frontier s`. -/
+  mem_frontier_of_mem_closure_compl_JN74 {s : Set X} {z : X}
+      (hz : z ∈ s) (hcl : z ∈ closure sᶜ) : z ∈ frontier s := by
+    refine ⟨subset_closure hz, ?_⟩
+    rw [interior_eq_compl_closure_compl]
+    exact not_not.mpr hcl
+  /-- A nonzero descended derivative composed with a surjective edge projection is a
+  nonzero ambient derivative: `dF = d base ∘ d proj` at `p`, `d proj` is onto, and
+  `d base ≠ 0` force `dF ≠ 0`. -/
+  mfderiv_ne_zero_of_comp_eq_of_surjective_JN74
+      (C : Gaf02ChainEJA P.toLocalChartPacketsC14D.toLocalChartPacketsC14 Kj Ξ Γ S eg c cw cadj)
+      [ChartedSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens_EFE]
+      [IsManifold (𝓡 1) ∞ C.edgeBaseOpens_EFE]
+      {F : X → ℝ} {base : C.edgeBaseOpens_EFE → ℝ}
+      {p : C.edgeSource_EFE} {c : C.edgeBaseOpens_EFE}
+      (hcomp : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F p.1 =
+        (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) base c).comp
+          (mfderiv 𝓘(ℝ, E3) (𝓡 1) C.edgeProj_EFE p))
+      (hsurj : Function.Surjective (mfderiv 𝓘(ℝ, E3) (𝓡 1) C.edgeProj_EFE p))
+      (hbase : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) base c ≠ 0) :
+      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F p.1 ≠ 0 := by
+    intro h0
+    apply hbase
+    rw [hcomp] at h0
+    ext w
+    obtain ⟨v, rfl⟩ := hsurj w
+    exact congrArg (fun L => L v) h0
 
 
 /-- **The horizontal disks of the chain**: `H = ∂M₂ ∩ {x ∈ source | T x ≤ 4Δ}`
