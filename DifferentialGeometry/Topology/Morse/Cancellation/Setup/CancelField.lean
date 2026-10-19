@@ -464,7 +464,7 @@ theorem flow_mem_qBall_of_nonneg {y : Fin n → ℝ} (hy : morseNorm n y < c.D.r
     change morseNorm n (c.d.χ.symm (c.D.flow s' x)) ^ 2 ≤ B
     rw [morseNorm_sq_eq_negPart_add_posPart c.d.hk]
     have h2 := morseNorm_sq_eq_negPart_add_posPart c.d.hk y
-    nlinarith
+    linarith
 
 theorem flow_mem_qBall_of_nonpos {y : Fin n → ℝ} (hy : morseNorm n y < c.D.rm q c.hq) {t : ℝ}
     (ht0 : t ≤ 0) (ht : morseNorm n y ^ 2 - 2 * t < c.D.rm q c.hq ^ 2) :
