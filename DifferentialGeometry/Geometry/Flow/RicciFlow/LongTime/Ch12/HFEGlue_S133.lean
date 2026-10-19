@@ -394,24 +394,24 @@ theorem hFEcore_of_trace_S133
     hτGpos hr hK' hexpG (traceAtOfRestriction_CX2 H cut (hat := hat) X) hbound'
     (fun i hf hl U hU => hbarT i hf hl (hevent i hf hl) U hU) ru hau' hut'
   clear hbound' hbarT hevent
-  have hpt : (traceAtOfRestriction_CX2 H cut (hat := hat) X).point (H.activeStage ru)
-      (H.activeStage_mono (show restrictTime_CX2 H cut a₀ ≤ ru from ha₀u))
-      (H.activeStage_mono hut') =
-      restrictPoint_CX2 H cut u (X.point (s.history.activeStage u)
-        (s.history.activeStage_mono ha₀u) (s.history.activeStage_mono hut)) :=
+  -- The equality is consumed only by the final rewrite; infer its type from the
+  -- proof term rather than restating the large dependent point expression.  The
+  -- final traced-region proposition is exposed with `change` instead of a `key`
+  -- local definition, so the same dependent type is not stored twice; no
+  -- hypothesis, witness, bound or geometric term is changed.
+  have hpt :=
     eq_of_heq ((traceAtOfRestriction_point_heq_CX2 H cut (hat := hat) X u ha₀u hut).trans
       (restrictPoint_heq_CX2 H cut u (X.point (s.history.activeStage u)
         (s.history.activeStage_mono ha₀u) (s.history.activeStage_mono hut))).symm)
   rw [slice_isTracedRegion_iff_CX2 s u]
-  have key : H.isTracedRegion ru
+  change H.isTracedRegion ru
       (restrictPoint_CX2 H cut u (X.point (s.history.activeStage u)
         (s.history.activeStage_mono ha₀u) (s.history.activeStage_mono hut)))
-      (θ' * ρ / 40) (τs * (θ' * ρ) ^ 2) (1600 * K' * ((θ' * ρ) ^ 2)⁻¹) := by
-    rw [← hpt]
-    refine htr.mono hr (by linarith only [hr]) hdepth' (le_of_eq ?_)
-      (div_nonneg hK'.le (sq_nonneg (θ' * ρ / 40))) (le_of_eq ?_)
-    · rw [hτG]; ring
-    · exact hFEcore_inv_sq_S133 (θ' * ρ) K'
-  exact key
+      (θ' * ρ / 40) (τs * (θ' * ρ) ^ 2) (1600 * K' * ((θ' * ρ) ^ 2)⁻¹)
+  rw [← hpt]
+  refine htr.mono hr (by linarith only [hr]) hdepth' (le_of_eq ?_)
+    (div_nonneg hK'.le (sq_nonneg (θ' * ρ / 40))) (le_of_eq ?_)
+  · rw [hτG]; ring
+  · exact hFEcore_inv_sq_S133 (θ' * ρ) K'
 
 end GC.LongTime.Ch12
