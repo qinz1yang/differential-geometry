@@ -420,32 +420,33 @@ private theorem stage_adjust_0_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt 
   · exact adjust_contDiffAt_of_notMem_BAUGD 0 _ hz
 
 private theorem stage_adjust_1_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map) (C.g₁ p) := by
-  have hN := C.numbers
-  have hB := C.cutoff_bindings
   by_cases hz : C.g₁ p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 1)
   · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_one_V2_BAUGD hz
     have hx : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
         (actualSlotsV2_BAUGD S).stageCloud 1 := ⟨q, hq, rfl⟩
-    have hsg1 := (hN.1 1).2.1
-    have hr := stageRadius_bounds_V2_BAUGD DP hsg1.le hq
-    have hρ := S.rho_pos q.val
-    have hc0s : c 0 ≤ 3 * Sg 1 / 10 := hN.2.2.2.2.2.1
-    have he1 := C.g₁_error_lt_V2_BAUGD q.val
-    have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) 1 (C.g₁ q.val)
-      (S.boundaryOriginalMap q.val)
     have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 1 (C.g₁ q.val) -
         (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)‖ <
         DP.stageRadius 1 (Sg 1) ((actualSlotsV2_BAUGD S).stageProj 1
           (S.boundaryOriginalMap q.val)) := by
+      have hsg1 := (C.numbers.1 1).2.1
+      have hr := stageRadius_bounds_V2_BAUGD DP hsg1.le hq
+      have hρ := S.rho_pos q.val
+      have hc0s : c 0 ≤ 3 * Sg 1 / 10 := C.numbers.2.2.2.2.2.1
+      have he1 := C.g₁_error_lt_V2_BAUGD q.val
+      have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) 1 (C.g₁ q.val)
+        (S.boundaryOriginalMap q.val)
       exact stage_tube_lt_of_error_V2_BAUGD (hwx.trans_lt he1) hc0s hρ.le hr.1
         (mul_pos hsg1 hρ).le
-    have hscale := (hB.2.1.2.2.2.2 q.val 1 ⟨zero_le_one, le_rfl⟩).1
+    have hg₁ : C.g₁ q.val = (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map
+        (S.boundaryOriginalMap q.val) := C.g₁_apply_V2_BAUGD q.val
+    rw [hg₁] at hz' ⊢
+    have hscale := (C.cutoff_bindings.2.1.2.2.2.2 q.val 1 ⟨zero_le_one, le_rfl⟩).1
     rw [sub_self, zero_smul, zero_add, one_smul] at hscale
     have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
         0 < S.scaleMarker_BIF z} :=
       isOpen_lt continuous_const S.scaleMarker_BIF.continuous
     exact adjust_contDiffAt_BAUGD (C.slot 1) hx rfl hz'
-      (hB.2.1.1.contDiffAt (hopen.mem_nhds hscale))
+      (((hopen.contDiffOn_iff).mp (C.cutoff_bindings.2.1.1)) hscale)
   · exact adjust_contDiffAt_of_notMem_BAUGD 1 _ hz
 
 private theorem stage_adjust_2_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map) (C.g₂ p) := by
