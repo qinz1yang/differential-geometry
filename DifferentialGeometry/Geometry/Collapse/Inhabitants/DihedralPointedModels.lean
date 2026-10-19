@@ -83,7 +83,6 @@ theorem dihedralInteriorPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
       (dihedralMetric.{u} ε L hε hL) =
       (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen U := by
   obtain ⟨hjm, _hfun, hmetric, _hballs⟩ := dihedralInteriorPartial_data.{u} ε L hε hL s hs hsL A
-  haveI : IsManifold (𝓡 3) ∞ sphereCylinderRechart := inferInstance
   rw [← hmetric]
   apply SmoothRiemannianMetric.ext_inner
   intro z v w

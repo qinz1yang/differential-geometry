@@ -756,7 +756,7 @@ theorem exists_fine_partner [SigmaCompactSpace M] {p q : M}
 theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ crit) (hq : q ∈ crit)
-    {ε δ r' : ℝ} (hε : 0 < ε) (hεδ : ε < δ) (hr' : 0 < r') (hr'ε : r' ^ 2 < ε)
+    {ε δ r' : ℝ} (hε : 0 < ε) (hεδ : ε < δ) (_hr' : 0 < r') (hr'ε : r' ^ 2 < ε)
     (hD : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 24 * ε < D.rm x hx ^ 2 ∧
       (D.chart x hx).r₀ < r')
     (hR : ∀ x hx, (D.chart x hx).R ^ 2 < 2 * δ)
