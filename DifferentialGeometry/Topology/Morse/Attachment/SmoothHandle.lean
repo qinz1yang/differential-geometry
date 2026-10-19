@@ -505,7 +505,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     exact lt_min ha (lt_min (sq_pos_of_pos hRpos) (sq_pos_of_pos hR'pos))
   have hε₀ : 0 < ε₀ := by
     dsimp [ε₀]
-    positivity
+    exact div_pos hminpos (by norm_num)
   have hδ₀ : 0 < δ₀ := by
     dsimp [δ₀]
     have hsqrt : 0 < Real.sqrt ε₀ := Real.sqrt_pos.2 hε₀
@@ -521,6 +521,17 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     have hdiv : min a (min (R ^ 2) (R' ^ 2)) / 16 ≤ min (R ^ 2) (R' ^ 2) / 16 := by
       exact div_le_div_of_nonneg_right hle (by norm_num : (0 : ℝ) ≤ 16)
     exact hdiv
+  have hεR2 : ε₀ ≤ R ^ 2 / 16 :=
+    le_trans hεmin (div_le_div_of_nonneg_right (min_le_left (R ^ 2) (R' ^ 2))
+      (by norm_num : (0 : ℝ) ≤ 16))
+  have hεR'2 : ε₀ ≤ R' ^ 2 / 16 :=
+    le_trans hεmin (div_le_div_of_nonneg_right (min_le_right (R ^ 2) (R' ^ 2))
+      (by norm_num : (0 : ℝ) ≤ 16))
+  have hbound : 4 * ε₀ + 9 * (ε₀ / 16) / 4 ≤
+      265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 := by
+    linarith only [hεmin]
+  have hR2pos : 0 < R ^ 2 := sq_pos_of_pos hRpos
+  have hR'2pos : 0 < R' ^ 2 := sq_pos_of_pos hR'pos
   have hsqδ : δ₀ ^ 2 = ε₀ / 16 := by
     dsimp [δ₀]
     rw [div_pow]
@@ -528,31 +539,23 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     ring
   have hR' : 4 * ε₀ + 9 * δ₀ ^ 2 / 4 < R ^ 2 := by
     rw [hsqδ]
-    have hbound : 4 * ε₀ + 9 * (ε₀ / 16) / 4 ≤ 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 := by
-      linarith only [hεmin]
     have h265 : 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 < R ^ 2 := by
       have h1 : min (R ^ 2) (R' ^ 2) ≤ R ^ 2 := min_le_left (R ^ 2) (R' ^ 2)
-      linarith only [h1, sq_pos_of_pos hRpos]
+      linarith only [h1, hR2pos]
     exact lt_of_le_of_lt hbound h265
   have hΦr : 4 * ε₀ + 9 * δ₀ ^ 2 / 4 < R' ^ 2 := by
     rw [hsqδ]
-    have hbound : 4 * ε₀ + 9 * (ε₀ / 16) / 4 ≤ 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 := by
-      linarith only [hεmin]
     have h265 : 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 < R' ^ 2 := by
       have h1 : min (R ^ 2) (R' ^ 2) ≤ R' ^ 2 := min_le_right (R ^ 2) (R' ^ 2)
-      linarith only [h1, sq_pos_of_pos hR'pos]
+      linarith only [h1, hR'2pos]
     exact lt_of_le_of_lt hbound h265
   have hδε : 9 * δ₀ ^ 2 < 4 * ε₀ := by
     rw [hsqδ]
     linarith only [hε₀]
   have hεR : Real.sqrt (2 * ε₀) ≤ R := by
     have hsq : (Real.sqrt (2 * ε₀)) ^ 2 ≤ R ^ 2 := by
-      rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε₀)]
-      have hle : 2 * ε₀ ≤ R ^ 2 := by
-        have h1 : ε₀ ≤ R ^ 2 / 16 := le_trans hεmin (by
-          have hle' := min_le_left (R ^ 2) (R' ^ 2)
-          linarith only [hle'])
-        linarith only [h1, sq_nonneg R]
+      rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 2) hε₀))]
+      have hle : 2 * ε₀ ≤ R ^ 2 := by linarith only [hεR2, hR2pos]
       exact hle
     have hnonneg : 0 ≤ Real.sqrt (2 * ε₀) := Real.sqrt_nonneg _
     have habs := sq_le_sq.mp hsq
@@ -582,20 +585,20 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     exact no_critical_point_morseModifiedFunction (H := H) (M := M) hk c ε₀ δ₀ R R' a hε₀ hδ₀ hδε
       hR' hΦr hRpos hR'pos hεa I f p χ hχ0val hnorm hχsource hχsymmOn hχon hunique hx
   obtain ⟨v, Φ, hv, hsupp, hdfOn, hrate, hrest⟩ :=
-    no_critical_value_transport (I := I) (f := g) hgmd (by linarith : c - ε₀ ≤ c + ε₀)
+    no_critical_value_transport (I := I) (f := g) hgmd (by linarith only [hε₀] : c - ε₀ ≤ c + ε₀)
       hcompactG hregularG
   obtain ⟨hcomplete, htransport, htie⟩ := hrest.1
   let r₀ : ℝ := Real.sqrt (2 * ε₀)
   let δ₁ : ℝ := 3 * ε₀ / 2
   have hr₀ : r₀ ≠ 0 := by
     dsimp [r₀]
-    exact ne_of_gt (Real.sqrt_pos.2 (by positivity : 0 < 2 * ε₀))
+    exact ne_of_gt (Real.sqrt_pos.2 (mul_pos (by norm_num : (0 : ℝ) < 2) hε₀))
   have hr₀sq : r₀ ^ 2 = 2 * ε₀ := by
     dsimp [r₀]
-    rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε₀)]
+    rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 2) hε₀))]
   have hδ₁₀ : 0 < δ₁ := by
     dsimp [δ₁]
-    positivity
+    exact div_pos (mul_pos (by norm_num : (0 : ℝ) < 3) hε₀) (by norm_num : (0 : ℝ) < 2)
   have hδ₁r : δ₁ < r₀ ^ 2 := by
     rw [hr₀sq]
     dsimp [δ₁]
@@ -605,11 +608,8 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     have hsix : 2 * ε₀ + 2 * (2 * ε₀) = 6 * ε₀ := by ring
     rw [hsix]
     have hsq : (Real.sqrt (6 * ε₀)) ^ 2 ≤ R ^ 2 := by
-      rw [Real.sq_sqrt (by positivity : 0 ≤ 6 * ε₀)]
-      have h1 : ε₀ ≤ R ^ 2 / 16 := le_trans hεmin (by
-        have hle' := min_le_left (R ^ 2) (R' ^ 2)
-        linarith only [hle'])
-      linarith only [h1, sq_nonneg R]
+      rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 6) hε₀))]
+      linarith only [hεR2, hR2pos]
     exact le_of_sq_le_sq hsq (le_of_lt hRpos)
   let data : MorseChart (m + 1) k hk c I f :=
     { p := p, R := R, smoothRadius := R', ε := ε₀, χ := χ, map_zero := hχ0val,
@@ -710,7 +710,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
   have hηpos : 0 < η := by
     have h : 0 ≤ max (c - ε₀ - m) 0 := le_max_right (c - ε₀ - m) 0
     dsimp [η]
-    linarith
+    linarith only [h]
   have hηmain : ∀ x : M, g x ≤ c - ε₀ - η → Φ.toEquiv x = x := by
     intro x hx
     have hnot : x ∉ tsupport v := by
@@ -719,7 +719,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
       have hlt : c - ε₀ - η < m := by
         dsimp [η]
         have hmax : c - ε₀ - m ≤ max (c - ε₀ - m) 0 := le_max_left _ _
-        linarith
+        linarith only [hmax]
       exact (not_lt_of_ge hle) (lt_of_le_of_lt hx hlt)
     have hflow : curveAt v hcomplete x ((c - ε₀) - (c + ε₀)) = x := by
       exact curveAt_eq_self_of_not_mem_tsupport v hv hcomplete hnot _
@@ -755,7 +755,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
   have hcelladj : Nonempty (HomotopyEquivUnder
       (X := SublevelSpace f (c - ε₀)) (Y := SublevelSpace f (c + ε₀))
       (Z := CellAdjunctionSpace k (cellAttachingMap hk c data))
-      (toBase := sublevelInclusion f (by linarith [hε₀]))
+      (toBase := sublevelInclusion f (by linarith only [hε₀]))
       (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k)
         (cellAttachingMap hk c data))
         (continuous_adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data)))) :=
@@ -773,11 +773,8 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
         have hsix : 2 * ε₀ + 2 * (2 * ε₀) = 6 * ε₀ := by ring
         rw [hsix]
         have hsq : (Real.sqrt (6 * ε₀)) ^ 2 < data.smoothRadius ^ 2 := by
-          rw [Real.sq_sqrt (by positivity : 0 ≤ 6 * ε₀)]
-          have h1 : ε₀ ≤ R' ^ 2 / 16 := le_trans hεmin (by
-            have hle' := min_le_right (R ^ 2) (R' ^ 2)
-            linarith only [hle'])
-          linarith only [h1, sq_pos_of_pos hR'pos]
+          rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 6) hε₀))]
+          linarith only [hεR'2, hR'2pos]
         have hlt : |Real.sqrt (6 * ε₀)| < data.smoothRadius :=
           abs_lt_of_sq_lt_sq hsq (le_of_lt hR'pos)
         have hnonneg : 0 ≤ Real.sqrt (6 * ε₀) := Real.sqrt_nonneg _
@@ -786,10 +783,11 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
         intro x hx
         rcases hunique x (by
           rw [hx]
-          constructor <;> linarith [hεa]) with hxp | hcrit
+          constructor <;> linarith only [hεa, hε₀]) with hxp | hcrit
         · exfalso
           have hc' : f x = c := by rw [hxp, hfp]
-          linarith
+          have hsub : c - ε₀ = c := hx.symm.trans hc'
+          exact (ne_of_gt hε₀) (sub_eq_self.mp hsub)
         · exact hcrit
       rcases morse_smooth_handle_attachment_cell hk c ε₀ r₀ I f data hε₀ hr₀ hεr₀ hεr₀'
         hf hreg_f with
