@@ -135,26 +135,24 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     hΞs.isEmbedding.injective
   rw [← hyz] at hgrad hRy ⊢
   let C2 := max Cw (Cgrad : ℝ)
-  have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
-      |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
-        (Ξ z).val.val w)| ≤
-        C2 * metricScalarAt (Gk.flow.base.metric t) (Ξ z).val.val *
-          Real.sqrt (metricScalarAt (Gk.flow.base.metric t) (Ξ z).val.val) *
-          Real.sqrt ((Gk.flow.base.metric t).inner (Ξ z).val.val w w) := by
-    intro w
-    refine (hgrad w).trans ?_
-    have hRpos : 0 ≤ Gk.flow.scalar t (Ξ z).val.val := (hqcan.trans hRy).le
-    exact mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_right (le_max_right Cw (Cgrad : ℝ)) hRpos)
-        (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
+  -- The gradient bound and the metric lower bound below are kept inline
+  -- rather than bound by a separate `have`: their type ascriptions repeat
+  -- the large `metricScalarAt` and `SpatialCanonicalWitness` terms, and
+  -- inlining lets `hwin` and `hplace` supply the expected types directly.
+  -- This is a proof-only presentation change: it adds no assumptions, no
+  -- auxiliary declarations, and leaves the statement and all other declarations
+  -- byte-identical.
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
-    (Gk.flow.base.metric t) (fun w => (Ξ w).val.val) hΦ hq z hgradY
-  have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
-      (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
-        (S.base.metric T).inner v w w := fun v w =>
-    (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v
-      (fun i hi => ((hclose T hTmem).2 i hi v).le)).1 w
+    (Gk.flow.base.metric t) (fun w => (Ξ w).val.val) hΦ hq z
+    (fun w => by
+      refine (hgrad w).trans ?_
+      have hRpos : 0 ≤ Gk.flow.scalar t (Ξ z).val.val :=
+        (hqcan.trans hRy).le
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_max_right Cw (Cgrad : ℝ)) hRpos)
+          (Real.sqrt_nonneg _))
+        (Real.sqrt_nonneg _))
   have hlow := (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ z
     (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
   rw [metricScalarAt_restrictOpen] at hlow
@@ -163,25 +161,28 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < D + 1 := by
     rw [hzx]
     linarith only [hxD, hrD]
-  obtain ⟨hcpt, -⟩ := hplace D L z hL0 hzr Q T hTΘ (S.base.metric T) hinner
+  obtain ⟨hcpt, -⟩ := hplace D L z hL0 hzr Q T hTΘ (S.base.metric T)
+    (fun v w =>
+      (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v
+        (fun i hi => ((hclose T hTmem).2 i hi v).le)).1 w)
   have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
       (Gk.flow.base.metric t)) (fun w => (Ξ w).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
-    have hgS' : ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
-          C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
-            Real.sqrt ((S.base.metric T).inner z v v) := by
-      change ∀ v : TangentSpace I3 z,
-        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
-          C2 * metricScalarAt (S.base.metric T) z *
-            Real.sqrt (metricScalarAt (S.base.metric T) z) *
-            Real.sqrt ((S.base.metric T).inner z v v)
-      rw [hST]
-      exact hgS
+    -- The gradient bound is supplied inline here as well: `hwin` fixes the
+    -- expected scalar-bound shape, so the `change` below only aligns
+    -- `S.scalar` with `metricScalarAt` once and no separate local
+    -- ascription for this bound is needed.
     obtain ⟨W, hW⟩ := hwin Q T hT0 (hTθ.trans hθΘ) S hS3
       (fun τ hτ i hi v => (hclose τ hτ).1 i hi v) z (by rw [hzx]; linarith only [hxD, hΛL]) C2
-      (le_max_left _ _) hgS'
+      (le_max_left _ _) (by
+        change ∀ v : TangentSpace I3 z,
+          |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+            C2 * metricScalarAt (S.base.metric T) z *
+              Real.sqrt (metricScalarAt (S.base.metric T) z) *
+              Real.sqrt ((S.base.metric T).inner z v v)
+        rw [hST]
+        exact hgS)
     refine ⟨W, hW, ?_⟩
     have hRS : 1 / 2 ≤ metricScalarAt (S.base.metric T) z := by linarith only [hlow, hQ1]
     have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.base.metric T) z) := by
@@ -200,9 +201,10 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       rw [scaleMetric_inner, scaleMetric_inner, ← mul_assoc, inv_mul_cancel₀ hq.ne', one_mul]
   rw [← hscale]
-  exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq)),
-    SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
-      (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)⟩
+  exact
+    ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq)),
+      SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
+        (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)⟩
 
 end RetainedCoreHistory
 
