@@ -83,13 +83,13 @@ theorem dihedralInteriorPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
       (dihedralMetric.{u} ε L hε hL) =
       (dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen U := by
   obtain ⟨hjm, _hfun, hmetric, _hballs⟩ := dihedralInteriorPartial_data.{u} ε L hε hL s hs hsL A
+  haveI : IsManifold (𝓡 3) ∞ sphereCylinderRechart := inferInstance
+  rw [← hmetric]
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
-  rw [PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner]
-  have h := congrArg (fun g : SmoothRiemannianMetric (𝓡 3) sphereCylinderRechart =>
-    g.inner (z : sphereCylinderRechart) v w) hmetric
-  rw [localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3) _ _ hjm (z : sphereCylinderRechart) v w] at h
-  exact h
+  rw [PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3)
+    _ _ hjm (z : sphereCylinderRechart) v w]
 
 theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : ℕ → ℝ) (hL : ∀ i, 0 < L i),
   (∀ i, 0 < s i) → (∀ i, s i < L i) →
