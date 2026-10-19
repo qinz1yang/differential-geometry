@@ -162,16 +162,28 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall
                 (AddCircle.parameterDerivativeHsPi g 1 (f₀ + v.val) i)) x)) := by
   let D :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
+      (tensorHsCongrL g 0 0 (by norm_num1 : ((1 : ℕ) : ℝ) = 1)).comp
         (AddCircle.parameterDerivativeHs g 1))
   let F : (ι → ℝ) → ℝ := fun p => graphDiffusionCoefficient (WithLp.toLp 2 p)
-  have hF : ContDiff ℝ ∞ F := contDiff_graphDiffusionCoefficient.comp
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff
-  obtain ⟨r, hr, C, N, hN, _, hNe, _⟩ := exists_scalarH1_composition_on_ball
-    g F hF.contDiffOn isOpen_univ (D f₀) (subset_univ _)
+  have hF : ContDiff ℝ ∞ F := contDiff_graphDiffusionCoefficient_comp_toLp
+  have hcomp : ∃ r : ℝ, 0 < r ∧ ∃ C : ℝ≥0,
+      ∃ N : Metric.ball (D f₀) r → TensorHs g 0 0 1,
+        LipschitzWith C N ∧
+        ∀ u x, scalarH1ToContinuous g (N u) x =
+          F (scalarH1PiToContinuous g u x) := by
+    obtain ⟨r, hr, C, N, hN, _, hNe, _⟩ := exists_scalarH1_composition_on_ball
+      g F hF.contDiffOn isOpen_univ (D f₀) (subset_univ _)
+    exact ⟨r, hr, C, N, hN, hNe⟩
+  obtain ⟨r, hr, C, N, hN, hNe⟩ := hcomp
   exact exists_lipschitz_comp_linear_add_on_closedBall D f₀ hr N hN
     (fun w a => ∀ x, scalarH1ToContinuous g a x =
       F (fun i => scalarH1ToContinuous g (w i) x))
     (fun w x => hNe w x)
+where
+  contDiff_graphDiffusionCoefficient_comp_toLp :
+      ContDiff ℝ ∞ (fun p : ι → ℝ =>
+        graphDiffusionCoefficient (WithLp.toLp 2 p)) := by
+    exact contDiff_graphDiffusionCoefficient.comp
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff
 
 end DifferentialGeometry.Analysis.Parabolic
