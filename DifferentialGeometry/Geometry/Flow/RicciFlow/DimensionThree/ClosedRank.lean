@@ -56,9 +56,14 @@ private theorem curvature_rank_spreading_on_closed_interval
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  obtain ⟨ι, _, hmetric, A, hA, _, _, hAcont, hevol⟩ :=
+  choose ι hιspec using
     exists_uhlenbeck_curvatureOperator_sections_evolution_on_closed_interval
       (F := F) (V := V) S hS ha hT hslab hreg ⟨le_rfl, hT.le⟩ hdim ι₀ hι₀ h₀
+  have hmetric := hιspec.2.1
+  choose A hAspec using hιspec.2.2
+  have hA := hAspec.1
+  have hAcont := hAspec.2.2.2.1
+  have hevol := hAspec.2.2.2.2
   let cov₀ (q : ℝ) (hq : q ∈ Ioo 0 T) :
       CovariantDerivative I (⋀[ℝ]^2 F) (fun z => ⋀[ℝ]^2 (V z)) := (hevol q hq).choose
   have hmid : T / 2 ∈ Ioo 0 T := ⟨half_pos hT, half_lt_self hT⟩
