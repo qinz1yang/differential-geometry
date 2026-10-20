@@ -88,13 +88,21 @@ theorem exists_continuousOn_parameterDerivative_representative
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ (1 : ℝ) + 1))
-  let D := (scalarH1PiToContinuous (ι := ι) g).comp
-    ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))).comp
-          ((AddCircle.parameterDerivativeHsPi g 1).comp L))
-  have hd : ContinuousOn (fun t => D (w t)) (Icc 0 T) :=
-    D.continuous.comp_continuousOn hw
+  let D : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 1)) →
+      C(AddCircle (1 : ℝ), ι → ℝ) :=
+    fun z => scalarH1PiToContinuous (ι := ι) g
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+        tensorHsInclusion (g := g) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
+        (AddCircle.parameterDerivativeHsPi g 1 (L z)))
+  let d : ℝ → C(AddCircle (1 : ℝ), ι → ℝ) := fun t => D (w t)
+  have hd : ContinuousOn d (Icc 0 T) := by
+    exact (scalarH1PiToContinuous (ι := ι) g).continuous.comp_continuousOn
+      ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+        tensorHsInclusion (g := g) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))).continuous.comp_continuousOn
+        ((AddCircle.parameterDerivativeHsPi g 1).continuous.comp_continuousOn
+          (L.continuous.comp_continuousOn hw)))
   have hder : ∀ t ∈ Icc 0 T, ∀ x : ℝ,
       HasDerivAt (fun y : ℝ => scalarH1PiToContinuous g (u.toFun t)
         (y : AddCircle (1 : ℝ))) (D (w t) (x : AddCircle (1 : ℝ))) x := by
@@ -108,7 +116,7 @@ theorem exists_continuousOn_parameterDerivative_representative
       intro i
       exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w t i)).symm
     exact hlo ▸ h
-  refine ⟨fun t => D (w t), continuousOn_scalarH1PiToContinuous_apply g u.continuousOn_toFun,
+  refine ⟨d, continuousOn_scalarH1PiToContinuous_apply g u.continuousOn_toFun,
     hd, ?_, ?_, hder, ?_⟩
   · exact (hd.comp continuousOn_snd (fun _ h => h.2)).eval continuousOn_fst
   · intro t ht
