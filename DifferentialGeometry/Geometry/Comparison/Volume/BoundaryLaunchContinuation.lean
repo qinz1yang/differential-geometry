@@ -52,8 +52,8 @@ theorem boundary_original_launch_continuation (g : SmoothRiemannianMetric I M) :
   let a := T / 2
   let η : ℝ → M := fun t => ((k.geodesicFlow seed (t - a)).proj : M)
   let R : ℝ → M := fun t => if t ≤ a then γ t else η t
-  have ha : 0 < a := by dsimp only [a]; exact half_pos hT
-  have haT : a < T := by dsimp only [a]; exact half_lt_self hT
+  have ha : 0 < a := by dsimp only [a]; positivity
+  have haT : a < T := by dsimp only [a]; linarith
   have hηsmooth (t : ℝ) (ht : (seed, t - a) ∈ k.geodesicFlowDomain) :
       ContMDiffAt 𝓘(ℝ) I ∞ η t := by
     have htime : ContMDiffAt 𝓘(ℝ) 𝓘(ℝ) ∞ (fun s : ℝ => s - a) t :=
@@ -64,35 +64,20 @@ theorem boundary_original_launch_continuation (g : SmoothRiemannianMetric I M) :
     exact houter.comp (f := fun s : ℝ => s - a) t htime
   have hηgeo (t : ℝ) (ht : (seed, t - a) ∈ k.geodesicFlowDomain) :
       HasGeodesicEquationAt g η t := by
-    have harg : t - a = (1 : ℝ) * t + -a := by ring
-    have hγ' : HasGeodesicEquationAt g
-        (fun s : ℝ => ((k.geodesicFlow seed s).proj : M)) (1 * t + -a) := by
-      have h := (hfull (t - a) ht).2.1
-      rw [harg] at h
-      exact h
-    have hshift := hasGeodesicEquationAt_comp_affine (c := 1) (d := -a) (t := t) hγ'
-    have hfun : (fun s : ℝ => ((k.geodesicFlow seed (1 * s + -a)).proj : M)) = η := by
-      funext s
-      change ((k.geodesicFlow seed (1 * s + -a)).proj : M) =
-        ((k.geodesicFlow seed (s - a)).proj : M)
-      rw [one_mul, sub_eq_add_neg]
-    rw [hfun] at hshift
-    exact hshift
+    simpa only [η, one_mul, sub_eq_add_neg] using hasGeodesicEquationAt_comp_affine
+      (c := 1) (d := -a) (t := t)
+      (by simpa only [one_mul, sub_eq_add_neg] using (hfull (t - a) ht).2.1)
   have hηinterior (t : ℝ) (ht : (seed, t - a) ∈ k.geodesicFlowDomain) :
       I.IsInteriorPoint (η t) := (hfull (t - a) ht).2.2
   have hjoin : R =ᶠ[𝓝 a] η := by
     filter_upwards [Metric.ball_mem_nhds a hε] with t ht
     by_cases hta : t ≤ a
     · have hs : t - a ∈ Metric.ball (0 : ℝ) ε := by
-        rw [Metric.mem_ball, Real.dist_eq, sub_zero]
-        rw [Metric.mem_ball, Real.dist_eq] at ht
-        exact ht
+        simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using ht
       have heq := (hmatch (t - a) hs).2.symm
       change (if t ≤ a then γ t else η t) = η t
       rw [ite_eq_left hta]
-      have harg : t - a + T / 2 = t := by dsimp only [a]; ring
-      rw [harg] at heq
-      exact heq
+      simpa only [a, sub_add_cancel] using heq
     · change (if t ≤ a then γ t else η t) = η t
       rw [ite_eq_right hta]
   have hopen : IsOpen {t : ℝ | 0 < t ∧ (t < a ∨
