@@ -75,21 +75,29 @@ theorem exists_unique_fundamentalClass_of_exists_of_localOrientationClass_genera
       absoluteToRelative M ({y}ᶜ) 3 z = localOrientationClass o y := by
   classical
   obtain ⟨z, hz⟩ := hexists
-  let e := localIntegralHomologyEquivInt (M := M) x
-  obtain ⟨u, hu⟩ := (isUnit_apply_iff_bijective_zsmul e (localOrientationClass o x)).mpr hlocal
-  have he : e.toLinearMap (localOrientationClass o x) = (u : ℤ) := by
-    simpa using hu.symm
-  have hsurj : Function.Surjective
-      (e.toLinearMap.comp (absoluteToRelative M ({x}ᶜ) 3).hom) := by
+  obtain ⟨φ, hφc, hφa⟩ :=
+    (bijective_zsmul_iff_exists_dualBasis (localOrientationClass o x)).mp hlocal
+  have hz' : (absoluteToRelative M ({x}ᶜ) 3).hom z = localOrientationClass o x := hz x
+  have hAsurj : Function.Surjective ((absoluteToRelative M ({x}ᶜ) 3).hom) := by
+    intro w
+    refine ⟨(φ w) • z, ?_⟩
+    rw [map_zsmul, hz']
+    exact (hφa w).symm
+  have hφsurj : Function.Surjective φ := by
     intro n
-    refine ⟨(n * ((u⁻¹ : ℤˣ) : ℤ)) • z, ?_⟩
-    rw [LinearMap.comp_apply, map_zsmul, hz x, map_zsmul, he, smul_eq_mul, mul_assoc,
-      Units.inv_mul, mul_one]
-  have hinj : Function.Injective
-      (absoluteToRelative M ({x}ᶜ) 3).hom := fun a b hab =>
-    (bijective_of_surjective_linearMap_int_of_nonempty_linearEquiv_int hcyclic
-      (e.toLinearMap.comp (absoluteToRelative M ({x}ᶜ) 3).hom) hsurj).1
-      (by rw [LinearMap.comp_apply, LinearMap.comp_apply, hab])
+    refine ⟨n • localOrientationClass o x, ?_⟩
+    rw [map_zsmul, hφc, smul_eq_mul, mul_one]
+  have hsurj : Function.Surjective
+      (φ.comp (absoluteToRelative M ({x}ᶜ) 3).hom) := by
+    intro n
+    obtain ⟨w, hw⟩ := hφsurj n
+    obtain ⟨a, ha⟩ := hAsurj w
+    exact ⟨a, by rw [LinearMap.comp_apply, ha, hw]⟩
+  have hinj : Function.Injective (absoluteToRelative M ({x}ᶜ) 3) := by
+    intro a b hab
+    refine (bijective_of_surjective_linearMap_int_of_nonempty_linearEquiv_int hcyclic
+      (φ.comp (absoluteToRelative M ({x}ᶜ) 3).hom) hsurj).1 ?_
+    simpa using congrArg φ hab
   exact exists_unique_fundamentalClass_of_exists o ⟨z, hz⟩ ⟨x, hinj⟩
 
 theorem exists_unique_fundamentalClass_of_realizationInput_of_topHomologyInfiniteCyclic
