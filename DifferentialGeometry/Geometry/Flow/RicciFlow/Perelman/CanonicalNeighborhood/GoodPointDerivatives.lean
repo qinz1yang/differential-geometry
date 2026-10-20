@@ -624,14 +624,16 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   have hsqrtK0 : 0 < Real.sqrt K0 := Real.sqrt_pos.2 hK0pos
   obtain ⟨C1, hC10, hC1⟩ := hshi 1 2 K0 (Real.sqrt K0) (by norm_num) hK0pos hsqrtK0
   obtain ⟨C2, hC20, hC2⟩ := hshi 2 2 K0 (Real.sqrt K0) (by norm_num) hK0pos hsqrtK0
-  refine ⟨goodPointConst (Module.finrank ℝ E) clap C1 C2 K,
-    goodPointConst_nonneg hclap hC10 hC20 hK0, ?_⟩
+  set CStar := goodPointConst (Module.finrank ℝ E) clap C1 C2 K with hCStardef
+  have hCStar_nonneg : 0 ≤ CStar :=
+    goodPointConst_nonneg hclap hC10 hC20 hK0
+  refine ⟨CStar, hCStar_nonneg, ?_⟩
   intro M _ _ _ _ _ _ _ _ T hT S hS x t eps heps0 heps4 hgood
   obtain ⟨W⟩ := isGoodPoint_mono (I := I) heps4 (by norm_num) hgood
   set Q := S.scalar t x with hQdef
   have hQpos : 0 < Q := W.scalar_pos
   have hinv4 : ((1 / 4 : ℝ) * Q)⁻¹ = 4 / Q := by
-    field_simp
+    rw [show (1 / 4 : ℝ) * Q = Q / 4 by ring, inv_div]
   have hwin : Set.Icc (t - 4 / Q) t ⊆ Set.Ico (0 : ℝ) T := by
     have h := W.window_mem
     rwa [hinv4] at h
@@ -641,7 +643,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   have htT : t < T := (hwin ⟨by linarith only [h4Q], le_rfl⟩).2
   have hQt : (4 : ℝ) ≤ Q * t := by
     have h : 4 / Q ≤ t := by linarith only [hlow]
-    calc (4 : ℝ) = Q * (4 / Q) := by field_simp
+    calc (4 : ℝ) = Q * (4 / Q) := (mul_div_cancel₀ (4 : ℝ) hQpos.ne').symm
       _ ≤ Q * t := mul_le_mul_of_nonneg_left h hQpos.le
   set tau := t - 2 / Q with htaudef
   have h2Q : 0 < 2 / Q := by positivity
@@ -651,16 +653,20 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   have htau_mem : tau ∈ (RealTimeInterval.closedOpen 0 T hT).carrier := by
     refine hwin ⟨by rw [htaudef]; linarith only [h24],
       by rw [htaudef]; linarith only [h2Q]⟩
+  clear h2Q h24 hwin hinv4
   set P := parabolicSolution (I := I) S tau Q hQpos htau_mem with hPdef
   have hPsol : IsSolutionOn (I := I) P := parabolicSolution_isSolutionOn (I := I) S hS tau Q hQpos htau_mem
   set alpha := -(Q * tau) with halphadef
   set omega := Q * (T - tau) with homegadef
   have halpha : alpha < 0 := by
-    have hqt : Q * tau = Q * t - 2 := by rw [htaudef]; field_simp
+    have hqt : Q * tau = Q * t - 2 := by
+      rw [htaudef, mul_sub, mul_div_cancel₀ (2 : ℝ) hQpos.ne']
     rw [halphadef, hqt]
     linarith only [hQt]
   have homega : (2 : ℝ) < omega := by
-    have h1 : Q * (T - tau) = Q * (T - t) + 2 := by rw [htaudef]; field_simp; ring
+    have hsub : T - (t - 2 / Q) = T - t + 2 / Q := by ring
+    have h1 : Q * (T - tau) = Q * (T - t) + 2 := by
+      rw [htaudef, hsub, mul_add, mul_div_cancel₀ (2 : ℝ) hQpos.ne']
     have h2 : 0 < Q * (T - t) := mul_pos hQpos (sub_pos.mpr htT)
     rw [homegadef, h1]
     linarith only [h2]
@@ -675,12 +681,12 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     rfl
   set S' := P.cast (RealTimeInterval.closedOpen alpha omega hao) with hS'def
   have hS'sol : IsSolutionOn (I := I) S' := isSolutionOn_cast hPsol hcarrier hregular
+  clear hPsol hcarrier hregular
   have hmetric : ∀ s : ℝ, S'.base.metric s = witnessGhat (I := I) W (s - 2) := by
     intro s
     have hpt : parabolicTime tau Q s = parabolicTime t Q (s - 2) := by
       unfold parabolicTime
-      rw [htaudef]
-      field_simp
+      rw [htaudef, sub_div]
       ring
     simp only [hS'def, SolutionOn.cast_base, hPdef, parabolicSolution_metric, witnessGhat,
       rescaledMetric, hpt]
@@ -735,6 +741,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     rw [hconv]
     exact witnessSourceCurvature (I := I) hK0 W hmodelball
       ⟨by linarith only [hs.1], by linarith only [hs.2]⟩ hyimg
+  clear hcap hmetric hmodelball hcompact hsub hballeq W hKmodel hgood heps0 heps4
   have hxdist : DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x x ≤
       ENNReal.ofReal (Real.sqrt K0 / (2 * Real.sqrt K0)) := by
     rw [riemannianEDistOf_self]
@@ -746,6 +753,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   have hshi1 := hC1 M S' hS'sol x halpha homega hcompact' hu 2 ⟨by norm_num, le_rfl⟩ x hxdist
   have hshi2 := hC2 M S' hS'sol x halpha homega hcompact' hu 2 ⟨by norm_num, le_rfl⟩ x hxdist
   have hshi0 := hu 2 ⟨by norm_num, le_rfl⟩ x hxdist0
+  clear hC1 hC2 hu hcompact' hxdist hxdist0 hS'sol
   have hjet : ∀ k : ℕ, nablaKRm04NormSqIntrinsic (I := I) S k t x =
       Q ^ (2 + k) * nablaKRm04NormSqIntrinsic (I := I) S' k 2 x := by
     intro k
@@ -757,14 +765,13 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     have hpt : parabolicTime tau Q 2 = t := by
       unfold parabolicTime
       rw [htaudef]
-      field_simp
       ring
     rw [hpt, ← hPdef] at hpara
     rw [hcast, hpara, ← mul_assoc, ← mul_pow]
     rw [mul_inv_cancel₀ (ne_of_gt hQpos), one_pow, one_mul]
   have hjet0 : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ Q ^ 2 * K0 ^ 2 := by
     rw [hjet 0]
-    have hQ2 : (0 : ℝ) ≤ Q ^ (2 + 0) := by positivity
+    have hQ2 : (0 : ℝ) ≤ Q ^ (2 + 0) := pow_nonneg hQpos.le _
     calc Q ^ (2 + 0) * nablaKRm04NormSqIntrinsic (I := I) S' 0 2 x
         ≤ Q ^ (2 + 0) * K0 ^ 2 := mul_le_mul_of_nonneg_left hshi0 hQ2
       _ = Q ^ 2 * K0 ^ 2 := by norm_num
@@ -773,15 +780,17 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       unfold nablaKRm04NormSqIntrinsic
       exact normSq0S_nonneg (I := I) _ _ _ _
     have hb : nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x ≤ (C1 * K0) ^ 2 := by
-      have hA : (0 : ℝ) ≤ (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x := by
-        positivity
+      have hA : (0 : ℝ) ≤ (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x :=
+        mul_nonneg (by norm_num) (by
+          unfold nablaKRm04NormSqIntrinsic
+          exact normSq0S_nonneg (I := I) _ _ _ _)
       have h := le_sq_of_sqrt_le hA hshi1
       have h2 : (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x =
           2 * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x := by norm_num
       rw [h2] at h
       linarith only [h, hnn]
     rw [hjet 1]
-    have hQ3 : (0 : ℝ) ≤ Q ^ (2 + 1) := by positivity
+    have hQ3 : (0 : ℝ) ≤ Q ^ (2 + 1) := pow_nonneg hQpos.le _
     calc Q ^ (2 + 1) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x
         ≤ Q ^ (2 + 1) * (C1 * K0) ^ 2 := mul_le_mul_of_nonneg_left hb hQ3
       _ = Q ^ 3 * (C1 * K0) ^ 2 := by norm_num
@@ -790,41 +799,45 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       unfold nablaKRm04NormSqIntrinsic
       exact normSq0S_nonneg (I := I) _ _ _ _
     have hb : nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x ≤ (C2 * K0) ^ 2 := by
-      have hA : (0 : ℝ) ≤ (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x := by
-        positivity
+      have hA : (0 : ℝ) ≤ (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x :=
+        mul_nonneg (by norm_num) (by
+          unfold nablaKRm04NormSqIntrinsic
+          exact normSq0S_nonneg (I := I) _ _ _ _)
       have h := le_sq_of_sqrt_le hA hshi2
       have h2 : (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x =
           4 * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x := by norm_num
       rw [h2] at h
       linarith only [h, hnn]
     rw [hjet 2]
-    have hQ4 : (0 : ℝ) ≤ Q ^ (2 + 2) := by positivity
+    have hQ4 : (0 : ℝ) ≤ Q ^ (2 + 2) := pow_nonneg hQpos.le _
     calc Q ^ (2 + 2) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x
         ≤ Q ^ (2 + 2) * (C2 * K0) ^ 2 := mul_le_mul_of_nonneg_left hb hQ4
       _ = Q ^ 4 * (C2 * K0) ^ 2 := by norm_num
+  clear hjet hshi0 hshi1 hshi2
+  clear hS'def S' hPdef P
+  clear alpha omega hao halpha homega halphadef homegadef
+  clear htaudef htau_mem tau
   constructor
   · intro v
+    clear hlap hS h4Q hlow htT hjet0 hjet2 hclap
     have hgrad := abs_scalarDifferential_le (I := I) S t x v
     have hroot : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
         Q * Real.sqrt Q * (C1 * K0) := by
       have h1 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
           Real.sqrt (Q ^ 3 * (C1 * K0) ^ 2) := Real.sqrt_le_sqrt hjet1
       have h2 : Real.sqrt (Q ^ 3 * (C1 * K0) ^ 2) = Q * Real.sqrt Q * (C1 * K0) := by
-        rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
+        rw [Real.sqrt_mul (pow_nonneg hQpos.le 3),
+          Real.sqrt_sq (mul_nonneg hC10 hK0pos.le)]
         have h3 : Q ^ 3 = Q ^ 2 * Q := by ring
-        rw [h3, Real.sqrt_mul (by positivity), Real.sqrt_sq hQpos.le]
+        rw [h3, Real.sqrt_mul (pow_nonneg hQpos.le 2), Real.sqrt_sq hQpos.le]
       rw [h2] at h1
       exact h1
     have hnn : 0 ≤ Real.sqrt ((S.base.metric t).inner x v v) := Real.sqrt_nonneg _
-    have hCle : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤
-        2 * goodPointConst (Module.finrank ℝ E) clap C1 C2 K := by
-      have h : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤
-          goodPointConst (Module.finrank ℝ E) clap C1 C2 K := by
-        rw [hK0def]
+    have hCle : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤ 2 * CStar := by
+      have h : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤ CStar := by
+        rw [hCStardef, hK0def]
         exact le_max_left _ _
-      have hpos : 0 ≤ goodPointConst (Module.finrank ℝ E) clap C1 C2 K :=
-        goodPointConst_nonneg hclap hC10 hC20 hK0
-      linarith only [h, hpos]
+      linarith only [h, hCStar_nonneg]
     calc |scalarDifferential (I := I) S t x v|
         ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) *
@@ -834,9 +847,10 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
           have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by positivity
           have := mul_le_mul_of_nonneg_left hroot hfr
           exact mul_le_mul_of_nonneg_right this hnn
-      _ ≤ 2 * goodPointConst (Module.finrank ℝ E) clap C1 C2 K * (Q * Real.sqrt Q) *
+      _ ≤ 2 * CStar * (Q * Real.sqrt Q) *
             Real.sqrt ((S.base.metric t).inner x v v) := by
-          have hq : (0 : ℝ) ≤ Q * Real.sqrt Q := by positivity
+          have hq : (0 : ℝ) ≤ Q * Real.sqrt Q :=
+            mul_nonneg hQpos.le (Real.sqrt_nonneg Q)
           have hmul := mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hCle hq) hnn
           have e1 : (Module.finrank ℝ E : ℝ) ^ 2 * (Q * Real.sqrt Q * (C1 * K0)) *
@@ -845,7 +859,8 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
                 Real.sqrt ((S.base.metric t).inner x v v) := by ring
           rw [e1]
           exact hmul
-  · have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := by
+  · clear hjet1 hCStar_nonneg
+    have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := by
       refine ⟨?_, htT⟩
       linarith only [hlow, h4Q]
     have hevol := scalar_curvature_evolution (I := I) S hS ⟨t, hreg⟩ x
@@ -866,16 +881,16 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       have h1 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) ≤
           Real.sqrt (Q ^ 4 * (C2 * K0) ^ 2) := Real.sqrt_le_sqrt hjet2
       have h2 : Real.sqrt (Q ^ 4 * (C2 * K0) ^ 2) = Q ^ 2 * (C2 * K0) := by
-        rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
+        rw [Real.sqrt_mul (pow_nonneg hQpos.le 4),
+          Real.sqrt_sq (mul_nonneg hC20 hK0pos.le)]
         have h3 : Q ^ 4 = (Q ^ 2) ^ 2 := by ring
-        rw [h3, Real.sqrt_sq (by positivity)]
+        rw [h3, Real.sqrt_sq (pow_nonneg hQpos.le 2)]
       rw [h2] at h1
       exact h1
-    have hCle2 : clap * (C2 * K0) + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * K0 ^ 2 ≤
-        goodPointConst (Module.finrank ℝ E) clap C1 C2 K := by
-      rw [hK0def]
+    have hCle2 : clap * (C2 * K0) + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * K0 ^ 2 ≤ CStar := by
+      rw [hCStardef, hK0def]
       exact le_max_right _ _
-    have hQ2 : (0 : ℝ) ≤ Q ^ 2 := by positivity
+    have hQ2 : (0 : ℝ) ≤ Q ^ 2 := sq_nonneg Q
     have hfr4 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 4 := by positivity
     rw [hderiv]
     calc |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x +
@@ -899,7 +914,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
               mul_le_mul_of_nonneg_left hjet0 hfr4
             exact mul_le_mul_of_nonneg_left (hric.trans h3) (by norm_num)
           exact add_le_add hb1 hb2
-      _ ≤ goodPointConst (Module.finrank ℝ E) clap C1 C2 K * Q ^ 2 := by
+      _ ≤ CStar * Q ^ 2 := by
           have e : clap * (Q ^ 2 * (C2 * K0)) +
               2 * ((Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2)) =
               (clap * (C2 * K0) + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * K0 ^ 2) * Q ^ 2 := by
