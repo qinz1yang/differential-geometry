@@ -356,31 +356,12 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     have hη7 := hq.2.1
     have ht7 := hq.2.2.1
     have hqx := hq.2.2.2
-    obtain ⟨Tx, hTx⟩ : ∃ Tx : ℝ →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
-        LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
-          (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
-          (P.edge.coord (jx x hx).1 (qx x hx)) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) =
-          LinearMap.range (Tx : ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-      ⟨_, rfl⟩
-    refine ⟨jx x hx, Tx, ?_, fun q hq => ?_⟩
-    · exact (hplane x hx).trans hTx
-    · have hrank := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.2.2.2.1
-      obtain ⟨hrk1, hrk2, hrk3, hrk4⟩ :=
-        (hrank (qx x hx) hq100 (hη7.trans h78) (ht7.trans h78) q
-          (hq.trans hqx.symm)).2
-      refine ⟨?_, ?_, ?_, ?_⟩
-      · simpa only [hTx] using hrk1
-      · simpa only [hTx] using hrk2
-      · simpa only [hTx] using hrk3
-      · intro k hk
-        have hk' : k ∈ LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero
-            (jx x hx).1 (sgn (jx x hx).1 (hmem (jx x hx)))
-            (c (jx x hx).1 (hmem (jx x hx))))
-            (P.edge.coord (jx x hx).1 (qx x hx)) :
-              ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
-          rwa [← hTx] at hk
-        simpa only [hTx] using hrk4 k hk'
+    refine ⟨jx x hx, fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
+      (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
+      (P.edge.coord (jx x hx).1 (qx x hx)), hplane x hx, fun q hq => ?_⟩
+    have hrank := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.2.2.2.1
+    exact (hrank (qx x hx) hq100 (hη7.trans h78) (ht7.trans h78) q
+      (hq.trans hqx.symm)).2
 
 /-- **Consumer: CFS08 on FC27's edge cloud with EGP07's planes** (the edge analogue of
 `sgp06_slim_coherence_C14`). On the final family, for every selection of preimages over `S̃₂`, every
