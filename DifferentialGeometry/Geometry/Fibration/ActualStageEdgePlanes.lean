@@ -236,9 +236,18 @@ theorem edgeStagePlanes_of_row_PLN
               have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.1 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
                 (le_trans (hpre ⟨x, hx⟩).2.1 hΔ78) (le_trans (hpre ⟨x, hx⟩).2.2.1 hΔ78) q
                 (hq.trans hpx.symm)
-              change egpNormalSpec_PLN P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
+              change egpNormalSpec_PLN P eg (D.plane x) (ref ⟨x, hx⟩).1 q
               rw [hDpl x hx]
-              exact h.2
+              unfold egpNormalSpec_PLN
+              run_tac do
+                let g ← Lean.Elab.Tactic.getMainGoal
+                let mut hFvar? : Option Lean.FVarId := none
+                for decl in (← g.getDecl).lctx do
+                  if decl.userName.eraseMacroScopes == `h then
+                    hFvar? := some decl.fvarId
+                let some hFvar := hFvar? | throwError "normal clause h not found"
+                let h2 := Lean.Expr.proj ``And 1 (Lean.mkFVar hFvar)
+                g.assign h2
             small_pp := fun x hx q hq a ha => by
               have hpx := (hpre ⟨x, hx⟩).2.2.2
               rw [hDpl x hx]
