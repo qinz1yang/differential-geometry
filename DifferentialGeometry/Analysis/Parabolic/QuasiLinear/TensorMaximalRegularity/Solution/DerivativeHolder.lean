@@ -208,15 +208,19 @@ theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivativ
           tensorHsInclusion (g := g) (r := 0) (s := 0) hlow) (w t) = u.toFun t) ∧
         (w =ᵐ[timeMeasure T] fun t => ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
           tensorHsInclusion (g := g) (r := 0) (s := 0) hhigh) (v t))
+  have hc := tensorResolventL2_isCompactOperator
+    (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0
   have hP : P ((1 : ℝ) + 1) := by
     refine ⟨by norm_num, by norm_num, ?_⟩
-    exact maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT
-      (tensorResolventL2_isCompactOperator
-        (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
+    exact maximalRegularityDuhamelVectorMap_exists_continuousOn_representative
+      (ι := ι) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+      (g := g) (r := 0) (s := 0) (a := 1) (T := T)
+      hT hc u₀ F
   have hP2 : P 2 :=
     Eq.mp (congrArg P (show (1 : ℝ) + 1 = 2 by norm_num)) hP
   obtain ⟨hlow, hhigh, w, hw, hlo, hhi⟩ := hP2
   refine ⟨w, hw, hlo, hhi, ?_⟩
-  exact AddCircle.exists_holderOnWith_parameterDerivativeHsPi g u w hw hlo
+  exact AddCircle.exists_holderOnWith_parameterDerivativeHsPi
+    (ι := ι) (T := T) g u w hw hlo
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
