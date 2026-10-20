@@ -55,7 +55,6 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
           (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric b) x)
         exact hT.compContinuousLinearMap (ι₀ x).toContinuousLinearMap)
     IsCovariantlyInvariantSubmoduleFamily (cov.exteriorPower 2) (fun x => (R x).ker) := by
-  dsimp only
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -77,6 +76,7 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
     (fun x v _ => (curvatureOperatorReactionEndomorphism3_isPositive
       (hpos b ⟨hab.le, le_rfl⟩ x).toLinearMap).inner_nonneg_left v)
     (fun x => by simpa only [map_zero, add_zero] using hevo x)
-  simpa only [hA, hinit] using hinv
+  simp only [hA, hinit] at hinv
+  exact hinv
 
 end DifferentialGeometry.PDE.RicciFlow
