@@ -196,8 +196,12 @@ theorem edgeValue_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → �
     ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 1) (S.interiorMapOn_BAUGA x) -
       S.edgeModelOf_BPE i sgn c (S.edgeEta_BIF i.1 x)‖ < eg := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  rw [S.edgeEta_BIF_eq_coord_BPE hi, ← S.cgpProjMap_Q2_eq_BPE x, S.edgeModelOf_eq_BPE]
-  exact h
+  have hpoint := S.cgpProjMap_Q2_eq_BPE x
+  have hsmul := congrArg (fun z => (S.rho i.1)⁻¹ • z) hpoint
+  have hmodel := congrArg (S.edgeModelOf_BPE i sgn c)
+    (congrFun (S.edgeEta_BIF_eq_coord_BPE hi) x)
+  have hsub := congrArg₂ (fun u v => u - v) hsmul hmodel.symm
+  exact Eq.mp (congrArg (fun z => ‖z‖ < eg) hsub) h
 
 /-- **The derivative comparison, transported** (unit vectors): as `edgeValue_of_cgp_BPE`. -/
 theorem edgeDerivUnit_of_cgp_BPE (i : S.EdgeIdx_BAUGD) (sgn c : S.IntTag_BAUGA → ℝ)
