@@ -52,14 +52,9 @@ theorem ae_contDiff_two_parameterDerivative_representative
     intro i
     ext j
     rfl
-  constructor
-  · have h := AddCircle.contDiff_two_scalarH1PiToContinuous g V
-    rw [hlo] at h
-    exact h
-  · intro x
-    have h := AddCircle.hasDerivAt_deriv_scalarH1PiToContinuous g V x
-    rw [hlo] at h
-    exact h
+  exact hlo ▸
+    ⟨AddCircle.contDiff_two_scalarH1PiToContinuous g V,
+      fun x => AddCircle.hasDerivAt_deriv_scalarH1PiToContinuous g V x⟩
 
 theorem maximalRegularityDuhamelVectorMap_ae_contDiff_two_parameterDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
