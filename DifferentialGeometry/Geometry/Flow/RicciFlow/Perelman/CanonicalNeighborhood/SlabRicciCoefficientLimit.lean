@@ -35,12 +35,43 @@ private theorem slabOpenPullback_ricci
   let V : TopologicalSpace.Opens M := ⟨F '' (U : Set N), image_opens_isOpen F hU⟩
   let : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I3 V.isOpen)
-  rw [openPullbackMetric, CheegerGromovCompactness.ricciTensor_pullback]
-  erw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen g V (PartialDiffeomorph.toOpensDiffeo F hU y),
-    mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w]
-  rfl
+  let Φ := PartialDiffeomorph.toOpensDiffeo F hU
+  have slabOpenPullback_ricci_pullback :=
+    CheegerGromovCompactness.ricciTensor_pullback (I := I3) (g.restrictOpen V) Φ y v w
+  have slabOpenPullback_ricci_restrict :=
+    CheegerGromovCompactness.ricciTensor_restrictOpen (I := I3) g V (Φ y)
+      (mfderiv I3 I3 Φ y v) (mfderiv I3 I3 Φ y w)
+  have slabOpenPullback_ricci_subtype_v :=
+    mfderiv_subtype_val_apply V (Φ y) (mfderiv I3 I3 Φ y v)
+  have slabOpenPullback_ricci_subtype_w :=
+    mfderiv_subtype_val_apply V (Φ y) (mfderiv I3 I3 Φ y w)
+  have slabOpenPullback_ricci_mfderiv_v :=
+    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v
+  have slabOpenPullback_ricci_mfderiv_w :=
+    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w
+  rw [openPullbackMetric]
+  calc
+    ricciTensor (I := I3) (Diffeomorph.pullbackMetric (I := I3)
+        (g.restrictOpen V) Φ) y v w
+        = ricciTensor (I := I3) (g.restrictOpen V) (Φ y)
+            (mfderiv I3 I3 Φ y v) (mfderiv I3 I3 Φ y w) :=
+          slabOpenPullback_ricci_pullback
+    _ = ricciTensor (I := I3) g ((Φ y : V) : M)
+          (mfderiv I3 I3 (Subtype.val : V → M) (Φ y : V)
+            (mfderiv I3 I3 Φ y v))
+          (mfderiv I3 I3 (Subtype.val : V → M) (Φ y : V)
+            (mfderiv I3 I3 Φ y w)) :=
+          slabOpenPullback_ricci_restrict
+    _ = ricciTensor (I := I3) g ((Φ y : V) : M)
+          (mfderiv I3 I3 Φ y v) (mfderiv I3 I3 Φ y w) := by
+          rw [slabOpenPullback_ricci_subtype_v,
+            slabOpenPullback_ricci_subtype_w]
+    _ = ricciTensor (I := I3) g ((Φ y : V) : M)
+          (mfderiv I3 I3 F (y : N) v) (mfderiv I3 I3 F (y : N) w) := by
+          rw [slabOpenPullback_ricci_mfderiv_v,
+            slabOpenPullback_ricci_mfderiv_w]
+    _ = ricciTensor (I := I3) g (F (y : N))
+          (mfderiv I3 I3 F (y : N) v) (mfderiv I3 I3 F (y : N) w) := rfl
 
 theorem MetricComparisonOn.ricciQuadratic_sub_le
     {h : ℝ → SmoothRiemannianMetric I3 N} {g : ℝ → SmoothRiemannianMetric I3 M}
