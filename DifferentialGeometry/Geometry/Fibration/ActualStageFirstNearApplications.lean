@@ -160,13 +160,12 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
   have hθt1 := hfc₆.2.2.2.2.1
   have hrow := hfc₆.2.2.2.2.2
   refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, fun Δ hΔ => ?_⟩
-  obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ
-  refine ⟨η₁, hη₁, ?_⟩
+  refine ⟨(hrow Δ hΔ).choose, (hrow Δ hΔ).choose_spec.1, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
     h26 h27 h28 h29 h30 h31 sel hsel
-  have hP := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
-    h23 h24 h25 h26 h27 h28 h29 h30 h31
+  have hP := (hrow Δ hΔ).choose_spec.2 P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+    h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31
   let plane := Classical.choose hP
   have hP₁ := Classical.choose_spec hP
   have hdimQ := hP₁.1
@@ -181,14 +180,52 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
   have ha₁ := Classical.choose_spec ha
   have hsm := ha₁.1
   have hpt := ha₁.2
-  have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 0)
-    (gafCloud P.toLocalChartFamily P.zero 0) (fun x => sg * ρ (sel x)) plane a
-    (fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 0 hx)
-    (fun x hx => (hdimQ x hx).2) hsm
-    (fun x hx z hz => let hpt' := hpt x hx z hz
-      ⟨hpt'.1, hpt'.2.1, hpt'.2.2.1⟩)
-  have hnr := gafStage_hnear_GAF4 P.toLocalChartPackets hΔ1 h1 h4 0 sel hsel hsg hΞ hmo plane hpp
-    a (fun x hx z hz => (hpt x hx z hz).2.2.2)
-  exact ⟨plane, _, hdimQ, hproj.1, hproj.2.1, hproj.2.2, hnr⟩
+  let Pst : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+    fun z => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a z)
+  have hproj :
+      (∀ z, Pst z ∈ gafStageQ P.toLocalChartFamily P.zero 0) ∧
+      ContDiffOn ℝ ∞ Pst (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
+        ball x (sg * ρ (sel x))) ∧
+      (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)),
+        ‖Pst z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ 0 Γ * (sg * ρ (sel x)) ∧
+        DifferentiableAt ℝ Pst z ∧
+        ‖fderiv ℝ Pst z - (plane x).starProjection‖ ≤ Ξ 0 Γ ∧
+        ∀ (ψ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ)
+          (y : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+          ψ y ∈ Icc (0 : ℝ) 1 →
+          (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = z →
+          ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst ψ y - y‖ ≤
+            Ξ 0 Γ * (sg * ρ (sel x)) + ‖z - x‖) := by
+    apply stage_projection_of_nearest_GAF3
+    · exact fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 0 hx
+    · exact fun x hx => (hdimQ x hx).2
+    · exact hsm
+    · intro x hx z hz
+      let hpt' := hpt x hx z hz
+      apply And.intro
+      · with_reducible exact hpt'.1
+      · apply And.intro
+        · with_reducible exact hpt'.2.1
+        · with_reducible exact hpt'.2.2.1
+  have hnr :
+      ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)), ∀ q,
+        (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
+            (cgpGlobalMap P.toLocalChartFamily P.zero q) = x →
+        ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+          ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
+          blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (Pst z) = 0 := by
+    apply gafStage_hnear_GAF4 (P := P.toLocalChartPackets) (hΔ := hΔ1) (hΛ := h1)
+      (hLΛ := h4) (st := 0) (sel := sel) (hsel := hsel) (sg := sg) (Ξ := Ξ 0 Γ)
+      (hsg := hsg) (hΞ := hΞ) (hmo := hmo) (plane := plane) (hpp := hpp) (pn := a)
+    intro x hx z hz
+    exact (hpt x hx z hz).2.2.2
+  apply Exists.intro plane
+  apply Exists.intro Pst
+  apply And.intro hdimQ
+  apply And.intro hproj.1
+  apply And.intro hproj.2.1
+  apply And.intro hproj.2.2
+  exact hnr
 
 end DifferentialGeometry.Geometry.Collapse
