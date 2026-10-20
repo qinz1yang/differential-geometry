@@ -327,56 +327,19 @@ private theorem morrey_nodal_scalar_tail_of_projection_graph
   intro X H hH hH0 hDH hDDH hHess hHroot hHsmooth
   let F : ℂ → ℂ := fun z => chartLeadingPlaneProjection g p (U a) b (X z)
   let c := F a
-  let Q := chartGramBilin g p (U a)
-  let proj := chartLeadingPlaneProjection g p (U a) b
-  let P : ℂ → ℂ := fun w => c + w ^ (m + 1) / ((m + 1 : ℕ) : ℂ)
-  let dirs : Fin 2 → ℂ := ![1, Complex.I]
-  let Y : (ℂ × ℝ) × (ℂ →L[ℝ] ℝ) → E := fun q =>
-    extChartAt 𝓘(ℝ, E) p (U a) + L (q.1.1 - c) + q.1.2 • N
-  let V : (ℂ →L[ℝ] ℝ) → Fin 2 → E := fun l i => L (dirs i) + l (dirs i) • N
-  let G : ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) → Matrix (Fin 2) (Fin 2) ℝ := fun q i j =>
-    chartGramBilin g p ((extChartAt 𝓘(ℝ, E) p).symm (Y q)) (V q.2 i) (V q.2 j)
-  let A : ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) → Matrix (Fin 2) (Fin 2) ℝ := fun q =>
-    Analysis.planarConductivity (G q 0 0) (G q 1 1) (G q 0 1)
-  let theta : (ℂ →L[ℝ] ℝ) → E →L[ℝ] ℝ := fun l => Q N - l.comp proj
-  let Phi : (ℂ →L[ℝ] ℂ →L[ℝ] ℝ) → ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) → ℝ :=
-    fun T q => ∑ i : Fin 2, ∑ j : Fin 2,
-      A q i j * (T (dirs i) (dirs j) +
-        theta q.2 (chartChristoffelContraction g p (V q.2 i) (V q.2 j) (Y q)))
-  let R : ℂ → (ℂ →L[ℝ] ℝ) := Analysis.complexPowerNormalizedGradient m H
-  let T2 : ℂ → ℂ → (ℂ →L[ℝ] ℂ →L[ℝ] ℝ) := fun zeta w =>
-    (fderiv ℝ R (zeta * w)).comp
-      (ContinuousLinearMap.mul ℝ ℂ (((zeta * w) ^ m)⁻¹))
-  let Jet : Type := ℝ × (ℂ →L[ℝ] ℝ)
-  let J1 : ℂ → Jet := fun w => (H w, R w)
-  let J2 : ℂ → ℂ → Jet := fun zeta w => (H (zeta * w), R (zeta * w))
-  let J : ℂ → ℂ → ℝ → Jet := fun zeta w t => (1 - t) • J2 zeta w + t • J1 w
-  let PhiRoot : ℂ → ℂ → Jet → ℝ := fun zeta w j =>
-    Phi (T2 zeta w) ((P w, j.1), j.2)
-  let duals : Fin 2 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM]
-  let betaRoot : ℂ → ℂ → Fin 2 → ℝ := fun zeta w i =>
-    ∫ t in (0 : ℝ)..1, fderiv ℝ (PhiRoot zeta w) (J zeta w t) (0, duals i)
-  let cRoot : ℂ → ℂ → ℝ := fun zeta w =>
-    ∫ t in (0 : ℝ)..1, fderiv ℝ (PhiRoot zeta w) (J zeta w t) (1, 0)
-  let A1 : ℂ → Matrix (Fin 2) (Fin 2) ℝ := fun w => A ((P w, H w), R w)
-  let K : ℂ → Matrix (Fin 2) (Fin 2) ℝ := fun w => if w = 0 then 1 else
-    Analysis.planarComplexMulMatrix ((w ^ m)⁻¹) * A1 w *
-      Analysis.planarComplexMulMatrix (w ^ m)
-  let bTilde : ℂ → ℂ → ℂ := fun zeta w =>
-    star (w ^ m) * ((betaRoot zeta w 0 : ℂ) + (betaRoot zeta w 1 : ℂ) * Complex.I) -
-      ((m : ℂ) / w) * Analysis.planarMatrixSpin (K w)
-  let cTilde : ℂ → ℂ → ℝ := fun zeta w => ‖w ^ m‖ ^ 2 * cRoot zeta w
   have hWeak := chartLeadingPlaneProjection_root_pair_weak_equation g hs
     hU hconformal htension has hchart hb hnull N hunit hprojN hsplit
     L hL hm eRoot he0 hgraphs hpower hH hH0 hDH hDDH hHess
-  obtain ⟨εP, C, hεP, hεP1, hC, hεPRoot, _hK0, hK, hKstructure, hPDE⟩ := hWeak
+  obtain ⟨εP, C, hWeakTail⟩ := hWeak
   have hMeas := chartLeadingPlaneProjection_root_lower_terms_measurable g
     (hchart a has) hb hnull hprojN hunit L hL c hm hH hH0 hDH hHess
-  obtain ⟨εM, hεM, _hεM1, hMeas⟩ := hMeas
+  obtain ⟨εM, hMeasTail⟩ := hMeas
   have hPDEscalar (ζ : ℂ) (hζ : ζ ^ (m + 1) = 1) :=
-    morrey_nodal_scalar_facts (hPDE ζ hζ)
-  have hRadius := morrey_nodal_deck_radius_of_scalar_equations m eRoot H K bTilde cTilde
-    εP εM C hεP hεP1 hεM hC hεPRoot hHsmooth hK hKstructure hPDEscalar hMeas
+    morrey_nodal_scalar_facts (hWeakTail.2.2.2.2.2.2.2 ζ hζ)
+  have hRadius := morrey_nodal_deck_radius_of_scalar_equations m eRoot H _ _ _
+    εP εM C hWeakTail.1 hWeakTail.2.1 hMeasTail.1 hWeakTail.2.2.1
+    hWeakTail.2.2.2.1 hHsmooth hWeakTail.2.2.2.2.2.1
+    hWeakTail.2.2.2.2.2.2.1 hPDEscalar hMeasTail.2.2
   exact ⟨hHroot, hHsmooth, hRadius⟩
 
 /-- One actual Morrey branch tuple supplies its literal deck equations, their
