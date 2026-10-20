@@ -238,9 +238,9 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hp8 := S.stageProj_mem_stageCloudEnlarged_two_BPS i hpd (by linarith only [hpη, hΔ])
   have hq8 := S.stageProj_mem_stageCloudEnlarged_two_BPS a hqd (by linarith only [hqη, hΔ])
   -- (FD): the contributor is within `ρ_i/50`
-  have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val))
-      ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val)) < S.rho i.1 / 50 := by
-    have h := contributor_dist_lt_fiftieth_of_full_marker
+  have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap ry.val))
+      ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap rx.val)) < S.rho i.1 / 50 :=
+    contributor_dist_lt_fiftieth_of_full_marker
       (P := {z : W.pieceInterior ⊤ // (actualSlotsV2_BAUGD S).stageProj 2
         (S.boundaryOriginalMap z.val) ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 2})
       (fun z => (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap z.1.val))
@@ -254,19 +254,13 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
           (S.boundaryOriginalMap rx.val)) = S.rho i.1
         rw [hrx, S.slimMarker_stageTwo_BPS i p, hcp, mul_one])
       (by
-        obtain ⟨z, hz1, hz2⟩ := hmeet
-        refine ⟨z, ?_, ?_⟩
-        · change z ∈ closedBall ((actualSlotsV2_BAUGD S).stageProj 2
-            (S.boundaryOriginalMap ry.val)) (80 * εc⁻¹ * (σ' * S.rho ry.val))
-          rw [hry]
-          exact hz1
-        · change z ∈ ball ((actualSlotsV2_BAUGD S).stageProj 2
-            (S.boundaryOriginalMap rx.val)) (8 * εc⁻¹ * (σ' * S.rho rx.val))
-          rw [hrx]
-          exact hz2)
-    beta_reduce at h
-    rw [hry, hrx] at h
-    exact h
+        change (closedBall ((actualSlotsV2_BAUGD S).stageProj 2
+            (S.boundaryOriginalMap ry.val)) (80 * εc⁻¹ * (σ' * S.rho ry.val)) ∩
+          ball ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap rx.val))
+            (8 * εc⁻¹ * (σ' * S.rho rx.val))).Nonempty
+        rw [hry, hrx]
+        exact hmeet)
+  rw [hry, hrx] at hFD
   -- the `i`-block of `f(q)` is near the full block of `f(p)`
   have hxb : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val)
       (Sum.inl (.inr (.inl i))) =
@@ -294,20 +288,23 @@ theorem slim_full_marker_point_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   by_cases hia : i = a
   · have hc : ∀ w, (Φ w (.inr (.inl i))).snd = 1 := fun w => by
       rw [hslim w]
-      simp only [sgpSlimModelBlock_BAUGP, hia, ite_true]
+      unfold sgpSlimModelBlock_BAUGP
+      rw [ite_eq_left hia]
       rfl
     exact snd_fderiv_eq_zero_of_const_BPS Φ _ 1 hc _ v
-  · by_cases hS : i.1 ∈ sgpSlimList_BAUGP S.family.slim a.1
+  · by_cases hS : i.1 ∈ sgpSlimList_BAUGP (S.family.toLocalPacketsOnB).slim a.1
     · have hmt : ∀ w, Φ w (.inr (.inl i)) = sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ)
           (S.rho i.1 / S.rho a.1) (sgn i.1 * w + c i.1)) := fun w => by
         rw [hslim w]
-        simp only [sgpSlimModelBlock_BAUGP, hia, hS, ite_true, ite_false]
+        unfold sgpSlimModelBlock_BAUGP
+        rw [ite_eq_right hia, ite_eq_left hS]
       exact marker_fderiv_of_close_BPS hΦd (.inr (.inl i)) hra hri heg0 heg hs
         (by linarith only [hv]) (by linarith only [hΔ1]) hTG (S.interiorMapOn_slim_block_BPS i hcq)
         hmt v
     · have hc : ∀ w, (Φ w (.inr (.inl i))).snd = 0 := fun w => by
         rw [hslim w]
-        simp only [sgpSlimModelBlock_BAUGP, hia, hS, ite_false]
+        unfold sgpSlimModelBlock_BAUGP
+        rw [ite_eq_right hia, ite_eq_right hS]
         rfl
       exact snd_fderiv_eq_zero_of_const_BPS Φ _ 0 hc _ v
 
