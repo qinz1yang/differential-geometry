@@ -93,24 +93,30 @@ theorem circleTable_FM_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 *
             S.circleStageModel_BPC Acf ccf A1f c1f Bτf cτf (jref ⟨y, hy⟩).1)
           (S.circleEta_BIF (jref ⟨y, hy⟩).1 (pre ⟨y, hy⟩)) v) (S.markerTag_BAUGC m)).snd = 0 := by
   intro εc σ' hε hσ hσε x₀ m hm p hp y hy hwin
-  rcases m with i | i | i
-  · have hp' : (letI := inducedMetricSpace S.completion.metric
-        dist p i.1 < 200 * S.rho i.1) ∧ ‖S.circleEta_BIF i.1 p‖ ≤ 7 := hp
-    have h := hpre ⟨y, hy⟩
-    have hΔ0 : 0 < Δ := by linarith only [hΔ1]
-    have hyT : y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 :=
-      actualSlotsV2_stageCloud_subset_BAUGD S hΔ0.le 0 hy
-    have hpT := S.stageProj_mem_stageCloudEnlarged_zero_BPC i hp'.1
-      (by linarith only [hp'.2])
-    rw [dite_eq_left hyT, dite_eq_left hpT] at hwin
-    have hj := (Set.Finite.mem_toFinset _).mp (jref ⟨y, hy⟩).2
-    rw [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf hj]
-    exact S.circle_full_marker_point_BPC (jref ⟨y, hy⟩) (Acf _) (ccf _) (A1f _) (c1f _) (Bτf _)
-      (cτf _) hΔ1 hΛ hΛΔ hV hβ1 hb heg0 heg hε hσ hσε i hp'.1 hp'.2 h.1 h.2.1 h.2.2
-      (hrpre ⟨y, hyT⟩) (hrpre ⟨_, hpT⟩) hwin
-      (hTG _ (pre ⟨y, hy⟩) h.1 (by linarith only [h.2.1]))
-  · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
-  · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+  have hmc : ∃ i : S.CircleIdx_BAUGD, m = .inl i := by
+    rcases m with i | i | i
+    · exact ⟨i, rfl⟩
+    · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+    · exact absurd hm (by simp [BoundarySupplyCore.markerStage_BAUGC])
+  obtain ⟨i, hm_eq⟩ := hmc
+  rw [hm_eq] at hp ⊢
+  obtain ⟨hpd, hpη⟩ := hp
+  have h := hpre ⟨y, hy⟩
+  have hΔ0 : 0 < Δ := by linarith only [hΔ1]
+  have hyT : y ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0 :=
+    actualSlotsV2_stageCloud_subset_BAUGD S hΔ0.le 0 hy
+  have hpT := S.stageProj_mem_stageCloudEnlarged_zero_BPC i hpd
+    (by linarith only [hpη])
+  rw [dite_eq_left hyT, dite_eq_left hpT] at hwin
+  have hj := (Set.Finite.mem_toFinset _).mp (jref ⟨y, hy⟩).2
+  rw [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf hj]
+  rw [show (⟨(jref ⟨y, hy⟩).1,
+      (Set.Finite.mem_toFinset _).mpr hj⟩ : S.CircleIdx_BAUGD) = jref ⟨y, hy⟩ from Subtype.ext rfl]
+  exact S.circle_full_marker_point_BPC (jref ⟨y, hy⟩) (Acf (jref ⟨y, hy⟩))
+    (ccf (jref ⟨y, hy⟩)) (A1f (jref ⟨y, hy⟩)) (c1f (jref ⟨y, hy⟩))
+    (Bτf (jref ⟨y, hy⟩)) (cτf (jref ⟨y, hy⟩)) hΔ1 hΛ hΛΔ hV hβ1 hb heg0 heg hε hσ hσε i
+    hpd hpη h.1 h.2.1 h.2.2 (hrpre ⟨y, hyT⟩) (hrpre ⟨_, hpT⟩) hwin
+    (hTG (jref ⟨y, hy⟩) (pre ⟨y, hy⟩) h.1 (by linarith only [h.2.1]))
 
 open Classical in
 /-- **(ZB*-int)** on the classical contributor windows: for a zero centre `k` and a preimage `p`
