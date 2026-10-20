@@ -329,16 +329,6 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
   have hNPd := fderiv_numerator_P (hd2 v₁ v₁) (hd2 v₁ v₂) (hd3 v₁ v₁ v₂) (hd3 v₂ v₁ v₁)
     (hd3 v₁ v₁ v₁) v₂
   have hNQd := fderiv_numerator_Q (hd2 v₁ v₁) (hd2 v₁ v₂) (hd3 v₁ v₂ v₂) (hd3 v₂ v₁ v₁) v₁
-  have hnumP_expand : ∀ e2 f1 e f12 e22 f2 e1 f e12 : ℝ,
-      2 * (e2 * f1 + e * f12) - (e2 * e2 + e * e22) - (f2 * e1 + f * e12) =
-        2 * e2 * f1 + 2 * e * f12 - e2 * e2 - e * e22 - f2 * e1 - f * e12 := by
-    intro e2 f1 e f12 e22 f2 e1 f e12
-    ring
-  have hnumQ_expand : ∀ e1 g1 e g11 f1 e2 f e12 : ℝ,
-      (e1 * g1 + e * g11) - (f1 * e2 + f * e12) =
-        e1 * g1 + e * g11 - f1 * e2 - f * e12 := by
-    intro e1 g1 e g11 f1 e2 f e12
-    ring
   have hNPd' : fderiv ℝ (fun z => 2 * b z v₁ v₁ * fderiv ℝ b z v₁ v₁ v₂ -
       b z v₁ v₁ * fderiv ℝ b z v₂ v₁ v₁ - b z v₁ v₂ * fderiv ℝ b z v₁ v₁ v₁) y v₂ =
       2 * fderiv ℝ b y v₂ v₁ v₁ * fderiv ℝ b y v₁ v₁ v₂ +
@@ -349,10 +339,7 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
         b y v₁ v₂ * fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁ := by
     rw [hNPd]
     simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)]
-    exact hnumP_expand (fderiv ℝ b y v₂ v₁ v₁) (fderiv ℝ b y v₁ v₁ v₂)
-      (b y v₁ v₁) (fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂)
-      (fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁) (fderiv ℝ b y v₂ v₁ v₂)
-      (fderiv ℝ b y v₁ v₁ v₁) (b y v₁ v₂) (fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁)
+    ring
   have hNQd' : fderiv ℝ (fun z => b z v₁ v₁ * fderiv ℝ b z v₁ v₂ v₂ -
       b z v₁ v₂ * fderiv ℝ b z v₂ v₁ v₁) y v₁ =
       fderiv ℝ b y v₁ v₁ v₁ * fderiv ℝ b y v₁ v₂ v₂ +
@@ -362,10 +349,7 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
     rw [hNQd]
     simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)]
     rw [hSch]
-    exact hnumQ_expand (fderiv ℝ b y v₁ v₁ v₁) (fderiv ℝ b y v₁ v₂ v₂)
-      (b y v₁ v₁) (fderiv ℝ (fderiv ℝ b) y v₁ v₁ v₂ v₂)
-      (fderiv ℝ b y v₁ v₁ v₂) (fderiv ℝ b y v₂ v₁ v₁)
-      (b y v₁ v₂) (fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁)
+    ring
   have hPd' := hPd
   have hQd' := hQd
   simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)] at hPd' hQd'
