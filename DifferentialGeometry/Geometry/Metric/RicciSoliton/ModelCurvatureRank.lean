@@ -151,36 +151,58 @@ private theorem roundThreeCylinder_product_basis_orthonormal
       exact Module.Basis.prod_apply_inr_fst basisM basisN i
     · change ((basisM.prod basisN) (Sum.inr i)).2 = _
       exact Module.Basis.prod_apply_inr_snd basisM basisN i
+  have hprodInner :
+      ∀ (u u' : TangentSpace (modelWithCornersSelf Real
+          (EuclideanSpace Real (Fin 2))) x.1)
+        (v v' : TangentSpace (modelWithCornersSelf Real Real) x.2),
+        roundThreeCylinderShrinkerMetric.inner x (u, v) (u', v') =
+          roundTwoSphereShrinkerMetric.inner x.1 u u' +
+            (euclideanMetric (E := Real)).inner x.2 v v' := by
+    intro u u' v v'
+    rw [roundThreeCylinderShrinkerMetric, SmoothRiemannianMetric.prod_inner]
+    try
+      change roundTwoSphereShrinkerMetric.inner x.1 u u' +
+          (euclideanMetric (E := Real)).inner x.2 v v' = _
+      rfl
+  have hinnerMRight
+      (u : TangentSpace (modelWithCornersSelf Real
+          (EuclideanSpace Real (Fin 2))) x.1) :
+      roundTwoSphereShrinkerMetric.inner x.1 u 0 = 0 :=
+    (roundTwoSphereShrinkerMetric.inner x.1 u).map_zero
+  have hinnerMLeft
+      (v : TangentSpace (modelWithCornersSelf Real
+          (EuclideanSpace Real (Fin 2))) x.1) :
+      roundTwoSphereShrinkerMetric.inner x.1 0 v = 0 := by
+    rw [(roundTwoSphereShrinkerMetric.inner x.1).map_zero, zero_apply]
+  have hinnerNRight (v : TangentSpace (modelWithCornersSelf Real Real) x.2) :
+      (euclideanMetric (E := Real)).inner x.2 v 0 = 0 :=
+    ((euclideanMetric (E := Real)).inner x.2 v).map_zero
+  have hinnerNLeft (w : TangentSpace (modelWithCornersSelf Real Real) x.2) :
+      (euclideanMetric (E := Real)).inner x.2 0 w = 0 := by
+    rw [((euclideanMetric (E := Real)).inner x.2).map_zero, zero_apply]
   have hprod : ∀ i j : Fin 2 ⊕ Fin 1,
       roundThreeCylinderShrinkerMetric.inner x (basisSum i) (basisSum j) =
         if i = j then (1 : Real) else 0 := by
     intro i j
     rcases i with i | i <;> rcases j with j | j
-    · rw [hbasisSum_inl, hbasisSum_inl, roundThreeCylinderShrinkerMetric,
-        SmoothRiemannianMetric.prod_inner]
-      change roundTwoSphereShrinkerMetric.inner x.1 (basisM i) (basisM j) +
-        (euclideanMetric (E := Real)).inner x.2 0 0 = _
-      rw [hM]
+    · rw [hbasisSum_inl, hbasisSum_inl, hprodInner, hM, hinnerNRight, add_zero]
       simp
-    · rw [hbasisSum_inl, hbasisSum_inr, roundThreeCylinderShrinkerMetric,
-        SmoothRiemannianMetric.prod_inner]
-      change roundTwoSphereShrinkerMetric.inner x.1 (basisM i) 0 +
-        (euclideanMetric (E := Real)).inner x.2 0 (basisN j) = _
+    · rw [hbasisSum_inl, hbasisSum_inr, hprodInner, hinnerMRight, hinnerNLeft, zero_add]
       simp
-    · rw [hbasisSum_inr, hbasisSum_inl, roundThreeCylinderShrinkerMetric,
-        SmoothRiemannianMetric.prod_inner]
-      change roundTwoSphereShrinkerMetric.inner x.1 0 (basisM j) +
-        (euclideanMetric (E := Real)).inner x.2 (basisN i) 0 = _
+    · rw [hbasisSum_inr, hbasisSum_inl, hprodInner, hinnerMLeft, hinnerNRight, zero_add]
       simp
-    · rw [hbasisSum_inr, hbasisSum_inr, roundThreeCylinderShrinkerMetric,
-        SmoothRiemannianMetric.prod_inner]
-      change roundTwoSphereShrinkerMetric.inner x.1 0 0 +
-        (euclideanMetric (E := Real)).inner x.2 (basisN i) (basisN j) = _
-      rw [hN]
+    · rw [hbasisSum_inr, hbasisSum_inr, hprodInner, hinnerMLeft, hN, zero_add]
       simp
+  have hbasisApply (i : Fin 3) :
+      roundThreeCylinderProductBasis x basisM basisN i = basisSum (eSum.symm i) := by
+    simp only [roundThreeCylinderProductBasis, Module.Basis.reindex_apply]
+    try rfl
   intro i j
-  simpa [roundThreeCylinderProductBasis, Module.Basis.reindex_apply, delta3] using
-    hprod (eSum.symm i) (eSum.symm j)
+  rw [hbasisApply i, hbasisApply j, hprod (eSum.symm i) (eSum.symm j)]
+  by_cases h : i = j
+  · simp [delta3, h]
+  · have hne : eSum.symm i ≠ eSum.symm j := fun hh => h (eSum.symm.injective hh)
+    simp [delta3, h, hne]
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem roundThreeCylinder_product_basis_ricciDiag
