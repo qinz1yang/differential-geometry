@@ -40,13 +40,29 @@ private theorem shifted_parabolic_operator {D : RealTimeInterval}
   have hd := (hF x).hasDerivAt.comp t ((hasDerivAt_id t).add_const η)
   have hd' : HasDerivAt (fun s => F (s + η) x) (deriv (fun s => F s x) (t + η)) t := by
     simpa only [mul_one, id_eq, Function.comp_def] using hd
-  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
-    hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc),
-    (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)]
-  congr 1
-  simp only [heatOperatorWithDrift, laplacianAt, driftTerm, flowG,
-    SolutionOn.timeShift, SolutionFamily.timeShift, SolutionFamily.connection,
-    add_neg_cancel_right, map_zero, zero_apply, add_zero]
+  have hd0 : derivWithin (fun s => F (s + η) x) (Icc 0 T) t =
+      deriv (fun s => F s x) (t + η) :=
+    hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc)
+  have hd1 : derivWithin (fun s => F s x) (Icc 0 (T + η)) (t + η) =
+      deriv (fun s => F s x) (t + η) :=
+    (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)
+  have hmetric_shift : ∀ (τ s : ℝ),
+      (flowG (S.timeShift τ)).metric s = (flowG S).metric (s + τ) := fun _ _ => rfl
+  have hconn_shift : ∀ (τ s : ℝ),
+      (flowG (S.timeShift τ)).connection s = (flowG S).connection (s + τ) := fun _ _ => rfl
+  have hmetric : (flowG (S.timeShift (-η))).metric (t + η) = (flowG S).metric t := by
+    rw [hmetric_shift]
+    simp only [add_neg_cancel_right]
+  have hconn : (flowG (S.timeShift (-η))).connection (t + η) = (flowG S).connection t := by
+    rw [hconn_shift]
+    simp only [flowG, SolutionFamily.connection, add_neg_cancel_right]
+  have hheat : heatOperatorWithDrift (flowG S) t (fun y : M => (0 : TangentSpace I y))
+      (fun y : M => F (t + η) y) x =
+      heatOperatorWithDrift (flowG (S.timeShift (-η))) (t + η)
+        (fun y : M => (0 : TangentSpace I y)) (F (t + η)) x := by
+    simp only [heatOperatorWithDrift, laplacianAt, driftTerm, map_zero, zero_apply,
+      add_zero, hmetric, hconn]
+  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq, hd0, hd1, hheat]
 
 private theorem shifted_bernstein_reaction
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
