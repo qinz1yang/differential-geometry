@@ -1578,12 +1578,10 @@ theorem TerminalLimitMetric.exists_subsequence_action_le_of_tendsto_action
     hfamily alpha halpha hstart hint hscalar hact
   let gamma : ℝ → P.Carrier := Set.IccExtend huv.le hmap
   have hgamma : Continuous gamma := hmap.continuous.Icc_extend'
-  have hgammaEq (r : ℝ) (hr : r ∈ Icc u v) : gamma r = hmap ⟨r, hr⟩ :=
-    Set.IccExtend_of_mem huv.le hmap hr
   have hmapEq : (⟨fun r : Icc u v => gamma r.val,
       hgamma.comp continuous_subtype_val⟩ : C(Icc u v, P.Carrier)) = hmap := by
     ext r
-    exact hgammaEq r.val r.property
+    exact Set.IccExtend_of_mem huv.le hmap r.property
   have hpre : uIcc u d ⊆ uIcc u v := by
     rw [uIcc_of_le hd.1.le, uIcc_of_le huv.le]
     exact Icc_subset_Icc le_rfl hd.2.le
@@ -1676,7 +1674,8 @@ theorem TerminalLimitMetric.exists_subsequence_action_le_of_tendsto_action
     simpa only [Set.piecewise_same] using
       Manifold.absolutelyContinuousOnInterval_piecewise_Iic hACPre hACTail hd.1.le hd.2.le rfl
   refine ⟨phi, gamma, hgamma, hphi, hconvFull, ?_, hAC, hIntPre.trans hIntTail, ?_⟩
-  · rw [hgammaEq u ⟨le_rfl, huv.le⟩]
+  · rw [show gamma u = hmap ⟨u, ⟨le_rfl, huv.le⟩⟩ from
+      Set.IccExtend_of_mem huv.le hmap ⟨le_rfl, huv.le⟩]
     exact hmapStart
   · have hadd := lRegularizedAction_add G.flow T gamma u d v hIntPre hIntTail
     linarith only [hadd, hboundPre, hboundTail]
