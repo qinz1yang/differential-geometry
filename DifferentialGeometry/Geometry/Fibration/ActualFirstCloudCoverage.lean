@@ -528,9 +528,14 @@ theorem tcp06_rank_point_KA8
     exact hTGd q hqb hq8 v
   have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith only [hγβ, heg1]
   have heC : eg ≤ tcpGraphConst := by linarith only [heg1, one_le_tcpGraphConst]
-  exact tcp06_rank_block_KA8 g q (ρ i)⁻¹ (cgpCircleCoord P.toLocalChartFamily i hi)
-    (cgpGlobalMap P.toLocalChartFamily P.zero)
-    (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p)) hTlow (hD1 _) hlow hup hD hde heC
+  apply tcp06_rank_block_KA8 (κ := CGPTag P.toLocalChartFamily P.zero)
+  · exact hTlow
+  · exact hD1 _
+  · exact hlow
+  · exact hup
+  · exact hD
+  · exact hde
+  · exact heC
 
 end Packets
 
