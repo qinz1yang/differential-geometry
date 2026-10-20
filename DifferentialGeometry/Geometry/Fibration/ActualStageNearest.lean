@@ -337,18 +337,26 @@ theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
   obtain ⟨θ, Ξ, hrow⟩ := gaf01_row_nearest_abstract_GAF3 Kj
   have hnear := hrow.1
-  refine ⟨θ, Ξ, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hrow.2⟩
+  have hchoice := hrow.2
+  clear hrow
+  refine ⟨θ, Ξ, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
   have hst := (hnear st).2.2 Γ hΓ hθΓ
+  clear hnear
   refine ⟨hst.1, hst.2.1, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
-    hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
+    hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ
   have hmo := stage_nearest_buffer_le_GAF3 hst.1 hsgΞ
   have hinputs :=
     cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
-  obtain ⟨rmin, R, hbounds⟩ := hinputs.2.2.1
-  exact hst.2.2 (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+  intro plane hdim hcloud
+  have hmain := hst.2.2 _
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-    hinputs.1 hinputs.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R
-    hbounds.1 hbounds.2.1 hbounds.2.2 hinputs.2.2.2 hcloud
+    hinputs.1 hinputs.2.1 (fun x => sg * ρ (sel x)) plane hdim
+    hinputs.2.2.1.choose hinputs.2.2.1.choose_spec.choose
+    hinputs.2.2.1.choose_spec.choose_spec.1
+    hinputs.2.2.1.choose_spec.choose_spec.2.1
+    hinputs.2.2.1.choose_spec.choose_spec.2.2
+    hinputs.2.2.2 hcloud
+  exact hmain
 
 end DifferentialGeometry.Geometry.Collapse
