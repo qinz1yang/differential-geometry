@@ -909,31 +909,38 @@ theorem tcp05_point_KA7
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
           Real.sqrt ((tcpModelActive P.toLocalChartFamily P.zero S Se).card : ℝ) *
             (tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) := by
-  set η := cgpCircleCoord P.toLocalChartFamily i hi with hη
-  let ν : TangentSpace 𝓘(ℝ, E3) x → ℝ :=
-    fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)
-  have hν : ∀ w, 0 ≤ ν w := fun w => Real.sqrt_nonneg _
-  let φ : CGPTag P.toLocalChartFamily P.zero → ℝ² → WithLp 2 (ℝ² × ℝ) :=
-    tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ
-  have hφ : ∀ t, Differentiable ℝ (φ t) := fun t =>
+  have hb := tcpTagBudget_nonneg_KA7 hθ hΔ hΛ
+  have hφ : ∀ t, Differentiable ℝ
+      (tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ t) := fun t =>
     (contDiff_tcpModelComponent P.toLocalChartFamily P.zero
       i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
-  have hb := tcpTagBudget_nonneg_KA7 hθ hΔ hΛ
-  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) η x w‖ ≤ 2 * ν w :=
+  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w‖ ≤
+      2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
     fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w
   have hVs := contMDiffAt_tcpEdgeActual_KA7 P.toLocalChartFamily Se τf hτ.1
     (fun k hk => (hE ⟨k, hk⟩).2.2.1)
   have hV := hVs.mdifferentiableAt (by simp)
   have hedge := tcp_edgeActual_compare_KA7 P.toLocalChartFamily P.zero Se τf A1 c1 Bτ
-    cτ η ν hν hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
+    cτ (cgpCircleCoord P.toLocalChartFamily i hi)
+    (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
+    (fun w => Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x w w)) hθ hV
+    (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
     ⟨hτ.2.2.1, hτ.2.2.2⟩ (fun k => (hE k).2.1) hτ.2.1 hηb
   obtain ⟨hcv, hcd, hcb⟩ := hedge
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k).1
-  refine block_assembly_KA7
-    (W := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
-    (φ := φ) hF hφ η (ρ i) (tcpModelActive P.toLocalChartFamily P.zero S Se) hb ν hν
-    (fun t ht => ?_) (fun t ht => ?_)
-  · rcases t with j | j | j | k | q
+  have hin : ∀ t ∈ tcpModelActive P.toLocalChartFamily P.zero S Se,
+      ‖(ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x t -
+          tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ t
+            (cgpCircleCoord P.toLocalChartFamily i hi x)‖ ≤ tcpTagBudget θ Δ Λ ∧
+        ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+          ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y t) x w -
+            fderiv ℝ (tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ t)
+              (cgpCircleCoord P.toLocalChartFamily i hi x)
+              (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
+          tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
+    intro t ht
+    rcases t with j | j | j | k | q
     · by_cases hji : j.1 = i
       · exact tcp05_own_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
       · have hjS : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
@@ -973,7 +980,18 @@ theorem tcp05_point_KA7
       · exact tcp05_scale_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
       · exact tcp05_marker_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff hτm
           hs hcard hV hcv hcd hcb
-  · have hnotS : t ∉ S := fun h =>
+  have hout : ∀ t, t ∉ tcpModelActive P.toLocalChartFamily P.zero S Se →
+      (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x t -
+          tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ t
+            (cgpCircleCoord P.toLocalChartFamily i hi x) = 0 ∧
+        ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+          (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y t) x w -
+            fderiv ℝ (tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ t)
+              (cgpCircleCoord P.toLocalChartFamily i hi x)
+              (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w) = 0 := by
+    intro t ht
+    have hnotS : t ∉ S := fun h =>
       ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
     refine tcp05_off_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
     rcases t with j | j | j | k | q
@@ -992,6 +1010,39 @@ theorem tcp05_point_KA7
       · exact Finset.mem_union_right _ (Finset.mem_insert.mpr (Or.inl rfl))
       · exact Finset.mem_union_right _
           (Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr rfl)))
+  dsimp only [tcpModelGraph]
+  refine ⟨?_, fun w => ?_⟩
+  · have h := norm_le_of_active_blocks_KA6
+      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
+      (b := tcpTagBudget θ Δ Λ)
+      ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
+        orthogonalBlocks (tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ)
+          (cgpCircleCoord P.toLocalChartFamily i hi x))
+      (tcpModelActive P.toLocalChartFamily P.zero S Se) hb (fun t ht => ?_) (fun t ht => ?_)
+    · exact h
+    · rw [PiLp.sub_apply, PiLp.smul_apply]
+      exact (hin t ht).1
+    · rw [PiLp.sub_apply, PiLp.smul_apply]
+      exact (hout t ht).1
+  · have h := norm_le_of_active_blocks_KA6
+      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
+      (b := tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
+      ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
+        fderiv ℝ (orthogonalBlocks
+            (tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ))
+          (cgpCircleCoord P.toLocalChartFamily i hi x)
+          (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w))
+      (tcpModelActive P.toLocalChartFamily P.zero S Se)
+      (mul_nonneg hb (Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x w w)))
+      (fun t ht => ?_) (fun t ht => ?_)
+    · exact h
+    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply_KA7 hF,
+        fderiv_orthogonalBlocks_apply_KA6 hφ]
+      exact (hin t ht).2 w
+    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply_KA7 hF,
+        fderiv_orthogonalBlocks_apply_KA6 hφ]
+      exact (hout t ht).2 w
+
 
 end Point
 
