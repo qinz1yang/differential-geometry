@@ -225,40 +225,50 @@ theorem eq_of_gromovProduct_cross_tendsto {x y : ℕ → HUpper n} {ξ η : Boun
     exact hxr.prodMap hyr
   have hconv : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds (lorB ξ.val η.val)) :=
-    (continuous_lorB_pair.tendsto _).comp hprod
+    Filter.Tendsto.comp
+      (f := fun p : ℕ × ℕ => (radial (x p.1), radial (y p.2)))
+      (continuous_lorB_pair.tendsto (ξ.val, η.val)) hprod
   have hzero : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds 0) := by
-    rw [Metric.tendsto_nhds]
-    intro ε hε
-    set R := Real.log (4 / ε) / 2 + 1 with hRdef
-    obtain ⟨N, hN⟩ := hcross R
-    have hbig : 4 * Real.exp (-(2 * R)) < ε := by
-      have hε0 : (0:ℝ) < 4 / ε := by positivity
-      have h1 : Real.exp (-(2 * R)) = Real.exp (-2) * (ε / 4) := by
-        have e1 : -(2 * R) = (-2) + (- Real.log (4 / ε)) := by rw [hRdef]; ring
-        rw [e1, Real.exp_add, Real.exp_neg (Real.log (4 / ε)), Real.exp_log hε0, inv_div]
-      rw [h1]
-      have h4 : Real.exp (-2 : ℝ) < 1 := by
-        rw [← Real.exp_zero]
-        exact Real.exp_strictMono (by norm_num)
-      calc 4 * (Real.exp (-2) * (ε / 4)) = Real.exp (-2) * ε := by ring
-        _ = ε * Real.exp (-2) := by ring
-        _ < ε * 1 := mul_lt_mul_of_pos_left h4 hε
-        _ = ε := mul_one ε
-    rw [Filter.prod_atTop_atTop_eq]
-    refine Filter.eventually_atTop.mpr ⟨(N, N), fun p hp => ?_⟩
-    obtain ⟨hp1, hp2⟩ := Prod.le_def.mp hp
-    have hR := hN p.1 hp1 p.2 hp2
-    have hbr := bratio_le (x p.1) (y p.2)
-    have hnn := bratio_nonneg (x p.1) (y p.2)
-    have hle : 4 * Real.exp (-(2 * gromovProduct basepointH (x p.1) (y p.2)))
-        ≤ 4 * Real.exp (-(2 * R)) :=
-      mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith [hR])) (by norm_num)
-    rw [Real.dist_eq, sub_zero]
-    have heq2 : lorB (radial (x p.1)) (radial (y p.2)) = - bratio (x p.1) (y p.2) :=
-      lorB_radial_eq_neg_bratio _ _
-    rw [heq2, abs_neg, abs_of_nonneg hnn]
-    linarith [hbr, hle, hbig]
+    have hg : Tendsto (fun p : ℕ × ℕ => gromovProduct basepointH (x p.1) (y p.2))
+        (atTop ×ˢ atTop) atTop := by
+      rw [Filter.prod_atTop_atTop_eq]
+      refine Filter.tendsto_atTop.2 fun R => ?_
+      obtain ⟨N, hN⟩ := hcross R
+      exact Filter.eventually_atTop.2 ⟨(N, N), fun p hp => by
+        obtain ⟨hp1, hp2⟩ := Prod.le_def.mp hp
+        exact hN p.1 hp1 p.2 hp2⟩
+    have hexp : Tendsto
+        (fun p : ℕ × ℕ => Real.exp (2 * gromovProduct basepointH (x p.1) (y p.2)))
+        (atTop ×ˢ atTop) atTop :=
+      Real.tendsto_exp_atTop.comp (hg.const_mul_atTop (by norm_num))
+    have hexpneg : Tendsto
+        (fun p : ℕ × ℕ => Real.exp (-(2 * gromovProduct basepointH (x p.1) (y p.2))))
+        (atTop ×ˢ atTop) (nhds 0) := by
+      have h : Tendsto
+          (fun p : ℕ × ℕ => (Real.exp (2 * gromovProduct basepointH (x p.1) (y p.2)))⁻¹)
+          (atTop ×ˢ atTop) (nhds 0) :=
+        tendsto_inv_atTop_zero.comp hexp
+      simpa only [Real.exp_neg] using h
+    have hfour : Tendsto
+        (fun p : ℕ × ℕ => 4 * Real.exp (-(2 * gromovProduct basepointH (x p.1) (y p.2))))
+        (atTop ×ˢ atTop) (nhds 0) := by
+      have hconst : Tendsto (fun _ : ℕ × ℕ => (4:ℝ)) (atTop ×ˢ atTop) (nhds 4) :=
+        tendsto_const_nhds
+      simpa using hconst.mul hexpneg
+    have hbr : Tendsto (fun p : ℕ × ℕ => bratio (x p.1) (y p.2))
+        (atTop ×ˢ atTop) (nhds 0) :=
+      squeeze_zero (fun p => bratio_nonneg _ _) (fun p => bratio_le _ _) hfour
+    have hneg : Tendsto (fun p : ℕ × ℕ => - bratio (x p.1) (y p.2))
+        (atTop ×ˢ atTop) (nhds 0) := by
+      have hconst : Tendsto (fun _ : ℕ × ℕ => (-1:ℝ)) (atTop ×ˢ atTop) (nhds (-1)) :=
+        tendsto_const_nhds
+      simpa using hconst.mul hbr
+    have hfun : (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
+        = fun p => - bratio (x p.1) (y p.2) :=
+      funext fun p => lorB_radial_eq_neg_bratio _ _
+    rw [hfun]
+    exact hneg
   have h0 : lorB ξ.val η.val = 0 := tendsto_nhds_unique hconv hzero
   exact boundary_eq_of_bratioB_eq_zero (by change - lorB ξ.val η.val = 0; rw [h0, neg_zero])
 

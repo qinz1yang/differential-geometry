@@ -911,7 +911,6 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
     linarith only [h]
-  have hTE := StandardCap.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
     linarith only [hn0 n]
@@ -920,13 +919,69 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
       (StandardCap.transitionEnd + 1 + n) (hDn n)
   by_contra hcon
-  push Not at hcon
-  choose H hend s G hG t ht hts y q ρ hq hqy hΛ hΛt p T₀ hT0 records hcan hRrad hord hζ U hUy
-    hW hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
-    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
-      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n))
-      (3 * A + 2 * A * Real.sqrt (max Cq 1) + 4) (by linarith only [hn0 n, hK1])
-      (by linarith only [hn0 n, hK1]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
+  choose H hHres using fun n : ℕ =>
+    Classical.not_forall.mp (by
+      intro hH
+      exact hcon ⟨(n : ℝ) + max Cq 1 + 1, (n : ℝ) + max Cq 1 + 1,
+        StandardCap.transitionEnd + 1 + n, StandardCap.transitionEnd + 1 + n,
+        min (1 / 2) (ε₀ n), 3 * A + 2 * A * Real.sqrt (max Cq 1) + 4,
+        ⟨by linarith only [hn0 n, hK1], by linarith only [hn0 n, hK1],
+          hDn n, le_rfl, lt_min (by norm_num) (hε₀ n), hH⟩⟩)
+  choose hend hhend using fun n : ℕ => Classical.not_forall.mp (hHres n)
+  choose s hsres using fun n : ℕ => Classical.not_forall.mp (hhend n)
+  choose G hGres using fun n : ℕ => Classical.not_forall.mp (hsres n)
+  choose hG hGres' using fun n : ℕ => Classical.not_forall.mp (hGres n)
+  choose t htres using fun n : ℕ => Classical.not_forall.mp (hGres' n)
+  choose ht htres' using fun n : ℕ => Classical.not_forall.mp (htres n)
+  choose hts htsres using fun n : ℕ => Classical.not_forall.mp (htres' n)
+  choose y hyres using fun n : ℕ => Classical.not_forall.mp (htsres n)
+  choose q hqres using fun n : ℕ => Classical.not_forall.mp (hyres n)
+  choose ρ hρres using fun n : ℕ => Classical.not_forall.mp (hqres n)
+  have hq (n : ℕ) := (Classical.not_imp.mp (hρres n)).1
+  have hqyRes (n : ℕ) := (Classical.not_imp.mp (hρres n)).2
+  have hqy (n : ℕ) := (Classical.not_imp.mp (hqyRes n)).1
+  have hΛRes (n : ℕ) := (Classical.not_imp.mp (hqyRes n)).2
+  have hΛ (n : ℕ) := (Classical.not_imp.mp (hΛRes n)).1
+  have hΛtRes (n : ℕ) := (Classical.not_imp.mp (hΛRes n)).2
+  have hΛt (n : ℕ) := (Classical.not_imp.mp (hΛtRes n)).1
+  have hpRes (n : ℕ) := (Classical.not_imp.mp (hΛtRes n)).2
+  choose p hpRes' using fun n : ℕ => Classical.not_forall.mp (hpRes n)
+  choose T₀ hT0res using fun n : ℕ => Classical.not_forall.mp (hpRes' n)
+  have hT0 (n : ℕ) := (Classical.not_imp.mp (hT0res n)).1
+  have hrecRes (n : ℕ) := (Classical.not_imp.mp (hT0res n)).2
+  choose records hcanRes using fun n : ℕ => Classical.not_forall.mp (hrecRes n)
+  have hcan (n : ℕ) := (Classical.not_imp.mp (hcanRes n)).1
+  have hRres (n : ℕ) := (Classical.not_imp.mp (hcanRes n)).2
+  have hRrad (n : ℕ) := (Classical.not_imp.mp (hRres n)).1
+  have hordRes (n : ℕ) := (Classical.not_imp.mp (hRres n)).2
+  have hord (n : ℕ) := (Classical.not_imp.mp (hordRes n)).1
+  have hζRes (n : ℕ) := (Classical.not_imp.mp (hordRes n)).2
+  have hζ (n : ℕ) := (Classical.not_imp.mp (hζRes n)).1
+  have hUforall (n : ℕ) := (Classical.not_imp.mp (hζRes n)).2
+  choose U hUyRes using fun n : ℕ => Classical.not_forall.mp (hUforall n)
+  have hUy (n : ℕ) := (Classical.not_imp.mp (hUyRes n)).1
+  have hWRes (n : ℕ) := (Classical.not_imp.mp (hUyRes n)).2
+  have hW (n : ℕ) := (Classical.not_imp.mp (hWRes n)).1
+  have hslabsRes (n : ℕ) := (Classical.not_imp.mp (hWRes n)).2
+  have hslabs (n : ℕ) := (Classical.not_imp.mp (hslabsRes n)).1
+  have hderRes (n : ℕ) := (Classical.not_imp.mp (hslabsRes n)).2
+  have hder (n : ℕ) := (Classical.not_imp.mp (hderRes n)).1
+  have hgradRes (n : ℕ) := (Classical.not_imp.mp (hderRes n)).2
+  have hgrad (n : ℕ) := (Classical.not_imp.mp (hgradRes n)).1
+  have hpinchRes (n : ℕ) := (Classical.not_imp.mp (hgradRes n)).2
+  have hpinch (n : ℕ) := (Classical.not_imp.mp (hpinchRes n)).1
+  have hpinchGRes (n : ℕ) := (Classical.not_imp.mp (hpinchRes n)).2
+  have hpinchG (n : ℕ) := (Classical.not_imp.mp (hpinchGRes n)).1
+  have hncRes (n : ℕ) := (Classical.not_imp.mp (hpinchGRes n)).2
+  have hnc (n : ℕ) := (Classical.not_imp.mp (hncRes n)).1
+  have hρhypRes (n : ℕ) := (Classical.not_imp.mp (hncRes n)).2
+  have hρ (n : ℕ) := (Classical.not_imp.mp (hρhypRes n)).1
+  have hnotRes (n : ℕ) := (Classical.not_imp.mp (hρhypRes n)).2
+  have hnot (n : ℕ) := (Classical.not_imp.mp (hnotRes n)).1
+  have hzForall (n : ℕ) := (Classical.not_imp.mp (hnotRes n)).2
+  choose z hzRes using fun n : ℕ => Classical.not_forall.mp (hzForall n)
+  have hz (n : ℕ) := (Classical.not_imp.mp (hzRes n)).1
+  have hbad (n : ℕ) := not_le.mp ((Classical.not_imp.mp (hzRes n)).2)
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
     exact hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := by
@@ -942,9 +997,7 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
     (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun _ => θ)
     (fun _ => le_rfl) H hend s G hG records hcan hscale hacc
     hradius t ht hts y q ρ hq hqy hΛ hΛt hT0 U le_rfl hUy hW hslabs hder hgrad hpinch hpinchG hnc
-    hρ (fun n => by
-      rintro ⟨j, hT, hl, B, b, x, h1, h2, h3⟩
-      exact absurd h3 (not_le.mpr (hnot n j hT hl B b x h1 h2))) z hz hbad
+    hρ hnot z hz hbad
   exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
 
 /-- consumer（G1）：壳 ⇒ 旧合同 ⇒ K-SW（`ksw_of_shortSLT_C11KS`，`0 < θ₀ ≤ 1/2`）。 -/

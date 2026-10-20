@@ -202,8 +202,17 @@ theorem goodCut_edge_local_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz
     (hx : S.chain.toGaf02ChainE.cutQ_R74 1 x ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen)
     (hH : S.toE_RGC.toRowsSource_RGC.height x ≤ R.edgeLevel_R74) :
     x ∈ gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 1 :=
-  S.chain.goodCutOn_edge_local_OCL hεr (R.cut_numerics_OCL hT).1 (R.cut_numerics_OCL hT).2.1
-    (R.cut_numerics_OCL hT).2.2 R.two_le_Δ_EDP23 hx hH
+  have hn := R.cut_numerics_OCL hT
+  have hΔ := R.two_le_Δ_EDP23
+  have hx' : S.chain.toGaf02ChainE.cutQ_R74 1 x ∈
+      (S.chain.goodCutOn_OCL hεr hn.1 hn.2.1 hn.2.2).edgeBaseOpen := hx
+  have hH' : EuclideanSpace.proj (0 : Fin 2)
+      (gafHeightVector S.F.family.toLocalChartFamily S.F.family.zero (S.chain.toChain.E x)) /
+        S.chain.toChain.scale x ≤ 4 * R.later.excl.Δ := by
+    rw [← S.height_eq_OCL, ← ClosedRegisterV4.edgeLevel_R74]
+    exact hH
+  S.chain.goodCutOn_edge_local_OCL (P := S.F.family) hεr hn.1 hn.2.1 hn.2.2 hΔ hx' hH'
+
 
 /-- **The circle source of `D_R`** is FDC03's circle-bundle domain `circleDomain_EFE` (the whole
 `q₀`-preimage of `W₁ ∩ R₁`) and lies in FC33's threshold-5 circle domain `U₀`. -/

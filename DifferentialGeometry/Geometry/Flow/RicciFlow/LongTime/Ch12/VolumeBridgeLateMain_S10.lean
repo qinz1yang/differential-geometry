@@ -63,29 +63,32 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
     ∃ V : ℝ, 0 < V ∧ ∀ s : RegularSlice F.observation, 1 ≤ s.time →
       normalizedTotalVolume s ≤ ENNReal.ofReal V := by
   obtain ⟨T, hT⟩ := hBLate
-  set c := Hp.scalarShift with hcdef
+  let c : ℝ := Hp.scalarShift
   have hc : 0 < c := Hp.scalarShift_pos
   obtain ⟨B1, hB1pos, hB1gt, -, hpre, -⟩ := F.regular_prefix (max T 1)
   have hB1T : T < B1 := lt_of_le_of_lt (le_max_left _ _) hB1gt
-  have hB11 : 1 < B1 := lt_of_le_of_lt (le_max_right _ _) hB1gt
   let HS := F.observation.observe B1 hB1pos.le
   have hltS : HS.time (Fin.last HS.eventCount) < HS.horizon := hpre
   obtain ⟨hRevS, hRfinS⟩ := observed_history_scalar_lower_S10 Hp B1 hB1pos.le
-  set M1 : ℝ := (∑ k : Fin (HS.eventCount + 1),
-        (riemannianVolumeMeasure ThreeModel (HS.stage k).Carrier (HS.initialMetric k) univ).toReal) *
-        ((HS.horizon + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)) with hM1
-  set W0 : ℝ := (riemannianVolumeMeasure ThreeModel (HS.stage (Fin.last HS.eventCount)).Carrier
-      (HS.stageMetric (Fin.last HS.eventCount) B1) univ).toReal with hW0
+  let S : ℝ := ∑ k : Fin (HS.eventCount + 1),
+        (riemannianVolumeMeasure ThreeModel (HS.stage k).Carrier (HS.initialMetric k) univ).toReal
+  let K : ℝ := (HS.horizon + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)
+  let M1 : ℝ := S * K
+  let W0 : ℝ := (riemannianVolumeMeasure ThreeModel (HS.stage (Fin.last HS.eventCount)).Carrier
+      (HS.stageMetric (Fin.last HS.eventCount) B1) univ).toReal
+  have hS : 0 ≤ S := by
+    dsimp only [S]
+    exact Finset.sum_nonneg (fun _ _ => ENNReal.toReal_nonneg)
+  have hK : 0 ≤ K := by
+    dsimp only [K]
+    exact div_nonneg (Real.rpow_nonneg (add_nonneg HS.horizon_nonneg hc.le) _) (Real.rpow_nonneg hc.le _)
   have hM1nn : 0 ≤ M1 := by
-    rw [hM1]
-    have h1 : 0 ≤ ∑ k : Fin (HS.eventCount + 1),
-        (riemannianVolumeMeasure ThreeModel (HS.stage k).Carrier (HS.initialMetric k) univ).toReal :=
-      Finset.sum_nonneg (fun _ _ => ENNReal.toReal_nonneg)
-    exact mul_nonneg h1 (div_nonneg (Real.rpow_nonneg (add_nonneg HS.horizon_nonneg hc.le) _) (Real.rpow_nonneg hc.le _))
+    dsimp only [M1]
+    exact mul_nonneg hS hK
   have hW0nn : 0 ≤ W0 := ENNReal.toReal_nonneg
-  set D : ℝ := W0 / (B1 + c) ^ (3 / 2 : ℝ) * (1 + c) ^ (3 / 2 : ℝ) with hD
+  let D : ℝ := W0 / (B1 + c) ^ (3 / 2 : ℝ) * (1 + c) ^ (3 / 2 : ℝ)
   have hDnn : 0 ≤ D := by
-    rw [hD]
+    dsimp only [D]
     exact mul_nonneg (div_nonneg hW0nn
       (Real.rpow_nonneg (add_nonneg hB1pos.le hc.le) _))
       (Real.rpow_nonneg (add_nonneg zero_le_one hc.le) _)
@@ -105,6 +108,21 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
     rw [Real.sqrt_le_one]
     exact inv_le_one_of_one_le₀ hs
   rw [normalizedTotalVolume_eq_S10]
+  have hle_of : ∀ {B : ℝ}, (sliceTotalVolume_S10 s).toReal ≤ B →
+      sliceTotalVolume_S10 s ≤ ENNReal.ofReal B := by
+    intro B hB
+    rw [← ENNReal.ofReal_toReal hfin]
+    exact ENNReal.ofReal_le_ofReal hB
+  have finish : ∀ {B : ℝ}, sliceTotalVolume_S10 s ≤ ENNReal.ofReal B →
+      (Real.sqrt s.time⁻¹) ^ 3 * B ≤ M1 + D + 1 →
+      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s ≤ ENNReal.ofReal (M1 + D + 1) := by
+    intro B hB hreal
+    calc
+      ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
+          ≤ ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * ENNReal.ofReal B := mul_le_mul' le_rfl hB
+      _ = ENNReal.ofReal ((Real.sqrt s.time⁻¹) ^ 3 * B) := by
+          rw [ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg _) _), ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
+      _ ≤ ENNReal.ofReal (M1 + D + 1) := ENNReal.ofReal_le_ofReal hreal
   by_cases hcase : s.time ≤ B1
   · -- early slice: bound inside the single history `HS`
     have hbound : (sliceTotalVolume_S10 s).toReal ≤ M1 := by
@@ -121,19 +139,25 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
             exact congrArg (fun j : Fin (HS.eventCount + 1) => j.val + 1) hi
           rw [this] at h3
           exact h3)
-      exact h1 ▸ h2
-    have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal M1 := by
-      rw [← ENNReal.ofReal_toReal hfin]
-      exact ENNReal.ofReal_le_ofReal hbound
-    calc ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
-        ≤ ENNReal.ofReal 1 * ENNReal.ofReal M1 := by
-          refine mul_le_mul' ?_ hle
-          rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
-          exact ENNReal.ofReal_le_ofReal hsq
-      _ ≤ ENNReal.ofReal (M1 + D + 1) := by
-          rw [← ENNReal.ofReal_mul zero_le_one]
-          exact ENNReal.ofReal_le_ofReal (by linarith only [hDnn])
+      rw [← h1] at h2
+      exact h2
+    have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal M1 := hle_of hbound
+    have hreal : (Real.sqrt s.time⁻¹) ^ 3 * M1 ≤ M1 + D + 1 := by
+      have h1 : (Real.sqrt s.time⁻¹) ^ 3 * M1 ≤ 1 * M1 := mul_le_mul_of_nonneg_right hsq hM1nn
+      linarith only [h1, hDnn]
+    exact finish hle hreal
   · -- late slice: chain from time `B1`
+    let n := Nat.ceil s.time
+    let H := (F.tower.history n).toHistory
+    have hHhorizon : H.horizon = (n : ℝ) := F.observation.horizon_eq n
+    let Ht : Icc (0 : ℝ) H.horizon :=
+      ⟨s.time, ht.le, by rw [hHhorizon]; exact Nat.le_ceil _⟩
+    let k : Fin (H.eventCount + 1) := H.activeStage Ht
+    have hk_le : s.history.eventCount ≤ H.eventCount := by
+      change k.val ≤ H.eventCount
+      exact Nat.le_of_lt_succ k.isLt
+    let cast : Fin s.history.eventCount → Fin H.eventCount := Fin.castLE hk_le
+    have hTn := hT n
     have hlt : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
     obtain ⟨hRev, hRfin⟩ := observed_history_scalar_lower_S10 Hp s.time ht.le
     have hBs : B1 < s.time := not_le.mp hcase
@@ -141,10 +165,7 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       (s.history.activeStage ⟨B1, hB1pos.le, hBs.le⟩)
       (s.history.activeStage_time_le _)
       (fun k hk => s.history.le_activeStage _ k hk)
-      (fun i hi => hT (Nat.ceil s.time) (Fin.castLE (Nat.le_of_lt_succ
-        ((F.tower.history (Nat.ceil s.time)).toHistory.activeStage ⟨s.time, s.positive.le,
-          by have := F.observation.horizon_eq (Nat.ceil s.time); exact this ▸ Nat.le_ceil _⟩).isLt) i)
-        (le_of_lt (hB1T.trans hi)))
+      (fun i hi => hTn (cast i) (le_of_lt (hB1T.trans hi)))
     have h1 := slice_vol_eq_S10 F.observation B1 s.time hB1pos.le ht.le hBs.le
     have hmet : s.metric = (s.history.finalSlab hlt).flow.base.metric s.time :=
       ObservedHistory.stageMetric_last_of_lt (H := s.history) (h := hlt) s.time
@@ -160,7 +181,8 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       have := (div_le_iff₀ hpt).mp hchain
       exact this
     have hreal : (Real.sqrt s.time⁻¹) ^ 3 * (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) ≤ D := by
-      rw [hD, hp (s.time + c) (add_nonneg ht.le hc.le),
+      dsimp only [D]
+      rw [hp (s.time + c) (add_nonneg ht.le hc.le),
         hp (1 + c) (add_nonneg zero_le_one hc.le)]
       have h1 : (Real.sqrt s.time⁻¹) ^ 3 * (Real.sqrt (s.time + c)) ^ 3 ≤ (Real.sqrt (1 + c)) ^ 3 := by
         rw [← mul_pow, ← Real.sqrt_mul (inv_pos.mpr ht).le]
@@ -172,14 +194,7 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
         (Real.rpow_nonneg (add_nonneg hB1pos.le hc.le) _)
       calc _ = W0 / (B1 + c) ^ (3 / 2 : ℝ) * ((Real.sqrt s.time⁻¹) ^ 3 * (Real.sqrt (s.time + c)) ^ 3) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left h1 h0
-    have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := by
-      rw [← ENNReal.ofReal_toReal hfin]
-      exact ENNReal.ofReal_le_ofReal hb1
-    calc ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
-        ≤ ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 *
-          ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := mul_le_mul' le_rfl hle
-      _ = ENNReal.ofReal ((Real.sqrt s.time⁻¹) ^ 3 * (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ))) := by
-          rw [ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg _) _), ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
-      _ ≤ ENNReal.ofReal (M1 + D + 1) := ENNReal.ofReal_le_ofReal (by linarith only [hreal, hM1nn])
+    have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := hle_of hb1
+    exact finish hle (by linarith only [hreal, hM1nn])
 
 end GC.LongTime.Ch12

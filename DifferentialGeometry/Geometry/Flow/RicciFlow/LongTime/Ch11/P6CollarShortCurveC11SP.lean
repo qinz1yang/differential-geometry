@@ -176,65 +176,75 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
     ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ ≤ (1 + ‖z - x‖ ^ 2 / 4) * R ∧
     ‖(‖z - x‖ ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x)) +
         (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (z - x)‖ ≤ ‖z - x‖ * (R + 2) := by
+  set h : ℝ := ‖z - x‖ with hh_def
+  have hh' : h ≤ 1 := by
+    rw [hh_def]
+    exact hh
+  have hh0 : 0 ≤ h := by
+    rw [hh_def]
+    exact norm_nonneg _
   have hs0 : 0 ≤ τ * (1 - τ) := mul_nonneg hτ0 (sub_nonneg.mpr hτ1)
   have hs1 : τ * (1 - τ) ≤ 1 / 4 := by nlinarith only [sq_nonneg (τ - 1 / 2)]
-  have hh0 : 0 ≤ ‖z - x‖ := norm_nonneg _
-  have hh2 : ‖z - x‖ ^ 2 ≤ 1 := by nlinarith only [hh0, hh]
-  have hhh : ‖z - x‖ ^ 2 ≤ ‖z - x‖ := by nlinarith only [hh0, hh]
-  have hR0 : 0 ≤ R := (norm_nonneg x).trans hxR
-  have ha0 : 0 ≤ ‖z - x‖ ^ 2 * (τ * (1 - τ)) := mul_nonneg (sq_nonneg _) hs0
-  have ha1 : ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ 1 / 4 := by
-    calc ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ (1 : ℝ) * (1 / 4) :=
-        mul_le_mul hh2 hs1 hs0 (by norm_num)
-      _ = 1 / 4 := by norm_num
-  have hA' : 1 + ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ 1 + ‖z - x‖ ^ 2 / 4 := by
-    have h := mul_le_mul_of_nonneg_left hs1 (sq_nonneg ‖z - x‖)
-    linarith only [h]
-  have hqR : ‖x + τ • (z - x)‖ ≤ R := by
-    have hq : x + τ • (z - x) = (1 - τ) • x + τ • z := by
-      rw [smul_sub, sub_smul, one_smul]
+  have hhh : h ^ 2 ≤ h := by nlinarith only [hh0, hh']
+  have hh2 : h ^ 2 ≤ 1 := hhh.trans hh'
+  set q : ThreeSpace := x + τ • (z - x) with hq_def
+  have hqR : ‖q‖ ≤ R := by
+    have hq : q = (1 - τ) • x + τ • z := by
+      rw [hq_def, smul_sub, sub_smul, one_smul]
       abel
     rw [hq]
     calc ‖(1 - τ) • x + τ • z‖ ≤ ‖(1 - τ) • x‖ + ‖τ • z‖ := norm_add_le _ _
       _ = (1 - τ) * ‖x‖ + τ * ‖z‖ := by
-          rw [norm_smul, norm_smul, Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg hτ0]
+          rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr hτ1),
+            Real.norm_of_nonneg hτ0]
       _ ≤ (1 - τ) * R + τ * R := by
-          have h1 := mul_le_mul_of_nonneg_left hxR (by linarith : (0 : ℝ) ≤ 1 - τ)
-          have h2 := mul_le_mul_of_nonneg_left hzR hτ0
-          linarith only [h1, h2]
+          exact add_le_add (mul_le_mul_of_nonneg_left hxR (sub_nonneg.mpr hτ1))
+            (mul_le_mul_of_nonneg_left hzR hτ0)
       _ = R := by ring
-  have hq2 := norm_add_smul_sub_sq_C11SP x z τ
-  have hFn : ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ =
-      (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖x + τ • (z - x)‖ := by
-    rw [norm_smul, Real.norm_of_nonneg (by linarith only [ha0])]
+  have hq2 : ‖q‖ ^ 2 =
+      (1 - τ) * ‖x‖ ^ 2 + τ * ‖z‖ ^ 2 - τ * (1 - τ) * h ^ 2 := by
+    rw [hq_def, hh_def]
+    exact norm_add_smul_sub_sq_C11SP x z τ
+  set a : ℝ := h ^ 2 * (τ * (1 - τ)) with ha_def
+  have ha0 : 0 ≤ a := by
+    rw [ha_def]
+    exact mul_nonneg (sq_nonneg _) hs0
+  have ha1 : a ≤ 1 / 4 := by
+    rw [ha_def]
+    calc h ^ 2 * (τ * (1 - τ)) ≤ (1 : ℝ) * (1 / 4) :=
+        mul_le_mul hh2 hs1 hs0 (by norm_num)
+      _ = 1 / 4 := by norm_num
+  have hA' : 1 + a ≤ 1 + h ^ 2 / 4 := by
+    rw [ha_def]
+    have h := mul_le_mul_of_nonneg_left hs1 (sq_nonneg h)
+    linarith only [h]
+  have hFn : ‖(1 + a) • q‖ = (1 + a) * ‖q‖ := by
+    rw [norm_smul, Real.norm_of_nonneg (add_nonneg zero_le_one ha0)]
   refine ⟨?_, ?_, ?_⟩
   · rw [hFn]
-    have hx2 : m ^ 2 ≤ ‖x‖ ^ 2 := pow_le_pow_left₀ (by linarith only [hm1]) hmx 2
-    have hz2 : m ^ 2 ≤ ‖z‖ ^ 2 := pow_le_pow_left₀ (by linarith only [hm1]) hmz 2
-    have hqsq : m ^ 2 - ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ ‖x + τ • (z - x)‖ ^ 2 := by
-      rw [hq2]
+    have hx2 : m ^ 2 ≤ ‖x‖ ^ 2 := pow_le_pow_left₀ (le_trans zero_le_one hm1) hmx 2
+    have hz2 : m ^ 2 ≤ ‖z‖ ^ 2 := pow_le_pow_left₀ (le_trans zero_le_one hm1) hmz 2
+    have hqsq : m ^ 2 - a ≤ ‖q‖ ^ 2 := by
+      rw [hq2, ha_def]
       have h1 := mul_le_mul_of_nonneg_left hx2 (sub_nonneg.mpr hτ1)
       have h2 := mul_le_mul_of_nonneg_left hz2 hτ0
       nlinarith only [h1, h2]
     exact collarPath_radial_lower_bound_C11SP ha0 ha1 hm1 (norm_nonneg _) hqsq
   · rw [hFn]
     exact mul_le_mul hA' hqR (norm_nonneg _) (by positivity)
-  · have habs : |1 - 2 * τ| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
-    calc ‖(‖z - x‖ ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x)) +
-          (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (z - x)‖
-        ≤ ‖(‖z - x‖ ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x))‖ +
-            ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (z - x)‖ := norm_add_le _ _
-      _ = ‖z - x‖ ^ 2 * |1 - 2 * τ| * ‖x + τ • (z - x)‖ +
-            (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖z - x‖ := by
+  · have habs : |1 - 2 * τ| ≤ 1 := abs_le.mpr ⟨by linarith only [hτ0, hτ1], by linarith only [hτ0, hτ1]⟩
+    calc ‖(h ^ 2 * (1 - 2 * τ)) • q + (1 + a) • (z - x)‖
+        ≤ ‖(h ^ 2 * (1 - 2 * τ)) • q‖ + ‖(1 + a) • (z - x)‖ := norm_add_le _ _
+      _ = h ^ 2 * |1 - 2 * τ| * ‖q‖ + (1 + a) * h := by
           rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_mul,
             abs_of_nonneg (sq_nonneg _),
-            abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 + ‖z - x‖ ^ 2 * (τ * (1 - τ)))]
-      _ ≤ ‖z - x‖ * (R + 2) := by
-          have h1 : ‖z - x‖ ^ 2 * |1 - 2 * τ| ≤ ‖z - x‖ ^ 2 :=
+            abs_of_nonneg (add_nonneg zero_le_one ha0), hh_def]
+      _ ≤ h * (R + 2) := by
+          have h1 : h ^ 2 * |1 - 2 * τ| ≤ h ^ 2 :=
             mul_le_of_le_one_right (sq_nonneg _) habs
-          have h2 : ‖z - x‖ ^ 2 * |1 - 2 * τ| * ‖x + τ • (z - x)‖ ≤ ‖z - x‖ * R :=
+          have h2 : h ^ 2 * |1 - 2 * τ| * ‖q‖ ≤ h * R :=
             mul_le_mul (h1.trans hhh) hqR (norm_nonneg _) hh0
-          have h3 : (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖z - x‖ ≤ 2 * ‖z - x‖ :=
+          have h3 : (1 + a) * h ≤ 2 * h :=
             mul_le_mul_of_nonneg_right (by linarith only [ha1]) hh0
           linarith only [h2, h3]
 

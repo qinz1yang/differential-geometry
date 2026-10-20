@@ -204,8 +204,16 @@ theorem circleModelOf_marker_fderiv_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
   have hy : S.interiorMapOn_BAUGA q (.inl j) =
       WithLp.toLp 2 ((S.rho j.1 * 1) • S.circleEta_BIF j.1 q, S.rho j.1 * 1) := by
     rw [S.interiorMapOn_circle_block_BPC j q, hcq]
-  have h := tcpPrunedModel_marker_fderiv_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1
-    c1 Bτ cτ j hs heg0 heg hηq hy hTG v
+  have hTG' : ‖(S.rho a.1)⁻¹ • S.interiorMapOn_BAUGA q -
+      tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ
+        (S.circleEta_BIF a.1 q)‖ < eg := by
+    simpa only [S.circleModelOf_eq_BPC] using hTG
+  have h : blockMarkerCLM (.inl j : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero)
+      (fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
+        (S.circleEta_BIF a.1 q) v) = 0 :=
+    tcpPrunedModel_marker_fderiv_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1
+      c1 Bτ cτ j hs heg0 heg hηq hy hTG' v
+  rw [S.circleModelOf_eq_BPC, S.markerTag_circle_BPC]
   rw [blockMarkerCLM_apply] at h
   exact h
 

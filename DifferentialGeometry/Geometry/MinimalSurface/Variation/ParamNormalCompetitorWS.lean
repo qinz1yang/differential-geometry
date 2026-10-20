@@ -158,47 +158,52 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
       (∫ z in K, deriv (fun t => riemannianAreaDensity g (fun y => F (t, y)) z) 0 = 0) ∧
       0 ≤ ∫ z in K, deriv (deriv (fun t => riemannianAreaDensity g (fun y => F (t, y)) z)) 0 := by
   classical
-  have hExt' := hExt
-  obtain ⟨heq, s, hs, hDs, hUs⟩ := hExt
   have hFprod : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, E) ∞ F V := by
     have h := hF
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at h
     exact h
   let P : ℂ → ℝ × ℂ → E := fun a p => (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p (0, a) : E)
-  have hPreg (a : ℂ) : ContMDiffOn 𝓘(ℝ, ℝ × ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
-      (fun p => TotalSpace.mk' E (F p) (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p (0, a))) V :=
-    contMDiffOn_source_partial hV hF (m := ∞) (by simp) (0, a)
   let G : ℝ × ℂ → ℝ := fun p =>
     g.inner (F p) (P 1 p) (P 1 p) * g.inner (F p) (P Complex.I p) (P Complex.I p) -
       g.inner (F p) (P 1 p) (P Complex.I p) ^ 2
-  have hpair (a b : ℂ) : ContDiffOn ℝ ∞ (fun p => g.inner (F p) (P a p) (P b p)) V :=
-    contDiffOn_sourceSectionPairing g hF (hPreg a) (hPreg b)
-  have hG : ContDiffOn ℝ ∞ G V :=
-    ((hpair 1 1).mul (hpair Complex.I Complex.I)).sub ((hpair 1 Complex.I).pow 2)
-  have hFd (p : ℝ × ℂ) (hp : p ∈ V) :
-      MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, E) F p :=
-    ((hFprod p hp).contMDiffAt (hV.mem_nhds hp)).mdifferentiableAt (by simp)
-  have hspace (t : ℝ) (q : ℂ) (hp : (t, q) ∈ V) (a : ℂ) :
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y => F (t, y)) q a : E) = P a (t, q) := by
-    have h := mfderiv_parameter_slice (hFd (t, q) hp) a
-    rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
-  have hdens (p : ℝ × ℂ) (hp : p ∈ V) :
-      riemannianAreaDensity g (fun y => F (p.1, y)) p.2 = Real.sqrt (G p) := by
-    unfold riemannianAreaDensity tangentTwoJacobian
-    rw [hspace p.1 p.2 hp 1, hspace p.1 p.2 hp Complex.I]
-  have hG0 (z : ℂ) (hz : z ∈ N) : 0 < G (0, z) := by
-    have h1 : 0 < riemannianAreaDensity g U z :=
-      riemannianAreaDensity_pos_of_injective_mfderiv g (hi z hz)
-    have h2 : riemannianAreaDensity g (fun y => F (0, y)) z = riemannianAreaDensity g U z :=
-      riemannianAreaDensity_congr g
-        (Filter.eventually_of_mem (N.isOpen.mem_nhds hz) (fun y hy => hF0 y hy))
-    have h3 := hdens (0, z) (h0V z hz)
-    have h4 : 0 < Real.sqrt (G (0, z)) := by
-      rw [← h3]
-      exact h2 ▸ h1
-    exact Real.sqrt_pos.mp h4
+  let f : ℝ × ℂ → ℝ := fun p => riemannianAreaDensity g (fun y => F (p.1, y)) p.2
   let Ω₁ : Set (ℝ × ℂ) := V ∩ G ⁻¹' Ioi 0
-  have hΩ₁ : IsOpen Ω₁ := hG.continuousOn.isOpen_inter_preimage hV isOpen_Ioi
+  have hsmooth : ContDiffOn ℝ ∞ f Ω₁ ∧ IsOpen Ω₁ ∧ (∀ z ∈ N, 0 < G (0, z)) := by
+    have hPreg (a : ℂ) : ContMDiffOn 𝓘(ℝ, ℝ × ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+        (fun p => TotalSpace.mk' E (F p) (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p (0, a))) V :=
+      contMDiffOn_source_partial hV hF (m := ∞) (by simp) (0, a)
+    have hpair (a b : ℂ) : ContDiffOn ℝ ∞ (fun p => g.inner (F p) (P a p) (P b p)) V :=
+      contDiffOn_sourceSectionPairing g hF (hPreg a) (hPreg b)
+    have hG : ContDiffOn ℝ ∞ G V :=
+      ((hpair 1 1).mul (hpair Complex.I Complex.I)).sub ((hpair 1 Complex.I).pow 2)
+    have hFd (p : ℝ × ℂ) (hp : p ∈ V) :
+        MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, E) F p :=
+      ((hFprod p hp).contMDiffAt (hV.mem_nhds hp)).mdifferentiableAt (by simp)
+    have hspace (t : ℝ) (q : ℂ) (hp : (t, q) ∈ V) (a : ℂ) :
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y => F (t, y)) q a : E) = P a (t, q) := by
+      have h := mfderiv_parameter_slice (hFd (t, q) hp) a
+      rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
+    have hdens (p : ℝ × ℂ) (hp : p ∈ V) :
+        riemannianAreaDensity g (fun y => F (p.1, y)) p.2 = Real.sqrt (G p) := by
+      unfold riemannianAreaDensity tangentTwoJacobian
+      rw [hspace p.1 p.2 hp 1, hspace p.1 p.2 hp Complex.I]
+    have hf : ContDiffOn ℝ ∞ f Ω₁ :=
+      ((hG.mono inter_subset_left).sqrt (fun p hp => ne_of_gt hp.2)).congr
+        (fun p hp => hdens p hp.1)
+    have hΩ₁ : IsOpen Ω₁ := hG.continuousOn.isOpen_inter_preimage hV isOpen_Ioi
+    have hG0 (z : ℂ) (hz : z ∈ N) : 0 < G (0, z) := by
+      have h1 : 0 < riemannianAreaDensity g U z :=
+        riemannianAreaDensity_pos_of_injective_mfderiv g (hi z hz)
+      have h2 : riemannianAreaDensity g (fun y => F (0, y)) z = riemannianAreaDensity g U z :=
+        riemannianAreaDensity_congr g
+          (Filter.eventually_of_mem (N.isOpen.mem_nhds hz) (fun y hy => hF0 y hy))
+      have h3 := hdens (0, z) (h0V z hz)
+      have h4 : 0 < Real.sqrt (G (0, z)) := by
+        rw [← h3]
+        exact h2 ▸ h1
+      exact Real.sqrt_pos.mp h4
+    exact ⟨hf, hΩ₁, hG0⟩
+  obtain ⟨hf, hΩ₁, hG0⟩ := hsmooth
   let Ω₂ : Set (ℝ × ℂ) := V ∩ F ⁻¹' interior W
   have hΩ₂ : IsOpen Ω₂ := hF.continuousOn.isOpen_inter_preimage hV isOpen_interior
   have hΩ : IsOpen (Ω₁ ∩ Ω₂) := hΩ₁.inter hΩ₂
@@ -210,20 +215,15 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
     change F (0, z) ∈ interior W
     rw [hF0 z (hKN hz)]
     exact hint z hz
-  obtain ⟨T, v, hTo, hvo, h0T, hKv, hTv⟩ :=
-    generalized_tube_lemma isCompact_singleton hK hΩ h0Ω
+  obtain ⟨T, v, hTo, _, h0T, hKv, hTv⟩ :=
+    generalized_tube_lemma (t := K) (n := Ω₁ ∩ Ω₂) isCompact_singleton hK hΩ h0Ω
   have h0T' : (0 : ℝ) ∈ T := h0T (mem_singleton 0)
-  have hTK (t : ℝ) (ht : t ∈ T) (z : ℂ) (hz : z ∈ K) : (t, z) ∈ Ω₁ ∩ Ω₂ :=
-    hTv ⟨ht, hKv hz⟩
-  let f : ℝ × ℂ → ℝ := fun p => riemannianAreaDensity g (fun y => F (p.1, y)) p.2
-  have hf : ContDiffOn ℝ ∞ f Ω₁ :=
-    ((hG.mono inter_subset_left).sqrt (fun p hp => ne_of_gt hp.2)).congr
-      (fun p hp => hdens p hp.1)
-  have hsub : T ×ˢ K ⊆ Ω₁ := fun p hp => (hTK p.1 hp.1 p.2 hp.2).1
-  have hKcb : K ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    hKN.trans (hNball.trans Metric.ball_subset_closedBall)
+  have hsub : T ×ˢ K ⊆ Ω₁ := fun p hp => (hTv ⟨hp.1, hKv hp.2⟩).1
   let C : ℝ := ∫ z in Metric.closedBall (0 : ℂ) 1 \ K, riemannianAreaDensity g U z
   have harea0 : riemannianDiskArea g u = C + ∫ z in K, f (0, z) := by
+    obtain ⟨heq, s, hs, hDs, hUs⟩ := hExt
+    have hKcb : K ⊆ Metric.closedBall (0 : ℂ) 1 :=
+      hKN.trans (hNball.trans Metric.ball_subset_closedBall)
     rw [riemannianDiskArea_eq_of_extension g u U heq,
       riemannianArea_split_WS g hs hUs hDs hK hKcb]
     congr 1
@@ -233,16 +233,18 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
       (Filter.eventually_of_mem (N.isOpen.mem_nhds (hKN hz)) (fun y hy => hF0 y hy))).symm
   have hlocmin : IsLocalMin (fun t => C + ∫ z in K, f (t, z)) 0 := by
     refine Filter.eventually_of_mem (hTo.mem_nhds h0T') (fun t ht => ?_)
-    have htV : ∀ z ∈ K, (t, z) ∈ V := fun z hz => (hTK t ht z hz).1.1
-    have htW : ∀ z ∈ K, F (t, z) ∈ W := fun z hz => interior_subset (hTK t ht z hz).2.2
+    have htV : ∀ z ∈ K, (t, z) ∈ V := fun z hz => (hTv ⟨ht, hKv hz⟩).1.1
+    have htW : ∀ z ∈ K, F (t, z) ∈ W := fun z hz => interior_subset (hTv ⟨ht, hKv hz⟩).2.2
     obtain ⟨vt, hvs, hvt, hvW, hvarea⟩ :=
-      exists_competitor_WS g W γ hExt' hW htr N hNball hFprod hKN htriv htV htW hK
+      exists_competitor_WS (u := u) (U := U) (F := F) (V := V) (K := K) (t := t)
+        g W γ hExt hW htr N hNball hFprod hKN htriv htV htW hK
     have hle := hmin vt hvs hvt hvW
     rw [hvarea] at hle
     change C + ∫ z in K, f (0, z) ≤ C + ∫ z in K, f (t, z)
     rw [← harea0]
     exact hle
-  exact integral_second_nonneg_of_isLocalMin_WS hK hTo hΩ₁ hsub hf h0T' C hlocmin
+  exact integral_second_nonneg_of_isLocalMin_WS (K := K) (T := T) (Ω := Ω₁) (f := f)
+    hK hTo hΩ₁ hsub hf h0T' C hlocmin
 
 open Riemannian.CovariantDerivativeAlong in
 /-- **G1 `area_variation_nonneg_WS`.**  Morrey attainer `u` 在光滑竞争者类

@@ -639,22 +639,29 @@ theorem edge_assemble_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
   obtain ⟨-, hS0, -⟩ := C.numbers.1 1
   obtain ⟨hεos, heos, -⟩ := R.os 1
   have hc1 := C.c_le_BAS 1
-  exact cgp07_of_cfs15_BAS
+  refine cgp07_of_cfs15_BAS
     (M := X) (R := ρ j.1) (ℓ := Δ) (Ω := gafGraphOmega_BAS) (e := eg 1)
     (Sg := S 1) (c := c 1) O (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (norm_edgeAxis_le_BAS j) (gafEdgeMarker P.toLocalChartFamily P.zero j) (norm_blockMarkerCLM_le _)
     (hρ j.1) one_le_gafGraphOmega_BAS hS0 heos.le hεos.le (R.eps_lt_margin_BAS 1).2
     (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) hΦd hΦb
     (fun a => cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (secE a))
-    hcloud (fun a ha => (hxC a ha).2.1) (fun a ha => (hxC a ha).2.2.1) hm hdim
-    (fun w hw => by
-      obtain ⟨y, sw, -, h1, h2, h3⟩ := hMW w hw
-      exact ⟨y, sw, h1, h2, h3⟩)
+    hcloud ?_ ?_ hm hdim
+    ?_
     (C.stageMap_BAS 1) (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero))
     secE ρ {p | p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| < 6 * Δ ∧
         cgpHeight P.toLocalChartFamily p < 6 * Δ} (C.c_pos_BAS 1).le
     (by linarith only [hc1]) (by linarith only [hc1]) hcont hsecv
-    (fun a ha y hy => by convert herr a ha y hy using 3) hρs hplat
+    ?_ hρs hplat
+  · intro a ha
+    exact (hxC a ha).2.1
+  · intro a ha
+    exact (hxC a ha).2.2.1
+  · intro w hw
+    obtain ⟨y, sw, -, h1, h2, h3⟩ := hMW w hw
+    exact ⟨y, sw, h1, h2, h3⟩
+  · intro a ha y hy
+    convert herr a ha y hy using 3
 
 
 /-- **CGP07 on the chain, edge stage, for ONE chosen rough graph** (`cgp07_one_sheet_BPRE`

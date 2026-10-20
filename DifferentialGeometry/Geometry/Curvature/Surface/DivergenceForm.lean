@@ -295,8 +295,6 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
       (differentiableAt_const q)).clm_apply (differentiableAt_const r)
   have hEpos := surfaceE_pos hpos hli y
   have hDpos := surfaceGramDet_pos hsymm hpos hli y
-  have hfun : ∀ u v w, (fun z => fderiv ℝ (fun z' => b z' u v) z w) =
-      fun z => fderiv ℝ b z w u v := fun u v w => funext fun z => fderiv_apply₂ (hbd z) u v w
   have hPfun : surfaceConnectionP b v₁ v₂ = fun z =>
       (2 * b z v₁ v₁ * fderiv ℝ b z v₁ v₁ v₂ - b z v₁ v₁ * fderiv ℝ b z v₂ v₁ v₁ -
           b z v₁ v₂ * fderiv ℝ b z v₁ v₁ v₁) /
@@ -311,6 +309,14 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
     rw [surfaceConnectionQ_def, surfaceGramDet_def, fderiv_apply₂ (hbd z),
       fderiv_apply₂ (hbd z)]
   rw [surfaceGramDet_def] at hDpos ⊢
+  have hSch : fderiv ℝ (fderiv ℝ b) y v₁ v₂ = fderiv ℝ (fderiv ℝ b) y v₂ v₁ :=
+    (hb.contDiffAt.isSymmSndFDerivAt (by simp)) v₁ v₂
+  have hW := Real.sqrt_pos.mpr hDpos
+  have hG : b y v₂ v₂ =
+      (√(b y v₁ v₁ * b y v₂ v₂ - b y v₁ v₂ ^ 2) ^ 2 + b y v₁ v₂ ^ 2) / b y v₁ v₁ := by
+    rw [Real.sq_sqrt hDpos.le]
+    field_simp [hEpos.ne']
+    ring
   have hNP : DifferentiableAt ℝ (fun z => 2 * b z v₁ v₁ * fderiv ℝ b z v₁ v₁ v₂ -
       b z v₁ v₁ * fderiv ℝ b z v₂ v₁ v₁ - b z v₁ v₂ * fderiv ℝ b z v₁ v₁ v₁) y :=
     ((((differentiableAt_const 2).mul (hd2 v₁ v₁)).mul (hd3 v₁ v₁ v₂)).sub
@@ -323,19 +329,51 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
   have hNPd := fderiv_numerator_P (hd2 v₁ v₁) (hd2 v₁ v₂) (hd3 v₁ v₁ v₂) (hd3 v₂ v₁ v₁)
     (hd3 v₁ v₁ v₁) v₂
   have hNQd := fderiv_numerator_Q (hd2 v₁ v₁) (hd2 v₁ v₂) (hd3 v₁ v₂ v₂) (hd3 v₂ v₁ v₁) v₁
-  rw [hPfun, hQfun, hPd, hQd, hNPd, hNQd]
-  simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)]
-  rw [coefficientSectional_def, hRm]
-  have hSch : fderiv ℝ (fderiv ℝ b) y v₁ v₂ = fderiv ℝ (fderiv ℝ b) y v₂ v₁ :=
-    (hb.contDiffAt.isSymmSndFDerivAt (by simp)) v₁ v₂
-  rw [hSch]
-  have hW := Real.sqrt_pos.mpr hDpos
-  have hG : b y v₂ v₂ =
-      (√(b y v₁ v₁ * b y v₂ v₂ - b y v₁ v₂ ^ 2) ^ 2 + b y v₁ v₂ ^ 2) / b y v₁ v₁ := by
-    rw [Real.sq_sqrt hDpos.le]
-    field_simp
+  have hnumP_expand : ∀ e2 f1 e f12 e22 f2 e1 f e12 : ℝ,
+      2 * (e2 * f1 + e * f12) - (e2 * e2 + e * e22) - (f2 * e1 + f * e12) =
+        2 * e2 * f1 + 2 * e * f12 - e2 * e2 - e * e22 - f2 * e1 - f * e12 := by
+    intro e2 f1 e f12 e22 f2 e1 f e12
     ring
-  linear_combination divergence_algebra (E1 := fderiv ℝ b y v₁ v₁ v₁)
+  have hnumQ_expand : ∀ e1 g1 e g11 f1 e2 f e12 : ℝ,
+      (e1 * g1 + e * g11) - (f1 * e2 + f * e12) =
+        e1 * g1 + e * g11 - f1 * e2 - f * e12 := by
+    intro e1 g1 e g11 f1 e2 f e12
+    ring
+  have hNPd' : fderiv ℝ (fun z => 2 * b z v₁ v₁ * fderiv ℝ b z v₁ v₁ v₂ -
+      b z v₁ v₁ * fderiv ℝ b z v₂ v₁ v₁ - b z v₁ v₂ * fderiv ℝ b z v₁ v₁ v₁) y v₂ =
+      2 * fderiv ℝ b y v₂ v₁ v₁ * fderiv ℝ b y v₁ v₁ v₂ +
+        2 * b y v₁ v₁ * fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂ -
+        fderiv ℝ b y v₂ v₁ v₁ * fderiv ℝ b y v₂ v₁ v₁ -
+        b y v₁ v₁ * fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁ -
+        fderiv ℝ b y v₂ v₁ v₂ * fderiv ℝ b y v₁ v₁ v₁ -
+        b y v₁ v₂ * fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁ := by
+    rw [hNPd]
+    simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)]
+    exact hnumP_expand (fderiv ℝ b y v₂ v₁ v₁) (fderiv ℝ b y v₁ v₁ v₂)
+      (b y v₁ v₁) (fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂)
+      (fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁) (fderiv ℝ b y v₂ v₁ v₂)
+      (fderiv ℝ b y v₁ v₁ v₁) (b y v₁ v₂) (fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁)
+  have hNQd' : fderiv ℝ (fun z => b z v₁ v₁ * fderiv ℝ b z v₁ v₂ v₂ -
+      b z v₁ v₂ * fderiv ℝ b z v₂ v₁ v₁) y v₁ =
+      fderiv ℝ b y v₁ v₁ v₁ * fderiv ℝ b y v₁ v₂ v₂ +
+        b y v₁ v₁ * fderiv ℝ (fderiv ℝ b) y v₁ v₁ v₂ v₂ -
+        fderiv ℝ b y v₁ v₁ v₂ * fderiv ℝ b y v₂ v₁ v₁ -
+        b y v₁ v₂ * fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁ := by
+    rw [hNQd]
+    simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)]
+    rw [hSch]
+    exact hnumQ_expand (fderiv ℝ b y v₁ v₁ v₁) (fderiv ℝ b y v₁ v₂ v₂)
+      (b y v₁ v₁) (fderiv ℝ (fderiv ℝ b) y v₁ v₁ v₂ v₂)
+      (fderiv ℝ b y v₁ v₁ v₂) (fderiv ℝ b y v₂ v₁ v₁)
+      (b y v₁ v₂) (fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁)
+  have hPd' := hPd
+  have hQd' := hQd
+  simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)] at hPd' hQd'
+  rw [hNPd'] at hPd'
+  rw [hNQd'] at hQd'
+  rw [hPfun, hQfun, hPd', hQd']
+  rw [coefficientSectional_def, hRm]
+  exact divergence_algebra (E1 := fderiv ℝ b y v₁ v₁ v₁)
     (F1 := fderiv ℝ b y v₁ v₁ v₂) (E12 := fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₁)
     (E22 := fderiv ℝ (fderiv ℝ b) y v₂ v₂ v₁ v₁) (F12 := fderiv ℝ (fderiv ℝ b) y v₂ v₁ v₁ v₂)
     (G11 := fderiv ℝ (fderiv ℝ b) y v₁ v₁ v₂ v₂) hEpos hW hG h1 h2 h3 h4

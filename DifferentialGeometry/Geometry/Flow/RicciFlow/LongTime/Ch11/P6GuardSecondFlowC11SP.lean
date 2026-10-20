@@ -366,13 +366,23 @@ theorem secondBlowup_assemble_C11SP
   have hpay' := fun m => hpay (fun n => η (k n)) (hη.comp hk) m
   have hiMono : StrictMono (fun m => f (ψ (η (k m)))) := hf.comp (hδ.comp hk)
   let iF : ℕ → ℕ := fun m => f (ψ (η (k m)))
-  let gS : ∀ m, ((F.tower.history (idx (iF m))).toHistory.stageAt (t (iF m))).Metric :=
+  let st : ∀ m, OrientedThreeStage.{u} := fun m =>
+    (F.tower.history (idx (iF m))).toHistory.stageAt (t (iF m))
+  let gS : ∀ m, (st m).Metric :=
     fun m => (F.tower.history (idx (iF m))).toHistory.stageMetric
       ((F.tower.history (idx (iF m))).toHistory.activeStage (t (iF m))) (t (iF m))
-  let yF : ∀ m, ((F.tower.history (idx (iF m))).toHistory.stageAt (t (iF m))).Carrier :=
+  let yF : ∀ m, (st m).Carrier :=
     fun m => Phi.map (ψ (η (k m))) (xW (m + N) : Pl.M)
-  let R₂ : ℕ → ℝ := fun m => metricScalarAt (gS m) (yF m)
-  let qc : ℕ → ℝ := fun m => metricScalarAt (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) (yF m)
+  let R₂ : ℕ → ℝ := fun m =>
+    @metricScalarAt ThreeSpace _ _ _ ThreeSpace _ ThreeModel ((st m).Carrier)
+      ((st m).topology) ((st m).charts) ((st m).smooth)
+      (IsManifold.of_le (m := 1) (n := ∞) (by simp)) _
+      (gS m) (yF m)
+  let qc : ℕ → ℝ := fun m =>
+    @metricScalarAt ThreeSpace _ _ _ ThreeSpace _ ThreeModel ((st m).Carrier)
+      ((st m).topology) ((st m).charts) ((st m).smooth)
+      (IsManifold.of_le (m := 1) (n := ∞) (by simp)) _
+      (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) (yF m)
   have hR₂ : ∀ m, 0 < R₂ m := fun m => (hpay' m).1
   have hqc : ∀ m, 0 < qc m := fun m => lt_of_lt_of_le zero_lt_one (hq1 m)
   have hReq : ∀ m, R₂ m = qc m * Q (iF m) := fun m =>
@@ -383,7 +393,9 @@ theorem secondBlowup_assemble_C11SP
   have hQWN := hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' := hratio
   have hqtop : Tendsto qc atTop atTop :=
-    tendsto_scalar_of_ratio_C11SP qc (fun m => metricScalarAt Pl.metric (xW (m + N) : Pl.M))
+    tendsto_scalar_of_ratio_C11SP qc (fun m =>
+      @metricScalarAt ThreeSpace _ _ _ ThreeSpace _ ThreeModel Pl.M Pl.topology Pl.charted
+        Pl.smooth (IsManifold.of_le (m := 1) (n := ∞) (by simp)) _ Pl.metric (xW (m + N) : Pl.M))
       (fun m => hQW (m + N)) hQWN hratio'
   have htQ : ∀ i, 2 * Hbase ≤ (t i : ℝ) * Q i := fun i =>
     time_scale_lower_bound_C11SP Hbase (r i) (t i) (Q i) hHpos (hr i) (htime i) (hQeq i)

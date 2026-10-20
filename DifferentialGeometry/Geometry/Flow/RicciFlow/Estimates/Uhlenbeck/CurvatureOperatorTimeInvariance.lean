@@ -68,46 +68,42 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_con
         (ι r y).toContinuousLinearMap)
   obtain ⟨A, hA, -, hAspace, -⟩ :=
     exists_traceNormalizedCurvatureEndomorphism_pullback_sections (F := F) S hS ι hreg hι
-  have hevolution : ∀ r ∈ Ioo a b,
-      ∃ cov : CovariantDerivative I (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)),
-        ContMDiffCovariantDerivative cov ∞ ∧ cov.IsMetricCompatible ∧
-        ∀ y, HasDerivAt (fun u => A u y)
-          (rawBundleEndomorphismConnLap (S.family.metric r) cov (fun z => A r z) y +
-            (curvatureOperatorReactionEndomorphism3 (A r y).toLinearMap).toContinuousLinearMap) r := by
-    intro r hr
-    have hιr := hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id)
-      (fun y => ⟨hr, mem_univ y⟩)
-    have hp := traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
-      (F := F) S hS ι hreg hr hιr (hmetric r hr) hdim (hode r hr)
-    refine ⟨_, hp.1, hp.2.1, ?_⟩
-    intro y
-    exact (hp.2.2 A hA y).hasDerivAt (isOpen_Ioo.mem_nhds hr)
-  let cov := fun r => if hr : r ∈ Ioo a b then (hevolution r hr).choose
-    else (hevolution s hs).choose
+  have hA' : ∀ r ∈ Ioo a b, ∀ y, A r y = R r y := by
+    intro r hr y
+    exact hA r hr y
+  have hslice (r : ℝ) (hr : r ∈ Ioo a b) :
+      ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
+        (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι r y).toContinuousLinearMap) :=
+    hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun y => ⟨hr, mem_univ y⟩)
+  let pull (r : ℝ) (hr : r ∈ Ioo a b) : CovariantDerivative I F V :=
+    CovariantDerivative.pullbackFiberwiseLinearEquiv
+      (fun y => (ι r y).toLinearEquiv)
+      ((hslice r hr).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
+      (LeviCivita (S.family.metric r))
+  have hp (r : ℝ) (hr : r ∈ Ioo a b) :=
+    traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
+      (F := F) S hS ι hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)
+  let cov : ℝ → CovariantDerivative I (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
+    fun r => if hr : r ∈ Ioo a b then (pull r hr).exteriorPower 2
+      else (pull s hs).exteriorPower 2
+  have hcov_eq (r : ℝ) (hr : r ∈ Ioo a b) :
+      cov r = (pull r hr).exteriorPower 2 := dite_eq_left hr
   have hcovsmooth : ∀ r, ContMDiffCovariantDerivative (cov r) ∞ := by
     intro r
     dsimp only [cov]
     split_ifs with hr
-    · exact (hevolution r hr).choose_spec.1
-    · exact (hevolution s hs).choose_spec.1
+    · exact (hp r hr).1
+    · exact (hp s hs).1
   let _ := hcovsmooth
   have hcovmetric : ∀ r, (cov r).IsMetricCompatible := by
     intro r
     dsimp only [cov]
     split_ifs with hr
-    · exact (hevolution r hr).choose_spec.2.1
-    · exact (hevolution s hs).choose_spec.2.1
-  have hevol : ∀ r ∈ Ioo a b, ∀ y, HasDerivAt (fun u => A u y)
-      (rawBundleEndomorphismConnLap (S.family.metric r) (cov r) (fun z => A r z) y +
-        HomConnectionGen.homBundleCovariantDerivativeGen I M
-          (⋀[ℝ]^2 F) (fun z => ⋀[ℝ]^2 (V z)) (⋀[ℝ]^2 F) (fun z => ⋀[ℝ]^2 (V z))
-          (cov r) (cov r) (fun z => A r z) y 0 +
-        (curvatureOperatorReactionEndomorphism3 (A r y).toLinearMap).toContinuousLinearMap) r := by
-    intro r hr y
-    simpa only [cov, dite_eq_left hr, map_zero, add_zero] using (hevolution r hr).choose_spec.2.2 y
+    · exact (hp r hr).2.1
+    · exact (hp s hs).2.1
   have hArank : ∀ r ∈ Ioo a b, ∀ y, Module.finrank ℝ (A r y).range = q := by
     intro r hr y
-    rw [hA r hr y]
+    rw [hA' r hr y]
     exact (traceNormalizedCurvatureEndomorphism_pullback_finrank_range
       ((VectorBundle.finrank_eq ℝ F V y).trans hdim) (S.family.metric r) y
       ⟨metricRm04At (S.family.metric r) y,
@@ -115,14 +111,19 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_con
       (ι r y) (hmetric r hr y)).trans (hrank r hr y)
   have hApos : ∀ r ∈ Ioo a b, ∀ y, (A r y).IsPositive := by
     intro r hr y
-    rw [hA r hr y]
+    rw [hA' r hr y]
     exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
       ⟨metricRm04At (S.family.metric r) y,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) y⟩
       (hR r hr y) (ι r y).toContinuousLinearMap
   have h := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_kernel_and_range_eq_of_constant_rank
-    S.family.metric cov hcovmetric A hAspace q hArank hApos (fun _ _ => 0) hevol hs ht (x := x)
-  rw [hA s hs x, hA t ht x] at h
+    S.family.metric cov hcovmetric A hAspace q hArank hApos (fun _ _ => 0)
+    (fun r hr y => by
+      rw [hcov_eq r hr]
+      simpa only [map_zero, add_zero] using
+        ((hp r hr).2.2 A hA y).hasDerivAt (isOpen_Ioo.mem_nhds hr))
+    hs ht (x := x)
+  rw [hA' s hs x, hA' t ht x] at h
   exact h
 
 

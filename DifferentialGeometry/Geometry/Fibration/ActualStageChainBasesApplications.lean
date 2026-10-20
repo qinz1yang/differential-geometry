@@ -75,8 +75,16 @@ theorem circle_open_piece_BAS (B : Gaf02Bases C R)
           (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 ∩ O =
         (C.Θ_BAS 0 ∘ B.circle.chart j) '' (ball (0 : ℝ²) (11 / 2 * 1) ∩
           (C.Θ_BAS 0 ∘ B.circle.chart j) ⁻¹' O) :=
-  open_piece_of_chart_BAS _ _ (ρ j.1) 1 _ _ O hO (B.circle.spec.base_chart j).1.continuousOn
-    (fun b hb => ((B.circle.spec.base_chart j).2.1 b hb).1) (B.circle.spec.base_chart j).2.2
+  by
+    obtain ⟨hsm, hmem, hout⟩ := B.circle.spec.base_chart j
+    refine ⟨hsm.continuousOn.isOpen_inter_preimage isOpen_ball hO, ?_⟩
+    ext y
+    constructor
+    · rintro ⟨hy, hyR⟩
+      obtain ⟨hb, hψy⟩ := hout y hy
+      exact ⟨_, ⟨hb, by rw [mem_preimage, Function.comp_apply, hψy]; exact hyR⟩, hψy⟩
+    · rintro ⟨b, ⟨hb, hbR⟩, rfl⟩
+      exact ⟨(hmem b hb).1, hbR⟩
 
 /-- Open pieces of `W₂` in the bases chart `Θ₂ ∘ chart_j`. -/
 theorem edge_open_piece_BAS (B : Gaf02Bases C R) (j : P.edge.finite_centres.toFinset)

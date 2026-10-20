@@ -183,7 +183,11 @@ theorem height_fun_RGC (S : ClosedChainERowsSource_RGC K R M δ εr Λz) :
     S.toRowsSource_RGC.height = fun z => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector S.F.family.toLocalChartFamily S.F.family.zero (S.chain.toChain.E z)) /
         S.chain.toChain.scale z :=
-  rfl
+  by
+    unfold ClosedChainRowsSource_RGC.height ClosedChainERowsSource_RGC.toRowsSource_RGC
+      Gaf02Chain.rowsHeight_RGC Gaf02Chain.rowsAxis_RGC
+    simp only [gafHeightVector, blockVectorCLM_apply, cgpEdgeTag]
+    all_goals rfl
 
 /-- **EDP-E's (EH) at every edge centre, at the register** (D66-8: the rows' height IS `T = A/s`):
 `h_* < 1/1000`, `|T − t| < h_*` and `|dT(W) − dt(W)| < h_*` (for `R_j⁻²g`-unit `W`) on the edge

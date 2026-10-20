@@ -113,8 +113,11 @@ theorem cfs24_stage_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
           gafStageTwoCutoff P.toLocalChartFamily P.zero,
           gafStageThreeCutoff P.toLocalChartFamily P.zero] j) := by
     intro j
-    fin_cases j <;> rfl
-  rw [hstage]
+    fin_cases j
+    · exact C.Ψ_eq.1
+    · exact C.Ψ_eq.2.1
+    · exact C.Ψ_eq.2.2
+  rw [hstage st]
   exact h _ z hz hTz
 
 end Gaf02Chain

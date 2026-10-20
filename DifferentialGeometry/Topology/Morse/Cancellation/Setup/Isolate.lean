@@ -1185,26 +1185,28 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
   have hu0 : negPart d.hk y ≠ 0 := by
     intro h
     rw [h, norm_zero] at hyu
-    linarith
+    linarith only [hyu, hε']
   have hrm0 := D.rm_pos q hq
   have hball : 2 * ε + 2 * ‖posPart d.hk y‖ ^ 2 < D.rm q hq ^ 2 := by
-    rw [hyv, norm_zero]; linarith
+    rw [hyv, norm_zero]
+    simpa using hrm
   have hlevel : f q - ε ≤ morseNormalForm d.hk (f q) y := by
-    rw [d.nf_of_mem_leftModelSphere hymem]; linarith
+    rw [d.nf_of_mem_leftModelSphere hymem]
+    exact sub_le_sub_left hε'ε (f q)
   obtain ⟨t, ht0, hft, hstay, -⟩ := exists_exit_desc hf hq hε hball hu0 hlevel
   rw [hyv, norm_zero] at hstay
   set x := d.χ y with hx
   have hSsub : {z : Fin n → ℝ | morseNorm n z ^ 2 ≤ 2 * ε + 2 * 0 ^ 2} ⊆
       {z | morseNorm n z < D.rm q hq} := fun z hz => by
     have hz' : morseNorm n z ^ 2 ≤ 2 * ε + 2 * 0 ^ 2 := hz
-    exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (by linarith)
+    exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (lt_of_le_of_lt hz' (by simpa using hrm))
   have hODE : ∀ s ∈ Icc 0 t, D.flow s x ∈ d.χ '' {z | morseNorm n z < D.rm q hq} :=
     fun s hs => image_mono hSsub (hstay s hs)
   have hγ := hasDerivAt_symm_flow_Icc hq hODE
   have hyrm : morseNorm n y < D.rm q hq := by
     apply lt_of_pow_lt_pow_left₀ 2 hrm0.le
     rw [morseNorm_sq_eq_negPart_add_posPart d.hk, hyu, hyv, norm_zero]
-    linarith
+    linarith only [hε'ε, hrm]
   have hyR : morseNorm n y ≤ d.R := hyrm.le.trans (D.hrm q hq).2
   have hγ0 : d.χ.symm (D.flow 0 x) = y := by
     rw [flow_zero, hx, d.χ.left_inv (d.hsrc y hyR)]
@@ -1219,23 +1221,27 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
       (right_mem_Icc.2 ht0) ht0
     beta_reduce at hanti
     rw [hγ0, hyv, norm_zero] at hanti
-    have h0 : ‖posPart d.hk z‖ = 0 := by nlinarith [norm_nonneg (posPart d.hk z)]
-    exact norm_eq_zero.1 h0
+    have hanti' : ‖posPart d.hk z‖ ^ 2 ≤ 0 := by simpa using hanti
+    have hsq : ‖posPart d.hk z‖ ^ 2 = 0 := le_antisymm hanti' (sq_nonneg _)
+    exact norm_eq_zero.1 (sq_eq_zero_iff.1 hsq)
   have hzu : ‖negPart d.hk z‖ ^ 2 = 2 * ε := by
     have hfe : f (D.flow t x) = morseNormalForm d.hk (f q) z :=
       d.f_eq_nf_symm (D.modelBall_subset_image_le q hq htO)
     rw [hft, morseNormalForm_split, hzv, norm_zero] at hfe
-    linarith
+    linarith only [hfe]
   have hzS : z ∈ d.leftModelSphere ε := ⟨hzv, hzu⟩
-  have hi : ∀ j : Fin d.k, j = ⟨0, by omega⟩ := fun j => Fin.ext (by have := j.isLt; omega)
-  set u : ℝ → ℝ := fun s => negPart d.hk (d.χ.symm (D.flow s x)) ⟨0, by omega⟩ with hu
+  have hkpos : 0 < d.k := by rw [hk]; norm_num
+  have hi : ∀ j : Fin d.k, j = ⟨0, hkpos⟩ := fun j => Fin.ext (by
+    have := j.isLt
+    omega)
+  set u : ℝ → ℝ := fun s => negPart d.hk (d.χ.symm (D.flow s x)) ⟨0, hkpos⟩ with hu
   have huc : ContinuousOn u (Icc 0 t) := by
     have h1 : ContinuousOn (fun s => d.χ.symm (D.flow s x)) (Icc 0 t) := by
       refine ContinuousOn.comp (g := d.χ.symm) (d.hχsymm.continuousOn) ?_ ?_
       · exact (D.continuous_flow_curve x).continuousOn
       · intro s hs
         exact D.modelBall_subset_image_ball q hq (hODE s hs)
-    have h2 : Continuous fun w : Fin n → ℝ => negPart d.hk w ⟨0, by omega⟩ :=
+    have h2 : Continuous fun w : Fin n → ℝ => negPart d.hk w ⟨0, hkpos⟩ :=
       (continuous_apply _).comp ((PiLp.continuous_ofLp (p := 2)
         (β := fun _ : Fin d.k => ℝ)).comp d.continuous_negPart)
     exact h2.comp_continuousOn h1
@@ -1251,16 +1257,16 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
     have := ModelField.negPart_eq_zero_of_left d.hk d.hr₀ hγ' hneg hs.2 t (right_mem_Icc.2 hs.2)
     rw [← hz] at this
     rw [this, norm_zero] at hzu
-    linarith
+    linarith only [hzu, hε]
   have hu0' : u 0 = (if i = 0 then 1 else -1) * Real.sqrt (2 * ε') := by
-    change negPart d.hk (d.χ.symm (D.flow 0 x)) ⟨0, by omega⟩ = _
+    change negPart d.hk (d.χ.symm (D.flow 0 x)) ⟨0, hkpos⟩ = _
     rw [hγ0]
     exact d.armPt_negPart_coord hk ε' i
-  have hs' : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith)
-  have hs : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith)
+  have hs' : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith only [hε'])
+  have hs : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith only [hε])
   rcases d.eq_armPt_of_mem_leftModelSphere hk hε hzS with hz0 | hz1
   · have hut : u t = Real.sqrt (2 * ε) := by
-      change negPart d.hk z ⟨0, by omega⟩ = _
+      change negPart d.hk z ⟨0, hkpos⟩ = _
       rw [hz0, d.armPt_negPart_coord hk ε 0, ite_eq_left rfl, one_mul]
     have hi0 : i = 0 := by
       by_contra hi
@@ -1274,7 +1280,7 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
     refine ⟨t, ht0, ?_⟩
     rw [← hzx, hz0, hi0]
   · have hut : u t = -Real.sqrt (2 * ε) := by
-      change negPart d.hk z ⟨0, by omega⟩ = _
+      change negPart d.hk z ⟨0, hkpos⟩ = _
       rw [hz1, d.armPt_negPart_coord hk ε 1, ite_eq_right (by decide), neg_one_mul]
     have hi1 : i = 1 := by
       by_contra hi

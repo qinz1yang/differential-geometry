@@ -118,7 +118,19 @@ theorem ClosedExitsOverU74.rows_tables_LND {D : ClosedCutChoice74 S B}
         D.edgeSet ∧
       CircleLink_LND74 M.ψ.toEquiv Rw.circle (S.chain.toGaf02ChainE.cutQ_R74 0)
         D.circleBaseOpen D.C₁ (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' D.circleBaseOpen) D.M₃ :=
-  O.toKernel_LND.rows_tables hCV hM3
+  by
+    obtain ⟨Rw, L⟩ :=
+      rows_of_smooth_stage_geometry74 O.stages.A O.stages.cut
+        (O.stages.geometry O.slim O.edge O.final O.faces O.rims)
+    refine ⟨Rw, ?_, ?_, ?_, ?_⟩
+    · rw [L.zeroSlim.zero_eq]
+      exact O.zero.link
+    · exact slimLink_of_stage_LND74 L.zeroSlim O.stages.slim_ident O.stages.cut_D₃
+        O.stages.comp O.stages.comp_eq
+    · exact edgeLinkU_of_stage_LND74 L.edge O.stages.edge_ident O.stages.edge_height
+        O.stages.cut_edgeOpen O.stages.edge_level O.stages.cut_C₂ hCV O.edge.edgeSet_eq
+    · exact circleLink_of_stage_LND74 L.circle O.stages.circle_ident O.stages.cut_circleOpen
+        O.stages.cut_C₁ hM3
 
 end Bridge
 

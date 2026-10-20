@@ -123,6 +123,9 @@ theorem isCoercive_chartInner {n : ℕ∞ω}
         (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y v) = v := congrArg (fun L => L v) hcomp
     rw [← h, h0]
     exact map_zero _
+  change 0 < g.inner ((extChartAt I x₀).symm y)
+    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y v)
+    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y v)
   exact g.pos _ _ hinj
 
 omit [FiniteDimensional ℝ E] in

@@ -504,9 +504,13 @@ theorem tcp06_rank_point_KA8_BAUGP
     exact hTGd q hqb hq8 v
   have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith only [hγβ, heg1]
   have heC : eg ≤ tcpGraphConst := by linarith only [heg1, one_le_tcpGraphConst]
-  exact tcp06_rank_block_KA8 g q (ρ i)⁻¹ (cgpCircleCoord_BAUGP P i hi)
-    (cgpGlobalMap_BAUGP P P.zero)
-    (fderiv ℝ Φ (cgpCircleCoord_BAUGP P i hi p)) hTlow (hD1 _) hlow hup hD hde heC
+  obtain ⟨hmain1, hmain2, hmain3, hmain4⟩ :=
+    tcp06_rank_block_KA8 (κ := CGPTag_BAUGP P P.zero) (C := tcpGraphConst)
+      (d := γ + β 2) (e := eg) g q (ρ i)⁻¹
+      (cgpCircleCoord_BAUGP P i hi)
+      (cgpGlobalMap_BAUGP P P.zero)
+      (fderiv ℝ Φ (cgpCircleCoord_BAUGP P i hi p)) hTlow (hD1 _) hlow hup hD hde heC
+  exact ⟨hmain1, hmain2, hmain3, hmain4⟩
 
 end Packets
 

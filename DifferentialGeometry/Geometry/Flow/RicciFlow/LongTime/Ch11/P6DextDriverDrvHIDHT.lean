@@ -283,29 +283,39 @@ theorem hDrvJ_of_drvRes2_DT_DHT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  obtain ⟨Phi, hPPair⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  have hPhiPairEx_DHT := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  obtain ⟨Phi, hPPair⟩ := hPhiPairEx_DHT
   have hPhi := hPPair.1
   have hP := hPPair.2
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hconj⟩ :=
+  -- 局部 `IsManifold` 实例（`_DT_DHT` 专用）：本文件只在 `∞` 处登记了各 stage 载体的光滑结构，
+  -- 而证明中的 `metricScalarAt` / `metricAlgebraicCurvatureTensorAt` 以 `1/2/3` 阶光滑度使用它；
+  -- 每次实例搜索都要重走 `IsManifold.of_le` 分支。这里一次性给出所有 stage、所有有限阶的实例。
+  haveI hManifoldAll_DHT : ∀ (Q : OrientedThreeStage.{u}) (n : ℕ∞ω) [ENat.LEInfty n],
+      IsManifold ThreeModel n Q.Carrier :=
+    fun Q n hn => Q.smooth.of_le hn.out
+  have hresOut_DHT :=
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨qK, T₀K, recK, hconj⟩ := hresOut_DHT
   have hsep := hconj.1
   have hT₀K := hconj.2.1
   have hcanK := hconj.2.2.1
   have hacc := hconj.2.2.2.1
   have hrad := hconj.2.2.2.2.1
   have hord := hconj.2.2.2.2.2.1
-  obtain ⟨Cst, hconj2⟩ := hconj.2.2.2.2.2.2
+  have hCstEx_DHT := hconj.2.2.2.2.2.2
+  obtain ⟨Cst, hconj2⟩ := hCstEx_DHT
   have hsurv := hconj2.1
   have hext := hconj2.2.1
   have hscaleK := hconj2.2.2.1
   have hbirthA := hconj2.2.2.2.1
   obtain ⟨hfin, G, hG⟩ := hconj2.2.2.2.2.1
-  obtain ⟨θ₀, hθ₀, hsepρ⟩ := hconj2.2.2.2.2.2
+  have hThetaEx_DHT := hconj2.2.2.2.2.2
+  obtain ⟨θ₀, hθ₀, hsepρ⟩ := hThetaEx_DHT
   -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
   obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)

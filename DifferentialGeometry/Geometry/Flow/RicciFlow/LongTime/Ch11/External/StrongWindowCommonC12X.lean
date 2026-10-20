@@ -222,43 +222,62 @@ def strongNeck_ofLocalPullback_C12X {D : RealTimeInterval} {S : SolutionOn (I :=
     obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hι.isLocalDiffeomorphOn univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
     exact ⟨e, hs, hf'⟩
-  let e := Classical.choose hex
   have hspec := Classical.choose_spec hex
-  have hmem : ∀ y : N, y ∈ e.source := fun y => hspec.1 ▸ mem_univ y
-  have he : ((e : PartialDiffeomorph I3 I3 N M ∞) : N → M) = ι := hspec.2
-  have hQ : S.scalar t (ι x) = (S.localPullback ι hι).scalar t x := by
-    change metricScalarAt (S.base.metric t) (ι x) =
-      metricScalarAt (localPullMetric (S.base.metric t) ι hι) x
-    rw [metricScalarAt_localPull]
-  have hQpos : 0 < S.scalar t (ι x) := hQ ▸ nk.Q_pos
-  have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
-      (rescaledMetric S t (S.scalar t (ι x)) hQpos s).inner (e z) (mfderiv I3 I3 e z v)
-          (mfderiv I3 I3 e z w) =
-        (rescaledMetric (S.localPullback ι hι) t ((S.localPullback ι hι).scalar t x)
-          nk.Q_pos s).inner z v w := by
-    intro s z _ v w
-    rw [rescaledMetric_congr_scale_C12X S t hQpos nk.Q_pos hQ]
-    simp only [rescaledMetric, scaleMetric_inner, SolutionOn.localPullback_metric,
-      localPullMetric_inner]
-    rw [he]
-  have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt IC I3 nk.map y := fun y hy =>
-    nk.map.mdifferentiableAt (by decide) (nk.domain hy)
-  refine
-    { eps_pos := nk.eps_pos
-      eps_small := nk.eps_small
-      Q_pos := hQpos
-      cylinder := nk.cylinder
-      map := nk.map.trans e
-      center := nk.center
-      center_eq := ?_
-      domain := ?_
-      time_domain := by rw [hQ]; exact nk.time_domain
-      comparison := mapIsometryLift_C12X nk.comparison e hiso hF (fun y _ => hmem _) }
-  · rw [PartialDiffeomorph.trans_apply, nk.center_eq]
-    exact congrFun he x
-  · intro y hy
-    rw [PartialDiffeomorph.trans_source]
-    exact ⟨nk.domain hy, hmem _⟩
+  let buildStrongNeck_C12X : ∀ (e : PartialDiffeomorph I3 I3 N M ∞),
+      (∀ y : N, y ∈ e.source) →
+      ((e : N → M) = ι) →
+      StrongNeck S eps (ι x) t := by
+    intro e hmem he
+    have hQ : S.scalar t (ι x) = (S.localPullback ι hι).scalar t x :=
+      (SolutionOn.localPullback_scalar S ι hι t x).symm
+    have hQpos : 0 < S.scalar t (ι x) := hQ ▸ nk.Q_pos
+    let g₁ : ℝ → SmoothRiemannianMetric I3 N :=
+      rescaledMetric (S.localPullback ι hι) t ((S.localPullback ι hι).scalar t x) nk.Q_pos
+    let g₂ : ℝ → SmoothRiemannianMetric I3 M :=
+      rescaledMetric S t (S.scalar t (ι x)) hQpos
+    have hres_rescaled_localPull_C12X : ∀ s, g₁ s = localPullMetric (g₂ s) ι hι := by
+      intro s
+      change rescaledMetric (S.localPullback ι hι) t
+          ((S.localPullback ι hι).scalar t x) nk.Q_pos s =
+        localPullMetric (rescaledMetric S t (S.scalar t (ι x)) hQpos s) ι hι
+      rw [rescaledMetric_congr_scale_C12X S t hQpos nk.Q_pos hQ]
+      simp only [rescaledMetric]
+      rw [SolutionOn.localPullback_metric]
+      exact (DifferentialGeometry.localPullMetric_scaleMetric
+        (S.base.metric (parabolicTime t ((S.localPullback ι hι).scalar t x) s)) ι hι
+        ((S.localPullback ι hι).scalar t x) nk.Q_pos).symm
+    have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
+        (g₂ s).inner (e z) (mfderiv I3 I3 e z v) (mfderiv I3 I3 e z w) =
+          (g₁ s).inner z v w := by
+      intro s z _ v w
+      rw [hres_rescaled_localPull_C12X s]
+      rw [localPullMetric_inner]
+      rw [he]
+    have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt IC I3 nk.map y := fun y hy =>
+      nk.map.mdifferentiableAt (by decide) (nk.domain hy)
+    refine
+      { eps_pos := nk.eps_pos
+        eps_small := nk.eps_small
+        Q_pos := hQpos
+        cylinder := nk.cylinder
+        map := nk.map.trans e
+        center := nk.center
+        center_eq := ?_
+        domain := ?_
+        time_domain := by rw [hQ]; exact nk.time_domain
+        comparison := mapIsometryLift_C12X (k := nk.cylinder.metric)
+          (g₁ := g₁) (g₂ := g₂) (F := nk.map)
+          (V := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
+          (times := Icc (-1) 0) (order := ⌈eps⁻¹⌉₊) (eps := eps)
+          nk.comparison e hiso hF (fun y _ => hmem _) }
+    · rw [PartialDiffeomorph.trans_apply, nk.center_eq]
+      exact congrFun he x
+    · intro y hy
+      rw [PartialDiffeomorph.trans_source]
+      exact ⟨nk.domain hy, hmem _⟩
+
+  exact buildStrongNeck_C12X (Classical.choose hex)
+    (fun y => hspec.1.symm ▸ mem_univ y) hspec.2
 
 end C12X_S16G
 

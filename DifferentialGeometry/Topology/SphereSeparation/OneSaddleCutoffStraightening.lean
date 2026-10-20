@@ -3046,23 +3046,157 @@ theorem exists_height_preserving_diffeomorph_saddle_cutoff_and_cap_of_one_saddle
               θ (q.2 - (c + s), (B.symm q.1).1) * (t₀ - (q.2 - (c + s)))} ∧
         ∃ ρ > 0, cthickening ρ
           (T '' ((fun q : ℝ × (ℝ × ℝ) => (B q.2, c + s + q.1)) '' K)) ⊆ Z := by
-  obtain ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ,
-      η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage,
-      r, hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact,
-      t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh,
-      θ, hθ, hθ01, hθ0, hθ1, hθzero, _, _, _, _, ν, hν, hνsub,
-      H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter,
-      T, hT, hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel,
-      hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ, _, _⟩ :=
+  obtain ⟨p, hp⟩ :=
     exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_saddle
       he hnd hinj hone hconn B hU hzero hβ hs hgraph hβcrit hβindex
-  exact ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ,
-    η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage,
-    r, hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact,
-    t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh,
-    θ, hθ, hθ01, hθ0, hθ1, hθzero, ν, hν, hνsub,
-    H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter,
-    T, hT, hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel,
-    hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ⟩
+  have hpmax := hp.1
+  have hp := hp.2
+  have hpnd := hp.1
+  have hp := hp.2
+  have hpnotmax := hp.1
+  have hp := hp.2
+  obtain ⟨σ, hp⟩ := hp
+  have hσ := hp.1
+  have hp := hp.2
+  obtain ⟨h, hp⟩ := hp
+  have hh := hp.1
+  have hp := hp.2
+  have hh1 := hp.1
+  have hp := hp.2
+  obtain ⟨δ, hp⟩ := hp
+  have hδ := hp.1
+  have hp := hp.2
+  obtain ⟨η, hp⟩ := hp
+  have hη := hp.1
+  have hp := hp.2
+  obtain ⟨Φ, hp⟩ := hp
+  have hΦ := hp.1
+  have hp := hp.2
+  have hΦi := hp.1
+  have hp := hp.2
+  have hΦ0 := hp.1
+  have hp := hp.2
+  have hγ := hp.1
+  have hp := hp.2
+  have hslices := hp.1
+  have hp := hp.2
+  have hcoverage := hp.1
+  have hp := hp.2
+  obtain ⟨r, hp⟩ := hp
+  have hr := hp.1
+  have hp := hp.2
+  have hab := hp.1
+  have hp := hp.2
+  obtain ⟨A, hp⟩ := hp
+  have hA := hp.1
+  have hp := hp.2
+  have hcap := hp.1
+  have hp := hp.2
+  obtain ⟨G, hp⟩ := hp
+  have hG := hp.1
+  have hp := hp.2
+  have hGi := hp.1
+  have hp := hp.2
+  have hCcap := hp.1
+  have hp := hp.2
+  have hcontact := hp.1
+  have hp := hp.2
+  obtain ⟨t₀, hp⟩ := hp
+  have hτt₀ := hp.1
+  have hp := hp.2
+  have ht₀δ := hp.1
+  have hp := hp.2
+  have ht₀b := hp.1
+  have hp := hp.2
+  obtain ⟨d, hp⟩ := hp
+  have ht₀d := hp.1
+  have hp := hp.2
+  have hdδ := hp.1
+  have hp := hp.2
+  obtain ⟨ε, hp⟩ := hp
+  have hε := hp.1
+  have hp := hp.2
+  have hεt := hp.1
+  have hp := hp.2
+  have hεh := hp.1
+  have hp := hp.2
+  obtain ⟨θ, hp⟩ := hp
+  have hθ := hp.1
+  have hp := hp.2
+  have hθ01 := hp.1
+  have hp := hp.2
+  have hθ0 := hp.1
+  have hp := hp.2
+  have hθ1 := hp.1
+  have hp := hp.2
+  have hθzero := hp.1
+  have hp := hp.2
+  obtain ⟨_, hp⟩ := hp
+  have hp := hp.2
+  have hp := hp.2
+  have hp := hp.2
+  obtain ⟨ν, hp⟩ := hp
+  have hν := hp.1
+  have hp := hp.2
+  have hνsub := hp.1
+  have hp := hp.2
+  obtain ⟨H, hp⟩ := hp
+  have hH := hp.1
+  have hp := hp.2
+  have hHi := hp.1
+  have hp := hp.2
+  have hH₀ := hp.1
+  have hp := hp.2
+  have hHdisk := hp.1
+  have hp := hp.2
+  obtain ⟨D, hp⟩ := hp
+  have hD := hp.1
+  have hp := hp.2
+  have hDlo := hp.1
+  have hp := hp.2
+  have hDhi := hp.1
+  have hp := hp.2
+  have hregion := hp.1
+  have hp := hp.2
+  have hinter := hp.1
+  have hp := hp.2
+  obtain ⟨T, hp⟩ := hp
+  have hT := hp.1
+  have hp := hp.2
+  have hTheight := hp.1
+  have hp := hp.2
+  have hTbase := hp.1
+  have hp := hp.2
+  have hTarc := hp.1
+  have hp := hp.2
+  have hwhole := hp.1
+  have hp := hp.2
+  obtain ⟨V, hp⟩ := hp
+  have hV := hp.1
+  have hp := hp.2
+  have hKV := hp.1
+  have hp := hp.2
+  have hVreg := hp.1
+  have hp := hp.2
+  have hTmodel := hp.1
+  have hp := hp.2
+  have hrawU := hp.1
+  have hp := hp.2
+  obtain ⟨Z, hp⟩ := hp
+  have hZ := hp.1
+  have hp := hp.2
+  have hZT := hp.1
+  have hp := hp.2
+  have hZeq := hp.1
+  have hp := hp.2
+  obtain ⟨ρ, hp⟩ := hp
+  have hρ := hp.1
+  have hp := hp.2
+  have hρZ := hp.1
+  exact ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ, η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage, r,
+     hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact, t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh, θ,
+     hθ, hθ01, hθ0, hθ1, hθzero, ν, hν, hνsub, H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter, T, hT,
+     hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel, hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ⟩
+
 
 end DifferentialGeometry.Topology.SphereSeparation

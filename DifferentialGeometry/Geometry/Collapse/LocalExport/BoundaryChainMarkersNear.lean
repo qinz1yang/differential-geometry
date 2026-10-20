@@ -354,12 +354,20 @@ theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
           ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p))),
         |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
   have hΔ : 0 < Δ := by linarith
-  have hl₁ : ∀ q : W.Carrier, (actualSlotsV2_BAUGD S).cutoff 1
-      ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap q)) ≠ 0 →
-      ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (S.boundaryOriginalMap q) ∈
-        (actualSlotsV2_BAUGD S).stageCloud 1 :=
-    stage_marker_loc_BAUGD 1 (fun p => (actualSlotsV2_BAUGD S).adjust 0 σ₀.map
-      (S.boundaryOriginalMap p)) hloc₁
+  let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
+  have hadj (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (f : H → H) (y : H) :
+      Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
+        (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
+  have hadj₀ := hadj (actualSlotsV2_BAUGD S) 0 σ₀.map
+  have hadj₁ := hadj (actualSlotsV2_BAUGD S) 1 σ₁.map
+  have hadj₂ (y : H) :=
+    (hadj₁ ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map y)).trans
+      (congrArg
+        (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
+          (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
+          ((actualSlotsV2_BAUGD S).cutoff 1)) (hadj₀ y))
+  have hl₁ := stage_marker_loc_BAUGD 1 (fun p => (actualSlotsV2_BAUGD S).adjust 0 σ₀.map
+    (S.boundaryOriginalMap p)) hloc₁
   have key := stage_markers_two_GAF7 (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
     (fun m => S.markerCLM_BAUGC m) (fun _ => norm_blockMarkerCLM_le _)
     (fun m => S.rho (S.markerCentre_BAUGC m)) (fun m => S.rho_pos _) S.rho
@@ -378,14 +386,18 @@ theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
     (stage_marker_full_BAUGD hΔ 0) (stage_marker_full_BAUGD hΔ 1)
     (stage_marker_sel_BAUGD DP 0) (stage_marker_sel_BAUGD DP 1) hsg₀ hsg₁ he₁
     (stage_marker_loc_BAUGD 0 S.boundaryOriginalMap hloc₀)
-    (fun q hq => hl₁ q (by convert hq using 2; rfl)) (fun q => by convert herr₁ q using 1; rfl)
+    (fun q hq => hl₁ q (by rw [hadj₀]; exact hq))
+    (fun q => by rw [← hadj₀]; exact herr₁ q)
     (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀)
     (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₁ hsg₁ hsgΞ₁) hE hE512
-    (fun q => by convert hcum q using 1; rfl)
+    (fun q => by rw [← hadj₂]; exact hcum q)
   refine ⟨fun q a ha => ?_, fun q a ha => ?_, fun a p hp z hz => ?_⟩
-  · convert key.1 q a ha using 2; rfl
-  · convert key.2.1 q a ha using 2; rfl
-  · convert key.2.2 a p hp z hz using 2
+  · rw [hadj₀]
+    exact key.1 q a ha
+  · rw [hadj₂]
+    exact key.2.1 q a ha
+  · rw [hadj₂] at hz
+    exact key.2.2 a p hp z hz
 
 
 

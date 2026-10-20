@@ -248,8 +248,10 @@ theorem g₂_marker_BC2
     (hψ : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.g₁ p) = 1)
     (hy : ℓ ((C.toChain.slot 1).map ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.g₁ p))) = c) :
     ℓ (C.toChain.g₂ p) = c :=
-  adjust_marker_eq_BC2 (Φ := actualSlotsV2_BAUGD S) (st := 1) (a := (C.toChain.slot 1).map)
-    (ℓ := ℓ) (hJQ := hJQ) (y := C.toChain.g₁ p) (c := c) (by rw [hJQ]; exact hy) hψ
+  by
+    rw [C.toChain.g₂_apply_V2_BAUGD p]
+    exact adjust_marker_eq_BC2 (Φ := actualSlotsV2_BAUGD S) (st := 1) (a := (C.toChain.slot 1).map)
+      (ℓ := ℓ) (hJQ := hJQ) (y := C.toChain.g₁ p) (c := c) (by rw [hJQ]; exact hy) hψ
 
 include C in
 /-- **The final map keeps the `edgeB` marker of the second stage output**: the last adjustment

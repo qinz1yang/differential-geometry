@@ -103,20 +103,17 @@ theorem edge_submersion_interior_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000
     (hT : C.toChain.heightRatio x.val ≤ 4 * Δ) :
     Surjective (mfderiv (𝓡 3) (𝓡 1)
       (fun x : W.pieceInterior ⊤ => S.edgeKappa1_OWF j (C.toChain.stageMap 1 x.val)) x) := by
-  obtain ⟨-, hΔ, -⟩ := C.std
-  obtain ⟨q, hq, hd, hη, ht⟩ := C.edge_final_loc_BBP j hx hT
+  have hΔ : 0 < Δ := C.std.2.1
+  obtain ⟨q, hq, hqY⟩ := C.edge_mem_Y_of_piece_OWF j hx hT
   have hqx : q = x := Subtype.ext hq
   subst hqx
-  have hfd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
-      (fun p => S.edgeKappa_BBP j (C.toChain.stageMap 1 p)) q.val :=
-    ((S.edgeKappa_BBP j).comp ((actualSlotsV2_BAUGD S).stageProj 1)).differentiableAt
-      |>.comp_mdifferentiableAt (((C.stage_smooth_BAUGD 3) q.val).mdifferentiableAt (by simp))
+  obtain ⟨hd, hη5, ht5⟩ := hqY
+  have hstage := C.stageMap_contMDiff_BAUGD 1
+  have hfd := (((S.edgeKappa_BBP j).contDiff.comp_contMDiff hstage) q.val).mdifferentiableAt (by simp)
   have h1 := surjective_mfderiv_clm_comp_OWF realToFin1_OWF hfd
-    (C.final_submersion_edge_BBP hσ hb j hd (by linarith) (by linarith))
-  have hfd1 : MDifferentiableAt W.model 𝓘(ℝ, ℝ¹)
-      (fun p => S.edgeKappa1_OWF j (C.toChain.stageMap 1 p)) q.val :=
-    ((S.edgeKappa1_OWF j).comp ((actualSlotsV2_BAUGD S).stageProj 1)).differentiableAt
-      |>.comp_mdifferentiableAt (((C.stage_smooth_BAUGD 3) q.val).mdifferentiableAt (by simp))
+    (C.final_submersion_edge_BBP hσ hb j hd
+      (by linarith only [hη5, hΔ]) (by linarith only [ht5, hΔ]))
+  have hfd1 := (((S.edgeKappa1_OWF j).contDiff.comp_contMDiff hstage) q.val).mdifferentiableAt (by simp)
   exact surjective_mfderiv_comp_val_OWF q hfd1 h1
 
 /-- **Local one-sheet, edge stage** (`κ¹_j` on `Z₁` near `f₁⁰(q)`). -/

@@ -175,8 +175,9 @@ theorem fc27_slim_test_GAF3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
     γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ2 hβ1 hLmax hΛ hLΛ he hT
     hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   have hσ1 : σs < 1 / 100 := hσθ.trans hθ2
-  have hpt : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
-      ∃ W : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+  let Good : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) → Prop :=
+    fun x W =>
         (Module.finrank ℝ W = gafStageDim 2 ∧ W ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
         (∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
           (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
@@ -198,7 +199,9 @@ theorem fc27_slim_test_GAF3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
           eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
-        ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+        ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)
+  have hpt : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
+      ∃ W, Good x W := by
     intro x hx
     have hx' : x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
         fc27SlimSet P.toLocalChartFamily 7 := hx

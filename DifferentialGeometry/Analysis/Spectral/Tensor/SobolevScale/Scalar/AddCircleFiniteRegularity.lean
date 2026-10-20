@@ -153,62 +153,66 @@ theorem tendstoUniformly_iteratedDeriv_scalarH1PiToContinuous {ι : Type*} [Fint
           tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1)) u)
         (t : AddCircle (1 : ℝ)))) l := by
-  induction n with
-  | zero =>
-      simp only [iteratedDeriv_zero]
-      exact (ContinuousMap.tendsto_iff_tendstoUniformly.mp
-        (((scalarH1PiToContinuous g).continuous.comp
-          (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-            tensorHsInclusion (g := g) (r := 0) (s := 0)
-              (by norm_num : (1 : ℝ) ≤ (0 : ℕ) + 1))).continuous).tendsto u |>.comp h)).comp
-          (fun t : ℝ => (t : AddCircle (1 : ℝ)))
-  | succ n ih =>
-      have hn : 1 ≤ n + 1 := Nat.succ_pos n
-      have hlow : (1 : ℝ) ≤ (n : ℝ) + 1 := by norm_num
-      have hstep : (n : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) := by norm_num
-      have hderivative : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast hn
-      have hhigh : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) + 1 := by norm_num; positivity
-      let L :
-          PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 1)) →L[ℝ]
-            PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) :=
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let F : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) → ℝ → ι → ℝ :=
+    fun v t => scalarH1PiToContinuous g
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
-          hstep)).comp
-            (parameterDerivativeHsPi g (n + 1))
-      let f : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 1)) →
-          ℝ → (ι → ℝ) := fun v t => scalarH1PiToContinuous g
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0) hhigh) v)
-        (t : AddCircle (1 : ℝ))
-      let f' : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) →
-          ℝ → (ι → ℝ) := fun v t => scalarH1PiToContinuous g
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0) hlow) v)
-        (t : AddCircle (1 : ℝ))
-      have heq (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 1))) :
-          ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-            tensorHsInclusion (g := g) (r := 0) (s := 0) hlow) (L v) =
-          ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-            tensorHsInclusion (g := g) (r := 0) (s := 0) hderivative)
-            (parameterDerivativeHsPi g (n + 1) v) := by
-        apply PiLp.ext
-        intro i
-        change tensorHsInclusion hlow
-          (tensorHsInclusion hstep ((parameterDerivativeHsPi g (n + 1) v) i)) =
-            tensorHsInclusion hderivative ((parameterDerivativeHsPi g (n + 1) v) i)
-        exact (tensorHsInclusion_trans_apply hlow hstep _).symm
-      have hder (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 1))) :
-          deriv (f v) = f' (L v) := by
-        dsimp only [f, f']
-        rw [deriv_scalarH1PiToContinuous g hn, heq]
-      have hL : Filter.Tendsto (fun a => L (U a)) l (𝓝 (L u)) :=
-        (L.continuous.tendsto u).comp h
-      have hrec : TendstoUniformly
-          (fun a => iteratedDeriv n (f' (L (U a)))) (iteratedDeriv n (f' (L u))) l := ih hL
-      change TendstoUniformly
-        (fun a => iteratedDeriv (n + 1) (f (U a))) (iteratedDeriv (n + 1) (f u)) l
-      simp only [iteratedDeriv_succ', hder]
-      exact hrec
+          (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1)) v)
+      (t : AddCircle (1 : ℝ))
+  change TendstoUniformly (fun a => iteratedDeriv n (F (U a)))
+    (iteratedDeriv n (F u)) l
+  have hF (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+      ContDiff ℝ n (F v) :=
+    contDiff_scalarH1PiToContinuous g n v
+  have hpi : (∀ i : ι, TendstoUniformly
+      (fun a t => iteratedDeriv n (F (U a)) t i)
+      (fun t => iteratedDeriv n (F u) t i) l) →
+      TendstoUniformly (fun a => iteratedDeriv n (F (U a)))
+        (iteratedDeriv n (F u)) l := by
+    intro hU
+    rw [EMetric.tendstoUniformly_iff]
+    intro ε hε
+    filter_upwards [Filter.eventually_all.2 fun i =>
+      (EMetric.tendstoUniformly_iff.mp (hU i)) ε hε] with a ha t
+    rw [edist_pi_def, Finset.sup_lt_iff hε]
+    exact fun i _ => ha i t
+  apply hpi
+  intro i
+  have hcoord : ∀ (H : ℝ → ι → ℝ) (m : ℕ), ContDiff ℝ m H →
+      (fun t : ℝ => iteratedDeriv m H t i) =
+        iteratedDeriv m (fun t : ℝ => H t i) := by
+    intro H m hH
+    funext x
+    simp only [iteratedDeriv]
+    let p : (ι → ℝ) →L[ℝ] ℝ :=
+      ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i
+    have hcomp : (fun t : ℝ => H t i) = p ∘ H := rfl
+    rw [hcomp, ContinuousLinearMap.iteratedFDeriv_comp_left p
+      (hH.contDiffAt (x := x)) (i := m) le_rfl]
+    rfl
+  have hG (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) :
+      (fun t : ℝ => F v t i) =
+        fun t : ℝ => scalarH1ToContinuous g
+          (tensorHsInclusion (g := g) (r := 0) (s := 0)
+            (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) (v i))
+          (t : AddCircle (1 : ℝ)) := by
+    funext t
+    simp only [F, scalarH1PiToContinuous_apply, ContinuousLinearMap.piLpMap_apply]
+  have hstep (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) (t : ℝ) :
+      iteratedDeriv n (F v) t i =
+        iteratedDeriv n (fun s : ℝ => scalarH1ToContinuous g
+          (tensorHsInclusion (g := g) (r := 0) (s := 0)
+            (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1) (v i))
+          (s : AddCircle (1 : ℝ))) t := by
+    have h1 : iteratedDeriv n (F v) t i =
+        iteratedDeriv n (fun s : ℝ => F v s i) t :=
+      congrFun (hcoord (F v) n (hF v)) t
+    rw [h1, hG v]
+  simp_rw [hstep]
+  exact tendstoUniformly_iteratedDeriv_scalarH1ToContinuous
+    (U := fun a => (U a) i) (u := u i) g n
+    (((PiLp.continuous_apply (p := 2)
+      (β := fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) i).tendsto u).comp h)
 
 theorem continuous_iteratedDeriv_scalarH1ToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

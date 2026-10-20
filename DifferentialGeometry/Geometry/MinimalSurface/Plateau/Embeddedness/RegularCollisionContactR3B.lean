@@ -601,14 +601,20 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_con
   classical
   intro U p s ξ Q proj X F lift
   with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk,
-      K, hKmeas, hKeq, hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak⟩ :=
+    obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
       CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_R3B
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
+    obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
+    obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2
+    obtain ⟨hDw0, hrecon, A, beta, c, e, hrest4⟩ := hrest3
+    obtain ⟨lam, hpdeOriginal, hep, heO, he0, he, hrest5⟩ := hrest4
+    obtain ⟨hei, hlam, hlampos, hv0, hDv0, hv, hrest6⟩ := hrest5
+    obtain ⟨hB, hq, hpde, hmap, hzeros, hZ0, hrest7⟩ := hrest6
+    obtain ⟨hZ, hlinear, hconjugate, hsystem, hzero, T, hrest8⟩ := hrest7
+    obtain ⟨C, hTo, h0T, hTe, hC, hbound, hrest9⟩ := hrest8
+    obtain ⟨R, hR, hRT, hk, K, hKmeas, hrest10⟩ := hrest9
+    obtain ⟨hKeq, hKbound, hKzero, P, hnear, hunit, hrest11⟩ := hrest10
+    obtain ⟨hH0, hrep, hPunit, hweak⟩ := hrest11
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
   let Z : ℂ → ℂ × ℂ := Analysis.planarGradientSection v
@@ -630,12 +636,13 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_con
     0 R hR P P₀ K hrep hKmeas.aestronglyMeasurable hδ0 hδ hC.le hnear₀ hKbound
     (fun φ hφ hc hs => (hweak φ hφ hc hs).2) Z hZsmall
     (fun z hz => (hKeq z (hRT (ball_subset_closedBall hz))).symm)
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
+      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
+      hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
 
 end -- original module scope boundary
 

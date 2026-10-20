@@ -266,6 +266,7 @@ theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
         mvfderiv W.model S.boundaryOriginalMap q.val v‖ ≤
       ((5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * bcut * (L + H₀) + Ξs * (L + H₀) + eg st +
         2 * H₀) * Real.sqrt (g.inner q.val v v) := by
+  rw [adjust_eq_adjustmentMap_BAUGD]
   have hx : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val) ∈
       (actualSlotsV2_BAUGD S).stageCloud st := ⟨q, hcore, rfl⟩
   obtain ⟨hwx, hball, ha'⟩ := deriv_step_tube_BAUGD DP hΞ hsg (y q.val) q hcore hE0 hE hyv
@@ -278,9 +279,10 @@ theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
     (Real.sqrt_nonneg _) (mvfderiv W.model y q.val v)
     (mvfderiv W.model S.boundaryOriginalMap q.val v) (hfirst v)
     (deriv_step_normal_BAUGD DP q hcore v) (hprior v)
-  have hΨd : DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).adjust st σ.map) (y q.val) := hk.1
+  have hΨd := hk.1
   have hc := mvfderiv_comp_apply_of_differentiableAt_GAF3 hy hΨd v
-  exact (congrArg (fun u => ‖u - mvfderiv W.model S.boundaryOriginalMap q.val v‖) hc).trans_le hk.2
+  rw [hc]
+  exact hk.2
 
 /-- **The derivative step on all of `W`** (identity off `tsupport ψ_st`; CFS20 at an interior
 stage-core point on it). -/

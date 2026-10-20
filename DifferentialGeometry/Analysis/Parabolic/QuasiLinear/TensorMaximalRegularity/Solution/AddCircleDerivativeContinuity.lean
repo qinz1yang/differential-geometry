@@ -110,9 +110,6 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_
     (g := g) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((1 : ℕ) : ℝ) + 2))
   have hderiv := (parameterSecondDerivative_duhamel_vector_eq g 0 hT F).1
-  change Dh.compLpL 2 (timeMeasure T) U =
-    maximalRegularityDuhamelVectorField hT 0
-      (parameterSecondDerivativeDuhamelForcing g 0 hT F) at hderiv
   have hnat : J.compLpL 2 (timeMeasure T) V =
       maximalRegularityDuhamelVectorField hT 0
         (parameterSecondDerivativeDuhamelForcing g 0 hT F) := by
@@ -130,9 +127,7 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_
     exact congrArg (fun z : timeL2
       (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2))) T => z t) hfield
   intro i
-  have hi := congrArg (fun z => z i) ht
-  simpa only [Dh, J, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.piLpMap_apply, AddCircle.parameterSecondDerivativeHsPi_apply] using hi
+  exact congrArg (fun z => z i) ht
 
 private def tensorHsInclusionPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

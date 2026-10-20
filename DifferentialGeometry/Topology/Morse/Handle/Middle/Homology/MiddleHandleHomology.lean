@@ -3615,22 +3615,23 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
           crit.exists_min_image (fun x => min |f x - t| |f x - t'|) hne
         have hne₁ : f x₀ - t ≠ 0 := by
           intro h0
-          rcases hsep x₀ hx₀ with h | h | h <;> linarith
+          rcases hsep x₀ hx₀ with h | h | h <;> linarith only [h0, h, htτ, hτt']
         have hne₂ : f x₀ - t' ≠ 0 := by
           intro h0
-          rcases hsep x₀ hx₀ with h | h | h <;> linarith
+          rcases hsep x₀ hx₀ with h | h | h <;> linarith only [h0, h, htτ, hτt']
         refine ⟨min |f x₀ - t| |f x₀ - t'|,
           lt_min (abs_pos.mpr hne₁) (abs_pos.mpr hne₂), fun x hx => ⟨fun h => ?_, fun h => ?_⟩⟩
         · have h1 := (hmin x hx).trans (min_le_left _ _)
-          rw [abs_of_neg (show f x - t < 0 by linarith)] at h1
-          linarith
+          rw [abs_of_neg (show f x - t < 0 by linarith only [h])] at h1
+          linarith only [h1]
         · have h1 := (hmin x hx).trans (min_le_right _ _)
-          rw [abs_of_pos (show 0 < f x - t' by linarith)] at h1
-          linarith
+          rw [abs_of_pos (show 0 < f x - t' by linarith only [h])] at h1
+          linarith only [h1]
       · refine ⟨1, one_pos, fun x hx => ?_⟩
         exact absurd ⟨x, hx⟩ hne
-    set ε₁ := min ε (min ((τ - t) / 2) (min ((t' - τ) / 2) δ)) with hε₁def
-    have hε₁ : 0 < ε₁ := lt_min hε (lt_min (by linarith) (lt_min (by linarith) hδ))
+    let ε₁ : ℝ := min ε (min ((τ - t) / 2) (min ((t' - τ) / 2) δ))
+    have hε₁ : 0 < ε₁ :=
+      lt_min hε (lt_min (by linarith only [htτ]) (lt_min (by linarith only [hτt']) hδ))
     have hε₁ε : ε₁ ≤ ε := min_le_left _ _
     have hε₁t : ε₁ ≤ (τ - t) / 2 := (min_le_right _ _).trans (min_le_left _ _)
     have hε₁t' : ε₁ ≤ (t' - τ) / 2 :=
@@ -3638,23 +3639,23 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
     have hε₁δ : ε₁ ≤ δ :=
       (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
     obtain ⟨D', -, hch, hr, -⟩ := GradientLikeStrip.exists_shrink_field hsm D hε₁
-      (ρ := 8 * ε₁ + 1) (by linarith) (by first | nlinarith only [hε₁] | nlinarith)
-      (fun x hx => by have := (hεr x hx).2; linarith)
+      (ρ := 8 * ε₁ + 1) (by linarith only [hε₁]) (by nlinarith only [hε₁])
+      (fun x hx => by have := (hεr x hx).2; linarith only [this, hε₁ε])
     have hεr' : ∀ x hx, (D'.chart x hx).r₀ ^ 2 < 2 * ε₁ ∧ 8 * ε₁ < D'.rm x hx ^ 2 := by
       intro x hx
       obtain ⟨h1, h2⟩ := hr x hx
       refine ⟨h1, ?_⟩
       rw [h2]
       rcases min_choice (8 * ε₁ + 1) (D.rm x hx) with h | h <;> rw [h]
-      · first | nlinarith only [hε₁] | nlinarith
+      · nlinarith only [hε₁]
       · have := (hεr x hx).2
-        linarith
+        linarith only [this, hε₁ε]
     have hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ := by
       intro x hx hmem
       rcases hsep x hx with h | h | h
-      · linarith [hmem.1]
+      · linarith only [h, hmem.1]
       · exact h
-      · linarith [hmem.2]
+      · linarith only [h, hmem.2]
     have hU : ∀ y, f y ∈ Icc t (τ - ε₁) ∪ Icc (τ + ε₁) t' →
         ∀ w hw, y ∉ D'.smallBall w hw := by
       intro y hy w hw hyw
@@ -3664,28 +3665,28 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       obtain ⟨hl, hu⟩ := hδle w hw
       rcases hsep w hw with h | h | h
       · have := hl h
-        rcases hy with hy | hy <;> linarith [hy.1, hy.2]
+        rcases hy with hy | hy <;>
+          linarith only [habs.1, habs.2, hr0, hε₁δ, this, hy.1, hy.2, htτ, hτt']
       · rw [h] at habs
-        rcases hy with hy | hy <;> linarith [hy.1, hy.2]
+        rcases hy with hy | hy <;> linarith only [habs.1, habs.2, hr0, hy.1, hy.2]
       · have := hu h
-        rcases hy with hy | hy <;> linarith [hy.1, hy.2]
+        rcases hy with hy | hy <;>
+          linarith only [habs.1, habs.2, hr0, hε₁δ, this, hy.1, hy.2, htτ, hτt']
     have hk1 : ∀ x (hx : x ∈ crit), f x = τ → 1 ≤ (D'.chart x hx).k := by
       intro x hx h
       rw [(hch x hx).2.1, ← (D.chart x hx).hkidx]
-      have := hidx' x hx h
-      omega
+      exact Nat.succ_le_of_lt (lt_of_le_of_lt (Nat.zero_le j) (hidx' x hx h))
     have hj : ∀ x (hx : x ∈ crit), f x = τ → (D'.chart x hx).k ≠ j := by
       intro x hx h
       rw [(hch x hx).2.1, ← (D.chart x hx).hkidx]
-      have := hidx' x hx h
-      omega
-    exact slab_hpair_vanishes hsm D' hcrit hε₁ hεr' ht (by linarith) (by linarith) ht' hslab hU
-      hk1 j hj
+      exact ne_of_gt (hidx' x hx h)
+    exact slab_hpair_vanishes hsm D' hcrit hε₁ hεr' ht (by linarith only [hε₁t, htτ])
+      (by linarith only [hε₁t', hτt']) ht' hslab hU hk1 j hj
   have hbase : ∀ s : ℝ, c' < s → s ≤ b → (∀ x ∈ crit, f x ≠ s) →
       (∀ x ∈ crit, ¬ (c' < f x ∧ f x < s)) →
       CategoryTheory.Limits.IsZero (Handle.relativeHomologyPair (f ⁻¹' Icc a s) (f ⁻¹' Icc a c') j) := by
     intro s hs hsb hsreg hnone
-    refine hslabZ c' ((c' + s) / 2) s hc' (by linarith) (by linarith) hsb ?_ ?_
+    refine hslabZ c' ((c' + s) / 2) s hc' (by linarith only [hs]) (by linarith only [hs]) hsb ?_ ?_
     · intro x hx
       rcases lt_or_gt_of_ne (hreg x hx) with h | h
       · exact Or.inl h
@@ -3693,10 +3694,11 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       · exact absurd ⟨h, h'⟩ (hnone x hx)
       · exact Or.inr (Or.inr h')
     · intro x hx h
-      exact hidx x hx (by rw [h]; linarith)
+      exact hidx x hx (by rw [h]; linarith only [hs])
   have claim : ∀ N : ℕ, ∀ s : ℝ, c' < s → s ≤ b → (∀ x ∈ crit, f x ≠ s) →
       ((crit.image f).filter (fun v => c' < v ∧ v < s)).card ≤ N →
       CategoryTheory.Limits.IsZero (Handle.relativeHomologyPair (f ⁻¹' Icc a s) (f ⁻¹' Icc a c') j) := by
+    clear hf hsm hε hεr hreg hcrit hc'b D
     intro N
     induction N with
     | zero =>
@@ -3709,19 +3711,19 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       exact Finset.notMem_empty _ this
     | succ N ih =>
       intro s hs hsb hsreg hcard
-      set W := (crit.image f).filter (fun v => c' < v ∧ v < s) with hWdef
+      let W : Finset ℝ := (crit.image f).filter (fun v => c' < v ∧ v < s)
       by_cases hne : W.Nonempty
       swap
       · refine hbase s hs hsb hsreg fun x hx hmem => hne ⟨f x, ?_⟩
         exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem f hx, hmem⟩
-      set τ := W.max' hne with hτdef
+      let τ : ℝ := W.max' hne
       have hτW : τ ∈ W := W.max'_mem hne
       obtain ⟨-, hτc', hτs⟩ := Finset.mem_filter.mp hτW
       have hτmax : ∀ x ∈ crit, c' < f x → f x < s → f x ≤ τ := fun x hx h1 h2 =>
         W.le_max' _ (Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem f hx, h1, h2⟩)
-      set L := insert c' ((crit.image f).filter (fun v => v < τ)) with hLdef
+      let L : Finset ℝ := insert c' ((crit.image f).filter (fun v => v < τ))
       have hLne : L.Nonempty := Finset.insert_nonempty _ _
-      set m := L.max' hLne with hmdef
+      let m : ℝ := L.max' hLne
       have hm1 : c' ≤ m := L.le_max' c' (Finset.mem_insert_self _ _)
       have hm2 : m < τ := by
         refine (L.max'_lt_iff hLne).mpr fun y hy => ?_
@@ -3731,43 +3733,47 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       have hlow : ∀ x ∈ crit, f x < τ → f x ≤ m := fun x hx h =>
         L.le_max' _ (Finset.mem_insert_of_mem
           (Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem f hx, h⟩))
-      set s₀ := (m + τ) / 2 with hs₀def
-      have hs₀c' : c' < s₀ := by linarith
-      have hs₀τ : s₀ < τ := by linarith
+      let s₀ : ℝ := (m + τ) / 2
+      have hs₀def : s₀ = (m + τ) / 2 := rfl
+      have hs₀c' : c' < s₀ := by linarith only [hm1, hm2, hs₀def]
+      have hs₀τ : s₀ < τ := by linarith only [hm2, hs₀def]
       have hs₀reg : ∀ x ∈ crit, f x ≠ s₀ := by
         intro x hx h
         rcases lt_or_ge (f x) τ with h' | h'
         · have := hlow x hx h'
-          linarith
-        · linarith
+          linarith only [h, this, hm2, hs₀def]
+        · linarith only [h, h', hm2, hs₀def]
       have hsub : (crit.image f).filter (fun v => c' < v ∧ v < s₀) ⊆ W.erase τ := by
         intro v hv
         obtain ⟨hvim, hv1, hv2⟩ := Finset.mem_filter.mp hv
-        exact Finset.mem_erase.mpr ⟨by linarith,
-          Finset.mem_filter.mpr ⟨hvim, hv1, by linarith⟩⟩
+        exact Finset.mem_erase.mpr ⟨by linarith only [hv2, hs₀τ],
+          Finset.mem_filter.mpr ⟨hvim, hv1, by linarith only [hv2, hs₀τ, hτs]⟩⟩
       have hcard₀ : ((crit.image f).filter (fun v => c' < v ∧ v < s₀)).card ≤ N := by
+        have hcard' : W.card ≤ N + 1 := hcard
         have h1 := Finset.card_le_card hsub
         rw [Finset.card_erase_of_mem hτW] at h1
-        omega
-      have hlowZ := ih s₀ hs₀c' (by linarith) hs₀reg hcard₀
+        exact Nat.le_of_lt_succ
+          (lt_of_le_of_lt h1 (lt_of_lt_of_le
+            (Nat.sub_lt (Finset.card_pos.mpr ⟨τ, hτW⟩) one_pos) hcard))
+      have hlowZ := ih s₀ hs₀c' (by linarith only [hs₀τ, hτs, hsb]) hs₀reg hcard₀
       have hslabZ' := hslabZ s₀ τ s (hc'.trans hs₀c'.le) hs₀τ hτs hsb
         (by
           intro x hx
           rcases lt_trichotomy (f x) τ with h | h | h
           · have := hlow x hx h
-            exact Or.inl (by linarith)
+            exact Or.inl (by linarith only [this, hm2, hs₀def])
           · exact Or.inr (Or.inl h)
           · refine Or.inr (Or.inr ?_)
             rcases lt_or_gt_of_ne (hsreg x hx) with h' | h'
-            · have := hτmax x hx (by linarith) h'
-              linarith
+            · have := hτmax x hx (by linarith only [h, hτc']) h'
+              linarith only [h, this]
             · exact h')
         (fun x hx h => hidx x hx (by rw [h]; exact hτc'))
       exact glue (preimage_mono (Icc_subset_Icc_right hs₀c'.le))
         (preimage_mono (Icc_subset_Icc_right (hs₀τ.trans hτs).le)) hlowZ hslabZ'
   rcases hc'b.lt_or_eq with hlt | heq
   · exact claim _ b hlt le_rfl (fun x hx => ne_of_lt ((hcrit x).1 hx).1.2) le_rfl
-  · subst heq
+  · rw [heq]
     exact (isHomotopyEquivInclusion_refl _).relHomologyVanishes j
 
 theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)

@@ -162,6 +162,7 @@ theorem edgeStagePlanes_of_row_PLN
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose sgnf cf hspec using fun a : P.toLocalChartFamily.edge.finite_centres.toFinset => hrow a.1
       (hm a)
+  try clear hrow hm
   have hpt : ∀ x : gafCloud P.toLocalChartFamily P.zero 1,
       ∃ (p : X) (j : P.toLocalChartFamily.edge.finite_centres.toFinset),
         p ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 p| ≤ 7 * Δ ∧
@@ -174,69 +175,77 @@ theorem edgeStagePlanes_of_row_PLN
     obtain ⟨j, hpj, hηj, htj⟩ := hp'
     exact ⟨p, j, hpj, hηj, htj, hpx⟩
   choose pre ref hpre using hpt
+  try clear hpt
   have hrp : ∀ x : gafCloudEnlarged P.toLocalChartFamily P.zero 1, ∃ q : X,
       q ∈ gafStageEnlargement P.toLocalChartFamily P.zero 1 ∧
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  obtain ⟨D, hDr, hDp, hDref, hDm, hDk, hDc⟩ : ∃ D : StagePlaneData_PLN X (BlockSpace
+  try clear hrp
+  let D : StagePlaneData_PLN X (BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.edge.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 1)
-      (gafCloudEnlarged P.toLocalChartFamily P.zero 1),
-      D.rpre = rpre ∧ D.pre = pre ∧ D.ref = ref ∧
-      D.model = (fun a => egpModelGraph P.toLocalChartFamily P.zero a.1 (sgnf a) (cf a)) ∧
-      D.prune = (fun _ => ContinuousLinearMap.id ℝ _) ∧
-      D.coord = (fun a => P.edge.coord a.1) :=
-    ⟨⟨rpre, pre, ref, _, _, _⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have hid : ∀ a, D.prune a ∘ D.model a =
-      egpModelGraph P.toLocalChartFamily P.zero a.1 (sgnf a) (cf a) := fun a => by
-    rw [hDk, hDm]; rfl
+      (gafCloudEnlarged P.toLocalChartFamily P.zero 1) :=
+    ⟨rpre, pre, ref, (fun a => egpModelGraph P.toLocalChartFamily P.zero a.1 (sgnf a) (cf a)),
+      (fun _ => ContinuousLinearMap.id ℝ _), (fun a => P.edge.coord a.1)⟩
   have hDpl : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1),
       D.plane x = LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero
         (ref ⟨x, hx⟩).1 (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)))
         (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) : ℝ →ₗ[ℝ]
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => by
-    rw [D.plane_of_mem hx, hid, hDc, hDref, hDp]
+    exact D.plane_of_mem hx
   refine ⟨{ toStagePlaneData_PLN := D
             sgn := sgnf
             trans := cf
-            model_eq := fun a => by rw [hDm]
-            prune_eq := fun a => by rw [hDk]
-            coord_eq := fun a => by rw [hDc]
+            model_eq := fun a => rfl
+            prune_eq := fun a => rfl
+            coord_eq := fun a => rfl
             sgn_le := fun a => (hspec a).1
-            model_bounds := fun a => by rw [hid a]; exact (hspec a).2.2.1
-            model_lower := fun a => by rw [hid a]; exact (hspec a).2.2.2.1
-            model_mem_Q := fun a => by rw [hid a]; exact (hspec a).2.2.2.2.1
-            model_tg := fun a => by rw [hid a, hDc]; exact (hspec a).2.2.2.2.2.1
-            rpre_spec := fun x => by rw [hDr]; exact hrpre x
-            pre_spec := fun x => by rw [hDp, hDref, hDc]; exact hpre x
-            dimension := fun x hx => ?_
-            cloudy := fun sel hsel x hx => ?_
-            normal := fun x hx q hq => ?_
-            small_pp := fun x hx q hq a ha => ?_ }⟩
-  · rw [hDpl x hx]
-    exact ⟨finrank_range_fderiv_eq_one_GAF3 _ _ ((hspec (ref ⟨x, hx⟩)).2.2.2.1 _),
-      range_fderiv_le_range_blockRestrict_GAF3 _ _ (hspec (ref ⟨x, hx⟩)).2.2.2.2.1 _⟩
-  · have hxT := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0 1 hx
-    have hpx := (hpre ⟨x, hx⟩).2.2.2
-    have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.2 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
-      (hpre ⟨x, hx⟩).2.1 (hpre ⟨x, hx⟩).2.2.1 (sel x) ((hsel x hxT).trans hpx.symm)
-    have hpx' : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
-        (pre ⟨x, hx⟩) = x := hpx
-    rw [hpx'] at h
-    rw [hDpl x hx]
-    exact h
-  · have hpx := (hpre ⟨x, hx⟩).2.2.2
-    have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.1 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
-      (le_trans (hpre ⟨x, hx⟩).2.1 hΔ78) (le_trans (hpre ⟨x, hx⟩).2.2.1 hΔ78) q
-      (hq.trans hpx.symm)
-    change egpNormalSpec_PLN P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
-    rw [hDpl x hx, hDref]
-    exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
-  · have hpx := (hpre ⟨x, hx⟩).2.2.2
-    rw [hDpl x hx]
-    exact edge_pp_point_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩) (sgnf _) (cf _)
-      (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 (hpre ⟨x, hx⟩).2.2.1 q (hq.trans hpx.symm) a ha
+            model_bounds := fun a => (hspec a).2.2.1
+            model_lower := fun a => (hspec a).2.2.2.1
+            model_mem_Q := fun a => (hspec a).2.2.2.2.1
+            model_tg := fun a => (hspec a).2.2.2.2.2.1
+            rpre_spec := fun x => hrpre x
+            pre_spec := fun x => hpre x
+            dimension := fun x hx => by
+              rw [hDpl x hx]
+              have hlow := (hspec (ref ⟨x, hx⟩)).2.2.2.1
+                (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩))
+              have hmem := (hspec (ref ⟨x, hx⟩)).2.2.2.2.1
+              exact ⟨finrank_range_fderiv_eq_one_GAF3
+                  (egpModelGraph P.toLocalChartFamily P.zero (ref ⟨x, hx⟩).1
+                    (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)))
+                  (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) hlow,
+                range_fderiv_le_range_blockRestrict_GAF3
+                  (cgpQ2Tags P.toLocalChartFamily P.zero)
+                  (egpModelGraph P.toLocalChartFamily P.zero (ref ⟨x, hx⟩).1
+                    (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)))
+                  hmem (P.edge.coord (ref ⟨x, hx⟩).1 (pre ⟨x, hx⟩))⟩
+            cloudy := fun sel hsel x hx => by
+              have hxT := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0 1 hx
+              have hpx := (hpre ⟨x, hx⟩).2.2.2
+              have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.2 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
+                (hpre ⟨x, hx⟩).2.1 (hpre ⟨x, hx⟩).2.2.1 (sel x) ((hsel x hxT).trans hpx.symm)
+              have hpx' : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+                  (pre ⟨x, hx⟩) = x := hpx
+              rw [hpx'] at h
+              rw [hDpl x hx]
+              exact h
+            normal := fun x hx q hq => by
+              have hpx := (hpre ⟨x, hx⟩).2.2.2
+              have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.1 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
+                (le_trans (hpre ⟨x, hx⟩).2.1 hΔ78) (le_trans (hpre ⟨x, hx⟩).2.2.1 hΔ78) q
+                (hq.trans hpx.symm)
+              change egpNormalSpec_PLN P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
+              rw [hDpl x hx]
+              exact h.2
+            small_pp := fun x hx q hq a ha => by
+              have hpx := (hpre ⟨x, hx⟩).2.2.2
+              rw [hDpl x hx]
+              exact edge_pp_point_GAF4 P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩)
+                (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩))
+                (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 (hpre ⟨x, hx⟩).2.2.1 q
+                (hq.trans hpx.symm) a ha }⟩
 
 /-- **The enhanced stage-`1` plane witness exists** (FC27 edge cloud with EGP07's table, review
 60's EGP06 / FC27 packages): for `Δ ≥ 1`, `β₂ ∈ (0, 10⁻⁶)` and (EP) there are the thresholds of

@@ -497,38 +497,61 @@ theorem gaf07_circle_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
           (fun x : (⟨_, C.isOpen_gaf07CircleChartSource_GAFD i⟩ : TopologicalSpace.Opens X) =>
             (⟨C.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩ :
               (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²))) x) := by
-  have hmaps : ∀ p ∈ {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4},
-      C.gaf07CircleCoord_GAFC i p ∈ ball (0 : ℝ²) 4 := fun p hp => mem_ball_zero_iff.mpr hp.2
-  have hgc : Continuous (C.gaf07CircleCoord_GAFC i) := (C.gaf07_circle_smooth_GAFC i).2.continuous
+  let g : X → ℝ² := C.gaf07CircleCoord_GAFC i
+  let S : Set X := {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4}
+  have hmaps : ∀ p ∈ S, g p ∈ ball (0 : ℝ²) 4 := by
+    intro p hp
+    dsimp only [S] at hp
+    exact mem_ball_zero_iff.mpr hp.2
+  have hsmg : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ g :=
+    (C.gaf07_circle_smooth_GAFC i).2
+  have hgc : Continuous g := hsmg.continuous
+  have hsm0 : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ g S := hsmg.contMDiffOn
+  have hreg : ∀ x ∈ S, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) g x) := by
+    intro x hx
+    dsimp only [S] at hx
+    exact C.gaf07_circle_submersion_of_mem_GAFD hc hβ hd i hx.1
+  have hnonempty : ∀ {a : ℝ²}, ‖a‖ < 4 →
+      ∃ p, p ∈ gaf07CircleY_GAFC P i ∧ C.gaf07CircleCoord_GAFC i p = a := by
+    intro a ha
+    exact (C.gaf07_circle_level_GAFC hc hβ hd i ha).2.1.nonempty
   have hprop : ∀ Kc ⊆ ball (0 : ℝ²) 4, IsCompact Kc →
-      IsCompact {x | x ∈ {p | p ∈ gaf07CircleY_GAFC P i ∧ ‖C.gaf07CircleCoord_GAFC i p‖ < 4} ∧
-        C.gaf07CircleCoord_GAFC i x ∈ Kc} := by
+      IsCompact {x | x ∈ S ∧ g x ∈ Kc} := by
     intro Kc hKc hK
-    have hQ := isCompact_circleSlab_GAFC P i (a := 401 / 100) (by norm_num)
-    convert hQ.inter_right (hK.isClosed.preimage hgc) using 1
-    ext x
-    constructor
-    · rintro ⟨⟨hxY, -⟩, hxK⟩
-      have h1 := (C.gaf07_circle_coordinate_G47 hc i hxY.1 hxY.2).1
-      have h2 : ‖C.gaf07CircleCoord_GAFC i x‖ < 4 := mem_ball_zero_iff.mp (hKc hxK)
-      have h3 := norm_sub_norm_le (cgpCoord P.toLocalChartFamily P.zero (.inl i) x)
-        (C.gaf07CircleCoord_GAFC i x)
-      rw [norm_sub_rev] at h3
-      refine ⟨⟨hxY.1, ?_⟩, hxK⟩
-      have h1' : ‖C.gaf07CircleCoord_GAFC i x -
-          cgpCoord P.toLocalChartFamily P.zero (.inl i) x‖ < 1 / 800 := h1
-      linarith
-    · rintro ⟨⟨hx, hxη⟩, hxK⟩
-      exact ⟨⟨⟨hx, by linarith⟩, mem_ball_zero_iff.mp (hKc hxK)⟩, hxK⟩
-  have hsurj : ∀ y ∈ ball (0 : ℝ²) 4, ∃ x ∈ {p | p ∈ gaf07CircleY_GAFC P i ∧
-      ‖C.gaf07CircleCoord_GAFC i p‖ < 4}, C.gaf07CircleCoord_GAFC i x = y := by
+    let Q : Set X := {x | x ∈ ball i.1 (200 * ρ i.1) ∧
+      ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) x‖ ≤ 401 / 100}
+    have hQ : IsCompact Q := isCompact_circleSlab_GAFC P i (a := 401 / 100) (by norm_num)
+    have hset : {x | x ∈ S ∧ g x ∈ Kc} = Q ∩ {x | g x ∈ Kc} := by
+      ext x
+      dsimp only [S, Q]
+      constructor
+      · rintro ⟨⟨hxY, hx4⟩, hxK⟩
+        have h1 : ‖C.gaf07CircleCoord_GAFC i x -
+            cgpCoord P.toLocalChartFamily P.zero (.inl i) x‖ < 1 / 800 :=
+          (C.gaf07_circle_coordinate_G47 hc i hxY.1 hxY.2).1
+        have h3 := norm_sub_norm_le (cgpCoord P.toLocalChartFamily P.zero (.inl i) x)
+          (C.gaf07CircleCoord_GAFC i x)
+        rw [norm_sub_rev] at h3
+        exact ⟨⟨hxY.1, by linarith⟩, hxK⟩
+      · rintro ⟨⟨hx, hxη⟩, hxK⟩
+        exact ⟨⟨⟨hx, by linarith⟩, mem_ball_zero_iff.mp (hKc hxK)⟩, hxK⟩
+    rw [hset]
+    exact hQ.inter_right (hK.isClosed.preimage hgc)
+  have hsurj : ∀ y ∈ ball (0 : ℝ²) 4, ∃ x ∈ S, g x = y := by
     intro y hy
     have hy' : ‖y‖ < 4 := mem_ball_zero_iff.mp hy
-    obtain ⟨x, hxY, hxy⟩ := (C.gaf07_circle_level_GAFC hc hβ hd i hy').2.1.nonempty
-    exact ⟨x, ⟨hxY, by rw [hxy]; exact hy'⟩, hxy⟩
-  exact ⟨hmaps, chart_bundle_of_open_GAFD (C.isOpen_gaf07CircleChartSource_GAFD i) isOpen_ball
-    (C.gaf07_circle_smooth_GAFC i).2.contMDiffOn hmaps
-    (fun x hx => C.gaf07_circle_submersion_of_mem_GAFD hc hβ hd i hx.1) hprop hsurj⟩
+    obtain ⟨x, hxY, hxy⟩ := hnonempty hy'
+    refine ⟨x, ?_, hxy⟩
+    dsimp only [S]
+    exact ⟨hxY, by rw [hxy]; exact hy'⟩
+  let V : TopologicalSpace.Opens X := ⟨S, C.isOpen_gaf07CircleChartSource_GAFD i⟩
+  let W : TopologicalSpace.Opens ℝ² := ⟨ball (0 : ℝ²) 4, isOpen_ball⟩
+  let fW : V → W := fun x => ⟨g x, hmaps x x.2⟩
+  have hb : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ fW ∧ IsProperMap fW ∧
+      Surjective fW ∧ ∀ x, Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) fW x) :=
+    chart_bundle_of_open_GAFD (C.isOpen_gaf07CircleChartSource_GAFD i) isOpen_ball
+      hsm0 hmaps hreg hprop hsurj
+  exact ⟨hmaps, hb⟩
 
 /-- The open source of the slim base chart map: `{p ∈ Y_i | |g_i(p)| < 4·10⁵Δ}` is open. -/
 theorem isOpen_gaf07SlimChartSource_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw)

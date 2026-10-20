@@ -373,71 +373,26 @@ theorem Gaf02ChainE.zsp01_hZB_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -, he, hT, -, -, -, -, hεr⟩ := C.toChain.std
   obtain ⟨hnum, -⟩ := C.toChain.numbers
   have hT0 : 0 < T := by linarith only [hT, hΔ]
-  have hZB₀ : ∀ p : X, 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
-      p →
-      (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (cgpGlobalMap P.toLocalChartFamily
-          P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero 0 → ∀ y ∈ gafCloud P.toLocalChartFamily
-              P.zero 0,
-      (closedBall y (80 * (Ξ 0)⁻¹ * (S 0 * ρ (C.toChain.sel 0 y))) ∩
-        ball ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (cgpGlobalMap
-            P.toLocalChartFamily P.zero p)) (8 * (Ξ 0)⁻¹ * (S 0 * ρ (C.toChain.sel 0 ((gafStageQ
-                P.toLocalChartFamily P.zero 0).starProjection (cgpGlobalMap P.toLocalChartFamily
-                    P.zero p)))))).Nonempty →
-      C.toChain.plane 0 y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag
-          P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag
-              P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
-    intro p hp hx y hy hw
+  intro st
+  rcases (by decide : ∀ s : Fin 3, s = 0 ∨ s = 1 ∨ s = 2) st with rfl | rfl | rfl
+  · intro p hp hx y hy hw
     rw [C.sel_eq.1] at hw
     rw [C.plane_eq.1]
     exact (C.planes₀.zero_block hΔ hΛ hLΛ hT0 (by linarith only [he]) (by linarith only [hεr.1])
       (hnum 0).1 (C.rough.sigma_le 0).le C.x₀ i
       (gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 0 p).symm hx hp hy hw).2
-  have hZB₁ : ∀ p : X, 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
-      p →
-      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily
-          P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero 1 → ∀ y ∈ gafCloud P.toLocalChartFamily
-              P.zero 1,
-      (closedBall y (80 * (Ξ 1)⁻¹ * (S 1 * ρ (C.toChain.sel 1 y))) ∩
-        ball ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap
-            P.toLocalChartFamily P.zero p)) (8 * (Ξ 1)⁻¹ * (S 1 * ρ (C.toChain.sel 1 ((gafStageQ
-                P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily
-                    P.zero p)))))).Nonempty →
-      C.toChain.plane 1 y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag
-          P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag
-              P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
-    intro p hp hx y hy hw
+  · intro p hp hx y hy hw
     rw [C.sel_eq.2.1] at hw
     rw [C.plane_eq.2.1]
     exact (C.planes₁.zero_block hΔ hΛ hLΛ hT0 (by linarith only [he]) (by linarith only [hεr.1])
       (hnum 1).1 (C.rough.sigma_le 1).le C.x₀ i
       (gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 1 p).symm hx hp hy hw).2
-  have hZB₂ : ∀ p : X, 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ
-      p →
-      (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (cgpGlobalMap P.toLocalChartFamily
-          P.zero p) ∈ gafCloud P.toLocalChartFamily P.zero 2 → ∀ y ∈ gafCloud P.toLocalChartFamily
-              P.zero 2,
-      (closedBall y (80 * (Ξ 2)⁻¹ * (S 2 * ρ (C.toChain.sel 2 y))) ∩
-        ball ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection (cgpGlobalMap
-            P.toLocalChartFamily P.zero p)) (8 * (Ξ 2)⁻¹ * (S 2 * ρ (C.toChain.sel 2 ((gafStageQ
-                P.toLocalChartFamily P.zero 2).starProjection (cgpGlobalMap P.toLocalChartFamily
-                    P.zero p)))))).Nonempty →
-      C.toChain.plane 2 y ≤ LinearMap.ker ((blockProjCLM_PLN (V := fun _ : CGPTag
-          P.toLocalChartFamily P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : CGPTag
-              P.toLocalChartFamily P.zero)) :
-        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
-    intro p hp hx y hy hw
+  · intro p hp hx y hy hw
     rw [C.sel_eq.2.2] at hw
     rw [C.plane_eq.2.2]
     exact (C.planes₂.zero_block hΔ hΛ hLΛ hT0 (by linarith only [he]) (by linarith only [hεr.1])
       (hnum 2).1 (C.rough.sigma_le 2).le C.x₀ i
       (gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 2 p).symm hx hp hy hw).2
-  intro st
-  fin_cases st
-  · exact hZB₀
-  · exact hZB₁
-  · exact hZB₂
 
 /-- **ZSP01 (ZI) on `Gaf02ChainE`** (unconditional): `200R_i/T < ρ(p) ⇒` the whole `i` blocks of
 `g₁(p)`,

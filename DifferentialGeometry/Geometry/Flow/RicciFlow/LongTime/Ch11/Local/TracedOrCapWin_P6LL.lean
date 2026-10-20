@@ -267,13 +267,14 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win_P6LL
       ∃ A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl w,
         ∀ p' : (H.toHistory.stage j.castSucc).Carrier,
           ¬ (H.toHistory.event j).RegularCrossing p' (A.point j.succ le_rfl hl)
-  obtain ⟨j₀, hf₀, hl₀, A₀, hno₀⟩ :=
-    H.toHistory.exists_latest_event_without_regularCrossing _ z hzt
   let S := Finset.univ.filter good
-  have hSne : S.Nonempty :=
-    ⟨j₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf₀, hl₀, z, hz, A₀, hno₀⟩⟩
-  obtain ⟨j, hjS, hjmax⟩ : ∃ j ∈ S, ∀ j' ∈ S, j' ≤ j :=
-    ⟨S.max' hSne, S.max'_mem hSne, fun j' h => S.le_max' j' h⟩
+  have hSne : S.Nonempty := by
+    obtain ⟨j₀, hf₀, hl₀, A₀, hno₀⟩ :=
+      H.toHistory.exists_latest_event_without_regularCrossing _ z hzt
+    exact ⟨j₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf₀, hl₀, z, hz, A₀, hno₀⟩⟩
+  let j : Fin H.eventCount := S.max' hSne
+  have hjS : j ∈ S := S.max'_mem hSne
+  have hjmax : ∀ j' ∈ S, j' ≤ j := fun j' h => S.le_max' j' h
   obtain ⟨-, hfj, hlj, zs, hzs, As, hnos⟩ := Finset.mem_filter.mp hjS
   have htr : ∀ w ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r,
       Nonempty (BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hlj w) := by
@@ -286,18 +287,19 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win_P6LL
     have h1 : j'.val ≤ j.val := hjmax j' hmem
     have h2 : j.val + 1 ≤ j'.val := hf'
     exact (not_le_of_gt (Nat.lt_succ_self j.val)) (h2.trans h1)
-  have hr : 0 < r := by
-    have h : riemannianEDistOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y z <
-        ENNReal.ofReal r := hz
-    exact ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le h)
+  have hr : 0 < r :=
+    ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hz)
   have hyB :
       y ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r := by
     change riemannianEDistOf _ y y < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
+  let Ay : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hlj y :=
+    Classical.choice (htr y hyB)
   let u' : Icc (0 : ℝ) H.toHistory.horizon :=
     ⟨H.toHistory.time j.succ, H.toHistory.time_nonneg _, H.toHistory.time_le_horizon_at _⟩
   have hau' : H.toHistory.activeStage u' = j.succ := H.toHistory.activeStage_at_time j.succ
+  have hle_u' : j.succ ≤ H.toHistory.activeStage u' := le_of_eq hau'.symm
   have hu'u : u ≤ u' := by
     change (u : ℝ) ≤ H.toHistory.time j.succ
     by_contra hle
@@ -307,32 +309,18 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win_P6LL
   have hu't : u' ≤ t := by
     change H.toHistory.time j.succ ≤ (t : ℝ)
     exact (H.toHistory.time_strictMono.monotone hlj).trans (H.toHistory.activeStage_time_le t)
-  have hRm : ∀ q ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r,
-      ∀ Aq : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hlj q,
-      ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (huv : u' ≤ v) (hvt : v ≤ t),
-        normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
-            ((Aq.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)).point
-              (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
-              (H.toHistory.activeStage_mono hvt)) 4
-          (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
-            ((Aq.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)).point
-              (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
-              (H.toHistory.activeStage_mono hvt))) ≤
-          (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := fun q hq Aq v huv hvt =>
-    (H.normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window_P6LL hphi hpinch hu't hj hlast
-      (Aq.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)) hM
-      (hscal q hq u' hu'u hu't _)).1 v huv hvt
+  have hmono : H.toHistory.activeStage u' ≤ H.toHistory.activeStage t :=
+    H.toHistory.activeStage_mono hu't
   obtain ⟨b, zc, hzc⟩ := (records j hj).exists_cap_of_not_regularCrossing_target hnos
-  obtain ⟨-, -, -, -, -, -, -, hcap⟩ := hcan j hj b
-  obtain ⟨xz, hxzn, hxz⟩ := hcap zc
-  have hspos : 0 < ((records j hj).static b).neck.scale := ((records j hj).static b).neck.scale_pos
+  obtain ⟨xz, hxzn, hxz⟩ :=
+    ((hcan j hj b).choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2.2) zc
   have hsM : ((records j hj).static b).neck.scale ≤ 4 * M := by
     have hb := hscal zs hzs u' hu'u hu't
-      (As.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)) u' le_rfl hu't
+      (As.restrictFirst hle_u' hmono) u' le_rfl hu't
     have heq := BackwardPointTrace.apply_point_eq_of_stage_eq As
       (fun m q => metricScalarAt (H.toHistory.stageMetric m (H.toHistory.time j.succ)) q)
-      hau' ((le_of_eq hau'.symm).trans (H.toHistory.activeStage_mono (le_refl u')))
-      (H.toHistory.activeStage_mono hu't) le_rfl hlj
+      hau' (hle_u'.trans (H.toHistory.activeStage_mono (le_refl u')))
+      hmono le_rfl hlj
     have h2 : metricScalarAt ((records j hj).static b).witness.metric
         (((records j hj).static b).witness.cap zc) ≤ 2 * M := by
       rw [((records j hj).static b).scalar_eq, ← hzc, H.toHistory.event_output j,
@@ -344,72 +332,43 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win_P6LL
       (mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
         (add_nonneg (add_nonneg zero_le_one (hphi.pos 1).le) (hphi.pos 0).le))
       (zero_le_one.trans hM)
-  have hlocal : ∀ q : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj,
-      q.val ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r →
-      ∀ v : TangentSpace ThreeModel q,
-        (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
-          le_rfl hlj).inner q v v ≤
-        Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
-          ((t : ℝ) - H.toHistory.time j.succ)) *
-          ((H.toHistory.stageMetric (H.toHistory.activeStage t) t).restrictOpen
-            (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj)).inner
-            q v v := by
-    intro q hq v
-    exact backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le_P6LLW
-      H.toHistory hlj hΛ0 q
-      (fun s hs hst _ _ => hRm q.val hq (Classical.choice q.property) s hs hst) v
-  have hyz : riemannianEDistOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y zs <
-      ENNReal.ofReal r := hzs
-  let y' : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj :=
-    ⟨y, htr y hyB⟩
-  let z' : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj :=
-    ⟨zs, htr zs hzs⟩
+  let metT := H.toHistory.stageMetric (H.toHistory.activeStage t) t
+  let dom := H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj
+  let metIn := H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj
+  let Φ := H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj
+  let y' : dom := ⟨y, htr y hyB⟩
+  let z' : dom := ⟨zs, htr zs hzs⟩
   have hyzU := Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-    (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
-    (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj) y' z'
-    (fun w hw => htr w hw) hyz
+    metT dom y' z' (fun w hw => htr w hw) hzs
   have hsub := riemannianBallOf_subset_of_inner_le_mul
-    ((H.toHistory.stageMetric (H.toHistory.activeStage t) t).restrictOpen
-      (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj))
-    (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
-      le_rfl hlj) y' (r := r) (Real.exp_pos _) (fun q hq v => hlocal q (by
-        have h1 : riemannianEDistOf
-            ((H.toHistory.stageMetric (H.toHistory.activeStage t) t).restrictOpen
-              (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj)) y' q <
-            ENNReal.ofReal r := hq
-        exact lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen _ _ y' q) h1) v)
+    (metT.restrictOpen dom) (metIn j.succ le_rfl hlj) y' (r := r) (Real.exp_pos _) (fun q hq v =>
+      backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le_P6LLW H.toHistory hlj hΛ0 q
+        (fun s hs hst _ _ =>
+          (H.normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window_P6LL hphi hpinch hu't
+            hj hlast ((Classical.choice q.property).restrictFirst hle_u' hmono) hM
+            (hscal q.val (lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen metT dom y' q) hq) u'
+              hu'u hu't _)).1 s hs hst) v)
   have hz'' := hsub hyzU
+  rw [sqrt_exp_eighteen_mul_P6LLW (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M)
+    ((t : ℝ) - H.toHistory.time j.succ)] at hz''
   have hmap := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
-    (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
-      le_rfl hlj)
-    (H.toHistory.initialMetric j.succ)
-    (H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl hlj)
+    (metIn j.succ le_rfl hlj) (H.toHistory.initialMetric j.succ) (Φ j.succ le_rfl hlj)
     (H.toHistory.backwardSurvivorMap_isLocalDiffeomorph _ _ hlj j.succ le_rfl hlj) one_pos
     (fun x v => by
+      dsimp only [metIn]
       rw [one_mul, ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
     y' z'
-  have hΦz : H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl
-      hlj z' = As.point j.succ le_rfl hlj :=
+  have hΦz : Φ j.succ le_rfl hlj z' = As.point j.succ le_rfl hlj :=
     H.toHistory.backwardSurvivorMap_eq_point _ _ hlj j.succ le_rfl hlj z' As
-  have hexp : Real.sqrt (Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
-      ((t : ℝ) - H.toHistory.time j.succ))) =
-      Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
-        ((t : ℝ) - H.toHistory.time j.succ)) :=
-    sqrt_exp_eighteen_mul_P6LLW _ _
-  set dd := Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
-      ((t : ℝ) - H.toHistory.time j.succ)) * r with hdd
+  let dd := Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
+      ((t : ℝ) - H.toHistory.time j.succ)) * r
   have hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
       (((records j hj).static b).window xz)
-      ((Classical.choice (htr y hyB)).point j.succ le_rfl hlj) ≤ ENNReal.ofReal dd := by
+      (Ay.point j.succ le_rfl hlj) ≤ ENNReal.ofReal dd := by
     rw [hxz, ← hzc, ← hΦz, riemannianEDistOf_comm]
-    have h3 : riemannianEDistOf (H.toHistory.backwardSurvivorInitialMetric j.succ
-        (H.toHistory.activeStage t) hlj j.succ le_rfl hlj) y' z' <
-        ENNReal.ofReal (Real.sqrt (Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
-          ((t : ℝ) - H.toHistory.time j.succ))) * r) := hz''
-    rw [hexp] at h3
     refine hmap.trans ?_
     rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
-    exact h3.le
+    exact hz''.le
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
       (Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) * r) <
         Dcap := by
@@ -421,13 +380,14 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win_P6LL
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hr.le
     exact mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
       (mul_nonneg (by norm_num) hΛ0)
+  have hnear' := hnear.trans (ENNReal.ofReal_le_ofReal hdd')
   obtain ⟨x, hxn', hxeq⟩ :=
     RetainedCoreHistory.exists_window_point_of_edist_le_record_P6N H (records j hj) (hcan j hj)
-      hacc b hsM hDstar hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
+      hacc b hsM hDstar hDmodel xz hxzn _ hnear'
       (mul_nonneg (Real.exp_pos _).le hr.le) hwin'
   have hzxc : As.point j.succ le_rfl hlj = ((records j hj).static b).window xz := hzc.trans hxz.symm
-  exact ⟨j, hj, hlj, Classical.choice (htr y hyB), b, zs, As, x, xz, hzs, hnos, hzxc, hxzn,
-    hxeq.symm, hxn', hnear.trans (ENNReal.ofReal_le_ofReal hdd'), hsM, hu'u⟩
+  exact ⟨j, hj, hlj, Ay, b, zs, As, x, xz, hzs, hnos, hzxc, hxzn,
+    hxeq.symm, hxn', hnear', hsM, hu'u⟩
 
 /-- **`_P6LL`（B5，late records + hybrid）**：`TracedRegionOrCapWindow:546` 的副本；结论第二支是
 `CapWindowPoint` 的 late 展开形。 -/

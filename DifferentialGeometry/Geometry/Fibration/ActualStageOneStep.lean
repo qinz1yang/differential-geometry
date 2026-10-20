@@ -201,6 +201,12 @@ theorem gaf02_stageOne_step_GAF5
         (5 / 3 * Ξ * sg * gafCutoffConstant * gafDerivativeBound + Ξ * gafDerivativeBound + eg) *
           Real.sqrt (g.inner p w w) := by
   intro p
+  -- Use the stage-specialized CFS20 wrappers `gafStage_step_value_GAF5` and
+  -- `gafStage_step_deriv_GAF5` instead of the generic manifold-level
+  -- `stage_step_value_point_GAF5` / `stage_step_deriv_point_GAF5`.  At stage 0 the
+  -- wrappers already supply the cloud preimage ratio `gafCloud_preimage_ratio_two_GAF5`
+  -- and keep the manifold model fixed to `𝓘(ℝ, E3)`, avoiding the expensive generic
+  -- `mfderiv` and instance unification that dominated the original declaration.
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith
@@ -208,22 +214,19 @@ theorem gaf02_stageOne_step_GAF5
   have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
     hεr
   have hloc := gaf02_stageOne_loc_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 p
-  have hratio := gafCloud_preimage_ratio_two_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel
-    hsel
   have hprior : ‖cgpGlobalMap P.toLocalChartFamily P.zero p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 0 * ρ p := by simp
   have hE : (0 : ℝ) ≤ 3 * sg / 10 := by positivity
-  have hval := stage_step_value_point_GAF5 (gafStageQ P.toLocalChartFamily P.zero 0)
-    (gafCloud P.toLocalChartFamily P.zero 0) sel ρ plane Pst _ hcut.2.1 hΞ hsg le_rfl hE hPst
-    (cgpGlobalMap P.toLocalChartFamily P.zero) (cgpGlobalMap P.toLocalChartFamily P.zero) (hρ p)
-    hloc hratio hprior
+  have hval := gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
+    plane Pst _ hcut.2.1 hΞ hsg le_rfl hE hPst
+    (cgpGlobalMap P.toLocalChartFamily P.zero) p
+    hloc hprior
   have hnormal := gaf02_stageOne_normal_GAF5 P plane hrank p
-  have hdv := stage_step_deriv_point_GAF5 (I := 𝓘(ℝ, E3))
-    (gafStageQ P.toLocalChartFamily P.zero 0) (gafCloud P.toLocalChartFamily P.zero 0) sel ρ
+  have hdv := gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
     plane Pst _ hcut.2.1 hΞ hsg le_rfl hE gafCutoffConstant_nonneg
     (zero_le_one.trans one_le_gafDerivativeBound) le_rfl heg hPst hPd
-    (cgpGlobalMap P.toLocalChartFamily P.zero) (cgpGlobalMap P.toLocalChartFamily P.zero) (hρ p)
-    hloc hratio hprior ((hder.1 p).mdifferentiableAt (by simp))
+    (cgpGlobalMap P.toLocalChartFamily P.zero) p
+    hloc hprior ((hder.1 p).mdifferentiableAt (by simp))
     (fun _ => ⟨hcut.1.differentiable (by simp) _, hcut.2.2.2.2 p⟩)
     (fun w => Real.sqrt (g.inner p w w)) (fun w => Real.sqrt_nonneg _) (fun w => hder.2 p w)
     hnormal (fun w => by simp)

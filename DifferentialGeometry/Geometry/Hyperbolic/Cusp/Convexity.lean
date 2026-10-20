@@ -423,39 +423,21 @@ theorem actual_cusp_barrier_data
     normGradSqFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q =
       Real.exp (-2 * collarHeight H T i d q) := by
   let Φ := collarCoordinates H T i d
-  let g := H.metric.restrictOpen d.neighborhood
-  let h := actualPullbackMetric H T i d
   let ρ : C^∞⟮𝓡 3, d.neighborhood; ℝ⟯ :=
     ⟨collarRho H T i d, collarRho_smooth H T i d⟩
   obtain ⟨p, rfl⟩ := Φ.surjective q
   have hheightp : collarHeight H T i d (Φ p) = p.val.2 :=
     collarHeight_coordinates H T i d p
   have hp : 0 ≤ p.val.2 := hheightp ▸ hq
-  obtain ⟨hhess, hnorm⟩ := actualPullback_barrier_data H T i d heq p hp
   have hprofile : (ρ ∘ Φ) = (fun y : sourceStrip H T i d => Real.exp (-y.val.2) - 1) :=
     funext (collarRho_coordinates H T i d)
-  have hheight : ((collarHeight H T i d) ∘ Φ) =
-      (fun y : sourceStrip H T i d => y.val.2) :=
-    funext (collarHeight_coordinates H T i d)
-  have hdata := actual_barrier_data_pullback H T i d g Φ ρ (collarHeight H T i d)
-    (collarHeight_smooth H T i d) hheight p
-    (fun a b => (congrArg
-      (fun f : sourceStrip H T i d → ℝ => hessFun h f p a b) hprofile).trans (hhess a b))
-    ((congrArg (fun f : sourceStrip H T i d → ℝ => normGradSqFun h f p)
-      hprofile).trans hnorm)
-  constructor
-  · intro v w
-    change hessFun g ρ (Φ p) v w =
-      Real.exp (-collarHeight H T i d (Φ p)) / 2 *
-        (g.inner (Φ p) v w +
-          mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) v *
-            mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) w)
-    exact (hdata.1 v w).trans (congrArg (fun r : ℝ => Real.exp (-r) / 2 *
-      (g.inner (Φ p) v w +
-        mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) v *
-          mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) w)) hheightp.symm)
-  · change normGradSqFun g ρ (Φ p) = Real.exp (-2 * collarHeight H T i d (Φ p))
-    exact hdata.2.trans (congrArg (fun r : ℝ => Real.exp (-2 * r)) hheightp.symm)
+  have hpair := hprofile.symm ▸ actualPullback_barrier_data H T i d heq p hp
+  have hdata := actual_barrier_data_pullback H T i d
+    (H.metric.restrictOpen d.neighborhood) Φ ρ (collarHeight H T i d)
+    (collarHeight_smooth H T i d)
+    (funext (collarHeight_coordinates H T i d)) p hpair.1 hpair.2
+  rw [← hheightp] at hdata
+  exact hdata
 
 end ActualCollar
 

@@ -73,25 +73,45 @@ theorem canonicalSource_pullback_eq_global_restrict (k : ℕ)
       (I := I) (metricSourceOpenSubset Phi k)
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  change
-    (Diffeomorph.pullbackMetric (I := I)
+  have hL :
+      (Diffeomorph.pullbackMetric (I := I)
+        ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
+        (metricSourceTargetDiffeomorph Phi k)).inner x v w =
+      (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M))
+        (mfderiv I I (Phi.map k) (x : L.M) v)
+        (mfderiv I I (Phi.map k) (x : L.M) w) := by
+    have hpull := Diffeomorph.pullbackMetric_inner
       ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
-      (metricSourceTargetDiffeomorph Phi k)).inner x v w =
-      (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).inner
-        (x : L.M) v w
-  with_unfolding_all
-    erw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetric_inner]
-    change (X.obj (subseq k)).metric.inner
-        ((metricSourceTargetDiffeomorph Phi k x : MetricTargetDomain (I := I) Phi k) :
-          (X.obj (subseq k)).M)
-        (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)
-        (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x w) =
-      (X.obj (subseq k)).metric.inner (e (x : L.M))
-        (mfderiv I I e (x : L.M) v) (mfderiv I I e (x : L.M) w)
-    simp only [metric_source_target_diffeomorph_mfderiv]
+      (metricSourceTargetDiffeomorph Phi k) x v w
+    have hrestrict := SmoothRiemannianMetric.restrictOpen_inner
+      (X.obj (subseq k)).metric (metricTargetOpenSubset Phi k)
+      (metricSourceTargetDiffeomorph Phi k x)
+      (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)
+      (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x w)
+    exact (hpull.trans hrestrict).trans (congrArg₂
+      (fun V Z : E => (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M)) V Z)
+      (metric_source_target_diffeomorph_mfderiv Phi k x v)
+      (metric_source_target_diffeomorph_mfderiv Phi k x w))
+  have hR :
+      ((Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e).restrictOpen
+        (I := I) (metricSourceOpenSubset Phi k)).inner x v w =
+      (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M))
+        (mfderiv I I (Phi.map k) (x : L.M) v)
+        (mfderiv I I (Phi.map k) (x : L.M) w) := by
+    have hrestrict := SmoothRiemannianMetric.restrictOpen_inner
+      (Diffeomorph.pullbackMetric (I := I) (X.obj (subseq k)).metric e)
+      (metricSourceOpenSubset Phi k) x v w
+    have hpull := Diffeomorph.pullbackMetric_inner
+      (I := I) (X.obj (subseq k)).metric e (x : L.M) v w
     have hef : (e : L.M → (X.obj (subseq k)).M) = Phi.map k := funext he
-    rw [hef]
-    rfl
+    have hmap : (X.obj (subseq k)).metric.inner (e (x : L.M))
+        (mfderiv I I e (x : L.M) v) (mfderiv I I e (x : L.M) w) =
+        (X.obj (subseq k)).metric.inner (Phi.map k (x : L.M))
+          (mfderiv I I (Phi.map k) (x : L.M) v)
+          (mfderiv I I (Phi.map k) (x : L.M) w) := by
+      rw [hef]
+    exact hrestrict.trans (hpull.trans hmap)
+  exact hL.trans hR.symm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in

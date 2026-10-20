@@ -30,10 +30,10 @@ theorem ricci_trace_pinching_scaleMetric_iff
       c * metricScalarAt g x * g.inner x v v ≤ ricciTensor g x v v := by
   have hRic (x : M) (v w : TangentSpace I x) :
       ricciTensor (scaleMetric s hs g) x v w = ricciTensor g x v w := by
-    rw [ricciTensor_apply, ricciTensor_apply]
-    congr 1
-    ext z
-    simp only [ricciEndo_apply, LeviCivita, lcConn_scaleMetric]
+    have hendo : ricciEndo (scaleMetric s hs g) x v w = ricciEndo g x v w := by
+      ext z
+      simp only [ricciEndo_apply, LeviCivita, lcConn_scaleMetric]
+    rw [ricciTensor_apply, ricciTensor_apply, hendo]
   have hweight (x : M) (v : TangentSpace I x) :
       c * (s⁻¹ * metricScalarAt g x) * (s * g.inner x v v) =
         c * metricScalarAt g x * g.inner x v v := by

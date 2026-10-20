@@ -199,8 +199,12 @@ theorem normalizedUniversalCoverProjection_rayTo_half_unit_geodesic
     have hfactor : (-(-1 / 4 : ℝ))⁻¹ = 4 := by norm_num
     rw [hfactor] at h
     exact h
-  have hc : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (rayTo y ξ) :=
-    (HorosphereProjection.contMDiff_rayTo ξ ∞).comp (contMDiff_const.prodMk contMDiff_id)
+  have hc : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (rayTo y ξ) := by
+    have hcomp : ContMDiff 𝓘(ℝ, ℝ) ((𝓘(ℝ, E₃)).prod 𝓘(ℝ, ℝ)) ∞
+        (fun t : ℝ => (y, t)) :=
+      contMDiff_const.prodMk contMDiff_id
+    simpa only [Function.comp_def] using
+      (HorosphereProjection.contMDiff_rayTo ξ ∞).comp hcomp
   exact projected_affine_geodesic_properties g F hF hpres (rayTo y ξ) hc
     (Hyperboloid.isGeodesic_hUpperIsometryEquiv_rayTo y ξ)
     (Hyperboloid.hUpperIsometryEquiv_rayTo_unit_speed y ξ) (1 / 2) 0 (by norm_num)

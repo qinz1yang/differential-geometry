@@ -173,12 +173,305 @@ private theorem cylinder_hamiltonM_evolution_regression
         (fun _ _ _ _ => 0) (fun _ _ => 0) a b =
       (4 * k ^ 3 + k ^ 2 / clock.elapsed -
         k / (2 * clock.elapsed ^ 2)) * cylinderProjection a b := by
-  fin_cases a <;> fin_cases b <;>
-    simp [hamiltonMEvolutionReactionComponent, hamiltonMComponent,
-      hamiltonCurvatureRicciComponent, hamiltonPComponent,
-      cylinderCurvature, cylinderRicci, cylinderProjection,
-      Fin.sum_univ_three] <;>
-    ring
+  rw [hamiltonMEvolutionReactionComponent]
+  simp only [hamiltonPComponent, sub_self, add_zero, mul_zero,
+    Finset.sum_const_zero]
+  have hPsym : ∀ i j : Fin 3,
+      cylinderProjection i j = cylinderProjection j i := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp [cylinderProjection, eq_comm]
+  have hPP : ∀ d e : Fin 3,
+      (∑ c : Fin 3, cylinderProjection c d * cylinderProjection c e) =
+        cylinderProjection d e := by
+    intro d e
+    fin_cases d <;> fin_cases e <;>
+      simp [cylinderProjection, Fin.sum_univ_three]
+  have hPPsum :
+      (∑ c : Fin 3, ∑ d : Fin 3,
+        cylinderProjection c d * cylinderProjection c d) = 2 := by
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3,
+          cylinderProjection c d * cylinderProjection c d) =
+          ∑ d : Fin 3, ∑ c : Fin 3,
+            cylinderProjection c d * cylinderProjection c d :=
+        Finset.sum_comm
+      _ = ∑ d : Fin 3, cylinderProjection d d := by
+        apply Finset.sum_congr rfl
+        intro d _
+        exact hPP d d
+      _ = 2 := by
+        rw [Fin.sum_univ_three]
+        norm_num [cylinderProjection]
+  have hCross : ∀ a b : Fin 3,
+      (∑ c : Fin 3, ∑ d : Fin 3,
+        cylinderProjection a d * cylinderProjection c b *
+          cylinderProjection c d) = cylinderProjection a b := by
+    intro a b
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3,
+          cylinderProjection a d * cylinderProjection c b *
+            cylinderProjection c d) =
+          ∑ d : Fin 3, ∑ c : Fin 3,
+            cylinderProjection a d * cylinderProjection c b *
+              cylinderProjection c d := Finset.sum_comm
+      _ = ∑ d : Fin 3,
+            cylinderProjection a d *
+              (∑ c : Fin 3,
+                cylinderProjection c b * cylinderProjection c d) := by
+        apply Finset.sum_congr rfl
+        intro d _
+        simp only [mul_assoc]
+        rw [← Finset.mul_sum]
+      _ = ∑ d : Fin 3,
+            cylinderProjection a d * cylinderProjection b d := by
+        apply Finset.sum_congr rfl
+        intro d _
+        rw [hPP b d]
+      _ = ∑ d : Fin 3,
+            cylinderProjection d a * cylinderProjection d b := by
+        apply Finset.sum_congr rfl
+        intro d _
+        rw [hPsym a d, hPsym b d]
+      _ = cylinderProjection a b := by
+        simpa using hPP a b
+  have hdist : ∀ (C : Real) (X Y : Fin 3 -> Real),
+      (∑ i : Fin 3, C * (X i - Y i)) =
+        C * ((∑ i : Fin 3, X i) - ∑ i : Fin 3, Y i) := by
+    intro C X Y
+    simp only [mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
+  have hdist2 : ∀ (C : Real) (X Y : Fin 3 -> Fin 3 -> Real),
+      (∑ c : Fin 3, ∑ d : Fin 3, C * (X c d - Y c d)) =
+        C * ((∑ c : Fin 3, ∑ d : Fin 3, X c d) -
+          ∑ c : Fin 3, ∑ d : Fin 3, Y c d) := by
+    intro C X Y
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3, C * (X c d - Y c d)) =
+          ∑ c : Fin 3,
+            C * ((∑ d : Fin 3, X c d) - ∑ d : Fin 3, Y c d) := by
+        apply Finset.sum_congr rfl
+        intro c _
+        exact hdist C (fun d => X c d) (fun d => Y c d)
+      _ = C * ((∑ c : Fin 3, ∑ d : Fin 3, X c d) -
+            ∑ c : Fin 3, ∑ d : Fin 3, Y c d) := by
+        exact hdist C (fun c => ∑ d : Fin 3, X c d)
+          (fun c => ∑ d : Fin 3, Y c d)
+  have hmulsum : ∀ (C : Real) (X : Fin 3 -> Fin 3 -> Real),
+      (∑ c : Fin 3, ∑ d : Fin 3, C * X c d) =
+        C * ∑ c : Fin 3, ∑ d : Fin 3, X c d := by
+    intro C X
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro c _
+    rw [Finset.mul_sum]
+  have hdist3 : ∀ (C : Real)
+      (X Y : Fin 3 -> Fin 3 -> Fin 3 -> Real),
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+        C * (X c d e - Y c d e)) =
+        C * ((∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, X c d e) -
+          ∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, Y c d e) := by
+    intro C X Y
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+          C * (X c d e - Y c d e)) =
+          ∑ c : Fin 3, ∑ d : Fin 3,
+            C * ((∑ e : Fin 3, X c d e) - ∑ e : Fin 3, Y c d e) := by
+        apply Finset.sum_congr rfl
+        intro c _
+        apply Finset.sum_congr rfl
+        intro d _
+        exact hdist C (fun e => X c d e) (fun e => Y c d e)
+      _ = ∑ c : Fin 3,
+            C * ((∑ d : Fin 3, ∑ e : Fin 3, X c d e) -
+              ∑ d : Fin 3, ∑ e : Fin 3, Y c d e) := by
+        apply Finset.sum_congr rfl
+        intro c _
+        exact hdist C (fun d => ∑ e : Fin 3, X c d e)
+          (fun d => ∑ e : Fin 3, Y c d e)
+      _ = C * ((∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, X c d e) -
+            ∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, Y c d e) := by
+        exact hdist C (fun c => ∑ d : Fin 3, ∑ e : Fin 3, X c d e)
+          (fun c => ∑ d : Fin 3, ∑ e : Fin 3, Y c d e)
+  have hmulsum3 : ∀ (C : Real) (X : Fin 3 -> Fin 3 -> Fin 3 -> Real),
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, C * X c d e) =
+        C * ∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, X c d e := by
+    intro C X
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro c _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro d _
+    rw [Finset.mul_sum]
+  have hT1 :
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+        cylinderProjection c d * cylinderProjection c e *
+          cylinderProjection d e) = 2 := by
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+          cylinderProjection c d * cylinderProjection c e *
+            cylinderProjection d e) =
+          ∑ d : Fin 3, ∑ e : Fin 3, ∑ c : Fin 3,
+            cylinderProjection c d * cylinderProjection c e *
+              cylinderProjection d e := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro d _
+        rw [Finset.sum_comm]
+      _ = ∑ d : Fin 3, ∑ e : Fin 3,
+            (∑ c : Fin 3,
+              cylinderProjection c d * cylinderProjection c e) *
+              cylinderProjection d e := by
+        apply Finset.sum_congr rfl
+        intro d _
+        apply Finset.sum_congr rfl
+        intro e _
+        rw [← Finset.sum_mul]
+      _ = ∑ d : Fin 3, ∑ e : Fin 3,
+            cylinderProjection d e * cylinderProjection d e := by
+        simp only [hPP]
+      _ = 2 := hPPsum
+  have hT2 : ∀ a b : Fin 3,
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+        cylinderProjection c d * cylinderProjection c e *
+          cylinderProjection a e * cylinderProjection d b) =
+        cylinderProjection a b := by
+    intro a b
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+          cylinderProjection c d * cylinderProjection c e *
+            cylinderProjection a e * cylinderProjection d b) =
+          ∑ d : Fin 3, ∑ e : Fin 3, ∑ c : Fin 3,
+            cylinderProjection c d * cylinderProjection c e *
+              cylinderProjection a e * cylinderProjection d b := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro d _
+        rw [Finset.sum_comm]
+      _ = ∑ d : Fin 3, ∑ e : Fin 3,
+            (∑ c : Fin 3,
+              cylinderProjection c d * cylinderProjection c e) *
+              cylinderProjection a e * cylinderProjection d b := by
+        apply Finset.sum_congr rfl
+        intro d _
+        apply Finset.sum_congr rfl
+        intro e _
+        rw [← Finset.sum_mul]
+        rw [← Finset.sum_mul]
+      _ = ∑ d : Fin 3, ∑ e : Fin 3,
+            cylinderProjection d e * cylinderProjection a e *
+              cylinderProjection d b := by
+        simp only [hPP]
+      _ = ∑ d : Fin 3,
+            (∑ e : Fin 3,
+              cylinderProjection d e * cylinderProjection a e) *
+              cylinderProjection d b := by
+        apply Finset.sum_congr rfl
+        intro d _
+        rw [← Finset.sum_mul]
+      _ = ∑ d : Fin 3,
+            cylinderProjection d a * cylinderProjection d b := by
+        apply Finset.sum_congr rfl
+        intro d _
+        have hs : (∑ e : Fin 3,
+            cylinderProjection d e * cylinderProjection a e) =
+            cylinderProjection d a := by
+          calc
+            (∑ e : Fin 3,
+                cylinderProjection d e * cylinderProjection a e) =
+                ∑ e : Fin 3,
+                  cylinderProjection e d * cylinderProjection e a := by
+              apply Finset.sum_congr rfl
+              intro e _
+              rw [hPsym d e, hPsym a e]
+            _ = cylinderProjection d a := hPP d a
+        rw [hs]
+      _ = cylinderProjection a b := by
+        simpa using hPP a b
+  have hCurv :
+      (∑ c : Fin 3, ∑ d : Fin 3,
+        cylinderCurvature k a c d b *
+          hamiltonMComponent clock (cylinderCurvature k) (cylinderRicci k)
+            (fun _ _ => 0) c d) =
+      (k ^ 2 + k / (2 * clock.elapsed)) *
+        (k * cylinderProjection a b) := by
+    simp only [cylinder_hamiltonM_component_regression]
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3,
+          cylinderCurvature k a c d b *
+            ((k ^ 2 + k / (2 * clock.elapsed)) *
+              cylinderProjection c d)) =
+          ∑ c : Fin 3, ∑ d : Fin 3,
+            ((k ^ 2 + k / (2 * clock.elapsed)) * k) *
+              (cylinderProjection a b *
+                (cylinderProjection c d * cylinderProjection c d) -
+                cylinderProjection a d * cylinderProjection c b *
+                  cylinderProjection c d) := by
+        apply Finset.sum_congr rfl
+        intro c _
+        apply Finset.sum_congr rfl
+        intro d _
+        simp only [cylinderCurvature]
+        ring
+      _ = ((k ^ 2 + k / (2 * clock.elapsed)) * k) *
+            (cylinderProjection a b *
+              (∑ c : Fin 3, ∑ d : Fin 3,
+                cylinderProjection c d * cylinderProjection c d) -
+              ∑ c : Fin 3, ∑ d : Fin 3,
+                cylinderProjection a d * cylinderProjection c b *
+                  cylinderProjection c d) := by
+        rw [hdist2, hmulsum]
+      _ = ((k ^ 2 + k / (2 * clock.elapsed)) * k) *
+            (cylinderProjection a b * 2 - cylinderProjection a b) := by
+        rw [hPPsum, hCross a b]
+      _ = (k ^ 2 + k / (2 * clock.elapsed)) *
+            (k * cylinderProjection a b) := by
+        ring
+  have hCubic :
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+        cylinderRicci k c d * cylinderRicci k c e *
+          cylinderCurvature k a d e b) =
+      k ^ 3 * cylinderProjection a b := by
+    simp only [cylinderRicci, cylinderCurvature]
+    have hterm : ∀ c d e : Fin 3,
+        (k * cylinderProjection c d) *
+            (k * cylinderProjection c e) *
+            (k * (cylinderProjection a b * cylinderProjection d e -
+              cylinderProjection a e * cylinderProjection d b)) =
+          k ^ 3 *
+            (cylinderProjection a b *
+                (cylinderProjection c d * cylinderProjection c e *
+                  cylinderProjection d e) -
+              cylinderProjection c d * cylinderProjection c e *
+                cylinderProjection a e * cylinderProjection d b) := by
+      intro c d e
+      ring
+    simp only [hterm]
+    calc
+      (∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+          k ^ 3 *
+            (cylinderProjection a b *
+                (cylinderProjection c d * cylinderProjection c e *
+                  cylinderProjection d e) -
+              cylinderProjection c d * cylinderProjection c e *
+                cylinderProjection a e * cylinderProjection d b)) =
+          k ^ 3 *
+            ((∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+                cylinderProjection a b *
+                  (cylinderProjection c d * cylinderProjection c e *
+                    cylinderProjection d e)) -
+              ∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3,
+                cylinderProjection c d * cylinderProjection c e *
+                  cylinderProjection a e * cylinderProjection d b) := by
+        rw [hdist3, hmulsum3]
+      _ = k ^ 3 *
+            (cylinderProjection a b * 2 - cylinderProjection a b) := by
+        rw [hmulsum3, hT1, hT2 a b]
+      _ = k ^ 3 * cylinderProjection a b := by
+        ring
+  rw [hCurv, hCubic]
+  simp only [cylinderRicci]
+  ring
+
 
 private def formalExpanderP
     (R : Fin 2 -> Fin 2 -> Fin 2 -> Fin 2 -> Real)

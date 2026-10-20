@@ -286,11 +286,12 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
         g hs hU hconformal htension hchart N hunit hprojN hsplit L hL hm
         eRoot e₁ e₂ hs₁ hs₂ he₁ he₂ hei₁ hei₂ hpower
         ζ w hζ hw0 hwtarget hζwtarget hw₁ hw₂ ((hnear' w hw).2.2.2 ζ hζ)
-      exact hpair
+      simpa only [K, bTilde, cTilde, W] using hpair
     have hlowerBall (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) :
-        ‖bTilde ζ w‖ ≤ C * ‖w‖ ∧ ‖cTilde ζ w‖ ≤ C * ‖w‖ ^ m :=
-      ⟨((hlower ζ hζ).2.2 w (hεL hw)).2.1,
-        ((hlower ζ hζ).2.2 w (hεL hw)).2.2⟩
+        ‖bTilde ζ w‖ ≤ C * ‖w‖ ∧ ‖cTilde ζ w‖ ≤ C * ‖w‖ ^ m := by
+      have hb := ((hlower ζ hζ).2.2 w (hεL hw)).2.1
+      have hc := ((hlower ζ hζ).2.2 w (hεL hw)).2.2
+      simpa only [bTilde, cTilde] using And.intro hb hc
     clear_value K bTilde cTilde W H
     have hKentry (i j : Fin 2) : ContDiffOn ℝ 1 (fun w => K w i j) (ball (0 : ℂ) ε) :=
       (contDiffOn_pi.mp ((contDiffOn_pi.mp hKball) i)) j

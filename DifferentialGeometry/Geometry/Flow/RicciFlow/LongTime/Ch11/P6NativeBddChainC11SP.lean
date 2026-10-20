@@ -178,7 +178,8 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
         AA.pairEDist_CXSP (hat := hat) B t hat le_rfl +
           ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) :=
     hBold v (haxa.trans hav) hvt
-  have hcontrol := B.scalar_le_two_mul_of_time_local_derivative_control hat hM
+  have hcontrol := B.scalar_le_two_mul_of_time_local_derivative_control
+    (Ctime := Ctime) (M := m * Q) hat hM
     (fun v hav hvt hage htop hRv => by
       have hfoot : B.point (H.activeStage v) (H.activeStage_mono hav)
           (H.activeStage_mono hvt) ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -192,9 +193,13 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
         (hGoodThreshold.trans_lt hRv).le
       exact hGoodV.2 hage htop) (hscalar x hx) hbudget
   refine ⟨B, ?_⟩
-  exact B.isRmBoundedBy_of_scalar_and_HI_CXSP ha₀.le hQ (by positivity) hQa
-    (fun v z => hHI F n (records n) v z)
-    (fun v hav hvt => by simpa only [mul_assoc] using hcontrol v hav hvt)
+  exact show B.isRmBoundedBy (hat := hat)
+      (2 * Real.sqrt 3 * ((2 * m) / 2 + max (2 * m) (2 * Real.exp 4)) * Q) from
+    B.isRmBoundedBy_of_scalar_and_HI_CXSP (hat := hat) (a₀ := a₀) (Q := Q) (c := 2 * m)
+      ha₀.le hQ (by positivity) hQa
+      (hHI F n (records n))
+      (fun v hav hvt =>
+        (hcontrol v hav hvt).trans (le_of_eq (mul_assoc 2 m Q).symm))
 
 end GC.LongTime.Ch11
 

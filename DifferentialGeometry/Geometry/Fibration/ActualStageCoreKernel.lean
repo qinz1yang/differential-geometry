@@ -317,8 +317,9 @@ theorem gaf02_core_stageTwo_GAF8
           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) p),
       |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) z| ≤
         ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 := by
-  have h1 := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
-    sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀
+  rcases gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+    sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀ with
+    ⟨h1sm, h1val, h1der, h1zm, h1am⟩
   have hpk₀ := gafStage_package_GAF6 P hΔ hΛ hLΛ 0 sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ plane₀
     hplaneQ₀ hpp₀ a₀ hsm₀ hab₀
   have hpk₁ := gafStage_package_GAF6 P hΔ hΛ hLΛ 1 sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ plane₁
@@ -326,53 +327,32 @@ theorem gaf02_core_stageTwo_GAF8
   have hpos : 0 < 5 / 3 * Ξ₀ * sg₀ := by positivity
   have hc₀0 : 0 ≤ c₀ := (hpos.trans hv₁).le
   have hc₁0 : 0 ≤ c₁ := le_of_lt (lt_of_le_of_lt (by positivity) hv₂)
-  have hprior : ∀ p, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
-      (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
-        (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p -
-      cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ c₀ * ρ p := fun p => (h1.2.1 p).le
-  have hpriorD : ∀ p w, ‖mvfderiv 𝓘(ℝ, E3)
-      (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
-      (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
-        (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p w -
-      mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p w‖ ≤
-        c₀ * Real.sqrt (g.inner p w w) := fun p w =>
-    (h1.2.2.1 p w).trans (mul_le_mul_of_nonneg_right hd₁.le (Real.sqrt_nonneg _))
-  have hZM : ∀ (a : CGPMarkerIndex P.toLocalChartFamily) p,
-      cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
-      |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
-        ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
-      (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-      (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
-        (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero) p)| ≤
-        ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
-    fun a p hp => h1.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _)
+  have hprior := fun p => (h1val p).le
+  have hpriorD := fun p w =>
+    (h1der p w).trans (mul_le_mul_of_nonneg_right hd₁.le (Real.sqrt_nonneg _))
+  have hZM := fun a p hp => h1am a p hp _ (right_mem_segment ℝ _ _)
   have hfam := gaf02_familyZM_GAF7 P _ hZM
-  have hout := gaf02_stageTwo_output_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+  rcases gaf02_stageTwo_output_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
     sel₁ hsel₁ plane₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
     hΞ₁.le hsg₁ heg₁ hc₀0 hc₀s hc₀κ hc₀0 hpk₁.2.2.1 hpk₁.2.2.2.1 hrank₁ _
-    (fun p => (h1.1 p).mdifferentiableAt (by simp)) hprior hpriorD hfam.1
+    (fun p => (h1sm p).mdifferentiableAt (by simp)) hprior hpriorD hfam.1 with
+    ⟨houtmd, houtval, houtder⟩
   have hsm := gaf02_stageTwo_smooth_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
-    hsg₁ hc₀s hc₀κ hpk₁.2.1 _ h1.1 hprior hfam.1
-  have hcum₂ : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
-        (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
-        (gafStageTwoCutoff P.toLocalChartFamily P.zero)
-        (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
-         (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
-         (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
-           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q)) -
-      cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₁ * ρ q := fun q =>
-    (hout.2.1 q).trans (mul_le_mul_of_nonneg_right hv₂.le (hρ q).le)
-  have hz := gaf02_stageTwo_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
+    hsg₁ hc₀s hc₀κ hpk₁.2.1 _ h1sm hprior hfam.1
+  have hcum₂ := fun q =>
+    (houtval q).trans (mul_le_mul_of_nonneg_right hv₂.le (hρ q).le)
+  rcases gaf02_stageTwo_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
     hpk₀.1 hsg₀ hpk₀.2.2.2.2 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
-    hpk₁.1 hsg₁ hpk₁.2.2.2.2 hc₀0 hc₀ hc₀κ hc₀s hc₁0 hc₁ (fun q => hprior q) hcum₂
-  exact ⟨hsm, fun p => (hout.2.1 p).trans_lt (mul_lt_mul_of_pos_right hv₂ (hρ p)), hout.2.2,
-    hz.2.1, hz.2.2⟩
+    hpk₁.1 hsg₁ hpk₁.2.2.2.2 hc₀0 hc₀ hc₀κ hc₀s hc₁0 hc₁
+    (fun q => by simpa only [Function.comp_apply] using hprior q)
+    (fun q => by simpa only [Function.comp_apply] using hcum₂ q) with
+    ⟨hz0, hz1, hz2⟩
+  exact ⟨hsm, fun p => (houtval p).trans_lt (mul_lt_mul_of_pos_right hv₂ (hρ p)), houtder,
+    hz1, hz2⟩
 
 /-- **GAF02 CORE, stage three** on abstract stage data: `E = Ψ₃ ∘ g₂` is smooth,
 `‖E − 𝓔⁰‖ < c₂ρ`, `‖dE − d𝓔⁰‖ ≤ (a·b·(L + c₁) + Ξ₂(L + c₁) + e₂ + 2c₁)√g` with

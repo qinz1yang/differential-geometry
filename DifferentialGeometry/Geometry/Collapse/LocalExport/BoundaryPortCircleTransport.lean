@@ -131,9 +131,7 @@ theorem circleValue_of_cgp_BPC {x : W.pieceInterior ⊤} {eg : ℝ}
             x)‖ < eg) :
     ‖(S.rho a.1)⁻¹ • S.interiorMapOn_BAUGA x -
       S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ (S.circleEta_BIF a.1 x)‖ < eg := by
-  rw [S.circleEta_eq_cgpCircleCoord_BBP a, S.interiorMapOn_eq_cgpGlobalMap_BAUGP,
-    S.circleModelOf_eq_BPC]
-  exact h
+  simpa only [S.circleModelOf_eq_BPC, S.circleEta_eq_cgpCircleCoord_BBP a, S.interiorMapOn_eq_cgpGlobalMap_BAUGP] using h
 
 
 /-- **The derivative comparison, transported** (homogeneous form). -/

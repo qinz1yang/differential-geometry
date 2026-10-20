@@ -59,11 +59,9 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metric_pullback
   have htrace := trace_traceNormalizedCurvatureEndomorphism_metricRm04At g x hdimT
   let F₂ := exteriorPower.mapLinearIsometryEquiv 2 e
   let Rg := exteriorPower.traceNormalizedCurvatureEndomorphism T hT
-  have heq : Rbar = F₂.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
-      (Rg.comp F₂.toContinuousLinearEquiv.toContinuousLinearMap) := hconj.2.1
-  rw [heq]
-  change LinearMap.trace ℝ _ (F₂.symm.toLinearEquiv.conj Rg.toLinearMap) = _
-  rw [LinearMap.trace_conj']
+  have hlin : Rbar.toLinearMap = F₂.symm.toLinearEquiv.conj Rg.toLinearMap :=
+    congrArg (fun A => A.toLinearMap) hconj.2.1
+  rw [hlin, LinearMap.trace_conj']
   exact htrace
 
 private theorem trace_reaction_conj

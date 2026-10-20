@@ -227,19 +227,53 @@ theorem exists_finite_limit_chart_data_oriented
               (by simp)).toLinearEquiv oE =
             (o (φ i)).orientation (d a i u)) := by
   classical
-  obtain ⟨rad, C, hrad, hC, hmain⟩ :=
-    exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u} n K hn hK hr hv A hA
+  refine Exists.elim
+    (exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u} n K hn hK hr hv A hA)
+    (fun rad hradData => ?_)
+  refine Exists.elim hradData (fun C hCData => ?_)
+  refine Exists.elim hCData (fun hrad hmainData => ?_)
+  have hC := hmainData.1
+  have hmain := hmainData.2
   let P : ℕ → PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) := fun i =>
     { M := X i, basepoint := p i, metric := g i }
   have hcomplete : ∀ i, MetricComplete (P i) := fun i =>
     metricComplete_aligned (g i) (hmetric i) (p i)
   have hconn : ∀ i, letI : TopologicalSpace (P i).M := (P i).topology; ConnectedSpace (P i).M :=
     fun i => inferInstanceAs (ConnectedSpace (X i))
-  obtain ⟨φ, Y, m, hφ, hYp, hYc, hYpc, hYconn, q, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, qq, z,
-    Φ, τ, gg, ψ, hcover, b, hq, hΦ0, hτ, hU, h5, h6, h7, h8, h9, hM, G, ⟨hGb, hRiem⟩, -⟩ :=
-    hmain P hcomplete hconn
+  refine Exists.elim
+    (hmain P hcomplete hconn
       (fun i => Riemannian.NormalCoordinates.orientedEuclideanNormalRotation (M := X i)
-        (show 0 < n by omega) (g i) (o i)) hvol hcurv
+        (show 0 < n by omega) (g i) (o i)) hvol hcurv)
+    (fun φ hstep₁ => ?_)
+  refine Exists.elim hstep₁ (fun Y hstep₂ => ?_)
+  refine Exists.elim hstep₂ (fun m hstep₃ => ?_)
+  have hφ := hstep₃.1
+  have hYp := hstep₃.2.1
+  have hYconn := hstep₃.2.2.2.2.1
+  refine Exists.elim hstep₃.2.2.2.2.2 (fun q hpoint => ?_)
+  have hGH := hpoint.1
+  refine Exists.elim hpoint.2.2.2 (fun ν hseq₁ => ?_)
+  refine Exists.elim hseq₁ (fun R hseq₂ => ?_)
+  refine Exists.elim hseq₂ (fun ε hseq₃ => ?_)
+  refine Exists.elim hseq₃ (fun F hseq₄ => ?_)
+  have hν := hseq₄.1
+  have hR := hseq₄.2.1
+  have hε := hseq₄.2.2.1
+  refine Exists.elim hseq₄.2.2.2 (fun qq hdata₁ => ?_)
+  refine Exists.elim hdata₁ (fun z hdata₂ => ?_)
+  refine Exists.elim hdata₂ (fun Φ hdata₃ => ?_)
+  refine Exists.elim hdata₃ (fun τ hdata₄ => ?_)
+  refine Exists.elim hdata₄ (fun gg hdata₅ => ?_)
+  refine Exists.elim hdata₅ (fun ψ hdata₆ => ?_)
+  refine Exists.elim hdata₆ (fun hcover hdata₇ => ?_)
+  refine Exists.elim hdata₇ (fun b hdata => ?_)
+  have hq := hdata.1
+  have hΦ0 := hdata.2.1
+  have hτ := hdata.2.2.1
+  have h5 := hdata.2.2.2.2.1
+  have h6 := hdata.2.2.2.2.2.1
+  have h7 := hdata.2.2.2.2.2.2.1
+  obtain ⟨hM, G, ⟨hGb, hRiem⟩, -⟩ := hdata.2.2.2.2.2.2.2.2.2
   -- every source chart is oriented against the standard orientation
   have horient : ∀ (j : Option (ℕ × ℕ)) (i : ℕ),
       Riemannian.NormalCoordinates.IsOrientedChart (o (φ (ν i)))
@@ -262,10 +296,18 @@ theorem exists_finite_limit_chart_data_oriented
       ((h7 d j).1.of_le (by exact_mod_cast hK)) hu (hconvK.mono_order hK)
       (hev.mono fun i hi => hi.1 (mem_singleton u))
   -- the oriented smooth carrier
-  obtain ⟨𝒜, κ, hchart, -, hreg, -, hdet, -, hpos, ⟨O, hO⟩, ⟨f, hf, -⟩, -, -, G', hG', hblock⟩ :=
-    SmoothCarrier.exists_of_contDiff_atlas_oriented hK ψ hcover (fun j d => (h7 j d).1) hM
+  refine Exists.elim
+    (SmoothCarrier.exists_of_contDiff_atlas_oriented hK ψ hcover (fun j d => (h7 j d).1) hM
       finrank_euclideanSpace_fin hposψ (Riemannian.NormalCoordinates.stdEuclideanOrientation n)
-      G hRiem
+      G hRiem) (fun 𝒜 hatlas₁ => ?_)
+  refine Exists.elim hatlas₁ (fun κ hatlas => ?_)
+  have hchart := hatlas.1
+  have hreg := hatlas.2.2.1
+  have hdet := hatlas.2.2.2.2.1
+  have hpos := hatlas.2.2.2.2.2.2.1
+  obtain ⟨O, hO⟩ := hatlas.2.2.2.2.2.2.2.1
+  obtain ⟨f, hf, -⟩ := hatlas.2.2.2.2.2.2.2.2.1
+  obtain ⟨G', hG', hblock⟩ := hatlas.2.2.2.2.2.2.2.2.2.2.2
   have hRiemN := hblock.2.2.2.2.2.2
   have : ProperSpace Y := hYp
   have : ConnectedSpace Y := hYconn

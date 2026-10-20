@@ -576,7 +576,9 @@ theorem contMDiffOn_levelDeformation : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
     contMDiffOn_fst.prodMk_space (c.contMDiffOn_w.comp contMDiffOn_snd fun z hz => hz.1)
   have hlev : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, Fin n → ℝ) ∞
       (fun z : ℝ × M => c.lev z.1 (c.w z.2)) c.levelDeformationDomain :=
-    c.contDiff_lev.contMDiff.comp_contMDiffOn hw
+    c.contDiff_lev.contMDiff.comp_contMDiffOn
+      (f := fun z : ℝ × M => (z.1, c.w z.2))
+      (s := c.levelDeformationDomain) hw
   have hχ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun z : ℝ × M => c.d.χ (c.lev z.1 (c.w z.2))) c.levelDeformationDomain :=
     c.d.hχ.comp hlev fun z hz => mem_ball_of_morseNorm_lt (hz.2.trans (c.D.rm_lt_R' q c.hq))
   have hpair : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞

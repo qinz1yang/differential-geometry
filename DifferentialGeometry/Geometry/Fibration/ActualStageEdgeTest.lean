@@ -147,85 +147,89 @@ theorem fc27_edge_test_GAF3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
                   (plane x).starProjection
                     ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := egp07_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+  obtain ⟨Lc, η₀, hLc, hη₀, hcov⟩ := egp07_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  have hrowP := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
-    hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  have hΔ0 : 0 ≤ Δ := (zero_le_one : (0 : ℝ) ≤ 1).trans hΔ
-  have hpt : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
-      ∃ W : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        (Module.finrank ℝ W = gafStageDim 1 ∧ W ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
-        (∀ sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
-          (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
-            cgpProjMap P.toLocalChartFamily P.zero
-              (gafStageTags P.toLocalChartFamily P.zero 1) (sel x) = x) →
-          hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 1 ∩
-              ball x (Sg * ρ (sel x) / Γ))
-            ((AffineSubspace.mk' x W :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
-              ball x (Sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (Sg * ρ (sel x)))) ∧
-        ∃ i ∈ P.edge.centres, ∀ q : X,
-          cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
-            (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
-              ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                  (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
-                W.starProjection
-                  ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                    (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg) ∧
-            (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
-              ‖W.starProjection
-                  ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                    (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
-            (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
-              1 / 2 ≤ ‖W.starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-                    (cgpProjMap P.toLocalChartFamily P.zero
-                      (cgpQ2Tags P.toLocalChartFamily P.zero)) q w₀)‖) ∧
-            (∀ k ∈ W, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
-                W.starProjection
-                  ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-                    (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k) := by
-    intro x hx
-    have hx' : x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
-        fc27EdgeSet P.toLocalChartFamily 7 := hx
-    obtain ⟨p, hp7, rfl⟩ := hx'
-    obtain ⟨j, hp, hηp, htp⟩ := hp7
-    have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
-    have hrowj := hrowP j.1 hj
-    obtain ⟨sgn, c, -, -, -, hlow, hQ2, -, hrk, hcov⟩ := hrowj
-    have hη8 : |P.edge.coord j.1 p| ≤ 8 * Δ := by
-      linarith only [hηp, hΔ0]
-    have ht8 : cgpHeight P.toLocalChartFamily p ≤ 8 * Δ := by
-      linarith only [htp, hΔ0]
-    refine ⟨LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn c)
-        (P.edge.coord j.1 p) : ℝ →ₗ[ℝ]
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,
-      j.1, hj, ?_⟩
-    · exact finrank_range_fderiv_eq_one_GAF3 _ _ (hlow _)
-    · classical
-      exact range_fderiv_le_range_blockRestrict_GAF3 _ _ hQ2 _
-    · intro sel hsel
-      have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p ∈
-          gafCloudEnlarged P.toLocalChartFamily P.zero 1 :=
-        gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0 1 hx
-      exact hcov p hp hηp htp _ (hsel _ hpx)
-    · intro q hq
-      have hrkq := hrk p hp hη8 ht8 q hq
-      exact ⟨hrkq.2.1, hrkq.2.2.1, hrkq.2.2.2.1, hrkq.2.2.2.2⟩
   classical
-  let plane (x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-    if hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1 then
-      Classical.choose (hpt x hx)
-    else ⊥
+  have hcovP := hcov X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+    hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
+  choose sgn c hmod using hcovP
+  have hW : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
+      ∃ (j : P.toLocalChartFamily.edge.finite_centres.toFinset) (q : X),
+        q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 q| ≤ 7 * Δ ∧
+        cgpHeight P.toLocalChartFamily q ≤ 7 * Δ ∧
+        cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x := by
+    intro x hx
+    have hx' : x ∈ cgpProjMap P.toLocalChartFamily P.zero
+        (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7 := hx
+    obtain ⟨q, ⟨j, hq, hη, ht⟩, rfl⟩ := hx'
+    exact ⟨j, q, hq, hη, ht, rfl⟩
+  choose jx qx hjq using hW
+  have hmem : ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset,
+      j.1 ∈ P.edge.centres := fun j => (Set.Finite.mem_toFinset _).mp j.2
+  obtain ⟨plane, hplane_def⟩ : ∃ plane :
+      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+      plane = fun x => if h : x ∈ gafCloud P.toLocalChartFamily P.zero 1 then
+        LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x h).1
+          (sgn (jx x h).1 (hmem (jx x h))) (c (jx x h).1 (hmem (jx x h))))
+          (P.edge.coord (jx x h).1 (qx x h)) :
+            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+        else ⊥ := ⟨_, rfl⟩
+  have hplane : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1),
+      plane x = LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
+          (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
+          (P.edge.coord (jx x hx).1 (qx x hx)) :
+            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
+    intro x hx
+    rw [hplane_def]
+    exact dite_eq_left hx
+  -- This direct construction follows EGP07's packaged row proof: choose one model per
+  -- edge centre, choose a core witness and a preimage for each cloud point, and take the
+  -- plane to be the derivative range.  The dimension and Q₂ clauses come from injectivity
+  -- and the model's block-restriction clause; the coverage clause is the row's cloud test;
+  -- the rank package is the row's all-preimage clause.  Keeping the chosen witness data
+  -- explicit avoids the large duplicated intermediate conjunction used by the previous
+  -- proof, while the produced plane and every hypothesis remain exactly the same.
   refine ⟨plane, ?_, ?_, ?_⟩
   · intro x hx
-    have hplane : plane x = Classical.choose (hpt x hx) := dif_pos hx
-    rw [hplane]
-    exact (Classical.choose_spec (hpt x hx)).1
+    rw [hplane x hx]
+    have hm := hmod (jx x hx).1 (hmem (jx x hx))
+    exact ⟨finrank_range_fderiv_eq_one_GAF3 _ _ (hm.2.2.2.1 _),
+      range_fderiv_le_range_blockRestrict_GAF3 _ _ (hm.2.2.2.2.1) _⟩
   · intro sel hsel x hx
-    simpa only [plane, dif_pos hx] using (Classical.choose_spec (hpt x hx)).2.1 sel hsel
+    have hq := hjq x hx
+    have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+        (qx x hx) = x := hq.2.2.2
+    have hxE : x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1 :=
+      gafCloud_subset_enlarged P.toLocalChartFamily P.zero
+        ((zero_le_one : (0 : ℝ) ≤ 1).trans hΔ) 1 hx
+    have hselx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+        (sel x) = cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+          (qx x hx) := by
+      calc
+        cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) (sel x) = x :=
+          hsel x hxE
+        _ = cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+            (qx x hx) := hpx.symm
+    have hm := hmod (jx x hx).1 (hmem (jx x hx))
+    have h := hm.2.2.2.2.2.2.2 (qx x hx) hq.1 hq.2.1 hq.2.2.1 (sel x) hselx
+    have hset : gafCloudEnlarged P.toLocalChartFamily P.zero 1 =
+        cgpProjMap P.toLocalChartFamily P.zero
+          (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 8 := rfl
+    rw [hplane x hx, hset]
+    simpa [hpx] using h
   · intro x hx
-    simpa only [plane, dif_pos hx] using (Classical.choose_spec (hpt x hx)).2.2
+    have hq := hjq x hx
+    have hΔ0 : 0 ≤ Δ := (zero_le_one : (0 : ℝ) ≤ 1).trans hΔ
+    have h78 : 7 * Δ ≤ 8 * Δ :=
+      mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) ≤ 8) hΔ0
+    refine ⟨(jx x hx).1, hmem (jx x hx), ?_⟩
+    intro q hqproj
+    have hm := hmod (jx x hx).1 (hmem (jx x hx))
+    have h := hm.2.2.2.2.2.2.1 (qx x hx) hq.1 (hq.2.1.trans h78)
+      (hq.2.2.1.trans h78) q (hqproj.trans hq.2.2.2.symm)
+    simpa only [hplane x hx] using h.2
 
 end DifferentialGeometry.Geometry.Collapse

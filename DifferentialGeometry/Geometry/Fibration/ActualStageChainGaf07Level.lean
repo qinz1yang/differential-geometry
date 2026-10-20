@@ -153,29 +153,31 @@ theorem gaf07_circle_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 
       IsConnected {p | p ∈ gaf07CircleY_GAFC P i ∧ C.gaf07CircleCoord_GAFC i p = a} ∧
       IsConnected {p | p ∈ gaf07CircleY_GAFC P i ∧
         cgpCoord P.toLocalChartFamily P.zero (.inl i) p = a} := by
+  let U : Set X := gaf07CircleY_GAFC P i
+  let η : X → ℝ² := cgpCoord P.toLocalChartFamily P.zero (.inl i)
+  let gη : X → ℝ² := C.gaf07CircleCoord_GAFC i
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
   obtain ⟨H, hH, hder⟩ := C.gaf07_circle_derivative_GAFC
-  have hU := isOpen_gaf07CircleY_GAFC P i
-  have hη : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCoord P.toLocalChartFamily P.zero (.inl i))
-      (gaf07CircleY_GAFC P i) :=
+  have hU : IsOpen U := isOpen_gaf07CircleY_GAFC P i
+  have hη : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ η U :=
     (cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).mono fun x hx => hx.1
-  have hg : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (C.gaf07CircleCoord_GAFC i)
-      (gaf07CircleY_GAFC P i) :=
+  have hg : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ gη U :=
     (C.gaf07_circle_smooth_GAFC i).2.contMDiffOn
-  have hgη : ∀ y ∈ gaf07CircleY_GAFC P i,
-      ‖C.gaf07CircleCoord_GAFC i y - cgpCoord P.toLocalChartFamily P.zero (.inl i) y‖ < 1 / 800 :=
-    fun y hy => (C.gaf07_circle_coordinate_G47 hc i hy.1 hy.2).1
+  have hgη : ∀ y ∈ U, ‖gη y - η y‖ < 1 / 800 := by
+    intro y hy
+    have hy' : y ∈ gaf07CircleY_GAFC P i := hy
+    exact (C.gaf07_circle_coordinate_G47 hc i hy'.1 hy'.2).1
   have hcK : max H 0 * 2 < 1 := by
     have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
     linarith
-  have hright : ∀ y ∈ gaf07CircleY_GAFC P i, ∃ R : ℝ² →L[ℝ] E3,
-      (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
-        (cgpCoord P.toLocalChartFamily P.zero (.inl i)) y).comp R =
+  have hright : ∀ y ∈ U, ∃ R : ℝ² →L[ℝ] E3,
+      (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) η y).comp R =
           ContinuousLinearMap.id ℝ ℝ² ∧
         ∀ w, Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y (R w) (R w)) ≤ 2 * ‖w‖ := by
     intro y hy
-    have key := tcp01_gram_right_inverse_FAM2 P hβ hd hj hy.1
+    have hy' : y ∈ gaf07CircleY_GAFC P i := hy
+    have key := tcp01_gram_right_inverse_FAM2 P hβ hd hj hy'.1
     let _ := radialScaledBundle g (ρ i.1)⁻¹ (inv_pos.mpr hri)
     obtain ⟨-, R, hR, -, hR2⟩ := key
     refine ⟨R, hR, fun w => ?_⟩
@@ -183,37 +185,45 @@ theorem gaf07_circle_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 
     calc Real.sqrt _ = ‖R w‖ := hn.symm
       _ ≤ ‖R‖ * ‖w‖ := R.le_opNorm w
       _ ≤ 2 * ‖w‖ := mul_le_mul_of_nonneg_right hR2.le (norm_nonneg w)
-  have hDg : ∀ y ∈ gaf07CircleY_GAFC P i, ∀ v : E3,
-      ‖(show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (C.gaf07CircleCoord_GAFC i) y) v -
-        (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
-          (cgpCoord P.toLocalChartFamily P.zero (.inl i)) y) v‖ ≤
+  have hDg : ∀ y ∈ U, ∀ v : E3,
+      ‖(show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) gη y) v -
+        (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) η y) v‖ ≤
         max H 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v) := by
     intro y hy v
-    refine (hder i y hy.1 (by linarith [hy.2]) v).trans ?_
+    have hy' : y ∈ gaf07CircleY_GAFC P i := hy
+    refine (hder i y hy'.1 (by linarith [hy'.2]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
-  have hQ : IsCompact {y | y ∈ gaf07CircleY_GAFC P i ∧
-      ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) y‖ ≤ 401 / 100 * 1} := by
-    convert isCompact_circleSlab_GAFC P i (a := 401 / 100) (by norm_num) using 1
+  have hQbase := isCompact_circleSlab_GAFC P i (a := 401 / 100) (by norm_num)
+  have hQset : {y | y ∈ U ∧ ‖η y‖ ≤ 401 / 100 * 1} =
+      {y | y ∈ ball i.1 (200 * ρ i.1) ∧
+        ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) y‖ ≤ 401 / 100} := by
     ext x
     constructor
-    · rintro ⟨⟨hx, -⟩, hxa⟩
-      exact ⟨hx, by linarith⟩
+    · rintro ⟨hxU, hxa⟩
+      have hx : x ∈ gaf07CircleY_GAFC P i := hxU
+      exact ⟨hx.1, by simpa only [mul_one] using hxa⟩
     · rintro ⟨hx, hxa⟩
-      exact ⟨⟨hx, by linarith⟩, by linarith⟩
+      exact ⟨⟨hx, by linarith⟩, by simpa only [mul_one] using hxa⟩
+  rw [← hQset] at hQbase
   obtain ⟨φ⟩ := nonempty_homeomorph_level_on_open_GAFC hU hη hg le_rfl (by linarith) hgη
-    (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQ
-  have hconn0 : IsConnected {p | p ∈ gaf07CircleY_GAFC P i ∧
-      cgpCoord P.toLocalChartFamily P.zero (.inl i) p = a} := by
-    convert isConnected_circleLevel_GAFC P i (a := a) (by linarith) using 1
+    (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQbase
+  have hconn0base := isConnected_circleLevel_GAFC P i (a := a) (by linarith)
+  have hconn0set : {p | p ∈ U ∧ η p = a} =
+      {p | p ∈ ball i.1 (200 * ρ i.1) ∧
+        cgpCoord P.toLocalChartFamily P.zero (.inl i) p = a} := by
     ext x
     constructor
-    · rintro ⟨⟨hx, -⟩, hxa⟩
-      exact ⟨hx, hxa⟩
+    · rintro ⟨hxU, hxa⟩
+      have hx : x ∈ gaf07CircleY_GAFC P i := hxU
+      exact ⟨hx.1, hxa⟩
     · rintro ⟨hx, hxa⟩
       exact ⟨⟨hx, by rw [hxa]; linarith⟩, hxa⟩
-  refine ⟨⟨φ⟩, ?_, hconn0⟩
-  rw [isConnected_iff_connectedSpace] at hconn0 ⊢
-  exact φ.connectedSpace_iff.mp hconn0
+  rw [← hconn0set] at hconn0base
+  have hconn0' : ConnectedSpace {p // p ∈ U ∧ η p = a} :=
+    isConnected_iff_connectedSpace.mp hconn0base
+  have hconn1' : ConnectedSpace {p // p ∈ U ∧ gη p = a} :=
+    φ.connectedSpace_iff.mp hconn0'
+  exact ⟨⟨φ⟩, isConnected_iff_connectedSpace.mpr hconn1', hconn0base⟩
 
 end Gaf02Chain
 

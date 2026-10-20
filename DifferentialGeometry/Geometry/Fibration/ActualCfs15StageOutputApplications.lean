@@ -112,24 +112,15 @@ theorem gafStage_package_of_output_C15
             ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (O.ambient z)) = 0) ∧
       ∀ z (hz : z ∈ cfs15Omega_C15 (gafCloud P.toLocalChartFamily P.zero st)
           (fun x => sg * ρ (sel x))),
-        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (O.ambient z) = O.p ⟨z, hz⟩ := by
-  have hab : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
-      ‖O.ambient z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * (sg * ρ (sel x)) ∧
-      DifferentiableAt ℝ O.ambient z ∧ ‖fderiv ℝ O.ambient z - (plane x).starProjection‖ ≤ Ξ ∧
-      ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
-        (c : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
-          (closedBall i (80 * Ξ⁻¹ * (sg * ρ (sel i))) ∩
-            ball x (8 * Ξ⁻¹ * (sg * ρ (sel x)))).Nonempty →
-          Kk.starProjection i = c ∧ plane i ≤ Kkᗮ) →
-        Kk.starProjection (O.ambient z) = c := by
-    intro x hx z hz
-    have hvd := O.ambient_value_deriv hx hz
-    exact ⟨hvd.1, hvd.2.1, hvd.2.2, fun Kk c hc => (O.locality_of_cloud_C15 hx Kk c hc).2.2 z hz⟩
+        (gafStageQ P.toLocalChartFamily P.zero st).starProjection (O.ambient z) = O.p ⟨z, hz⟩ :=by
   refine ⟨gafStage_package_GAF6 P hΔ hΛ hLΛ st sel hsel hsg O.eps_pos hmo plane hplaneQ hpp
-    O.ambient O.ambient_contDiffOn hab, fun z hz => ?_⟩
-  exact O.projected_nearest_eq_native _ (fun x hx => gafCloud_subset_gafStageQ _ _ st hx)
-    hplaneQ z hz
+    O.ambient O.ambient_contDiffOn ?_, fun z hz => ?_⟩
+  · intro x hx z hz
+    have hvd := O.ambient_value_deriv hx hz
+    exact ⟨hvd.1, hvd.2.1, hvd.2.2,
+      fun Kk c hc => (O.locality_of_cloud_C15 hx Kk c hc).2.2 z hz⟩
+  · exact O.projected_nearest_eq_native _ (fun x hx => gafCloud_subset_gafStageQ _ _ st hx)
+      hplaneQ z hz
 
 /-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
 local instance instMetricNC14_C15a

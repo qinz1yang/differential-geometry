@@ -122,24 +122,39 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (hrank : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega_BAS))
     (hsig : ∀ j, S j < Ξ j / 10000) (hcw : ∀ j, 0 ≤ cw j) :
     ∃ C : Gaf02ChainE P Kj Ξ Γ S eg c cw, C.x₀ = x₀ := by
+  let sel : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X :=
+    ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]
+  let plane : Fin 3 → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    ![A₀.plane, A₁.plane, A₂.plane]
   have hsel : ∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
-        ((![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀] : Fin 3 → BlockSpace (fun _ : CGPTag
-            P.toLocalChartFamily P.zero => ℝ²) → X) st x) = x := by
+        (sel st x) = x := by
     intro st
     fin_cases st
     · exact (A₀.cfs15_inputs x₀).1
     · exact (A₁.cfs15_inputs x₀).1
     · exact (A₂.cfs15_inputs x₀).1
+  let O : ∀ st, Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
+      (gafCloud P.toLocalChartFamily P.zero st)
+      (gafCloudEnlarged P.toLocalChartFamily P.zero st)
+      (fun x => S st * ρ (sel st x)) (plane st) :=
+    fun st => match st with
+      | ⟨0, _⟩ => O₀
+      | ⟨1, _⟩ => O₁
+      | ⟨2, _⟩ => O₂
+      | ⟨k + 3, hk⟩ => absurd hk (by omega)
   exact ⟨{
-    toChain := Gaf02Chain.ofOutputs hstd hnum ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀] hsel
-      ![A₀.plane, A₁.plane, A₂.plane] (gaf02_test0_of_planes_GAF8 A₀) (gaf02_test1_of_planes_GAF8
-          A₁)
-      (gaf02_test2_of_planes_GAF8 A₂) fun st => match st with
-        | ⟨0, _⟩ => O₀
-        | ⟨1, _⟩ => O₁
-        | ⟨2, _⟩ => O₂
-        | ⟨k + 3, hk⟩ => absurd hk (by omega)
+    toChain := {
+      std := hstd
+      numbers := hnum
+      sel := sel
+      hsel := hsel
+      plane := plane
+      test0 := gaf02_test0_of_planes_GAF8 A₀
+      test1 := gaf02_test1_of_planes_GAF8 A₁
+      test2 := gaf02_test2_of_planes_GAF8 A₂
+      slot := fun st => .active (O st) }
     x₀ := x₀
     planes₀ := A₀
     planes₁ := A₁

@@ -44,30 +44,15 @@ private theorem background_eq_surgery_metric (δ v : ℝ) :
     strongNeckBackgroundMetric δ v =
       (shrinkingCylinderMetric ⟨min v 0, (min_le_right v 0).trans_lt zero_lt_one⟩).restrictOpen
         (neckBuffer δ) := by
+  unfold strongNeckBackgroundMetric
+  rw [shrinkingCylinderMetric_eq_flow]
   apply SmoothRiemannianMetric.ext_inner
   intro z V W
-  have hs := scalarOneShrinkingCylinderMetric_inner (min v 0)
-    ((min_le_right v 0).trans_lt zero_lt_one) z.1.1 z.1.2 V.1 W.1 V.2 W.2
-  have hmodel := (Classical.choose_spec (exists_unique_shrinkingCylinderMetric
-    (⟨min v 0, (min_le_right v 0).trans_lt zero_lt_one⟩ : Iio (1 : ℝ)))).1 z.1 V W
-  have hround : (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner z.1.1 V.1 W.1 =
-      inner ℝ (show ThreeSpace from mfderiv (𝓡 2) ThreeModel (fun y : Sphere 2 => y.1) z.1.1 V.1)
-        (show ThreeSpace from mfderiv (𝓡 2) ThreeModel (fun y : Sphere 2 => y.1) z.1.1 W.1) := rfl
-  apply hs.trans
-  apply Eq.trans _ hmodel.symm
-  rw [hround]
-  unfold shrinkingCylinderInner
-  have hp (A : TangentSpace NeckCylinderModel z) :
-      mfderiv NeckCylinderModel ThreeModel (fun p : NeckCylinder => p.1.1) z.1 A =
-      mfderiv (𝓡 2) ThreeModel (fun y : Sphere 2 => y.1) z.1.1 A.1 := by
-    change mfderiv NeckCylinderModel ThreeModel
-      ((fun y : Sphere 2 => (y.1 : ThreeSpace)) ∘ Prod.fst) z.1 A = _
-    have hh := mfderiv_comp_apply z.1
-      ((contMDiff_coe_sphere (E := ThreeSpace) (n := 2) (m := ∞)).mdifferentiableAt (by simp))
-      mdifferentiableAt_fst (show TangentSpace NeckCylinderModel z.1 from A)
-    exact hh.trans (by rw [mfderiv_fst]; rfl)
-  rw [hp V, hp W, mfderiv_snd]
-  rfl
+  refine (scalarOneShrinkingCylinderMetric_inner (min v 0)
+    ((min_le_right v 0).trans_lt zero_lt_one) z.1.1 z.1.2 V.1 W.1 V.2 W.2).trans ?_
+  exact (PDE.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
+    ((min_le_right v 0).trans_lt zero_lt_one) z.1 V W).symm
+
 
 theorem eventually_nonempty_incomingBackwardNeck
     {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] H.time i.succ))
@@ -213,26 +198,22 @@ private theorem localPullMetric_scale_backwardSurvivorSlabMetric_inner
           j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x v)
         (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x w) := by
-  erw [localPullMetric_inner, scaleMetric_inner, hGt,
-    SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner,
-    H.backwardSurvivorSlabMetric_before first i.castSucc hle j hf hl ht,
-    localPullMetric_inner]
-  let psi : M → H.backwardSurvivorDomain first i.castSucc hle := fun y => (Phi y).val.val
-  have hpsi : MDifferentiable I ThreeModel psi :=
-    ((contMDiff_subtype_val.comp contMDiff_subtype_val).comp hPhi.contMDiff).mdifferentiable
-      (by decide)
-  have hdp : mfderiv I ThreeModel psi x = mfderiv I ThreeModel Phi x := by
-    exact (mfderiv_subtypeVal_comp (I := I) (J := ThreeModel)
-      (fun y => (Phi y).val) x).trans
-        (mfderiv_subtypeVal_comp (I := I) (J := ThreeModel) Phi x)
-  have hd := mfderiv_comp x
-    ((H.backwardSurvivorMap_isLocalDiffeomorph first i.castSucc hle j.castSucc hf
-      (j.castSucc_lt_succ.le.trans hl)).mdifferentiable (by decide) (psi x))
-    (hpsi x)
-  rw [hdp] at hd
-  change mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
-    j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x = _ at hd
-  rw [hd]
+  let hF := isLocalDiffeomorph_subtype_val (I := ThreeModel)
+    (H.backwardSurvivorTerminalFace first i hle)
+  let hP := isLocalDiffeomorph_subtype_val (I := ThreeModel)
+    (H.backwardSurvivorFootprintInterior first i hle K)
+  let hFP := isLocalDiffeomorph_comp hF hP
+  let hmapFP := isLocalDiffeomorph_comp
+    (H.backwardSurvivorMap_isLocalDiffeomorph first i.castSucc hle j.castSucc hf
+      (j.castSucc_lt_succ.le.trans hl)) hFP
+  rw [localPullMetric_scaleMetric, scaleMetric_inner, mul_right_inj' (ne_of_gt hQ)]
+  conv_lhs =>
+    rw [hGt, ← localPullMetric_subtype_val, ← localPullMetric_subtype_val,
+      localPullMetric_comp _ _ _ _ _ hFP,
+      H.backwardSurvivorSlabMetric_before first i.castSucc hle j hf hl ht,
+      localPullMetric_comp _ _ _ _ _ hmapFP,
+      localPullMetric_comp _ _ _ _ _ (isLocalDiffeomorph_comp hmapFP hPhi),
+      localPullMetric_inner]
   rfl
 
 private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
@@ -397,8 +378,14 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     have htime : H.time i.succ + r ^ 2 * v = H.time i.succ + v / N.scale := by
       rw [hrsq, div_eq_mul_inv, mul_comm]
     have hscale : (r ^ 2)⁻¹ = N.scale := by rw [hrsq, inv_inv]
-    rw [hmetric v hv, hscale, htime]
-    rw [htime] at htlo hthi
+    have hmetric' : S.base.metric v = localPullMetric
+        (scaleMetric N.scale N.scale_pos (G (H.time i.succ + r ^ 2 * v))) Φ hΦ := by
+      simpa only [← htime] using hmetric v hv
+    have hmetric'' : (S.base.metric v).inner x V W =
+        (localPullMetric (scaleMetric N.scale N.scale_pos
+          (G (H.time i.succ + r ^ 2 * v))) Φ hΦ).inner x V W :=
+      congrArg (fun g => g.inner x V W) hmetric'
+    rw [hmetric'', hscale]
     by_cases he : j = i
     · subst j
       exact H.localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner first i hle K G

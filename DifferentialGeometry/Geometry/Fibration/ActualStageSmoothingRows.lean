@@ -206,8 +206,13 @@ theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
               ∀ q, 1 ≤ q → q ≤ Kj →
                 ‖iteratedFDeriv ℝ q (fun y => O.ambient y - (x + (plane x).starProjection (y - x)))
                     z‖ ≤ εa * (sg * ρ (sel x)) * (sg * ρ (sel x))⁻¹ ^ q) := by
-  obtain ⟨cw, hcw, δ₀, hδ₀, hker⟩ :=
+  have hmain :=
     exists_cfs15StageOutput_C15.{0} (gafStageDim st) Kj (5 / 3) εa (by norm_num) hεa hεa10
+  let cw : ℝ := hmain.choose
+  have hcw : 0 ≤ cw := hmain.choose_spec.1
+  let δ₀ : ℝ := hmain.choose_spec.2.choose
+  have hδ₀ : 0 < δ₀ := hmain.choose_spec.2.choose_spec.1
+  have hker := hmain.choose_spec.2.choose_spec.2
   refine ⟨δ₀, hδ₀, cw, hcw, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hmo plane hdim δc hδc hδcd hcloud
@@ -217,14 +222,13 @@ theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
   have hO : Nonempty (Cfs15StageOutput (gafStageDim st) Kj εa cw
       (gafCloud P.toLocalChartFamily P.zero st)
       (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-      (fun x => sg * ρ (sel x)) plane) := by
-    obtain ⟨rmin, h3'⟩ := h3
-    obtain ⟨R, h3''⟩ := h3'
-    exact hker (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-      (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-      hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R δc h3''.1 h3''.2.1 h3''.2.2 hδc hδcd
-      hin.2.2.2 hcloud
-  exact hO.elim fun O => ⟨O, O.cfs14_clauses_CFSA⟩
+      (fun x => sg * ρ (sel x)) plane) :=
+    hker _ _ _ hin.1 hin.2.1 _ _ hdim
+      h3.choose h3.choose_spec.choose δc
+      h3.choose_spec.choose_spec.1 h3.choose_spec.choose_spec.2.1
+      h3.choose_spec.choose_spec.2.2 hδc hδcd hin.2.2.2 hcloud
+  let O := Classical.choice hO
+  exact ⟨O, O.cfs14_clauses_CFSA⟩
 
 /-- `(MO)`: `Σ ≤ Ξ/640` gives the buffer bound `128 Ξ⁻¹ Σ ≤ 1/5` of (MCb). -/
 theorem mo_buffer_CFSA {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
