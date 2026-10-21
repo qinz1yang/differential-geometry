@@ -309,7 +309,16 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 
 /-- `g₁ = Ψ₀ ∘ F_∂` pointwise, with `Ψ₀` the actual slot's adjustment. -/
 theorem g₁_apply_BAUGD (p : W.Carrier) :
-    C.g₁ p = (actualSlots_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) :=
+    C.g₁ p = (actualSlots_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) := by
+  have hg : ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ),
+      C'.g₁ = C'.Ψ 0 ∘ S.boundaryOriginalMap := fun _ _ _ => rfl
+  have hΨ : ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ)
+      (f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+      C'.Ψ 0 ∘ f = Φ'.adjust 0 (C'.slot 0).map ∘ f := fun _ _ _ _ => rfl
+  rw [hg (actualSlots_BAUGD S) D C,
+    hΨ (actualSlots_BAUGD S) D C (S.boundaryOriginalMap)]
   rfl
 
 /-- `g₂ = Ψ₁ ∘ g₁` pointwise. -/
