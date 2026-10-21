@@ -324,8 +324,19 @@ theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (h
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
       Tcp06OutV2 P Γ sg eg := by
-  have h := tcp06_row hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
-  exact h
+  obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, hrow⟩ :=
+    tcp06_row hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+  refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, ?_⟩
+  intro Δ hΔ
+  obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ
+  refine ⟨η₁, hη₁, ?_⟩
+  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P h1 h2 h3
+    h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29
+    h30 h31
+  with_reducible exact
+    (Tcp06OutV2.eq_def (P := P) (Γ := Γ) (sg := sg) (eg := eg)) ▸
+      (h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+        h26 h27 h28 h29 h30 h31)
 
 /-- **Verbatim check**: `egp07_row_C14` concludes the `Out` above. -/
 theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
