@@ -762,37 +762,57 @@ theorem tcp05_point_KA7_BAUGP
           Real.sqrt ((tcpModelActive_BAUGP P P.zero S Se).card : ℝ) *
             (tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) := by
   have hb := tcpTagBudget_nonneg_KA7 hθ hΔ hΛ
-  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w‖ ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
+  have hφ : ∀ t, Differentiable ℝ
+      (tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ t) := fun t =>
+    (contDiff_tcpModelComponent_BAUGP P P.zero
+      i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
+  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w‖ ≤
+      2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
     fun w => norm_mvfderiv_circleCoord_le_KA6_BAUGP P hi hxi w
   have hVs := contMDiffAt_tcpEdgeActual_KA7_BAUGP P Se τf hτ.1
     (fun k hk => (hE ⟨k, hk⟩).2.2.1)
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (tcpEdgeActual_BAUGP P Se τf) x := hVs.mdifferentiableAt (by simp)
-  obtain ⟨hcv, hcd, hcb⟩ := tcp_edgeActual_compare_KA7_BAUGP P P.zero Se τf A1 c1 Bτ
-    cτ (cgpCircleCoord_BAUGP P i hi) _ (fun w => Real.sqrt_nonneg _) hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
+  have hedge := tcp_edgeActual_compare_KA7_BAUGP P P.zero Se τf A1 c1 Bτ
+    cτ (cgpCircleCoord_BAUGP P i hi) _ (fun w => Real.sqrt_nonneg _) hθ hV
+    (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
     ⟨hτ.2.2.1, hτ.2.2.2⟩ (fun k => (hE k).2.1) hτ.2.1 hηb
+  obtain ⟨hcv, hcd, hcb⟩ := hedge
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k).1
-  dsimp only [tcpModelGraph_BAUGP]
-  refine tcp05_plane_block_assembly
-    (κ := CGPTag_BAUGP P P.zero)
-    (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (M := X) (F := cgpGlobalMap_BAUGP P P.zero) (x := x)
-    (φ := tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ)
-    (b := tcpTagBudget θ Δ Λ)
-    hF (fun t => (contDiff_tcpModelComponent_BAUGP P P.zero
-    i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)) (cgpCircleCoord_BAUGP P i hi) (ρ i)
-    (tcpModelActive_BAUGP P P.zero S Se) hb
-    (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) (fun w => Real.sqrt_nonneg _)
-    (fun t ht => ?_) (fun t ht => ?_)
-  · rcases t with j | j | j | k | q
+  have hin : ∀ t ∈ tcpModelActive_BAUGP P P.zero S Se,
+      ‖(ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero x t -
+          tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ t
+            (cgpCircleCoord_BAUGP P i hi x)‖ ≤ tcpTagBudget θ Δ Λ ∧
+        ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+          ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (fun y => cgpGlobalMap_BAUGP P P.zero y t) x w -
+            fderiv ℝ (tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ t)
+              (cgpCircleCoord_BAUGP P i hi x)
+              (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)‖ ≤
+          tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
+    intro t ht
+    rcases t with j | j | j | k | q
     · by_cases hji : j.1 = i
       · exact tcp05_own_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
       · have hjS : (.inl j : CGPTag_BAUGP P P.zero) ∈ S := by
-          simpa [tcpModelActive_BAUGP] using ht
+          have h := ht
+          simp only [tcpModelActive_BAUGP, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
+            Finset.mem_singleton] at h
+          rcases h with (h | ⟨a, ha, hae⟩) | h
+          · exact h
+          · cases hae
+          · rcases h with h | h <;> cases h
         obtain ⟨h1, h2, h3, h4, h5⟩ := hC j hji hjS
         exact tcp05_circle_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2 h3
           h4 h5
     · have hjS : (.inr (.inl j) : CGPTag_BAUGP P P.zero) ∈ S := by
-        simpa [tcpModelActive_BAUGP] using ht
+        have h := ht
+        simp only [tcpModelActive_BAUGP, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
+          Finset.mem_singleton] at h
+        rcases h with (h | ⟨a, ha, hae⟩) | h
+        · exact h
+        · cases hae
+        · rcases h with h | h <;> cases h
       obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hS j hjS
       exact tcp05_slim_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5 h6
     · have hj : j ∈ Se := by
@@ -807,42 +827,82 @@ theorem tcp05_point_KA7_BAUGP
       exact tcp05_edge_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard hV
         hcv hcd hcb
     · have hkS : (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP P P.zero) ∈ S := by
-        simpa [tcpModelActive_BAUGP] using ht
+        have h := ht
+        simp only [tcpModelActive_BAUGP, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
+          Finset.mem_singleton] at h
+        rcases h with (h | ⟨a, ha, hae⟩) | h
+        · exact h
+        · cases hae
+        · rcases h with h | h <;> cases h
       obtain ⟨h1, h2, h3, h4, h5⟩ := hZ k hkS
       exact tcp05_zero_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
     · cases q
       · exact tcp05_scale_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
       · exact tcp05_marker_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff hτm
           hs hcard hV hcv hcd hcb
-  · refine tcp05_off_case_KA7_BAUGP (x := x) P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
+  have hout : ∀ t, t ∉ tcpModelActive_BAUGP P P.zero S Se →
+      (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero x t -
+          tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ t
+            (cgpCircleCoord_BAUGP P i hi x) = 0 ∧
+        ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+          (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (fun y => cgpGlobalMap_BAUGP P P.zero y t) x w -
+            fderiv ℝ (tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ t)
+              (cgpCircleCoord_BAUGP P i hi x)
+              (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w) = 0 := by
+    intro t ht
+    have hnotS : t ∉ S := fun h =>
+      ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
+    refine tcp05_off_case_KA7_BAUGP (x := x) P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
     rcases t with j | j | j | k | q
-    · have hji : j.1 ≠ i := fun h => ht (by
-        simp only [tcpModelActive_BAUGP, Finset.mem_union]
-        exact Or.inl (Or.inl (hown j h)))
-      have hjS : (.inl j : CGPTag_BAUGP P P.zero) ∉ S := fun h => ht (by
-        simp only [tcpModelActive_BAUGP, Finset.mem_union]
-        exact Or.inl (Or.inl h))
-      exact hunlC j hji hjS
-    · have hjS : (.inr (.inl j) : CGPTag_BAUGP P P.zero) ∉ S := fun h => ht (by
-        simp only [tcpModelActive_BAUGP, Finset.mem_union]
-        exact Or.inl (Or.inl h))
-      exact hunlS j hjS
-    · have hj : j ∉ Se := fun h => ht (by
-        simp only [tcpModelActive_BAUGP, Finset.mem_union]
-        exact Or.inl (Or.inr (Finset.mem_image_of_mem _ h)))
+    · have hji : j.1 ≠ i := fun h => hnotS (hown j h)
+      exact hunlC j hji hnotS
+    · exact hunlS j hnotS
+    · have hj : j ∉ Se := fun h => ht (Finset.mem_union_left _
+        (Finset.mem_union_right _ (Finset.mem_image_of_mem _ h)))
       rw [notMem_tsupport_iff_eventuallyEq]
       filter_upwards [isOpen_ball.mem_nhds hx] with y hy
       exact hoff y hy j hj
-    · have hkS : (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP P P.zero) ∉ S :=
-        fun h => ht (by
-          simp only [tcpModelActive_BAUGP, Finset.mem_union]
-          exact Or.inl (Or.inl h))
-      exact hunlZ k hkS
+    · exact hunlZ k hnotS
     · exfalso
       apply ht
-      simp only [tcpModelActive_BAUGP, Finset.mem_union]
-      right
-      cases q <;> simp [cgpScaleTag_BAUGP, cgpEdgeTag_BAUGP]
+      cases q
+      · exact Finset.mem_union_right _ (Finset.mem_insert.mpr (Or.inl rfl))
+      · exact Finset.mem_union_right _
+          (Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr rfl)))
+  dsimp only [tcpModelGraph_BAUGP]
+  refine ⟨?_, fun w => ?_⟩
+  · have h := norm_le_of_active_blocks_KA6
+      (V := fun _ : CGPTag_BAUGP P P.zero => WithLp 2 (ℝ² × ℝ))
+      (b := tcpTagBudget θ Δ Λ)
+      ((ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero x -
+        orthogonalBlocks (tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ)
+          (cgpCircleCoord_BAUGP P i hi x))
+      (tcpModelActive_BAUGP P P.zero S Se) hb (fun t ht => ?_) (fun t ht => ?_)
+    · exact h
+    · rw [PiLp.sub_apply, PiLp.smul_apply]
+      exact (hin t ht).1
+    · rw [PiLp.sub_apply, PiLp.smul_apply]
+      exact (hout t ht).1
+  · have h := norm_le_of_active_blocks_KA6
+      (V := fun _ : CGPTag_BAUGP P P.zero => WithLp 2 (ℝ² × ℝ))
+      (b := tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
+      ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP P P.zero) x w -
+        fderiv ℝ (orthogonalBlocks
+            (tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ))
+          (cgpCircleCoord_BAUGP P i hi x)
+          (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w))
+      (tcpModelActive_BAUGP P P.zero S Se)
+      (mul_nonneg hb (Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x w w)))
+      (fun t ht => ?_) (fun t ht => ?_)
+    · exact h
+    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply_KA7 hF,
+        fderiv_orthogonalBlocks_apply_KA6 hφ]
+      exact (hin t ht).2 w
+    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply_KA7 hF,
+        fderiv_orthogonalBlocks_apply_KA6 hφ]
+      exact (hout t ht).2 w
+
 
 end Point
 
