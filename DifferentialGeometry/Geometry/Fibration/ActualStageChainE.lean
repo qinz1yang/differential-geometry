@@ -125,8 +125,20 @@ theorem gaf02_test0_of_planes_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
-  ⟨A.dimension, A.cloudy, fun x hx => ⟨A.ref ⟨x, hx⟩, fun q hq => A.normal x hx q hq⟩,
-    A.scale_zero, A.small_pp⟩
+  by
+    constructor
+    · first | (with_reducible exact A.dimension) | (exact A.dimension)
+    constructor
+    · first | (with_reducible exact A.cloudy) | (exact A.cloudy)
+    constructor
+    · intro x hx
+      refine ⟨A.ref ⟨x, hx⟩, ?_⟩
+      intro q hq
+      rw [← tcpNormalSpec_PLN]
+      first | (with_reducible exact A.normal x hx q hq) | (exact A.normal x hx q hq)
+    constructor
+    · first | (with_reducible exact A.scale_zero) | (exact A.scale_zero)
+    · first | (with_reducible exact A.small_pp) | (exact A.small_pp)
 
 /-- The edge test conclusion (FC27 with (PP)) for the PDEF plane `A.plane` of a stage-two enhanced
 plane witness. -/
