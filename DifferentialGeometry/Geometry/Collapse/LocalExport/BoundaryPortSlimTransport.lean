@@ -229,15 +229,19 @@ theorem slim_row_supply_BPS {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr i
   have hi := (Set.Finite.mem_toFinset _).mp i.2
+  letI := inducedMetricSpace S.completion.metric
+  letI := S.completion.complete
+  letI := S.family.instMetricN
+  letI := S.family.instChartedN
+  letI := S.family.instMetricC
+  let P := S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF
   have h := @hrow (W.pieceInterior ⊤) (inducedMetricSpace S.completion.metric) _ _
     S.completion.complete _ S.completion.metric (inducedMetricSpace_hmetric S.completion.metric)
       (fun x => S.rho x) (fun x => S.rho_pos x) Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-      vs ζ Λz _ _ _ _ (letI := inducedMetricSpace S.completion.metric
-        letI := S.completion.complete
-        S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF) hβ2 hβ1 hLmax hΛ hLΛ he hT
-      hΛzT hσs hσθ hvθ hζ hζθ hζL hεr i
-  refine h.elim fun sgn h1 => h1.elim fun c h2 => h2.elim fun zsgn h3 => h3.elim fun zc h4 =>
-    ⟨sgn, c, zsgn, zc, h4.1, h4.2.1, fun x hx hη => ?_⟩
+      vs ζ Λz _ _ _ _ P hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr i
+  obtain ⟨sgn, c, zsgn, zc, hsg, hzs, hrest⟩ := h
+  refine ⟨sgn, c, zsgn, zc, hsg, hzs, ?_⟩
+  intro x hx hη
   have hx' : x ∈ (letI := inducedMetricSpace S.completion.metric
       ball i.1 (10 ^ 6 * Δ * S.rho i.1)) := by
     have h10 : (10 : ℝ) ^ 6 * Δ * S.rho i.1 = 1000000 * Δ * S.rho i.1 := by norm_num
@@ -248,12 +252,52 @@ theorem slim_row_supply_BPS {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   have hη' : |(letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       (S.family.slim.centre i.1 hi).coord_BCG2 x)| ≤ 8 * 10 ^ 5 * Δ := by
-    rw [← S.slimEta_eq_coord_BAUGP2 i x]
+    rw [← congrFun (S.slimEta_BIF_of_mem_BPS hi) x]
     linarith only [hη]
-  have h5 := h4.2.2 x hx' hη'
-  have hfun := funext S.cgpProjMap_Q3_eq_BPS
-  simp only [hfun, ← S.slimEta_BIF_of_mem_BPS hi,
-    ← S.slimModelOf_eq_BPS i sgn c zsgn zc] at h5
-  exact h5
+  have h5 := hrest x hx' hη'
+  have hfun : cgpProjMap_BPS P.toLocalPacketsOnB P.zero
+      (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero) =
+      (fun y => blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA y)) := by
+    funext y
+    exact S.cgpProjMap_Q3_eq_BPS y
+  have heta : (P.slim.centre i.1 hi).coord_BCG2 = S.slimEta_BIF i.1 :=
+    (S.slimEta_BIF_of_mem_BPS hi).symm
+  have hmodel : sgpFullGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c zsgn zc =
+      S.slimModelOf_BPS i sgn c zsgn zc :=
+    (S.slimModelOf_eq_BPS i sgn c zsgn zc).symm
+  refine ⟨?_, ?_⟩
+  · have hvalA : (S.rho i.1)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
+        (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero) x =
+        (S.rho i.1)⁻¹ • blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA x) := by
+      rw [hfun]
+    have hvalB : sgpFullGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c zsgn zc
+        ((P.slim.centre i.1 hi).coord_BCG2 x) =
+        S.slimModelOf_BPS i sgn c zsgn zc (S.slimEta_BIF i.1 x) := by
+      rw [hmodel, congrFun heta x]
+    exact (congrArg (fun t : ℝ => t < eg) (by rw [hvalA, hvalB])).mp h5.1
+  · intro w
+    have hA : (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
+          (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero)) x w =
+        (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+          (fun y => blockRestrict (S.stageTagsV2_BAUGD 2) (S.interiorMapOn_BAUGA y)) x w :=
+      congrArg (fun F => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) F x w) hfun
+    have hGH : (sgpFullGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c zsgn zc,
+        (P.slim.centre i.1 hi).coord_BCG2) =
+        (S.slimModelOf_BPS i sgn c zsgn zc, S.slimEta_BIF i.1) :=
+      Prod.ext hmodel heta
+    have hB : fderiv ℝ
+        (sgpFullGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c zsgn zc)
+        ((P.slim.centre i.1 hi).coord_BCG2 x)
+        (mvfderiv 𝓘(ℝ, E3) ((P.slim.centre i.1 hi).coord_BCG2) x w) =
+        fderiv ℝ (S.slimModelOf_BPS i sgn c zsgn zc) (S.slimEta_BIF i.1 x)
+          (mvfderiv 𝓘(ℝ, E3) (S.slimEta_BIF i.1) x w) :=
+      congrArg (fun p : (ℝ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) ×
+          (W.pieceInterior ⊤ → ℝ) =>
+        fderiv ℝ p.1 (p.2 x) (mvfderiv 𝓘(ℝ, E3) p.2 x w)) hGH
+
+    exact (congrArg
+      (fun t : ℝ => t ≤ eg * Real.sqrt ((S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w))
+      (congrArg₂ (fun a b => ‖a - b‖) hA hB)).mp (h5.2 w)
 
 end DifferentialGeometry.Geometry.Collapse
