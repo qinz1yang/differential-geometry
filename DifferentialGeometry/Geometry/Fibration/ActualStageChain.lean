@@ -460,7 +460,18 @@ theorem stage_formula (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun
         (gafStageQ P.toLocalChartFamily P.zero 2).starProjection z) ∧
     C.g₁ p = C.Ψ₁ (cgpGlobalMap P.toLocalChartFamily P.zero p) ∧ C.g₂ p = C.Ψ₂ (C.g₁ p) ∧ C.E p =
         C.Ψ₃ (C.g₂ p) :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  by
+    have hΨ := Ψ_eq C
+    have hg₁ := g₁_eq C
+    have hg₂ := g₂_eq C
+    have hE := E_eq C
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · simp only [hΨ.1, adjustmentMap_apply]
+    · simp only [hΨ.2.1, adjustmentMap_apply]
+    · simp only [hΨ.2.2, adjustmentMap_apply]
+    · simp only [hg₁, hΨ.1, Function.comp_apply]
+    · simp only [hg₂, hΨ.2.1, hg₁, Function.comp_apply]
+    · simp only [hE, hΨ.2.2, hg₂, Function.comp_apply]
 
 /-- **Stage one on the object** (`gaf02_core_stageOne_GAF8` on the chain's data): `g₁` smooth,
 `‖g₁ − 𝓔⁰‖ < c₀ρ`,
