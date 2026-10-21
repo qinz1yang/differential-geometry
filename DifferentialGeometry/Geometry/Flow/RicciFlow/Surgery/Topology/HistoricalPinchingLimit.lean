@@ -141,27 +141,30 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
                 ∃ N0 : ℕ, ∀ n ≥ N0, ∀ t ∈ Icc (-(θ/4)) 0,
                   metricDerivNormSupOn B m ((L (rho n)).base.metric t) (g t)
                     (gQ.restrictOpen V) < ε := by
-  let Q0 := (exists_parabolic_historical_footprint_flow_limit.{u} hPhi).choose
-  have hQ0 := (exists_parabolic_historical_footprint_flow_limit.{u} hPhi).choose_spec.1
-  have hlimits := @(exists_parabolic_historical_footprint_flow_limit.{u} hPhi).choose_spec.2
+  have hparabolic := exists_parabolic_historical_footprint_flow_limit.{u} hPhi
+  let Q0 := hparabolic.choose
+  have hQ0 : 0 < Q0 := hparabolic.choose_spec.1
+  have hlimits := hparabolic.choose_spec.2
   refine ⟨Q0, hQ0, ?_⟩
   intro A i first hle δ₀ δ eps k N hQlarge hδ hδ1 hprecision hsmall hk a ha hpublic hfit
     q C hq hqQ hbound hpinch htrace θ hθ hc htime hescape
   have hex := hlimits A i first hle δ₀ δ eps k N hQlarge hδ hδ1
     hprecision hsmall hk a ha hpublic hfit q C hq hqQ hbound hpinch htrace θ hθ hc htime
+  let hex1 := hex.choose_spec
   let p := hex.choose
-  let G := hex.choose_spec.choose
-  let S := hex.choose_spec.choose_spec.choose
-  have hstat := hex.choose_spec.choose_spec.choose_spec.1
-  have hrest := hex.choose_spec.choose_spec.choose_spec.2
+  let G := hex1.choose
+  let hex2 := hex1.choose_spec
+  let S := hex2.choose
+  let hex3 := hex2.choose_spec
+  have hstat := hex3.1
+  have hrest := hex3.2
   have hspin (n : ℕ) : Perelman.PhiAlmostNonnegative (S n) (Icc (-θ) 0)
       (Perelman.rescalePinchingFunction (N n).scale Phi) := by
-    as_aux_lemma =>
-      let hn := hstat n
-      exact (A n).phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
-        (first n) (i n) (hle n) _ (G n) hn.2.1 hn.2.2.1 hPhi.contDiff.continuous
-        (hpinch n) (N n).scale_pos (hc n) (S n)
-        (fun s _ => hn.2.2.2.2.2.2.2.1 s)
+    let hn := hstat n
+    exact (A n).phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
+      (first n) (i n) (hle n) _ (G n) hn.2.1 hn.2.2.1 hPhi.contDiff.continuous
+      (hpinch n) (N n).scale_pos (hc n) (S n)
+      (fun s _ => hn.2.2.2.2.2.2.2.1 s)
   refine ⟨p, G, S, hstat, hspin, ?_⟩
   obtain ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
     gQ, V, q0, Φ, G0, hrest1⟩ := hrest
@@ -179,35 +182,64 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
   have hVsource (n : ℕ) : (V : Set Q) ⊆ (Φ n).source :=
     subset_closure.trans (hsource n)
-  have hLmetric' (n : ℕ) (t : ℝ) (x : V) (v w : TangentSpace ThreeModel x) :
-      ((L n).base.metric t).inner x v w =
-        ((S (phi n)).base.metric t).inner (Φ n x)
-          (mfderiv ThreeModel ThreeModel (Φ n) x v)
-          (mfderiv ThreeModel ThreeModel (Φ n) x w) :=
-    hLmetric n t x v w
   have hnonnegative : ∀ t ∈ Icc (-(θ/4)) 0, ∀ x : V,
       metricAlgebraicCurvatureTensorAt (g t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel) := by
-    as_aux_lemma =>
-      intro t ht
-      refine FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
-        (fun n => (L (rho n)).base.metric t) (g t) (gQ.restrictOpen V) ?_ hPhi
-        (fun n => (N (phi (rho n))).scale) (fun n => (N (phi (rho n))).scale_pos)
-        (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_
-      · intro K hK m ε hε
-        obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
-        exact ⟨N0, fun n hn => hN0 n hn t ht⟩
-      · exact Eventually.of_forall fun n x => by
-          have hscalar := metricScalarAt_eq_of_partialDiffeomorph_restriction
-            (Φ (rho n)) V (hVsource (rho n)) ((L (rho n)).base.metric t)
-            ((S (phi (rho n))).base.metric t) (hLmetric' (rho n) t) x
-          rw [hscalar]
-          apply curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
-            (Φ (rho n)) V (hVsource (rho n)) _ _ (hLmetric' (rho n) t)
-          exact hspin (phi (rho n)) t ⟨by linarith [ht.1], ht.2⟩ (Φ (rho n) x)
-  exact ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
-    gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
-    hmetric0, hconv0, L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow,
-    hnonnegative, hconv⟩
+    intro t ht
+    let Lm : ℕ → SmoothRiemannianMetric ThreeModel V := fun n => (L (rho n)).base.metric t
+    let sc : ℕ → ℝ := fun n => (N (phi (rho n))).scale
+    have scpos : ∀ n, 0 < sc n := fun n => (N (phi (rho n))).scale_pos
+    refine FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+      Lm (g t) (gQ.restrictOpen V) ?_ hPhi
+      sc scpos
+      (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_
+    · intro K hK m ε hε
+      obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
+      exact ⟨N0, fun n hn => hN0 n hn t ht⟩
+    · exact Eventually.of_forall fun n x => by
+        have hscalar := metricScalarAt_eq_of_partialDiffeomorph_restriction
+          (Φ (rho n)) V (hVsource (rho n)) (Lm n)
+          ((S (phi (rho n))).base.metric t) (hLmetric (rho n) t) x
+        rw [hscalar]
+        apply curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
+          (Φ (rho n)) V (hVsource (rho n))
+          (Lm n) ((S (phi (rho n))).base.metric t)
+          (hLmetric (rho n) t)
+        exact hspin (phi (rho n)) t ⟨by linarith [ht.1], ht.2⟩ (Φ (rho n) x)
+  refine ⟨B, ?_⟩
+  refine ⟨hB, ?_⟩
+  refine ⟨hjets, ?_⟩
+  refine ⟨phi, ?_⟩
+  refine ⟨hphi, ?_⟩
+  refine ⟨Q, ?_⟩
+  refine ⟨top, ?_⟩
+  refine ⟨charts, ?_⟩
+  refine ⟨hman, ?_⟩
+  refine ⟨hT2, ?_⟩
+  refine ⟨hSecond, ?_⟩
+  refine ⟨gQ, ?_⟩
+  refine ⟨V, ?_⟩
+  refine ⟨q0, ?_⟩
+  refine ⟨Φ, ?_⟩
+  refine ⟨G0, ?_⟩
+  refine ⟨hVcompact, ?_⟩
+  refine ⟨hqV, ?_⟩
+  refine ⟨hsource, ?_⟩
+  refine ⟨hbase, ?_⟩
+  refine ⟨hcapture, ?_⟩
+  refine ⟨himage, ?_⟩
+  refine ⟨hmetric0, ?_⟩
+  refine ⟨hconv0, ?_⟩
+  refine ⟨L, ?_⟩
+  refine ⟨hL, ?_⟩
+  refine ⟨hLmetric, ?_⟩
+  refine ⟨hLzero, ?_⟩
+  refine ⟨rho, ?_⟩
+  refine ⟨hrho, ?_⟩
+  refine ⟨g, ?_⟩
+  refine ⟨hg0, ?_⟩
+  refine ⟨hflow, ?_⟩
+  refine ⟨hnonnegative, ?_⟩
+  exact hconv
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
