@@ -157,38 +157,64 @@ theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) (C.g₂ p) = ρ i.1 ∧
       blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) (C.E p) = ρ i.1 := by
-  have hψ : (gafStageTwoCutoff P.toLocalChartFamily P.zero) (C.g₁ p) = 1 :=
-      (C.cutoff_bindings).2.1.2.2.1 p ⟨i, hpi, hη, ht⟩
-  have hsupp : (C.g₁ p) ∈ tsupport (gafStageTwoCutoff P.toLocalChartFamily P.zero) :=
-    subset_tsupport _ (by rw [Function.mem_support, hψ]; exact one_ne_zero)
+  let tag : CGPTag P.toLocalChartFamily P.zero :=
+    cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))
+  let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+    blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) tag
+  let proj : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+    (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
+  let psi : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ :=
+    gafStageTwoCutoff P.toLocalChartFamily P.zero
+  let g1p : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) := C.g₁ p
+  let x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+    cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p
+  let r : ℝ := S 1 * ρ (C.sel 1 x)
+  have hpsi : psi g1p = 1 := by
+    dsimp only [psi, g1p]
+    exact (C.cutoff_bindings).2.1.2.2.1 p ⟨i, hpi, hη, ht⟩
+  have hsupp : g1p ∈ tsupport psi := by
+    dsimp only [psi, g1p] at hpsi ⊢
+    exact subset_tsupport _ (by rw [Function.mem_support, hpsi]; exact one_ne_zero)
   obtain ⟨-, hxb⟩ := (C.stage_input_mem_tube p).2.1 hsupp
-  have hxb' : (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p) ∈
-      ball (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p)
-          (S 1 * ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
-              P.toLocalChartFamily P.zero 1) p))) := by
-    rw [← gafStageQ_starProjection_globalMap]
-    exact hxb
-  have hslot := (C.gaf04_edge_G47 A x₀ hsel hplane hSΞ i hpi
-      (by linarith only [hη, abs_nonneg (P.edge.coord i.1 p)])
-      (by linarith only [hη, ht, abs_nonneg (P.edge.coord i.1 p)])).2
-  have hv := hslot _ hxb'
-  have hJQ : ∀ y, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) ((gafStageQ P.toLocalChartFamily
-            P.zero 1).starProjection y) = blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily
-                P.zero => ℝ²)
-        (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) y :=
-    marker_stageQ_G47 P.toLocalChartFamily P.zero (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)
-  have h1 : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) (C.g₂ p) = ρ i.1 :=
-    adjustmentMap_apply_eq_GAF2 (gafStageQ P.toLocalChartFamily P.zero 1)
-      (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection ((C.slot 1).map y)) _ _ hJQ
-      (by rw [hJQ]; exact hv) (Or.inl hψ)
-  refine ⟨hψ, hxb', h1, ?_⟩
-  have hk : C.E p (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) =
-      C.g₂ p (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :=
-    (C.keeps_earlier_family_blocks p).2.2.2 i
-  rw [blockMarkerCLM_apply, hk, ← blockMarkerCLM_apply]
-  exact h1
+  have hxb' : proj g1p ∈ ball x r := by
+    dsimp only [proj, g1p, x, r]
+    simpa only [gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 1 p] using hxb
+  dsimp only [proj, g1p, x, r] at hxb'
+  have hv : v ((C.slot 1).map (proj g1p)) = ρ i.1 := by
+    dsimp only [v, tag, proj, g1p]
+    exact (C.gaf04_edge_G47 (P := P) (Kj := Kj) (Ξ := Ξ) (Γ := Γ) (S := S) (eg := eg)
+        (c := c) (cw := cw) A x₀ hsel hplane hSΞ i hpi
+        (by linarith only [hη, abs_nonneg (P.edge.coord i.1 p)])
+        (by linarith only [hη, ht, abs_nonneg (P.edge.coord i.1 p)])).2 _ hxb'
+  have hJQx : v (proj g1p) = v g1p := by
+    dsimp only [v, tag, proj, g1p]
+    exact marker_stageQ_G47 P.toLocalChartFamily P.zero
+      (st := 1) (t := cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i)))
+      (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i) (C.g₁ p)
+  have hJQy : v (proj ((C.slot 1).map (proj g1p))) = v ((C.slot 1).map (proj g1p)) := by
+    dsimp only [v, tag, proj, g1p]
+    exact marker_stageQ_G47 P.toLocalChartFamily P.zero
+      (st := 1) (t := cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i)))
+      (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)
+      ((C.slot 1).map ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p)))
+  have h1 : v (C.g₂ p) = ρ i.1 := by
+    change v (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
+      (fun y => proj ((C.slot 1).map y)) psi g1p) = ρ i.1
+    dsimp only [v, tag, proj, g1p, psi] at hJQx hJQy hv hpsi ⊢
+    rw [adjustmentMap_apply, map_add, map_smul, map_sub]
+    rw [hpsi, one_smul]
+    rw [hJQx, hJQy, hv]
+    abel
+  dsimp only [v, tag] at h1
+  dsimp only [psi, g1p] at hpsi
+  refine ⟨hpsi, hxb', ?_, ?_⟩
+  · exact h1
+  · have hk : C.E p (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) =
+        C.g₂ p (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :=
+      (C.keeps_earlier_family_blocks p).2.2.2 i
+    rw [blockMarkerCLM_apply, hk, ← blockMarkerCLM_apply]
+    exact h1
 
 /-- **GAF05 on the chain, slim stage, plateau `p ∈ B(c_i, 10⁶Δρ(c_i))`, `|η_i(p)| < 6·10⁵Δ`**
 (B:5998–6005), a consumer of the
