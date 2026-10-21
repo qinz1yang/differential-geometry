@@ -569,8 +569,12 @@ theorem SlimStagePlanes_PLN.to_slim_test_pp (A : SlimStagePlanes_PLN P Γ sg eg)
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
   by
-    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
-    exact fun x hx => ⟨A.ref ⟨x, hx⟩, A.normal x hx⟩
+    refine ⟨A.toStagePlaneData_PLN.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
+    intro x hx
+    refine ⟨A.ref ⟨x, hx⟩, ?_⟩
+    intro q hq
+    rw [← sgpNormalSpec_PLN]
+    exact A.normal x hx q hq
 
 end Exits
 
