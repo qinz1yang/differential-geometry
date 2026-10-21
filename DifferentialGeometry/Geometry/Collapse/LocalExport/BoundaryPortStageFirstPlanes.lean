@@ -207,6 +207,229 @@ theorem tcp05_pruned_explicit_PLN_BAUGP
       rfl
     · rfl
 
+/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (finrank): the corresponding conjunct of the
+statement, separated so the main declaration's elaboration stays small. -/
+private theorem tcp06_explicit_point_aux_finrank_BAUGP
+    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
+    (Φ : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
+    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
+    (hTG : tcpTG_PLN_BAUGP P eg Φ
+      (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
+    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
+      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hscale : ∀ u v,
+      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+    (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
+    (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
+      7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
+    Module.finrank ℝ (LinearMap.range (fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1
+        ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
+            BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))) = 2  := by
+  subst hpx
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
+  have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
+  have hpoint := tcp06_point_KA8_BAUGP P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
+    (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
+  exact hpoint.1
+
+
+/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (hausdorff): the corresponding conjunct of the
+statement, separated so the main declaration's elaboration stays small. -/
+private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
+    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
+    (Φ : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
+    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
+    (hTG : tcpTG_PLN_BAUGP P eg Φ
+      (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
+    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
+      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hscale : ∀ u v,
+      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+    (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
+    (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
+      7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
+    
+      hausdorffEDist (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero ''
+          fc04Set_BAUGP P.toLocalPacketsOnB P.zero 8 ∩
+          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ))
+        ((AffineSubspace.mk' x (LinearMap.range (fderiv ℝ Φ (cgpCircleCoord_BAUGP
+            P.toLocalPacketsOnB
+          j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
+              BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))) :
+            Set (BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))) ∩
+          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x)  := by
+  subst hpx
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
+  have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
+  have hpoint := tcp06_point_KA8_BAUGP P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
+    (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
+  exact hpoint.2
+
+
+/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (normal): the corresponding conjunct of the
+statement, derived from the block rank lemma so the main declaration's elaboration stays small. -/
+private theorem tcp06_explicit_point_aux_normal_BAUGP
+    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
+    (Φ : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
+    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
+    (hTG : tcpTG_PLN_BAUGP P eg Φ
+      (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
+    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
+      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hscale : ∀ u v,
+      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+    (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
+    (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
+      7) :
+    ∀ q, cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q =
+      cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p →
+      tcpNormalSpec_PLN_BAUGP P eg ((fderiv ℝ Φ (cgpCircleCoord_BAUGP
+          P.toLocalPacketsOnB
+        j.1 ((Set.Finite.mem_toFinset _).mp j.2) p)) : ℝ² →L[ℝ]
+            BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)).range j.1 q := by
+  intro q hq
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  have hp8 : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj p‖ ≤ 8 :=
+    le_trans hηp (by norm_num)
+  obtain ⟨hqb, hηq⟩ := tcp06_full_marker_KA8_BAUGP P.toLocalPacketsOnB hj j rfl hp hp8 hq
+  have hq8 : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj q‖ ≤ 8 := by rw [hηq]; exact hp8
+  have hTlow := tcp06_model_reference_KA8_BAUGP P.toLocalPacketsOnB hj j rfl Φ
+    (hsm.differentiable (by simp)) hown (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj p)
+  have hlow := tcp06_gram_low_KA8_BAUGP P.toLocalPacketsOnB hβ hj hqb
+  have hup := norm_mvfderiv_circleCoord_le_KA6_BAUGP P.toLocalPacketsOnB hj hqb
+  have hD : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
+      ‖(ρ j.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero) q v -
+        fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj p)
+          (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj) q v)‖ ≤
+        eg * Real.sqrt ((ρ j.1)⁻¹ ^ 2 * g.inner q v v) := by
+    intro v
+    rw [← hηq]
+    exact (hTG q hqb hq8).2 v
+  have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith only [hγβ, heg1]
+  have heC : eg ≤ tcpGraphConst := by linarith only [heg1, one_le_tcpGraphConst]
+  rw [tcpNormalSpec_PLN_BAUGP]
+  with_reducible_and_instances
+    exact tcp06_rank_block_KA8 (κ := CGPTag_BAUGP P.toLocalPacketsOnB P.zero) (C := tcpGraphConst)
+      (d := γ + β 2) (e := eg) g q (ρ j.1)⁻¹
+      (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj)
+      (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero)
+      (fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 hj p)) hTlow
+      ((fun a => (hb a).1) _) hlow hup hD hde heC
+
+
+/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (scale): the corresponding conjunct of the
+statement, separated so the main declaration's elaboration stays small. -/
+private theorem tcp06_explicit_point_aux_scale_BAUGP
+    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
+    (Φ : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
+    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
+    (hTG : tcpTG_PLN_BAUGP P eg Φ
+      (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
+    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
+      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hscale : ∀ u v,
+      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+    (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
+    (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
+      7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
+    
+      LinearMap.range (fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1
+          ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
+              BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) ≤
+        LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
+          (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) :
+              BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ)  := by
+  intro w hw
+  obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
+  rw [LinearMap.mem_ker]
+  exact hscale _ u
+
+
+/-- Helper for `tcp06_explicit_point_PLN_BAUGP` (marker): the corresponding conjunct of the
+statement, separated so the main declaration's elaboration stays small. -/
+private theorem tcp06_explicit_point_aux_marker_BAUGP
+    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        ζ Λz U₁ U₂ Ue₁ Ue₂)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
+    (Φ : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
+    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
+    (hTG : tcpTG_PLN_BAUGP P eg Φ
+      (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
+    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
+      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hscale : ∀ u v,
+      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+    (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
+    (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
+      7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
+    (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
+    
+      ∀ q, cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q = x →
+        ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
+          ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) < ρ q / 5 →
+          LinearMap.range (fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1
+              ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
+                  BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) ≤
+            LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero =>
+                ℝ²)
+              (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) :
+                  BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
+              BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
+  subst hpx
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  intro q hq a ha
+  have hfm := tcp06_full_marker_KA8_BAUGP P.toLocalPacketsOnB hj j rfl hp
+    (le_trans hηp (by norm_num)) hq
+  have hsc := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
+  have hrj := hρ j.1
+  have hsa : ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 := by
+    linarith only [ha, hsc.2, hrj]
+  intro w hw
+  obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
+  rw [LinearMap.mem_ker]
+  exact hprune a hsa _ u
+
+
 /-- **TCP06 at one circle centre, with (PP), plane named** (`tcp06_centre_pps_GAF5` with the
 witness `W = im DΦ(η_j p)` explicit and the rank in the units of `j` itself,
 `tcpNormalSpec_PLN_BAUGP`):
@@ -270,29 +493,12 @@ theorem tcp06_explicit_point_PLN_BAUGP
               (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) :
                   BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
               BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  subst hpx
-  have hj := (Set.Finite.mem_toFinset _).mp j.2
-  have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
-  have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
-  have hpoint := tcp06_point_KA8_BAUGP P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
-    (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
-  refine ⟨hpoint.1, hpoint.2, fun q hq => ?_, ?_, fun q hq a ha => ?_⟩
-  · exact tcp06_rank_point_KA8_BAUGP P.toLocalPacketsOnB hβ hγβ hj j rfl Φ hsm2 hown
-      (fun a => (hb a).1) heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
-  · intro w hw
-    obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
-    rw [LinearMap.mem_ker]
-    exact hscale _ u
-  have hfm := tcp06_full_marker_KA8_BAUGP P.toLocalPacketsOnB hj j rfl hp
-    (le_trans hηp (by norm_num)) hq
-  have hsc := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
-  have hrj := hρ j.1
-  have hsa : ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 := by
-    linarith only [ha, hsc.2, hrj]
-  intro w hw
-  obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
-  rw [LinearMap.mem_ker]
-  exact hprune a hsa _ u
+  refine ⟨tcp06_explicit_point_aux_finrank_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
+    tcp06_explicit_point_aux_hausdorff_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
+    (fun q hq => tcp06_explicit_point_aux_normal_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp q (hq.trans hpx.symm)),
+    tcp06_explicit_point_aux_scale_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
+    tcp06_explicit_point_aux_marker_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx⟩
+
 
 open Classical in
 /-- **The stage-`0` witness from TCP05's table**: with TCP06's numbers (`Λ·200 ≤ 1/4`,
