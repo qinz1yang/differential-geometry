@@ -229,41 +229,6 @@ theorem norm_stageProj_sub_le_BAUGD (st : Fin 3) (z z' : BoundaryAmbient_BIF S.I
   rw [← map_sub, ← stageQ_starProjection_BAUGD]
   exact Submodule.norm_starProjection_apply_le _ _
 
-/-- The orthogonal projection onto `Q_j^∂` is the stage projection at a point (the pointwise form
-of `stageQ_starProjection_BAUGD`; separated so the rewrite is not repeated in the main step). -/
-private theorem stageQ_starProjection_apply_BAUGD {D : BoundaryAugmentedData S Φ} {st : Fin 3}
-    {Kj : ℕ} {Ξ sg cw : ℝ} (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw) {x : BoundaryAmbient_BIF
-      S.IntTag_BAUGA (Fin S.packet.cusp.count)} {z : BoundaryAmbient_BIF S.IntTag_BAUGA
-      (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
-    (hr : D.stageRadius st sg x = r) (hz : ‖Φ.stageProj st z - x‖ < r) :
-    (Φ.stageQ st).starProjection z = Φ.stageProj st z := by
-  rw [stageQ_starProjection_BAUGD]
-
-/-- The projected image of `z` lies in the ball of the stage cloud point `x`. -/
-private theorem stageProj_mem_ball_BAUGD {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ}
-    {Ξ sg cw : ℝ} (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw) {x : BoundaryAmbient_BIF
-      S.IntTag_BAUGA (Fin S.packet.cusp.count)} {z : BoundaryAmbient_BIF S.IntTag_BAUGA
-      (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
-    (hr : D.stageRadius st sg x = r) (hz : ‖Φ.stageProj st z - x‖ < r) :
-    Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
-  rw [hr, mem_ball, dist_eq_norm]; exact hz
-
-/-- The `E + ‖w − x‖` bound of one adjustment step, before the radius `r` is substituted. -/
-private theorem adjust_sub_le_aux_BAUGD {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ}
-    {Ξ sg cw : ℝ} (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw) {x z : BoundaryAmbient_BIF
-      S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) {r : ℝ}
-    (hr : D.stageRadius st sg x = r) (hz : ‖Φ.stageProj st z - x‖ < r)
-    (hψ : Φ.cutoff st z ∈ Icc (0 : ℝ) 1) :
-    ‖Φ.adjust st σ.map z - z‖ ≤ Ξ * D.stageRadius st sg x + ‖Φ.stageProj st z - x‖ := by
-  have hw : (Φ.stageQ st).starProjection z = Φ.stageProj st z :=
-    stageQ_starProjection_apply_BAUGD σ hx hr hz
-  have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) :=
-    stageProj_mem_ball_BAUGD σ hx hr hz
-  have hval := σ.map_value_BAUGD hx hball
-  exact norm_adjustmentMap_sub_le_of_affine_BAUGD
-    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) (Φ.stageQ st)
-    (D.stagePlane st x) σ.map (Φ.cutoff st) hw hψ hval
-
 /-- **One stage step, value**: if `x ∈ S_j`, `r_x = r` and `‖π_j z − x‖ < r`, the stage moves `z` by
 at most `Ξ r + ‖π_j z − x‖`. -/
 theorem adjust_sub_le_BAUGD {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ}
@@ -272,9 +237,16 @@ theorem adjust_sub_le_BAUGD {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : 
     (hr : D.stageRadius st sg x = r) (hz : ‖Φ.stageProj st z - x‖ < r)
     (hψ : Φ.cutoff st z ∈ Icc (0 : ℝ) 1) :
     ‖Φ.adjust st σ.map z - z‖ ≤ Ξ * r + ‖Φ.stageProj st z - x‖ := by
+  have hw : (Φ.stageQ st).starProjection z = Φ.stageProj st z := by
+    rw [stageQ_starProjection_BAUGD]
+  have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
+    rw [hr, mem_ball, dist_eq_norm]; exact hz
+  have hval := σ.map_value_BAUGD hx hball
+  have hstep := norm_adjustmentMap_sub_le_of_affine_BAUGD
+    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) (Φ.stageQ st)
+    (D.stagePlane st x) σ.map (Φ.cutoff st) hw hψ hval
   calc ‖Φ.adjust st σ.map z - z‖
-      ≤ Ξ * D.stageRadius st sg x + ‖Φ.stageProj st z - x‖ :=
-        adjust_sub_le_aux_BAUGD σ hx hr hz hψ
+      ≤ Ξ * D.stageRadius st sg x + ‖Φ.stageProj st z - x‖ := hstep
     _ = Ξ * r + ‖Φ.stageProj st z - x‖ := by rw [hr]
 
 /-- **One stage step, smoothness**: under the same tube membership, with the cutoff smooth at `z`,
