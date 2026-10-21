@@ -93,7 +93,15 @@ theorem edgeHeightW_eq_R74 (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (x
       (gafHeightVector S.F.family.toLocalChartPacketsC14.toLocalChartFamily
         S.F.family.toLocalChartPacketsC14.zero (S.chain.toChain.E (M.ψ.symm x))) /
       S.chain.toChain.scale (M.ψ.symm x) :=
-  rfl
+  by
+    dsimp only [ClosedChainEZRowsSource_RGC.edgeHeightW_R74,
+      ClosedChainEZRowsSource_RGC.toE_RGC,
+      ClosedChainERowsSource_RGC.toRowsSource_RGC,
+      ClosedChainRowsSource_RGC.height,
+      Gaf02Chain.rowsHeight_RGC,
+      Gaf02Chain.rowsAxis_RGC,
+      ClosedFamilyInstanceC14ZV4.toC14D_RGC,
+      Function.comp]
 
 /-- The edge height on `W` is smooth. -/
 theorem edgeHeightW_smooth_R74 (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) :
