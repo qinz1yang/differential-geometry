@@ -203,13 +203,15 @@ private theorem principal_ae_sub_nnnorm_le :
   simpa only [NNReal.coe_mul, coe_nnnorm] using principal_ae_sub_norm_le (ι := ι) g a a0
 
 private abbrev parameterPrincipalResidualNormBound :=
-  circleResidualNormBound (ι := ι) g hT
-    (fun t => AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t))
-    (fun t => AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a0 t))
-    (principal_memLp (ι := ι) g a).aestronglyMeasurable
-    (principal_memLp (ι := ι) g a0).aestronglyMeasurable
-    C C0 (principalCoefficientConstant g * ‖a - a0‖₊) hC hC0
-    (principal_ae_sub_nnnorm_le (ι := ι) g a a0)
+  by
+    with_reducible_and_instances
+    exact circleResidualNormBound (ι := ι) (T := T) g hT
+      (fun t : ℝ => AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a t))
+      (fun t : ℝ => AddCircle.parameterPrincipalOperatorHsPi (ι := ι) g (a0 t))
+      (principal_memLp (ι := ι) (T := T) g a).aestronglyMeasurable
+      (principal_memLp (ι := ι) (T := T) g a0).aestronglyMeasurable
+      C C0 (principalCoefficientConstant g * ‖a - a0‖₊) hC hC0
+      (principal_ae_sub_nnnorm_le (ι := ι) (T := T) g a a0)
 
 private abbrev parameterResidualNormBound :
     parameterResidualDifferenceNorm g hT a a0 b b0 C C0 hC hC0 ≤
