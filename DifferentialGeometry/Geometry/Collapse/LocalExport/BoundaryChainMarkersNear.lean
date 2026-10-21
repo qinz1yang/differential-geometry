@@ -481,19 +481,29 @@ theorem markers_stage_three_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV
           ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
             ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)))),
         |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
-  have hΔ : 0 < Δ := by linarith only [hΔ1]
+  have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
-  have hadj (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (f : H → H) (y : H) :
-      Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
-        (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
-  have hadj₀ := hadj (actualSlotsV2_BAUGD S) 0 σ₀.map
-  have hadj₁ := hadj (actualSlotsV2_BAUGD S) 1 σ₁.map
-  have hadj₂ (y : H) :=
-    (hadj₁ ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map y)).trans
-      (congrArg
-        (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
-          (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
-          ((actualSlotsV2_BAUGD S).cutoff 1)) (hadj₀ y))
+  have hall : ∀ st : Fin 3, ((actualSlotsV2_BAUGD S).stageQ st).HasOrthogonalProjection :=
+    fun st => inferInstance
+  haveI hQ₀ : ((actualSlotsV2_BAUGD S).stageQ 0).HasOrthogonalProjection := hall 0
+  haveI hQ₁ : ((actualSlotsV2_BAUGD S).stageQ 1).HasOrthogonalProjection := hall 1
+  haveI hQ₂ : ((actualSlotsV2_BAUGD S).stageQ 2).HasOrthogonalProjection := hall 2
+  have hadj₀ : ∀ y : H, (actualSlotsV2_BAUGD S).adjust 0 σ₀.map y =
+      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 0)
+        (fun z => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map z))
+        ((actualSlotsV2_BAUGD S).cutoff 0) y := fun y => rfl
+  have hadj₁ : ∀ y : H, (actualSlotsV2_BAUGD S).adjust 1 σ₁.map y =
+      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
+        (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
+        ((actualSlotsV2_BAUGD S).cutoff 1) y := fun y => rfl
+  have hadj₂ : ∀ y : H, (actualSlotsV2_BAUGD S).adjust 1 σ₁.map
+        ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map y) =
+      adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 1)
+        (fun z => ((actualSlotsV2_BAUGD S).stageQ 1).starProjection (σ₁.map z))
+        ((actualSlotsV2_BAUGD S).cutoff 1)
+        (adjustmentMap ((actualSlotsV2_BAUGD S).stageQ 0)
+          (fun z => ((actualSlotsV2_BAUGD S).stageQ 0).starProjection (σ₀.map z))
+          ((actualSlotsV2_BAUGD S).cutoff 0) y) := fun y => (hadj₁ _).trans (congrArg _ (hadj₀ y))
   have hl₁ := stage_marker_loc_BAUGD 1 (fun p => (actualSlotsV2_BAUGD S).adjust 0 σ₀.map
     (S.boundaryOriginalMap p)) hloc₁
   have hl₂ := stage_marker_loc_BAUGD 2 (fun p => (actualSlotsV2_BAUGD S).adjust 1 σ₁.map
@@ -541,15 +551,10 @@ theorem markers_stage_three_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV
     (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₁ hsg₁ hsgΞ₁)
     (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₂ hsg₂ hsgΞ₂) hE hE512
     (fun q => by rw [← adjust_three_eq_BAUGD σ₀ σ₁ σ₂]; exact hcum q)
-  refine ⟨fun q a ha => ?_, fun q a ha => ?_, fun q a ha => ?_, fun a p hp z hz => ?_⟩
-  · rw [hadj₀]
-    exact key.1 q a ha
-  · rw [hadj₂]
-    exact key.2.1 q a ha
-  · rw [adjust_three_eq_BAUGD σ₀ σ₁ σ₂]
-    exact key.2.2.1 q a ha
-  · rw [adjust_three_eq_BAUGD σ₀ σ₁ σ₂] at hz
-    exact key.2.2.2 a p hp z hz
+  exact ⟨fun q a ha => by rw [hadj₀]; exact key.1 q a ha,
+    fun q a ha => by rw [hadj₂]; exact key.2.1 q a ha,
+    fun q a ha => by rw [adjust_three_eq_BAUGD σ₀ σ₁ σ₂]; exact key.2.2.1 q a ha,
+    fun a p hp z hz => by rw [adjust_three_eq_BAUGD σ₀ σ₁ σ₂] at hz; exact key.2.2.2 a p hp z hz⟩
 
 end Near
 

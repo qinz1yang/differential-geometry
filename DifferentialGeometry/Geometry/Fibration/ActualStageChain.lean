@@ -742,6 +742,7 @@ theorem keeps_orthogonal_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : 
         P.toLocalChartFamily P.zero 2)ᗮ.starProjection z ∧
     (∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 1 → C.Ψ₂ z t = z t) ∧
     ∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 2 → C.Ψ₃ z t = z t := by
+  rw [C.Ψ_eq.1, C.Ψ_eq.2.1, C.Ψ_eq.2.2]
   have h1 := adjustmentMap_sub_mem_GAF8 (gafStageQ P.toLocalChartFamily P.zero 0) (C.slot 0).map
     (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P)) z
@@ -754,12 +755,10 @@ theorem keeps_orthogonal_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : 
     exact Submodule.le_orthogonal_orthogonal _ h2
   · rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff]
     exact Submodule.le_orthogonal_orthogonal _ h3
-  · rw [C.Ψ_eq.2.1]
-    exact gafStage_adjust_kept_GAF8 P.toLocalChartFamily P.zero 1 (C.slot 1).map
-      (gafStageTwoCutoff P.toLocalChartFamily P.zero) z ht
-  · rw [C.Ψ_eq.2.2]
-    exact gafStage_adjust_kept_GAF8 P.toLocalChartFamily P.zero 2 (C.slot 2).map
-      (gafStageThreeCutoff P.toLocalChartFamily P.zero) z ht
+  · have h2t := gafStageQ_apply_eq_zero_GAF8 P.toLocalChartFamily P.zero (st := 1) h2 ht
+    rwa [PiLp.sub_apply, sub_eq_zero] at h2t
+  · have h3t := gafStageQ_apply_eq_zero_GAF8 P.toLocalChartFamily P.zero (st := 2) h3 ht
+    rwa [PiLp.sub_apply, sub_eq_zero] at h3t
 
 /-- **Later stages keep the earlier family blocks** (draft 59 §3.4): `E` keeps the scale block,
 the `E'` block and every circle block of `g₁`, and every edge block of `g₂`. -/
