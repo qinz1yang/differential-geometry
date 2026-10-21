@@ -205,7 +205,15 @@ theorem exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_deriv
     (hδ i) (hderiv i) (hfinal i) (hage i) (z i) (x i) (trace i) (hbirth i)
   classical
   choose x₀ delta order datum w hwscalar hwmetric u hu hucap Ξ hΞsmooth hΞbirth hΞpoint
-    hΞ gflow S hslabs hlast hS hzero hmetric hgram hjets hterminal using rows
+    hΞ gflow S hrow using rows
+  have hslabs (i) := (hrow i).1
+  have hlast (i) := (hrow i).2.1
+  have hS (i) := (hrow i).2.2.1
+  have hzero (i) := (hrow i).2.2.2.1
+  have hmetric (i) := (hrow i).2.2.2.2.1
+  have hgram (i) := (hrow i).2.2.2.2.2.1
+  have hjets (i) := (hrow i).2.2.2.2.2.2.1
+  have hterminal (i) := (hrow i).2.2.2.2.2.2.2
   have hmargin' (i) : D ≤ (parameters i).modelRadius :=
     (le_add_of_nonneg_right zero_le_one).trans (hmargin i)
   have hpos (i) : 0 ≤ age i := by
