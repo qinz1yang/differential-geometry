@@ -1697,10 +1697,6 @@ private theorem hamiltonK_fixedHeat_component
       vec4 (I := I) (basis a) (basis b) (basis c) (basis d) := by
     funext i
     fin_cases i <;> rfl
-  have hrmSlots : (fun i => basis (rmSlots i)) =
-      vec4 (I := I) (basis a) (basis b) (basis d) (basis c) := by
-    funext i
-    fin_cases i <;> rfl
   have hswapSlots : (fun q : Fin 4 => slots (curvatureSlotSwap q)) = rmSlots := by
     funext q
     fin_cases q <;> rfl
@@ -1724,17 +1720,63 @@ private theorem hamiltonK_fixedHeat_component
             (identityInvMetric (Idx := Fin n))
             (nablaKRm04Field (I := I) S (t : Real) 2 x))
           (fun i => basis i) rmSlots := by
+    haveI : IsManifold I 1 M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
+    haveI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
+      simpa using (inferInstance : IsManifold I ∞ M)
+    have hinv := metricInverseInBasis_of_orthonormal
+      (I := I) (S.base.metric (t : Real)) basis horth
+    have hfield := congrArg (fun T => T x (fun i => basis (slots i)))
+      (metricTraceFirstTwoField_domDomCongr_frontExtendEquiv
+        (I := I) (M := M) (s := 4) (s' := 4)
+        (S.base.metric (t : Real)) curvatureSlotSwap
+        (nablaKRm04Field (I := I) S (t : Real) 2))
+    change metricTraceFirstTwo0STensor (I := I) (S.base.metric (t : Real))
+        ((Tensor0SField.domDomCongr ∞
+          (frontExtendEquiv (frontExtendEquiv curvatureSlotSwap))
+          (nablaKRm04Field (I := I) S (t : Real) 2)) x)
+        (fun i => basis (slots i)) =
+      metricTraceFirstTwo0STensor (I := I) (S.base.metric (t : Real))
+        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        ((fun i => basis (slots i)) ∘ curvatureSlotSwap) at hfield
     rw [metricTrace0S2TensorInBasis_apply]
     rw [tensor0SComponent_apply, metricTrace0S2TensorInBasis_apply]
-    unfold metricTrace0S2InBasis
-    simp only [Tensor0SField.domDomCongr_apply,
-      Tensor0SSpace.domDomCongr_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    refine Finset.sum_congr rfl fun j _ => ?_
-    congr 1
-    apply congrArg (nablaKRm04Field (I := I) S (t : Real) 2 x)
-    funext q
-    fin_cases q <;> rfl
+    rw [← hswapSlots]
+    calc
+      metricTrace0S2InBasis (I := I) basis (identityInvMetric (Idx := Fin n))
+          ((Tensor0SField.domDomCongr ∞
+            (frontExtendEquiv (frontExtendEquiv curvatureSlotSwap))
+            (nablaKRm04Field (I := I) S (t : Real) 2)) x)
+          (fun i => basis (slots i))
+          = metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+              ((Tensor0SField.domDomCongr ∞
+                (frontExtendEquiv (frontExtendEquiv curvatureSlotSwap))
+                (nablaKRm04Field (I := I) S (t : Real) 2)) x)
+              (fun i => basis (slots i)) := by
+            exact (metricTraceFirstTwo0SAt_eq_sum_basis (I := I)
+              (S.base.metric (t : Real)) basis
+              (identityInvMetric (Idx := Fin n)) hinv
+              (T := (Tensor0SField.domDomCongr ∞
+                (frontExtendEquiv (frontExtendEquiv curvatureSlotSwap))
+                (nablaKRm04Field (I := I) S (t : Real) 2)) x)
+              (tail := fun i => basis (slots i))).symm
+      _ = metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x)
+              ((fun i => basis (slots i)) ∘ curvatureSlotSwap) := by
+            rw [← metricTraceFirstTwo0STensor_apply,
+              ← metricTraceFirstTwo0STensor_apply]
+            exact hfield
+      _ = metricTrace0S2InBasis (I := I) basis (identityInvMetric (Idx := Fin n))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x)
+              ((fun i => basis (slots i)) ∘ curvatureSlotSwap) := by
+            exact metricTraceFirstTwo0SAt_eq_sum_basis (I := I)
+              (S.base.metric (t : Real)) basis
+              (identityInvMetric (Idx := Fin n)) hinv
+              (T := nablaKRm04Field (I := I) S (t : Real) 2 x)
+              (tail := (fun i => basis (slots i)) ∘ curvatureSlotSwap)
+      _ = metricTrace0S2InBasis (I := I) basis (identityInvMetric (Idx := Fin n))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x)
+              (fun i => basis ((fun q => slots (curvatureSlotSwap q)) i)) := by
+            rfl
   have haction :
       covariantEndomorphismAction0S (I := I)
           (hamiltonKField (I := I) S (t : Real) x) RicEnd
