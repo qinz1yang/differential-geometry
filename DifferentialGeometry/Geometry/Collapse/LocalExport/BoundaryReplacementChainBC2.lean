@@ -280,6 +280,7 @@ theorem edge_full_marker_BC2
     S.edgeBlockV_BCF2K j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E x.val)) = S.rho j := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
+  let T := C.toChain
   have hj' : j ∈ S.family.edgeB.centres := hj
   have hΔ0 : 0 < Δ := C.std.2.1
   have hmst : S.markerStage_BAUGC
@@ -295,55 +296,67 @@ theorem edge_full_marker_BC2
       S.markerCLM_BAUGC m y := by
     intro y
     rw [markerCLM_stageProj_BAUGD, ite_eq_left htag]
-  have hcut := (C.toChain.cutoff_bindings).2.1.2.2.1 x ⟨j, hj, hx, hη, hh⟩
-  have hψ : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.g₁ x.val) = 1 := hcut
-  have hψ' : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.stage (Fin.castSucc 1) x.val) = 1 := hψ
-  have hsupp : C.toChain.stage (Fin.castSucc 1) x.val ∈
+  have hcut := (T.cutoff_bindings).2.1.2.2.1 x ⟨j, hj, hx, hη, hh⟩
+  have hψ : (actualSlotsV2_BAUGD S).cutoff 1 (T.g₁ x.val) = 1 := by
+    rw [T.g₁_apply_V2_BAUGD x.val]
+    exact hcut
+  have hψ' : (actualSlotsV2_BAUGD S).cutoff 1 (T.stage (Fin.castSucc 1) x.val) = 1 := by
+    change (actualSlotsV2_BAUGD S).cutoff 1 (T.g₁ x.val) = 1
+    exact hψ
+  have hsupp : T.stage (Fin.castSucc 1) x.val ∈
       tsupport ((actualSlotsV2_BAUGD S).cutoff 1) :=
     subset_tsupport _ (by rw [Function.mem_support, hψ']; exact one_ne_zero)
-  obtain ⟨-, hq⟩ := C.current_input_tests_BAUGD 1 x.val
-  obtain ⟨q, hqx, hcore, hcloud, hr1, hr2, htube, -, -⟩ := hq hsupp
-  have hqx' : q = x := Subtype.ext hqx
-  subst hqx'
-  have hp7 : q ∈ S.markerCore7_BAUGC m := by
+  have hq := (C.current_input_tests_BAUGD 1 x.val).2
+  obtain ⟨q, hqx, hcore, hcloud, hr1, -, htube, -, -⟩ := hq hsupp
+  rw [hqx] at hcloud hr1 htube
+  have hp7 : x ∈ S.markerCore7_BAUGC m := by
     rw [← hm]
     exact ⟨hx, by linarith only [hη, hΔ0], by linarith only [hh, hΔ0]⟩
   have hvx : S.markerCLM_BAUGC m
-      ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)) =
+      ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap x.val)) =
         S.rho (S.markerCentre_BAUGC m) := by
     rw [markerCLM_stageProj_BAUGD, ite_eq_left htag, S.markerCLM_boundaryOriginalMap_BAUGD,
       S.markerCutoffW_eq_one_of_core7_BAUGD hΔ0 m hp7, mul_one]
-  obtain ⟨hΞ, hSg, -, -, hSgΞ, -⟩ := C.toChain.numbers.1 1
+  obtain ⟨hΞ, hSg, -, -, hSgΞ, -⟩ := T.numbers.1 1
   have hcontrib := DP.edge_spec.gaf03_input_BAUGC hΞ hSg.le hSgΞ (Classical.arbitrary _) m hmst
     hp7 hvx
-  obtain ⟨O, hO⟩ : ∃ O, C.toChain.slot 1 = .active O := by
-    cases hs : C.toChain.slot 1 with
+  obtain ⟨O, hO⟩ : ∃ O, T.slot 1 = .active O := by
+    cases hs : T.slot 1 with
     | active O => exact ⟨O, rfl⟩
     | inactive hc he => exact absurd hcore (by rw [hc]; exact notMem_empty _)
-  have hmap : (C.toChain.slot 1).map = O.ambient := by rw [hO]; rfl
+  have hmap : (T.slot 1).map = O.ambient := by rw [hO]; rfl
   have hrpos : 0 < DP.stageRadius 1 (Sg 1)
-      ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)) := by
-    have : 0 < Sg 1 * S.rho q := mul_pos hSg (S.rho_pos q.val)
+      ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap x.val)) := by
+    have : 0 < Sg 1 * S.rho x := mul_pos hSg (S.rho_pos x.val)
     linarith only [this, hr1]
-  have hz : (actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.stage (Fin.castSucc 1) q.val) ∈
-      ball ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
+  have hz : (actualSlotsV2_BAUGD S).stageProj 1 (T.stage (Fin.castSucc 1) x.val) ∈
+      ball ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap x.val))
         (DP.stageRadius 1 (Sg 1)
-          ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))) := by
+          ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap x.val))) := by
     rw [mem_ball, dist_eq_norm]
     linarith only [htube, hrpos]
   have hz2 : S.markerCLM_BAUGC m (O.ambient
-      ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.stage (Fin.castSucc 1) q.val))) =
+      ((actualSlotsV2_BAUGD S).stageProj 1 (T.stage (Fin.castSucc 1) x.val))) =
         S.rho (S.markerCentre_BAUGC m) :=
     stage_output_marker_const_BC2 O (S.markerCLM_BAUGC m) hcloud hvx hcontrib _ hz
   rw [hmj] at hz2
-  have hy : S.markerCLM_BAUGC m ((C.toChain.slot 1).map
-      ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.g₁ q.val))) = S.rho j := by
+  have hy : S.markerCLM_BAUGC m ((T.slot 1).map
+      ((actualSlotsV2_BAUGD S).stageProj 1 (T.g₁ x.val))) = S.rho j := by
     rw [hmap]
     exact hz2
-  have hg2 := C.g₂_marker_BC2 (S.markerCLM_BAUGC m) hJQ hψ hy
-  have hE := C.E_edge_marker_BC2 hj q.val
-  rw [edgeBlockV_eq_markerCLM_BC2 hj, edgeBlockV_eq_markerCLM_BC2 hj, hm] at hE
-  rw [hJQ, hE, hg2]
+  have hg2 : S.markerCLM_BAUGC m (T.g₂ x.val) = S.rho j :=
+    C.g₂_marker_BC2 (S.markerCLM_BAUGC m) hJQ hψ hy
+  have hE : S.markerCLM_BAUGC m (T.E x.val) =
+      S.markerCLM_BAUGC m (T.g₂ x.val) := by
+    have h := C.E_edge_marker_BC2 hj x.val
+    rw [edgeBlockV_eq_markerCLM_BC2 hj, edgeBlockV_eq_markerCLM_BC2 hj, hm] at h
+    exact h
+  calc
+    S.markerCLM_BAUGC m ((actualSlotsV2_BAUGD S).stageProj 1 (T.E x.val)) =
+        S.markerCLM_BAUGC m (T.E x.val) := hJQ _
+    _ = S.markerCLM_BAUGC m (T.g₂ x.val) := hE
+    _ = S.rho j := hg2
+
 
 /-- A stage projection keeps the block of a stage tag. -/
 theorem stageProj_block_BC2 (st : Fin 3) {t : S.IntTag_BAUGA} (ht : t ∈ S.stageTagsV2_BAUGD st)
