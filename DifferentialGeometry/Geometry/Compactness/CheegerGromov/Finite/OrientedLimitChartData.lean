@@ -232,7 +232,6 @@ theorem exists_finite_limit_chart_data_oriented
     (fun rad hradData => ?_)
   refine Exists.elim hradData (fun C hCData => ?_)
   refine Exists.elim hCData (fun hrad hmainData => ?_)
-  have hC := hmainData.1
   have hmain := hmainData.2
   let P : ℕ → PointedRiemannianManifold.{u} 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) := fun i =>
     { M := X i, basepoint := p i, metric := g i }
