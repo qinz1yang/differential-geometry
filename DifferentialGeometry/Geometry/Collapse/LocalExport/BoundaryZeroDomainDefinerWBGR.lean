@@ -146,8 +146,10 @@ theorem zeroDefinerW_eq_zero_iff_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ
   let _ := S.family.instMetricC
   have hT1 : 1 ≤ T := by nlinarith only [hT, hΔ]
   have hT0 : 0 < T := by linarith only [hT1]
-  obtain ⟨-, hlev⟩ := zsp_sublevel_eq_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) he
+  obtain ⟨-, hlev⟩ := by
+    with_reducible
+      exact zsp_sublevel_eq_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
+        C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) he
   rw [C.actualZeroFace_eq_image_BGR hT1 he k]
   ext p
   constructor
@@ -173,6 +175,7 @@ theorem zeroDefinerW_eq_zero_iff_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ
     change C.zeroDefinerW_BGR k x.val = 0
     rw [C.zeroDefinerW_val_BGR k x]
     linarith
+
 
 end BoundaryGaf02Chain
 
