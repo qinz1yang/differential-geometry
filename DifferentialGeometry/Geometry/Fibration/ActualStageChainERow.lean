@@ -151,9 +151,38 @@ theorem gaf02_chainE_mk_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       sel := sel
       hsel := hsel
       plane := plane
-      test0 := gaf02_test0_of_planes_GAF8 A₀
-      test1 := gaf02_test1_of_planes_GAF8 A₁
-      test2 := gaf02_test2_of_planes_GAF8 A₂
+      test0 := by
+        refine ⟨?_, ?_, ?_, ?_, ?_⟩
+        · exact A₀.dimension
+        · exact A₀.cloudy
+        · intro x hx
+          refine ⟨A₀.ref ⟨x, hx⟩, ?_⟩
+          intro q hq
+          rw [← tcpNormalSpec_PLN]
+          exact A₀.normal x hx q hq
+        · exact A₀.scale_zero
+        · exact A₀.small_pp
+      test1 := by
+        refine ⟨?_, ?_, ?_, ?_⟩
+        · exact A₁.dimension
+        · exact A₁.cloudy
+        · intro x hx
+          let i := A₁.ref ⟨x, hx⟩
+          refine ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2, ?_⟩
+          intro q hq
+          rw [← egpNormalSpec_PLN]
+          exact A₁.normal x hx q hq
+        · exact A₁.small_pp
+      test2 := by
+        refine ⟨?_, ?_, ?_, ?_⟩
+        · exact A₂.dimension
+        · exact A₂.cloudy
+        · intro x hx
+          refine ⟨A₂.ref ⟨x, hx⟩, ?_⟩
+          intro q hq
+          rw [← sgpNormalSpec_PLN]
+          exact A₂.normal x hx q hq
+        · exact A₂.small_pp
       slot := fun st => .active (O st) }
     x₀ := x₀
     planes₀ := A₀
