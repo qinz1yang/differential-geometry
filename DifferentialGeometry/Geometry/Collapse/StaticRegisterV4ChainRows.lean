@@ -136,8 +136,24 @@ theorem stageMap_eq_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (j : Fi
 theorem smooth_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.axis ∧ ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.scale ∧
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.height := by
-  have h := S.chain.final_smooth_EDPE
-  exact ⟨h.1, h.2.1, h.2.2.2.1⟩
+  exact rowsSmooth_RGC S.chain
+where
+  /-- Smoothness of the rows' chain quantities `A`, `s`, `T = A/s`, for any chain. -/
+  rowsSmooth_RGC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+      [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
+      {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+      {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+      {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ}
+      {Δ σs : ℝ} {K : ℕ}
+      {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+      {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
+      {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
+      (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsAxis_RGC ∧
+        ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧
+        ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsHeight_RGC := by
+    have h := C.final_smooth_EDPE
+    exact ⟨h.1, h.2.1, h.2.2.2.1⟩
 
 /-- (AE) for the rows' axis: `|A − z₀P| < c₃ρ` with `c₃ = c_3` of the register's stage. -/
 theorem axis_value_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) :
