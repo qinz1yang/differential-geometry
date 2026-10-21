@@ -338,12 +338,12 @@ theorem drvResE3_DT_Cg_HFT_of_E4_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨Ctime_e, phi_e, hphi_e, D_e, θcap_e, qcan_e, T₀_e, p_e, pF_e, δb_e, records_e, recordsF_e,
-    a₀_e, hHI_e, hcan_e, hδF_e, hqcan_e, hpar_e, hscale_e, hbirthA_e, hθcap_e, hpinch_e,
-    hslab_e, hderG_e, hnot_e, hT₀_e, hRt_e, eps_e, C1'_e, C2'_e, Cg_e, Ctime'_e, Tn_e,
-    aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
-    hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, hT₀X_e,
-    hOldX_e, hDmX_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
+  choose Ctime_e phi_e hphi_e D_e θcap_e qcan_e T₀_e p_e pF_e δb_e records_e recordsF_e
+    a₀_e hHI_e hcan_e hδF_e hqcan_e hpar_e hscale_e hbirthA_e hθcap_e hpinch_e
+    hslab_e hderG_e hnot_e hT₀_e hRt_e eps_e C1'_e C2'_e Cg_e Ctime'_e Tn_e
+    aSeed_e haT_e hsT_e has_e pT_e seedTrace_e L_e hL_e hgood_e hwin_e r_e hC2_e
+    hr_e hsmall_e hclock_e a₀X_e ha₀X_e hpinX_e hRa_e hT₀X_e
+    hOldX_e hDmX_e hfinX_e _hJ_tail using hJ j hjt htj yG hyG ys hys
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
