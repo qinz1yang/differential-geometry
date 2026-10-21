@@ -1274,24 +1274,66 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
             ∀ j, F.neck (e j) = orientedRotatedNeck (NOriginal j) (hδOriginal j)
               hδ1 (rotation j) (hmark j) (side j) (horder j) := by
   classical
-  obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ :=
+  have hfactoryData :=
     exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data.{u}
-  obtain ⟨eta, heta, hchoose⟩ := exists_finite_first_hit_oriented_horn_neck_data.{u}
-  choose δcap hδcap hcapHalf hcapScalar using
-    exists_metricCutCapEvent_capRegion_scalar_lower A hA
+  cases hfactoryData
+  rename_i c hxa1
+  cases hxa1
+  rename_i hc hxa2
+  cases hxa2
+  rename_i C hxa3
+  cases hxa3
+  rename_i hC hxa4
+  cases hxa4
+  rename_i A hxa5
+  cases hxa5
+  rename_i hA hxa6
+  cases hxa6
+  rename_i hsmall hfactory
+  have hchooseData := exists_finite_first_hit_oriented_horn_neck_data.{u}
+  cases hchooseData
+  rename_i eta hxb1
+  cases hxb1
+  rename_i heta hchoose
+  have hcapLowerData := exists_metricCutCapEvent_capRegion_scalar_lower A hA
+  cases hcapLowerData
+  rename_i δcap hcapLower1
+  cases hcapLower1
+  rename_i hδcap hcapLower2
+  cases hcapLower2
+  rename_i hcapHalf hcapScalar
   let Kreset := max 3 (2 * C 0)
   have hKreset : 3 ≤ Kreset := le_max_left _ _
   refine ⟨c, hc, A, hA, Kreset, hKreset, ?_⟩
   intro Dcap hDcap m accuracy haccuracy η hη
-  obtain ⟨δ₀, hδ₀, hquarter₀, hmake⟩ := hfactory Dcap hDcap m accuracy haccuracy δcap hδcap
+  have hfactoryData2 := hfactory Dcap hDcap m accuracy haccuracy δcap hδcap
+  clear hfactory
+  cases hfactoryData2
+  rename_i δ₀ hxc1
+  cases hxc1
+  rename_i hδ₀ hxc2
+  cases hxc2
+  rename_i hquarter₀ hmake
   let δ := min δ₀ η
   have hδ : 0 < δ := lt_min hδ₀ hη
   have hδη : δ ≤ η := min_le_right _ _
   have hδle : δ ≤ δ₀ := min_le_left _ _
   have hquarter : δ < 1 / 4 := hδle.trans_lt hquarter₀
   have hδ1 : δ < 1 := hquarter.trans (by norm_num)
-  obtain ⟨εbase, hεbase, hεeta, hεδ, hεsmall, hwidth, horderBase⟩ :=
+  have hprecisionData :=
     exists_precision_order_compatible hδ heta m
+  cases hprecisionData
+  rename_i εbase hxd1
+  cases hxd1
+  rename_i hεbase hxd2
+  cases hxd2
+  rename_i hεeta hxd3
+  cases hxd3
+  rename_i hεδ hxd4
+  cases hxd4
+  rename_i hεsmall hxd5
+  cases hxd5
+  rename_i hwidth horderBase
   let ε₀ := min (εbase / 2) (((2 * ⌊δ⁻¹⌋₊ + 4 : ℕ) : ℝ))⁻¹
   have hε₀ : 0 < ε₀ := lt_min (half_pos hεbase) (by positivity)
   have hεorder : 2 * ⌊δ⁻¹⌋₊ + 4 ≤ ⌊ε₀⁻¹⌋₊ + 1 := by
@@ -1304,7 +1346,11 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
   let _ : SigmaCompactSpace D.slab.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
-  obtain ⟨coreBound, hcoreNonneg, hcoreBound⟩ := exists_scalar_upper_bound_on_cores P
+  have hcoreData := exists_scalar_upper_bound_on_cores P
+  cases hcoreData
+  rename_i coreBound hxe1
+  cases hxe1
+  rename_i hcoreNonneg hcoreBound
   let ρ := D.parameters.neckRadius D.endTime
   have ht : 0 ≤ D.endTime := D.startTime_nonneg.trans D.startTime_lt_endTime.le
   have hρ : 0 < ρ := D.parameters.neckRadius_pos _ ht
@@ -1323,10 +1369,65 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
   have hm : m + 6 ≤ ⌊ε⁻¹⌋₊ + 1 := hcompat.2.2.2.2.trans
     (Nat.add_le_add_right (Nat.floor_mono (inv_anti₀ P.epsilon_pos
       (by linarith only [P.epsilon_pos] : ε ≤ 2 * ε))) 1)
-  obtain ⟨r, hrc, hle, lambda, hlambda, hQpos, Fhorn, Khorn, hK, hfix, hF, hcore,
-    e, a, ν, x₀, d, hscaleOrig, htrunc, ha, hside, hmap, hf, hd, hlocal, hRet,
-    hfaces, hboundRet, horiginal⟩ :=
+  have hchooseData2 :=
     hchoose P hεeta' hcompat.2.1 hδ1 hcompat.2.2.2.1 m hm Q coreBound hQscale hcoreBound
+  clear hchoose
+  cases hchooseData2
+  rename_i r hxf1
+  cases hxf1
+  rename_i hrc hxf2
+  cases hxf2
+  rename_i hle hxf3
+  cases hxf3
+  rename_i lambda hxf4
+  cases hxf4
+  rename_i hlambda hxf5
+  cases hxf5
+  rename_i hQpos hxf6
+  cases hxf6
+  rename_i Fhorn hxf7
+  cases hxf7
+  rename_i Khorn hxf8
+  cases hxf8
+  rename_i hK hxf9
+  cases hxf9
+  rename_i hfix hxf10
+  cases hxf10
+  rename_i hF hxf11
+  cases hxf11
+  rename_i hcore hxf12
+  cases hxf12
+  rename_i e hxf13
+  cases hxf13
+  rename_i a hxf14
+  cases hxf14
+  rename_i ν hxf15
+  cases hxf15
+  rename_i x₀ hxf16
+  cases hxf16
+  rename_i d hxf17
+  cases hxf17
+  rename_i hscaleOrig hxf18
+  cases hxf18
+  rename_i htrunc hxf19
+  cases hxf19
+  rename_i ha hxf20
+  cases hxf20
+  rename_i hside hxf21
+  cases hxf21
+  rename_i hmap hxf22
+  cases hxf22
+  rename_i hf hxf23
+  cases hxf23
+  rename_i hd hxf24
+  cases hxf24
+  rename_i hlocal hxf25
+  cases hxf25
+  rename_i hRet hxf26
+  cases hxf26
+  rename_i hfaces hxf27
+  cases hxf27
+  rename_i hboundRet horiginal
   let Padapt := (P.restrictHornCollars r hrc hle).rescaleHornParameters lambda hlambda
   let P' := Padapt.reparametrizeHornsOfCompactSupport Fhorn hfix Khorn hK hF
   let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
@@ -1336,6 +1437,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
     ⟨(hfaces j true).mpr rfl, fun h => Bool.false_ne_true ((hfaces j false).mp h)⟩
   have hevent := hmake D.slab D.terminal (fun _ => δ) (fun j => (d j).precision_pos)
     (fun _ => hδle) x₀ d f hf hd hlocal (fun _ => rfl) R hRet D.singular hone Q hQpos hscaleOrig
+  clear hmake
   let hnontrivial := D.slab.nonempty_cut_or_discardedCore_of_singularEndpoint D.singular f R hRet
   let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
     f (fun j => (hf j).injective) hd
@@ -1355,10 +1457,91 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
     (fun j => (d j).precision_pos) f hf hd R).1
   let _ : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
     (fun j => (d j).precision_pos) f hf hd R).2
-  obtain ⟨oQ, oRet, oDisc, rotationCap, B, aCap, hboundary, hchoice, hB, E,
-    hDisc, hCap, htrace, htubes, hG, hL, hOld, hBoundary, hpin, hfloor, hvol,
-    hrec, dCap, hcapMap, hcapSide, w, hOutput, hratio, hw, hcapPrecision, hlow⟩ := hevent
-  obtain ⟨δOrig, kOrig, NOrig, hδOrig, rotation, hmark, side, horder, hdata, hdet, hdatum⟩ := horiginal
+  have heventData := hevent
+  clear hevent
+  cases heventData
+  rename_i oQ hxg1
+  cases hxg1
+  rename_i oRet hxg2
+  cases hxg2
+  rename_i oDisc hxg3
+  cases hxg3
+  rename_i rotationCap hxg4
+  cases hxg4
+  rename_i B hxg5
+  cases hxg5
+  rename_i aCap hxg6
+  cases hxg6
+  rename_i hboundary hxg7
+  cases hxg7
+  rename_i hchoice hxg8
+  cases hxg8
+  rename_i hB hxg9
+  cases hxg9
+  rename_i E hxg10
+  cases hxg10
+  rename_i hDisc hxg11
+  cases hxg11
+  rename_i hCap hxg12
+  cases hxg12
+  rename_i htrace hxg13
+  cases hxg13
+  rename_i htubes hxg14
+  cases hxg14
+  rename_i hG hxg15
+  cases hxg15
+  rename_i hL hxg16
+  cases hxg16
+  rename_i hOld hxg17
+  cases hxg17
+  rename_i hBoundary hxg18
+  cases hxg18
+  rename_i hpin hxg19
+  cases hxg19
+  rename_i hfloor hxg20
+  cases hxg20
+  rename_i hvol hxg21
+  cases hxg21
+  rename_i hrec hxg22
+  cases hxg22
+  rename_i dCap hxg23
+  cases hxg23
+  rename_i hcapMap hxg24
+  cases hxg24
+  rename_i hcapSide hxg25
+  cases hxg25
+  rename_i w hxg26
+  cases hxg26
+  rename_i hOutput hxg27
+  cases hxg27
+  rename_i hratio hxg28
+  cases hxg28
+  rename_i hw hxg29
+  cases hxg29
+  rename_i hcapPrecision hlow
+  clear hchoice htubes
+  have hOriginalData := horiginal
+  clear horiginal
+  cases hOriginalData
+  rename_i δOrig hxh1
+  cases hxh1
+  rename_i kOrig hxh2
+  cases hxh2
+  rename_i NOrig hxh3
+  cases hxh3
+  rename_i hδOrig hxh4
+  cases hxh4
+  rename_i rotation hxh5
+  cases hxh5
+  rename_i hmark hxh6
+  cases hxh6
+  rename_i side hxh7
+  cases hxh7
+  rename_i horder hxh8
+  cases hxh8
+  rename_i hdata hxh9
+  cases hxh9
+  rename_i hdet hdatum
   let k := max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)
   have hk (j) : k ≤ kOrig j := by
     apply max_le (horder j)
@@ -1385,23 +1568,28 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
   have hNmark (j) : (Nhigh j).sphereMark = spherePoint := (hNdata j).2.2.1
   have hNscale (j) : (Nhigh j).scale = metricScalarAt D.terminal.metric (x₀ j) :=
     (hNdata j).2.2.2.trans ((hdata j).2.1.trans (hscaleOrig j).symm)
-  have hcapMake := hcapScalar (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
-    f hf hd hlocal R hnontrivial (t₀ := D.startTime) (t₁ := D.endTime)
-    (D := Dcap) (ε := accuracy) (m := m)
-  have hcapBound := hcapMake oQ oRet oDisc E (fun b => (B b).toHomeomorph)
-    (fun b => (aCap b).toHomeomorph) hboundary hDisc hCap htrace
-    D.slab.terminalRegularOpen D.terminal.metric hRet c hc x₀ (fun _ => m + 6) d
-    (fun _ => rfl) (fun _ => m + 4) hrec dCap hcapMap hcapSide w
-    hcapPrecision (fun _ => by omega) (Q / 2) hlow hOutput
+  clear hNdata hdet hdatum
+  have hcapBound : ∀ q ∈ E.capRegion, Q / 2 / 2 ≤ metricScalarAt E.outputMetric q :=
+    hcapScalar (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
+      f hf hd hlocal R hnontrivial (t₀ := D.startTime) (t₁ := D.endTime)
+      (D := Dcap) (ε := accuracy) (m := m)
+      oQ oRet oDisc E (fun b => (B b).toHomeomorph)
+      (fun b => (aCap b).toHomeomorph) hboundary hDisc hCap htrace
+      D.slab.terminalRegularOpen D.terminal.metric hRet c hc x₀ (fun _ => m + 6) d
+      (fun _ => rfl) (fun _ => m + 4) hrec dCap hcapMap hcapSide w
+      hcapPrecision (fun _ => by omega) (Q / 2) hlow hOutput
+  clear hcapScalar hcapPrecision hlow
   have hbound : ∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q := by
     intro q hq
     convert hcapBound q hq using 1
     ring
+  clear hcapBound
   have hupper := MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric ThreeModel
     (fun j => (d j).precision_pos) f hf hd hlocal D.slab.terminalRegularOpen
     D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d (fun _ => rfl)
     hrec dCap hcapMap hcapSide w hw (hC 0).le hratio (max coreBound (3 * Q)) Q hQ.le
     hboundRet (fun b => (hscaleOrig b.val.1).le) oRet E hOutput
+  clear hw
   have hreset : ∀ q, metricScalarAt E.outputMetric q ≤ max coreBound (Kreset * Q) := by
     intro q
     apply (hupper q).trans
@@ -1415,7 +1603,8 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
         ∀ x, InFixedHamiltonIveyRegion E.outputMetric z x) ∧
       (∀ z : ℝ, z ≤ 0 → (∀ x, z ≤ metricScalarAt L.metric x) →
         ∀ x, z ≤ metricScalarAt E.outputMetric x)) ⟨hpin, hfloor⟩
-  let caps :=
+  clear hpin hfloor
+  have capsData :=
     finitePresentedStaticCapsOfStage
       (fixed := p.fixed) (D := p.modelRadius) (m := p.modelOrder) (ε := p.modelAccuracy) D.stage
       (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
@@ -1424,13 +1613,15 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
       hboundary hB hDisc hCap htrace hG hL hRet p.recenterConstant
       p.recenterConstant_ge_four x₀ (fun _ => p.modelOrder + 6) d (fun _ => rfl)
       (fun _ => p.modelOrder + 4) hrec dCap hcapMap hcapSide w hOutput
-  let eBoundary := caps.1
-  let S := caps.2.1
-  have hBoundaryLabel := caps.2.2.1
-  have hSδ := fun b => (caps.2.2.2 b).1
-  have hSk := fun b => (caps.2.2.2 b).2.1
-  have hSN := fun b => (caps.2.2.2 b).2.2.1
-  have hSwindow := fun b => (caps.2.2.2 b).2.2.2
+  cases capsData
+  rename_i eBoundary hcaps1
+  cases hcaps1
+  rename_i S hcaps
+  have hBoundaryLabel := hcaps.1
+  have hSδ := fun b => (hcaps.2 b).1
+  have hSk := fun b => (hcaps.2 b).2.1
+  have hSN := fun b => (hcaps.2 b).2.2.1
+  have hSwindow := fun b => (hcaps.2 b).2.2.2
   have hSscale (b) : (S b).neck.scale = metricScalarAt D.terminal.metric
       ((d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2)) :=
     presented_static_cap_scale_of_terminal_neck_heq (S b) D.slab D.terminal hG hL
@@ -1463,7 +1654,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
       D.slab D.terminal E hG hL hRet c hc x₀ (fun _ => p.modelOrder + 6) d (fun _ => rfl)
       (fun _ => p.modelOrder + 4) hrec dCap hcapMap hcapSide w hOutput
       eBoundary S hSscale hSwindow (hmarkWindow hfit)
-  obtain ⟨eEvent, geometry, hgeometry, hStatic⟩ :=
+  have hgeometryData :=
     exists_preparedCutoffEventGeometry_of_static_family_stage D.stage
       (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
       f hf hd hlocal R hnontrivial p oQ oRet oDisc D.slab D.terminal E rotationCap
@@ -1471,12 +1662,29 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
       x₀ d (fun _ => rfl) Nhigh hNchart hNmark hNscale hscale hprotected
       Subset.rfl hone hrec dCap hcapMap hcapSide eBoundary hBoundaryLabel
       S hSδ hSk hSN hratio hpreserve.1 hpreserve.2
+  cases hgeometryData
+  rename_i eEvent hxi1
+  cases hxi1
+  rename_i geometry hxi2
+  cases hxi2
+  rename_i hgeometry hStatic
+  clear hprotected hpreserve
   have hOldRange := range_oldOutput_eq_of_buffered_trace_stage D.stage
     (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
     f hf hd hlocal R hnontrivial oQ oRet oDisc B aCap hboundary E
     hDisc hCap htrace hOld
-  obtain ⟨NOrigE, hmarkE, hNE, hNEpoint, hNEscale, hNEhigh⟩ := original_neck_data_of_terminal_heq
+  have hNOrigData := original_neck_data_of_terminal_heq
     E D.slab D.terminal hG hL hδ1 δOrig kOrig NOrig hδOrig rotation hmark side hk
+  cases hNOrigData
+  rename_i NOrigE hxj1
+  cases hxj1
+  rename_i hmarkE hxj2
+  cases hxj2
+  rename_i hNE hxj3
+  cases hxj3
+  rename_i hNEpoint hxj4
+  cases hxj4
+  rename_i hNEscale hNEhigh
   have hEscale (j) : (NOrigE j).scale = Q := by
     exact (hNEscale j).trans (hdata j).2.1
   refine ⟨_, E, p, geometry.neck, hQ, hG, hL, hOld, hBoundary,
@@ -3376,27 +3584,68 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_original_neck
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
           riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) := by
-  obtain ⟨fixed, c, hc, hfamily⟩ :=
-    exists_horn_cutoff_history_extension_with_static_caps_and_original_neck_bounds.{u}
-  refine ⟨fixed, c, hc, ?_⟩
+  classical
+  obtain ⟨c, hc, A, hA, Kreset, hKreset, hfamily⟩ :=
+    exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_canonical_windows.{u}
+  refine ⟨StaticCapScaffold.ofCollarLength A hA, c, hc, ?_⟩
   intro Dcap hDcap m accuracy haccuracy η hη
-  obtain ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, hproduce⟩ := hfamily Dcap hDcap m accuracy haccuracy η hη
+  obtain ⟨δ, hδ, hδ1, hδη, ε₀, hε₀, hmake⟩ := hfamily Dcap hDcap m accuracy haccuracy η hη
   refine ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, ?_⟩
   intro P₀ g₀ H initial htime D hstage hstart hinit ε Λ P hε Q hQscale hQnominal
-  obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hsource, hNrecord, hTube, hrecord, hvol, hcap, hrecipe⟩ :=
-    hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
+  obtain ⟨coreBound, hcoreNonneg, hproduce⟩ := hmake P hε
+  obtain ⟨Qout, E, p, N, hQ, hG, hL, hOld, hBoundary,
+    hpδ, hpR, hpρ, hpFixed, hpM, hpD, hpAcc, hpC, hr, hvol, hcap, hreset,
+    geometry, hgeometry, hcanonical, n, δOrig, kOrig, NOrig, hδOrig, rotation, hmark,
+    side, horder, hδ1', e, hscale, hsource, hrecipe_and_neck⟩ := hproduce Q hQscale hQnominal
+  have hext : ∃ (K : RetainedCoreHistory.{u}) (B : InitialIdentification P₀ g₀ K.toHistory),
+      initial.IsPrefixOf B ∧ K.horizon = D.endTime ∧ K.eventCount = H.eventCount + 1 ∧
+      K.time (Fin.last K.eventCount) = D.endTime ∧ K.stage (Fin.last K.eventCount) = Qout ∧
+      HEq (K.initialMetric (Fin.last K.eventCount)) E.outputMetric ∧
+      ∃ i : Fin K.eventCount, i.val = H.eventCount ∧
+        K.stage i.castSucc = D.stage ∧ K.time i.castSucc = D.startTime ∧
+        K.stage i.succ = Qout ∧ K.time i.succ = D.endTime ∧
+        HEq (K.coreEvent i) (E.toRetainedCoreEvent hOld) ∧
+        ∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
+            (H.time (Fin.last H.eventCount)) D.endTime)
+          (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
+          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+            H.initialMetric (Fin.last H.eventCount)),
+          HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
+            (Eappend.toRetainedCoreEvent hOldAppend) hInitial := by
+    cases D with
+    | mk stage startTime endTime hnonneg hlt slab terminal singular params =>
+      cases hstage
+      cases hstart
+      have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          H.initialMetric (Fin.last H.eventCount) := by
+        rw [hG]
+        exact eq_of_heq hinit
+      obtain ⟨K, B, hpref, hhor, hcount, htimeLast, hstageLast, hmetricLast,
+        i, hi, hsource, hsourceTime, htarget, htargetTime, hEvent, hK⟩ :=
+        exists_append_metricCutCapEvent H initial htime E hOld hinitE
+      exact ⟨K, B, hpref, hhor, hcount, htimeLast, hstageLast, hmetricLast,
+        i, hi, hsource, hsourceTime, htarget, htargetTime, hEvent,
+        E, hOld, hinitE, HEq.rfl, hK⟩
+  obtain ⟨K, B, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
+    i, hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend⟩ := hext
+  have hdelta : δ ≤ p.delta D.endTime := by rw [hpδ]
+  have hk : max (p.modelOrder + 6) (2 * ⌊δ⁻¹⌋₊ + 4) ≤
+      max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4) := by rw [hpM]
+  obtain ⟨NOrigH, hmarkH, Nrecord, eOriginal, hNOrigH, hscaleH, hNrecord, hTube, hrecord⟩ :=
+    exists_record_from_original_backward_with_neck
+    E hsrc hout hsrcTime houtTime geometry hEvent hdelta hk hr
+    δOrig kOrig NOrig hδOrig hδ1' rotation hmark side horder e hrecipe_and_neck.2
   refine ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
     hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal,
     hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
     hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hsource, hNrecord, hTube, ?_, hvol, hcap⟩
+    (by simpa only [hOld] using geometry.protected_interior), geometry.retained_meets_protected,
+    (fun j => (hscaleH j).trans (hscale j)), hsource, hNrecord, hTube, ?_, hvol, hcap⟩
   intro hB
-  obtain ⟨G, hδG, hkG, hNG, hscaleG, _⟩ := hrecord hB
-  exact ⟨G, hδG, hkG, hNG, hscaleG⟩
+  obtain ⟨G, hδG, hkG, hNG, hscaleG⟩ := hrecord hB
+  refine ⟨G, hδG, hkG, hNG, ?_⟩
+  intro j
+  exact (hscaleG j).trans (by rw [Real.sq_sqrt (inv_nonneg.mpr hQ.le), inv_inv])
 
 theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_neck_precision_bound :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
