@@ -336,7 +336,11 @@ theorem stagePre_two_BGR
       Φ.stageProj 2 (S.boundaryOriginalMap p) ∈ Φ.stageCloud 2 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  obtain ⟨q, hq, -⟩ := C.cutoff_bindings.2.2.2.2.2.1 p h
+  have h' : Φ.adjust 1 (C.slot 1).map (Φ.adjust 0 (C.slot 0).map (S.boundaryOriginalMap p)) ∈
+      tsupport (Φ.cutoff 2) := by
+    simpa only [BoundaryGaf02Chain.g₂, BoundaryGaf02Chain.g₁, BoundaryGaf02Chain.Ψ,
+      Function.comp_apply] using h
+  obtain ⟨q, hq, -⟩ := C.cutoff_bindings.2.2.2.2.2.1 p h'
   exact ⟨q, hq, C.stageCloud_two_of_tsupport_BGR hcore p h⟩
 
 include C in
