@@ -235,17 +235,17 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 /-- **The value step of one stage, spec V3** (A3b without any isolation input): for an input `z`
 within `3Σ_jρ(p)/5` of `F_∂ p` whose cutoff support localizes `π_j F_∂ p` into the stage cloud
 (with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`. -/
-theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
-    (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
+private theorem stage_value_V3_BAUGD_inactive {st : Fin 3} {Ξs cws : ℝ}
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
     (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
-    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
-    ‖Φ.adjust st sl.map z - z‖ ≤
+    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p))
+    (hcore : Φ.stageCore st = ∅) (henl : Φ.stageEnlargement st = ∅) :
+    ‖Φ.adjust st (BoundaryStageSlot_BIF.map (.inactive hcore henl :
+      BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) z - z‖ ≤
         ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) := by
-  cases sl with
-  | inactive hcore henl =>
+
     have hid : Φ.adjust st (BoundaryStageSlot_BIF.map (.inactive hcore henl :
         BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) = id :=
       Φ.adjust_id st
@@ -255,7 +255,19 @@ theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       have := S.rho_pos p
       positivity
     linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
-  | active O =>
+
+private theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
+    (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
+    (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
+      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
+    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p))
+    (O : Cfs15StageOutput (gafStageDim st) Kj Ξs cws (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
+      (DP.toBoundaryAugmentedData.stageRadius st (Sg st)) (DP.toBoundaryAugmentedData.stagePlane st)) :
+    ‖Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
+      BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) z - z‖ ≤
+        ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) := by
+
     have hmap : Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
         BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) =
         adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y))
@@ -282,6 +294,24 @@ theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       (fun v _ => LinearMap.mem_ker.mpr rfl) (S.boundaryOriginalMap p) z 0 hloc' hrx hz
       (fun _ y _ _ => ⟨rfl, fun v _ => LinearMap.mem_ker.mpr rfl⟩)
     exact h.1
+
+/-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
+stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
+`J_k(Ψ_j z) = 0` (every window contributor has zero `k`-block and `L_y ≤ ker J_k`). -/
+
+theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
+    (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
+    (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
+    (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
+      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
+    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
+    ‖Φ.adjust st sl.map z - z‖ ≤
+        ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) := by
+
+  cases sl with
+  | inactive hcore henl => exact stage_value_V3_BAUGD_inactive hΞ hsg hψ p z hloc hz hcore henl
+  | active O => exact stage_value_V3_BAUGD_active hΞ hsg hψ p z hloc hz O
 
 /-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
 stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
