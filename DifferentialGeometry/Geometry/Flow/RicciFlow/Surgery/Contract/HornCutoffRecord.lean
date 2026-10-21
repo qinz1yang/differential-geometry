@@ -3160,19 +3160,62 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
   refine ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, ?_⟩
   intro P₀ g₀ H initial htime D hstage hstart hinit ε Λ P hε Q hQscale hQnominal
   obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hNrecord, hTube, hrecord, hvol, hcap, hrecipe⟩ :=
+    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily, hbody⟩ :=
     hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
+  let hbody' :=
+    And.intro hbody.1 <|
+    And.intro hbody.2.1 <|
+    And.intro hbody.2.2.1 <|
+    And.intro hbody.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro (show (∀ j, Nonempty (IncomingBackwardNeck K.toHistory i (Nrecord j) (Real.sqrt Q⁻¹))) →
+          ∃ G : GeometricCutoffRecord K.toHistory i p,
+            G.delta = (fun _ => δ) ∧
+            G.order = (fun _ => max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)) ∧
+            HEq G.neck Nrecord ∧ (∀ j, (G.neck j).scale = Q) ∧
+            ∃ eB : (K.toHistory.event i).RetainedBoundaryIndex ≃ E.RetainedBoundaryIndex,
+              (∀ b, HEq b.val (eB b).val) ∧
+              (∀ b, HEq (G.static b).neck (Sfamily (eB b)).neck) ∧
+              (∀ b, (G.static b).neck.scale = (Sfamily (eB b)).neck.scale) ∧
+              (∀ b, HEq (G.static b).witness (Sfamily (eB b)).witness) ∧
+              (∀ b, HEq (G.static b).inclusion (Sfamily (eB b)).inclusion) ∧
+              (∀ b z, HEq ((G.static b).inclusion ((G.static b).witness.window z))
+                ((Sfamily (eB b)).inclusion ((Sfamily (eB b)).witness.window z))) ∧
+              ∀ b z, HEq ((G.static b).inclusion ((G.static b).witness.cap z))
+                ((Sfamily (eB b)).inclusion ((Sfamily (eB b)).witness.cap z)) from by
+        intro hB
+        obtain ⟨G, hδG, hkG, hNG, hscaleG, eB, hlab, hN, hS, hw, hi, hwin, hcap, _⟩ :=
+          hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hB
+        exact ⟨G, hδG, hkG, hNG, hscaleG, eB, hlab, hN, hS, hw, hi, hwin, hcap⟩) <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 <|
+    And.intro hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   refine ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hNrecord, hTube, ?_, hvol, hcap, hrecipe⟩
-  intro hB
-  obtain ⟨G, hδG, hkG, hNG, hscaleG, eB, hlab, hN, hS, hw, hi, hwin, hcap, _⟩ := hrecord hB
-  exact ⟨G, hδG, hkG, hNG, hscaleG, eB, hlab, hN, hS, hw, hi, hwin, hcap⟩
+    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily, hbody'⟩
 
 private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_static :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
