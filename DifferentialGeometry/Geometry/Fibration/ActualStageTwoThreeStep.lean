@@ -112,13 +112,49 @@ theorem gafStage_two_normal_GAF6
       ((gafStageQ L Z 1).starProjection (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p w))‖ ≤
       eg * Real.sqrt (g.inner p w w) := by
   intro hx w
-  obtain ⟨i, -, hi⟩ := hrank _ hx
-  have hq : cgpProjMap L Z (cgpQ2Tags L Z) p =
-      (gafStageQ L Z 1).starProjection (cgpGlobalMap L Z p) :=
-    (gafStageQ_starProjection_globalMap L Z 1 p).symm
-  have hn := normal_error_of_unit_GAF6 _ _ (g.inner p) (g.pos p) (inv_pos.mpr (hρ i)) (hi p hq) w
-  rwa [show cgpQ2Tags L Z = gafStageTags L Z 1 from rfl,
-    gafStage_projMap_mvfderiv_GAF6 L Z 1 (hF p)] at hn
+  have htags : cgpQ2Tags L Z = gafStageTags L Z 1 := rfl
+  set x := (gafStageQ L Z 1).starProjection (cgpGlobalMap L Z p) with hxdef
+  have hx' : x ∈ gafCloud L Z 1 := by rw [hxdef]; exact hx
+  let i := Classical.choose (hrank x hx')
+  have hi := (Classical.choose_spec (hrank x hx')).2
+  have hq : cgpProjMap L Z (cgpQ2Tags L Z) p = x := by
+    rw [htags, hxdef]
+    exact (gafStageQ_starProjection_globalMap L Z 1 p).symm
+  rw [← gafStage_projMap_mvfderiv_GAF6 L Z 1 (hF p), ← htags]
+  by_cases hw0 : w = 0
+  · subst hw0
+    simp
+  have hBw : 0 < g.inner p w w := g.pos p w hw0
+  have hs : 0 < Real.sqrt (g.inner p w w) := Real.sqrt_pos.mpr hBw
+  have hss : Real.sqrt (g.inner p w w) ^ 2 = g.inner p w w := Real.sq_sqrt hBw.le
+  set s := Real.sqrt (g.inner p w w) with hsdef
+  have hw : (ρ i)⁻¹ ^ 2 * g.inner p (((ρ i)⁻¹ * s)⁻¹ • w) (((ρ i)⁻¹ * s)⁻¹ • w) = 1 := by
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    rw [← hss]
+    field_simp [(hρ i).ne', hs.ne']
+  have hlt := hi p hq (((ρ i)⁻¹ * s)⁻¹ • w) hw
+  have heq : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p
+        (((ρ i)⁻¹ * s)⁻¹ • w) -
+      (plane x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p
+        (((ρ i)⁻¹ * s)⁻¹ • w)) =
+      s⁻¹ • (ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+        (plane x).starProjection)
+        (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p w) := by
+    have hcs : (ρ i)⁻¹ * ((ρ i)⁻¹ * s)⁻¹ = s⁻¹ := by
+      calc
+        (ρ i)⁻¹ * ((ρ i)⁻¹ * s)⁻¹ = (ρ i)⁻¹ * (s⁻¹ * ρ i) := by
+          rw [mul_inv_rev, inv_inv]
+        _ = s⁻¹ := by
+          rw [← mul_assoc, mul_comm (ρ i)⁻¹ s⁻¹, mul_assoc,
+            inv_mul_cancel₀ (hρ i).ne', mul_one]
+    rw [map_smul, smul_smul, hcs, map_smul, sub_apply, ContinuousLinearMap.id_apply, smul_sub]
+  rw [heq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hs)] at hlt
+  have h2 : ‖(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : CGPTag L Z => ℝ²)) -
+      (plane x).starProjection)
+      (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) p w)‖ < eg * s := by
+    rw [inv_mul_lt_iff₀ hs] at hlt
+    linarith
+  exact h2.le
 
 /-- Stage three's normal error from the slim test's rank clause. -/
 theorem gafStage_three_normal_GAF6
