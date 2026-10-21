@@ -308,7 +308,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
       saddleBandLevelCurve s τ σ u ∈ Ioo (-k) k ×ˢ Ioo (-R) R := by
     have ht := hκsmall u hu
     constructor <;> constructor <;> first | linarith only [ht.1.1, ht.1.2, ht.2.1, ht.2.2, hk, hR] | linarith
-  obtain ⟨W, hW, hW0, hW1, hWP, hWcurve⟩ :=
+  obtain ⟨W, hW, hW0, hW1, _, hWcurve⟩ :=
     exists_open_endpoint_saddleBandLevelCurve_transport hη.continuous hγ.contMDiff.continuous
       B.toHomeomorph G.toHomeomorph hs.le hσ hh.le hkone hr hδflow
       (show δflow < τ + s * h ^ 2 by first | linarith only [hτ.1, hδflowd, hdsh] | linarith) hηeq hγ0 hγ1
@@ -457,7 +457,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     · exact Or.inl (hu.trans_le (min_le_left _ _))
     · right
       first | linarith only [hu, min_le_left ε₀ (1 / 4)] | linarith
-  obtain ⟨hsourcefamily, hplanefamily, hslices, hfamilyτ, hcompact, V, hV, hVe, htraceV⟩ := hfamily
+  obtain ⟨hsourcefamily, hplanefamily, hslices, _, hcompact, V, hV, hVe, htraceV⟩ := hfamily
   let Gbase := (Ap.restrictFiber hAcap (e p 2 - r ^ 2 / 2)).trans (Ψ (e p 2 - r ^ 2 / 2)).symm
   let Gcap : ℝ → Plane ≃ₘ[ℝ] Plane := fun t => Gbase.trans (Ψ t)
   have hGcap : ContDiff ℝ ∞ (fun z : ℝ × Plane => Gcap z.1 z.2) :=
@@ -465,8 +465,8 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
   have hGcapi : ContDiff ℝ ∞ (fun z : ℝ × Plane => (Gcap z.1).symm z.2) :=
     Gbase.symm.contDiff.comp hΨi
   refine ⟨p, hpmax, hpnd, hpnotmax, σ, hσmem, h, hh, hhv.trans hvone, δ, hδ,
-    r, hr, hab, Acap, hAcap, hnormal, hcap, Ψ, hΨ, hΨi, hΨa,
-    Gcap, (fun _ _ => rfl), hGcap, hGcapi, ?_, hcontact, hcapgerm,
+    r, hr, hab, Acap, hAcap, hnormal, hcap, Ψ, hΨ, hΨi, hΨa, ?_⟩
+  refine ⟨Gcap, (fun _ _ => rfl), hGcap, hGcapi, ?_, hcontact, hcapgerm,
     γ, η, hγ, hη, hηeq, hγ0, hγ1, hγrange, hηrange,
     Φ, hΦ, hΦi, hΦ0, δflow, hδflow, ?_, hδflowd.trans_lt hdsh,
     R / 4, div_pos hR (by norm_num), N', hN', hηN', ?_, hN'circle,
