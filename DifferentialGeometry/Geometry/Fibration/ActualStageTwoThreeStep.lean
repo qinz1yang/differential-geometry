@@ -179,8 +179,8 @@ theorem gafStage_three_normal_GAF6
       (gafStageQ L Z 2).starProjection (cgpGlobalMap L Z p) :=
     (gafStageQ_starProjection_globalMap L Z 2 p).symm
   have hn := normal_error_of_rank_GAF5 _ _ (inv_pos.mpr (hρ i.1)) w (hi p hq w)
-  rwa [show cgpQ3Tags L Z = gafStageTags L Z 2 from rfl,
-    gafStage_projMap_mvfderiv_GAF6 L Z 2 (hF p)] at hn
+  simpa only [show cgpQ3Tags L Z = gafStageTags L Z 2 from rfl,
+    gafStage_projMap_mvfderiv_GAF6 L Z 2 (hF p)] using hn
 
 end Model
 
