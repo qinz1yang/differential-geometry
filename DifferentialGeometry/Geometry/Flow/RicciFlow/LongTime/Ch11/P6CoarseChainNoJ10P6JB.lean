@@ -1810,40 +1810,30 @@ theorem canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB :
     intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
       hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
       hQρ hroom hball hdistσ hev hlt
-    have gapData := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-        σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-        hdistσ hev hlt
+    have hJpack := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom
+      hball hdistσ hev hlt
     clear hgap
-    let p := gapData.choose
-    have gapDataSpec := gapData.choose_spec
-    let pF := gapDataSpec.choose
-    have gapDataSpecSpec := gapDataSpec.choose_spec
-    let Qs := gapDataSpecSpec.choose
-    have gapDataSpecSpecSpec := gapDataSpecSpec.choose_spec
-    let T₀g := gapDataSpecSpecSpec.choose
-    have gapDataSpecSpecSpecSpec := gapDataSpecSpecSpec.choose_spec
-    let recordsK := gapDataSpecSpecSpecSpec.choose
-    have gapDataSpecSpecSpecSpecSpec := gapDataSpecSpecSpecSpec.choose_spec
-    let a₀ := gapDataSpecSpecSpecSpecSpec.choose
-    have gapDataSpecSpecSpecSpecSpecSpec := gapDataSpecSpecSpecSpecSpec.choose_spec
-    have hT₀' := gapDataSpecSpecSpecSpecSpecSpec.1
-    have hrecordsF := gapDataSpecSpecSpecSpecSpecSpec.2.1
-    have ha₀ := gapDataSpecSpecSpecSpecSpecSpec.2.2.1
-    have hHI := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.1
-    have hcanK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.1
-    have hδF := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.1
-    have hacc := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.1
-    have hrad := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.1
-    have hord := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.1
-    have hscaleK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.1
-    have hbirthA := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.1
-    have hslabK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.1
-    have hcwpL := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.1
-    have hvolData := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-    have hdistC := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-    have hdistW := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-    have hκData := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-    have hscalU := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    refine Exists.elim hJpack ?_
+    clear hJpack
+    intro p hJpack
+    refine Exists.elim hJpack ?_
+    clear hJpack
+    intro pF hJpack
+    refine Exists.elim hJpack ?_
+    clear hJpack
+    intro Qs hJpack
+    refine Exists.elim hJpack ?_
+    clear hJpack
+    intro T₀g hJpack
+    refine Exists.elim hJpack ?_
+    clear hJpack
+    intro recordsK hJpack
+    refine Exists.elim hJpack ?_
+    clear hJpack
+    intro a₀ hJpack
+    obtain ⟨hT₀', hrecordsF, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
+      hbirthA, hslabK, hcwpL, hvolData, hdistC, hdistW, hκData, hscalU⟩ := hJpack
     let recordsF := Classical.choice hrecordsF
     let κd := hvolData.choose
     have hκd := hvolData.choose_spec.1
