@@ -159,6 +159,32 @@ theorem tcp05_pruned_explicit_PLN
       rfl
     · rfl
 
+/-- The normal-spec component of `tcp06_explicit_point_PLN` (TCP06's rank clauses at a
+preimage), split off so that the statement-level defeq against `tcpNormalSpec_PLN` is checked in
+this helper rather than inside the assembly of the main witness. -/
+private theorem tcp06_explicit_point_PLN_normal
+    (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz)
+    (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    {eg : ℝ} (heg1 : eg < 1 / 100)
+    (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
+    (Φ : ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
+    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
+    (hTG : tcpTG_PLN P eg Φ
+      (cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
+    {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
+    (hηp : ‖cgpCircleCoord P.toLocalChartFamily j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤ 7)
+    {q : X} (hq : cgpGlobalMap P.toLocalChartFamily P.zero q =
+      cgpGlobalMap P.toLocalChartFamily P.zero p) :
+    tcpNormalSpec_PLN P eg (LinearMap.range (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily
+        j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
+            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) j.1 q := by
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
+  exact tcp06_rank_point_KA8 P.toLocalChartPackets hβ hγβ hj j rfl Φ hsm2 hown
+    (fun a => (hb a).1) heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
+
 /-- **TCP06 at one circle centre, with (PP), plane named** (`tcp06_centre_pps_GAF5` with the
 witness `W = im DΦ(η_j p)` explicit and the rank in the units of `j` itself, `tcpNormalSpec_PLN`):
 for a model `Φ` with own block, `C²` bounds, (TG), pruned small markers and zero scale derivative,
@@ -224,9 +250,8 @@ theorem tcp06_explicit_point_PLN
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hpoint := tcp06_point_KA8 P.toLocalChartPackets hΛ hΛ200 hj j rfl Φ hsm2 hown
     (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
-  refine ⟨hpoint.1, hpoint.2, fun q hq => ?_, ?_, fun q hq a ha => ?_⟩
-  · exact tcp06_rank_point_KA8 P.toLocalChartPackets hβ hγβ hj j rfl Φ hsm2 hown
-      (fun a => (hb a).1) heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
+  refine ⟨hpoint.1, hpoint.2, fun q hq => tcp06_explicit_point_PLN_normal P hβ hγβ heg1 j Φ hsm
+      hown hb hTG hp hηp hq, ?_, fun q hq a ha => ?_⟩
   · intro w hw
     obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
     rw [LinearMap.mem_ker]
