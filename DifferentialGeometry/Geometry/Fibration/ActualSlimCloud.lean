@@ -527,6 +527,99 @@ local instance instMetricCRVZ_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
+/-- From SGP05's per-reference data, choose a plane at every point of the core slim set `S₃` and
+prove the dimension, cloud-test and rank conclusions for that plane. -/
+private theorem sgp06_plane_exists
+    {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+    [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {Γ sg eg : ℝ}
+    {P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz}
+    (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (hσs : 0 < σs) (hσ1 : σs < 1 / 100)
+    (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
+    (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (hegΓ : eg < Γ * sg / 100)
+    (hrowP : ∀ i : P.toLocalChartFamily.slim.finite_centres.toFinset, ∃ sgn c zsgn zc : X → ℝ,
+          (∀ j, |sgn j| ≤ 1) ∧ (∀ k, |zsgn k| ≤ 1) ∧
+          (∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+            |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
+              8 * 10 ^ 5 * Δ →
+            ‖(ρ i.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ3Tags P.toLocalChartFamily P.zero) x -
+              sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc
+                ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
+            ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpQ3Tags P.toLocalChartFamily P.zero)) x w -
+                fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+                  ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
+                  (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
+                    ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
+                eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner x w w)) ∧
+          ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+            |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
+              7 * (10 ^ 5 * Δ) →
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
+              cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p →
+            let Tx := fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+              ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
+            let Pq := Tx.range.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+            Function.Surjective Pq ∧
+            (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+              eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+            (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+              1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+            ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v))
+    : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
+      fc27SlimSet P.toLocalChartFamily 7,
+      ∃ W : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+        Module.finrank ℝ W = 1 ∧
+        (∀ select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
+              fc27SlimSet P.toLocalChartFamily 8,
+            cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
+              (select x) = x) →
+          hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
+              (cgpQ3Tags P.toLocalChartFamily P.zero) '' fc27SlimSet P.toLocalChartFamily 8 ∩
+              ball x (sg * ρ (select x) / Γ))
+            ((AffineSubspace.mk' x W :
+                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+              ball x (sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (select x)))) ∧
+        ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
+        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
+          x →
+        let Pq := W.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+        Function.Surjective Pq ∧
+        (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+          eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+        (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+          1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+        ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+    rintro x ⟨p, ⟨i, hp, hηp⟩, rfl⟩
+    have hi := (Set.Finite.mem_toFinset _).mp i.2
+    have hηp' : |(P.slim.centre i.1 hi).coord p| ≤ 7 * (10 ^ 5 * Δ) := by
+      rw [← mul_assoc]
+      exact hηp
+    have hrowi := hrowP i
+    obtain ⟨sgn, c, zsgn, zc, hsgn, hzsgn, hSG, hrk⟩ := hrowi
+    have hs01 := sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
+    obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01
+    have hs0 : ∀ k (hk : k ∈ P.zero.centres),
+        sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) i.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ i.1 :=
+      fun k hk hm => (one_le_div_twenty_SGP4 hΔ hT).trans (hzero01 k hk hm).1
+    have hpoint := sgp06_point_SGP5 P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c zsgn zc hsgn
+      hzsgn hs0 huniq hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ (fun y hy hyη => (hSG y hy hyη).1) hp hηp'
+    have hrkp := hrk p hp hηp'
+    exact ⟨_, hpoint.1, hpoint.2, i, hrkp⟩
+
 /-- **SGP06, the actual third cloudy packet** (cloud test in the form CFS08/FC27 consume). For
 `0 < Γ < 1` and (CP) `0 < Σ < min(Γ/200, Γ³/(100C_*))`, `0 < e < min(1/100, ΓΣ/100)` there are
 SGP04/SGP05's thresholds such that on every actual RVZ family with their hypotheses there are planes
@@ -597,50 +690,8 @@ theorem sgp06_row {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ2 hβ1 hLmax hΛ hLΛ he hT
     hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   have hσ1 : σs < 1 / 100 := hσθ.trans hθ2
-  have hpt : ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-      fc27SlimSet P.toLocalChartFamily 7,
-      ∃ W : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-        Module.finrank ℝ W = 1 ∧
-        (∀ select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
-          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) ''
-              fc27SlimSet P.toLocalChartFamily 8,
-            cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
-              (select x) = x) →
-          hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ3Tags P.toLocalChartFamily P.zero) '' fc27SlimSet P.toLocalChartFamily 8 ∩
-              ball x (sg * ρ (select x) / Γ))
-            ((AffineSubspace.mk' x W :
-                Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
-              ball x (sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (select x)))) ∧
-        ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-        ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
-          x →
-        let Pq := W.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-          (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
-        Function.Surjective Pq ∧
-        (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-            (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
-          eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
-        (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
-          1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
-        ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
-    rintro x ⟨p, ⟨i, hp, hηp⟩, rfl⟩
-    have hi := (Set.Finite.mem_toFinset _).mp i.2
-    have hηp' : |(P.slim.centre i.1 hi).coord p| ≤ 7 * (10 ^ 5 * Δ) := by
-      rw [← mul_assoc]
-      exact hηp
-    have hrowi := hrowP i
-    obtain ⟨sgn, c, zsgn, zc, hsgn, hzsgn, hSG, hrk⟩ := hrowi
-    have hs01 := sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
-    obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01
-    have hs0 : ∀ k (hk : k ∈ P.zero.centres),
-        sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) i.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ i.1 :=
-      fun k hk hm => (one_le_div_twenty_SGP4 hΔ hT).trans (hzero01 k hk hm).1
-    have hpoint := sgp06_point_SGP5 P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c zsgn zc hsgn
-      hzsgn hs0 huniq hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ (fun y hy hyη => (hSG y hy hyη).1) hp hηp'
-    obtain ⟨hfin, hcl⟩ := hpoint
-    have hrkp := hrk p hp hηp'
-    exact ⟨_, hfin, hcl, i, hrkp⟩
+  have hpt := sgp06_plane_exists (P := P) hΔ hΛ hLΛ he hT hσs hσ1 hΓ hΓ1 hsg hsgΓ
+    hsgC heg hegΓ hrowP
   choose! plane hplane using hpt
   exact ⟨plane, fun x hx => (hplane x hx).1, fun select hselect x hx =>
     (hplane x hx).2.1 select hselect, fun x hx => (hplane x hx).2.2⟩
