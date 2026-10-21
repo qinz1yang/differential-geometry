@@ -228,7 +228,8 @@ theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
       h3.choose_spec.choose_spec.1 h3.choose_spec.choose_spec.2.1
       h3.choose_spec.choose_spec.2.2 hδc hδcd hin.2.2.2 hcloud
   let O := Classical.choice hO
-  exact ⟨O, O.cfs14_clauses_CFSA⟩
+  refine ⟨O, ?_⟩
+  with_reducible exact O.cfs14_clauses_CFSA
 
 /-- `(MO)`: `Σ ≤ Ξ/640` gives the buffer bound `128 Ξ⁻¹ Σ ≤ 1/5` of (MCb). -/
 theorem mo_buffer_CFSA {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
