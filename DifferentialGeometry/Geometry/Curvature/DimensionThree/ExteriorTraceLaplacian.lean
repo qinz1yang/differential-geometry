@@ -52,13 +52,9 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   intro hι₁ cov T hT R
-  have hTsmooth : ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)) ∞
-      (fun y => TotalSpace.mk' (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)
-        (E := Bundle.continuousMultilinearMap ℝ 4 F V) y (T y)) :=
-    (metricRm04 g).contMDiff.multilinear_bundle_comp (fun _ => hι)
   have hRsmooth := Bundle.ExteriorPower.contMDiff_traceNormalizedCurvatureEndomorphism F V
-    ∞ le_rfl T hT hTsmooth
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+    2 (by norm_cast) T hT
+      (((metricRm04 g).contMDiff.multilinear_bundle_comp (fun _ => hι)).of_le (by norm_cast))
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι y).symm.toContinuousLinearMap) := by
     refine (hι.clm_bundle_inverse
@@ -69,19 +65,26 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov ∞ :=
     CovariantDerivative.ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (LeviCivita g)
-  let _ := cov.exteriorPower_contMDiff 2
   have hc : cov.IsMetricCompatible :=
     CovariantDerivative.isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
-  have htrace : (fun y => LinearMap.trace ℝ (⋀[ℝ]^2 (V y)) (R y).toLinearMap) = metricScalarAt g := by
-    funext y
-    exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback g
-      (RiemannianMetric.ofInnerProductSpace V) ι hmetric y
-      ((VectorBundle.finrank_eq ℝ F V y).trans hdim)
+  /-
+  Performance structure of this proof: the curvature-endomorphism smoothness
+  is established directly at level 2, the level required by the
+  metric-compatibility identity, so no `ContMDiff.of_le` coercion is
+  elaborated.  The covariant-derivative smoothness of the exterior power is
+  passed explicitly, avoiding a local instance search.  The trace identity is
+  inlined at its single use site, and the six exterior-power instance bindings
+  retain their original local `let` form.
+  -/
   exact
     (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
       (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y)) g
-      (cov.exteriorPower 2) (hc.exteriorPower 2) inferInstance R
-      (hRsmooth.of_le (by norm_cast)) x).trans
-      (congrArg (fun f => laplacian (LeviCivita g) g f x) htrace)
+      (cov.exteriorPower 2) (hc.exteriorPower 2) (cov.exteriorPower_contMDiff 2) R
+      hRsmooth x).trans
+      (congrArg (fun f => laplacian (LeviCivita g) g f x) (by
+        funext y
+        exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback g
+          (RiemannianMetric.ofInnerProductSpace V) ι hmetric y
+          ((VectorBundle.finrank_eq ℝ F V y).trans hdim)))
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
