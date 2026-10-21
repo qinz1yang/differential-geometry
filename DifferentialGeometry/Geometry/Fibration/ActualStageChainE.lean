@@ -256,14 +256,16 @@ theorem gaf02_test2_of_planes_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
   by
     constructor
-    · exact A.dimension
+    · first | (with_reducible exact A.dimension) | (exact A.dimension)
     constructor
-    · exact A.cloudy
+    · first | (with_reducible exact A.cloudy) | (exact A.cloudy)
     constructor
     · intro x hx
       refine ⟨A.ref ⟨x, hx⟩, ?_⟩
-      exact A.normal x hx
-    · exact A.small_pp
+      intro q hq
+      rw [← sgpNormalSpec_PLN]
+      first | (with_reducible exact A.normal x hx q hq) | (exact A.normal x hx q hq)
+    · first | (with_reducible exact A.small_pp) | (exact A.small_pp)
 
 section Object
 
