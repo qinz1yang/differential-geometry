@@ -378,7 +378,11 @@ theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
         Sgp06OutV2 P Γ sg eg := by
-  have h := sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
-  exact h
+  obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ :=
+    sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+  refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
+  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+  rw [Sgp06OutV2]
+  with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
 
 end DifferentialGeometry.Geometry.Collapse
