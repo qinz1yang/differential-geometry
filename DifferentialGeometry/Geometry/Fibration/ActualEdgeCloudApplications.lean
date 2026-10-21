@@ -114,8 +114,7 @@ theorem egp07_rank_point_KC5
             ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²))).starProjection
             ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w) = k := by
 
-  have hΔ0 : 0 < Δ := by linarith
-  have hri := hρ i
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   let j : L.edge.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
   have hcutp : L.edge.cutoff j.1 p = 1 := L.edge.cutoff_eq_one_of_le hΔ0 hi hp hηp htp
   have hex := egp07_exact_coordinate L Z j hcutp hpq
@@ -124,10 +123,11 @@ theorem egp07_rank_point_KC5
   obtain ⟨-, hq100, hηq8, htq⟩ := hle
   have hEGq := hEG q hq100 hηq8 htq
   change L.edge.coord i q = L.edge.coord i p at hηq
-  rw [hηq] at hEGq
+  simp only [hηq] at hEGq
   have href := egp07_reference_bounds_wide_KC5 L.edge hΔ hσ hbL hi hq100
   obtain ⟨⟨w₀, hw₀, hw₀η⟩, hup⟩ := href
-  set Tq := fderiv ℝ Φ (L.edge.coord i p) with hTq
+  let Tq : ℝ →L[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²) :=
+    fderiv ℝ Φ (L.edge.coord i p)
   have hT : ∀ z : ℝ, |z| ≤ ‖Tq z‖ := fun z => by
     have := hΦlow (L.edge.coord i p) z
     rwa [Real.norm_eq_abs] at this
@@ -142,7 +142,7 @@ theorem egp07_rank_point_KC5
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · exact hηq
   · intro w hw
-    exact (hrk w hw).1
+    with_reducible exact (hrk w hw).1
   · intro w hw
     obtain ⟨-, -, -, h4⟩ := hrk w hw
     have h2 := hunit w hw
@@ -155,17 +155,15 @@ theorem egp07_rank_point_KC5
     linarith
   · obtain ⟨-, -, h3, -⟩ := hrk w₀ hw₀
     have h6 := le_abs_self (mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) q w₀)
-    have hne : (LinearMap.range (Tq : ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²))).starProjection
-        ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w₀) ≠ 0 := by
-      intro h0
+    refine rank_one_onto_KC5 (w₀ := w₀) Tq
+      (fun w : TangentSpace 𝓘(ℝ, E3) q =>
+        (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w) ?_ ?_
+    · intro c w
+      simp only [map_smul]
+      exact smul_comm _ _ _
+    · intro h0
       rw [h0, norm_zero] at h3
       linarith
-    refine rank_one_onto_KC5 Tq
-      (fun w : TangentSpace 𝓘(ℝ, E3) q =>
-        (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w) ?_ hne
-    intro c w
-    simp only [map_smul]
-    exact smul_comm _ _ _
 
 /-- **Physical units.** For a `g`-unit `v`, `w = ρ(i)v` is a `ρ(i)⁻²g`-unit vector and
 `ρ(i)⁻¹ dπ₂F_q(w) = dπ₂F_q(v)`: the rank clauses for `ρ(i)⁻²g`-unit vectors and `D = ρ(i)⁻¹dπ₂F`
