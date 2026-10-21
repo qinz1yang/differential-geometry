@@ -187,25 +187,33 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
   set R : ℝ := β⁻¹ + β with hR
   set ρ₁ : ℝ := r * R with hρ₁
   set z₀ : ℝ := q₀.2.val 0 with hz₀
-  have hR0 : 0 < R := by positivity
+  have hexp : Real.exp (-z₀ / 2) ^ 2 = Real.exp (-z₀) := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  have hR0 : 0 < R := add_pos (inv_pos.mpr hβ) hβ
   have hρ0 : 0 < ρ₁ := mul_pos hr hR0
   have hδ0 : 0 ≤ δ := e.delta_nonneg
   have hs0 : 1 / 2 < Real.sqrt (1 - δ) := by
     rw [show (1 / 2 : ℝ) = Real.sqrt (1 / 4) by
       rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
-  let mX : MetricSpace W.Carrier := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)
-  have hdX : ∀ x x' : W.Carrier, @dist W.Carrier mX.toDist x x' =
-      r⁻¹ * (riemannianEDistOf g x x').toReal := fun _ _ => rfl
-  let F : W.Carrier → WithLp 2 (ℝ × Y) := fun x =>
-    WithLp.toLp 2 (((invFunOn e.toFun cuspDomain x).2.val 0 - z₀) / r,
-      φT (invFunOn e.toFun cuspDomain x).1)
-  have hq₀ : q₀ ∈ cuspDomain := by
-    change q₀.2.val 0 < cuspDepth
-    linarith
-  have hFq : ∀ q ∈ cuspDomain, F (e.toFun q) = WithLp.toLp 2 ((q.2.val 0 - z₀) / r, φT q.1) := by
-    intro q hq
-    simp only [F, collarSplit_inv e hq]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by linarith only [hδ])
+  have hsqrt0 : 0 < Real.sqrt (1 - δ) := by linarith only [hs0]
+  have hball : ∀ y : W.Carrier, r⁻¹ * (riemannianEDistOf g y (e.toFun q₀)).toReal ≤ R →
+      riemannianEDistOf g (e.toFun q₀) y <
+        ENNReal.ofReal (Real.sqrt (1 - δ) * (4 * ρ₁ / 2)) := by
+    intro y hy
+    have hle : (riemannianEDistOf g y (e.toFun q₀)).toReal ≤ ρ₁ := by
+      have h := (inv_mul_le_iff₀ hr).mp hy
+      rw [hρ₁]
+      linarith only [h]
+    rw [riemannianEDistOf_comm, ← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top g _ _)]
+    have hfac : 0 < 4 * ρ₁ / 2 := by linarith only [hρ0]
+    refine (ENNReal.ofReal_lt_ofReal_iff (mul_pos hsqrt0 hfac)).mpr ?_
+    have hlt := mul_lt_mul_of_pos_right hs0 hfac
+    have hρ : ρ₁ = (1 / 2 : ℝ) * (4 * ρ₁ / 2) := by ring
+    linarith only [hle, hlt, hρ]
   -- the target distance of two chart values
   have hdF : ∀ q q' : CuspHalfSpace,
       dist (WithLp.toLp 2 ((q.2.val 0 - z₀) / r, φT q.1) : WithLp 2 (ℝ × Y))
@@ -217,44 +225,61 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
       (WithLp.toLp 2 ((q.2.val 0 - z₀) / r, φT q.1) : WithLp 2 (ℝ × Y))
       (WithLp.toLp 2 ((q'.2.val 0 - z₀) / r, φT q'.1))
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, hdY] at h
-    have hexp : Real.exp (-z₀ / 2) ^ 2 = Real.exp (-z₀) := by
-      rw [← Real.exp_nat_mul]
-      congr 1
-      push_cast
-      ring
+    have hB0 : 0 ≤ (q'.2.val 0 - q.2.val 0) ^ 2 + Real.exp (-z₀) *
+        (riemannianEDistOf e.cusp.torusMetric q.1 q'.1).toReal ^ 2 :=
+      add_nonneg (sq_nonneg _) (mul_nonneg (Real.exp_pos _).le (sq_nonneg _))
     have hrhs : 0 ≤ r⁻¹ * Real.sqrt ((q'.2.val 0 - q.2.val 0) ^ 2 + Real.exp (-z₀) *
-        (riemannianEDistOf e.cusp.torusMetric q.1 q'.1).toReal ^ 2) := by positivity
+        (riemannianEDistOf e.cusp.torusMetric q.1 q'.1).toReal ^ 2) :=
+      mul_nonneg (inv_pos.mpr hr).le (Real.sqrt_nonneg _)
+    have hdiv : (q.2.val 0 - z₀) / r - (q'.2.val 0 - z₀) / r =
+        (q.2.val 0 - q'.2.val 0) * r⁻¹ := by
+      rw [div_eq_mul_inv, div_eq_mul_inv]
+      ring
     have hsq : (r⁻¹ * Real.sqrt ((q'.2.val 0 - q.2.val 0) ^ 2 + Real.exp (-z₀) *
         (riemannianEDistOf e.cusp.torusMetric q.1 q'.1).toReal ^ 2)) ^ 2 =
         |(q.2.val 0 - z₀) / r - (q'.2.val 0 - z₀) / r| ^ 2 +
           (r⁻¹ * Real.exp (-z₀ / 2) *
             (riemannianEDistOf e.cusp.torusMetric q.1 q'.1).toReal) ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt (by positivity), sq_abs, mul_pow, mul_pow, hexp]
-      field_simp
+      rw [hdiv, sq_abs, mul_pow, Real.sq_sqrt hB0, mul_pow, mul_pow, mul_pow, hexp]
       ring
     rw [← hsq] at h
     exact (sq_eq_sq₀ dist_nonneg hrhs).mp h
+  let mX : MetricSpace W.Carrier := (inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)
+  have hdX : ∀ x x' : W.Carrier, @dist W.Carrier mX.toDist x x' =
+      r⁻¹ * (riemannianEDistOf g x x').toReal := fun _ _ => rfl
+  let F : W.Carrier → WithLp 2 (ℝ × Y) := fun x =>
+    WithLp.toLp 2 (((invFunOn e.toFun cuspDomain x).2.val 0 - z₀) / r,
+      φT (invFunOn e.toFun cuspDomain x).1)
+  have hq₀ : q₀ ∈ cuspDomain := by
+    have hlow' : 4 * ρ₁ < z₀ := hlow
+    have hup' : z₀ + 8 * ρ₁ < cuspDepth := hup
+    change q₀.2.val 0 < cuspDepth
+    linarith only [hlow', hup', hρ0, hz₀]
+  have hFq : ∀ q ∈ cuspDomain, F (e.toFun q) = WithLp.toLp 2 ((q.2.val 0 - z₀) / r, φT q.1) := by
+    intro q hq
+    simp only [F, collarSplit_inv e hq]
   refine @hasEuclideanSplitting_one_of_bilipschitz_product W.Carrier mX Y _ (e.toFun q₀)
     (φT q₀.1) β a hβ hβ1 ha ha1 herr F ?_ ?_ ?_
   · rw [hFq q₀ hq₀, ← hz₀, sub_self, zero_div]
   · -- distortion
     intro x x' hx hx'
     rw [hdX] at hx hx' ⊢
-    have hball : ∀ y : W.Carrier, r⁻¹ * (riemannianEDistOf g y (e.toFun q₀)).toReal ≤ R →
-        riemannianEDistOf g (e.toFun q₀) y <
-          ENNReal.ofReal (Real.sqrt (1 - δ) * (4 * ρ₁ / 2)) := by
-      intro y hy
-      have hle : (riemannianEDistOf g y (e.toFun q₀)).toReal ≤ ρ₁ := by
-        rw [hρ₁]
-        have := (inv_mul_le_iff₀ hr).mp hy
-        linarith
-      rw [riemannianEDistOf_comm, ← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top g _ _)]
-      refine (ENNReal.ofReal_lt_ofReal_iff (by nlinarith)).mpr ?_
-      nlinarith
-    obtain ⟨q, hq, q', hq', rfl, rfl, -, -, hlo, hhi⟩ :=
-      e.frozen_bilipschitz_toReal (ρ₁ := ρ₁) (by rw [hρ₁]; linarith) (by rw [hρ₁]; linarith)
+    clear hdX
+    have hfrozen :=
+      e.frozen_bilipschitz_toReal (ρ₁ := ρ₁) (by rw [hρ₁, hR]; exact hlow)
+        (by rw [hρ₁, hR]; exact hup)
         (hball x hx) (hball x' hx')
+    refine Exists.elim hfrozen (fun q hqrest => ?_)
+    have hq : q ∈ cuspDomain := hqrest.1
+    refine Exists.elim hqrest.2 (fun q' hqrest' => ?_)
+    have hq' : q' ∈ cuspDomain := hqrest'.1
+    have hxq : e.toFun q = x := hqrest'.2.1
+    have hx'q : e.toFun q' = x' := hqrest'.2.2.1
+    have hlo := hqrest'.2.2.2.2.2.1
+    have hhi := hqrest'.2.2.2.2.2.2
+    rw [← hxq, ← hx'q] at hlo hhi ⊢
     rw [hFq q hq, hFq q' hq', hdF q q']
+    clear hFq hdF hdY hφT hball hfrozen hqrest hqrest' hxq hx'q hq hq' hlow hup
     set Q : ℝ := Real.sqrt ((q'.2.val 0 - q.2.val 0) ^ 2 + Real.exp (-z₀) *
       (riemannianEDistOf e.cusp.torusMetric q.1 q'.1).toReal ^ 2) with hQ
     set D : ℝ := (riemannianEDistOf g (e.toFun q) (e.toFun q')).toReal with hD
@@ -270,35 +295,35 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
     rw [he8] at hlo
     rw [he8'] at hhi
     have hE : 0 < Real.exp (4 * ρ₁) := Real.exp_pos _
-    have hsq : 0 < Real.sqrt (1 - δ) := by linarith
     -- upper: Q ≤ (1 + a) D
     have hQD : Q ≤ (1 + a) * D := by
       have h1 : Real.sqrt (1 - δ) * Q ≤ Real.exp (4 * ρ₁) * D := by
         have := hlo
         rw [← mul_assoc, mul_comm (Real.sqrt (1 - δ)), mul_assoc] at this
         have h2 := (inv_mul_le_iff₀ hE).mp this
-        linarith
-      have h3 : Real.sqrt (1 - δ) * Q ≤ (1 + a) * Real.sqrt (1 - δ) * D := by
+        linarith only [h2, mul_comm D (Real.exp (4 * ρ₁))]
+      have h3 : Real.sqrt (1 - δ) * Q ≤ Real.sqrt (1 - δ) * ((1 + a) * D) := by
         calc Real.sqrt (1 - δ) * Q ≤ Real.exp (4 * ρ₁) * D := h1
           _ ≤ (1 + a) * Real.sqrt (1 - δ) * D := mul_le_mul_of_nonneg_right hL hD0
-      nlinarith
+          _ = Real.sqrt (1 - δ) * ((1 + a) * D) := by ring
+      exact le_of_mul_le_mul_left h3 hsqrt0
     -- lower: (1 - a) D ≤ Q
+    have h1a : 0 ≤ 1 - a := sub_nonneg.mpr ha1.le
     have hDQ : (1 - a) * D ≤ Q := by
       have hS : (1 - a) * Real.sqrt ((1 + δ) * Real.exp (4 * ρ₁)) ≤ 1 := by
-        have h1a : 0 ≤ 1 - a := by linarith
         have hsq' : Real.sqrt ((1 - a) ^ 2 * ((1 + δ) * Real.exp (4 * ρ₁))) ≤ 1 := by
           have h1 := Real.sqrt_le_sqrt hU
           rwa [Real.sqrt_one] at h1
         rwa [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h1a] at hsq'
       have hhi' : D ≤ Real.sqrt ((1 + δ) * Real.exp (4 * ρ₁)) * Q := by
-        rw [hD, hQ, ← Real.sqrt_mul (by positivity)]
+        rw [hD, hQ, ← Real.sqrt_mul (mul_nonneg (by linarith only [hδ0]) (Real.exp_pos _).le)]
         exact hhi
-      have h1a : 0 ≤ 1 - a := by linarith
       calc (1 - a) * D ≤ (1 - a) * (Real.sqrt ((1 + δ) * Real.exp (4 * ρ₁)) * Q) :=
             mul_le_mul_of_nonneg_left hhi' h1a
         _ = ((1 - a) * Real.sqrt ((1 + δ) * Real.exp (4 * ρ₁))) * Q := by ring
         _ ≤ 1 * Q := mul_le_mul_of_nonneg_right hS hQ0
         _ = Q := one_mul Q
+    clear h1a
     have hrinv : 0 < r⁻¹ := inv_pos.mpr hr
     constructor
     · calc (1 - a) * (r⁻¹ * D) = r⁻¹ * ((1 - a) * D) := by ring
@@ -307,80 +332,101 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
         _ = (1 + a) * (r⁻¹ * D) := by ring
   · -- coverage by exact preimages
     intro y hy
+    clear hdF hball
     set s : ℝ := y.fst with hs
     obtain ⟨t, ht⟩ := hφT y.snd
+    clear hφT
     have hy2 := WithLp.prod_dist_sq_eq_add_sq y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1))
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sub_zero] at hy2
     rw [← hs, ← ht, hdY] at hy2
+    clear hdY
     have hdy0 : 0 ≤ dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) := dist_nonneg
     have hβR : 0 ≤ R - β / 4 := by
-      have : β / 4 < R := by
+      have hlt : β / 4 < R := by
         rw [hR]
-        have := inv_pos.mpr hβ
-        linarith
-      linarith
+        have hinv : 0 < β⁻¹ := inv_pos.mpr hβ
+        linarith only [hinv, hβ]
+      linarith only [hlt]
     have hsabs : |s| ≤ R := by
       have h1 : |s| ^ 2 ≤ dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2 := by
         rw [hy2]
-        nlinarith [sq_nonneg (r⁻¹ * Real.exp (-z₀ / 2) *
-          (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal)]
+        exact le_add_of_nonneg_right (sq_nonneg _)
       have h2 := abs_le_of_sq_le_sq' h1 hdy0
       have h3 : |s| ≤ dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) := h2.2
-      linarith
+      linarith only [h3, hy, hβR, hβ]
     have hrs : |r * s| ≤ ρ₁ := by
       rw [abs_mul, abs_of_pos hr, hρ₁]
       exact mul_le_mul_of_nonneg_left hsabs hr.le
-    have hlo' : |r * s| < z₀ := by linarith
+    have hlo' : |r * s| < z₀ := by
+      have hlow' : 4 * ρ₁ < z₀ := hlow
+      linarith only [hrs, hlow', hρ0]
     have hup' : z₀ + |r * s| < 100 := by
       have : z₀ + 8 * ρ₁ < 100 := hup
-      linarith
+      linarith only [this, hrs, hρ0, hρ₁]
     let q : CuspHalfSpace := (t, halfSpaceOneLift (z₀ + r * s))
     have hqz : q.2.val 0 = z₀ + r * s := by
       change (halfSpaceOneLift (z₀ + r * s)).1 0 = _
       rw [halfSpaceOneLift_val_zero, max_eq_left]
-      linarith [neg_abs_le (r * s)]
+      linarith only [hlo', neg_abs_le (r * s)]
     have hq : q ∈ cuspDomain := by
       change q.2.val 0 < cuspDepth
       rw [hqz]
       have : z₀ + |r * s| < 100 := hup'
       have h := le_abs_self (r * s)
       change z₀ + r * s < 100
-      linarith
+      linarith only [this, le_abs_self (r * s)]
     refine ⟨e.toFun q, ?_, ?_⟩
     · rw [hdX]
+      clear hdX hFq
       have hcov := e.riemannianEDistOf_lift_le (q₀ := q₀) t hlo' hup'
       have hle : (riemannianEDistOf g (e.toFun q) (e.toFun q₀)).toReal ≤
           Real.sqrt ((1 + δ) * Real.exp |r * s| * ((r * s) ^ 2 + Real.exp (-z₀) *
             (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2)) :=
         ENNReal.toReal_le_of_le_ofReal (Real.sqrt_nonneg _) hcov
-      have hexp : Real.exp (-z₀ / 2) ^ 2 = Real.exp (-z₀) := by
-        rw [← Real.exp_nat_mul]
-        congr 1
-        push_cast
-        ring
       -- the bracket is `r² · dist(y, base)²`
+      have hbase : dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2 =
+          s ^ 2 + r⁻¹ ^ 2 * (Real.exp (-z₀) *
+            (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2) := by
+        rw [hy2, sq_abs, mul_pow, mul_pow, hexp]
+        ring
+      have hrinv2 : r ^ 2 * r⁻¹ ^ 2 = 1 := by
+        rw [← mul_pow, mul_inv_cancel₀ hr.ne', one_pow]
       have hbr : (r * s) ^ 2 + Real.exp (-z₀) *
           (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2 =
           r ^ 2 * dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2 := by
-        rw [hy2, sq_abs, mul_pow, mul_pow, mul_pow, hexp]
-        field_simp
+        rw [hbase]
+        calc (r * s) ^ 2 + Real.exp (-z₀) *
+              (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2
+            = r ^ 2 * s ^ 2 + Real.exp (-z₀) *
+              (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2 := by ring
+          _ = r ^ 2 * s ^ 2 + (r ^ 2 * r⁻¹ ^ 2) * (Real.exp (-z₀) *
+              (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2) := by
+              rw [hrinv2, one_mul]
+          _ = r ^ 2 * (s ^ 2 + r⁻¹ ^ 2 * (Real.exp (-z₀) *
+              (riemannianEDistOf e.cusp.torusMetric t q₀.1).toReal ^ 2)) := by ring
       rw [hbr] at hle
       have hexpR : Real.exp |r * s| ≤ Real.exp ρ₁ := Real.exp_le_exp.mpr hrs
       have hroot : Real.sqrt ((1 + δ) * Real.exp |r * s| *
           (r ^ 2 * dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2)) ≤ r * R := by
-        rw [show r * R = Real.sqrt ((r * R) ^ 2) from (Real.sqrt_sq (by positivity)).symm]
+        rw [show r * R = Real.sqrt ((r * R) ^ 2) from (Real.sqrt_sq (mul_pos hr hR0).le).symm]
         refine Real.sqrt_le_sqrt ?_
         have hdy : dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2 ≤ (R - β / 4) ^ 2 :=
           pow_le_pow_left₀ hdy0 hy 2
         have hC' : (1 + δ) * Real.exp |r * s| * (R - β / 4) ^ 2 ≤ R ^ 2 := by
           calc (1 + δ) * Real.exp |r * s| * (R - β / 4) ^ 2
-              ≤ (1 + δ) * Real.exp ρ₁ * (R - β / 4) ^ 2 := by gcongr
+              ≤ (1 + δ) * Real.exp ρ₁ * (R - β / 4) ^ 2 :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_left hexpR (by linarith only [hδ0])) (sq_nonneg _)
             _ ≤ R ^ 2 := hC
         calc (1 + δ) * Real.exp |r * s| * (r ^ 2 * dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2)
             = r ^ 2 * ((1 + δ) * Real.exp |r * s| *
                 dist y (WithLp.toLp 2 ((0 : ℝ), φT q₀.1)) ^ 2) := by ring
-          _ ≤ r ^ 2 * ((1 + δ) * Real.exp |r * s| * (R - β / 4) ^ 2) := by gcongr
-          _ ≤ r ^ 2 * R ^ 2 := by gcongr
+          _ ≤ r ^ 2 * ((1 + δ) * Real.exp |r * s| * (R - β / 4) ^ 2) :=
+              mul_le_mul_of_nonneg_left
+                (mul_le_mul_of_nonneg_left hdy
+                  (mul_nonneg (by linarith only [hδ0]) (Real.exp_pos _).le))
+                (sq_nonneg r)
+          _ ≤ r ^ 2 * R ^ 2 := mul_le_mul_of_nonneg_left hC' (sq_nonneg r)
           _ = (r * R) ^ 2 := by ring
       have := hle.trans hroot
       rw [inv_mul_le_iff₀ hr]
@@ -394,7 +440,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
         rw [ht]
         rfl
       rw [hyq, dist_self]
-      positivity
+      exact div_pos hβ (by norm_num)
 
 /-- **F-f.B (explicit budget).** The torus factor is `T²` itself with the distance
 `r⁻¹ e^{−z₀/2} d_{g_T}` (the residual flat factor `r⁻² e^{−z₀} g_T`). -/
