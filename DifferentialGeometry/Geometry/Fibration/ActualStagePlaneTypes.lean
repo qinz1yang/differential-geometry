@@ -462,8 +462,12 @@ theorem FirstStagePlanes_PLN.to_first_test_pps (A : FirstStagePlanes_PLN P Γ sg
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
   by
-    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.scale_zero, A.small_pp⟩
-    exact fun x hx => ⟨A.ref ⟨x, hx⟩, A.normal x hx⟩
+    refine ⟨A.toStagePlaneData_PLN.plane, A.dimension, A.cloudy, ?_, A.scale_zero, A.small_pp⟩
+    intro x hx
+    refine ⟨A.ref ⟨x, hx⟩, ?_⟩
+    intro q hq
+    rw [← tcpNormalSpec_PLN]
+    exact A.normal x hx q hq
 
 /-- **Forgetful exit to the present edge test** (`fc27_edge_test_pp_GAF4`'s conclusion, witness
 `A.plane`, rank reference `A.ref x`). -/
@@ -515,11 +519,13 @@ theorem EdgeStagePlanes_PLN.to_edge_test_pp (A : EdgeStagePlanes_PLN P Γ sg eg)
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
   by
-    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
+    refine ⟨(A.toStagePlaneData_PLN).plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
     intro x hx
     let i := A.ref ⟨x, hx⟩
-    exact ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2,
-      A.normal x hx⟩
+    refine ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2, ?_⟩
+    intro q hq
+    rw [← egpNormalSpec_PLN]
+    exact A.normal x hx q hq
 
 /-- **Forgetful exit to the present slim test** (`fc27_slim_test_pp_GAF4`'s conclusion, witness
 `A.plane`, rank reference `A.ref x`). -/
