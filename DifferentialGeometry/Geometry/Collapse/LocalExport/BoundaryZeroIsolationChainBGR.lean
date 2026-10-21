@@ -275,45 +275,13 @@ theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
       rw [hq] at hc
       exact hc
-    by_cases hz0 : Φ.cutoff st z = 0
-    · have hid : adjustmentMap (Φ.stageQ st)
-          (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) z = z := by
-        calc
-          adjustmentMap (Φ.stageQ st)
-              (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) z =
-            z + Φ.cutoff st z •
-              ((Φ.stageQ st).starProjection (O.ambient ((Φ.stageQ st).starProjection z)) -
-                (Φ.stageQ st).starProjection z) := rfl
-          _ = z + 0 := by rw [hz0, zero_smul]
-          _ = z := add_zero z
-      rw [hid, sub_self, norm_zero]
-      have h1 : 0 ≤ Ξs * (5 / 3 * (Sg st * S.rho p)) := by
-        have := S.rho_pos p
-        positivity
-      linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
-    · have hzt : z ∈ tsupport (Φ.cutoff st) :=
-        subset_tsupport _ (Function.mem_support.mpr hz0)
-      have hx := hloc' hzt
-      obtain ⟨hr1, hr2⟩ := hrx hzt
-      have hdist : dist ((Φ.stageQ st).starProjection z)
-          (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
-          ‖z - S.boundaryOriginalMap p‖ := by
-        rw [dist_eq_norm, ← hπ, ← map_sub]
-        exact Submodule.norm_starProjection_apply_le _ _
-      have hw : (Φ.stageQ st).starProjection z ∈
-          ball (Φ.stageProj st (S.boundaryOriginalMap p))
-            (DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p))) := by
-        rw [mem_ball]
-        exact lt_of_le_of_lt hdist (lt_of_lt_of_le hz hr1)
-      have hvalue := Cfs15StageOutput.adjust_value_le_BGR
-        (O := O) (Q := Φ.stageQ st) (ψ := Φ.cutoff st)
-        (x := Φ.stageProj st (S.boundaryOriginalMap p)) (z := z)
-        (hψ := hψ) (hx := hx) (hw := hw)
-      have hεr : Ξs * DP.stageRadius st (Sg st)
-            (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
-          Ξs * (5 / 3 * (Sg st * S.rho p)) :=
-        mul_le_mul_of_nonneg_left hr2 hΞ.le
-      linarith only [hvalue, hdist, hεr]
+    have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
+      (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
+      (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
+      (0 : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+      (fun v _ => LinearMap.mem_ker.mpr rfl) (S.boundaryOriginalMap p) z 0 hloc' hrx hz
+      (fun _ y _ _ => ⟨rfl, fun v _ => LinearMap.mem_ker.mpr rfl⟩)
+    exact h.1
 
 /-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
 stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
