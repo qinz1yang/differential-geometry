@@ -298,17 +298,22 @@ theorem actualZeroDomain_pairwise_disjoint_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (10
     have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
     have hc : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center = k.1 :=
       S.family.zero.zero_center k.1 _
-    rw [C.actualZeroDomain_eq_image_BGR hT1 he k]
+    with_reducible_and_instances rw [C.actualZeroDomain_eq_image_BGR hT1 he k]
     refine image_mono fun x hx => ?_
-    have hb := zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k
-      C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) hx
+    have hsub := by
+      with_reducible_and_instances
+        exact zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k
+          C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
+    have hb := hsub hx
     rw [hc, mem_ball] at hb
     rw [mem_ball]
     nlinarith
   intro i j hij
   have hne : i.1 ≠ j.1 := fun h => hij (Subtype.ext h)
-  have hd := S.family.zero.disjoint i.1 ((Set.Finite.mem_toFinset _).mp i.2) j.1
-    ((Set.Finite.mem_toFinset _).mp j.2) hne
+  have hd := by
+    with_reducible_and_instances
+      exact S.family.zero.disjoint i.1 ((Set.Finite.mem_toFinset _).mp i.2) j.1
+        ((Set.Finite.mem_toFinset _).mp j.2) hne
   refine Disjoint.mono (hsub i) (hsub j) ?_
   rw [disjoint_image_iff Subtype.val_injective]
   exact hd
