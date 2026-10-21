@@ -217,13 +217,7 @@ theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
     hp hηp htp hp'
 
 open Classical in
-/-- **EGP07 in FC27's packaged form** (the edge analogue of `sgp06_row_C14`): on every actual
-`LocalChartPacketsC14` with EGP06's hypotheses and (EP), there are planes `plane x`, a line at
-every point of `S₂`, such that for EVERY selection of preimages over `S̃₂` the (CS) test of
-`cfs11_edge_cloud` / `cfs08_edge_cloud` holds with `sg = Σ`, `δc = Γ`, and at every preimage of
-every point of `S₂` the all-preimage rank holds for exactly these planes (`P` the orthogonal
-projection onto `plane x`, `D w = ρ(i)⁻¹dπ₂F_q(w)`). -/
-theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
     (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
@@ -313,28 +307,36 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   choose jx qx hjq using hW
   have hmem : ∀ j : P.toLocalChartFamily.edge.finite_centres.toFinset, j.1 ∈ P.edge.centres :=
     fun j => (Set.Finite.mem_toFinset _).mp j.2
-  obtain ⟨plane, hplane_def⟩ : ∃ plane :
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
-      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
-      plane = fun x => if h : x ∈ cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7 then
-        LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x h).1
-          (sgn (jx x h).1 (hmem (jx x h))) (c (jx x h).1 (hmem (jx x h))))
-          (P.edge.coord (jx x h).1 (qx x h)) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-        else ⊥ := ⟨_, rfl⟩
+  let Tx : (x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) →
+      x ∈ cgpProjMap P.toLocalChartFamily P.zero
+        (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7 →
+      (ℝ →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    fun x hx => fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
+      (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
+      (P.edge.coord (jx x hx).1 (qx x hx))
+  have hTx : ∀ x (hx : x ∈ cgpProjMap P.toLocalChartFamily P.zero
+      (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7),
+      LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
+        (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
+        (P.edge.coord (jx x hx).1 (qx x hx)) :
+          ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) =
+        LinearMap.range (Tx x hx : ℝ →ₗ[ℝ]
+          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    fun x hx => rfl
+  let plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    fun x => if h : x ∈ cgpProjMap P.toLocalChartFamily P.zero
+      (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7 then
+      LinearMap.range (Tx x h : ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) else ⊥
   have hplane : ∀ x (hx : x ∈ cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 7),
-      plane x = LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
-          (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
-          (P.edge.coord (jx x hx).1 (qx x hx)) :
-            ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
+      plane x = LinearMap.range (Tx x hx : ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
     intro x hx
-    rw [hplane_def]
+    dsimp only [plane]
     exact dite_eq_left hx
   refine ⟨plane, ?_, ?_, ?_⟩
   · intro x hx
-    rw [hplane x hx]
+    rw [hplane x hx, ← hTx x hx]
     have hlow := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.1
     refine finrank_range_KC5 _ fun z => ?_
     have h := hlow (P.edge.coord (jx x hx).1 (qx x hx)) z
@@ -349,6 +351,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     have h := hcovc (qx x hx) hq100 hη7 ht7 (select x) (hp'.trans hqx.symm)
     rw [hqx] at h
     rw [hplane x hx]
+    rw [hTx x hx] at h
     exact h
   · intro x hx
     have hq := hjq x hx
@@ -356,12 +359,95 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     have hη7 := hq.2.1
     have ht7 := hq.2.2.1
     have hqx := hq.2.2.2
-    refine ⟨jx x hx, fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
-      (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
-      (P.edge.coord (jx x hx).1 (qx x hx)), hplane x hx, fun q hq => ?_⟩
+    refine ⟨jx x hx, Tx x hx, hplane x hx, fun q hq => ?_⟩
     have hrank := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.2.2.2.1
-    exact (hrank (qx x hx) hq100 (hη7.trans h78) (ht7.trans h78) q
-      (hq.trans hqx.symm)).2
+    obtain ⟨hrk1, hrk2, hrk3, hrk4⟩ :=
+      (hrank (qx x hx) hq100 (hη7.trans h78) (ht7.trans h78) q
+        (hq.trans hqx.symm)).2
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · simpa only [hTx x hx] using hrk1
+    · simpa only [hTx x hx] using hrk2
+    · simpa only [hTx x hx] using hrk3
+    · intro k hk
+      simpa only [hTx x hx] using hrk4 k (by rwa [← hTx x hx] at hk)
+
+/-- **EGP07 in FC27's packaged form** (the edge analogue of `sgp06_row_C14`): on every actual
+`LocalChartPacketsC14` with EGP06's hypotheses and (EP), there are planes `plane x`, a line at
+every point of `S₂`, such that for EVERY selection of preimages over `S̃₂` the (CS) test of
+`cfs11_edge_cloud` / `cfs08_edge_cloud` holds with `sg = Σ`, `δc = Γ`, and at every preimage of
+every point of `S₂` the all-preimage rank holds for exactly these planes (`P` the orthogonal
+projection onto `plane x`, `D w = ρ(i)⁻¹dπ₂F_q(w)`). -/
+theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+    (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
+    (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
+    (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
+    ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
+        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
+        (P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+          εr e T V vs ζ Λz),
+        b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
+        1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
+        σc ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
+        μ * Δ < eg / (20 * egpGraphConst) / 100 → 0 < σs →
+        σs ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 →
+        vs < eg / (20 * egpGraphConst) / 100 → e < 1 / 40 →
+        1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
+        ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
+        εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
+        ∃ plane : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+            Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+          (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
+              fc27EdgeSet P.toLocalChartFamily 7, Module.finrank ℝ (plane x) = 1) ∧
+          (∀ select : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
+                fc27EdgeSet P.toLocalChartFamily 8,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
+                (select x) = x) →
+            ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
+              fc27EdgeSet P.toLocalChartFamily 7,
+              hausdorffEDist (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpQ2Tags P.toLocalChartFamily P.zero) '' fc27EdgeSet P.toLocalChartFamily 8 ∩
+                  ball x (Sg * ρ (select x) / Γ))
+                ((AffineSubspace.mk' x (plane x) :
+                    Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  ball x (Sg * ρ (select x) / Γ)) ≤ ENNReal.ofReal (Γ * (Sg * ρ (select x)))) ∧
+          ∀ x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
+              fc27EdgeSet P.toLocalChartFamily 7,
+            ∃ (i : P.toLocalChartFamily.edge.finite_centres.toFinset)
+              (Tx : ℝ →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+              plane x = LinearMap.range
+                (Tx : ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∧
+              ∀ q : X,
+              cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+              (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w w = 1 →
+                ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                    (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
+                  (LinearMap.range (Tx : ℝ →ₗ[ℝ]
+                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                      (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg) ∧
+              (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w w = 1 →
+                ‖(LinearMap.range (Tx : ℝ →ₗ[ℝ]
+                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                      (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
+              (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i.1)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
+                1 / 2 ≤ ‖(LinearMap.range (Tx : ℝ →ₗ[ℝ]
+                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                      (cgpQ2Tags P.toLocalChartFamily P.zero)) q w₀)‖) ∧
+              ∀ k ∈ LinearMap.range (Tx : ℝ →ₗ[ℝ]
+                  BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
+                ∃ w : TangentSpace 𝓘(ℝ, E3) q,
+                  (LinearMap.range (Tx : ℝ →ₗ[ℝ]
+                    BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))).starProjection
+                    ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                      (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k := egp07_row_C14_aux (Δ := Δ) (β₂ := β₂) (Γ := Γ) (Sg := Sg) (eg := eg) (hΔ := hΔ) (hβ₂ := hβ₂) (hβ₂1 := hβ₂1) (hΓ := hΓ) (hS := hS) (hSmin := hSmin) (heg := heg) (hemin := hemin)
+
 
 /-- **Consumer: CFS08 on FC27's edge cloud with EGP07's planes** (the edge analogue of
 `sgp06_slim_coherence_C14`). On the final family, for every selection of preimages over `S̃₂`, every
