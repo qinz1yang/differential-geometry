@@ -501,24 +501,42 @@ theorem circle_isManifold (A : SmoothStageBasesOn74 C) :
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase_BAS 0 → _) y) :=
-  let κ : P.toLocalChartFamily.circle.finite_centres.toFinset →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ² :=
-    fun j => (ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j
-  let φ : P.toLocalChartFamily.circle.finite_centres.toFinset →
-      ℝ² → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
-    fun j => C.Θ_BAS 0 ∘ A.circleChart j
-  let O : P.toLocalChartFamily.circle.finite_centres.toFinset → Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-    fun j => markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
-      (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1
-  let hO : ∀ j, IsOpen (O j) := fun _ => isOpen_markedCondition_BPRE _ _ _ _
-  have hφs := A.charts.circle_smooth
-  have hφ := A.charts.circle_param
-  have hκ := A.charts.circle_coord
-  have hcov := A.charts.circle_cover
-  ⟨linearIsManifold_R74 (C.finalBase_BAS 0) κ φ O (11 / 2 * 1) hO hφs hφ hκ hcov,
-    contMDiff_linearInclusion_R74 (C.finalBase_BAS 0) κ φ O (11 / 2 * 1) hO hφs hφ hκ hcov,
-    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 0) κ φ O (11 / 2 * 1)
-      hO hφs hφ hκ hcov y⟩
+  have row1_surface_of_chartData_R74 :
+      ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
+        (u : ι → H →L[ℝ] ℝ²) (v : ι → H →L[ℝ] ℝ) (w : ι → ℝ) (chart : ι → ℝ² → H)
+        (Θ : H → H) (W : Set H) (ℓ r : ℝ)
+        (hφs : ∀ j, ContDiffOn ℝ ∞ (Θ ∘ chart j) (ball 0 r))
+        (hφ : ∀ j, ∀ b ∈ ball (0 : ℝ²) r,
+          Θ (chart j b) ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ ∧
+            ((w j)⁻¹ • u j) (Θ (chart j b)) = b)
+        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ,
+          ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ²) r ∧
+            Θ (chart j (((w j)⁻¹ • u j) y)) = y)
+        (hcov : W ⊆ ⋃ j, markedCondition_BPRE (u j) (v j) (w j) ℓ),
+        let _ := linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+          (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+          (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov
+        IsManifold 𝓘(ℝ, ℝ²) ∞ W ∧
+          ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) ∧
+          ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²) 𝓘(ℝ, H) (Subtype.val : W → H) y) := by
+    intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
+    exact ⟨linearIsManifold_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+      contMDiff_linearInclusion_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+      fun y => mfderiv_linearInclusion_injective_R74 W (fun j => (w j)⁻¹ • u j)
+        (fun j => Θ ∘ chart j) (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov y⟩
+  have hrow1 := row1_surface_of_chartData_R74
+    (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (↥(P.toLocalChartPackets.circle.finite_centres.toFinset))
+    (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+    (fun (j : P.toLocalChartPackets.circle.finite_centres.toFinset) => ρ j.1)
+    A.circleChart (C.Θ_BAS 0) (C.finalBase_BAS 0) 1 (11 / 2 * 1)
+    A.charts.circle_smooth A.charts.circle_param A.charts.circle_coord A.charts.circle_cover
+  hrow1
 
 /-- `W₂` is a smooth manifold of dimension 1 and its inclusion is a smooth immersion. -/
 theorem edge_isManifold (A : SmoothStageBasesOn74 C) :
@@ -529,25 +547,45 @@ theorem edge_isManifold (A : SmoothStageBasesOn74 C) :
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase_BAS 1 → _) y) :=
-  let κ : P.edge.finite_centres.toFinset →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
-    fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)
-  let φ : P.edge.finite_centres.toFinset →
-      ℝ → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
-    fun j => C.Θ_BAS 1 ∘ A.edgeChart j
-  let O : P.edge.finite_centres.toFinset → Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
-    fun j => markedCondition_BPRE
-      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
-      (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
-  let hO : ∀ j, IsOpen (O j) := fun _ => isOpen_markedCondition_BPRE _ _ _ _
-  have hφs := A.charts.edge_smooth
-  have hφ := A.charts.edge_param
-  have hκ := A.charts.edge_coord
-  have hcov := A.charts.edge_cover
-  ⟨linearIsManifold_R74 (C.finalBase_BAS 1) κ φ O (11 / 2 * Δ) hO hφs hφ hκ hcov,
-    contMDiff_linearInclusion_R74 (C.finalBase_BAS 1) κ φ O (11 / 2 * Δ) hO hφs hφ hκ hcov,
-    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 1) κ φ O (11 / 2 * Δ)
-      hO hφs hφ hκ hcov y⟩
+  -- Chart-data form of the edge row, with the `ChartedSpace` instance kept symbolic so that
+  -- the concrete `A.edgeChartedSpace` is only unfolded at the final instantiation.
+  have edge_row1_curve_of_chartData_R74 :
+      ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
+        (u : ι → H →L[ℝ] ℝ) (v : ι → H →L[ℝ] ℝ) (w : ι → ℝ) (chart : ι → ℝ → H)
+        (Θ : H → H) (W : Set H) (ℓ r : ℝ)
+        (hφs : ∀ j, ContDiffOn ℝ ∞ (Θ ∘ chart j) (ball 0 r))
+        (hφ : ∀ j, ∀ b ∈ ball (0 : ℝ) r,
+          Θ (chart j b) ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ ∧
+            ((w j)⁻¹ • u j) (Θ (chart j b)) = b)
+        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ,
+          ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ) r ∧
+            Θ (chart j (((w j)⁻¹ • u j) y)) = y)
+        (hcov : W ⊆ ⋃ j, markedCondition_BPRE (u j) (v j) (w j) ℓ),
+        let _ := linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+          (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+          (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov
+        IsManifold 𝓘(ℝ, ℝ) ∞ W ∧
+          ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) ∧
+          ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, H) (Subtype.val : W → H) y) := by
+    intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
+    exact ⟨linearIsManifold_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+      contMDiff_linearInclusion_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+        (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov,
+      fun y => mfderiv_linearInclusion_injective_R74 W (fun j => (w j)⁻¹ • u j)
+        (fun j => Θ ∘ chart j) (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+        (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov y⟩
+  have hrow1 := edge_row1_curve_of_chartData_R74
+    (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (↥(P.edge.finite_centres.toFinset))
+    (fun j => axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+    (fun j => gafEdgeMarker P.toLocalChartFamily P.zero j)
+    (fun (j : P.edge.finite_centres.toFinset) => ρ j.1)
+    A.edgeChart (C.Θ_BAS 1) (C.finalBase_BAS 1) Δ (11 / 2 * Δ)
+    A.charts.edge_smooth A.charts.edge_param A.charts.edge_coord A.charts.edge_cover
+  hrow1
 
 /-- `W₃` is a smooth manifold of dimension 1 and its inclusion is a smooth immersion. -/
 theorem slim_isManifold (A : SmoothStageBasesOn74 C) :
