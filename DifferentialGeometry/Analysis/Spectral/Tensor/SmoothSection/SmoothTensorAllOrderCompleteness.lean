@@ -175,7 +175,10 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
   set Cfibmax : ℝ := (Finset.range (j + 1)).sup' (by simp) Cfib with hCfibmax_def
   have hCfibmax_nn : 0 ≤ Cfibmax :=
     le_trans (hCfib_nn 0) (Finset.le_sup' Cfib (by simp))
-  refine ⟨(2 : ℝ) ^ j * Cpou * Cpeel * Cfibmax, by positivity, ?_⟩
+  refine ⟨(2 : ℝ) ^ j * Cpou * Cpeel * Cfibmax,
+    mul_nonneg
+      (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) j) hCpou_nn)
+        hCpeel_nn) hCfibmax_nn, ?_⟩
   intro D y
   set fibSum : ℝ := ∑ i ∈ Finset.range (j + 1),
     (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
@@ -335,7 +338,11 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
     rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_evZero j).self_of_nhds,
       iteratedFDeriv_fun_zero]
     simp only [Pi.zero_apply, norm_zero]
-    positivity
+    change 0 ≤ (2 : ℝ) ^ j * Cpou * Cpeel * Cfibmax * fibSum
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg
+        (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) j) hCpou_nn)
+        hCpeel_nn) hCfibmax_nn) hfibSum_nn
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
