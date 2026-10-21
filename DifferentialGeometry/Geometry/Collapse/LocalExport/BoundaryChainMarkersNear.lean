@@ -353,7 +353,7 @@ theorem markers_stage_two_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) ((actualSlotsV2_BAUGD S).adjust 1 σ₁.map
           ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p))),
         |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := by linarith only [hΔ1]
   let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
   have hadj (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (f : H → H) (y : H) :
       Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
