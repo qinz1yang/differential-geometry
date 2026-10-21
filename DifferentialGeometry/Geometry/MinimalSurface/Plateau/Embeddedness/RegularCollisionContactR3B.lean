@@ -629,9 +629,8 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_con
     have hrepz : P₀ z = P ⟨z, hz⟩ := hrep ⟨z, hz⟩
     rw [hrepz]
     exact ((P - 1).norm_coe_le_norm ⟨z, hz⟩).trans hnear
-  have hZe : ContDiffOn ℝ ∞ Z e.target := hZ
   have hZsmall : ContDiffOn ℝ 1 Z (ball (0 : ℂ) R) :=
-    (hZe.of_le (by simp)).mono ((ball_subset_closedBall.trans hRT).trans hTe)
+    (hZ.of_le (by simp)).mono ((ball_subset_closedBall.trans hRT).trans hTe)
   obtain ⟨hcontinuous, hintegral⟩ := Analysis.disk_gauge_inverse_section_weak_equation
     0 R hR P P₀ K hrep hKmeas.aestronglyMeasurable hδ0 hδ hC.le hnear₀ hKbound
     (fun φ hφ hc hs => (hweak φ hφ hc hs).2) Z hZsmall
