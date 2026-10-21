@@ -1615,11 +1615,11 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
     have hrp : 0 ≤ rp := dist_nonneg
     have hT : 1 ≤ T := by
       dsimp only [T]
-      nlinarith
+      linarith only [hrp]
     have hTpos : 0 < T := lt_of_lt_of_le zero_lt_one hT
     have hrpT : rp < T := by
       dsimp only [T]
-      nlinarith
+      linarith only [hrp]
     have hpclosed : p ∈ Metric.closedBall O T := by
       rw [Metric.mem_closedBall]
       simpa only [dist_comm, rp] using hrpT.le
@@ -1633,7 +1633,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
     have hp_gap_pos : 0 < T ^ 2 - rp ^ 2 := by
       have hprod : 0 < (T - rp) * (T + rp) :=
         mul_pos (sub_pos.mpr hrpT) (add_pos_of_pos_of_nonneg hTpos hrp)
-      nlinarith
+      nlinarith only [hprod]
     have hFpneg : F p < 0 := by
       apply mul_neg_of_pos_of_neg
       · exact sq_pos_of_pos hp_gap_pos
@@ -1649,38 +1649,46 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
       intro heq
       have hzero : F z = 0 := by
         simp [F, rz, heq]
-      linarith
+      linarith only [hFzneg, hzero]
     have hRzneg : R z < 0 := by
       by_contra hnot
       have hnonneg : 0 ≤ R z := le_of_not_gt hnot
       have : 0 ≤ F z := by
         exact mul_nonneg (sq_nonneg _) hnonneg
-      linarith
+      linarith only [hFzneg, this]
     have hrp_half : 2 * rp ≤ T := by
       dsimp only [T]
-      nlinarith
-    have hrp_sq : 4 * rp ^ 2 ≤ T ^ 2 := by nlinarith
-    have hp_gap_half : T ^ 2 / 2 ≤ T ^ 2 - rp ^ 2 := by nlinarith
-    have hp_gap_nonneg : 0 ≤ T ^ 2 - rp ^ 2 := by nlinarith
+      linarith only [hrp]
+    have hrp_sq : 4 * rp ^ 2 ≤ T ^ 2 := by
+      have hprod : 0 ≤ (T - 2 * rp) * (T + 2 * rp) :=
+        mul_nonneg (sub_nonneg.mpr hrp_half) (by linarith only [hrp, hTpos])
+      nlinarith only [hprod]
+    have hp_gap_half : T ^ 2 / 2 ≤ T ^ 2 - rp ^ 2 := by
+      linarith only [hrp_sq, sq_nonneg T]
+    have hp_gap_nonneg : 0 ≤ T ^ 2 - rp ^ 2 := by
+      linarith only [hp_gap_half, sq_nonneg T]
     have hp_gap_sum : 0 ≤ T ^ 2 - rp ^ 2 + T ^ 2 / 2 := by
-      nlinarith [sq_nonneg T]
+      linarith only [hp_gap_nonneg, sq_nonneg T]
     have hp_cutoff_lower : T ^ 4 / 4 ≤ (T ^ 2 - rp ^ 2) ^ 2 := by
       have hprod := mul_nonneg
         (sub_nonneg.mpr hp_gap_half) hp_gap_sum
-      nlinarith
+      nlinarith only [hprod]
     have hT4pos : 0 < T ^ 4 := by positivity
     by_cases hzcore : rz ≤ 3
     · have hzcore_mem : z ∈ Metric.closedBall O 3 := by
         rw [Metric.mem_closedBall]
         simpa only [dist_comm, rz] using hzcore
       have hKz := hKcore z hzcore_mem
-      have hz_gap : 0 ≤ T ^ 2 - rz ^ 2 := by nlinarith
+      have hz_gap : 0 ≤ T ^ 2 - rz ^ 2 := by
+        have hfac : T ^ 2 - rz ^ 2 = (T - rz) * (T + rz) := by ring
+        rw [hfac]
+        exact mul_nonneg (sub_nonneg.mpr hrzT.le) (add_nonneg hTpos.le hrz)
       have hz_gap_le : T ^ 2 - rz ^ 2 ≤ T ^ 2 := by
-        nlinarith [sq_nonneg rz]
+        linarith only [sq_nonneg rz]
       have hz_cutoff_le : (T ^ 2 - rz ^ 2) ^ 2 ≤ T ^ 4 := by
         have hprod := mul_nonneg (sub_nonneg.mpr hz_gap_le)
           (add_nonneg (sq_nonneg T) hz_gap)
-        nlinarith
+        nlinarith only [hprod]
       have hTKF : T ^ 4 * K ≤ F p := by
         calc
           T ^ 4 * K ≤ (T ^ 2 - rz ^ 2) ^ 2 * K :=
@@ -1698,7 +1706,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
           T ^ 4 * K ≤ F p := hTKF
           _ ≤ T ^ 4 / 4 * R p := hFp_upper
           _ = T ^ 4 * (R p / 4) := by ring
-      exact (min_le_left _ _).trans (by nlinarith)
+      exact (min_le_left _ _).trans (by linarith only [hKquarter])
     · have hrz3 : 3 ≤ rz := le_of_not_ge hzcore
       have hrz_support :
           3 ≤ (riemannianEDistOf (I := I) g O z).toReal := by
@@ -1745,7 +1753,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
         have hdist_gap : 0 ≤ T ^ 2 - dist O y ^ 2 :=
           sub_nonneg.mpr hdist_sq_T
         have hgap_le : T ^ 2 - rho y ^ 2 ≤ T ^ 2 - dist O y ^ 2 := by
-          linarith
+          linarith only [hdist_sq]
         have hcutoff_le :
             (T ^ 2 - rho y ^ 2) ^ 2 ≤
               (T ^ 2 - dist O y ^ 2) ^ 2 :=
@@ -1774,7 +1782,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
             mul_le_mul_of_nonneg_left hFcompare hscale_nonneg
           _ ≤ (4 * |C| + 28 + max 0 (-sigma)) * T ^ 4 := hcutoff
           _ = D * T ^ 4 := by rfl
-      have hnegRp : 0 ≤ -R p := by linarith
+      have hnegRp : 0 ≤ -R p := by linarith only [hRpneg]
       have hcutoff_mul :
           T ^ 4 / 4 * (-R p) ≤ (T ^ 2 - rp ^ 2) ^ 2 * (-R p) :=
         mul_le_mul_of_nonneg_right hp_cutoff_lower hnegRp
