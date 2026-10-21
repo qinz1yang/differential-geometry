@@ -51,16 +51,16 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metric_pullback
     fun y => (targetNorm y).toSeminormedAddCommGroup
   let _ : ∀ y : M, InnerProductSpace ℝ (TangentSpace I y) := fun y => Bundle.instInnerProductSpaceReal y
   let e := g.toRiemannianMetric.toLinearIsometryEquiv h id ι hι x
-  have hconj := traceNormalizedCurvatureEndomorphism_metric_pullback_eq_conjugate
-    (g := g) h ι hι x
+  let F₂ := exteriorPower.mapLinearIsometryEquiv 2 e
+  let Rg := exteriorPower.traceNormalizedCurvatureEndomorphism T hT
   have hdimT : Module.finrank ℝ (TangentSpace I x) = 3 := by
     rw [← (ι x).toLinearEquiv.finrank_eq]
     exact hdim
   have htrace := trace_traceNormalizedCurvatureEndomorphism_metricRm04At g x hdimT
-  let F₂ := exteriorPower.mapLinearIsometryEquiv 2 e
-  let Rg := exteriorPower.traceNormalizedCurvatureEndomorphism T hT
   have hlin : Rbar.toLinearMap = F₂.symm.toLinearEquiv.conj Rg.toLinearMap :=
-    congrArg (fun A => A.toLinearMap) hconj.2.1
+    congrArg (fun A => A.toLinearMap)
+      (exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_eq_conjugate
+        (F := TangentSpace I x) e T hT)
   rw [hlin, LinearMap.trace_conj']
   exact htrace
 
