@@ -315,10 +315,7 @@ theorem galerkin_bound_on
               galerkinEnergy (I := I) (M := M) (Fs N) (V N)
                 (k : Real) t ≤ Bound := by
   classical
-  dsimp only
-  intro Cmid hCmid hcrit hcore
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
-  intro u0 Fs
+  intro q Cmid hCmid hcrit hcore u0 Fs
   let uInitial : TensorHs (I := I) (M := M) q 0 0 0 :=
     ccTensorToHs (I := I) (M := M) q 0 0 u0
   obtain ⟨V, hV⟩ := Classical.axiomOfChoice (fun N => hG.exists_solution uInitial (Fs N))
@@ -348,19 +345,6 @@ theorem galerkin_bound_on
     exact (hV N).support t i hi
   change GalerkinCriticalBound (I := I) (M := M) S T tau Cmid at hcrit
   change GalerkinCoreCompatibility (I := I) (M := M) S T tau at hcore
-  have hclosure : ∀ (N k : Nat), ∀ t ∈ Set.Ico (0 : Real) tau,
-      2 * ∑ i ∈ Fs N,
-          tensorSobolevWeight (I := I) (M := M) i (k : Real) *
-            (V N t i * Fseq N t i) ≤
-          ((23 : Real) / 12) *
-            galerkinEnergy (I := I) (M := M) (Fs N) (V N) ((k : Real) + 1) t +
-          Cmid k * galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) t := by
-    intro N k t ht
-    exact galerkin_closure (I := I) (M := M) S T Cmid hcrit hcore Fs V N k t ht
-  have hinitEnergy : ∀ (N k : Nat),
-      galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) 0 ≤
-        ‖ccTensorToHs (I := I) (M := M) q 0 (k : Real) u0‖ ^ 2 := by
-    exact galerkin_initial_energy_bound (I := I) (M := M) q u0 Fs V hinit
   have hbounds := galerkin_energy_uniform_bound_perScale
     (I := I) (M := M) (g := q) (r := 0) (s₀ := 0)
     (U := V) (Fseq := Fseq) (sseq := Fs) (T := tau) (σ₀ := 0)
@@ -369,14 +353,14 @@ theorem galerkin_bound_on
       ‖ccTensorToHs (I := I) (M := M) q 0 (k : Real) u0‖ ^ 2)
     (by norm_num) hCmid hcont hderiv (by
       intro N k t ht
-      simpa only [zero_add, zero_mul, add_zero] using hclosure N k t ht)
+      simpa only [zero_add, zero_mul, add_zero] using
+        galerkin_closure (I := I) (M := M) S T Cmid hcrit hcore Fs V N k t ht)
     (by
       intro N k
-      simpa only [zero_add] using hinitEnergy N k)
-  refine ⟨V, hcont, ?_, hinit, hsupp, ?_⟩
-  · intro N t ht i hi
-    exact hderiv N t ht i hi
-  · simpa only [zero_add] using hbounds
+      simpa only [zero_add] using
+        galerkin_initial_energy_bound (I := I) (M := M) q u0 Fs V hinit N k)
+  refine ⟨V, hcont, hderiv, hinit, hsupp, ?_⟩
+  simpa only [zero_add] using hbounds
 
 open scoped Classical in
 theorem scalar_galerkin_bound
