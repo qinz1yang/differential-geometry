@@ -460,13 +460,30 @@ variable {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s 
 pieces, with inverses `Θ₁ ∘ chart_j`. -/
 @[reducible]
 def circleChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ² (C.finalBase_BAS 0) :=
-  linearChartedSpace_R74 (C.finalBase_BAS 0)
-    (fun j => (ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
-    (fun j => C.Θ_BAS 0 ∘ A.circleChart j)
-    (fun j => markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
-      (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1) (11 / 2 * 1)
-    (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.circle_smooth A.charts.circle_param
-    A.charts.circle_coord A.charts.circle_cover
+  have circleChartedSpace_of_chartData_R74 :
+      ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ι : Type)
+        (u : ι → H →L[ℝ] ℝ²) (v : ι → H →L[ℝ] ℝ) (w : ι → ℝ) (chart : ι → ℝ² → H)
+        (Θ : H → H) (W : Set H) (ℓ r : ℝ)
+        (hφs : ∀ j, ContDiffOn ℝ ∞ (Θ ∘ chart j) (ball 0 r))
+        (hφ : ∀ j, ∀ b ∈ ball (0 : ℝ²) r,
+          Θ (chart j b) ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ ∧
+            ((w j)⁻¹ • u j) (Θ (chart j b)) = b)
+        (hκ : ∀ j, ∀ y ∈ W ∩ markedCondition_BPRE (u j) (v j) (w j) ℓ,
+          ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ²) r ∧
+            Θ (chart j (((w j)⁻¹ • u j) y)) = y)
+        (hcov : W ⊆ ⋃ j, markedCondition_BPRE (u j) (v j) (w j) ℓ),
+        ChartedSpace ℝ² W := by
+    intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
+    exact linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+      (fun j => markedCondition_BPRE (u j) (v j) (w j) ℓ) r
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) hφs hφ hκ hcov
+  circleChartedSpace_of_chartData_R74
+    (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (↥(P.toLocalChartPackets.circle.finite_centres.toFinset))
+    (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)
+    (fun (j : P.toLocalChartPackets.circle.finite_centres.toFinset) => ρ j.1)
+    A.circleChart (C.Θ_BAS 0) (C.finalBase_BAS 0) 1 (11 / 2 * 1)
+    A.charts.circle_smooth A.charts.circle_param A.charts.circle_coord A.charts.circle_cover
 
 /-- **Row 1: `W₂` as a smooth curve** (model `ℝ`). -/
 @[reducible]
