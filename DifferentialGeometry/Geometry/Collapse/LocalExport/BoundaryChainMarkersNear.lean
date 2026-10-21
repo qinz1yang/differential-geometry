@@ -304,8 +304,13 @@ theorem markers_stage_one_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p)
           ((actualSlotsV2_BAUGD S).adjust 0 σ₀.map (S.boundaryOriginalMap p)),
         |S.markerCLM_BAUGC m z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
-  have hΔ : 0 < Δ := by linarith
-  exact stage_markers_one_GAF7 (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+  have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
+  let H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)
+  have hadj (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (f : H → H) (y : H) :
+      Φ.adjust st f y = adjustmentMap (Φ.stageQ st)
+        (fun z => (Φ.stageQ st).starProjection (f z)) (Φ.cutoff st) y := rfl
+  have hadj₀ := hadj (actualSlotsV2_BAUGD S) 0 σ₀.map
+  have key := stage_markers_one_GAF7 (H := H)
     (fun m => S.markerCLM_BAUGC m) (fun _ => norm_blockMarkerCLM_le _)
     (fun m => S.rho (S.markerCentre_BAUGC m)) (fun m => S.rho_pos _) S.rho
     S.markerCutoffW_BAUGD (S.markerCutoffW_nonneg_BAUGD hΔ) S.boundaryOriginalMap
@@ -318,7 +323,13 @@ theorem markers_stage_one_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_
     (stage_marker_support_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb 0) (stage_marker_full_BAUGD hΔ 0)
     (stage_marker_sel_BAUGD DP 0) hsg₀
     (stage_marker_loc_BAUGD 0 S.boundaryOriginalMap hloc₀)
-    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀) hE hE512 hcum
+    (stage_marker_near_BAUGD DP hΛ hΔ1 hΛΔ hV hβ1 hb σ₀ hsg₀ hsgΞ₀) hE hE512
+    (fun q => by rw [← hadj₀]; exact hcum q)
+  refine ⟨fun q m hm => ?_, fun m p hp z hz => ?_⟩
+  · rw [hadj₀]
+    exact key.1 q m hm
+  · rw [hadj₀] at hz
+    exact key.2 m p hp z hz
 
 /-- **CFS29/CFS30 at the first two stage outputs** `g₁ = Ψ₀ ∘ F_∂`, `g₂ = Ψ₁ ∘ g₁` (raw, through
 the slots `σ₀`, `σ₁`): markers with `ρ(c_m) < ρ(q)/16` vanish at `g₁ q` and `g₂ q`, and (AM0) holds
