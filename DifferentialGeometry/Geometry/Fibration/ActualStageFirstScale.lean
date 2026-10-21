@@ -108,36 +108,33 @@ theorem tcp05_pruned_scale_GAF5
   classical
   intro i hi
   refine Exists.elim (hTCP i hi) (fun Φ hΦ => ?_)
-  have hsm : ContDiff ℝ ∞ Φ := hΦ.1
+  clear hTCP
+  rcases hΦ with ⟨hsm, hown, hb, hTG, hscale⟩
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
-  let Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
-  have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) := fun u => by
-    rw [fderiv_comp u Kp.differentiableAt (hd u), Kp.fderiv]
+  set Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i)) with hKp
+  have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) :=
+    fun u => (Kp.hasFDerivAt.comp u (hd u).hasFDerivAt).fderiv
   refine ⟨Kp ∘ Φ, Kp.contDiff.comp hsm, fun j hj a => ?_,
-    fun a => clm_comp_bounds_GAF5 Kp (norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
-      (fun y => (hΦ.2.2.1 y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_,
+    fun a => clm_comp_bounds_GAF5 Kp (norm_blockRestrict_le _) hsm2 (fun y => (hb y).1)
+      (fun y => (hb y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_,
     fun u v => ?_⟩
-  · change blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i)) (Φ a) (.inl j) = _
+  · change Kp (Φ a) (.inl j) = _
     have hk : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈
         firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i) := by
       rw [← hj]
       exact firstKeep_own_GAF5 P.toLocalChartFamily P.zero j
-    rw [blockRestrict_apply, ite_eq_left hk]
-    exact hΦ.2.1 j hj a
+    rw [hKp, blockRestrict_apply, ite_eq_left hk]
+    exact hown j hj a
   · have hfix := firstPrune_globalMap_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx
     have h1 : (ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
         (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x) =
         Kp ((ρ i)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero x -
           Φ (cgpCircleCoord P.toLocalChartFamily i hi x)) := by
-      rw [map_sub, map_smul]
-      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
-        (cgpGlobalMap P.toLocalChartFamily P.zero x) - _
-      rw [hfix]
-      rfl
+      simp only [hKp, Function.comp_apply, map_sub, map_smul, hfix]
     rw [h1]
-    exact lt_of_le_of_lt (norm_blockRestrict_apply_le _ _) (hΦ.2.2.2.1 x hx hx8).1
+    exact lt_of_le_of_lt (norm_blockRestrict_apply_le _ _) (hTG x hx hx8).1
   · have hfix := firstPrune_mvfderiv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall hΛ200 hx w
     have h1 : (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
         fderiv ℝ (Kp ∘ Φ) (cgpCircleCoord P.toLocalChartFamily i hi x)
@@ -145,23 +142,20 @@ theorem tcp05_pruned_scale_GAF5
         Kp ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w -
           fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)) := by
-      rw [hD, map_sub, map_smul]
-      change _ = (ρ i)⁻¹ • blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
-        (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w) - _
-      rw [hfix]
-      rfl
+      rw [hD]
+      simp only [hKp, ContinuousLinearMap.comp_apply, map_sub, map_smul, hfix]
     rw [h1]
-    exact (norm_blockRestrict_apply_le _ _).trans ((hΦ.2.2.2.1 x hx hx8).2 w)
+    exact (norm_blockRestrict_apply_le _ _).trans ((hTG x hx hx8).2 w)
   · rw [hD]
     exact firstPrune_marker_GAF5 P.toLocalChartFamily P.zero a ha _
   · rw [hD]
-    change blockMarkerCLM _ (blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
-      (fderiv ℝ Φ u v)) = 0
-    rw [blockMarkerCLM_apply, blockRestrict_apply]
+    change blockMarkerCLM _ (Kp (fderiv ℝ Φ u v)) = 0
+    rw [hKp, blockMarkerCLM_apply, blockRestrict_apply]
     split_ifs
-    · rw [hΦ.2.2.2.2 u v]
+    · rw [hscale u v]
       rfl
     · rfl
+
 
 
 /-- **TCP06 at one circle centre, with (PP).** As `tcp06_centre_KA8`, for a model `Φ` whose
