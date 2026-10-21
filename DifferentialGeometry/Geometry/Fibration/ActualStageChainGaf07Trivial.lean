@@ -526,12 +526,13 @@ theorem gaf07_circle_chart_map_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : 
       dsimp only [S, Q]
       constructor
       · rintro ⟨⟨hxY, hx4⟩, hxK⟩
-        have h1 : ‖C.gaf07CircleCoord_GAFC i x -
+        have hcoord_bound : ‖C.gaf07CircleCoord_GAFC i x -
             cgpCoord P.toLocalChartFamily P.zero (.inl i) x‖ < 1 / 800 :=
           (C.gaf07_circle_coordinate_G47 hc i hxY.1 hxY.2).1
-        have h3 := norm_sub_norm_le (cgpCoord P.toLocalChartFamily P.zero (.inl i) x)
+        have hcoord_triangle := norm_sub_norm_le
+          (cgpCoord P.toLocalChartFamily P.zero (.inl i) x)
           (C.gaf07CircleCoord_GAFC i x)
-        rw [norm_sub_rev] at h3
+        rw [norm_sub_rev] at hcoord_triangle
         exact ⟨⟨hxY.1, by linarith⟩, hxK⟩
       · rintro ⟨⟨hx, hxη⟩, hxK⟩
         exact ⟨⟨⟨hx, by linarith⟩, mem_ball_zero_iff.mp (hKc hxK)⟩, hxK⟩
