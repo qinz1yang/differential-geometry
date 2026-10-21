@@ -208,28 +208,77 @@ theorem final_factor_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
       · intro k
         exact Fin.elim0 k
 
+/-- Stage `0` of `laterV2_BAUGD` unfolded: `Θ₀ = Ψ₂ ∘ Ψ₁`. -/
+private theorem laterV2_zero_apply_BAUGD (t : S.IntTag_BAUGA)
+    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    C.laterV2_BAUGD 0 x (Sum.inl t) = (C.Ψ 2 (C.Ψ 1 x)) (Sum.inl t) := by
+  simp only [BoundaryGaf02Chain.laterV2_BAUGD, Matrix.cons_val_zero, Function.comp_apply]
+
+/-- Stage `1` of `laterV2_BAUGD` unfolded: `Θ₁ = π₁ ∘ Ψ₂`. -/
+private theorem laterV2_one_apply_BAUGD (t : S.IntTag_BAUGA)
+    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    C.laterV2_BAUGD 1 x (Sum.inl t) =
+      (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 x) (Sum.inl t) := by
+  simp only [BoundaryGaf02Chain.laterV2_BAUGD, Matrix.cons_val_zero, Matrix.cons_val_one]
+
+/-- `Ψ₂ ∘ Ψ₁` keeps the circle blocks (`Q₀^∂` is not touched by the later adjustments). -/
+private theorem circle_block_BAUGD (j : S.CircleIdx_BAUGD)
+    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    (C.Ψ 2 (C.Ψ 1 x)) (Sum.inl (Sum.inl j)) = x (Sum.inl (Sum.inl j)) :=
+  (adjust_keeps_block_V2_BAUGD S 2 (C.slot 2).map (C.Ψ 1 x) (.inl j)
+    (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j)).trans
+    (adjust_keeps_block_V2_BAUGD S 1 (C.slot 1).map x (.inl j)
+      (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j))
+
+/-- `Θ_j` keeps the circle blocks (`j = 0`). -/
+private theorem later_retains_circle_BAUGD (j : S.CircleIdx_BAUGD)
+    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    C.laterV2_BAUGD (S.markerStage_BAUGC (Sum.inl j)) x
+        (Sum.inl (S.markerTag_BAUGC (Sum.inl j))) =
+      x (Sum.inl (S.markerTag_BAUGC (Sum.inl j))) := by
+  simp only [BoundarySupplyCore.markerStage_BAUGC, BoundarySupplyCore.markerTag_BAUGC]
+  exact (laterV2_zero_apply_BAUGD C (.inl j) x).trans (circle_block_BAUGD C j x)
+
+/-- `Θ_j` keeps the slim blocks (`j = 2`, where `Θ₂ = id`). -/
+private theorem later_retains_slim_BAUGD (j : S.SlimIdx_BAUGD)
+    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    C.laterV2_BAUGD (S.markerStage_BAUGC (Sum.inr (Sum.inl j))) x
+        (Sum.inl (S.markerTag_BAUGC (Sum.inr (Sum.inl j)))) =
+      x (Sum.inl (S.markerTag_BAUGC (Sum.inr (Sum.inl j)))) := by
+  simp only [BoundarySupplyCore.markerStage_BAUGC, BoundarySupplyCore.markerTag_BAUGC]
+  rfl
+
+/-- `Θ_j` keeps the `edgeB` blocks (`j = 1`, through `π₁ ∘ Ψ₂`). -/
+private theorem later_retains_edgeB_BAUGD (j : S.EdgeIdx_BAUGD)
+    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    C.laterV2_BAUGD (S.markerStage_BAUGC (Sum.inr (Sum.inr j))) x
+        (Sum.inl (S.markerTag_BAUGC (Sum.inr (Sum.inr j)))) =
+      x (Sum.inl (S.markerTag_BAUGC (Sum.inr (Sum.inr j)))) := by
+  have h2 := adjust_keeps_block_V2_BAUGD S 2 (C.slot 2).map x (S.markerTag_BAUGC (.inr (.inr j)))
+    (S.edgeBTag_notMem_stageTagsV2_two_BAUGD j)
+  have hmem : (Sum.inl (Sum.inr (Sum.inr (.inl j))) :
+        S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count) ∈ (actualSlotsV2_BAUGD S).stageTagsAug 1 :=
+    Finset.inl_mem_disjSum.mpr (S.markerTag_mem_stageTagsV2_BAUGD (.inr (.inr j)))
+  simp only [BoundarySupplyCore.markerStage_BAUGC, BoundarySupplyCore.markerTag_BAUGC]
+  rw [laterV2_one_apply_BAUGD C (.inr (.inr (.inl j))) x]
+  change blockRestrict ((actualSlotsV2_BAUGD S).stageTagsAug 1) (C.Ψ 2 x)
+    (Sum.inl (Sum.inr (Sum.inr (.inl j)))) = _
+  rw [blockRestrict_apply, ite_eq_left hmem]
+  exact h2
+
 /-- **`Θ_j` keeps the blocks of the stage's own marker charts** (chart transport; closed
 `theta_retains_circle_BAS`, `theta_retains_edge_BAS`). -/
 theorem later_retains_V2_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) (hm : S.markerStage_BAUGC m = st)
     (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
     C.laterV2_BAUGD st x (Sum.inl (S.markerTag_BAUGC m)) = x (Sum.inl (S.markerTag_BAUGC m)) := by
-  subst hm
   rcases m with j | j | j
-  · have h1 := adjust_keeps_block_V2_BAUGD S 1 (C.slot 1).map x (.inl j)
-      (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j)
-    have h2 := adjust_keeps_block_V2_BAUGD S 2 (C.slot 2).map (C.Ψ 1 x) (.inl j)
-      (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j)
-    exact h2.trans h1
-  · rfl
-  · have hmem : (Sum.inl (S.markerTag_BAUGC (.inr (.inr j))) :
-        S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count) ∈ (actualSlotsV2_BAUGD S).stageTagsAug 1 :=
-      Finset.inl_mem_disjSum.mpr (S.markerTag_mem_stageTagsV2_BAUGD (.inr (.inr j)))
-    have h2 := adjust_keeps_block_V2_BAUGD S 2 (C.slot 2).map x (S.markerTag_BAUGC (.inr (.inr j)))
-      (S.edgeBTag_notMem_stageTagsV2_two_BAUGD j)
-    change blockRestrict ((actualSlotsV2_BAUGD S).stageTagsAug 1) (C.Ψ 2 x)
-      (Sum.inl (S.markerTag_BAUGC (.inr (.inr j)))) = _
-    rw [blockRestrict_apply, ite_eq_left hmem]
-    exact h2
+  · rw [← hm]
+    exact later_retains_circle_BAUGD C j x
+  · rw [← hm]
+    exact later_retains_slim_BAUGD C j x
+  · rw [← hm]
+    exact later_retains_edgeB_BAUGD C j x
+
 
 /-- The first and second adjustments are smooth at the chain's own inputs `g₁ p`, `g₂ p` (the
 CFS16 dichotomy: identity off `tsupport ψ`, tube otherwise). -/
