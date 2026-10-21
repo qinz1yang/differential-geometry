@@ -3569,27 +3569,43 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_window
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
           riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) := by
-  obtain ⟨fixed, c, hc, hfamily⟩ := exists_uniform_horn_cutoff_history_extension_at_scale_with_canonical_windows_precision_bound.{u}
+  obtain ⟨fixed, c, hc, hfamily⟩ :=
+    exists_uniform_horn_cutoff_history_extension_at_scale_with_canonical_windows_precision_bound.{u}
   refine ⟨fixed, c, hc, ?_⟩
   intro Dcap hDcap hDfit m accuracy haccuracy η hη
   obtain ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, hproduce⟩ := hfamily Dcap hDcap m accuracy haccuracy η hη
   refine ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, ?_⟩
   intro P₀ g₀ H initial htime D hstage hstart hinit ε Λ P hε Q hQscale hQnominal
   obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hNrecord, hTube, hrecord, hvol, hcap, hrecipe⟩ :=
+    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, _, hpayload⟩ :=
     hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
   refine ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hNrecord, hTube, ?_, hvol, hcap⟩
+    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, ?_⟩
+  refine ⟨hpayload.1, hpayload.2.1, hpayload.2.2.1, hpayload.2.2.2.1, hpayload.2.2.2.2.1,
+    hpayload.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, ?_,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
   intro hB
-  obtain ⟨G, hδG, hkG, hNG, hscaleG, eB, hlabel, hN, hS, hw, hi, hwin, hcap, hcanonical⟩ := hrecord hB
-  refine ⟨G, hδG, hkG, hNG, hscaleG, hcanonical ?_⟩
-  simpa only [hpD] using hDfit
+  obtain ⟨G, hδG, hkG, hNG, hscaleG, _, _, _, _, _, _, _, _, hcanonical⟩ :=
+    hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hB
+  have hpD := hpayload.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  exact ⟨G, hδG, hkG, hNG, hscaleG, hcanonical (by simpa only [hpD] using hDfit)⟩
 
 theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_original_neck_bounds :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ),
