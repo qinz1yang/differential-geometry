@@ -173,6 +173,7 @@ theorem zeroBlockCLM_stageZero_BPC (k : S.ZeroIdx_BAUGC) (q : W.pieceInterior �
 variable (a : S.CircleIdx_BAUGD) (Ac : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ²) (cc : S.IntTag_BAUGA → ℝ²)
   (A1 : S.IntTag_BAUGA → ℝ² →L[ℝ] ℝ) (c1 : S.IntTag_BAUGA → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
 
+set_option backward.isDefEq.lazyProjDelta false in
 /-- **The plateau step of (FM*), transported**: if the (TG) value bound holds at `q` (a point of
 the threshold-`8` core of `a`) and the circle chart `j` is in its plateau at `q`
 (`ζ_j(q) = 1`, `‖η_j(q)‖ ≤ 351/49`, `q ∈ B(j, 200ρ_j)`), the circle marker of `j` annihilates the
