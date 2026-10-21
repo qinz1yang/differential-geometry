@@ -242,11 +242,20 @@ theorem adjust_sub_le_BAUGD {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : 
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
   have hval := σ.map_value_BAUGD hx hball
-  have hstep := norm_adjustmentMap_sub_le_of_affine_BAUGD
-    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) (Φ.stageQ st)
-    (D.stagePlane st x) σ.map (Φ.cutoff st) hw hψ hval
-  calc ‖Φ.adjust st σ.map z - z‖
-      ≤ Ξ * D.stageRadius st sg x + ‖Φ.stageProj st z - x‖ := hstep
+  -- Expose the adjustment-map form once, outside the expensive instance comparison below.
+  have hadjust : Φ.adjust st σ.map =
+      adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (σ.map y))
+        (Φ.cutoff st) := rfl
+  rw [hadjust]
+  -- The `starProjection` instance arguments are only syntactically equal here; matching them
+  -- at reducible transparency avoids unfolding the `PiLp` norm and its `Finset` instance.
+  calc ‖adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (σ.map y))
+          (Φ.cutoff st) z - z‖
+      ≤ Ξ * D.stageRadius st sg x + ‖Φ.stageProj st z - x‖ := by
+        with_reducible
+          exact norm_adjustmentMap_sub_le_of_affine_BAUGD
+            (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) (Φ.stageQ st)
+            (D.stagePlane st x) σ.map (Φ.cutoff st) hw hψ hval
     _ = Ξ * r + ‖Φ.stageProj st z - x‖ := by rw [hr]
 
 /-- **One stage step, smoothness**: under the same tube membership, with the cutoff smooth at `z`,
