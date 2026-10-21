@@ -434,6 +434,24 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
     Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt hs
   let gm : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
+  let C : Equiv.Perm (Fin 4) → SmoothCcTensor g 0 4 := fun sigma =>
+    topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
+      (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) P V sigma
+  let Kern : (Fin 4 → Equiv.Perm (Fin 4)) → SmoothCcTensor g 0 4 := fun qq =>
+    (1 / 2 : Real) •
+      (C (qq 0) + C (qq 1) - C (qq 2) - C (qq 3))
+  let Riem : SmoothCcTensor g 0 4 :=
+    s • ((1 / 2 : Real) • (Kern qA + Kern qB))
+  let LieTerm : Fin 3 → SmoothCcTensor g 0 4 := fun i =>
+    epsilon i • ((1 / 2 : Real) •
+      (C (q i) + C ((q i).trans (Equiv.swap (0 : Fin 4) 1))))
+  let Lie : SmoothCcTensor g 0 4 :=
+    s • (∑ i : Fin 3, LieTerm i)
+  have hformVec :
+      (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
+          qA qB q epsilon s).toSection x =
+        ((2 : Real) • Riem + Lie).toSection x := by
+    dsimp only [ricciDeTurckTopOrderBilinearPairingAdjoint, C, Kern, Riem, LieTerm, Lie]
   let W : SmoothCcTensor g 0 2 := s • T
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       gm.inner y v w = g.inner y v w +
@@ -475,21 +493,9 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
   have hB0 : 0 ≤ B := mul_nonneg (mul_nonneg hCb0 hP0) hV0
   let N : SmoothCcTensor g 0 4 → Real := fun Q =>
     riemannianFiberNormSq (I := I) (M := M) g 0 4 x (Q.toSection x)
-  let Pair : Equiv.Perm (Fin 4) → SmoothCcTensor g 0 4 := fun sigma =>
-    topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V sigma
-  let Kern : (Fin 4 → Equiv.Perm (Fin 4)) → SmoothCcTensor g 0 4 := fun qq =>
-    (1 / 2 : Real) •
-      (Pair (qq 0) + Pair (qq 1) - Pair (qq 2) - Pair (qq 3))
-  let Riem : SmoothCcTensor g 0 4 :=
-    s • ((1 / 2 : Real) • (Kern qA + Kern qB))
-  let LieTerm : Fin 3 → SmoothCcTensor g 0 4 := fun i =>
-    epsilon i • ((1 / 2 : Real) •
-      (Pair (q i) + Pair ((q i).trans (Equiv.swap (0 : Fin 4) 1))))
-  let Lie : SmoothCcTensor g 0 4 :=
-    s • (LieTerm 0 + LieTerm 1 + LieTerm 2)
-  have hpair : ∀ sigma : Equiv.Perm (Fin 4), N (Pair sigma) ≤ B := by
+  have hpair : ∀ sigma : Equiv.Perm (Fin 4), N (C sigma) ≤ B := by
     intro sigma
-    simpa only [N, Pair, B, P0, V0, gm] using
+    simpa only [N, C, B, P0, V0, gm] using
       hpair0 g gm W P V htie hdelta_half hdelta0 hWbound sigma x
   have hNadd : ∀ Q R : SmoothCcTensor g 0 4,
       N (Q + R) ≤ 2 * N Q + 2 * N R := by
@@ -513,22 +519,22 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
       Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
   have hkernel : ∀ qq : Fin 4 → Equiv.Perm (Fin 4), N (Kern qq) ≤ 4 * B := by
     intro qq
-    exact quadratic_kernel_bound N Pair B hNadd hNsub hNsmul hpair qq
+    exact quadratic_kernel_bound N C B hNadd hNsub hNsmul hpair qq
   have hriem : N Riem ≤ 4 * B :=
     quadratic_riemannian_part_bound N Kern B s hNadd hNsmul hkernel hB0 hs2 qA qB
   have hlieTerm : ∀ i : Fin 3, N (LieTerm i) ≤ B := by
     intro i
-    exact quadratic_lie_term_bound N Pair B hNadd hNsmul hpair q epsilon hepsilon hB0 i
-  have hlie : N Lie ≤ 10 * B :=
-    quadratic_lie_part_bound N LieTerm B s hNadd hNsmul hlieTerm hB0 hs2
-  have hform :
-      ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
-          qA qB q epsilon s = (2 : Real) • Riem + Lie := by
-    simp only [ricciDeTurckTopOrderBilinearPairingAdjoint, Riem, Lie, Kern, LieTerm, Pair, gm,
-      Fin.sum_univ_three]
+    exact quadratic_lie_term_bound N C B hNadd hNsmul hpair q epsilon hepsilon hB0 i
+  have hLie3 : Lie = s • (LieTerm 0 + LieTerm 1 + LieTerm 2) := by
+    simp only [Lie, Fin.sum_univ_three]
+  have hlie : N Lie ≤ 10 * B := by
+    rw [hLie3]
+    exact quadratic_lie_part_bound N LieTerm B s hNadd hNsmul hlieTerm hB0 hs2
   have htop : N (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V
       hdelta hdeltaZ qA qB q epsilon s) ≤ 52 * B := by
-    rw [hform]
+    dsimp only [N]
+    rw [hformVec]
+    change N ((2 : Real) • Riem + Lie) ≤ 52 * B
     have hadd := hNadd ((2 : Real) • Riem) Lie
     rw [hNsmul] at hadd
     norm_num at hadd
