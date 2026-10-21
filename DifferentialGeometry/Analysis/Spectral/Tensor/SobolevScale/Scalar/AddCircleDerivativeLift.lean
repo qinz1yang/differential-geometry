@@ -161,20 +161,36 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterDerivative_lift
         tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by push_cast; linarith : (n : ℝ) + 2 ≤ ((n + 1 : ℕ) : ℝ) + 2))).compLpL
             2 (timeMeasure T) w = u := by
-  let A := ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionState g n)
-  let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionDerivative g n)
-  let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let E := PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))
+  let F := PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 2))
+  let A : E →L[ℝ] F :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionState g n)
+  let B : E →L[ℝ] F :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionDerivative g n)
+  let K : F →L[ℝ] E := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : (n : ℝ) + 2 ≤ ((n + 1 : ℕ) : ℝ) + 2))
-  let w := A.compLpL 2 (timeMeasure T) u - B.compLpL 2 (timeMeasure T) v
+  let w : timeL2 F T := A.compLpL 2 (timeMeasure T) u - B.compLpL 2 (timeMeasure T) v
+  have hKsub : ∀ (K : F →L[ℝ] E) (A B : E →L[ℝ] F) (u v : timeL2 E T),
+      K.compLpL 2 (timeMeasure T) (A.compLpL 2 (timeMeasure T) u -
+        B.compLpL 2 (timeMeasure T) v) =ᵐ[timeMeasure T]
+        fun t => K (A (u t) - B (v t)) := by
+    intro K A B u v
+    have hcomp := K.coeFn_compLpL (A.compLpL 2 (timeMeasure T) u -
+      B.compLpL 2 (timeMeasure T) v)
+    have hsub := Lp.coeFn_sub (A.compLpL 2 (timeMeasure T) u)
+      (B.compLpL 2 (timeMeasure T) v)
+    have hA := A.coeFn_compLpL u
+    have hB := B.coeFn_compLpL v
+    filter_upwards [hcomp, hsub, hA, hB] with t hcomp' hsub' hA' hB'
+    rw [hcomp', hsub']
+    simp only [Pi.sub_apply, hA', hB']
+  have hK := hKsub K A B u v
   refine ⟨w, ?_⟩
   change K.compLpL 2 (timeMeasure T) w = u
   apply Lp.ext
-  filter_upwards [K.coeFn_compLpL w, Lp.coeFn_sub (A.compLpL 2 (timeMeasure T) u)
-    (B.compLpL 2 (timeMeasure T) v), A.coeFn_compLpL u, B.coeFn_compLpL v, h]
-    with t hK hw hA hB ht
-  rw [hK]
-  rw [show w t = A (u t) - B (v t) by exact hw.trans (congrArg₂ (· - ·) hA hB)]
+  filter_upwards [hK, h] with t hK' ht
+  rw [hK']
   apply PiLp.ext
   intro i
   have hi : derivativeHsNext g n (u t i) =
