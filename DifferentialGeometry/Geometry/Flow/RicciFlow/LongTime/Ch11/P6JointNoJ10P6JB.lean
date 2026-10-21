@@ -557,14 +557,99 @@ theorem canonicalLateTimeCore_of_jointWN_noJ10_P6JB :
         hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
         hQρ hroom hball hdistσ hev hlt
       clear hB hT₀m hQm hrest hanti hcan hder
-      obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-        hscaleK,
-        hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
-        hscalU⟩ :=
-        hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-          σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-          hdistσ hev hlt
-      clear hgap hlate htime hsmallo hvolo hT₀l hwin' hroomT hradii hQρ hball
+      have hJpack := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
+        hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
+        hQρ hroom hball hdistσ hev hlt
+      clear hgap
+      refine Exists.elim hJpack ?_
+      clear hJpack
+      intro p hJpack
+      refine Exists.elim hJpack ?_
+      clear hJpack
+      intro pF hJpack
+      refine Exists.elim hJpack ?_
+      clear hJpack
+      intro Qs hJpack
+      refine Exists.elim hJpack ?_
+      clear hJpack
+      intro T₀g hJpack
+      refine Exists.elim hJpack ?_
+      clear hJpack
+      intro recordsK hJpack
+      refine Exists.elim hJpack ?_
+      clear hJpack
+      intro a₀ hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hT₀' hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hNonemptyF hJpack
+      obtain ⟨recordsF⟩ := hNonemptyF
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro ha₀ hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hHI hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hcanK hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hδF hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hacc hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hrad hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hord hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hscaleK hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hbirthA hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hslabK hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hcwpL hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hκdEx hJpack
+      refine Exists.elim hκdEx ?_
+      clear hκdEx
+      intro κd hκdEx
+      refine And.elim ?_ hκdEx
+      clear hκdEx
+      intro hκd hvolK
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hdistC hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hdistW hJpack
+      refine And.elim ?_ hJpack
+      clear hJpack
+      intro hκg hscalU
+      refine Exists.elim hκg ?_
+      clear hκg
+      intro κ hκg
+      refine Exists.elim hκg ?_
+      clear hκg
+      intro ρV hκg
+      refine And.elim ?_ hκg
+      clear hκg
+      intro hκ hκg
+      refine And.elim ?_ hκg
+      clear hκg
+      intro hρV hκR
+      clear hlate htime hsmallo hvolo hT₀l hwin' hroomT hradii hQρ hball
       obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
         hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
           ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
