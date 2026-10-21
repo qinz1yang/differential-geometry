@@ -662,9 +662,9 @@ theorem edge_assemble_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
     (by linarith only [hc1]) (by linarith only [hc1]) hcont hsecv
     ?_ hρs hplat
   · intro a ha
-    exact (hxC a ha).2.1
+    convert (hxC a ha).2.1 using 3
   · intro a ha
-    exact (hxC a ha).2.2.1
+    convert (hxC a ha).2.2.1 using 3
   · intro w hw
     obtain ⟨y, sw, -, h1, h2, h3⟩ := hMW w hw
     exact ⟨y, sw, h1, h2, h3⟩
