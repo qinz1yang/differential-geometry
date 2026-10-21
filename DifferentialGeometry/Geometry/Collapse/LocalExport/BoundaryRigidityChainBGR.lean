@@ -174,13 +174,17 @@ theorem stageCloud_two_of_tsupport_BGR
     Φ.stageProj 2 (S.boundaryOriginalMap p) ∈ Φ.stageCloud 2 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  obtain ⟨q, hq, j, hj, hd, hη⟩ := C.cutoff_bindings.2.2.2.2.2.1 p h
-  have hj' : j ∈ S.family.slim.finite_centres.toFinset :=
-    S.family.slim.finite_centres.mem_toFinset.mpr hj
-  have h5 : (10 : ℝ) ^ 5 * Δ = 100000 * Δ := by norm_num
-  rw [h5] at hη
-  have hmem : q ∈ S.markerCore7_BAUGC (Sum.inr (Sum.inl ⟨j, hj'⟩)) := ⟨hd, hη.le⟩
-  exact ⟨q, hcore 2 (Set.mem_iUnion₂.mpr ⟨Sum.inr (Sum.inl ⟨j, hj'⟩), rfl, hmem⟩),
+  have hB := C.cutoff_bindings
+  simp only [BoundaryGaf02Chain.g₂, BoundaryGaf02Chain.g₁, BoundaryGaf02Chain.Ψ,
+    Function.comp_apply] at h
+  obtain ⟨q, hq, j, hj, hd, hη⟩ := hB.2.2.2.2.2.1 p h
+  have hη' : |S.slimEta_BIF j q| ≤ 7 * (100000 * Δ) := by
+    rw [show (100000 : ℝ) = 10 ^ 5 by norm_num]
+    exact hη.le
+  have hq_core : q ∈ ⋃ m ∈ {m : S.MarkerIdx_BAUGC | S.markerStage_BAUGC m = 2},
+      S.markerCore7_BAUGC m :=
+    mem_actualSlots_stageCore_slim_BAUGD S hj hd hη'
+  exact ⟨q, hcore 2 hq_core,
     congrArg (fun y => Φ.stageProj 2 (S.boundaryOriginalMap y)) hq⟩
 
 include C in
