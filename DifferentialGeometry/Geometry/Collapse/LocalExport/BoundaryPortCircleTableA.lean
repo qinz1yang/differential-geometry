@@ -223,14 +223,28 @@ theorem circleTable_TG_BPC {eg : ℝ}
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.circle.centres) := ha
-  have h := hTG ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩ x hx.1 hx.2
+  let i : S.CircleIdx_BAUGD := ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩
+  have hi : i.1 = a := rfl
+  rw [← hi] at hx ⊢
+  rw [← hi] at ha
+  have hi_mem : i.1 ∈ (letI := inducedMetricSpace S.completion.metric
+      letI := S.completion.complete
+      S.family.circle.centres) := ha
+  have h := hTG i x hx.1 hx.2
+  have hmodel : (⇑(ContinuousLinearMap.id ℝ (BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))) ∘
+      S.circleStageModel_BPC Acf ccf A1f c1f Bτf cτf i.1) =
+      S.circleModelOf_BPC i (Acf i) (ccf i) (A1f i) (c1f i) (Bτf i) (cτf i) := by
+    rw [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf hi_mem]
   constructor
-  · simp only [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha',
-      S.blockRestrict_stageTagsV2_zero_BPC]
+  · rw [hmodel, S.blockRestrict_stageTagsV2_zero_BPC]
     exact h.1
   · intro w
-    simp only [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha',
-      S.blockRestrict_stageTagsV2_zero_BPC]
+    have hderiv := mvfderiv_congr_BDFB (I := 𝓘(ℝ, E3))
+      (f := fun y : W.pieceInterior ⊤ => blockRestrict (S.stageTagsV2_BAUGD 0)
+        (S.interiorMapOn_BAUGA y)) (f' := S.interiorMapOn_BAUGA)
+      (Filter.Eventually.of_forall (fun y =>
+        S.blockRestrict_stageTagsV2_zero_BPC (S.interiorMapOn_BAUGA y))) w
+    rw [hmodel, hderiv]
     exact h.2 w
 
 /-- **(SCL)** the scale block of the derivative of the model is zero. -/
