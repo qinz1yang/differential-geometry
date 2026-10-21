@@ -225,21 +225,23 @@ theorem tcp06_centre_pps_GAF5
               BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   subst hpx
-  have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
-  have hpoint := tcp06_point_KA8 P hΛ hΛ200 hj j rfl Φ hsm2 hown (fun a => (hb a).2) hΓ hΓ1 hsg
+  have hpoint := tcp06_point_KA8 P hΛ hΛ200
+    ((Set.Finite.mem_toFinset _).mp j.2) j rfl Φ hsm2 hown (fun a => (hb a).2) hΓ hΓ1 hsg
     hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   have hrank := fun q (hq : cgpGlobalMap P.toLocalChartFamily P.zero q =
       cgpGlobalMap P.toLocalChartFamily P.zero p) =>
-    tcp06_rank_point_KA8 P hβ hγβ hj j rfl Φ hsm2 hown (fun a => (hb a).1) heg1
-      (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
-  refine ⟨_, hpoint.1, hpoint.2, ⟨j, hrank⟩, ?_, fun q hq a ha => ?_⟩
+    tcp06_rank_point_KA8 P hβ hγβ ((Set.Finite.mem_toFinset _).mp j.2) j rfl Φ hsm2 hown
+      (fun a => (hb a).1) heg1 (fun y hy hyη => (hTG y hy hyη).2) hp hηp hq
+  refine ⟨_, hpoint.1, hpoint.2, ⟨j, hrank⟩, ?_, ?_⟩
   · intro w hw
     obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
     rw [LinearMap.mem_ker]
     exact hscale _ u
-  have hfm := tcp06_full_marker_KA8 P hj j rfl hp (le_trans hηp (by norm_num)) hq
+  intro q hq a ha
+  have hfm := tcp06_full_marker_KA8 P ((Set.Finite.mem_toFinset _).mp j.2) j rfl hp
+    (le_trans hηp (by norm_num)) hq
   have hsc := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
   have hrj := hρ j.1
   have hsa : ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ j.1 / 2 := by
