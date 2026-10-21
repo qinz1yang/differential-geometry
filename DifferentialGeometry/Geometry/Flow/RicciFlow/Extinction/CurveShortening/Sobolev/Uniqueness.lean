@@ -1115,10 +1115,8 @@ private theorem circle_continuous_state_eq_on_of_radius
   intro K P Q D m d q L outer T r δ houter hr hrOuter hδ hδT hδr
     A B Ca Cb hA hB hA0 f₀ W₁ W₂ u₁ u₂ field₁ field₂ force₁ force₂
     htrace hfield₁ hfield₂ hforce₁ hforce₂ hlink₁ hlink₂ hpde₁ hpde₂ hstates hcontract
-  let alpha : ℝ → CircleHsPi g ι (((1 : ℕ) : ℝ) + 1) →
-      TensorHs g 0 0 ((1 : ℕ) : ℝ) := extendClosedBall houter.le A
-  let reaction : ℝ → CircleHsPi g ι (((1 : ℕ) : ℝ) + 1) →
-      CircleHsPi g ι ((1 : ℕ) : ℝ) := extendClosedBall houter.le B
+  let alpha := extendClosedBall houter.le A
+  let reaction := extendClosedBall houter.le B
   have haBounds := extendClosedBall_bounds houter.le hr hrOuter A Ca hA
   have hbBounds := extendClosedBall_bounds houter.le hr hrOuter B Cb hB
   have haclose : ∀ t ∈ Icc (0 : ℝ) r, ∀ z, ‖z‖ ≤ r →
@@ -1155,19 +1153,12 @@ private theorem circle_continuous_state_eq_on_of_radius
     filter_upwards [hfield₂s, htime] with t ht hs
     rw [ht]
     exact (hstates t hs).2
-  have hcontract' :
-      (‖m‖ * (Ca : ℝ) * ‖Q‖) * r * (1 + (δ - 0)) +
-        (‖m‖ * (Ca : ℝ) * ‖Q f₀‖ + (Cb : ℝ) + ‖d‖ * ‖D‖) *
-          Real.sqrt (δ - 0) * Real.sqrt (1 + (δ - 0)) +
-        (‖m‖ * (Ca : ℝ) * ‖Q‖) * Real.sqrt (1 + (δ - 0)) *
-          (‖field₁s‖ + ‖field₂s‖) < 1 := by
-    simpa only [field₁s, field₂s] using hcontract
   have huEq := circle_physical_strongPair_eq g hr hrOuter hδs hδsr Ca Cb
     alpha reaction haBounds.1 haclose hbBounds.1 f₀ W₁ W₂ u₁s u₂s
     field₁s field₂s force₁s force₂s htraces hfield₁s hfield₂s
     (timeL2.slice_zero_ae_imp_eq force₁ hδT hforce₁)
     (timeL2.slice_zero_ae_imp_eq force₂ hδT hforce₂)
-    hlink₁s hlink₂s hpde₁s hpde₂s hstate₁s hstate₂s hcontract'
+    hlink₁s hlink₂s hpde₁s hpde₂s hstate₁s hstate₂s hcontract
   exact circle_initial_slice_eqOn_of_eq hδT u₁ u₂ huEq
 
 private theorem circle_continuous_state_local_uniqueness
