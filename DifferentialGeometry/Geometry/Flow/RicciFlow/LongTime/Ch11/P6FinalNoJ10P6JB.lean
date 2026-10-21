@@ -1834,61 +1834,16 @@ theorem false_of_jointPrefix_final_exp_noJ10_P6JB :
   intro P g F q T₀ Qt hgapJF A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT
     aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin
     hwin' hroomT hradii hQρ hroom hball hdistσ hfin hlt
-  refine Exists.elim (hgapJF A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1
-    hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
-    hQρ hroom hball hdistσ hfin hlt) (fun Ctime₀ hpack1 => ?_)
-  refine Exists.elim hpack1 (fun phi hpack2 => ?_)
-  refine Exists.elim hpack2 (fun Q hpack3 => ?_)
-  refine Exists.elim hpack3 (fun T₀K hpack4 => ?_)
-  refine Exists.elim hpack4 (fun p hpack5 => ?_)
-  refine Exists.elim hpack5 (fun pF hpack6 => ?_)
-  refine Exists.elim hpack6 (fun recordsK hpack7 => ?_)
-  refine Exists.elim hpack7 (fun a₀ hpack8 => ?_)
+  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, hpack8⟩ :=
+    hgapJF A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1
+      hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
+      hQρ hroom hball hdistσ hfin hlt
   obtain ⟨recordsF⟩ := hpack8.1
-  have hpart1 := hpack8.2
-  have hphi := hpart1.1
-  have hpart2 := hpart1.2
-  have hHI := hpart2.1
-  have hpart3 := hpart2.2
-  have hcanK := hpart3.1
-  have hpart4 := hpart3.2
-  have hδF := hpart4.1
-  have hpart5 := hpart4.2
-  have hacc := hpart5.1
-  have hpart6 := hpart5.2
-  have hrad := hpart6.1
-  have hpart7 := hpart6.2
-  have hord := hpart7.1
-  have hpart8 := hpart7.2
-  have hscaleK := hpart8.1
-  have hpart9 := hpart8.2
-  have hbirthA := hpart9.1
-  have hpart10 := hpart9.2
-  have hpinchK0 := hpart10.1
-  have hpart11 := hpart10.2
-  have hpinchF := hpart11.1
-  have hpart12 := hpart11.2
-  have hslabK := hpart12.1
-  have hpart13 := hpart12.2
-  have hderF := hpart13.1
-  have hpart14 := hpart13.2
-  have hT₀a := hpart14.1
-  have hpart15 := hpart14.2
-  have hnotK := hpart15.1
-  have hpart16 := hpart15.2
-  obtain ⟨κd, hκd, hvolK⟩ := hpart16.1
-  have hpart17 := hpart16.2
-  obtain ⟨aP, haP, hpinL⟩ := hpart17.1
-  have hpart18 := hpart17.2
-  have hdistQ := hpart18.1
-  have hpart19 := hpart18.2
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hpart19.1
-  have hpart20 := hpart19.2
-  have hclosG := hpart20.1
-  have hclosGF := hpart20.2
+  obtain ⟨hphi, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK,
+    hderF, hT₀a, hnotK, ⟨κd, hκd, hvolK⟩, ⟨aP, haP, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩,
+    hclosG, hclosGF⟩ := hpack8.2
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
-  have hqR : ∀ n : ℕ, (n : ℝ) + 1 < R n := hlt
   have hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - B / R n := by
     intro B
     rcases le_or_gt B 0 with hB0 | hB0
@@ -1903,7 +1858,7 @@ theorem false_of_jointPrefix_final_exp_noJ10_P6JB :
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (recordsK := recordsK) recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA
     hpinchK0 (fun n => hpinchF n _) hslabK (fun n => hderF n _)
-    (fun n => (hqR n).trans_eq (hRn n)) (fun n => hnotK n (yG n) (hyG n)) Kh rfl σ y R
+    (fun n => (hlt n).trans_eq (hRn n)) (fun n => hnotK n (yG n) (hyG n)) Kh rfl σ y R
     (fun _ => rfl) hyG hRn hRpos hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL 4
     (by norm_num) hgood hwin hdistQ (Aκ := A + 3) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
     hκRF hclosGF hsel
