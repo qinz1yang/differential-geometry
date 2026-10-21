@@ -562,10 +562,6 @@ private theorem curvature_pullback_rank_and_kernel
     simpa only [map_zero, add_zero] using hevolA q hq z
   have hAeq' (q : ℝ) (hq : q ∈ Ioc 0 T) (x : M) : A q x = R q x :=
     hAeq q (hTJ ⟨hq.1.le, hq.2⟩) x
-  have hfinrank_eq (q : ℝ) (hq : q ∈ Ioc 0 T) (x : M) :
-      Module.finrank ℝ (A q x).range = Module.finrank ℝ (R q x).range :=
-    congrArg (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) =>
-      Module.finrank ℝ B.range) (hAeq' q hq x)
   have hrank : ∀ t ∈ Ioc 0 T, ∀ x y,
       Module.finrank ℝ (A t x).range = Module.finrank ℝ (A t y).range :=
     (DifferentialGeometry.Analysis.Parabolic.curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
@@ -600,37 +596,22 @@ private theorem curvature_pullback_rank_and_kernel
       hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro t ht x y
-    exact (hfinrank_eq t ht x).symm.trans
-      ((hrank t ht x y).trans (hfinrank_eq t ht y))
+    rw [← hAeq' t ht x, ← hAeq' t ht y]
+    exact hrank t ht x y
   · intro t ht
     obtain ⟨ε, hε, hk⟩ := hkernel t ht
     refine ⟨ε, hε, ?_⟩
     intro q hq x
     have hqT : q ∈ Ioc 0 T :=
       ⟨(sub_nonneg.mpr hε.2).trans_lt hq.1, hq.2.trans ht.2⟩
-    have h := hk q hq x
-    have hqker := congrArg
-      (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) => B.ker) (hAeq' q hqT x)
-    have htker := congrArg
-      (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) => B.ker) (hAeq' t ht x)
-    have hqrange := congrArg
-      (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) => B.range) (hAeq' q hqT x)
-    have htrange := congrArg
-      (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) => B.range) (hAeq' t ht x)
-    exact ⟨hqker.symm.trans (h.1.trans htker), hqrange.symm.trans (h.2.trans htrange)⟩
+    rw [← hAeq' q hqT x, ← hAeq' t ht x]
+    exact hk q hq x
   · intro t ht x v hv
-    have hvA : A t x v = 0 :=
-      (congrArg (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) => B v)
-        (hAeq' t ht x)).trans hv
-    have heq := congrArg
-      (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) =>
-        curvatureOperatorReactionEndomorphism3 B.toLinearMap v) (hAeq' t ht x)
-    exact heq.symm.trans (hreaction t ht x v hvA)
+    rw [← hAeq' t ht x] at hv ⊢
+    exact hreaction t ht x v hv
   · intro t ht x
-    rcases htri t ht x with h | h | h
-    · exact Or.inl ((hfinrank_eq t ht x).symm.trans h)
-    · exact Or.inr (Or.inl ((hfinrank_eq t ht x).symm.trans h))
-    · exact Or.inr (Or.inr ((hfinrank_eq t ht x).symm.trans h))
+    rw [← hAeq' t ht x]
+    exact htri t ht x
   · intro t ht
     obtain ⟨hιt, hc⟩ := hcov_eq t (hTJ ⟨ht.1.le, ht.2⟩)
     refine ⟨hιt, ?_⟩
