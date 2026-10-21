@@ -188,10 +188,25 @@ theorem final_factor_one_V2_BAUGD (p : W.Carrier) :
 /-- **The final factorization** `f_j = Θ_j ∘ f_j⁰` at EVERY point (D69-2). -/
 theorem final_factor_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = C.laterV2_BAUGD st (C.nativeStageMap_BIFc st p) := by
-  refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
-  · exact C.final_factor_zero_V2_BAUGD p
-  · exact C.final_factor_one_V2_BAUGD p
-  · rfl
+  have h0 := C.final_factor_zero_V2_BAUGD p
+  have h1 := C.final_factor_one_V2_BAUGD p
+  refine Fin.cases
+    (motive := fun st => C.stageMap st p = C.laterV2_BAUGD st (C.nativeStageMap_BIFc st p)) ?_ ?_ st
+  · simpa only [BoundaryGaf02Chain.stageMap, BoundaryGaf02Chain.nativeStageMap_BIFc,
+      BoundaryGaf02Chain.laterV2_BAUGD, BoundaryGaf02Chain.stage,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ] using h0
+  · intro i
+    refine Fin.cases
+      (motive := fun i : Fin 2 => C.stageMap i.succ p = C.laterV2_BAUGD i.succ (C.nativeStageMap_BIFc i.succ p))
+      ?_ ?_ i
+    · exact h1
+    · intro j
+      refine Fin.cases
+        (motive := fun j : Fin 1 => C.stageMap j.succ.succ p = C.laterV2_BAUGD j.succ.succ (C.nativeStageMap_BIFc j.succ.succ p))
+        ?_ ?_ j
+      · rfl
+      · intro k
+        exact Fin.elim0 k
 
 /-- **`Θ_j` keeps the blocks of the stage's own marker charts** (chart transport; closed
 `theta_retains_circle_BAS`, `theta_retains_edge_BAS`). -/
@@ -301,10 +316,26 @@ theorem later_contDiffAt_one_V2_BAUGD (p : W.Carrier) :
 /-- **`Θ_j` is smooth at every native image point** `f_j⁰(p)`. -/
 theorem later_contDiffAt_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.laterV2_BAUGD st) (C.nativeStageMap_BIFc st p) := by
-  refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
-  · exact C.later_contDiffAt_zero_V2_BAUGD p
-  · exact C.later_contDiffAt_one_V2_BAUGD p
-  · exact contDiffAt_id
+  have h0 := C.later_contDiffAt_zero_V2_BAUGD p
+  have h1 := C.later_contDiffAt_one_V2_BAUGD p
+  refine Fin.cases
+    (motive := fun st => ContDiffAt ℝ ∞ (C.laterV2_BAUGD st) (C.nativeStageMap_BIFc st p)) ?_ ?_ st
+  · simpa only [BoundaryGaf02Chain.laterV2_BAUGD, BoundaryGaf02Chain.nativeStageMap_BIFc,
+      BoundaryGaf02Chain.stage, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two, Matrix.cons_val_succ] using h0
+  · intro i
+    refine Fin.cases
+      (motive := fun i : Fin 2 =>
+        ContDiffAt ℝ ∞ (C.laterV2_BAUGD i.succ) (C.nativeStageMap_BIFc i.succ p)) ?_ ?_ i
+    · exact h1
+    · intro j
+      refine Fin.cases
+        (motive := fun j : Fin 1 =>
+          ContDiffAt ℝ ∞ (C.laterV2_BAUGD j.succ.succ)
+            (C.nativeStageMap_BIFc j.succ.succ p)) ?_ ?_ j
+      · exact contDiffAt_id
+      · intro k
+        exact Fin.elim0 k
 
 /-- The native map through the stage adjustment: `f_st⁰(p) = π_st Ψ_st(g_st p)`. -/
 theorem native_eq_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
