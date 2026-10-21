@@ -113,7 +113,11 @@ theorem edge_submersion_interior_OWF (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000
   have h1 := surjective_mfderiv_clm_comp_OWF realToFin1_OWF hfd
     (C.final_submersion_edge_BBP hσ hb j hd
       (by linarith only [hη5, hΔ]) (by linarith only [ht5, hΔ]))
-  have hfd1 := (((S.edgeKappa1_OWF j).contDiff.comp_contMDiff hstage) q.val).mdifferentiableAt (by simp)
+  have hfd1 : MDifferentiableAt W.model 𝓘(ℝ, ℝ¹)
+      (fun p => S.edgeKappa1_OWF j (C.toChain.stageMap 1 p)) q.val := by
+    simpa only [BoundarySupplyCore.edgeKappa1_OWF, ContinuousLinearMap.comp_apply,
+      Function.comp_def] using
+      (realToFin1_OWF : ℝ →L[ℝ] ℝ¹).differentiableAt.comp_mdifferentiableAt hfd
   exact surjective_mfderiv_comp_val_OWF q hfd1 h1
 
 /-- **Local one-sheet, edge stage** (`κ¹_j` on `Z₁` near `f₁⁰(q)`). -/
