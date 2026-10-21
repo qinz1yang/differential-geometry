@@ -195,8 +195,11 @@ theorem actualZeroDomain_subset_ball_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 
     S.family.zero.zero_center k.1 _
   rw [C.actualZeroDomain_eq_image_BGR hT1 he k]
   rintro _ ⟨x, hx, rfl⟩
-  have hb := zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap_BGR
-    (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) hx
+  have hsub := by
+    with_reducible
+      exact zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap_BGR
+        (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
+  have hb := hsub hx
   rw [hc, mem_ball] at hb
   have hlt : dist x k.1 < S.zeroRadius_BAUGC k := by
     change dist x k.1 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius
@@ -225,8 +228,10 @@ theorem actualZeroDomain_cover_BGR (hΔ : 1 ≤ Δ) (hT : 1600 * (1000000 * Δ) 
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hc : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center = k.1 :=
     S.family.zero.zero_center k.1 _
-  have hin := closedBall_subset_interior_zspDomain_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he40 k)
+  have hin := by
+    with_reducible
+      exact closedBall_subset_interior_zspDomain_BGR S.family.toLocalPacketsOnB S.family.zero k
+        C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he40 k)
   rw [hc] at hin
   have hqin : q ∈ interior (zspDomain_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
       C.zeroBindMap_BGR) := by
@@ -260,11 +265,16 @@ theorem isCompact_actualZeroDomain_BGR (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : 
   have hT1 : 1 ≤ T := by nlinarith only [hT, hΔ]
   have hT0 : 0 < T := by linarith only [hT1]
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  have hcl := isClosed_zspDomain_BGR S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap_BGR
-    (C.contMDiff_zeroBindMap_BGR hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb (by linarith only [he]))
-    (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) he
-  have hsub := zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
+  have he10 : e ≤ 1 / 10 := by linarith only [he]
+  have hcl := by
+    with_reducible
+      exact isClosed_zspDomain_BGR S.family.toLocalPacketsOnB S.family.zero k C.zeroBindMap_BGR
+        (C.contMDiff_zeroBindMap_BGR hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he10)
+        (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k) he
+  have hsub := by
+    with_reducible
+      exact zspDomain_subset_ball_BGR S.family.toLocalPacketsOnB S.family.zero k
+        C.zeroBindMap_BGR (C.delta_zero_lt_BGR hΔ hT) (C.zeroBind_ZE_BGR hT0 he k)
   have hK : IsCompact (zspDomain_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
       C.zeroBindMap_BGR) :=
     (isCompact_closedBall _ _).of_isClosed_subset hcl (hsub.trans ball_subset_closedBall)
