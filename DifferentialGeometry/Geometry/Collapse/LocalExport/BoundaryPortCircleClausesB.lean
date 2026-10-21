@@ -244,40 +244,46 @@ theorem circle_full_marker_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     S.markerCLM_BAUGC (.inl j) y = S.rho j.1 ∧
       ∀ v : ℝ², ((fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) (S.circleEta_BIF a.1 q) v)
         (S.markerTag_BAUGC (.inl j))).snd = 0 := by
-  subst hqy
   have hrj := S.rho_pos j.1
-  have hcp := S.circle_cutoff_eq_one_BPC j hpd (by linarith only [hpη])
-  have hp8 := S.stageProj_mem_stageCloudEnlarged_zero_BPC j hpd (by linarith only [hpη])
-  have hq8 := S.stageProj_mem_stageCloudEnlarged_zero_BPC a hqd (by linarith only [hqη])
-  -- (FD): the contributor is within `ρ_j/50`
+  have hcp := S.circle_cutoff_eq_one_BPC j hpd (hpη.trans (by norm_num))
+  have hq8 := S.stageProj_mem_stageCloudEnlarged_zero_BPC a hqd (hqη.trans (by norm_num))
+  -- the `j`-block of `f(p)` is full
+  have hfullp : S.circleMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 0
+      (S.boundaryOriginalMap p.val)) = S.rho j.1 := by
+    rw [S.circleMarker_stageZero_BPC j p, hcp, mul_one]
+  -- the `j`-marker is full at `f(q)` as well
+  have hqfull : ∃ i : S.CircleIdx_BAUGD, S.circleMarker_BAUGD i y = S.rho i.1 := by
+    obtain ⟨i, hi⟩ := S.circle_full_marker_BPC hq8
+    exact ⟨i, by rw [hqy] at hi; exact hi⟩
+  -- (FD): the contributor is within `ρ_j/50`; the abstract lemma is instantiated on the two
+  -- contributing preimages only, so no subtype/global full-marker hypothesis is formed.
   have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val))
       ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) < S.rho j.1 / 50 := by
-    have h := contributor_dist_lt_fiftieth_of_full_marker
-      (P := {z : W.pieceInterior ⊤ // (actualSlotsV2_BAUGD S).stageProj 0
-        (S.boundaryOriginalMap z.val) ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 0})
-      (fun z => (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap z.1.val))
-      (fun z => S.rho z.1.val) (fun j : S.CircleIdx_BAUGD => S.circleMarker_BAUGD j)
-      (fun j : S.CircleIdx_BAUGD => S.rho j.1) (fun j => S.rho_pos j.1)
-      (fun j => S.lipschitzWith_circleMarker_BPC j) (fun z => S.circle_full_marker_BPC z.2)
-      (fun j z h => S.circle_marker_scale_BPC hΛ hΔ1 hΛΔ hV hβ1 hb j z.1 h) hε hσ hσε
-      ⟨rx, by rw [hrx]; exact hp8⟩ ⟨ry, by rw [hry]; exact hq8⟩ j
-      (by
-        change S.circleMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 0
-          (S.boundaryOriginalMap rx.val)) = S.rho j.1
-        rw [hrx, S.circleMarker_stageZero_BPC j p, hcp, mul_one])
-      (by
-        obtain ⟨z, hz1, hz2⟩ := hmeet
-        refine ⟨z, ?_, ?_⟩
-        · change z ∈ closedBall ((actualSlotsV2_BAUGD S).stageProj 0
-            (S.boundaryOriginalMap ry.val)) (80 * εc⁻¹ * (σ' * S.rho ry.val))
-          rw [hry]
-          exact hz1
-        · change z ∈ ball ((actualSlotsV2_BAUGD S).stageProj 0
-            (S.boundaryOriginalMap rx.val)) (8 * εc⁻¹ * (σ' * S.rho rx.val))
-          rw [hrx]
-          exact hz2)
-    beta_reduce at h
-    rw [hry, hrx] at h
+    have h : dist y ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) <
+        S.rho j.1 / 50 :=
+      contributor_dist_lt_fiftieth_of_full_marker
+        (P := Bool)
+        (f := fun k => cond k
+          ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)) y)
+        (ρ := fun k => cond k (S.rho rx.val) (S.rho ry.val))
+        (marker := fun i x => S.circleMarker_BAUGD i x)
+        (R := fun i => S.rho i.1)
+        (fun i => S.rho_pos i.1)
+        (fun i => S.lipschitzWith_circleMarker_BPC i)
+        (fun k => by
+          cases k
+          · exact hqfull
+          · exact ⟨j, hfullp⟩)
+        (fun i k h => by
+          cases k
+          · have h' : 0 < S.circleMarker_BAUGD i ((actualSlotsV2_BAUGD S).stageProj 0
+                (S.boundaryOriginalMap ry.val)) := by rw [← hry] at h; exact h
+            exact S.circle_marker_scale_BPC hΛ hΔ1 hΛΔ hV hβ1 hb i ry h'
+          · have h' : 0 < S.circleMarker_BAUGD i ((actualSlotsV2_BAUGD S).stageProj 0
+                (S.boundaryOriginalMap rx.val)) := by rw [← hrx] at h; exact h
+            exact S.circle_marker_scale_BPC hΛ hΔ1 hΛΔ hV hβ1 hb i rx h')
+        hε hσ hσε true false j hfullp hmeet
+    rw [← hqy] at h
     exact h
   -- the `j`-block of `f(q)` is near the full block of `f(p)`
   have hxb : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap p.val)
@@ -285,16 +291,17 @@ theorem circle_full_marker_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       WithLp.toLp 2 ((S.rho j.1 * 1) • S.circleEta_BIF j.1 p, S.rho j.1 * 1) := by
     rw [S.circleBlock_stageZero_BPC j p, hcp]
   have hblk := dist_block_lt_of_eq_BPS (S.circleBlock_stageZero_BPC j q) hxb hFD
-  have hfv := fv_of_block_dist_GAF hrj le_rfl (by linarith only [hpη]) hblk
+  have hfv := fv_of_block_dist_GAF hrj le_rfl (by simpa only [mul_one] using hpη) hblk
   have hζ := hfv.1
   have hv := hfv.2
   have hcq0 : 0 < S.circleCutoffW_BAUGD j q.val := by
     rw [S.circleCutoffW_val_BAUGD j q]
-    linarith only [hζ]
+    exact lt_trans (by norm_num) hζ
   have hqj := S.circle_dist_lt_of_cutoff_pos_BAUGD j q hcq0
-  have hcq := S.circle_cutoff_eq_one_BPC j hqj (by linarith only [hv])
+  have hcq := S.circle_cutoff_eq_one_BPC j hqj
+    (le_trans (le_of_lt hv) (by norm_num))
   refine ⟨?_, fun v => ?_⟩
-  · rw [S.markerCLM_circle_BPC j, S.circleMarker_stageZero_BPC j q, hcq, mul_one]
+  · rw [S.markerCLM_circle_BPC j, ← hqy, S.circleMarker_stageZero_BPC j q, hcq, mul_one]
   exact S.circleModelOf_marker_fderiv_BPC a Ac cc A1 c1 Bτ cτ hΛ hΛΔ hΔ1 heg0 heg j hqd hqj hcq
     hv.le hTG v
 
