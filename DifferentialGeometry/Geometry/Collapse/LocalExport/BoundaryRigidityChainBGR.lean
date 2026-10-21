@@ -54,6 +54,97 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {D : BoundaryAugmentedData S Φ}
   {Γc Γe Γs ec ee es : ℝ} {Sg : Fin 3 → ℝ} {Kj : ℕ}
 
+section StageStepAux
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+  {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
+
+/-- Value half of the generic active-stage step (A3b): a general reusable form. -/
+private theorem stage_step_value_aux_BGR
+    (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
+    (ψ : H → ℝ) (hψ : ∀ z, ψ z ∈ Icc (0 : ℝ) 1) (ℓ : H →L[ℝ] ℝ) {σ : ℝ}
+    (hr : ∀ y ∈ S, r y = σ * ℓ y) (u z : H) {l : ℝ} (hℓu : ℓ (Q.starProjection u) = l)
+    (hloc : z ∈ tsupport ψ → Q.starProjection u ∈ S) (hz : ‖z - u‖ < σ * l)
+    (F : H → H)
+    (hF : F = adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ) :
+    ‖F z - z‖ ≤ ‖z - u‖ + ε * (σ * l) := by
+  subst hF
+  have hε : 0 < ε := O.eps_pos
+  have hσl : 0 < σ * l := lt_of_le_of_lt (norm_nonneg _) hz
+  by_cases hz0 : z ∈ tsupport ψ
+  · have hx : Q.starProjection u ∈ S := hloc hz0
+    have hrx : r (Q.starProjection u) = σ * l := by rw [hr _ hx, hℓu]
+    have hdist : dist (Q.starProjection z) (Q.starProjection u) ≤ ‖z - u‖ := by
+      rw [dist_eq_norm, ← map_sub]
+      exact Submodule.norm_starProjection_apply_le _ _
+    have hw : Q.starProjection z ∈ ball (Q.starProjection u) (r (Q.starProjection u)) := by
+      rw [mem_ball, hrx]
+      exact lt_of_le_of_lt hdist hz
+    have hvalue := O.adjust_value_le_BGR Q ψ hψ hx hw
+    rw [hrx] at hvalue
+    exact le_of_le_of_eq (hvalue.trans (add_le_add le_rfl hdist)) (add_comm _ _)
+  · have h0 : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz0
+    have hid : adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z = z := by
+      rw [adjustmentMap_apply, h0, zero_smul, add_zero]
+    rw [hid]
+    simp only [sub_self, norm_zero]
+    exact add_nonneg (norm_nonneg _) (mul_nonneg hε.le hσl.le)
+
+/-- Isolation half of the generic active-stage step (BCG04): a general reusable form. -/
+private theorem stage_step_isolation_aux_BGR {F' : Type*} [NormedAddCommGroup F']
+    [NormedSpace ℝ F'] (O : Cfs15StageOutput k K ε cw S T r P) (Q : Submodule ℝ H)
+    (J : H →L[ℝ] F') (hQJ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F'))
+    (ψ : H → ℝ) (ℓ : H →L[ℝ] ℝ) (hℓ : ‖ℓ‖ ≤ 1) {σ : ℝ}
+    (hσε : σ ≤ ε / 10000) (hr : ∀ y ∈ S, r y = σ * ℓ y) (hℓS : ∀ y ∈ S, 0 ≤ ℓ y)
+    {rd : ℝ} (hcontrib : ∀ y ∈ S, 3 * rd ≤ ℓ y →
+      J y = 0 ∧ P y ≤ LinearMap.ker (J : H →ₗ[ℝ] F'))
+    (u z : H) {l : ℝ} (hℓu : ℓ (Q.starProjection u) = l)
+    (hloc : z ∈ tsupport ψ → Q.starProjection u ∈ S) (hz : ‖z - u‖ < σ * l)
+    (F : H → H)
+    (hF : F = adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ) :
+    20 * rd < l → J z = 0 → J (F z) = 0 := by
+  subst hF
+  intro hρ hJ
+  have hε : 0 < ε := O.eps_pos
+  have hσl : 0 < σ * l := lt_of_le_of_lt (norm_nonneg _) hz
+  by_cases hz0 : z ∈ tsupport ψ
+  · have hx : Q.starProjection u ∈ S := hloc hz0
+    have hrx : r (Q.starProjection u) = σ * l := by rw [hr _ hx, hℓu]
+    have hdist : dist (Q.starProjection z) (Q.starProjection u) ≤ ‖z - u‖ := by
+      rw [dist_eq_norm, ← map_sub]
+      exact Submodule.norm_starProjection_apply_le _ _
+    have hw : Q.starProjection z ∈ ball (Q.starProjection u) (r (Q.starProjection u)) := by
+      rw [mem_ball, hrx]
+      exact lt_of_le_of_lt hdist hz
+    refine O.adjustment_level_BLOC Q J hQJ ψ (x := Q.starProjection u) hJ fun _ => ⟨hx, hw, ?_⟩
+    intro y hyI hwin
+    have hy : y ∈ S := O.I_subset hyI
+    obtain ⟨v, hv1, hv2⟩ := hwin
+    have hdyx : dist y (Q.starProjection u) ≤ 80 * ε⁻¹ * (σ * ℓ y) + 8 * ε⁻¹ * (σ * l) := by
+      have h1 : dist v y ≤ 80 * ε⁻¹ * r y := mem_closedBall.mp hv1
+      have h2 : dist v (Q.starProjection u) < 8 * ε⁻¹ * r (Q.starProjection u) := mem_ball.mp hv2
+      rw [hr y hy] at h1
+      rw [hrx] at h2
+      exact (dist_triangle_left y (Q.starProjection u) v).trans (add_le_add h1 h2.le)
+    have hlip : |ℓ y - l| ≤ dist y (Q.starProjection u) := by
+      rw [← hℓu, ← map_sub, dist_eq_norm, ← Real.norm_eq_abs]
+      exact (ℓ.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hℓ)
+    have hl0 : 0 ≤ l := by rw [← hℓu]; exact hℓS _ hx
+    have hσ : 0 < σ := lt_of_not_ge fun h =>
+      (not_le_of_gt hσl) (mul_nonpos_of_nonpos_of_nonneg h hl0)
+    have hscale : 99 / 100 * l ≤ ℓ y :=
+      window_scale_ge_BGR hε hσ hσε hl0 (hℓS y hy) hdyx hlip
+    have hthreshold : 3 * rd ≤ 99 / 100 * l := by
+      linarith only [hρ, hl0]
+    exact hcontrib y hy (hthreshold.trans hscale)
+  · have h0 : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz0
+    have hid : adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z = z := by
+      rw [adjustmentMap_apply, h0, zero_smul, add_zero]
+    rw [hid]
+    exact hJ
+
+end StageStepAux
+
 /-- **One stage of the boundary chain** (A3b's value step and BCG04's isolation step): for an
 input `z` within `Σ_j ρ(p)` of `F_∂ p`, whose cutoff support localizes `π_j F_∂ p` into the stage
 cloud, `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_jΣ_jρ(p)`; if moreover `ρ(p) > 20r_∂` and `J_b z = 0`, then
@@ -83,12 +174,9 @@ theorem stage_step_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     have hσl : 0 < Sg st * S.rho p := lt_of_le_of_lt (norm_nonneg _) hz
     positivity
   | active O =>
-    have hmap : Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
-        BoundaryStageSlot_BIF D st Kj Ξs (Sg st) cws)) =
-        adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y))
-          (Φ.cutoff st) := rfl
-    rw [hmap]
     have hπ := Φ.starProjection_stageQ_BGR st
+    have hπ' : ∀ v, (Φ.stageQ st).starProjection v = Φ.stageProj st v :=
+      fun v => DFunLike.congr_fun hπ v
     have hℓx : S.scaleMarker_BIF (Φ.stageProj st (S.boundaryOriginalMap p)) = S.rho p := by
       rw [Φ.scaleMarker_stageProj_BGR (D.scale_kept_BGR hc he hs st)]
       exact S.scaleMarker_boundaryOriginalMap_BIF p
@@ -98,14 +186,30 @@ theorem stage_step_BGR (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
       rw [one_mul, one_mul] at h1
       rw [← h1]
       exact (S.rho_pos _).le
-    exact Cfs15StageOutput.stage_step_generic_BGR
-      (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
-      (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
-      (S.boundaryBlockCLM_BAUGC i) (Φ.orthogonal_stageQ_le_ker_BGR st i) S.scaleMarker_BIF
-      (norm_blockMarkerCLM_le _) hSgΞ (fun y hy => D.stageRadius_eq_BGR hc he hs st _ hy) hℓS
-      (fun y hy hρ => D.contributor_boundary_zero_BGR hc he hs hrd hprem hΛ hΔ hΛΔ st hy hρ i)
-      (S.boundaryOriginalMap p) z hℓx hloc hz
-
+    have hr : ∀ y ∈ Φ.stageCloud st,
+        D.stageRadius st (Sg st) y = Sg st * S.scaleMarker_BIF y :=
+      fun y hy => D.stageRadius_eq_BGR hc he hs st (Sg st) hy
+    have hcontrib : ∀ y ∈ Φ.stageCloud st, 3 * rd ≤ S.scaleMarker_BIF y →
+        S.boundaryBlockCLM_BAUGC i y = 0 ∧
+          D.stagePlane st y ≤ LinearMap.ker ((S.boundaryBlockCLM_BAUGC i :
+            BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ]
+              WithLp 2 (ℝ² × ℝ)) : BoundaryAmbient_BIF S.IntTag_BAUGA
+                (Fin S.packet.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) :=
+      fun y hy hρ => D.contributor_boundary_zero_BGR hc he hs hrd hprem hΛ hΔ hΛΔ st hy hρ i
+    have hloc' : z ∈ tsupport (Φ.cutoff st) →
+        (Φ.stageQ st).starProjection (S.boundaryOriginalMap p) ∈ Φ.stageCloud st :=
+      fun h => (hπ' (S.boundaryOriginalMap p)).symm ▸ hloc h
+    have hℓx' : S.scaleMarker_BIF ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p)) =
+        S.rho p := (hπ' (S.boundaryOriginalMap p)).symm ▸ hℓx
+    have hv := stage_step_value_aux_BGR O (Φ.stageQ st) (Φ.cutoff st) hψ
+      S.scaleMarker_BIF hr (S.boundaryOriginalMap p) z hℓx' hloc' hz
+      (Φ.adjust st (BoundaryStageSlot_BIF.map (.active O))) rfl
+    have hi := stage_step_isolation_aux_BGR O (Φ.stageQ st) (S.boundaryBlockCLM_BAUGC i)
+      (Φ.orthogonal_stageQ_le_ker_BGR st i) (Φ.cutoff st) S.scaleMarker_BIF
+      (norm_blockMarkerCLM_le _) hSgΞ hr hℓS hcontrib
+      (S.boundaryOriginalMap p) z hℓx' hloc' hz
+      (Φ.adjust st (BoundaryStageSlot_BIF.map (.active O))) rfl
+    exact ⟨hv, hi⟩
 end BoundaryStageSlot_BIF
 
 namespace BoundarySupply
