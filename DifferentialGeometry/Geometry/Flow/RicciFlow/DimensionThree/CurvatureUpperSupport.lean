@@ -176,19 +176,21 @@ private theorem curvature_upperSupport_of_uhlenbeck_isometry
   let _ : ∀ y, NormedSpace ℝ (V y) := fun y => inferInstance
   let _ : ∀ y, Module ℝ (V y) := fun y => inferInstance
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-  let _ : TopologicalSpace (TotalSpace (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y))) :=
-    Bundle.ExteriorPower.totalSpaceTopology F V 2
-  let _ : FiberBundle (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
-    Bundle.ExteriorPower.fiberBundle F V 2
-  let _ : VectorBundle ℝ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
-    Bundle.ExteriorPower.vector_bundle F V 2
-  let _ : ContMDiffVectorBundle ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) I :=
-    Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
-  let _ : IsContMDiffRiemannianBundle I ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
-    Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  obtain ⟨A, hA, hAsym, -, -⟩ :=
+  let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
+  let _ := Bundle.ExteriorPower.fiberBundle F V 2
+  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
+  let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
+  have hexists :=
     exists_traceNormalizedCurvatureEndomorphism_pullback_sections
       (F := F) (V := V) S hS ι hJD hι
+  cases hexists
+  rename_i A hrest1
+  cases hrest1
+  rename_i hA hrest2
+  cases hrest2
+  rename_i hAsym hrest3
+  clear hrest3
   have hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι t y).toContinuousLinearMap) :=
     hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun y => ⟨htJ, mem_univ y⟩)
@@ -199,15 +201,15 @@ private theorem curvature_upperSupport_of_uhlenbeck_isometry
   have hp := traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
     (F := F) (V := V) S hS ι hJD htJ hιt (hm t htJ) hdim
     (fun y v => hode y v t htJ)
-  have hcovsmooth : ContMDiffCovariantDerivative cov ∞ := hp.1
-  have hcovmetric : cov.IsMetricCompatible := hp.2.1
-  have hderiv := hp.2.2 A hA
+  cases hp
+  rename_i hcovsmooth hrest4
+  cases hrest4
+  rename_i hcovmetric hderiv
   let _ : ContMDiffCovariantDerivative cov ∞ := hcovsmooth
-  apply curvature_upperSupport_of_sections
+  exact curvature_upperSupport_of_sections
     (E := E) (H := H) (I := I) (M := M) (F := F) (V := V)
     (D := D) (J := J) (T := T) (t := t) S hJ hdim hT ht htJ ι hm A hA hAsym
-    cov hcovmetric x ?_ hR
-  exact hderiv x
+    cov hcovmetric x (hderiv A hA x) hR
 
 private theorem curvature_upperSupport_of_initial_isometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
