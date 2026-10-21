@@ -82,9 +82,10 @@ theorem slim_submersion_interior_OWF (j : S.SlimIdx_BAUGD) (x : W.pieceInterior 
   have h1 := surjective_mfderiv_clm_comp_OWF realToFin1_OWF hfd
     (C.stage_submersion_slim_BBP j hd (by nlinarith))
   have hfd1 : MDifferentiableAt W.model 𝓘(ℝ, ℝ¹)
-      (fun p => S.slimKappa1_OWF j (C.toChain.stageMap 2 p)) q.val :=
-    ((S.slimKappa1_OWF j).comp ((actualSlotsV2_BAUGD S).stageProj 2)).differentiableAt
-      |>.comp_mdifferentiableAt (((C.stage_smooth_BAUGD 3) q.val).mdifferentiableAt (by simp))
+      (fun p => S.slimKappa1_OWF j (C.toChain.stageMap 2 p)) q.val := by
+    simpa only [BoundarySupplyCore.slimKappa1_OWF, ContinuousLinearMap.comp_apply,
+      Function.comp_def] using
+      (realToFin1_OWF : ℝ →L[ℝ] ℝ¹).differentiableAt.comp_mdifferentiableAt hfd
   exact surjective_mfderiv_comp_val_OWF q hfd1 h1
 
 /-- The slim source is open in `W°` (as a preimage under `val`). -/
