@@ -314,39 +314,12 @@ theorem uniformDebitSurgeryStepStrong_of_long_slabs
           H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
         ∀ Qc : ℝ, Qθ ≤ Qc → 2 * θ ≤ Qc * (s - H.time (Fin.last H.eventCount))) :
     UniformDebitSurgeryStepStrong P₀ g₀ := by
-  have hEta0 := TerminalCorePresentation.exists_fineCutNecks_of_long_terminal_slab.{u}
-  cases hEta0
-  rename_i eta h1
-  cases h1
-  rename_i εcone h2
-  cases h2
-  rename_i heta h3
-  cases h3
-  rename_i hεcone hB12
-  have hFixed0 := exists_horn_cutoff_record_of_fineCutNecks_of_le P₀ g₀ eta heta
-  cases hFixed0
-  rename_i fixed h1
-  cases h1
-  rename_i c h2
-  cases h2
-  rename_i hc h3
-  cases h3
-  rename_i εP h4
-  cases h4
-  rename_i εF h5
-  cases h5
-  rename_i hεP h6
-  cases h6
-  rename_i hεPη h7
-  cases h7
-  rename_i hεF h8
-  cases h8
-  rename_i hεF11 hF
-  have hPhi0 := Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
-  cases hPhi0
-  rename_i Φ h1
-  cases h1
-  rename_i hΦ hpinch
+  obtain ⟨eta, εcone, heta, hεcone, hB12⟩ :=
+    TerminalCorePresentation.exists_fineCutNecks_of_long_terminal_slab.{u}
+  obtain ⟨fixed, c, hc, εP, εF, hεP, hεPη, hεF, hεF11, hF⟩ :=
+    exists_horn_cutoff_record_of_fineCutNecks_of_le P₀ g₀ eta heta
+  obtain ⟨Φ, hΦ, hpinch⟩ :=
+    Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
   intro B εbar hB hεbar
   refine ⟨c, by linarith only [hc], ?_⟩
   intro Ctime
@@ -355,79 +328,26 @@ theorem uniformDebitSurgeryStepStrong_of_long_slabs
   refine ⟨min εbar (min εF εcone), hε, hεεF.trans_lt hεF11, min_le_left _ _, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ _ _ _ hC2s hqcan _
     hδmax hρmax hεcap hDcap hκ _
-  have hr0 : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
     ⟨_, lt_add_one _⟩
-  cases hr0
-  rename_i r hr
-  have hDtrace0 : ∃ Dtrace : ℝ, 64 * (r + (1 / 1000 : ℝ)⁻¹) < Dtrace :=
+  obtain ⟨Dtrace, hDtrace⟩ : ∃ Dtrace : ℝ, 64 * (r + (1 / 1000 : ℝ)⁻¹) < Dtrace :=
     ⟨_, lt_add_one _⟩
-  cases hDtrace0
-  rename_i Dtrace hDtrace
-  have hF0 := hF Dtrace (max Dcap (Dtrace + 1)) r (1 / 1000)
+  obtain ⟨εold, δold, hεold, hδold, hF⟩ := hF Dtrace (max Dcap (Dtrace + 1)) r (1 / 1000)
     Ctime (le_max_right _ _) (by norm_num) le_rfl hr hDtrace
-  cases hF0
-  rename_i εold h1
-  cases h1
-  rename_i δold h2
-  cases h2
-  rename_i hεold h3
-  cases h3
-  rename_i hδold hF
-  have hF1 := hF (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) (min εold εcap) (lt_min hεold hεcap)
+  obtain ⟨δ, εcut, _hδpos, _hδlt1, hδη, hεcut, _hεle, hF⟩ :=
+    hF (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) (min εold εcap) (lt_min hεold hεcap)
       (min δold δmax) (lt_min hδold hδmax)
-  cases hF1
-  rename_i δ h1
-  cases h1
-  rename_i εcut h2
-  cases h2
-  rename_i _hδpos h3
-  cases h3
-  rename_i _hδlt1 h4
-  cases h4
-  rename_i hδη h5
-  cases h5
-  rename_i hεcut h6
-  cases h6
-  rename_i _hεle hF
   have hεc : 0 < min εcut (1 / 4) := lt_min hεcut (by norm_num)
-  have hK0 := hB12 hκ hε C1s C2s Ctime Cgrad hΦ (min εbar (min εF εcone))
+  obtain ⟨K, θ, hK, hθ, hfineK⟩ := hB12 hκ hε C1s C2s Ctime Cgrad hΦ (min εbar (min εF εcone))
     ((min_le_right _ _).trans (min_le_right _ _)) hεc
     ((min_le_right _ _).trans_lt (by norm_num))
-  cases hK0
-  rename_i K h1
-  cases h1
-  rename_i θ h2
-  cases h2
-  rename_i hK h3
-  cases h3
-  rename_i hθ hfineK
-  have hQθ0 := hlong B θ hB hθ
-  cases hQθ0
-  rename_i Qθ hQθ
-  have hF2 := hF C1s C2s hC2s
-  cases hF2
-  rename_i C h1
-  cases h1
-  rename_i Λ h2
-  cases h2
-  rename_i _hC1 h3
-  cases h3
-  rename_i _hΛ1 hF
+  obtain ⟨Qθ, hQθ⟩ := hlong B θ hB hθ
+  obtain ⟨C, Λ, _hC1, _hΛ1, hF⟩ := hF C1s C2s hC2s
   have hρb : 0 < min ρmax 1 := lt_min hρmax one_pos
   have hKfine : 0 ≤ max K Qθ := le_max_of_le_left (zero_le_one.trans hK)
-  have hF3 := hF qcan (1 / 2 * min ρmax 1) 1 (max K Qθ) hqcan
+  obtain ⟨Q, v, _hQpos, hv, _hvQ, hF⟩ := hF qcan (1 / 2 * min ρmax 1) 1 (max K Qθ) hqcan
     (by positivity) one_pos hKfine
-  cases hF3
-  rename_i Q h1
-  cases h1
-  rename_i v h2
-  cases h2
-  rename_i _hQpos h3
-  cases h3
-  rename_i hv h4
-  cases h4
-  rename_i _hvQ hF
-  have hp0 : ∃ p₀ : CutoffParameters,
+  obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = max Dcap (Dtrace + 1) ∧
       p₀.modelOrder = max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2) ∧
       p₀.modelAccuracy = min εold εcap ∧ p₀.recenterConstant = c ∧
@@ -448,50 +368,18 @@ theorem uniformDebitSurgeryStepStrong_of_long_slabs
        modelAccuracy_pos := lt_min hεold hεcap
        recenterConstant := c
        recenterConstant_ge_four := hc }, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  cases hp0
-  rename_i p₀ h1
-  cases h1
-  rename_i hpf h2
-  cases h2
-  rename_i hpD h3
-  cases h3
-  rename_i hpm h4
-  cases h4
-  rename_i hpa h5
-  cases h5
-  rename_i hpc h6
-  cases h6
-  rename_i hpδ h7
-  cases h7
-  rename_i hpρ hpp
   refine ⟨p₀, min δold δmax, min ρmax 1, v, hpa ▸ min_le_right _ _, hpD ▸ le_max_left _ _,
     hpm ▸ le_max_left _ _, lt_min hδold hδmax, min_le_right _ _, hρb, min_le_left _ _,
     hpc.le, hv, ?_⟩
   intro H initial hend hhor hclass hderH _ _ _ _ _ s G hs hG hsing hderG hgradG _ hspatG hncG
-  have hL0 := G.nonempty_terminalLimitMetric
-  cases hL0
-  rename_i L
+  obtain ⟨L⟩ := G.nonempty_terminalLimitMetric
   have hclassF : H.hasCanonicalCutoffRecords p₀ δold (min ρmax 1) :=
     hasCanonicalCutoffRecords_of_le (min_le_left _ _) le_rfl hclass
   have hspatF : G.SpatiallyCanonicalBefore εF C1s C2s qcan s :=
     G.spatiallyCanonicalBefore_mono_eps hεεF hεF11 hspatG
   have hpin : Perelman.PhiAlmostNonnegative G.flow
       (Ico (H.time (Fin.last H.eventCount)) s) Φ ∧ H.EventSlabsPinched Φ := by
-    have hp0' := hclass
-    cases hp0'
-    rename_i p' h1
-    cases h1
-    rename_i _h1a h2
-    cases h2
-    rename_i _h1b h3
-    cases h3
-    rename_i _h1c h4
-    cases h4
-    rename_i _h1d h5
-    cases h5
-    rename_i _h1e h6
-    cases h6
-    rename_i records _h1f
+    obtain ⟨p', -, -, -, -, -, records, -⟩ := hclass
     exact ⟨hpinch H.toHistory initial p' records (Fin.last H.eventCount) s G hG,
       fun j => hpinch H.toHistory initial p' records j.castSucc (H.time j.succ) _
         (H.event_initial j)⟩
