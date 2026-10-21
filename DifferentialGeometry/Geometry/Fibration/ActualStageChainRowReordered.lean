@@ -76,6 +76,7 @@ theorem gaf02_chain_row_reordered_CHI (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) 
               st x) = x) →
         ∃ C : Gaf02Chain P.toLocalChartPackets Kj (fun j => Ξ j (Γ j)) Γ S eg c cw,
           C.sel = sel := by
+  classical
   obtain ⟨θ, Ξ, c, Γ, S, eg, hj, hSC₀, hSC₁, hSC₂, hc01, hc12, hc2, hnum⟩ :=
     gaf02_chain_choice_GAF8 Kj hcadj
   obtain ⟨-, hΓ₀, -, hΓ1₀, -, hat₀, hint₀, hS₀, -, hSΓ₀, he₀, he1₀, heΓ₀, -, -⟩ := hj 0
@@ -106,6 +107,131 @@ theorem gaf02_chain_row_reordered_CHI (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) 
         f27 f28 f29 f30 f31
     d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11
     m1 m2 m3 m4 m5 m6 m7 m8 hεr0 sel hsel
+  let Plane := (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)))
+  let T0 : Plane → Prop := fun q0 =>
+    ((∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
+      Module.finrank ℝ (q0 x) = gafStageDim 0 ∧
+        q0 x ≤ gafStageQ P.toLocalChartFamily P.zero 0) ∧
+    (∀ sel' : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+      (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
+        cgpProjMap P.toLocalChartFamily P.zero
+          (gafStageTags P.toLocalChartFamily P.zero 0) (sel' x) = x) →
+      ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
+        hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 0 ∩
+            ball x (S 0 * ρ (sel' x) / Γ 0))
+          ((AffineSubspace.mk' x (q0 x) :
+              Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            ball x (S 0 * ρ (sel' x) / Γ 0)) ≤ ENNReal.ofReal (Γ 0 * (S 0 * ρ (sel' x)))) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
+      ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
+      ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x →
+      let Pq := (q0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        (cgpGlobalMap P.toLocalChartFamily P.zero) q)
+      Function.Surjective Pq ∧
+      (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
+          (Pq v : BlockSpace _)‖ ≤ eg 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+      (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+        1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+      ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
+      q0 x ≤ LinearMap.ker ((blockMarkerCLM
+        (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (cgpScaleTag P.toLocalChartFamily P.zero) :
+          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+        BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ q,
+      cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
+        x →
+      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+        ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
+        q0 x ≤ LinearMap.ker ((blockMarkerCLM
+          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (cgpMarkerTag P.toLocalChartFamily P.zero a) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)))
+  let T1 : Plane → Prop := fun q1 =>
+    ((∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
+      Module.finrank ℝ (q1 x) = gafStageDim 1 ∧
+        q1 x ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
+    (∀ sel' : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+      (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1,
+        cgpProjMap P.toLocalChartFamily P.zero
+          (gafStageTags P.toLocalChartFamily P.zero 1) (sel' x) = x) →
+      ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
+        hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 1 ∩
+            ball x (S 1 * ρ (sel' x) / Γ 1))
+          ((AffineSubspace.mk' x (q1 x) :
+              Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            ball x (S 1 * ρ (sel' x) / Γ 1)) ≤ ENNReal.ofReal (Γ 1 * (S 1 * ρ (sel' x)))) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
+      ∀ q : X,
+      cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+        (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
+          ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+              (cgpQ2Tags P.toLocalChartFamily P.zero)) q w -
+            (q1 x).starProjection
+              ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ < eg 1) ∧
+        (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
+          ‖(q1 x).starProjection
+              ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
+        (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
+          1 / 2 ≤ ‖(q1 x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+                (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpQ2Tags P.toLocalChartFamily P.zero)) q w₀)‖) ∧
+        (∀ k ∈ q1 x, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
+            (q1 x).starProjection
+              ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k)) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∀ q,
+      cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) q =
+        x →
+      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+        ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
+        q1 x ≤ LinearMap.ker ((blockMarkerCLM
+          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (cgpMarkerTag P.toLocalChartFamily P.zero a) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)))
+  let T2 : Plane → Prop := fun q2 =>
+    ((∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
+      Module.finrank ℝ (q2 x) = gafStageDim 2 ∧
+        q2 x ≤ gafStageQ P.toLocalChartFamily P.zero 2) ∧
+    (∀ sel' : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X,
+      (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2,
+        cgpProjMap P.toLocalChartFamily P.zero
+          (gafStageTags P.toLocalChartFamily P.zero 2) (sel' x) = x) →
+      ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
+        hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero 2 ∩
+            ball x (S 2 * ρ (sel' x) / Γ 2))
+          ((AffineSubspace.mk' x (q2 x) :
+              Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) ∩
+            ball x (S 2 * ρ (sel' x) / Γ 2)) ≤ ENNReal.ofReal (Γ 2 * (S 2 * ρ (sel' x)))) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
+      ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
+      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
+        x →
+      let Pq := (q2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+      Function.Surjective Pq ∧
+      (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+          (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+        eg 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+      (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+        1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+      ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+    (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ q,
+      cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q =
+        x →
+      ∀ a : CGPMarkerIndex P.toLocalChartFamily,
+        ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 5 →
+        q2 x ≤ LinearMap.ker ((blockMarkerCLM
+          (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+          (cgpMarkerTag P.toLocalChartFamily P.zero a) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)))
   obtain ⟨plane₀, hp₀⟩ := hrow1' P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
     (f17.trans (min_le_left _ _)) f18 (f19.trans (min_le_left _ _)) f20 f21 f22 f23 f24 f25 f26
     f27 f28 f29 f30 f31
@@ -120,22 +246,34 @@ theorem gaf02_chain_row_reordered_CHI (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) 
     plane₁ (fun x hx => (hp₁.1 x hx).1) (hp₁.2.1 (sel 1) (hsel 1))).some
   have O₂ := (hout₂ P f1 hΔ1 f2 f3 he8 f4 (sel 2) (hsel 2) (S 2) hS₂ (hmo 2)
     plane₂ (fun x hx => (hp₂.1 x hx).1) (hp₂.2.1 (sel 2) (hsel 2))).some
+  let planeF : Fin 3 → Plane := ![plane₀, plane₁, plane₂]
   have hθt2 : θt ^ 2 < 1 := by nlinarith only [mul_lt_mul_of_pos_left hθt1 hθt, hθt1]
-  refine ⟨{
-    std := ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, by linarith only [f24, hθt2],
-      ⟨f10, by linarith only [f11, hθt2]⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
-      ⟨hεr0, by linarith only [f28, hθt1]⟩⟩
-    numbers := hnum
-    sel := sel
-    hsel := hsel
-    plane := ![plane₀, plane₁, plane₂]
-    test0 := hp₀
-    test1 := hp₁
-    test2 := hp₂
-    slot := fun st => match st with
-      | ⟨0, _⟩ => .active O₀
-      | ⟨1, _⟩ => .active O₁
-      | ⟨2, _⟩ => .active O₂
-      | ⟨k + 3, hk⟩ => absurd hk (by omega) }, rfl⟩
+  refine ⟨({
+    std := by
+      exact ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, (f24.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num : (0 : ℝ) ≤ 1000))).trans
+        (by norm_num : (1 : ℝ) / 1000 ≤ 1 / 100),
+        ⟨f10, (f11.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num : (0 : ℝ) ≤ 1000))).trans
+        (by norm_num : (1 : ℝ) / 1000 ≤ 1)⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
+        ⟨hεr0, (f28.trans (div_le_div_of_nonneg_right hθt1.le (by norm_num : (0 : ℝ) ≤ 100))).trans
+        (by norm_num : (1 : ℝ) / 100 ≤ 1)⟩⟩
+    numbers := by
+      exact hnum
+    sel := by
+      exact sel
+    hsel := by
+      exact hsel
+    plane := by
+      exact planeF
+    test0 := Eq.ndrec (motive := T0) hp₀ (show plane₀ = planeF 0 from rfl)
+    test1 := Eq.ndrec (motive := T1) hp₁ (show plane₁ = planeF 1 from rfl)
+    test2 := Eq.ndrec (motive := T2) hp₂ (show plane₂ = planeF 2 from rfl)
+    slot := by
+      exact fun st => match st with
+        | ⟨0, _⟩ => .active O₀
+        | ⟨1, _⟩ => .active O₁
+        | ⟨2, _⟩ => .active O₂
+        | ⟨k + 3, hk⟩ => absurd hk (Nat.not_lt_of_le (Nat.le_add_left 3 k))
+  } : Gaf02Chain P.toLocalChartPackets Kj
+      (fun j => Ξ j (Γ j)) Γ S eg c ![cw₀, cw₁, cw₂]), rfl⟩
 
 end DifferentialGeometry.Geometry.Collapse
