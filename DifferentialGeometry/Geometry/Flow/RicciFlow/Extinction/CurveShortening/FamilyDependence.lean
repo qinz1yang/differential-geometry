@@ -1934,13 +1934,10 @@ theorem curveShorteningLocalUniformDependence_of_compact
       e.smooth e.isClosedEmbedding.isEmbedding e.injective_mfderiv
   let V : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin N)) := ⟨O, hO⟩
   have hrV : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) I ∞ r V := hr
-  let β : V := ⟨e.map (c₀.map 0), heO (mem_range_self _)⟩
+  have β : V := ⟨e.map (c₀.map 0), heO (mem_range_self _)⟩
   have hG := metricFamilySmoothOn_retractionMetric B.family.metric B.smooth e.smooth hrV
   have ht₀ : t₀.val ∈ D.regular := B.regular ⟨t₀.property.1, t₀.property.2.le⟩
   let gshift : ℝ → SmoothRiemannianMetric I M := fun s => B.family.metric (t₀.val + s)
-  let g₀ := c₀.pullbackMetric (gshift 0)
-  let fref : CircleHsPi g₀ (Fin N) (((1 : ℕ) : ℝ) + 2) :=
-    ambientSobolev c₀ (gshift 0) e.map e.smooth (((1 : ℕ) : ℝ) + 2)
   obtain ⟨_, δ, ρ, _, _, alpha, reaction, hcoeff, hprincipal,
       T, hT, _, U, hU, hmem, f, hf, u, force, _, hforce, hend, htime, hfacts⟩ :=
     SmoothImmersion.ambient_reference_solutions_on_initial_time_neighborhood
@@ -1955,7 +1952,8 @@ theorem curveShorteningLocalUniformDependence_of_compact
   obtain ⟨hS, hdiffusion, hdrift⟩ := geometric_coefficients_contDiffOn hgambient β
   obtain ⟨hlift, W, hW, hWlim, hWpin⟩ :=
     SmoothImmersion.reference_exists_fluctuation_sobolev_representatives_timeShift
-      (D := univ) e g₀ hT σ hσ.continuousOn initial hinitial.continuousOn fref f hf
+      (D := univ) e _ hT σ hσ.continuousOn initial hinitial.continuousOn
+      _ f hf
       (curveShorteningChartDiffusionCoefficient
         (fun t => Geometry.Riemannian.retractionMetric (gshift t) e.smooth hrV) β ∘
         firstJetCoordinates N)
@@ -1966,8 +1964,9 @@ theorem curveShorteningLocalUniformDependence_of_compact
       hcoeff hprincipal hfacts htime
   obtain ⟨hc, hd, hmixed, hdjet, hjet⟩ :=
     SmoothImmersion.reference_selected_retraction_and_ambient_jets
-      (S := univ) hT gshift hgshift σ hσ.continuousOn e g₀ initial
-      hinitial.continuousOn fref f (fun p _ => hf p) alpha reaction
+      (S := univ) hT gshift hgshift σ hσ.continuousOn e _ initial
+      hinitial.continuousOn _ f
+      (fun p _ => hf p) alpha reaction
       (fun p _ => (htime p).1) (fun p _ => (htime p).2)
       u force W hW hWlim hrV heO hleft β hcoeff
       (fun p _ => hfacts p) (fun p _ => hlift p) hWpin
@@ -1991,7 +1990,6 @@ theorem curveShorteningLocalUniformDependence_of_compact
     ring
   rw [← hg]
   exact (hsol p).1
-
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 
 end
