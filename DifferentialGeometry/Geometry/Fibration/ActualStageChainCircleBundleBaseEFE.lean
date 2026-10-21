@@ -88,7 +88,9 @@ theorem circle_surjective_mfderiv_EFE (A : SmoothStageBasesOn74 C) (F : M → C.
         (F z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) x)) :
     let _ := A.circleChartedSpace
     Surjective (mfderiv I 𝓘(ℝ, ℝ²) F x) :=
-  surjective_mfderiv_of_chart_EFE _ _ _ _ _ _ _ _ _ _ F x j hx hFs hsur
+  by
+    dsimp only [SmoothStageBasesOn74.circleChartedSpace] at hFs hsur ⊢
+    exact surjective_mfderiv_of_chart_EFE _ _ _ _ _ _ _ _ _ _ F x j hx hFs hsur
 
 end SmoothStageBasesOn74
 
