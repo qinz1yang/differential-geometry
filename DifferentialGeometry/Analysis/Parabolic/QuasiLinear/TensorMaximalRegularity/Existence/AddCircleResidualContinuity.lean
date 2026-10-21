@@ -301,7 +301,11 @@ private theorem parameter_residual_tendsto :
     Tendsto (fun x => parameterResidualL g hT (a x) (b x) (C x) (hC x)) l
       (𝓝 (parameterResidualL g hT a0 b0 C0 hC0)) := by
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  exact parameter_residual_norm_tendsto g hT a a0 b b0 ha hb C C0 hC hC0
+  with_reducible_and_instances
+    try change Tendsto (fun x => parameterResidualDifferenceNorm (ι := ι) (T := T)
+      g hT (a x) a0 (b x) b0 (C x) C0 (hC x) hC0) l (𝓝 0)
+  with_reducible_and_instances
+    exact parameter_residual_norm_tendsto g hT a a0 b b0 ha hb C C0 hC hC0
 
 include ha hb in
 theorem tendsto_heatVectorForcingResidualL_parameterOperators :
