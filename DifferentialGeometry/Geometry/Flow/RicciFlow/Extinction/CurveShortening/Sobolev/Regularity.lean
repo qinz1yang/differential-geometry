@@ -2154,14 +2154,21 @@ private theorem ambient_original_coefficients_h2_weak_equation
             (field t i) + gforce t i =
           scalarHsMul g₀ 1 (by norm_num) (H₂ (a₂ t))
             (AddCircle.parameterSecondDerivativeHs g₀ 1 (f₀ i + field t i)) + H₂ (b₂ t i) := by
-  intro C g₀ J K H₂ f₀ field
+  whnf
   have hclass := ambient_classical_time_equation_of_parameterDerivative_lift
     c₀ g ht he hr hEU hleft β hG hT u gforce hfacts hlift
   obtain ⟨hS, hF, hReaction⟩ := geometric_coefficients_contDiffOn hG β
+  whnf at hfacts
   rcases hfacts with ⟨_, _, _, _, _, _, _, w, _, _, hwfield, _, _, _, heq, _⟩
-  exact scalarVectorTimeCoefficients_h2_weak_equation_of_classical_time_equation
-    g₀ _ _ _ _ C hF hReaction hS hT f₀ u gforce w
-    (hTρ.trans hρC) (ambientFirstJet_eq_initialJet c₀ (g 0) he) hwfield heq hclass
+  have hjet := ambientFirstJet_eq_initialJet c₀ (g 0) he
+  whnf at hjet
+  have hweak := scalarVectorTimeCoefficients_h2_weak_equation_of_classical_time_equation
+    (c₀.pullbackMetric (g 0)) _ _ _ _
+    (ambientCoefficients c₀ g ht he hr hEU hleft β hG) hF hReaction hS hT
+    (ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)) u gforce w
+    (hTρ.trans hρC) hjet hwfield heq hclass
+  whnf at hweak
+  exact hweak
 
 private theorem ambient_original_forcing_h2_equation
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
