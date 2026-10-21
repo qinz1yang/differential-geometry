@@ -182,9 +182,19 @@ theorem gaf02_test1_of_planes_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
-  ⟨A.dimension, A.cloudy,
-    fun x hx => ⟨(A.ref ⟨x, hx⟩).1, (Set.Finite.mem_toFinset _).mp (A.ref ⟨x, hx⟩).2,
-      fun q hq => A.normal x hx q hq⟩, A.small_pp⟩
+  by
+    constructor
+    · first | (with_reducible exact A.dimension) | (exact A.dimension)
+    constructor
+    · first | (with_reducible exact A.cloudy) | (exact A.cloudy)
+    constructor
+    · intro x hx
+      let i := A.ref ⟨x, hx⟩
+      refine ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2, ?_⟩
+      intro q hq
+      rw [← egpNormalSpec_PLN]
+      first | (with_reducible exact A.normal x hx q hq) | (exact A.normal x hx q hq)
+    · first | (with_reducible exact A.small_pp) | (exact A.small_pp)
 
 /-- The slim test conclusion (FC27 with (PP)) for the PDEF plane `A.plane` of a stage-three enhanced
 plane witness. -/
