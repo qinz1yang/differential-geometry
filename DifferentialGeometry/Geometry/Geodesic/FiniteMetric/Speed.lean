@@ -106,7 +106,10 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem chartInner_symm {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x₀ : M) (y v w : E) :
     g.chartInner x₀ y v w = g.chartInner x₀ y w v := by
-  exact g.symm _ _ _
+  have h := g.symm ((extChartAt I x₀).symm y)
+    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y v)
+    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y w)
+  exact h
 
 /-- The chart coefficients are coercive on the chart target. -/
 theorem isCoercive_chartInner {n : ℕ∞ω}
