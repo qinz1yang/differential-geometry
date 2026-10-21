@@ -266,10 +266,18 @@ theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
         mvfderiv W.model S.boundaryOriginalMap q.val v‖ ≤
       ((5 / 3 * Ξs * Sg st + (1 + Ξs) * E) * bcut * (L + H₀) + Ξs * (L + H₀) + eg st +
         2 * H₀) * Real.sqrt (g.inner q.val v v) := by
+  have : FiniteDimensional ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+    inferInstance
+  dsimp only [BoundaryInteriorSlots_BIF.adjust]
   have hx : (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val) ∈
       (actualSlotsV2_BAUGD S).stageCloud st := ⟨q, hcore, rfl⟩
-  obtain ⟨hwx, hball, ha'⟩ := deriv_step_tube_BAUGD DP hΞ hsg (y q.val) q hcore hE0 hE hyv
-  have hk := adjust_step_deriv_abstract_BAUGD ((actualSlotsV2_BAUGD S).stageQ st)
+  have htube := deriv_step_tube_BAUGD (st := st) (E := E) DP hΞ hsg (y q.val) q hcore hE0 hE hyv
+  have hwx := htube.1
+  have hball := htube.2.1
+  have ha' := htube.2.2
+  have hk := adjust_step_deriv_abstract_BAUGD
+    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    ((actualSlotsV2_BAUGD S).stageQ st)
     (DP.stagePlane st ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)))
     (DP.plane_le_stageQ_BAUGD st _ hx) σ.map ((actualSlotsV2_BAUGD S).cutoff st) (y q.val)
     ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val))
@@ -277,10 +285,14 @@ theorem deriv_step_core_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BA
     (σ.map_deriv_BAUGD hx hball) hwx ha' hψd (hψI _) hcut hbcut hΞ hL hH₀ (S.rho_pos q.val)
     (Real.sqrt_nonneg _) (mvfderiv W.model y q.val v)
     (mvfderiv W.model S.boundaryOriginalMap q.val v) (hfirst v)
-    (deriv_step_normal_BAUGD DP q hcore v) (hprior v)
-  have hΨd : DifferentiableAt ℝ ((actualSlotsV2_BAUGD S).adjust st σ.map) (y q.val) := hk.1
-  have hc := mvfderiv_comp_apply_of_differentiableAt_GAF3 hy hΨd v
-  exact (congrArg (fun u => ‖u - mvfderiv W.model S.boundaryOriginalMap q.val v‖) hc).trans_le hk.2
+    (deriv_step_normal_BAUGD (st := st) DP q hcore v) (hprior v)
+  have hΨd := hk.1
+  have hc := mvfderiv_comp_apply_of_differentiableAt_GAF3
+    (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (H' := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (I := W.model) (M := W.Carrier) hy hΨd v
+  rw [hc]
+  exact hk.2
 
 /-- **The derivative step on all of `W`** (identity off `tsupport ψ_st`; CFS20 at an interior
 stage-core point on it). -/
