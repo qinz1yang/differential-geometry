@@ -135,19 +135,28 @@ theorem zeroRatio_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    ∀ z ∈ zspFace_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k C.toChain.zeroBindMap_BGR,
+    let f : (↥(W.pieceInterior ⊤) → BlockSpace (fun _ : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero => ℝ²)) :=
+      C.toChain.zeroBindMap_BGR
+    ∀ z ∈ zspFace_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k f,
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y =>
-        ((C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-          (C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) z ≠ 0 := by
+        ((f y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
+          (f y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) z ≠ 0 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
+  let f : (↥(W.pieceInterior ⊤) → BlockSpace (fun _ : CGPTag_BAUGP S.family.toLocalPacketsOnB S.family.zero => ℝ²)) :=
+    C.toChain.zeroBindMap_BGR
+  have hf : f = C.toChain.zeroBindMap_BGR := rfl
   exact (zsp_defining_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-    C.toChain.zeroBindMap_BGR C.contMDiff_zeroBindMap_E_BGR C.contMDiff_cgpGlobalMap_E_BGR
-    C.delta_zero_lt_E_BGR (C.toChain.zeroBind_ZE_BGR (by linarith only [C.T_ge_one_BGR])
-      C.e_lt_E_BGR k) C.derivConstTwo_lt_BGR C.zeroBind_hder_E_BGR hεr C.e_lt_E_BGR).elim
+    f C.contMDiff_zeroBindMap_E_BGR C.contMDiff_cgpGlobalMap_E_BGR
+    C.delta_zero_lt_E_BGR (by
+      simpa only [hf] using
+        C.toChain.zeroBind_ZE_BGR (by linarith only [C.T_ge_one_BGR]) C.e_lt_E_BGR k)
+    C.derivConstTwo_lt_BGR (by
+      simpa only [hf] using C.zeroBind_hder_E_BGR)
+    hεr C.e_lt_E_BGR).elim
       fun _ hO => hO.2.2.2
 
 /-- ZSP02's linearized definer of `f = pr_int ∘ C.E ∘ val` is smooth on `W°`. -/
