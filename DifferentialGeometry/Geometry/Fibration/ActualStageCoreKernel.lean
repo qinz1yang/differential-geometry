@@ -357,22 +357,28 @@ theorem gaf02_core_stageTwo_GAF8
   have hsm := gaf02_stageTwo_smooth_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
     hsg₁ hc₀s hc₀κ hpk₁.2.1 _ h1.1 hprior hfam.1
-  have hcum₂ : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
+  have hcum₂ : ∀ q, ‖(adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 1)
         (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
-        (gafStageTwoCutoff P.toLocalChartFamily P.zero)
+        (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∘
         (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0)
          (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
          (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1) (gafCircleVector P)
-           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q)) -
+           (gafCircleMarker P)) ∘ cgpGlobalMap P.toLocalChartFamily P.zero)) q -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ c₁ * ρ q := fun q =>
     (hout.2.1 q).trans (mul_le_mul_of_nonneg_right hv₂.le (hρ q).le)
   have hz := gaf02_stageTwo_zeroMarker_GAF7 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (a₀ y))
     hpk₀.1 hsg₀ hpk₀.2.2.2.2 sel₁ hsel₁
     (fun y => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (a₁ y))
-    hpk₁.1 hsg₁ hpk₁.2.2.2.2 hc₀0 hc₀ hc₀κ hc₀s hc₁0 hc₁ (fun q => hprior q) hcum₂
-  exact ⟨hsm, fun p => (hout.2.1 p).trans_lt (mul_lt_mul_of_pos_right hv₂ (hρ p)), hout.2.2,
-    hz.2.1, hz.2.2⟩
+    hpk₁.1 hsg₁ hpk₁.2.2.2.2 hc₀0 hc₀ hc₀κ hc₀s hc₁0 hc₁
+    (fun q => by simpa only [Function.comp_apply] using hprior q)
+    (fun q => by simpa only [Function.comp_apply] using hcum₂ q)
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact hsm
+  · exact fun p => (hout.2.1 p).trans_lt (mul_lt_mul_of_pos_right hv₂ (hρ p))
+  · exact hout.2.2
+  · simpa only [Function.comp_apply] using hz.2.1
+  · simpa only [Function.comp_apply] using hz.2.2
 
 /-- **GAF02 CORE, stage three** on abstract stage data: `E = Ψ₃ ∘ g₂` is smooth,
 `‖E − 𝓔⁰‖ < c₂ρ`, `‖dE − d𝓔⁰‖ ≤ (a·b·(L + c₁) + Ξ₂(L + c₁) + e₂ + 2c₁)√g` with
