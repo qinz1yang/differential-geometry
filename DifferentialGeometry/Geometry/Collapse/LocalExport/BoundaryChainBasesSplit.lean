@@ -235,17 +235,24 @@ theorem later_retains_V2_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) (hm : S.mark
 CFS16 dichotomy: identity off `tsupport ψ`, tube otherwise). -/
 theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.Ψ st) (C.stage st.castSucc p) := by
-  have hN := C.numbers
-  have hie := C.input_error_V2_BAUGD st p
+  have hsg : 0 < Sg st := (C.numbers.1 st).2.1
+  have hΨ : ∀ (Φ' : BoundaryInteriorSlots_BIF S)
+      (D' : BoundaryAugmentedData S Φ')
+      (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ) (st' : Fin 3),
+      C'.Ψ st' = Φ'.adjust st' (C'.slot st').map := fun _ _ _ _ => rfl
+  have hΨeq : C.Ψ st = (actualSlotsV2_BAUGD S).adjust st (C.slot st).map :=
+    hΨ (actualSlotsV2_BAUGD S) DP.toBoundaryAugmentedData C st
+  refine hΨeq.symm ▸ ?_
   by_cases hz : C.stage st.castSucc p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff st)
-  · obtain ⟨-, h⟩ := current_input_generic_BAUGD DP (C.slot st) (hN.1 st).2.1
+  · have hie := C.input_error_V2_BAUGD st p
+    obtain ⟨-, h⟩ := current_input_generic_BAUGD DP (C.slot st) hsg
       (C.cutoff_mem_Icc_V2_BAUGD st) (C.stage st.castSucc p) p (C.loc_V2_BAUGD st p) hie.2 hie.1
     obtain ⟨q, -, -, hx, hr1, -, htube, -, -⟩ := h hz
     have hrpos : 0 < DP.stageRadius st (Sg st)
         ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by
       exact lt_of_lt_of_le
         (mul_pos (show (0 : ℝ) < 3 / 5 by norm_num)
-          (mul_pos (hN.1 st).2.1 (S.rho_pos q.val))) hr1
+          (mul_pos hsg (S.rho_pos q.val))) hr1
     have hz' : ‖(actualSlotsV2_BAUGD S).stageProj st (C.stage st.castSucc p) -
         (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)‖ <
         DP.stageRadius st (Sg st)
@@ -253,11 +260,22 @@ theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrie
       lt_of_le_of_lt htube (half_lt_self hrpos)
     have hψ : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).cutoff st) (C.stage st.castSucc p) := by
       have hB := C.cutoff_bindings
-      revert hst
-      refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
-      · intro hst
-        exact absurd rfl hst
-      · intro _
+      have hmem : st = 1 ∨ st = 2 := by
+        revert hst
+        refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
+        · intro hst
+          exact absurd rfl hst
+        · intro _
+          exact Or.inl rfl
+        · intro _
+          exact Or.inr rfl
+      rcases hmem with h | h
+      · rw [h]
+        have hstage : C.stage (1 : Fin 3).castSucc p =
+            (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) :=
+          (show C.stage (1 : Fin 3).castSucc p = C.g₁ p from rfl).trans
+            (C.g₁_apply_V2_BAUGD p)
+        refine hstage.symm ▸ ?_
         have h1 := hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
         have e := segment_one_BAUGD (S.boundaryOriginalMap p)
           ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))
@@ -268,7 +286,7 @@ theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrie
             0 < S.scaleMarker_BIF z} :=
           isOpen_lt continuous_const S.scaleMarker_BIF.continuous
         exact hB.2.1.1.contDiffAt (hopen.mem_nhds hpos)
-      · intro _
+      · rw [h]
         exact hB.2.2.1.contDiffAt
     exact adjust_contDiffAt_BAUGD (C.slot st) hx rfl hz' hψ
   · exact adjust_contDiffAt_of_notMem_BAUGD st _ hz
