@@ -1722,22 +1722,212 @@ private theorem PrePolygon.native_image_rounding_with_prescribed_isotopy
                 ∀ z ∈ N, (z ∈ D₂ ↔ 0 ≤ G z) ∧
                   (z ∈ interior D₂ ↔ 0 < G z) ∧
                   (z ∈ frontier D₂ ↔ G z = 0) := by
-  dsimp only
+  obtain ⟨v₀, v₁, f₀, f₁, ε, U₀, U₁, V, F, h⟩ :=
+    P.native_global_rounding_with_prescribed_isotopy M hfrontier T k hfree hσ hσsmall
+  refine ⟨v₀, v₁, f₀, f₁, ε, U₀, U₁, V, F, ?_⟩
+  dsimp only at h ⊢
   let b := LeanEval.Topology.ClassificationOfSurfaces.Moise.affineBasisOfTriangle
     (M.freeTriangleOrder T k) (M.freeTriangleOrder_affineIndependent T k)
   let p := AffineMap.lineMap (b 0) (b 1) ((1 : ℝ) / 2)
-  obtain ⟨v₀, v₁, f₀, f₁, ε, U₀, U₁, V, F,
-    hε, hF, hU₀, hU₁, hV, hb₀, hb₁, hdisj, hcover, hs₀, hs₁,
-    hf₀, hfb, hfc₀, hfv₀, hf₁, hfa, hfc₁, hfv₁, hgap₀, hgap₁,
-    he₀, he₁, heV, hgraph₀, hgraph₁, hreg, hH, hderiv, hstart, hend,
-    hregH, hstat₀, hstat₁, hposV, hcentral,
-    J, hJ, htriangleJ, hJW, hactive, hweak₀, hweak₁, hexterior, hraw, hsign, hremoved,
-    K, X, Ω, κ, hK, hJK, hKW, hX, hsX, hΩ, hΩcover, hΩW, hκ, htransport, hXzero,
-    Φ, hΦeq, hΦ, hΦinv, hΦzero, hΦfix, hΦW, hforward, hinverse,
-    hsupport, hD₀, hsides, hout, hpK, hpfront, hnonempty, hHneg, hregneg, hgerms,
-    O, V₁, D₁, hO, hOc, hOK, hvO, hD₁, hV₁, hKV₁, hV₁W, heqV₁, houtO, hold,
-    hprescribed, hpD₁, hnonemptyD₁, hregular⟩ :=
-    P.native_global_rounding_with_prescribed_isotopy M hfrontier T k hfree hσ hσsmall
+  refine (And.imp_right ?_) h
+  intro h1
+  refine (And.imp_right ?_) h1
+  intro h2
+  refine (And.imp_right ?_) h2
+  intro h3
+  refine (And.imp_right ?_) h3
+  intro h4
+  refine (And.imp_right ?_) h4
+  intro h5
+  refine (And.imp_right ?_) h5
+  intro h6
+  refine (And.imp_right ?_) h6
+  intro h7
+  refine (And.imp_right ?_) h7
+  intro h8
+  refine (And.imp_right ?_) h8
+  intro h9
+  refine (And.imp_right ?_) h9
+  intro h10
+  refine (And.imp_right ?_) h10
+  intro h11
+  refine (And.imp_right ?_) h11
+  intro h12
+  refine (And.imp_right ?_) h12
+  intro h13
+  refine (And.imp_right ?_) h13
+  intro h14
+  refine (And.imp_right ?_) h14
+  intro h15
+  refine (And.imp_right ?_) h15
+  intro h16
+  refine (And.imp_right ?_) h16
+  intro h17
+  refine (And.imp_right ?_) h17
+  intro h18
+  refine (And.imp_right ?_) h18
+  intro h19
+  refine (And.imp_right ?_) h19
+  intro h20
+  refine (And.imp_right ?_) h20
+  intro h21
+  refine (And.imp_right ?_) h21
+  intro h22
+  refine (And.imp_right ?_) h22
+  intro h23
+  refine (And.imp_right ?_) h23
+  intro h24
+  refine (And.imp_right ?_) h24
+  intro h25
+  refine (And.imp_right ?_) h25
+  intro h26
+  refine (And.imp_right ?_) h26
+  intro h27
+  refine (And.imp_right ?_) h27
+  intro h28
+  refine (And.imp_right ?_) h28
+  intro h29
+  refine (And.imp_right ?_) h29
+  intro h30
+  refine (And.imp_right ?_) h30
+  intro h31
+  refine (And.imp_right ?_) h31
+  intro h32
+  refine (And.imp_right ?_) h32
+  intro h33
+  refine (And.imp_right ?_) h33
+  intro h34
+  refine (And.imp_right ?_) h34
+  intro h35
+  refine (And.imp_right ?_) h35
+  intro h36
+  obtain ⟨J, hJc⟩ := h36
+  refine ⟨J, ?_⟩
+  have hremoved := hJc.2.2.2.2.2.2.2.2.2.1
+  refine (And.imp_right ?_) hJc
+  intro h37
+  refine (And.imp_right ?_) h37
+  intro h38
+  refine (And.imp_right ?_) h38
+  intro h39
+  refine (And.imp_right ?_) h39
+  intro h40
+  refine (And.imp_right ?_) h40
+  intro h41
+  refine (And.imp_right ?_) h41
+  intro h42
+  refine (And.imp_right ?_) h42
+  intro h43
+  refine (And.imp_right ?_) h43
+  intro h44
+  refine (And.imp_right ?_) h44
+  intro h45
+  refine (And.imp_right ?_) h45
+  intro h46
+  obtain ⟨K, X, Ω, κ, hKX⟩ := h46
+  refine ⟨K, X, Ω, κ, ?_⟩
+  refine (And.imp_right ?_) hKX
+  intro h47
+  refine (And.imp_right ?_) h47
+  intro h48
+  refine (And.imp_right ?_) h48
+  intro h49
+  refine (And.imp_right ?_) h49
+  intro h50
+  refine (And.imp_right ?_) h50
+  intro h51
+  refine (And.imp_right ?_) h51
+  intro h52
+  refine (And.imp_right ?_) h52
+  intro h53
+  refine (And.imp_right ?_) h53
+  intro h54
+  refine (And.imp_right ?_) h54
+  intro h55
+  refine (And.imp_right ?_) h55
+  intro h56
+  refine (And.imp_right ?_) h56
+  intro h57
+  obtain ⟨Φ, hΦc⟩ := h57
+  refine ⟨Φ, ?_⟩
+  have hΦfix := hΦc.2.2.2.2.1
+  have hΦW := hΦc.2.2.2.2.2.1
+  have hinverse := hΦc.2.2.2.2.2.2.2.1
+  refine (And.imp_right ?_) hΦc
+  intro h58
+  refine (And.imp_right ?_) h58
+  intro h59
+  refine (And.imp_right ?_) h59
+  intro h60
+  refine (And.imp_right ?_) h60
+  intro h61
+  refine (And.imp_right ?_) h61
+  intro h62
+  refine (And.imp_right ?_) h62
+  intro h63
+  refine (And.imp_right ?_) h63
+  intro h64
+  refine (And.imp_right ?_) h64
+  intro h65
+  refine (And.imp_right ?_) h65
+  intro h66
+  refine (And.imp_right ?_) h66
+  intro h67
+  refine (And.imp_right ?_) h67
+  intro h68
+  refine (And.imp_right ?_) h68
+  intro h69
+  refine (And.imp_right ?_) h69
+  intro h70
+  refine (And.imp_right ?_) h70
+  intro h71
+  refine (And.imp_right ?_) h71
+  intro h72
+  refine (And.imp_right ?_) h72
+  intro h73
+  refine (And.imp_right ?_) h73
+  intro h74
+  refine (And.imp_right ?_) h74
+  intro h75
+  obtain ⟨O, V₁, D₁, hD⟩ := h75
+  refine ⟨O, V₁, D₁, ?_⟩
+  have hD₁ := hD.2.2.2.2.1
+  have hV₁ := hD.2.2.2.2.2.1
+  have hKV₁ := hD.2.2.2.2.2.2.1
+  have hV₁W := hD.2.2.2.2.2.2.2.1
+  have houtO := hD.2.2.2.2.2.2.2.2.2.1
+  have hold := hD.2.2.2.2.2.2.2.2.2.2.1
+  have hprescribed := hD.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpD₁ := hD.2.2.2.2.2.2.2.2.2.2.2.2.1
+  refine (And.imp_right ?_) hD
+  intro h76
+  refine (And.imp_right ?_) h76
+  intro h77
+  refine (And.imp_right ?_) h77
+  intro h78
+  refine (And.imp_right ?_) h78
+  intro h79
+  refine (And.imp_right ?_) h79
+  intro h80
+  refine (And.imp_right ?_) h80
+  intro h81
+  refine (And.imp_right ?_) h81
+  intro h82
+  refine (And.imp_right ?_) h82
+  intro h83
+  refine (And.imp_right ?_) h83
+  intro h84
+  refine (And.imp_right ?_) h84
+  intro h85
+  refine (And.imp_right ?_) h85
+  intro h86
+  refine (And.imp_right ?_) h86
+  intro h87
+  refine (And.imp_right ?_) h87
+  intro h88
+  refine (And.imp_right ?_) h88
+  intro h89
+  refine ⟨h89, ?_⟩
   let D₂ := (Φ 1) '' D₁
   let V₂ := (Φ 1) '' V₁
   obtain ⟨hV₂, hKV₂, houtside⟩ := (Φ 1).toHomeomorph.image_neighborhood_of_eqOn_compl
@@ -1769,19 +1959,8 @@ private theorem PrePolygon.native_image_rounding_with_prescribed_isotopy
   have hpD₂ : Φ 1 p ∈ frontier D₂ := by
     rw [hfront]
     exact ⟨p, hpD₁, rfl⟩
-  refine ⟨v₀, v₁, f₀, f₁, ε, U₀, U₁, V, F,
-    hε, hF, hU₀, hU₁, hV, hb₀, hb₁, hdisj, hcover, hs₀, hs₁,
-    hf₀, hfb, hfc₀, hfv₀, hf₁, hfa, hfc₁, hfv₁, hgap₀, hgap₁,
-    he₀, he₁, heV, hgraph₀, hgraph₁, hreg, hH, hderiv, hstart, hend,
-    hregH, hstat₀, hstat₁, hposV, hcentral,
-    J, hJ, htriangleJ, hJW, hactive, hweak₀, hweak₁, hexterior, hraw, hsign, hremoved,
-    K, X, Ω, κ, hK, hJK, hKW, hX, hsX, hΩ, hΩcover, hΩW, hκ, htransport, hXzero,
-    Φ, hΦeq, hΦ, hΦinv, hΦzero, hΦfix, hΦW, hforward, hinverse,
-    hsupport, hD₀, hsides, hout, hpK, hpfront, hnonempty, hHneg, hregneg, hgerms,
-    O, V₁, D₁, hO, hOc, hOK, hvO, hD₁, hV₁, hKV₁, hV₁W, heqV₁, houtO, hold,
-    hprescribed, hpD₁, hnonemptyD₁, hregular,
-    hD₁.image (Φ 1).continuous, hV₂, hKV₂, hV₂W, hsides₂, houtside D₁, ?_,
-    hliteral, hretained, hpD₂, ⟨Φ 1 p, hpD₂⟩, (Φ 1).regular_frontier_image hregular⟩
+  refine ⟨hD₁.image (Φ 1).continuous, hV₂, hKV₂, hV₂W, hsides₂, houtside D₁, ?_,
+    hliteral, hretained, hpD₂, ⟨Φ 1 p, hpD₂⟩, (Φ 1).regular_frontier_image h89⟩
   intro q hq
   exact (houtside D₁ q (fun h => hq (Or.inl h))).1.trans (hold q hq)
 
