@@ -432,12 +432,27 @@ theorem canonicalLateCore_of_jointD_gap_noJ10_P6JB :
     A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hev hlt
-  obtain ⟨p, pF, Qs, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
-    hbirth, hbirthA, hslabK, ⟨κd, hκd, hO⟩, hδK, hsmO, hscalW, hκg, hscalU⟩ :=
-    hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-      σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-      hdistσ hev hlt
+  have hJpack := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom
+    hball hdistσ hev hlt
   clear hgap hsel hgood hwin' hroomT hradii hball hdistσ hsmallo hvolo hQR hlt
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro p hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro pF hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro Qs hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro recordsK hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro a₀ hJpack
+  obtain ⟨⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
+    hbirth, hbirthA, hslabK, ⟨κd, hκd, hO⟩, hδK, hsmO, hscalW, hκg, hscalU⟩ := hJpack
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
     RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
