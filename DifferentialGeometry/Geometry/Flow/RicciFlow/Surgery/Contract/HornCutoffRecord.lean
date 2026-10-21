@@ -3473,12 +3473,43 @@ theorem exists_horn_cutoff_history_extension_with_original_neck_bounds_and_canon
   obtain ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, hproduce⟩ := hfamily Dcap hDcap m accuracy haccuracy η hη
   refine ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, ?_⟩
   intro P₀ g₀ H initial htime D hstage hstart hinit ε Λ P hε Q hQscale hQnominal
-  obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hsource, hNrecord, hTube, hrecord, hvol, hcap, hrecipe⟩ :=
-    hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
+  have hpack := hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
+  obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH, hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily, hrest⟩ := hpack
+  have hQ := hrest.1
+  have hG := hrest.2.1
+  have hL := hrest.2.2.1
+  have hBoundary := hrest.2.2.2.1
+  have hprefix := hrest.2.2.2.2.1
+  have hhor := hrest.2.2.2.2.2.1
+  have hcount := hrest.2.2.2.2.2.2.1
+  have hlasttime := hrest.2.2.2.2.2.2.2.1
+  have hlaststage := hrest.2.2.2.2.2.2.2.2.1
+  have hlastmetric := hrest.2.2.2.2.2.2.2.2.2.1
+  have hi := hrest.2.2.2.2.2.2.2.2.2.2.1
+  have hsrc := hrest.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsrcTime := hrest.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hout := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have houtTime := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEvent := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have happend := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpδ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpR := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpρ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpFixed := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpC := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpM := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpD := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpAcc := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hprotected := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hretained := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hscale := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsource := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNrecord := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hTube := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrecord := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hvol := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcap := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
   refine ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
     hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal,
     hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
@@ -3835,12 +3866,42 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_neck_p
   obtain ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, hproduce⟩ := hfamily Dcap hDcap m accuracy haccuracy η hη
   refine ⟨δ, ε₀, hδ, hδ1, hδη, hε₀, ?_⟩
   intro P₀ g₀ H initial htime D hstage hstart hinit ε Λ P hε Q hQscale hQnominal
-  obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
-    hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD, hpAcc,
-    hprotected, hretained, hscale, hNrecord, hTube, hrecord, hvol, hcap, hrecipe⟩ :=
-    hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
+  have hpack := hproduce H initial htime D hstage hstart hinit P hε Q hQscale hQnominal
+  obtain ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH, hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal, Sfamily, hrest⟩ := hpack
+  have hQ := hrest.1
+  have hG := hrest.2.1
+  have hL := hrest.2.2.1
+  have hBoundary := hrest.2.2.2.1
+  have hprefix := hrest.2.2.2.2.1
+  have hhor := hrest.2.2.2.2.2.1
+  have hcount := hrest.2.2.2.2.2.2.1
+  have hlasttime := hrest.2.2.2.2.2.2.2.1
+  have hlaststage := hrest.2.2.2.2.2.2.2.2.1
+  have hlastmetric := hrest.2.2.2.2.2.2.2.2.2.1
+  have hi := hrest.2.2.2.2.2.2.2.2.2.2.1
+  have hsrc := hrest.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsrcTime := hrest.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hout := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have houtTime := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEvent := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have happend := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpδ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpR := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpρ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpFixed := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpC := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpM := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpD := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpAcc := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hprotected := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hretained := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hscale := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNrecord := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hTube := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrecord := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hvol := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcap := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
   refine ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,
     hδOrig, rotation, hmarkH, side, horder, hδ1', Nrecord, eOriginal,
     hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
