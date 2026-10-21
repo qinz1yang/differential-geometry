@@ -201,15 +201,9 @@ theorem gaf02_stageOne_step_GAF5
         (5 / 3 * Ξ * sg * gafCutoffConstant * gafDerivativeBound + Ξ * gafDerivativeBound + eg) *
           Real.sqrt (g.inner p w w) := by
   intro p
-  -- Use the stage-specialized CFS20 wrappers `gafStage_step_value_GAF5` and
-  -- `gafStage_step_deriv_GAF5` instead of the generic manifold-level
-  -- `stage_step_value_point_GAF5` / `stage_step_deriv_point_GAF5`.  At stage 0 the
-  -- wrappers already supply the cloud preimage ratio `gafCloud_preimage_ratio_two_GAF5`
-  -- and keep the manifold model fixed to `𝓘(ℝ, E3)`, avoiding the expensive generic
-  -- `mfderiv` and instance unification that dominated the original declaration.
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
-    have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
-    linarith
+    rw [mul_comm Λ (1000000 * Δ)]
+    exact hLΛ.le.trans (by norm_num)
   have hcut := gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
   have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
     hεr
@@ -217,16 +211,20 @@ theorem gaf02_stageOne_step_GAF5
   have hprior : ‖cgpGlobalMap P.toLocalChartFamily P.zero p -
       cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ 0 * ρ p := by simp
   have hE : (0 : ℝ) ≤ 3 * sg / 10 := by positivity
+  have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
+      𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+      (cgpGlobalMap P.toLocalChartFamily P.zero) q := fun q =>
+    (hder.1 q).mdifferentiableAt (by simp)
+  have hnormal := gaf02_stageOne_normal_GAF5 P plane hrank p
   have hval := gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
     plane Pst _ hcut.2.1 hΞ hsg le_rfl hE hPst
     (cgpGlobalMap P.toLocalChartFamily P.zero) p
     hloc hprior
-  have hnormal := gaf02_stageOne_normal_GAF5 P plane hrank p
   have hdv := gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 0 sel hsel
     plane Pst _ hcut.2.1 hΞ hsg le_rfl hE gafCutoffConstant_nonneg
     (zero_le_one.trans one_le_gafDerivativeBound) le_rfl heg hPst hPd
     (cgpGlobalMap P.toLocalChartFamily P.zero) p
-    hloc hprior ((hder.1 p).mdifferentiableAt (by simp))
+    hloc hprior (hF p)
     (fun _ => ⟨hcut.1.differentiable (by simp) _, hcut.2.2.2.2 p⟩)
     (fun w => Real.sqrt (g.inner p w w)) (fun w => Real.sqrt_nonneg _) (fun w => hder.2 p w)
     hnormal (fun w => by simp)
