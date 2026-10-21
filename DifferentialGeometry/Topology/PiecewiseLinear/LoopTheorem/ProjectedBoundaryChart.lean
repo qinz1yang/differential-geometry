@@ -172,23 +172,21 @@ private theorem exists_boundary_chart_of_open_product_piece
       ∀ z ∈ e.source, z ∈ S ↔ ℓ (e z) = 0 := by
   classical
   let _ : Finite T.piece.complex.faces := T.piece.finite_faces.to_subtype
-  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) T.piece.complex.space :=
-    combinatorialChartedSpace T.piece.complex hT
   obtain ⟨u, hu, huy⟩ := T.piece.bijOn.surjOn hy
   let x : T.piece.complex.space := ⟨u, hu⟩
+  let p : EuclideanSpace ℝ (Fin T.ambientDim) := vertexOf T.piece.complex x
+  have hp : {p} ∈ T.piece.complex.faces := vertexOf_mem T.piece.complex x
   let a : OpenPartialHomeomorph T.piece.complex.space (EuclideanSpace ℝ (Fin 2)) :=
-    chartAt (EuclideanSpace ℝ (Fin 2)) x
-  have hxa : x ∈ a.source := mem_chart_source _ x
+    vertexChart T.piece.complex hp (hT.isPLSphere_link hp)
+  have ha : a = vertexChart T.piece.complex hp (hT.isPLSphere_link hp) := rfl
+  have hxa : x ∈ a.source := by
+    rw [ha, vertexChart_source]
+    exact mem_openStar_vertexOf T.piece.complex x
   have hpa : IsPiecewiseAffineOn
       (fun z : EuclideanSpace ℝ (Fin 2) => (a.symm z : EuclideanSpace ℝ (Fin T.ambientDim)))
       a.target := by
-    obtain ⟨v, hv, ha⟩ := mem_combinatorialChartedSpace_atlas T.piece.complex hT
-      (chart_mem_atlas (EuclideanSpace ℝ (Fin 2)) x)
-    change IsPiecewiseAffineOn
-      (fun z => ((chartAt (EuclideanSpace ℝ (Fin 2)) x).symm z :
-        EuclideanSpace ℝ (Fin T.ambientDim))) _
     rw [ha]
-    exact isPiecewiseAffineOn_vertexChart_symm T.piece.complex hv (hT.isPLSphere_link hv)
+    exact isPiecewiseAffineOn_vertexChart_symm T.piece.complex hp (hT.isPLSphere_link hp)
   let L : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
     LinearEquiv.ofFinrankEq _ _ (by simp)
   exact exists_boundary_chart_of_product_chart T B hε hε1 hB hopen hcenter hzero
