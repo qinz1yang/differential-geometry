@@ -149,31 +149,23 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg} {Kj : ℕ}
 
-/-- **One stage of the boundary chain, spec V3** (A3b's value step and BCG04's isolation step):
-for an input `z` within `3Σ_jρ(p)/5` of `F_∂ p`, whose cutoff support localizes `π_j F_∂ p` into
-the stage cloud (with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`; if
-moreover `ρ(p) > 20r_∂` and `J_b z = 0`, then `J_b(Ψ_j z) = 0`. -/
-theorem stage_step_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
+/-- Value conjunct of `stage_step_V3_BGR`, split out (same binders, same meaning). -/
+private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
-    (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
-    (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1) {rd : ℝ} (hrd : 0 < rd)
-    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.packet.cusp.count)
+    (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
+    (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
     (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
     (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
     ‖Φ.adjust st sl.map z - z‖ ≤
-        ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) ∧
-      (20 * rd < S.rho p → S.boundaryBlockCLM_BAUGC i z = 0 →
-        S.boundaryBlockCLM_BAUGC i (Φ.adjust st sl.map z) = 0) := by
+      ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) := by
   cases sl with
   | inactive hcore henl =>
     have hid : Φ.adjust st (BoundaryStageSlot_BIF.map (.inactive hcore henl :
         BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) = id :=
       Φ.adjust_id st
     rw [hid]
-    refine ⟨?_, fun _ hz0 => hz0⟩
     simp only [id, sub_self, norm_zero]
     have h1 : 0 ≤ Ξs * (5 / 3 * (Sg st * S.rho p)) := by
       have := S.rho_pos p
@@ -199,28 +191,92 @@ theorem stage_step_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
       rw [hq] at hc
       exact hc
-    refine ⟨?_, fun hρ hJ => ?_⟩
-    · have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
-        (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
-        (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
-        (0 : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-        (fun v _ => LinearMap.mem_ker.mpr rfl) (S.boundaryOriginalMap p) z 0 hloc' hrx hz
-        (fun _ y _ _ => ⟨rfl, fun v _ => LinearMap.mem_ker.mpr rfl⟩)
-      exact h.1
-    · have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
-        (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
-        (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
-        (S.boundaryBlockCLM_BAUGC i) (Φ.orthogonal_stageQ_le_ker_BGR st i)
-        (S.boundaryOriginalMap p) z 0 hloc' hrx hz
-        (fun h0 y hyI hwin => by
-          obtain ⟨q, hq, hx⟩ := hloc h0
-          have hρq : 20 * rd < S.rho q := by
-            have e : S.rho q = S.rho p := by rw [hq]
-            rw [e]
-            exact hρ
-          exact DP.contributor_zero_window_V3_BGR hΞ st hsg hSgΞ hrd hprem hΛ hΔ hΛΔ hρq hx
-            (by rw [hq]) (O.I_subset hyI) hwin i)
-      exact h.2 hJ
+    have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
+      (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
+      (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
+      (0 : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
+      (fun v _ => LinearMap.mem_ker.mpr rfl) (S.boundaryOriginalMap p) z 0 hloc' hrx hz
+      (fun _ y _ _ => ⟨rfl, fun v _ => LinearMap.mem_ker.mpr rfl⟩)
+    exact h.1
+
+/-- Isolation conjunct of `stage_step_V3_BGR`, split out (same binders, same meaning). -/
+private theorem stage_step_iso_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
+    (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
+    (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
+    (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1) {rd : ℝ} (hrd : 0 < rd)
+    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
+    (i : Fin S.packet.cusp.count) (p : W.Carrier)
+    (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
+      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
+    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
+    20 * rd < S.rho p → S.boundaryBlockCLM_BAUGC i z = 0 →
+      S.boundaryBlockCLM_BAUGC i (Φ.adjust st sl.map z) = 0 := by
+  cases sl with
+  | inactive hcore henl =>
+    have hid : Φ.adjust st (BoundaryStageSlot_BIF.map (.inactive hcore henl :
+        BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) = id :=
+      Φ.adjust_id st
+    rw [hid]
+    intro _ hz0
+    exact hz0
+  | active O =>
+    have hmap : Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
+        BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) =
+        adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y))
+          (Φ.cutoff st) := rfl
+    rw [hmap]
+    have hπ := Φ.starProjection_stageQ_BGR st
+    have hloc' : z ∈ tsupport (Φ.cutoff st) →
+        Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st := fun h => by
+      obtain ⟨-, -, hx⟩ := hloc h
+      exact hx
+    have hrx : z ∈ tsupport (Φ.cutoff st) →
+        3 / 5 * (Sg st * S.rho p) ≤
+            DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ∧
+          DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
+            5 / 3 * (Sg st * S.rho p) := fun h => by
+      obtain ⟨q, hq, hx⟩ := hloc h
+      have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
+      rw [hq] at hc
+      exact hc
+    intro hρ hJ
+    have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
+      (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
+      (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
+      (S.boundaryBlockCLM_BAUGC i) (Φ.orthogonal_stageQ_le_ker_BGR st i)
+      (S.boundaryOriginalMap p) z 0 hloc' hrx hz
+      (fun h0 y hyI hwin => by
+        obtain ⟨q, hq, hx⟩ := hloc h0
+        have hρq : 20 * rd < S.rho q := by
+          have e : S.rho q = S.rho p := by rw [hq]
+          rw [e]
+          exact hρ
+        exact DP.contributor_zero_window_V3_BGR hΞ st hsg hSgΞ hrd hprem hΛ hΔ hΛΔ hρq hx
+          (by rw [hq]) (O.I_subset hyI) hwin i)
+    exact h.2 hJ
+
+/-- **One stage of the boundary chain, spec V3** (A3b's value step and BCG04's isolation step):
+for an input `z` within `3Σ_jρ(p)/5` of `F_∂ p`, whose cutoff support localizes `π_j F_∂ p` into
+the stage cloud (with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`; if
+moreover `ρ(p) > 20r_∂` and `J_b z = 0`, then `J_b(Ψ_j z) = 0`. -/
+theorem stage_step_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
+    (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
+    (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hSgΞ : Sg st ≤ Ξs / 10000)
+    (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1) {rd : ℝ} (hrd : 0 < rd)
+    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.packet.cusp.count)
+    (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
+      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
+    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p)) :
+    ‖Φ.adjust st sl.map z - z‖ ≤
+        ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) ∧
+      (20 * rd < S.rho p → S.boundaryBlockCLM_BAUGC i z = 0 →
+        S.boundaryBlockCLM_BAUGC i (Φ.adjust st sl.map z) = 0) := by
+  refine ⟨stage_step_value_V3_BGR (DP := DP) sl hΞ hsg hψ p z hloc hz, ?_⟩
+  exact stage_step_iso_V3_BGR (DP := DP) sl hΞ hsg hSgΞ hψ hrd hprem hΛ hΔ hΛΔ i p z hloc hz
 
 /-- **One stage keeps the boundary marker, spec V3** (BCG05): for `p ∈ Safe_b` and an input `z`
 within `3Σ_jρ(p)/5` of `F_∂ p` whose cutoff support localizes `π_j F_∂ p` into the cloud (with a
