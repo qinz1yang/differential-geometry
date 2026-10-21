@@ -285,10 +285,18 @@ theorem cgp06_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
   obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, -, he, hT, -⟩ := C.std
   have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
   obtain ⟨-, hrough⟩ := hcl q hqj hη ht
-  obtain ⟨hΦs, hΦown, -, hΦbd⟩ := egp06_model P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hj sgn cc
-    hsgn
+  clear hcl hqj hη ht
+  obtain ⟨hΦs, hΦown, -, hΦbd⟩ :=
+    egp06_model (X := X) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ) (Λ := Λ) (β := β)
+      (Δ := Δ) (σs := σs) (K := K) (σc := σc) (μ := μ) (b := b) (s := s) (b' := b')
+      (s' := s') (ε := ε) (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ)
+      (δ := δ) (εr := εr) (e := e) (T := T) (V := V)
+      P.toLocalChartPacketsR hΛ hΔ hLΛ hμ hτ he hT hj sgn cc hsgn
+  clear hΛ hΔ hμ hτ hLΛ he hT hj hsgn
   obtain ⟨i, -, hPP⟩ := C.test1.2.2.1 x hx
   obtain ⟨hnormal, -, ⟨w₀, hw₀u, hw₀⟩, -⟩ := hPP q hq
+  have hL : Module.finrank ℝ (C.plane 1 x) = 1 := (C.test1.1 x hx).1
+  clear hx hq hPP
   have hρi := hρ i
   have hρj := hρ j.1
   -- the unit vector rescaled from the reference `i` to the chart `j`
@@ -298,16 +306,17 @@ theorem cgp06_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
         (cgpQ2Tags P.toLocalChartFamily P.zero)) q w₀ := by
     rw [map_smul, smul_smul]
     congr 1
-    field_simp
+    field_simp [ne_of_gt (hρ j.1), ne_of_gt (hρ i)]
   have hwu : (ρ j.1)⁻¹ ^ 2 * g.inner q ((ρ j.1 / ρ i) • w₀) ((ρ j.1 / ρ i) • w₀) = 1 := by
     have hg : g.inner q ((ρ j.1 / ρ i) • w₀) ((ρ j.1 / ρ i) • w₀) =
         (ρ j.1 / ρ i) ^ 2 * g.inner q w₀ w₀ := by
       simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
       ring
     rw [hg, ← hw₀u]
-    field_simp
+    field_simp [ne_of_gt (hρ j.1), ne_of_gt (hρ i)]
   have hr := hrough _ hwu
   rw [hD] at hr
+  clear hD hwu hrough hρi hρj
   have hown : ∀ a, (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
       (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc a) = a := by
     intro a
@@ -320,10 +329,9 @@ theorem cgp06_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
       change ‖axisCoordCLM_BAS‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
         P.zero => ℝ²) (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
-      nlinarith [norm_nonneg axisCoordCLM_BAS, norm_nonneg (blockVectorCLM
+      nlinarith only [h1, h2, norm_nonneg axisCoordCLM_BAS, norm_nonneg (blockVectorCLM
         (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j)) : CGPTag P.toLocalChartFamily P.zero))])
-  have hL : Module.finrank ℝ (C.plane 1 x) = 1 := (C.test1.1 x hx).1
   exact retained_coordinate_of_unit_pp_BAS (C.plane 1 x) hL _ hpr _
     (clm_fderiv_of_left_inverse_BAS _ ((hΦs.differentiable (by simp)) _) hown)
     (fun y => ((fderiv ℝ _ _).le_opNorm y).trans (mul_le_mul_of_nonneg_right
