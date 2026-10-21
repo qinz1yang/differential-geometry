@@ -122,8 +122,7 @@ theorem zero_smooth_JN74
 theorem zeroUV_eq_JN74 (k : S.ZeroIdx74) (z : M.X) :
     S.zeroUV74 k z = ((S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).fst :
         EuclideanSpace ℝ (Fin 2)) 0 /
-        (S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).snd - 2 / 5 := by
-  exact S.zeroUV74_eq_R74 k z
+        (S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).snd - 2 / 5 := S.zeroUV74_eq_R74 k z
 
 /-- **`u_k/v_k − 2/5 = b_k ∘ π₂E`** (G20's `zeroBaseComp_eq_JN74`). -/
 theorem zeroUV_comp_JN74 (k : S.ZeroIdx74) (z : M.X) :
