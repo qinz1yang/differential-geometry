@@ -147,9 +147,13 @@ theorem finalBase_circle_chart_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ �
         ψ (((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) y) = y := by
   have h07 := C.cgp07_circle_BAS R j
   obtain ⟨φ, hφ, hinv, hmaps, -⟩ := h07.2.2
-  exact ⟨_, embedded_piece_of_chart_BAS (C.slot 0).zeroSet _ _ (ρ j.1) 1 (C.Θ_BAS 0) φ
+  have hmain := embedded_piece_of_chart_BAS
+    (H := BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (E := ℝ²)
+    (C.slot 0).zeroSet (gafCircleVector P.toLocalChartPackets j)
+    (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1 (C.Θ_BAS 0) φ
     (C.finalBase_BAS 0) hφ h07.1 hinv hmaps (C.theta_contDiffAt_circlePatch_BAS R j)
-    (fun w _ => (C.theta_retains_circle_BAS j w).1) (C.finalBase_inter_circle_BAS j)⟩
+    (fun w _ => (C.theta_retains_circle_BAS j w).1) (C.finalBase_inter_circle_BAS j)
+  exact ⟨fun x => (C.Θ_BAS 0) (φ x), hmain⟩
 
 /-- **The marked pieces cover `W₁`**: every point of `W₁` satisfies the marked condition of some
 circle chart. -/
