@@ -201,53 +201,33 @@ private theorem parameterDerivative_compLpL_eq_of_predecessor_projection
         tensorHsInclusion (by push_cast; linarith :
           ((n + 1 + m : ℕ) : ℝ) ≤ ((n + m : ℕ) : ℝ) + 2)
           (((derivativePredecessorNormalization g n m).compLpL 2 (timeMeasure T) wD) t i) := by
-  let P := derivativePredecessor (ι := ι) g n m
-  let du : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 + m : ℕ) : ℝ)))) T :=
-    P.compLpL 2 (timeMeasure T) u
-  let K := derivativePredecessorProjection (ι := ι) g n m
-  change K.compLpL 2 (timeMeasure T) wD = du at hwD
-  let A := derivativeStateNormalization (ι := ι) g n m
-  let B := derivativePredecessorNormalization (ι := ι) g n m
-  let U : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + m : ℕ) : ℝ) + 2))) T :=
-    A.compLpL 2 (timeMeasure T) u
-  let V : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + m : ℕ) : ℝ) + 2))) T :=
-    B.compLpL 2 (timeMeasure T) wD
-  have hstep : ∀ᵐ t ∂timeMeasure T, ∀ i : ι,
-      tensorHsInclusion
-          (by exact_mod_cast (show n + 1 + m ≤ n + m + 1 by omega) :
-            ((n + 1 + m : ℕ) : ℝ) ≤ ((n + m + 1 : ℕ) : ℝ))
-          (parameterDerivativeHs g (n + m + 1)
-            (tensorHsInclusion (by push_cast; linarith :
-              ((n + m + 1 : ℕ) : ℝ) + 1 ≤ ((n + m : ℕ) : ℝ) + 2)
-                (U t i))) =
-        tensorHsInclusion (by push_cast; linarith :
-          ((n + 1 + m : ℕ) : ℝ) ≤ ((n + m : ℕ) : ℝ) + 2) (V t i) := by
-    filter_upwards [A.coeFn_compLpL u, B.coeFn_compLpL wD,
-      K.coeFn_compLpL wD, P.coeFn_compLpL u] with t hA hB hK hP
-    intro i
-    have hEq : K (wD t) = P (u t) := by
-      rw [← hK, hwD]
-      exact hP
-    have hi := congrArg (fun z => z i) hEq
-    change U t = A (u t) at hA
-    change V t = B (wD t) at hB
-    rw [hA, hB]
-    simp only [A, B, K, P, derivativeStateNormalization, derivativePredecessorNormalization,
-      derivativePredecessorProjection, derivativePredecessor, ContinuousLinearMap.piLpMap_apply,
-      ContinuousLinearMap.comp_apply, ← tensorHsInclusion_trans_apply] at hi ⊢
-    have hc := parameterDerivativeHs_tensorHsInclusion g
-      (show n + m + 1 ≤ n + 1 + m by omega)
-      (tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (by push_cast; linarith :
-          ((n + 1 + m : ℕ) : ℝ) + 1 ≤ ((n + 1 + (m + 1) : ℕ) : ℝ))
-        (u t i))
-    have hp := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
+  filter_upwards [(derivativeStateNormalization g n m).coeFn_compLpL u,
+    (derivativePredecessorNormalization g n m).coeFn_compLpL wD,
+    (derivativePredecessorProjection g n m).coeFn_compLpL wD,
+    (derivativePredecessor g n m).coeFn_compLpL u] with t hA hB hK hP
+  intro i
+  have hEq : derivativePredecessorProjection g n m (wD t) =
+      derivativePredecessor g n m (u t) := by
+    rw [← hK, hwD]
+    exact hP
+  have hi := congrArg (fun z => z i) hEq
+  rw [hA, hB]
+  simp only [derivativeStateNormalization, derivativePredecessorNormalization,
+    derivativePredecessorProjection, derivativePredecessor,
+    ContinuousLinearMap.piLpMap_apply, ContinuousLinearMap.comp_apply,
+    ← tensorHsInclusion_trans_apply] at hi ⊢
+  have hc := parameterDerivativeHs_tensorHsInclusion g
+    (show n + m + 1 ≤ n + 1 + m by omega)
+    (tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith :
-        ((n + 1 + m : ℕ) : ℝ) ≤ ((n + m + 1 : ℕ) : ℝ))) hc
-    simp only [← tensorHsInclusion_trans_apply,
-      tensorHsInclusion_refl_apply] at hp
-    exact hp.trans hi.symm
-  exact hstep
+        ((n + 1 + m : ℕ) : ℝ) + 1 ≤ ((n + 1 + (m + 1) : ℕ) : ℝ))
+      (u t i))
+  have hp := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
+    (by push_cast; linarith :
+      ((n + 1 + m : ℕ) : ℝ) ≤ ((n + m + 1 : ℕ) : ℝ))) hc
+  simp only [← tensorHsInclusion_trans_apply,
+    tensorHsInclusion_refl_apply] at hp
+  exact hp.trans hi.symm
 
 private theorem derivativeStateProjection_compLpL_eq
     {ι : Type*} [Fintype ι]
