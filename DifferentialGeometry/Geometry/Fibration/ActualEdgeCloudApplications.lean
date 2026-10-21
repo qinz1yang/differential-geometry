@@ -113,6 +113,7 @@ theorem egp07_rank_point_KC5
           (LinearMap.range (fderiv ℝ Φ (L.edge.coord i p) :
             ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²))).starProjection
             ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpQ2Tags L Z)) q w) = k := by
+
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i
   let j : L.edge.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
@@ -138,13 +139,18 @@ theorem egp07_rank_point_KC5
     exact h
   have hrk := fun w (hw : (ρ i)⁻¹ ^ 2 * g.inner q w w = 1) =>
     rank_one_projection_KC5 Tq hT hTC (hEGq w hw)
-  refine ⟨hηq, fun w hw => (hrk w hw).1, fun w hw => ?_, ⟨w₀, hw₀, ?_⟩, ?_⟩
-  · obtain ⟨-, -, -, h4⟩ := hrk w hw
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact hηq
+  · intro w hw
+    exact (hrk w hw).1
+  · intro w hw
+    obtain ⟨-, -, -, h4⟩ := hrk w hw
     have h2 := hunit w hw
     have h5 : Cd * |mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) q w| ≤ Cd * 2 :=
       mul_le_mul_of_nonneg_left h2 (by linarith)
     linarith
-  · obtain ⟨-, -, h3, -⟩ := hrk w₀ hw₀
+  · refine ⟨w₀, hw₀, ?_⟩
+    obtain ⟨-, -, h3, -⟩ := hrk w₀ hw₀
     have h6 := le_abs_self (mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) q w₀)
     linarith
   · obtain ⟨-, -, h3, -⟩ := hrk w₀ hw₀
