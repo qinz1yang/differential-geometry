@@ -324,7 +324,23 @@ theorem g₁_apply_BAUGD (p : W.Carrier) :
 /-- `g₂ = Ψ₁ ∘ g₁` pointwise. -/
 theorem g₂_apply_BAUGD (p : W.Carrier) :
     C.g₂ p = (actualSlots_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) :=
-  rfl
+  by
+    have hg₂_eq_comp_g₁_BAUGD :
+        ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+          (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ),
+          C'.g₂ = C'.Ψ 1 ∘ C'.g₁ := by
+      intro Φ' D' C'
+      rfl
+    have hΨ_eq_comp_BAUGD :
+        ∀ (Φ' : BoundaryInteriorSlots_BIF S) (D' : BoundaryAugmentedData S Φ')
+          (C' : BoundaryGaf02Chain D' Kj Ξ Sg eg c cw bcut bder κ)
+          (f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)),
+          C'.Ψ 1 ∘ f = Φ'.adjust 1 (C'.slot 1).map ∘ f := by
+      intro Φ' D' C' f
+      rfl
+    rw [hg₂_eq_comp_g₁_BAUGD (actualSlots_BAUGD S) D C,
+      hΨ_eq_comp_BAUGD (actualSlots_BAUGD S) D C (C.g₁)]
+    rfl
 
 /-- `E = Ψ₂ ∘ g₂` pointwise. -/
 theorem E_apply_BAUGD (p : W.Carrier) :
