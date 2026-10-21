@@ -262,12 +262,33 @@ theorem E_edge_marker_BC2 {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres_B
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.edgeB.centres := hj
-  have hkeep := adjust_keeps_block_V2_BAUGD S 2 (C.toChain.slot 2).map (C.toChain.g₂ p)
-    (.inr (.inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩)))
-    (S.edgeBTag_notMem_stageTagsV2_two_BAUGD _)
-  unfold BoundarySupplyCore.edgeBlockV_BCF2K
-  rw [dite_eq_left hj', dite_eq_left hj']
-  exact congrArg Prod.snd (congrArg _ hkeep)
+  have hnot : (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩))) :
+      S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count) ∉
+      (actualSlotsV2_BAUGD S).stageTagsAug 2 :=
+    fun h => S.edgeBTag_notMem_stageTagsV2_two_BAUGD _ (Finset.inl_mem_disjSum.mp h)
+  have hblock : ∀ y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count),
+      ((actualSlotsV2_BAUGD S).stageProj 2 y)
+        (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩)))) = 0 := by
+    intro y
+    simp only [BoundaryInteriorSlots_BIF.stageProj, blockRestrict_apply, hnot, ite_false]
+  have h0 : ∀ y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count),
+      S.markerCLM_BAUGC (Sum.inr (Sum.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩))
+        ((actualSlotsV2_BAUGD S).stageProj 2 y) = 0 := by
+    intro y
+    change blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
+      (Sum.inl (Sum.inr (Sum.inr (Sum.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩))))
+      ((actualSlotsV2_BAUGD S).stageProj 2 y) = 0
+    rw [blockMarkerCLM_apply, hblock y]
+    simp
+  have hP : ∀ u : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count),
+      ((actualSlotsV2_BAUGD S).stageQ 2).starProjection u =
+        (actualSlotsV2_BAUGD S).stageProj 2 u := fun u =>
+    DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) 2) u
+  rw [C.toChain.E_apply_V2_BAUGD p]
+  rw [edgeBlockV_eq_markerCLM_BC2 hj', edgeBlockV_eq_markerCLM_BC2 hj']
+  unfold BoundaryInteriorSlots_BIF.adjust
+  simp only [adjustmentMap_apply, map_add, map_smul, map_sub, hP, h0, sub_self, smul_zero,
+    add_zero]
 
 include C in
 /-- **FM at the edge stage (boundary twin of GAF04 / GAF05's edge plateau)**: at a point `x` of the
