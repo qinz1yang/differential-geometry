@@ -1673,28 +1673,17 @@ private theorem ambient_reference_uniform_solutions_with_parameterDerivative
   intro f₀ J₀ K₀ P J K F G S
   obtain ⟨δcap, hδcap, hlift⟩ :=
     reference_parameterDerivative_for_selected_solution c₀ g ht he hr hEU hleft β hG
-  have hfamily := ambient_reference_uniform_solutions_le c₀ g ht he hr hEU hleft β hG
-    δcap δcap hδcap hδcap
-  dsimp only at hfamily
   obtain ⟨hadd, δ, ρ, hδ, hρ, hδcap', hρcap, alpha, reaction, hcoeff,
-      T₀, hT₀, hT₀ρ, hsol⟩ := hfamily
-  have hcoeff' : referenceCircleCoefficientFacts (c₀.pullbackMetric (g 0))
-      f₀ P J F G S δ ρ alpha reaction := hcoeff
-  dsimp only [f₀, J₀, K₀, P, J, K, F, G, S]
-  refine ⟨?_, δ, ρ, hδ, hρ, alpha, reaction, ?_, T₀, hT₀, hT₀ρ, ?_⟩
-  · exact hadd
-  · exact hcoeff'
-  · intro f f₄ hbase T hT hTT₀
-    obtain ⟨u, gforce, hfacts⟩ := hsol f hT hTT₀
-    have hfacts' : referenceCircleSolutionFacts (c₀.pullbackMetric (g 0))
-        f.val (alpha f) (reaction f) ρ hT u gforce := hfacts
-    refine ⟨u, gforce, hfacts', ?_⟩
-    have hlift₀ := hlift hδcap' hρcap
-    have hlift₁ := hlift₀ alpha reaction
-    have hlift₂ := hlift₁ hcoeff'
-    have hlift₃ := hlift₂ f f₄ hbase (T := T)
-    have hlift₄ := hlift₃ hT (hTT₀.trans hT₀ρ)
-    exact hlift₄ u gforce hfacts'
+      T₀, hT₀, hT₀ρ, hsol⟩ :=
+    ambient_reference_uniform_solutions_le c₀ g ht he hr hEU hleft β hG
+      δcap δcap hδcap hδcap
+  refine ⟨hadd, δ, ρ, hδ, hρ, alpha, reaction, hcoeff, T₀, hT₀, hT₀ρ, ?_⟩
+  intro f f₄ hbase T hT hTT₀
+  obtain ⟨u, gforce, hfacts⟩ := hsol f hT hTT₀
+  exact ⟨u, gforce, hfacts,
+    hlift hδcap' hρcap alpha reaction hcoeff f f₄ hbase (T := T) hT
+      (hTT₀.trans hT₀ρ) u gforce hfacts⟩
+
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
