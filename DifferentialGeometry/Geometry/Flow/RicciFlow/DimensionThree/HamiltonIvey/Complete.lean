@@ -187,10 +187,21 @@ private theorem actual_curvature_operator_minimum_of_metric
       2 * leastCurvatureOperatorEigenvalueAt (I := I) g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  exact traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
-    (I := I) (M := M) (E := E) (V := V) g
+  have hRbar := exteriorPower.traceNormalizedCurvatureEndomorphism_isSymmetric
+    (E := V x)
+    ((metricRm04At g x).compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
+    ((mem_algebraicCurvatureTensorSubmodule.mp
+      (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)).compContinuousLinearMap
+        (ι x).toContinuousLinearMap)
+  have hdbar : Module.finrank ℝ (⋀[ℝ]^2 (V x)) = 3 := by
+    rw [exteriorPower.finrank_eq, hdim]
+    norm_num
+  rw [hRbar.iInf_rayleighQuotient_eq_eigenvalues_last (n := 2) hdbar]
+  exact traceNormalizedCurvatureEndomorphism_metric_pullback_eigenvalues_last
+    g
     (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
     ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩
+
 
 omit [I.Boundaryless] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V] [SigmaCompactSpace M] in
