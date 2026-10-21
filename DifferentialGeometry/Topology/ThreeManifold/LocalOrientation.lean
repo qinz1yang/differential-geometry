@@ -675,22 +675,28 @@ noncomputable def localIntegralHomologyEquivInt (x : M) :
 theorem localOrientationClass_generator_of_isUnit (o : TangentOrientationSection M) (x : M)
     (h : IsUnit (localIntegralHomologyEquivInt (M := M) x (localOrientationClass o x))) :
     Function.Bijective (fun z : ℤ => z • localOrientationClass o x) := by
-  let e := localIntegralHomologyEquivInt (M := M) x
-  obtain ⟨u, hu⟩ := h
-  have hfun : (fun z : ℤ => z • localOrientationClass o x) =
-      fun z : ℤ => e.symm ((z : ℤ) * (u : ℤ)) := by
-    funext z
-    apply e.injective
-    rw [map_zsmul, hu, smul_eq_mul, LinearEquiv.apply_symm_apply]
-  rw [hfun]
-  constructor
-  · intro a b hab
-    have h2 : (a : ℤ) * (u : ℤ) = (b : ℤ) * (u : ℤ) := e.symm.injective hab
-    exact mul_right_cancel₀ (Units.ne_zero u) h2
-  · intro w
-    refine ⟨e w * ((u⁻¹ : ℤˣ) : ℤ), ?_⟩
-    change e.symm ((e w * ((u⁻¹ : ℤˣ) : ℤ)) * (u : ℤ)) = w
-    rw [mul_assoc, Units.inv_mul, mul_one, e.symm_apply_apply]
+  have localOrientationClass_generator_of_isUnit_aux :
+      ∀ (e : LocalIntegralHomology M x 3 ≃ₗ[ℤ] ℤ),
+        IsUnit (e (localOrientationClass o x)) →
+          Function.Bijective (fun z : ℤ => z • localOrientationClass o x) := by
+    intro e he
+    obtain ⟨u, hu⟩ := he
+    have hfun : (fun z : ℤ => z • localOrientationClass o x) =
+        fun z : ℤ => e.symm ((z : ℤ) * (u : ℤ)) := by
+      funext z
+      apply e.injective
+      rw [map_zsmul, hu, smul_eq_mul, LinearEquiv.apply_symm_apply]
+    rw [hfun]
+    constructor
+    · intro a b hab
+      have h2 : (a : ℤ) * (u : ℤ) = (b : ℤ) * (u : ℤ) := e.symm.injective hab
+      exact mul_right_cancel₀ (Units.ne_zero u) h2
+    · intro w
+      refine ⟨e w * ((u⁻¹ : ℤˣ) : ℤ), ?_⟩
+      change e.symm ((e w * ((u⁻¹ : ℤˣ) : ℤ)) * (u : ℤ)) = w
+      rw [mul_assoc, Units.inv_mul, mul_one, e.symm_apply_apply]
+  exact localOrientationClass_generator_of_isUnit_aux
+    (localIntegralHomologyEquivInt (M := M) x) h
 
 
 section ZsmulGenerator
