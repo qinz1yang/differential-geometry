@@ -1372,22 +1372,7 @@ private theorem firstDerivative_forcing_lift_normalized
         (by norm_num : ((0 : ℕ) : ℝ) ≤ (1 : ℝ)))).compLpL 2 (timeMeasure T)
           (firstDerivativeForcingNormalization g FH) := by
   rw [iteratedParameterDerivativeDuhamelForcing_one, hlift]
-  let A := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-    (g := g) (r := 0) (s := 0) (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ)))
-  let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-    (g := g) (r := 0) (s := 0) (by norm_num : ((0 : ℕ) : ℝ) ≤ (1 : ℝ)))
-  let C := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-    (g := g) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-  change A.compLpL 2 (timeMeasure T) FH =
-    B.compLpL 2 (timeMeasure T) (C.compLpL 2 (timeMeasure T) FH)
-  apply Lp.ext
-  filter_upwards [A.coeFn_compLpL FH, B.coeFn_compLpL (C.compLpL 2 (timeMeasure T) FH),
-    C.coeFn_compLpL FH] with t hA hB hC
-  have hpoint : A (FH t) = B (C (FH t)) := by
-    apply PiLp.ext
-    intro i
-    simp only [A, B, C, ContinuousLinearMap.piLpMap_apply, ← tensorHsInclusion_trans_apply]
-  exact hA.trans (hpoint.trans (hB.trans (congrArg B hC)).symm)
+  exact compLpL_tensorHsInclusion_nat_one g T FH
 
 theorem exists_representatives_of_parameterDerivative_forcing_lift
     (F FH : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
