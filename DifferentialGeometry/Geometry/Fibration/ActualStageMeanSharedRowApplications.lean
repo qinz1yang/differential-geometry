@@ -187,9 +187,15 @@ theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
   have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg
     hmo
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
-  exact habs (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
-    (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-    hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim _ _ hR.1 hR.2.1 hR.2.2 hin.2.2.2 hcloud
+  apply habs
+  · exact hin.1
+  · exact hin.2.1
+  · exact hdim
+  · exact hR.1
+  · exact hR.2.1
+  · exact hR.2.2
+  · exact hin.2.2.2
+  · exact hcloud
 
 /-- **The shared stage modulus with `N_b` and `c_w` at GAF01's buffer.** The moduli `θ, Ξ` of
 `gaf01_row_nearest_shared_GAFS4 K` and `c_w^b` of `nb_cw_stage_selection_GAFS3` (chosen before the
