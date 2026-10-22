@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Analytic.CompactLaplaceF3B1
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Analysis.Analytic.CompactLaplaceF3B1
 
 set_option autoImplicit false
 

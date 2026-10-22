@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
-import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 
 noncomputable section
 

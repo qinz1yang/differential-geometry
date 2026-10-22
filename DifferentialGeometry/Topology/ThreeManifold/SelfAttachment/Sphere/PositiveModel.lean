@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.StereographicBallChartOrientation
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.AngularTransport
-import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Antipodal
 
 set_option autoImplicit false

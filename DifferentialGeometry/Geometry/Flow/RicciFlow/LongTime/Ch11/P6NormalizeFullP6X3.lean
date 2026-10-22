@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeHICloseP6X2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeHICloseP6X2
 
 set_option autoImplicit false
 

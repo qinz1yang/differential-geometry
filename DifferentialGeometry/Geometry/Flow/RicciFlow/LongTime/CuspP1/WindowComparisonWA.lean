@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 set_option autoImplicit false
 noncomputable section

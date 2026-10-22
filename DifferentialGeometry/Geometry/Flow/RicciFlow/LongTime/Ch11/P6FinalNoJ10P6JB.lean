@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapContractsNoJ10P6JK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCoarseChainCP6FK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunJointFinal8P6R8B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalP6HR
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeP6X
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
+import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreBufferRCW_O31
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 
 set_option autoImplicit false
 

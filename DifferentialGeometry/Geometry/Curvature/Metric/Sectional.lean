@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 

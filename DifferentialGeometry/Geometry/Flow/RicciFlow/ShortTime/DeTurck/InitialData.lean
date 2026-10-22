@@ -1,12 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
-import DifferentialGeometry.Geometry.Hyperbolic.Approximation
-import DifferentialGeometry.Geometry.Metric.Approximation.Maps
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Topology.FiberBundle.Separation
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Hyperbolic.Approximation
+import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
+import DifferentialGeometry.Geometry.Metric.Approximation.Maps
 
 noncomputable section
 

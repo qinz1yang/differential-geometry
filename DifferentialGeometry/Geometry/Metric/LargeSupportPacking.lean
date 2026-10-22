@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic
+import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
+import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
 
 set_option autoImplicit false
 noncomputable section

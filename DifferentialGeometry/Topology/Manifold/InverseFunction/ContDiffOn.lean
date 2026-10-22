@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 noncomputable section
 open scoped ContDiff Manifold Topology

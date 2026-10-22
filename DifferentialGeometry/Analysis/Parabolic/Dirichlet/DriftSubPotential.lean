@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
 import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
-import DifferentialGeometry.Geometry.Operator.Divergence
 
 noncomputable section
 

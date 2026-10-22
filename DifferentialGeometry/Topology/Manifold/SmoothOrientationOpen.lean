@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
 
 set_option autoImplicit false
 noncomputable section

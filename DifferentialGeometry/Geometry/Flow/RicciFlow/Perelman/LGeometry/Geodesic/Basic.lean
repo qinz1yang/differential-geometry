@@ -1,15 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.First
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.First
+import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 set_option autoImplicit false
 

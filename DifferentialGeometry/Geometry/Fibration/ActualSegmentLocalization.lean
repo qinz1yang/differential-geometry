@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
-import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
-import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
+import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
 
 set_option autoImplicit false
 

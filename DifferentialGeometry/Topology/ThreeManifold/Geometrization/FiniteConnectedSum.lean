@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 set_option autoImplicit false
 noncomputable section

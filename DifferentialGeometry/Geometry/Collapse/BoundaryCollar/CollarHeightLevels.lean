@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarBandProduct
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 
 set_option autoImplicit false
 

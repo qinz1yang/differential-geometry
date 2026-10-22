@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.TimeRealization
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Regularity
+import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

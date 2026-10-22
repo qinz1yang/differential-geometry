@@ -1,7 +1,6 @@
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
-import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
 noncomputable section
 

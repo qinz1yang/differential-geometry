@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBallInducedBoundaryOrientation
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
+import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
 
 set_option autoImplicit false
 noncomputable section

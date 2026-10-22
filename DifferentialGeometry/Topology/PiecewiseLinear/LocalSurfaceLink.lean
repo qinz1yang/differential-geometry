@@ -4,9 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
 
 open Set Topology
 

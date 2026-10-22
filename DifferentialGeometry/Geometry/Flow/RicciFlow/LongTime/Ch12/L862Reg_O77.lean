@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceConcat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 

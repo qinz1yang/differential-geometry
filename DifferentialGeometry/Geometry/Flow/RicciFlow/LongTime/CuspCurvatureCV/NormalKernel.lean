@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
 set_option autoImplicit false
 noncomputable section

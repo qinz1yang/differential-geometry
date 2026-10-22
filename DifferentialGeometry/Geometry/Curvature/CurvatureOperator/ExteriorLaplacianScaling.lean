@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointScaling
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
-import DifferentialGeometry.Geometry.Connection.PullbackScaling
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+import DifferentialGeometry.Geometry.Connection.PullbackScaling
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
 
 noncomputable section
 

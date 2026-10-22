@@ -4,7 +4,6 @@ import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
-import DifferentialGeometry.Topology.SphereSeparation.Defs
 
 set_option autoImplicit false
 

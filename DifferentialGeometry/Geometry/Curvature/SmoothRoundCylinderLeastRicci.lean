@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.LeastRicciGap
 import DifferentialGeometry.Geometry.Curvature.RoundCylinderLeastRicci
 import DifferentialGeometry.Geometry.Curvature.SmoothRicciEigenpair
-import DifferentialGeometry.Geometry.Curvature.RoundCylinderRicciGap
-import DifferentialGeometry.Geometry.Curvature.LeastRicciGap
 import DifferentialGeometry.Tensor.LinearAlgebra.OrientedUnitLine
 
 noncomputable section

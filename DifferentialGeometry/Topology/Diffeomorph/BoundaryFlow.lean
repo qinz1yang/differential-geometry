@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
+import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 open Set Filter
 open scoped ContDiff Manifold Topology

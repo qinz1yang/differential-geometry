@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RetainedConfinementWA2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandPostNK2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandShiftNK2
 
 set_option autoImplicit false
 noncomputable section

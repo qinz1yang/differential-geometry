@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Naturality
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

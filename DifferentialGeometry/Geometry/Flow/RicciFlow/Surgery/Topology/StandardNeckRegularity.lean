@@ -1,7 +1,17 @@
-import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
+import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 
 set_option autoImplicit false
 

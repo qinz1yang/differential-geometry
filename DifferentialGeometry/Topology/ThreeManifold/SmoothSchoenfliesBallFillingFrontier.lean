@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFillingClosedBall
+import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
 import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
 
 open scoped ContDiff Manifold

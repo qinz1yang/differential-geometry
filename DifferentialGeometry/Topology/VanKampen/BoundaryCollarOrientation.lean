@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
-import DifferentialGeometry.Topology.Connected.Frontier
 import Mathlib.Topology.Algebra.Group.Basic
+import DifferentialGeometry.Topology.Connected.Frontier
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 noncomputable section
 

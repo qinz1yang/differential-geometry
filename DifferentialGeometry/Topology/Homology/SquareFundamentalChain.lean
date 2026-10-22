@@ -1,8 +1,8 @@
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
 import DifferentialGeometry.Topology.Simplex.VertexMap
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Analysis.Convex.Contractible
 
 noncomputable section
 

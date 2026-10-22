@@ -7,7 +7,6 @@ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set Topology
 

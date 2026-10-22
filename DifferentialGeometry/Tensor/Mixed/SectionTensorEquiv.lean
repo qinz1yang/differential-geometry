@@ -1,12 +1,10 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Mixed.Field
-import DifferentialGeometry.Tensor.Mixed.DualFiber
-import DifferentialGeometry.Tensor.Mixed.Naturality
 import DifferentialGeometry.Tensor.Mixed.DualMultilinearTransition
-import DifferentialGeometry.Tensor.Product.Section
-import DifferentialGeometry.Tensor.Product.HomEquiv
+import DifferentialGeometry.Tensor.Mixed.Field
+import DifferentialGeometry.Tensor.Mixed.Naturality
+import DifferentialGeometry.Tensor.Product.Bundle
 
 namespace DifferentialGeometry
 open DifferentialGeometry.Tensor.Mixed DifferentialGeometry.Tensor.Multilinear

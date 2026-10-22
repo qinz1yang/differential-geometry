@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.ScalarDerivativeBounds
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Tactic.FieldSimp
+import DifferentialGeometry.Analysis.Calculus.ScalarDerivativeBounds
+import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 
 set_option autoImplicit false
 

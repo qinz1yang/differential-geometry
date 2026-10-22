@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFaceFnsSTR
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimFibreSTR
 
 set_option autoImplicit false
 

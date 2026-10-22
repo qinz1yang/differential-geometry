@@ -1,7 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorus
-import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.Quotient
 
 set_option autoImplicit false
 

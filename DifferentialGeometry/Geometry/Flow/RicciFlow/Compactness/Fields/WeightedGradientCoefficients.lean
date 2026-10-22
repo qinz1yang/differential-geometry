@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
+import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
 
 noncomputable section
 

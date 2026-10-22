@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 
 set_option autoImplicit false
 

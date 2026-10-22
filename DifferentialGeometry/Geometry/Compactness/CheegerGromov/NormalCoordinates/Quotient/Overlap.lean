@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Attachment.TransitionGluing.Overlap
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
+import DifferentialGeometry.Topology.Attachment.TransitionGluing.Overlap
 
 section
 

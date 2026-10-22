@@ -1,8 +1,8 @@
+import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSpeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ReferenceFieldSecondDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSpeed
 import DifferentialGeometry.Geometry.Geodesic.Local
-import Mathlib.Topology.Order.Compact
 
 noncomputable section
 

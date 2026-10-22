@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedC11PB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVKappaClosure_P6L3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallSeedC11PB
 
 set_option autoImplicit false
 

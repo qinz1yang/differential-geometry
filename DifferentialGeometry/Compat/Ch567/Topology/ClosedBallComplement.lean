@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ClosedBallComplement
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.ClosedBallComplement
 
 set_option autoImplicit false
 noncomputable section

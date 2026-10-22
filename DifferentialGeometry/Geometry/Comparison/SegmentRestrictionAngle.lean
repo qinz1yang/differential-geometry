@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
 import Mathlib.Topology.Order.ProjIcc
+import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
 
 set_option autoImplicit false
 

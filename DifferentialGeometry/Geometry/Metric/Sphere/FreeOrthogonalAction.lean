@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
 set_option autoImplicit false
 

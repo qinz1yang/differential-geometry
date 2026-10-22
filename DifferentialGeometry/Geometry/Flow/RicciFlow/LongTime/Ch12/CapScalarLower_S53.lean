@@ -1,8 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
-import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
 set_option autoImplicit false
 

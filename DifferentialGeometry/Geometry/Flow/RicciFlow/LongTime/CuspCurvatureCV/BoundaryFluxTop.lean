@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.VelocityPostTopWA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.CurvatureBoundTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.FluxIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.VelocityPostTopWA
 
 set_option autoImplicit false
 noncomputable section

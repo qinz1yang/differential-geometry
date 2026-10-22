@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Homotopy.CubePathExtension
 import DifferentialGeometry.Topology.LoopSpace.CircleCurry
 import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
-import DifferentialGeometry.Topology.Homotopy.TransportComposition
 
 noncomputable section
 

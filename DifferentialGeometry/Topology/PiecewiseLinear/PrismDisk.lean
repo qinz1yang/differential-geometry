@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcDecomposition
+import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
 open Set
 

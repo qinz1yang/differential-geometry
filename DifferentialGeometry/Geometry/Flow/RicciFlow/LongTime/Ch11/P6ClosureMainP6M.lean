@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureFinalP6M
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PinchingP6A
 
 set_option autoImplicit false
 

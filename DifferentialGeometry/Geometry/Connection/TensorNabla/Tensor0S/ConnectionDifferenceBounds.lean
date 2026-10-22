@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 
 noncomputable section
 

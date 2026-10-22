@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussKernel
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
 set_option autoImplicit false
 

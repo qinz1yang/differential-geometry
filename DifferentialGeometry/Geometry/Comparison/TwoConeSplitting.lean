@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.TwoConeApices
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import DifferentialGeometry.Geometry.Metric.TwoConeApices
 
 set_option autoImplicit false
 

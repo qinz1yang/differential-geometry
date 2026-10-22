@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapOffBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapSeam
 
 set_option autoImplicit false

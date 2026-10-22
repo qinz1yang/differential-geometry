@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeCXSP
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CompactBallChainCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalScalarGapVolumeCXSP
 

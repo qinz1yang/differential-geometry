@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthAnchorDistancePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
+import DifferentialGeometry.Topology.Sequences.NestedSubsequence
 
 set_option autoImplicit false
 

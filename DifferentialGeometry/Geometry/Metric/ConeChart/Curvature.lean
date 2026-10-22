@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
-import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
+import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarCommonRefinement
 import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarCommonRefinement
+import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
 
 namespace DifferentialGeometry.Topology.Engulfing
 

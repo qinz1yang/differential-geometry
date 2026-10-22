@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

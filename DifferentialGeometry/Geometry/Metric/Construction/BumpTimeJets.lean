@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 
 set_option autoImplicit false
 noncomputable section

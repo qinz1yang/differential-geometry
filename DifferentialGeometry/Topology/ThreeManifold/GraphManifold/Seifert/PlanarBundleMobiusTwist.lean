@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusPullback
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
 import Mathlib.Order.Filter.Basic
 import Mathlib.Topology.Order.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Data.Fin.VecNotation
+import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
 
 set_option autoImplicit false
 open Filter Topology

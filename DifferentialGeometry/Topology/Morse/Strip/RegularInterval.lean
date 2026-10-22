@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 namespace DifferentialGeometry.Topology

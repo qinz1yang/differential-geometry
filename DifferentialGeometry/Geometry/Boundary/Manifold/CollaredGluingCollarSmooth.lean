@@ -1,5 +1,16 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
 import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.WithDensity
+import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
 
 open Set Function Topology
 open scoped Manifold ContDiff

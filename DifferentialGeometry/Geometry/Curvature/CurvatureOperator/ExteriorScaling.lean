@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Topology.Covering.SimplyConnected
 
 set_option autoImplicit false
 

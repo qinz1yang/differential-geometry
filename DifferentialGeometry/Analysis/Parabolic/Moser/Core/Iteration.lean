@@ -1,8 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Recurrence
-import DifferentialGeometry.Analysis.HoleFilling
-import DifferentialGeometry.Analysis.Integration.LpLimit
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecificLimits.Normed
+import DifferentialGeometry.Analysis.HoleFilling
+import DifferentialGeometry.Analysis.Integration.LpLimit
+import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Recurrence
 
 noncomputable section
 

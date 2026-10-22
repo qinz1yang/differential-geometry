@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBridges
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
 
 set_option autoImplicit false
 

@@ -1,14 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
-import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Topology.CompactFamily
-import DifferentialGeometry.Topology.Order.Interval
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Topology.Semicontinuity.Basic
+import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
+import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
+import DifferentialGeometry.Topology.CompactFamily
+import DifferentialGeometry.Topology.Order.Interval
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsOfExportsU74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPiecesOfExits74
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
-import DifferentialGeometry.Bundle.Equiv
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
+import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
 
 noncomputable section
 

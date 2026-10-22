@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Compactness.EventualInjectivity
-import DifferentialGeometry.Topology.UniformConvergence.Injectivity
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.UniformConvergence.Injectivity
 
 set_option autoImplicit false
 

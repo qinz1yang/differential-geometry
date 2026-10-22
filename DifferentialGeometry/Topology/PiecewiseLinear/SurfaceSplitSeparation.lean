@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
 
 open Set Topology

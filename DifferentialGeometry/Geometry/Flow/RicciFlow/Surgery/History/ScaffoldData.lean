@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindowC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
 
 set_option autoImplicit false
 noncomputable section

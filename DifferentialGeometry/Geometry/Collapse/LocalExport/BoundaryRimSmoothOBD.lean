@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbeddedOBD
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
 
 set_option autoImplicit false
 

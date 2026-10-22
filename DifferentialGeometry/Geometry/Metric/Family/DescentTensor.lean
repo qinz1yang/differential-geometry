@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 noncomputable section
 

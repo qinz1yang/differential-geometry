@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 
 set_option autoImplicit false
 

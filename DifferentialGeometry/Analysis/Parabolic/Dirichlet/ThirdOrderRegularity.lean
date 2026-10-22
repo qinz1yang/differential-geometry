@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderTimeNorm
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
 
 noncomputable section
 

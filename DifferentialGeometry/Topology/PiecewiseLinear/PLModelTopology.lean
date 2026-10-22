@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
 
 open Set Topology
 

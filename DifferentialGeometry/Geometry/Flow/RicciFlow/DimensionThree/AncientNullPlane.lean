@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalLeastEigenvalue
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.LeastEigenvalueNullPlane
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalLeastEigenvalue
 
 noncomputable section
 

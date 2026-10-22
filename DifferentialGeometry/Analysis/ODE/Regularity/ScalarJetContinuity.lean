@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarComposition
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJetsAlongCurve
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarComposition
 import DifferentialGeometry.Analysis.Calculus.TimeJet.EvolutionJets
+import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJetsAlongCurve
 
 noncomputable section
 

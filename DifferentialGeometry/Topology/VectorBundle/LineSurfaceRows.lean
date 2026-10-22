@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorBundle.LineSection
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
+import DifferentialGeometry.Topology.VectorBundle.LineSection
 
 set_option autoImplicit false
 

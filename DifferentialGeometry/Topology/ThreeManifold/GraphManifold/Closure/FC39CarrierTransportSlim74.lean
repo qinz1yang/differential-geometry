@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCusp74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCircle74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCusp74
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartGluing
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Instances.NNReal.Lemmas
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+import DifferentialGeometry.Topology.Manifold.ProductChartGluing
 
 set_option autoImplicit false
 noncomputable section

@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleOrientedHornNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatumOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
-import DifferentialGeometry.Geometry.Neck.ScalarCutReindex
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Floor.Semiring
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleOrientedHornNecks
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatumOrder
+import DifferentialGeometry.Geometry.Neck.ScalarCutReindex
 
 noncomputable section
 open Set Function TopologicalSpace Manifold MeasureTheory Filter

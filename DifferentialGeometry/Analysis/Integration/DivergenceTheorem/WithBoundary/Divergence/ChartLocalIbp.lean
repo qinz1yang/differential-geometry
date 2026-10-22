@@ -1,8 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -11,6 +6,9 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 
 noncomputable section
 

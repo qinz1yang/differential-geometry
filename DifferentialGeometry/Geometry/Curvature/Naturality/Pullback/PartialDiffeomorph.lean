@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 noncomputable section
 open Set Filter

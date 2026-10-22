@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
+import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 open DifferentialGeometry.Geometry.Curvature
 

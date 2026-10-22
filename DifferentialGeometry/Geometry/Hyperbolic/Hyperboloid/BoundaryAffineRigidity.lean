@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryInversion
 import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryInversion
 
 noncomputable section
 

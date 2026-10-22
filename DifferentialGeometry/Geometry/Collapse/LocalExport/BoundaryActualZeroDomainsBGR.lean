@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceParamConsumerOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningApplicationsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceParamConsumerOCX
 
 set_option autoImplicit false
 

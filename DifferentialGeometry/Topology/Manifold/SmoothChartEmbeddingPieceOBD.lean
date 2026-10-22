@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothChartSubmanifoldOBD
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import Mathlib.Geometry.Manifold.Submersion
 
 set_option autoImplicit false
 

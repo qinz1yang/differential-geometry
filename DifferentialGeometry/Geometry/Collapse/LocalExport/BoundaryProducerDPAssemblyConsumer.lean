@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEProducerOfDP
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerDPAssemblyOfPort
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 
 set_option autoImplicit false
 

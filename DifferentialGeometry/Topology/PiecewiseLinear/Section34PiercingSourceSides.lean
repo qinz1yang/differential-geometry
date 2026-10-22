@@ -3,7 +3,8 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSourceBicollar
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingComponentStability
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingNonempty
 
 open Set Topology
 

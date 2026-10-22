@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapGlobalOrientation
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 
 set_option autoImplicit false
 

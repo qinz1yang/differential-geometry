@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjectionR7E
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitzR7E
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 noncomputable section

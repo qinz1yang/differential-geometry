@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
 import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 namespace DifferentialGeometry.Topology.Engulfing
 

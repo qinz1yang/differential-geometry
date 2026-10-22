@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPieceFaces
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimZeroFaces
 
 set_option autoImplicit false
 

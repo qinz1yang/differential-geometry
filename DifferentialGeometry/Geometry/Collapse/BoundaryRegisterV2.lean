@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2
 
 set_option autoImplicit false
 

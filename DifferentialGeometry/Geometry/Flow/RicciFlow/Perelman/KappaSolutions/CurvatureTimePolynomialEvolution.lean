@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 
 set_option autoImplicit false
 noncomputable section

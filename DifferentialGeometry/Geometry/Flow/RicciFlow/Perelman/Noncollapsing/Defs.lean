@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

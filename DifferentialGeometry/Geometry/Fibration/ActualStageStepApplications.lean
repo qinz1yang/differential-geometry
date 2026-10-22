@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageStepPoint
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputs
 
 set_option autoImplicit false
 

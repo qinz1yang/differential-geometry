@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StrongNeckTrace_O31
 
 set_option autoImplicit false

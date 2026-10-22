@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 
 noncomputable section
 

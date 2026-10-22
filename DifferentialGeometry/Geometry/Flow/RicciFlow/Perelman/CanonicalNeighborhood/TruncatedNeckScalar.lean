@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
-import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Curvature.Cylinder
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.ScalarTrace
+import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
 
 set_option autoImplicit false
 noncomputable section

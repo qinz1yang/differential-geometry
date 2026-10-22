@@ -1,7 +1,16 @@
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Tactic.Cases
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 
 set_option autoImplicit false
 

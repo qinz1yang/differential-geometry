@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
 set_option autoImplicit false
 

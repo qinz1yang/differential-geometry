@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 import DifferentialGeometry.Geometry.Fibration.ActualCfs24RowCFSB
 import DifferentialGeometry.Geometry.Fibration.ActualCfs26RowCFSB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
 set_option autoImplicit false
 

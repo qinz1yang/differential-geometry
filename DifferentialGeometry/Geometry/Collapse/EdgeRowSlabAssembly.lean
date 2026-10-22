@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 
 set_option autoImplicit false
 

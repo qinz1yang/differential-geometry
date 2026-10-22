@@ -1,10 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
-import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
 import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
 import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
+import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
 
 namespace DifferentialGeometry.Topology
 

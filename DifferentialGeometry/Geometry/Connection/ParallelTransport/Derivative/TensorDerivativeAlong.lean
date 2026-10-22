@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 noncomputable section
 

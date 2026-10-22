@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Integration.Lp.Product
 
 noncomputable section
 

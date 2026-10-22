@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import Mathlib.LinearAlgebra.Basis.SMul
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
 
 set_option autoImplicit false
 

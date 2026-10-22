@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CoefficientChart
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

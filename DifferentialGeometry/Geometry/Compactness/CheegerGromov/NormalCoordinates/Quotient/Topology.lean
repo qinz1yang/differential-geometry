@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.LimitDomains
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.LimitIdentities
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.CenterClassification
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.LimitDomains
+import DifferentialGeometry.Topology.Attachment.TransitionGluing
 
 section
 

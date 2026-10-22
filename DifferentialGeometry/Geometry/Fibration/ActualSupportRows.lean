@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
-import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
 
 set_option autoImplicit false
 

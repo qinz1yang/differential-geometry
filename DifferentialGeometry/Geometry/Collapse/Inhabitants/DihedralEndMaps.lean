@@ -1,10 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndModel
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
-import DifferentialGeometry.Topology.Manifold.GraphBand
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.PullbackParameter
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
 
 set_option autoImplicit false
 noncomputable section

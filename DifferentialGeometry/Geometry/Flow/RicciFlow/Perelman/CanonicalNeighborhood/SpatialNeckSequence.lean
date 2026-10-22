@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSeparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckAnnulus
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSeparation
 import DifferentialGeometry.Topology.Connected.FrontierChain
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 import DifferentialGeometry.Topology.Order.Iteration

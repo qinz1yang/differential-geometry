@@ -1,5 +1,5 @@
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
-import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
 
 open DifferentialGeometry.Geometry.Curvature
 

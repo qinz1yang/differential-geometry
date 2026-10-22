@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionInclusion
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionInclusion
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
 
 noncomputable section
 

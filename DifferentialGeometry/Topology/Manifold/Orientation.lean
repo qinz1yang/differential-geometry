@@ -2,9 +2,8 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.LinearAlgebra.Orientation
 import DifferentialGeometry.Bundle.Orientation.Map
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Bundle.Orientation.Section
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 noncomputable section
 

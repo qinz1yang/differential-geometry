@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.External.Schoenflies.Plane
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

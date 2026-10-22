@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 
 set_option autoImplicit false
 

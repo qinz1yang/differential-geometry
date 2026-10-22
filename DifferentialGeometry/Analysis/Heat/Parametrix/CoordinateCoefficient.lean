@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
 import DifferentialGeometry.Analysis.Integration.RadialIntegralParameter
 import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 

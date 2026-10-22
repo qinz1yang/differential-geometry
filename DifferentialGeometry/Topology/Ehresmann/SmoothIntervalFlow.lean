@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
+import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 
 noncomputable section
 open Set Topology Manifold

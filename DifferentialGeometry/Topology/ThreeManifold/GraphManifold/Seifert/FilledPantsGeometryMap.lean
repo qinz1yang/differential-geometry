@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Geometry.Thurston.FoldDescent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
 set_option autoImplicit false
 

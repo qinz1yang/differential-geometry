@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
 
 open scoped Topology BigOperators ContDiff
 

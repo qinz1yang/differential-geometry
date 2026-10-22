@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 import DifferentialGeometry.Topology.Diffeomorph.Product
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry

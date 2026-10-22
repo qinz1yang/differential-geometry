@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
 
 set_option autoImplicit false
 

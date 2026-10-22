@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
 
 open DifferentialGeometry.Analysis.Parabolic (scalar_subsolution_affine_bound)
 

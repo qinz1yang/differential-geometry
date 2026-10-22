@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Handle.Embedding
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import DifferentialGeometry.Topology.Handle.Embedding
+import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 open scoped ContDiff Manifold Topology
 

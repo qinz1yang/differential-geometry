@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
 import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 noncomputable section
 

@@ -1,10 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12GapTopV7TwoC11G7B
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCoarseBadTopP6FK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SmallDeltaRecordsP6HD
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateRecordsSixP6H6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6Gamma2ContractC11G2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bAssemblyP6HPB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCH2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateRecordsSixP6H6
 
 set_option autoImplicit false
 

@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
 set_option autoImplicit false
 

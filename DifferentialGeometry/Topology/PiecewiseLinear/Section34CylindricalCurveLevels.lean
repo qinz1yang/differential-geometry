@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurveHeightLevels
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurveHeightLevels
 
 open Set Topology
 

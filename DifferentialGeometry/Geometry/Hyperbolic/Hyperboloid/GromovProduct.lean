@@ -1,7 +1,7 @@
+import Mathlib.Topology.MetricSpace.GromovProduct
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import Mathlib.Topology.MetricSpace.GromovProduct
 
 noncomputable section
 

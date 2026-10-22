@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
 
 set_option autoImplicit false
 

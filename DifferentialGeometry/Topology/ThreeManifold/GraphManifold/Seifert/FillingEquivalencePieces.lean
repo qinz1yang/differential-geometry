@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
 
 set_option autoImplicit false

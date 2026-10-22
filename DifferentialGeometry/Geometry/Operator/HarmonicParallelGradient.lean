@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false
 noncomputable section

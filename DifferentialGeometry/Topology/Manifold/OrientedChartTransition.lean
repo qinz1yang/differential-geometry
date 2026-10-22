@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Bundle.Orientation.Map
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 noncomputable section

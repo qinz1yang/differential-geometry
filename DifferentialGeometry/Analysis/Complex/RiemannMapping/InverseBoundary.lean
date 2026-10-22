@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Analysis.Complex.HolomorphicBoundaryRegularity
 import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryHomeomorphism
 import DifferentialGeometry.Analysis.Complex.SmoothImageCircle
-import DifferentialGeometry.Analysis.Complex.HolomorphicBoundaryRegularity
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 section
 

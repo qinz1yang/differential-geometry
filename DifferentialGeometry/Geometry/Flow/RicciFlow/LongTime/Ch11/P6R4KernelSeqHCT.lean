@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDShiftSeqG9S
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDR4FineRU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthR4AssembleP6DP4E
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDShiftSeqG9S
 
 set_option autoImplicit false
 

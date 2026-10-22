@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 
 set_option autoImplicit false
 

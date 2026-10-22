@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 import Mathlib.Topology.ContinuousMap.Basic
+import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 
 set_option autoImplicit false
 noncomputable section

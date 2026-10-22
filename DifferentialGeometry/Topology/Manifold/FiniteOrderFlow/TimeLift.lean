@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.DerivativeLift
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
+import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.DerivativeLift
 
 set_option autoImplicit false
 

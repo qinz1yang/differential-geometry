@@ -1,11 +1,10 @@
+import Mathlib.Geometry.Manifold.Metrizable
+import DifferentialGeometry.Topology.Ehresmann.BandMargin
 import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
-import DifferentialGeometry.Topology.Ehresmann.FaceTransport
-import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.SigmaCompactOpen
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

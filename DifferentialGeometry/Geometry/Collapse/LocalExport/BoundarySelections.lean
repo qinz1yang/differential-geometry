@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
-import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
 set_option autoImplicit false
 

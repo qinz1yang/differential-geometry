@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingNonempty
+import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 
 open Set Topology
 

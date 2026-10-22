@@ -1,14 +1,4 @@
-import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.SliceBound
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.HomFieldJetDecomposition
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
-import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.DiscreteLogConvexity
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.HolderIntegrability
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.KatoSecondDerivative
 

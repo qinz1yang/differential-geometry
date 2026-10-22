@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.VectorField.IndexSum
-import DifferentialGeometry.Topology.VectorField.IndexTransport
 
 set_option autoImplicit false
 noncomputable section

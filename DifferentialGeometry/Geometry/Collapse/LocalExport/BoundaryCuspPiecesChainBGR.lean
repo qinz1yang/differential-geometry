@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPieceBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFnDataBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPieceBGR
 
 set_option autoImplicit false
 

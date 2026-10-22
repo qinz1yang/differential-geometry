@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.A08ReductionCoreMY
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CanonicalMetricAgreeMY
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
 
 set_option autoImplicit false

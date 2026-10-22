@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Monotonicity
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinNonconjugacy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedLengthRay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpDensity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Monotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTraceBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpDensity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedLengthRay
 
 set_option autoImplicit false
 

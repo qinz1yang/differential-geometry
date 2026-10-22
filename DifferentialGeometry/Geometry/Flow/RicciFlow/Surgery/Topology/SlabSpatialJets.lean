@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.Paths
 
 noncomputable section
 open Bundle Manifold Set

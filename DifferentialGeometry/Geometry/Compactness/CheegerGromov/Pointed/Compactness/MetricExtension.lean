@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 
 section
 

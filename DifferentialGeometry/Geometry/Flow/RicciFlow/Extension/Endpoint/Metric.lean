@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.Topology.Order.IsLUB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

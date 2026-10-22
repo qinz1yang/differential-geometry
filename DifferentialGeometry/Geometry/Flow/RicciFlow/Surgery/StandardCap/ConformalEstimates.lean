@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalFactor
 import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalFactor
 
 set_option autoImplicit false
 noncomputable section

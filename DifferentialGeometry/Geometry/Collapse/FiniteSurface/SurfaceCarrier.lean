@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 import DifferentialGeometry.Topology.Manifold.LinearModelChange
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
 

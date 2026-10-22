@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
-import DifferentialGeometry.Geometry.Comparison.DistanceMatrixLimit
-import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Geometry.Comparison.DistanceMatrixLimit
+import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
+import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
 
 set_option autoImplicit false
 

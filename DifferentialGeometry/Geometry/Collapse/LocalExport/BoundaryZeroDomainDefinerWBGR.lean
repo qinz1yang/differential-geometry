@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainPlacementBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainRatioKernelBGR
-import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
 
 set_option autoImplicit false
 

@@ -3,13 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 import DifferentialGeometry.Topology.PiecewiseLinear.CellAttachment
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
 open Set Topology
 

@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.EMetricSpace.BoundedVariation
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Topology.MetricSpace.UniformConvergence
 import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
+import DifferentialGeometry.Geometry.Comparison.PairedPacket
 
 set_option autoImplicit false
 

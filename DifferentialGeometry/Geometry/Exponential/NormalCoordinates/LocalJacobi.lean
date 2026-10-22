@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
 
 set_option autoImplicit false
 

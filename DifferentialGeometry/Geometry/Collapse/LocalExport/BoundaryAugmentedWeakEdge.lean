@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 
 set_option autoImplicit false
 

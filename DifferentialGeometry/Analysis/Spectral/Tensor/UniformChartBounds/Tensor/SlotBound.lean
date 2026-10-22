@@ -1,12 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
-import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import Mathlib
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
+import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
+import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 open DifferentialGeometry.Geometry.Curvature

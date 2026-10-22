@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
-import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
+import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 
 set_option autoImplicit false
 

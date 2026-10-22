@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Heat.Kernel.Regularity
 import Mathlib.Geometry.Manifold.BumpFunction
+import DifferentialGeometry.Analysis.Heat.Kernel.Regularity
 
 noncomputable section
 

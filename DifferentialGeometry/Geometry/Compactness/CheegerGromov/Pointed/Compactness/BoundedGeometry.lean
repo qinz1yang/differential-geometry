@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Existence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.NormalCharts
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponent
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PeriodicLateralExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
 
 open Set
 

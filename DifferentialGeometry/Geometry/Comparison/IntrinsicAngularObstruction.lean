@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
-import DifferentialGeometry.Geometry.Comparison.IntrinsicPacketDirections
-import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
 import DifferentialGeometry.Geometry.Comparison.EuclideanAngularObstruction
+import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
+import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 
 set_option autoImplicit false
 

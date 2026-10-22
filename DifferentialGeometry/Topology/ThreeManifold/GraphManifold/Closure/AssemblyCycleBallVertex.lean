@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
 set_option autoImplicit false
 

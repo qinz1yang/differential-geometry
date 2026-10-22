@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 noncomputable section
 

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 

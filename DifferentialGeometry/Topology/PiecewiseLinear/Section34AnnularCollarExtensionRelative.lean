@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionAdaptation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionInitial
 
 open Set Topology
 

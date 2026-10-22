@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Analysis.ODE.ExistUnique
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
+import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 noncomputable section
 

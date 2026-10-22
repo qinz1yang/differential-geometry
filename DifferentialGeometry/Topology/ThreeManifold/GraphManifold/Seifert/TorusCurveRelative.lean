@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 
 set_option autoImplicit false
 

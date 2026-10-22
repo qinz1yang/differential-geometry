@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Reconstruction
 import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Reconstruction
 
 set_option autoImplicit false
 

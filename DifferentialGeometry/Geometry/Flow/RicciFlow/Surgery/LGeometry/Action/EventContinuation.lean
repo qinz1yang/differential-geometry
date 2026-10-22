@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.TimeContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
 
 noncomputable section
 

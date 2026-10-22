@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
 set_option autoImplicit false
 

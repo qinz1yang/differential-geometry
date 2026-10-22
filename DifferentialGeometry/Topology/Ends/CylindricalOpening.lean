@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.IntervalOpening
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Gluing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+import DifferentialGeometry.Topology.Manifold.IntervalOpening
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Gluing
 
 noncomputable section
 

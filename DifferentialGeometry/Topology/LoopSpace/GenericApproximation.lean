@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.TransversePerturbation
 import DifferentialGeometry.Topology.LoopSpace.FiniteSelfIntersections
 import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
+import DifferentialGeometry.Topology.LoopSpace.TransversePerturbation
 
 noncomputable section
 

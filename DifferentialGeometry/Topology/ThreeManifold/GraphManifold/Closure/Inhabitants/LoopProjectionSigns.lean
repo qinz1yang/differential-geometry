@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPositiveGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopHandleOrbit
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopPositiveGeometry
 
 set_option autoImplicit false
 noncomputable section

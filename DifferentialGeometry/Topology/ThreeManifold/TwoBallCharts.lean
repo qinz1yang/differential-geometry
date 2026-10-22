@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
 import DifferentialGeometry.Topology.Manifold.StereographicChart
 import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
 
 noncomputable section
 

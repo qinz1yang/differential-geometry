@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
-import DifferentialGeometry.Geometry.Metric.BundleLipschitz
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Bundle.Fiberwise
+import DifferentialGeometry.Analysis.Calculus.Extrema
 import DifferentialGeometry.Analysis.ODE.InvariantSetLocal
 import DifferentialGeometry.Analysis.ODE.MaximalSolution
-import DifferentialGeometry.Analysis.Calculus.Extrema
+import DifferentialGeometry.Bundle.Fiberwise
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
+import DifferentialGeometry.Geometry.Metric.BundleContinuity
+import DifferentialGeometry.Geometry.Metric.BundleLipschitz
 
 noncomputable section
 

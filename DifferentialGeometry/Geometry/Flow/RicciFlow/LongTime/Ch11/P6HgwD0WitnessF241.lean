@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6A12SlotsV10S14Hgw5P6HGW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapWireRes2P6HGW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapWireRes3P6HGW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResJ11V11
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapWireRes4P6HGW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapWireRes5P6HGW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResD0V11
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgwResJ11V11
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectorCompatW9S
 
 set_option autoImplicit false
 

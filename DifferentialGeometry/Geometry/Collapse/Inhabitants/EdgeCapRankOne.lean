@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 
 set_option autoImplicit false

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
+import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgePoint
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

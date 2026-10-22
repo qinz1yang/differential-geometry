@@ -1,7 +1,11 @@
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Bundle.SmoothSubbundle.Range
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
 import DifferentialGeometry.Tensor.Alternating.Contraction

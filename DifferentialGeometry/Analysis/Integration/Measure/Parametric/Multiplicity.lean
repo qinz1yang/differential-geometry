@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.HurewiczTwo
 import DifferentialGeometry.Topology.Homology.HurewiczThree
+import DifferentialGeometry.Topology.Homology.HurewiczTwo
 
 noncomputable section
 

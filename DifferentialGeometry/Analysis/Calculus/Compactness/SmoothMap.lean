@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
@@ -10,6 +8,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
+import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
 set_option autoImplicit false
 

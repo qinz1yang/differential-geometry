@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

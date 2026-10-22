@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusGenerators
 
 open Set
 

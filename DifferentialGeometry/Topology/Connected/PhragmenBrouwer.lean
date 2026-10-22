@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.VanKampen.CoverCycle
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.Connected.Separation
+import DifferentialGeometry.Topology.VanKampen.CoverCycle
 
 open Set
 

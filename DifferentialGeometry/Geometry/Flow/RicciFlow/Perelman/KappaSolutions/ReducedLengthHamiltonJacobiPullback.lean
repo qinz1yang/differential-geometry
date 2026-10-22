@@ -1,9 +1,8 @@
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
 import DifferentialGeometry.Geometry.Operator.GradientPullback
 import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 set_option autoImplicit false
 noncomputable section

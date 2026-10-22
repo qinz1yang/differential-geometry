@@ -1,13 +1,11 @@
+import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 import DifferentialGeometry.Topology.Manifold.BallChartOrientation
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 
 set_option autoImplicit false
 

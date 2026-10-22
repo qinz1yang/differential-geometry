@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 

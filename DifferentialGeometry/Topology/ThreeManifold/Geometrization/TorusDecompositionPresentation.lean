@@ -1,9 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
-import DifferentialGeometry.Topology.Manifold.CollarFamily
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 
 set_option autoImplicit false
 

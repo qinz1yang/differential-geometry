@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
 import DifferentialGeometry.Topology.ProjectiveSpace.Coordinates
+import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
 import DifferentialGeometry.Topology.Simplex.AttachmentEuler
 
 set_option autoImplicit false

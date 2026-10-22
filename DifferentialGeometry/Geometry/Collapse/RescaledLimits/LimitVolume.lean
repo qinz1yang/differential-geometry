@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollaries
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 

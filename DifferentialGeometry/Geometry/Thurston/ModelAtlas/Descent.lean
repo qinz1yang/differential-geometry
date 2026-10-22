@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
 import DifferentialGeometry.Geometry.Metric.Quotient
+import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
 
 set_option autoImplicit false
 noncomputable section

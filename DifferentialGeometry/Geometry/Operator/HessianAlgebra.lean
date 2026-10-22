@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedMorreyHC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterCloseRB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RestartBridge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedMorreyHC2
 
 set_option autoImplicit false
 noncomputable section

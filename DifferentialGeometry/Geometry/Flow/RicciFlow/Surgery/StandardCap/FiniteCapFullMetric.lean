@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapFullInsertion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteCapWitnessMetric
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapFullInsertion
 
 set_option autoImplicit false
 noncomputable section

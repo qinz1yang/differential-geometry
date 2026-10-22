@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionOperator
-import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
-import DifferentialGeometry.Topology.SphereSeparation.LocallyNilpotentHomotopy
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Topology.SphereSeparation.LocallyNilpotentHomotopy
+import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+import DifferentialGeometry.Topology.SphereSeparation.SubdivisionOperator
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
+import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.HalfLine.Immersion
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary

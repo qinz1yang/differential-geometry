@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Covering.SimplyConnected
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Covering.SimplyConnected
+import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Topology.ProjectiveSpace.Real
 
 set_option autoImplicit false
 

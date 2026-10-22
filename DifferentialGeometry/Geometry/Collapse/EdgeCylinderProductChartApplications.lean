@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderProductChart
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 
 set_option autoImplicit false
 

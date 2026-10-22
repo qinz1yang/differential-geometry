@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.VertexStarContractible
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
-import DifferentialGeometry.Topology.Homology.Local.Manifold
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Homology.Local.Neighborhood
 import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
+import DifferentialGeometry.Topology.SimplicialComplex.VertexStarContractible
 
 set_option autoImplicit false
 noncomputable section

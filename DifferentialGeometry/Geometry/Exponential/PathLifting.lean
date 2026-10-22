@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionAllJets
+import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
 
 set_option autoImplicit false
 noncomputable section

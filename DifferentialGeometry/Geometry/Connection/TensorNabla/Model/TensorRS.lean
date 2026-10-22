@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
 
 open DifferentialGeometry.Tensor.Multilinear

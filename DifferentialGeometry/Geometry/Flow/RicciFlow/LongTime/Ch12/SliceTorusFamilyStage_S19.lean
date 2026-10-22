@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceTorusFamilyEmbed_S19
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationLevelCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCores
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutAlongTori
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceTorusFamilyEmbed_S19
 
 set_option autoImplicit false
 noncomputable section

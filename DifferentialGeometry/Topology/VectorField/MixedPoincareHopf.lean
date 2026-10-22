@@ -1,7 +1,6 @@
+import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
 import DifferentialGeometry.Topology.VectorField.MixedPoincareHopfCollar
 import DifferentialGeometry.Topology.VectorField.MixedPoincareHopfCollarOne
-import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
 
 set_option autoImplicit false
 noncomputable section

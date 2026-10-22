@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.CollarLinearization
+import DifferentialGeometry.Topology.LocalDegree.DomainComposition
 import DifferentialGeometry.Topology.LocalDegree.Product
 import DifferentialGeometry.Topology.LocalDegree.TriangularCoordinateLinear
 import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.LocalDegree.DomainComposition
+import DifferentialGeometry.Topology.VectorField.CollarLinearization
 
 set_option autoImplicit false
 open Set Metric

@@ -3,9 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
+import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
 set_option autoImplicit false
 noncomputable section

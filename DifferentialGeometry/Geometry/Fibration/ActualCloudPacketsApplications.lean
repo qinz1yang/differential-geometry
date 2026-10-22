@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
 
 set_option autoImplicit false
 

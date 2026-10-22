@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyFinal_S15
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyInverse_S15
 
 set_option autoImplicit false
 

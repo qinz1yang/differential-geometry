@@ -1,5 +1,5 @@
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Comparison.AngleShortening
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
 set_option autoImplicit false
 

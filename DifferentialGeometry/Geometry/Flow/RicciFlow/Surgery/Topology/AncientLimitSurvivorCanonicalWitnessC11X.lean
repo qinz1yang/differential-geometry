@@ -1,5 +1,6 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
+import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 
 set_option autoImplicit false
 

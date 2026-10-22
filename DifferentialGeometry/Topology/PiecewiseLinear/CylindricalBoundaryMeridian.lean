@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
 
 open Set Topology
 

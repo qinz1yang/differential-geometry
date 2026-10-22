@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
-import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactBallCompletion
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
 
 noncomputable section
 open Bundle Filter Manifold Set

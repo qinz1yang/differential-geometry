@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 
 set_option autoImplicit false

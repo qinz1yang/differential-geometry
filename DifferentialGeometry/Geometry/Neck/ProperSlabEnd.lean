@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Neck.SpatialScalarEscape
 import DifferentialGeometry.Topology.Manifold.InfiniteSlabProduct
 import DifferentialGeometry.Topology.ProperMap.HalfCylinder
-import DifferentialGeometry.Geometry.Neck.SpatialScalarEscape
 
 set_option autoImplicit false
 noncomputable section

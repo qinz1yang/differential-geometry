@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 
 set_option autoImplicit false
 

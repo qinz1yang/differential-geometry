@@ -1,12 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalFlat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RiemannianProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProduct
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.LinearAlgebra.Dimension.Finite
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RiemannianProduct
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
 
 set_option autoImplicit false
 

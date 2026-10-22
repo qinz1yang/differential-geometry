@@ -3,18 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellAssembly
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnStability
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Statements
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34DeletedBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ConfinedTubeCircleRemoval
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34EdgeMatchingLeaf
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingPackage
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexPreparation
 import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCutFrame
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise341Producer
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ConfinedTubeCircleRemoval
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34DeletedBalls
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34EdgeMatchingLeaf
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingPackage
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexPreparation
 
 open Set Topology
 

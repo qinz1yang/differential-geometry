@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
 noncomputable section
 open Set Filter Topology

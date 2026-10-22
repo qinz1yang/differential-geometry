@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorAnalytic
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
 
 set_option autoImplicit false

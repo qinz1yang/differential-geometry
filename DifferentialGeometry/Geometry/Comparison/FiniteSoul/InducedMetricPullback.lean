@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 
 set_option autoImplicit false
 

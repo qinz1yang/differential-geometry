@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCondP6FCJoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFinalP6DW2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCondP6FCClosed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosNormalizeP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalP6HR
 
 set_option autoImplicit false
 

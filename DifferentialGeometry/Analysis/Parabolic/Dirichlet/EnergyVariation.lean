@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.FiniteDimension
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 

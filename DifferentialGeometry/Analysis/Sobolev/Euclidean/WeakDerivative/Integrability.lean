@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section
 open Set Filter MeasureTheory

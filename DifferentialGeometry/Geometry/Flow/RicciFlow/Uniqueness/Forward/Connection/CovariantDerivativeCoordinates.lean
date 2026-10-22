@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Difference
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
 set_option autoImplicit false
 

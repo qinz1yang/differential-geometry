@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
 
 set_option autoImplicit false
 

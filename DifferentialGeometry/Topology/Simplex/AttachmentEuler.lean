@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
-import DifferentialGeometry.Topology.Simplex.BoundaryEuler
 import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+import DifferentialGeometry.Topology.Simplex.BoundaryEuler
 
 set_option autoImplicit false
 noncomputable section

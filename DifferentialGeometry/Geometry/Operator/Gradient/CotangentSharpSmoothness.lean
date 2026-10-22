@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 set_option autoImplicit false
 

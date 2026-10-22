@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabMetricCoefficientLimit
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
 
 set_option autoImplicit false
 noncomputable section

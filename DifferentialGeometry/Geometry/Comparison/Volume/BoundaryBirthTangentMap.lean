@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 
 set_option autoImplicit false
 

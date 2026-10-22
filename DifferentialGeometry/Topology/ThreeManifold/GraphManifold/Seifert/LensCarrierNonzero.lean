@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierNormalize
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
 set_option autoImplicit false
 

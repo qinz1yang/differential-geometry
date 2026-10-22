@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
 
 set_option autoImplicit false
 

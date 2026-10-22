@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Operator.Banach
 import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
-import Mathlib.Analysis.Normed.Operator.Banach
 
 set_option autoImplicit false
 

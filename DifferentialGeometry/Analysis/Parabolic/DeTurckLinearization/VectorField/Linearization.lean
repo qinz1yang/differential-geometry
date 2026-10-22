@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.Christoffel
 
 open DifferentialGeometry.Geometry.Curvature

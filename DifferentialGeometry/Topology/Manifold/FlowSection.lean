@@ -3,10 +3,10 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.TransverseDerivative
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Diffeomorph.Flow
 import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+import DifferentialGeometry.Topology.Diffeomorph.Flow
+import DifferentialGeometry.Topology.Manifold.InverseFunction
+import DifferentialGeometry.Topology.Manifold.TransverseDerivative
 
 open Set Function
 open scoped ContDiff Manifold Topology

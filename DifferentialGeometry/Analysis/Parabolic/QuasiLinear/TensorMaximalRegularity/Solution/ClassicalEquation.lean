@@ -1,5 +1,6 @@
+import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
 
 open MeasureTheory Filter Set

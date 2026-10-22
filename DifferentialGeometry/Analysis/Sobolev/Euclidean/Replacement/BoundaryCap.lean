@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneArc
 import DifferentialGeometry.Analysis.Complex.BoundaryLens.Parametrization
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryLensEnergy
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
-import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneArc
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryCap
 import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 

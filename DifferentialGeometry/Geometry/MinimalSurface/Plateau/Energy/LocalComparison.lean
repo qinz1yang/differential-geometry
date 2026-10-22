@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
 
 noncomputable section
 

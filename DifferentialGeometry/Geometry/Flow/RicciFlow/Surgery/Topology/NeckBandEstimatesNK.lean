@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
-import DifferentialGeometry.Geometry.Neck.SectionCurvature
-import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
-import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EqualDimensionImmersion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
-import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
+import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
 
 namespace DifferentialGeometry.Topology.Morse.CellAttachment
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Attachment.SourceChartGluing
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
+import DifferentialGeometry.Topology.Attachment.SourceChartGluing
 
 section
 

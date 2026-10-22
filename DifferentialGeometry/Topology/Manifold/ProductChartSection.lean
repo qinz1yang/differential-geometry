@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 noncomputable section
 open Set DifferentialGeometry

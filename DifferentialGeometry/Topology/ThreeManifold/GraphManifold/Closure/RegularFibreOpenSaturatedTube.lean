@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreTube
+import DifferentialGeometry.Topology.Manifold.FiniteInteriorCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 set_option autoImplicit false
 

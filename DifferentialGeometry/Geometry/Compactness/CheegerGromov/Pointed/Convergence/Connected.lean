@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 import Mathlib.Topology.Connected.PathConnected
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 
 set_option autoImplicit false
 

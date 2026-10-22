@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 

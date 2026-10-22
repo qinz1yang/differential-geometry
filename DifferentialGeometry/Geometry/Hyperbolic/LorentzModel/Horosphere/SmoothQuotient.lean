@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
 import DifferentialGeometry.Topology.Manifold.Quotient
 
 noncomputable section

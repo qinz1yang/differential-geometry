@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
 import Mathlib.Topology.MetricSpace.Basic
+import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import Mathlib.Topology.MetricSpace.HausdorffDimension
 
 set_option autoImplicit false
 

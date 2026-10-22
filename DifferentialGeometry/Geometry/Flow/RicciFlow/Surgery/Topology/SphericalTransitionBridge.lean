@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingBridge
-import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Topology.Connected.LocallyConnected
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 
 set_option autoImplicit false
 open Set Manifold

@@ -1,15 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanBarrier
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
-import DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
-import DifferentialGeometry.Topology.MonotoneStratification
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Order.Lattice.Nat
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanBarrier
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+import DifferentialGeometry.Topology.MonotoneStratification
 
 set_option autoImplicit false
 

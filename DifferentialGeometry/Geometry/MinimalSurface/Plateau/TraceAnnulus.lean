@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
 noncomputable section

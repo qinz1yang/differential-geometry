@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

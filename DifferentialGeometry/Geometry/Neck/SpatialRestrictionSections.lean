@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Neck.SpatialRestriction
+import DifferentialGeometry.Geometry.Neck.Spatial
 
 noncomputable section
 

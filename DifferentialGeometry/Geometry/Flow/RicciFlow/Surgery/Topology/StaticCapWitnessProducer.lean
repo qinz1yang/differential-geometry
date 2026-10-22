@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalRetainedMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
 set_option autoImplicit false

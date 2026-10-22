@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ClosedInterval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.MetricSlices
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ClosedInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 
 section
 

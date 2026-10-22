@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
-import DifferentialGeometry.External.DeGiorgi.PositivePart
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 
 section
 

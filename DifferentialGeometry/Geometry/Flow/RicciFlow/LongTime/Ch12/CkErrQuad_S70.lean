@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MetricWindow_S49
-import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 
 set_option autoImplicit false
 

@@ -3,18 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.BicollarComplement
 import DifferentialGeometry.Topology.FundamentalGroup.Torus
 import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
 import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskCompression
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
 
 open Set Topology

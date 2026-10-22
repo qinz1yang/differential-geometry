@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ChristoffelLimit
 import DifferentialGeometry.Analysis.ODE.Stability.Tube
-import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
-import Mathlib.Analysis.Calculus.Deriv.Prod
 
 set_option autoImplicit false
 

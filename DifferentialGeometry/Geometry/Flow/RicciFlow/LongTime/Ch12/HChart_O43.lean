@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovNorm_O43
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJets_S80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ForwardWindowDef_S45
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyInput_CX3
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
 
 set_option autoImplicit false
 

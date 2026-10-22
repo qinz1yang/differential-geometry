@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.CollarPullback
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+import DifferentialGeometry.Topology.VectorField.CollarPullback
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace Topology

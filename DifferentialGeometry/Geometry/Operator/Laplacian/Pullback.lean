@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import DifferentialGeometry.Geometry.Operator.Laplacian.ChartPrincipalPart
 import DifferentialGeometry.Geometry.Operator.Laplacian.LocalVossWeyl
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 noncomputable section
 

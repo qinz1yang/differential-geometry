@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.IndexFormAlgebraGE
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Geometry.Curvature.IndexFormAlgebraGE
 
 set_option autoImplicit false
 noncomputable section

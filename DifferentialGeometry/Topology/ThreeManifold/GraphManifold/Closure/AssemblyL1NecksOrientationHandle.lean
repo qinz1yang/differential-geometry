@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksOrientation
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksOrientation
 
 set_option autoImplicit false
 

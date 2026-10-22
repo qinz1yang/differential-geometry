@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.Schoenflies.JordanClosed
 import Mathlib.Topology.Connected.LocallyPathConnected
+import DifferentialGeometry.External.Schoenflies.JordanClosed
 
 open Set
 

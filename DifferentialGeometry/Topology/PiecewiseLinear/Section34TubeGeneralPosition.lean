@@ -3,9 +3,25 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TubeChain
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactFaceEnvelopes
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.Tactic
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.NatEmbedding
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionPocket
 
 open Set Topology Metric
 

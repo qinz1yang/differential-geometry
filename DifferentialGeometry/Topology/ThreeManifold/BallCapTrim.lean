@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
 
 noncomputable section
 

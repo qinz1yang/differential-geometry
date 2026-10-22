@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRootR3AW
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Algebra.Order.ToIntervalMod
+import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRootR3AW
+import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
 
 set_option autoImplicit false
 

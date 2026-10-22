@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 import Mathlib.Topology.MetricSpace.Isometry
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
 set_option autoImplicit false
 

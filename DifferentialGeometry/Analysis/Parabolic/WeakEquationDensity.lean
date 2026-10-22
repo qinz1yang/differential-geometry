@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
 
 noncomputable section
 

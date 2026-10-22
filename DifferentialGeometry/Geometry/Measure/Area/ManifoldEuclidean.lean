@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
 import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Measure.Area.Manifold
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 noncomputable section
 

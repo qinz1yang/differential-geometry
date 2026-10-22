@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Connection.Trivial
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Connection.Trivial
 
 set_option autoImplicit false
 

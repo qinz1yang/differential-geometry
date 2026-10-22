@@ -1,9 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
-import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
@@ -15,6 +9,22 @@ import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
+import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
+import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 
 set_option autoImplicit false
 

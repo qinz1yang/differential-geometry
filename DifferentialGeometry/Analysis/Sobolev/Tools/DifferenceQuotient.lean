@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 

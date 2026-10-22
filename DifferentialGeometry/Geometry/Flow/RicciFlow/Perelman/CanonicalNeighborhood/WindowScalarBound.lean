@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBoundedCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardScalarExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBoundedCurvature
+import DifferentialGeometry.Geometry.Neck.BallComplement
+import DifferentialGeometry.Geometry.Neck.SeparatingSphere
+import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 
 set_option autoImplicit false
 

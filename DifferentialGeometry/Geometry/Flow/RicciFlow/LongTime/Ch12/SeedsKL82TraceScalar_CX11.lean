@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82PointSelection_CX11
 
 set_option autoImplicit false
 noncomputable section

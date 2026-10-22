@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KframeHelpersDrvHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TRsConj1CeilHTP
 
 set_option autoImplicit false

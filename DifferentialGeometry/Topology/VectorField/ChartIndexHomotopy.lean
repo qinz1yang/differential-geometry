@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.VectorField.ChartIndexSum
-import DifferentialGeometry.Topology.VectorField.Transport
-import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
-import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
 import DifferentialGeometry.Topology.Homotopy.NonzeroPerturbation
+import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
+import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
+import DifferentialGeometry.Topology.VectorField.ChartIndexSum
 
 set_option autoImplicit false
 noncomputable section

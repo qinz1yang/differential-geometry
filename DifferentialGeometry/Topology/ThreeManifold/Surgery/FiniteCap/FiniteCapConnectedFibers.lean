@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentLabel
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentLabel
 
 set_option autoImplicit false
 noncomputable section

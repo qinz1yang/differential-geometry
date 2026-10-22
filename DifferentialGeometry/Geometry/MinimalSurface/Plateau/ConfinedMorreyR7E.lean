@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetractionR7E
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompletionMetricR7E
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompletionTransportR7E
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLipschitz
 
 set_option autoImplicit false
 noncomputable section

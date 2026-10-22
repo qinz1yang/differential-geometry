@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
 import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
+import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
+import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
 
 set_option autoImplicit false
 

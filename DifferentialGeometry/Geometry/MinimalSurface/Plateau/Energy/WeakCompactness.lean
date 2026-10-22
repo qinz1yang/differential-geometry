@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.EmbeddedLimit
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+import DifferentialGeometry.Analysis.Integration.Measure.EmbeddedLimit
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 
 noncomputable section
 

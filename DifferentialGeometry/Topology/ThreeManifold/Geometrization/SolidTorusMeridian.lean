@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusCarrier
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusCarrier
 
 set_option autoImplicit false
 noncomputable section

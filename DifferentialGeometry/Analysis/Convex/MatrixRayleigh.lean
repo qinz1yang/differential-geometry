@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.NormNum.RealSqrt
+import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 
 set_option autoImplicit false
 

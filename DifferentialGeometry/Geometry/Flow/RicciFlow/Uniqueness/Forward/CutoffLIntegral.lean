@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.CutoffEnergy
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib
+import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
 
 set_option autoImplicit false
 

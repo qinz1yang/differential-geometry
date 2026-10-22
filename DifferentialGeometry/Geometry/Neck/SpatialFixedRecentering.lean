@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Neck.SpatialRecentering
 import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+import DifferentialGeometry.Geometry.Neck.SpatialRecentering
 
 set_option autoImplicit false
 

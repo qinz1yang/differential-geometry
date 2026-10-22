@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 
 set_option autoImplicit false
 noncomputable section

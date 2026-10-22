@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.UniformDisjointStaticCaps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCutCapEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.UniformDisjointStaticCaps
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 
 open Set Metric
 open scoped ContDiff Manifold Topology

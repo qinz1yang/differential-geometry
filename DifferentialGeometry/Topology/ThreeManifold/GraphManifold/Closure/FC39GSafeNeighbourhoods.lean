@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 
 set_option autoImplicit false
 

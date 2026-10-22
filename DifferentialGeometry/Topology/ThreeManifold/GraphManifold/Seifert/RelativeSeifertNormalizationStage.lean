@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
 
 set_option autoImplicit false
 

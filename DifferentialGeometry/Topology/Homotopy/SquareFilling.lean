@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homotopy.SquareBoundary
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.Homotopy.SquareBoundary
 
 noncomputable section
 open scoped unitInterval

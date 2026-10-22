@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
 import Mathlib.Data.Nat.Choose.Sum
+import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
 
 open Finset
 

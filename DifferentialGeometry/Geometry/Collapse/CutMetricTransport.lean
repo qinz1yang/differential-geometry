@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 set_option autoImplicit false
 

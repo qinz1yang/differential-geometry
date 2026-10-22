@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.CountableInitialConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.CountableTerminalConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
+import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 
 set_option autoImplicit false
 noncomputable section

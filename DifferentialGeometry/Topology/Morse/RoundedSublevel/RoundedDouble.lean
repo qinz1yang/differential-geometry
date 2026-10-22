@@ -1,10 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Monoid
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Topology.Morse.Defs
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

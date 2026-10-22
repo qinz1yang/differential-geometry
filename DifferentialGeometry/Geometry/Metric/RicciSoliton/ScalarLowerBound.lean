@@ -1,19 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
+import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+import DifferentialGeometry.Geometry.Operator.Pullback
 import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 
 set_option autoImplicit false
 

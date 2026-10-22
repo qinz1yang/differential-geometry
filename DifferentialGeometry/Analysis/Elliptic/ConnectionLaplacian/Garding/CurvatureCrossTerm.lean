@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderDivergenceForm
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.IntegratedNullity
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTracePairing
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.BracketContraction
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Bounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.CovariantDerivativeGrid
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_zero)

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurveBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.ArcHalfChartBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponentsBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurveBCF
 
 set_option autoImplicit false
 

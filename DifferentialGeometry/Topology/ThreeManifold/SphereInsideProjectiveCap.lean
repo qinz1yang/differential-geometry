@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import DifferentialGeometry.Topology.ThreeManifold.AntipodalQuotientBall
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 
 noncomputable section
 

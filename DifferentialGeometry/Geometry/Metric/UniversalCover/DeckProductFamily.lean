@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
+import DifferentialGeometry.Geometry.Metric.ProductIsometry
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 
 set_option autoImplicit false
 

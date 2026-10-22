@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpacetimeWeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 
 noncomputable section
 

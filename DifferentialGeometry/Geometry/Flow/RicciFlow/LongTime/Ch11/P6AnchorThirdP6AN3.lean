@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorSecondKSW2P6AN2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallC11PB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceHistoryBridgeP6M
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFirstExitP6DW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFinalP6DW2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistWFirstExitP6DW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PickedBallC11PB
 
 set_option autoImplicit false
 

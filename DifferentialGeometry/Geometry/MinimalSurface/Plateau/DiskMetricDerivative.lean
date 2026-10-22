@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 
 noncomputable section
 

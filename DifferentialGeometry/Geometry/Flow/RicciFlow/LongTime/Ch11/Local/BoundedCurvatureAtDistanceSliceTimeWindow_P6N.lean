@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSlice2_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCaptureTimeWindow_P6N
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 
 set_option autoImplicit false
 

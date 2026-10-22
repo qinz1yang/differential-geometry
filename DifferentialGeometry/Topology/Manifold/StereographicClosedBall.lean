@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 import DifferentialGeometry.Topology.Embedding.Frontier
+import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 
 open scoped ContDiff Manifold
 

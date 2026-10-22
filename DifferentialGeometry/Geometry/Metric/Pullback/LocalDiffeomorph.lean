@@ -1,7 +1,7 @@
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 set_option autoImplicit false
 

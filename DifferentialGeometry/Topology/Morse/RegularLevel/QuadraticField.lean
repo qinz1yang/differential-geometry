@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.Transport
-import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
+import DifferentialGeometry.Topology.VectorField.Transport
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace

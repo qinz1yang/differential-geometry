@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
+import DifferentialGeometry.Geometry.Metric.Family.Basic
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
 
 open DifferentialGeometry.Geometry.Curvature
 

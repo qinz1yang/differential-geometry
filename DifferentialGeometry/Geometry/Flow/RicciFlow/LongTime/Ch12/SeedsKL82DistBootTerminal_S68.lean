@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82DistBootSlab_S68
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82TerminalDistance_CX11
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TerminalPath_CX2
 
 set_option autoImplicit false
 

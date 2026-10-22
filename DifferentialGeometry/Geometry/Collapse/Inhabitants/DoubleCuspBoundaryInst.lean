@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
-import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
 
 set_option autoImplicit false
 

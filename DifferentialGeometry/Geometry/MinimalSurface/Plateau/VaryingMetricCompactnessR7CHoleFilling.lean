@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CQuasiMin
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CQuasiMin
 
 set_option autoImplicit false
 

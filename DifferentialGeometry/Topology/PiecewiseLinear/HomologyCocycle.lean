@@ -3,11 +3,29 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.HandleCount
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
+import DifferentialGeometry.Topology.Homology.BettiNumber
+import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
+import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
 
 noncomputable section
 

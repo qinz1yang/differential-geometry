@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition
 import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition
 
 set_option autoImplicit false
 

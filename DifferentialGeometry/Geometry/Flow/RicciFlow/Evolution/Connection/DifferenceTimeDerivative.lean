@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.VariationInvariant
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

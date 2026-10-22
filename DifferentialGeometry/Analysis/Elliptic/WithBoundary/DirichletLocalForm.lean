@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 
 noncomputable section
 

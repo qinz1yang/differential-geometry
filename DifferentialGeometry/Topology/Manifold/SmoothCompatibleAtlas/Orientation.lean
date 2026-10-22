@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Topology.Algebra.Module.Determinant
+import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
 
 set_option autoImplicit false
 

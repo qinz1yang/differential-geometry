@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinateApproximation
 
 set_option autoImplicit false
 

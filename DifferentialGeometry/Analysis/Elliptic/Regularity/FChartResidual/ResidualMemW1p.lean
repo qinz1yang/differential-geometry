@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Cauchy
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.Identification
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S57
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.ImmersionRange
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

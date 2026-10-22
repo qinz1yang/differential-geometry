@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
 set_option autoImplicit false
 noncomputable section

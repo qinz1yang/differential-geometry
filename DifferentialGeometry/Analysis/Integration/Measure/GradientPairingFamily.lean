@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
-import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.MeasureTheory.MeasurableSpace.Prod
+import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
+import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
 
 noncomputable section
 

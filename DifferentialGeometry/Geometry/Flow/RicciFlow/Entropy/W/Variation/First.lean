@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
 
 open DifferentialGeometry.Geometry.Curvature
 

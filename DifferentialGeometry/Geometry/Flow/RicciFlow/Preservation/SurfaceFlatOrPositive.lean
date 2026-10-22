@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceSectionalLowerBound
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
 
 set_option autoImplicit false
 

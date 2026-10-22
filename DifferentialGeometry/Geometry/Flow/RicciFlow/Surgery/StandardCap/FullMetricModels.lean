@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricDerivatives
-import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 import DifferentialGeometry.Geometry.Curvature.EmbeddingSectional
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 
 set_option autoImplicit false
 noncomputable section

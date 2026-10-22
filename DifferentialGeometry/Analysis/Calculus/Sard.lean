@@ -3,9 +3,6 @@ Copyright (c) 2026 Joseph Tooby-Smith. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith, Codex
 -/
-import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
@@ -16,13 +13,16 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 import Mathlib.Analysis.Calculus.TaylorIntegral
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
+import DifferentialGeometry.Analysis.Calculus.Rademacher
+import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
+import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
 
 section
 

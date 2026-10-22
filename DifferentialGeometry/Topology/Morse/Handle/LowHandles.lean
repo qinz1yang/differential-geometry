@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
-import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
 import DifferentialGeometry.Topology.Morse.Handle.IndexOne
+import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
 
 namespace DifferentialGeometry.Topology
 

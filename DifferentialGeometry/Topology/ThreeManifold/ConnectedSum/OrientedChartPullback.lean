@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamTransition
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
 
 open Set Metric Manifold Filter

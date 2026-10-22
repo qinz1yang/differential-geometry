@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MacroWholeBallWbd01
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerSeed_S21
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterface
+import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterface
 
 set_option autoImplicit false
 noncomputable section

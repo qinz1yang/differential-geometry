@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetTimeDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.RmJetEvolutionPolynomial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
 
 set_option autoImplicit false
 

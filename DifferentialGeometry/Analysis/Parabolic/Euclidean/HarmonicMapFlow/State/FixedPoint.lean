@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.State.Rough
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.FixedPoint.Rough
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.State.Rough
 
 noncomputable section
 open MeasureTheory

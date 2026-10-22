@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
 
 noncomputable section
 

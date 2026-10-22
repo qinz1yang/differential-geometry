@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTest
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
 set_option autoImplicit false

@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerCollaredTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 
 open Set Topology
 

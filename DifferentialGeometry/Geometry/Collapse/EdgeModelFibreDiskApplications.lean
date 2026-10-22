@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
-import DifferentialGeometry.Topology.Handle.Embedding
 
 set_option autoImplicit false
 

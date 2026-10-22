@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleSublevelECM
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleProductKernelECM
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleSublevelECM
 
 set_option autoImplicit false
 

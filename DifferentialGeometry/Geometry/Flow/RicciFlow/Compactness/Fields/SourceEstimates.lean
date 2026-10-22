@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
+import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

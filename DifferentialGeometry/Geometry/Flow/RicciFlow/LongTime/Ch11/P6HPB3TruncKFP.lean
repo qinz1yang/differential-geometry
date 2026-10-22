@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HPB3TruncCTP6FC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalLocKFP
 
 set_option autoImplicit false

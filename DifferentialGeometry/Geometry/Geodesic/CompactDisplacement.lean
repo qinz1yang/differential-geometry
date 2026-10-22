@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 noncomputable section
 

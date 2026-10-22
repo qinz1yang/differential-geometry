@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 
 section
 

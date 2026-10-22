@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientDistanceRegularity
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientDistanceRegularity
 import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 
 noncomputable section
 

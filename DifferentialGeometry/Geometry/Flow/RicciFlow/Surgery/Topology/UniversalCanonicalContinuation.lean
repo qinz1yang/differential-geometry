@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingContinuationLeaf
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowContinuation
 
 set_option autoImplicit false

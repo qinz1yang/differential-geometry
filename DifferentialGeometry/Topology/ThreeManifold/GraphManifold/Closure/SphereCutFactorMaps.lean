@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPuncturedFactors
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutComponents
 
 set_option autoImplicit false
 

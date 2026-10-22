@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Topology.Connected.FiniteEDistance
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartComparison
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
 
 section
 

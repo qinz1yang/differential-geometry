@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Smooth
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 noncomputable section
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimRelIntJN74
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 
 set_option autoImplicit false
 

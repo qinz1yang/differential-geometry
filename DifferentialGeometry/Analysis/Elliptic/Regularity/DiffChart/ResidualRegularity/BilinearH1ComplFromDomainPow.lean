@@ -1,9 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.BilinearH1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.IntegralIdentity
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 
 noncomputable section
 

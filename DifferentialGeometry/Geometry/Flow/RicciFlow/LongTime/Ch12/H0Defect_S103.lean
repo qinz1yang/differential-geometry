@@ -1,13 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S57
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevelAux_S98
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Embed_S86
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakStrong_S85
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HopenOpen_S103
-import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Embed_S86
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevelAux_S98
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
 
 set_option autoImplicit false

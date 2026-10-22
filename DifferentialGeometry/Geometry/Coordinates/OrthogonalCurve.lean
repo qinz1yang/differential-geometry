@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
 noncomputable section
 open Set Filter

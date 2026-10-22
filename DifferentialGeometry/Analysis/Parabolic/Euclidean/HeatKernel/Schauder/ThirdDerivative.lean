@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
 
 noncomputable section
 

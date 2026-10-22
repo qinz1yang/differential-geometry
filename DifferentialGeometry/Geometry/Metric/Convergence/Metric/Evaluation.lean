@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+import Mathlib.Topology.MetricSpace.UniformConvergence
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import Mathlib.Topology.MetricSpace.UniformConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
 noncomputable section
 

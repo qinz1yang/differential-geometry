@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialSeamCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

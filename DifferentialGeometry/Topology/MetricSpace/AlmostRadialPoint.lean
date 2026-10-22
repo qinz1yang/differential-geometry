@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 
 set_option autoImplicit false
 

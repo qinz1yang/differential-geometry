@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspDescentOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquationOBD
 
 set_option autoImplicit false
 

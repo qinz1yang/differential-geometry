@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.Factor
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.Factor
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

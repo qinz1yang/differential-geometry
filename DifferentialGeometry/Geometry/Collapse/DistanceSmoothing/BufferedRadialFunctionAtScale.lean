@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 
 set_option autoImplicit false

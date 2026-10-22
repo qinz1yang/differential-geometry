@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 
 section
 

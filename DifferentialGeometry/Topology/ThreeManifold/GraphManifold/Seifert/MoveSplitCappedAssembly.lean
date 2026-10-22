@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
 set_option autoImplicit false
 noncomputable section

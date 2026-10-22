@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 import DifferentialGeometry.Analysis.Heat.Parametrix.Finite
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 
 noncomputable section
 

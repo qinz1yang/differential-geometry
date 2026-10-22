@@ -1,11 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSeedCollapseInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredSpatialPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Sphere
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
 
 set_option autoImplicit false
 

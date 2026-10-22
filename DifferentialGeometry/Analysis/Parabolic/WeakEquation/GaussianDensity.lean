@@ -1,10 +1,9 @@
+import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianSpatialDerivative
-import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 
 noncomputable section
 

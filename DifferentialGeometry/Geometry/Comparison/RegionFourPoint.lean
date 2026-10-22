@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
-import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
-import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
 import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.VecNotation
+import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
 
 set_option autoImplicit false
 

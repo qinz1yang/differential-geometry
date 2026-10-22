@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReordered
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimOrientationThreshold
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02SequenceBinding
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
 
 set_option autoImplicit false
 

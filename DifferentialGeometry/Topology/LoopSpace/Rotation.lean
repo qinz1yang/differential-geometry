@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 
 noncomputable section
 

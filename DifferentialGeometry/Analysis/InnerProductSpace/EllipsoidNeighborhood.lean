@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 import Mathlib.Topology.MetricSpace.ProperSpace
+import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 
 open Set Metric
 open scoped Topology

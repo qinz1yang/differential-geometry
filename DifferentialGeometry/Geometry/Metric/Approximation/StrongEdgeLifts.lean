@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgePoint
 import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
-import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
+import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgePoint
 
 set_option autoImplicit false
 open Set Metric

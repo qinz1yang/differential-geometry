@@ -1,15 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Connection.ConnectionDifferenceNorm
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

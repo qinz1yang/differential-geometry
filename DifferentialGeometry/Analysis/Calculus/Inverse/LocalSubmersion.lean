@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
 set_option autoImplicit false
 noncomputable section

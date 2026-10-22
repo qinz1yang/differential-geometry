@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Derivative
-import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Splitting
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
 
 set_option autoImplicit false
 

@@ -2,7 +2,10 @@ import Mathlib.Topology.Bases
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.Homotopy.Path
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
 open Set Function Filter
 open scoped Topology ContDiff

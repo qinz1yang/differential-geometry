@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
 
 set_option autoImplicit false
 

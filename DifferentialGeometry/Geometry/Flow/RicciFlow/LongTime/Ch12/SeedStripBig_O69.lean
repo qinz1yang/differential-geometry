@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862PrefixSectional_O37
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RecentProtection_CX2
 

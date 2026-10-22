@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
 
 set_option autoImplicit false
 

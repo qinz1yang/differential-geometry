@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.DeGiorgi.Localization
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroExtension
+import DifferentialGeometry.External.DeGiorgi.Localization
 
 noncomputable section
 

@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.Morse.CriticalPoint
+import DifferentialGeometry.Topology.Morse.InteriorRestriction
 import DifferentialGeometry.Topology.Morse.SublevelDeformation
-import DifferentialGeometry.Topology.Morse.ModelTransport
 import DifferentialGeometry.Topology.Morse.SublevelRestriction
 
 set_option autoImplicit false

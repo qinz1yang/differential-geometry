@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 
 set_option autoImplicit false
 

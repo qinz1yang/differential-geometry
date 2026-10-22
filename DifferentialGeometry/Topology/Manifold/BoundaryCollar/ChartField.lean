@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 import Mathlib.Geometry.Manifold.VectorField.Pullback
 import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+import Mathlib.Geometry.Manifold.Instances.Real
 
 open Set Function Topology Filter Manifold VectorField
 open scoped ContDiff

@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
 noncomputable section
 open Set Filter Function Topology

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskReplacement
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33ExtensionLabels
 import DifferentialGeometry.Topology.PiecewiseLinear.Section33ExtensionSphereMaps
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
 
 open Set Topology
 

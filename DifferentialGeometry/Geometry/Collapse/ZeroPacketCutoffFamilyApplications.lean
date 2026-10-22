@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
+import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 
 set_option autoImplicit false
 

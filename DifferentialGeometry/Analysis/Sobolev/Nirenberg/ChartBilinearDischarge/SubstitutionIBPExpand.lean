@@ -1,4 +1,6 @@
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.ZeroBoundaryH1
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionSmoothApprox
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmoothChartBilinear
 
 noncomputable section
 

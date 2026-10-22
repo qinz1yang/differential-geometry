@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
 
 set_option autoImplicit false
 

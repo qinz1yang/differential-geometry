@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleSides
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeChain
+import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularSideAlternation
 
 open Set Topology
 

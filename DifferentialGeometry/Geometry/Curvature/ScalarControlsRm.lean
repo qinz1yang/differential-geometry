@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 set_option autoImplicit false
 

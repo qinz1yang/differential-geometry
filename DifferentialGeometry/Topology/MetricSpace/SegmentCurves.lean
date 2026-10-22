@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveVariation
 import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.MetricSpace.CurveVariation
 
 set_option autoImplicit false
 

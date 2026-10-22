@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Terminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Terminal
 
 noncomputable section
 

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 
 set_option autoImplicit false
 

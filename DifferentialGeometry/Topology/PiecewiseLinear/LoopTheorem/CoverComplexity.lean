@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Covering.TwoSheetSection
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCoverProjection
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LiftedImage
 
 open Set unitInterval

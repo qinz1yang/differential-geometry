@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometryFrontier
 import DifferentialGeometry.Geometry.Submanifold.IsometricImmersionGauss
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

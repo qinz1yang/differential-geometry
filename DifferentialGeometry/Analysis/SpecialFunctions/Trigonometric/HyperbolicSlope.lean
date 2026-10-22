@@ -1,4 +1,7 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 set_option autoImplicit false
 

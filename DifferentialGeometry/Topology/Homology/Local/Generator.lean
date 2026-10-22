@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Local.NeighborhoodSphere
 import DifferentialGeometry.Topology.Homology.Local.Graded
+import DifferentialGeometry.Topology.Homology.Local.NeighborhoodSphere
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapShell
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Collar
+import DifferentialGeometry.Topology.ThreeManifold.CapShell
 
 noncomputable section
 

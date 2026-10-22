@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.LinkCounting
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.SimplicialComplex.LinkCounting
 
 open Finset
 

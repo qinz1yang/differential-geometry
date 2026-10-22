@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.SmoothedRampPath
 import DifferentialGeometry.Topology.PlanarJordan.StripExtension
-import DifferentialGeometry.Topology.PlanarJordan.PlanarLocalAffine
-import DifferentialGeometry.External.Schoenflies.PolyArcRealize
-import DifferentialGeometry.External.Schoenflies.SimpleArc
 
 open Set Metric Filter
 open scoped Topology ContDiff

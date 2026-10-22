@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathState_CX2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceRestriction_CX2
 
 set_option autoImplicit false
 

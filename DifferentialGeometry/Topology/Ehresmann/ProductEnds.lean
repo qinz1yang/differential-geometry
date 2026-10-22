@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 import DifferentialGeometry.Topology.Ehresmann.ProductHeight
 import DifferentialGeometry.Topology.Manifold.IntervalReflection
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 
 noncomputable section
 open Set Topology Manifold

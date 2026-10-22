@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BallLocalSide
 import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskFamilyGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereCircleCapSplit
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
 
 open Set Topology
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 
 noncomputable section
 

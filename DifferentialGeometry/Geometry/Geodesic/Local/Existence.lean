@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 noncomputable section
 

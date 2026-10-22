@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
 
 noncomputable section
 open Set Metric Filter Topology

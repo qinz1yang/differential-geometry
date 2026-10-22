@@ -1,6 +1,7 @@
-import DifferentialGeometry.Tensor.Alternating.BundleCompSmooth
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+import DifferentialGeometry.Geometry.Connection.PullbackHom
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
+import DifferentialGeometry.Tensor.Alternating.BundleCompSmooth
 
 noncomputable section
 

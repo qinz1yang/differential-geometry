@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RiemannianProduct
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
-import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
+import DifferentialGeometry.Geometry.Measure.Product
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 
 set_option autoImplicit false
 noncomputable section

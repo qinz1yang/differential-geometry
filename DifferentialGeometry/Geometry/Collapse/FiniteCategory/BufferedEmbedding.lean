@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifold
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
 set_option autoImplicit false
 

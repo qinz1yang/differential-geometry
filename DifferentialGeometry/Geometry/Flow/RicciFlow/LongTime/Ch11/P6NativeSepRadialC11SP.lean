@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

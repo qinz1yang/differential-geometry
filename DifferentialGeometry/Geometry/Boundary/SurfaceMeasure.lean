@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 
 noncomputable section
 

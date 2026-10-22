@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
 set_option autoImplicit false
 

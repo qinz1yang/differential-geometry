@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import Mathlib.Analysis.Calculus.TaylorIntegral
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
 
 set_option autoImplicit false
 

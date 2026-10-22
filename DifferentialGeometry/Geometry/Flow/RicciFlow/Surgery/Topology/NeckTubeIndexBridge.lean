@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
 
 set_option autoImplicit false
 

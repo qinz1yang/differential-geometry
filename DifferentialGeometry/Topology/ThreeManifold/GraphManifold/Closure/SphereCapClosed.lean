@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCarrier
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 set_option autoImplicit false
 

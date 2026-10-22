@@ -1,6 +1,6 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordC11X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
 
 open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.neck
   PreparedCutoffEventGeometry.static PreparedCutoffEventGeometry.protected_interior

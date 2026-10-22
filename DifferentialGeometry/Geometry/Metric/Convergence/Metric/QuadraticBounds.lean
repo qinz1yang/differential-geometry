@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 set_option autoImplicit false
 

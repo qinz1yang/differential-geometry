@@ -1,5 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HyperbolicTruncation
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
+import DifferentialGeometry.Topology.Manifold.Embedding.Interior
 
 noncomputable section
 

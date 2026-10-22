@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

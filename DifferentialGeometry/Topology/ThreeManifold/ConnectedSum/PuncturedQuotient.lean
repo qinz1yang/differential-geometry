@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallImage
-import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 import Mathlib.Topology.ContinuousMap.Basic
+import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallImage
 
 set_option autoImplicit false
 noncomputable section

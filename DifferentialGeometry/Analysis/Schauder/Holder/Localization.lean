@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
 
 noncomputable section
 

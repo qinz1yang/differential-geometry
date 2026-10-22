@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleSection
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopBallRimInverse
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCircleSection
 
 set_option autoImplicit false
 noncomputable section

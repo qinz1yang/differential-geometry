@@ -1,9 +1,8 @@
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorImage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorTimeInvariance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Nullity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorImage
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Geometry.Connection.ModelNorm
+import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
 noncomputable section
 

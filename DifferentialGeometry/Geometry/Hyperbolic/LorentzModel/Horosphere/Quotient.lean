@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
 import Mathlib.Topology.Algebra.ConstMulAction
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 
 noncomputable section
 

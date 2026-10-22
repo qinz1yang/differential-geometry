@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeRawAlignmentApplications
 
 set_option autoImplicit false

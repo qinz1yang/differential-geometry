@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.ContinuousMap.Compact
@@ -13,6 +12,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.CompactConvergence
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 import Mathlib.Topology.UniformSpace.Real
+import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
 
 set_option autoImplicit false
 

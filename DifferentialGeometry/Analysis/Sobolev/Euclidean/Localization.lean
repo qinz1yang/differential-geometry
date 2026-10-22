@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 
 noncomputable section
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleInnerObstacle
 import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleInnerObstacle
 
 namespace DifferentialGeometry.Topology.Engulfing
 

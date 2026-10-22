@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
 
 set_option autoImplicit false
 noncomputable section

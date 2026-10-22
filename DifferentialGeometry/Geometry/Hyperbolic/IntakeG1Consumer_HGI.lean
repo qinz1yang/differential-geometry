@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
 
 set_option autoImplicit false
 

@@ -1,8 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TensorRS
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

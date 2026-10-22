@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 
 namespace DifferentialGeometry.Topology.Engulfing
 

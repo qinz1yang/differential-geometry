@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.HomologyCocycle
-import DifferentialGeometry.Topology.Homology.BettiNumber
 import Mathlib.Topology.FiberBundle.Constructions
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.HomologyCocycle
 
 set_option autoImplicit false
 noncomputable section

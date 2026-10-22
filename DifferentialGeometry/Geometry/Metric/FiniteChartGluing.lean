@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.FiniteGluing
 import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+import DifferentialGeometry.Geometry.Metric.FiniteGluing
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.OpenSubtype

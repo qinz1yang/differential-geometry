@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 

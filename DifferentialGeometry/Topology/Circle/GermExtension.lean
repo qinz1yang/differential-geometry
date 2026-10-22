@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.Circle.Extension
 import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
 import DifferentialGeometry.Topology.Embedding.Factor
-import Mathlib.Analysis.Normed.Module.Connected
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 set_option autoImplicit false
 noncomputable section

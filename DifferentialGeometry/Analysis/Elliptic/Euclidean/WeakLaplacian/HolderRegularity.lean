@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian.Calculus
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 import DifferentialGeometry.Analysis.Integration.Integral.LaplacianTests
 import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 import DifferentialGeometry.Analysis.Schauder.Holder.IteratedDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian.Calculus
 
 noncomputable section
 open MeasureTheory Set Filter Metric

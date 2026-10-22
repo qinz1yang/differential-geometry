@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.OrientedBallChartStraightening
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.Manifold.OrientedBallChartStraightening
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

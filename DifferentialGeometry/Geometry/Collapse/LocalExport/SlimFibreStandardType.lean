@@ -1,10 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.ULift
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
 set_option autoImplicit false
 

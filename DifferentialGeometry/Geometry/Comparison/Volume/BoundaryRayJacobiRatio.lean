@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAmbientRay
+import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 
 set_option autoImplicit false
 

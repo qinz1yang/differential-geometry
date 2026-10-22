@@ -1,8 +1,6 @@
+import DifferentialGeometry.Topology.Homology.HurewiczFrontier
 import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
 import DifferentialGeometry.Topology.Homology.SimplexBoundaryFilling
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
 
 noncomputable section
 

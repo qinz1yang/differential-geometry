@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGoodCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutChoiceRegister74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdpE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGoodCutOCL
 
 set_option autoImplicit false
 

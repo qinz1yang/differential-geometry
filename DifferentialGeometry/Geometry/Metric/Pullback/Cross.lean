@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.InnerProductSpace.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
 set_option autoImplicit false
 

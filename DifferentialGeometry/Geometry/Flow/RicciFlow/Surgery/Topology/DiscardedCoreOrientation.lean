@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapInterior
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Bundle.Orientation.Map
 
 noncomputable section
 open Set Manifold

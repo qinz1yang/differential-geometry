@@ -1,6 +1,6 @@
+import Mathlib.Order.Filter.AtTopBot.Tendsto
 import DifferentialGeometry.Geometry.Comparison.VaryingCurvatureCovering
 import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
-import Mathlib.Order.Filter.AtTopBot.Tendsto
 
 set_option autoImplicit false
 

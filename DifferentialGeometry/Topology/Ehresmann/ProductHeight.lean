@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 
 noncomputable section
 open Set Topology Manifold

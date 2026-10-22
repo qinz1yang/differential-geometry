@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
 
 set_option autoImplicit false
 

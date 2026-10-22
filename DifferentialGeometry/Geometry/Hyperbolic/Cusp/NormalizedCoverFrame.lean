@@ -3,9 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.SpecialFunctions.Arcosh
+import Mathlib.Analysis.SpecialFunctions.Arsinh
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
 
 set_option autoImplicit false
 noncomputable section

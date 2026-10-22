@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5GaugeFlow
-import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.BallRecognition
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
 
 set_option autoImplicit false
 

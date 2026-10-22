@@ -1,5 +1,7 @@
+import Mathlib.Algebra.Order.Field.Pi
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 set_option autoImplicit false

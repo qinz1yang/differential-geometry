@@ -1,7 +1,19 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.EffectiveSourceRegularity
 import DifferentialGeometry.Analysis.Integration.Lp.Lifting
+import DifferentialGeometry.Analysis.Sobolev.Solutions.SobolevToCinftyRep
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Coefficient.PerOrderJetTower
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
+import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.SmoothTensorAllOrderCompleteness
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLocalComposition
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Separable
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
+import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 
 noncomputable section
 

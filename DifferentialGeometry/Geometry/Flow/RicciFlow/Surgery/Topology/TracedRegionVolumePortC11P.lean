@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
 set_option autoImplicit false
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCircleCut
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalFibers
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PolyhedralArc

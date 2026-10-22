@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
-import DifferentialGeometry.Geometry.Boundary.ChartTangent
-import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Geometry.Boundary.ChartTangent
+import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
+import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 
 noncomputable section
 open Set Filter Function Topology Manifold

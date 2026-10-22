@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.ClosedBall
-import Mathlib.Geometry.Manifold.Instances.Sphere
 
 open scoped ContDiff Manifold
 

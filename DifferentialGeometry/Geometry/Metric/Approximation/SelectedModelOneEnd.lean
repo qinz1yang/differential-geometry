@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
 import DifferentialGeometry.Geometry.Metric.Approximation.MultipleEndsBlowdown
+import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
 set_option autoImplicit false

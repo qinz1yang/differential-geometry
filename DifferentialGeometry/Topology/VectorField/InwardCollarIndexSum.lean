@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.InwardCollarIndex
 import DifferentialGeometry.Topology.VectorField.IndexSumAddedZeros
+import DifferentialGeometry.Topology.VectorField.InwardCollarIndex
 
 set_option autoImplicit false
 noncomputable section

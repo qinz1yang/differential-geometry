@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 import DifferentialGeometry.Geometry.HarmonicMap.WeakEquation
+import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 
 section
 

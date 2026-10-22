@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.Stereographic
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Geometry.Coordinates.Stereographic
 
 noncomputable section
 

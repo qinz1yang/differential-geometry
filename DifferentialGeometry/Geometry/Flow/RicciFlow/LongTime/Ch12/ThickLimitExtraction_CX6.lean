@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitBasic_CX6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCurvature_CX6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCompactness_CX6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitTransport_CX6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCurvature_CX6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitSmall_CX6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitTransport_CX6
 
 set_option autoImplicit false
 

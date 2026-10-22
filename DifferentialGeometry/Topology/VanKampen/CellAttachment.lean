@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Homotopy.ClosedCell
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Topology.Homotopy.ClosedCell
 
 set_option autoImplicit false
 

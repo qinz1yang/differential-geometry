@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
-import DifferentialGeometry.Topology.Collar.InteriorLevelChart
-import DifferentialGeometry.Topology.SigmaCompactOpen
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChart
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

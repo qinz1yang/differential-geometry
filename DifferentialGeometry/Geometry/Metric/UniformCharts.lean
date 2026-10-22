@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.UniformChartCover
-import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
 import DifferentialGeometry.Geometry.Metric.AffineChartCoefficients
+import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
+import DifferentialGeometry.Topology.Manifold.UniformChartCover
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

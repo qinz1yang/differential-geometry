@@ -1,9 +1,9 @@
 import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Order.DisjointGraphs
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Order.DisjointGraphs
 
 noncomputable section
 open Set

@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexLink
-import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 
 open Set
 

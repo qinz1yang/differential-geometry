@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 noncomputable section

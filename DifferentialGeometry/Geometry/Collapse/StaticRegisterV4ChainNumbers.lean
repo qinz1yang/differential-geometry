@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4NbBinding
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 
 set_option autoImplicit false
 

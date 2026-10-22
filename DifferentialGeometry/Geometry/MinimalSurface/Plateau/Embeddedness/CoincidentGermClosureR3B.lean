@@ -1,9 +1,8 @@
+import Mathlib.Topology.Sequences
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CollisionNodalArcsR3B
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Maps.CollisionPairs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import Mathlib.Topology.Sequences
 
 set_option autoImplicit false
 noncomputable section

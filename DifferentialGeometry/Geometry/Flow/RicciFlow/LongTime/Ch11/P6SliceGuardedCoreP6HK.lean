@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BcadSliceOpenCond_P6L3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuardedLocalP6HK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgLocalP6SD
 
 set_option autoImplicit false
 

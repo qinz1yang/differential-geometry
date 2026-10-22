@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev

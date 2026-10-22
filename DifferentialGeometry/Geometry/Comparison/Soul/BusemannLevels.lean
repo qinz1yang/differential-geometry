@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 import Mathlib.Analysis.Convex.Slope
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 
 set_option autoImplicit false
 noncomputable section

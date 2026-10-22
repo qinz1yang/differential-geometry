@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteOldMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteCapPositiveTensor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteOldMetric
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteRetainedPositiveMap
 
 set_option autoImplicit false

@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import DifferentialGeometry.Analysis.Elliptic.Planar.RootNodalArc
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckMorreyNodal
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckSlit
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileBranchDeckExclusion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckMorreyNodal
-import DifferentialGeometry.Analysis.Elliptic.Planar.RootNodalArc
-import Mathlib.RingTheory.RootsOfUnity.Complex
 
 set_option autoImplicit false
 noncomputable section

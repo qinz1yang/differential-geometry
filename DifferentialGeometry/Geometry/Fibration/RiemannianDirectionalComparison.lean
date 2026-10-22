@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.RiemannianSegmentComparison
 import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+import DifferentialGeometry.Geometry.Fibration.RiemannianSegmentComparison
 
 set_option autoImplicit false
 noncomputable section

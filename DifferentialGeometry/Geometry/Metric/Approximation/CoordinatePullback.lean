@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.UniformConvergence.ApproximateInverse
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+import DifferentialGeometry.Topology.UniformConvergence.ApproximateInverse
 
 set_option autoImplicit false
 

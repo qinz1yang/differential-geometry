@@ -1,4 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.WithDensity
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
 
 noncomputable section

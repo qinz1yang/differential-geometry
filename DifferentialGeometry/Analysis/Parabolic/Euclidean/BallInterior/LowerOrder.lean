@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.Schauder
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
 
 noncomputable section
 

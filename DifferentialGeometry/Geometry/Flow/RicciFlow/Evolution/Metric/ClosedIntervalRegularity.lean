@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 noncomputable section
 

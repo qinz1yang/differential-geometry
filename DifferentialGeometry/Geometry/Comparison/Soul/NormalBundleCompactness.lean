@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
 set_option autoImplicit false
 noncomputable section

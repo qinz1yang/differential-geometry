@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 
 set_option autoImplicit false
 

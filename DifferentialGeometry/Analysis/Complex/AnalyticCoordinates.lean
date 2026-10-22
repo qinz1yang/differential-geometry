@@ -2,9 +2,9 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import Mathlib.Analysis.Convex.Topology
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.AngularCompression
-import DifferentialGeometry.Analysis.Complex.LocalPower
 import Mathlib.Analysis.Complex.Conformal
+import DifferentialGeometry.Analysis.Complex.LocalPower
+import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.AngularCompression
 
 section
 

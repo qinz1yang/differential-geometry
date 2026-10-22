@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 import DifferentialGeometry.Tensor.Alternating.Trace
-import Mathlib.LinearAlgebra.Trace
 
 set_option autoImplicit false
 noncomputable section

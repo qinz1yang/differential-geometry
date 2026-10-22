@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.TensorRSBundleLocalityIdentities
-import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Hom
+import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.TensorRSBundleLocalityIdentities
+import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
 
 noncomputable section
 

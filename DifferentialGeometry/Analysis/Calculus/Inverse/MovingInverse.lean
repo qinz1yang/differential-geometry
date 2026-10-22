@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
-import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 
 set_option autoImplicit false
 

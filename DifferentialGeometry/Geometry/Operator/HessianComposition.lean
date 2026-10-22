@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 
 set_option autoImplicit false
 noncomputable section

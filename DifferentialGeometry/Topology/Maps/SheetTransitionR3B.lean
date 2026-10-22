@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Baire.CompleteMetrizable
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 
 section
 

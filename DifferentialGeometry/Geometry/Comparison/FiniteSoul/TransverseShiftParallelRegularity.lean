@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 
 set_option autoImplicit false
 

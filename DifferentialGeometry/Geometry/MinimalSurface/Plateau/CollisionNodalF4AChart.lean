@@ -1,6 +1,20 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AMetric
+import Mathlib
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CChart
+import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LinearChangeOfVariables
 import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
+import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
+import DifferentialGeometry.Geometry.Metric.SourceTangent
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AMetric
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.FirstVariation
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.ConductivityStream
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
+import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
+import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 

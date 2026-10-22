@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
 import DifferentialGeometry.Geometry.Neck.CompactSide
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

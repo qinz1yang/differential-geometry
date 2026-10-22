@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.DiskBoundaryGerm
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.Manifold.DiskBoundaryGerm
 
 set_option autoImplicit false
 

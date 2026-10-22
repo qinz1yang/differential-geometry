@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Geometry.Manifold.Submersion
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

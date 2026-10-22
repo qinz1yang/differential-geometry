@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

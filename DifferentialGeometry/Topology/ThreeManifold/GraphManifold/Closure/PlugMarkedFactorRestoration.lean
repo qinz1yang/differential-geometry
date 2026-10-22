@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugPunctures
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugMarkedRestoration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
 
 set_option autoImplicit false
 

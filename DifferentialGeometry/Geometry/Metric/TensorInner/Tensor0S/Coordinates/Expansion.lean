@@ -1,5 +1,12 @@
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
 import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 
 set_option autoImplicit false

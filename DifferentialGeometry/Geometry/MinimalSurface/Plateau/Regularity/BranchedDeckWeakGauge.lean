@@ -3,15 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedDeckWeakEquation
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
-import DifferentialGeometry.Analysis.Elliptic.Planar.WeakCoordinateChange
-import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderCoefficient
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
-import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
 import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import Mathlib.MeasureTheory.Integral.IntegrableOn
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
+import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
+import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
+import DifferentialGeometry.Analysis.Elliptic.Planar.WeakCoordinateChange
+import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderCoefficient
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
 
 set_option autoImplicit false
 noncomputable section

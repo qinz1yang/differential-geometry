@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
+import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
+import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 set_option autoImplicit false
 

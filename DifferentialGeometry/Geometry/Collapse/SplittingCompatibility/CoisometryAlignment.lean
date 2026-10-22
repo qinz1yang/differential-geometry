@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompatibilityRecentering
-import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+import DifferentialGeometry.Geometry.Metric.Approximation.CompatibilityRecentering
 
 set_option autoImplicit false
 

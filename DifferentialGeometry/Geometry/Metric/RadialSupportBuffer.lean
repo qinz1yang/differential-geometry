@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
 
 set_option autoImplicit false
 open Set Metric

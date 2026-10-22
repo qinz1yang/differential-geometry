@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import Mathlib.Tactic.FieldSimp
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 namespace MetricSpace

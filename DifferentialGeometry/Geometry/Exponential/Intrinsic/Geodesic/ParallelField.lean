@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.ParallelField
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Geodesic.Flow.ParallelField
 
 open Bundle
 open scoped Manifold ContDiff

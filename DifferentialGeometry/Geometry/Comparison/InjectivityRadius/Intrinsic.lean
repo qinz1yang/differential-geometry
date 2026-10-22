@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Restriction
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 import Mathlib.Basic.ENNReal.Real
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Restriction
 
 set_option autoImplicit false
 

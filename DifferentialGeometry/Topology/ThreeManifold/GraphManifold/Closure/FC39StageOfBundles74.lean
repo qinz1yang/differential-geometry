@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSlimOnly74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryA74
 
 set_option autoImplicit false
 

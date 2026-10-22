@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelFinalFrameP6JK2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelPrefixHctrlP6JK2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalContractP6R8B
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestNoJ10P6JB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedShiftP6JA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateKappaOnlyP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalCondKRouteFullP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HIPropagationP6HP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelFinalFrameP6JK2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedShiftP6JA
 
 set_option autoImplicit false
 

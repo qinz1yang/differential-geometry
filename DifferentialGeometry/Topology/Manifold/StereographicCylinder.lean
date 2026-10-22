@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
 
 set_option autoImplicit false
 noncomputable section

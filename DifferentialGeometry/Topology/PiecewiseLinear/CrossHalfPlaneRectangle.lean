@@ -3,8 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
+import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
 import DifferentialGeometry.Topology.PiecewiseLinear.CurvePrism
 
 open Set Metric

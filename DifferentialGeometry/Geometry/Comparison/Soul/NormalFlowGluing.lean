@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
-import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
+import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 
 set_option autoImplicit false
 noncomputable section

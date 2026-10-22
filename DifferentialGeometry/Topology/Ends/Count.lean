@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ends.FiniteEnds
 import Mathlib.Data.ENat.Lattice
+import DifferentialGeometry.Topology.Ends.FiniteEnds
 
 noncomputable section
 

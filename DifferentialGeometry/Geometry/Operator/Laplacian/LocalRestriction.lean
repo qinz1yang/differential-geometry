@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Bundle.SmoothScalarGerm
 
 noncomputable section
 

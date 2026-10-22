@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BarrierFromWindows_S95
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAbs_S105
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapWindowTransfer_S105
 
 set_option autoImplicit false
 

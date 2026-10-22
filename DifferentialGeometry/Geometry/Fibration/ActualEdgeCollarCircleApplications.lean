@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
 
 set_option autoImplicit false
 

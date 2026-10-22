@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
 
 section
 

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.Symmetric
 import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Spacetime
 import DifferentialGeometry.Bundle.SmoothSubbundle.KernelRestriction
-import Mathlib.Analysis.InnerProductSpace.Symmetric
 
 set_option autoImplicit false
 

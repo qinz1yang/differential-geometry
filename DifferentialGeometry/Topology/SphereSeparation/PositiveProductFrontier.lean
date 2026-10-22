@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 
 set_option autoImplicit false
 noncomputable section

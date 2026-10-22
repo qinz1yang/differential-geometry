@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
 import Mathlib.Algebra.BigOperators.Fin
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
 
 set_option autoImplicit false
 

@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+import Mathlib
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.JinvContinuity
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand

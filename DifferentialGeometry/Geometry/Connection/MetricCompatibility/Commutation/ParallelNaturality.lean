@@ -1,6 +1,6 @@
+import Mathlib
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondDerivativeBound
 
 noncomputable section
 

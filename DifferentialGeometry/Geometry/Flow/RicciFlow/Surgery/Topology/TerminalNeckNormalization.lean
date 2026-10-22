@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.ScaleComparison
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Geometry.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckSourceBounds
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVaryingChartConvergence
+import DifferentialGeometry.Geometry.Neck.SpatialChart
+import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 
 noncomputable section
 

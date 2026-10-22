@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Tensor.Multilinear.Bundle.DomainPermutation
 
 noncomputable section
 

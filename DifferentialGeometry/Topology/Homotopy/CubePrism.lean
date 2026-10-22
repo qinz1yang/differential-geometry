@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homotopy.CubeRadius
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.Homotopy.CubeRadius
 
 noncomputable section
 

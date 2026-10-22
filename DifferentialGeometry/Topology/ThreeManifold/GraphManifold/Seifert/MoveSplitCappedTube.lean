@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
 
 set_option autoImplicit false
 

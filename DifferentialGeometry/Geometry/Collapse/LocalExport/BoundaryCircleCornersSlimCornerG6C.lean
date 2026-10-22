@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCornerZeroG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersSlimConfigG6C
 
 set_option autoImplicit false

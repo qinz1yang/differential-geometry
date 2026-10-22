@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVertical
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BasicModels
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopComplement
 
 set_option autoImplicit false
 

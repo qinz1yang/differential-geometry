@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 noncomputable section
 

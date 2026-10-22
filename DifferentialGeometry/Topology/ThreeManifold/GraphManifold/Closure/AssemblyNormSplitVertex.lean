@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitSphereApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitSphere
 
 set_option autoImplicit false
 

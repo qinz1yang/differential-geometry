@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
 import DifferentialGeometry.Topology.Manifold.FinitePointBumps
 import DifferentialGeometry.Topology.Morse.ConstantGerm
+import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
 
 set_option autoImplicit false
 noncomputable section

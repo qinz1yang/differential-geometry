@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false

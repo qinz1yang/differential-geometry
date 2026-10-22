@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 
 set_option autoImplicit false
 

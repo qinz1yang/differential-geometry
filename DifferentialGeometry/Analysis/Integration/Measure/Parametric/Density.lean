@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 
 noncomputable section
 

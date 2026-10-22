@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Path.Length
 import Mathlib.Topology.Homotopy.Path
+import DifferentialGeometry.Geometry.Metric.Path.Length
 
 noncomputable section
 

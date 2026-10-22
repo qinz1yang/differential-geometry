@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecTransport
 
 set_option autoImplicit false

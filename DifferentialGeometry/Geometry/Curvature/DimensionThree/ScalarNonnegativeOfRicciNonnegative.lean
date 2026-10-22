@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 set_option autoImplicit false
 noncomputable section

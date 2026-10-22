@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticConvergence
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
 
 noncomputable section
 

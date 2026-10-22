@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInteriorApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 
 set_option autoImplicit false
 

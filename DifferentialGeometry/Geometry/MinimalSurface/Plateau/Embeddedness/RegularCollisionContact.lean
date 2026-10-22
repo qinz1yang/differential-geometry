@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphContact
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
+import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphContact
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
 
 set_option autoImplicit false
 

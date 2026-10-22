@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FinitePullback
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FinitePullback
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 set_option autoImplicit false
 

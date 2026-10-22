@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 section
 set_option autoImplicit false

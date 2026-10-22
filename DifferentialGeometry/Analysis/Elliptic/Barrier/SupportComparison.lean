@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
 set_option autoImplicit false
 noncomputable section

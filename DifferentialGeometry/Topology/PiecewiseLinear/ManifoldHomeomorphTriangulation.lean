@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set
 

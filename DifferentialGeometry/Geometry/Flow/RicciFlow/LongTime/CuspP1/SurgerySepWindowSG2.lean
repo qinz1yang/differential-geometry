@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgerySepEventSG2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryStaticSG
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandNK
 
 set_option autoImplicit false

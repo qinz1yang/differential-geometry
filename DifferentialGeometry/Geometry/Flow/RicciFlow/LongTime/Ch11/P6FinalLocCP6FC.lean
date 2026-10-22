@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalLocP6KT2c
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyCTP6FC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalP6HR
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeP6X
 
 set_option autoImplicit false
 

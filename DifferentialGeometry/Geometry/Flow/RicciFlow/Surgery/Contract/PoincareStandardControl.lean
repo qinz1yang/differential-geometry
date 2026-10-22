@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscarded
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
 set_option autoImplicit false
 noncomputable section

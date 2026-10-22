@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
 import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakDerivative
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
 
 noncomputable section
 

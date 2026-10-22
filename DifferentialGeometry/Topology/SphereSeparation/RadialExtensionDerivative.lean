@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Algebra.Structures
 import DifferentialGeometry.Topology.SphereSeparation.GlobalNormalAdjugate
 import DifferentialGeometry.Topology.SphereSeparation.NormalizeDerivative
-import Mathlib.Geometry.Manifold.Algebra.Structures
 
 open Function Set
 open scoped ContDiff Manifold Topology Matrix.Norms.Elementwise

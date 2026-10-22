@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
+import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
 
 set_option autoImplicit false
 noncomputable section

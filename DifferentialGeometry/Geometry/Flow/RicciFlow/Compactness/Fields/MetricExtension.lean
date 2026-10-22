@@ -1,13 +1,17 @@
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.SourceDomain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

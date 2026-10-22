@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceTypes
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesApplications
 
 set_option autoImplicit false
 

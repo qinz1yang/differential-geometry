@@ -1,8 +1,8 @@
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Algebra.Order.Field.Pi
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
 open Set Metric
 

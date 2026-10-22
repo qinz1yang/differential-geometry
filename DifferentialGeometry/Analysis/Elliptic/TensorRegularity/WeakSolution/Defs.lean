@@ -1,4 +1,10 @@
+import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.PrincipalForm
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
+import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 
 open DifferentialGeometry.Geometry.Curvature
 

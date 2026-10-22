@@ -1,7 +1,9 @@
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 noncomputable section

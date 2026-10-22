@@ -3,12 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
 open Set Metric Filter
 open scoped Topology ContDiff

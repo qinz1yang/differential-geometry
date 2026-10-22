@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponents
 
 open Set Topology
 

@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 
 set_option autoImplicit false
 

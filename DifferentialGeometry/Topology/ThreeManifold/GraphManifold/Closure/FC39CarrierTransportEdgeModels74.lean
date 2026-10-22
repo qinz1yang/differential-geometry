@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportEdge74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
 
 set_option autoImplicit false
 

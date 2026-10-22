@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 
 open DifferentialGeometry.Geometry.Curvature

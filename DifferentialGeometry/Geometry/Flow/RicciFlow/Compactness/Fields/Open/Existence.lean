@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.InitialMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Completeness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 
 open DifferentialGeometry.Geometry.Curvature
 

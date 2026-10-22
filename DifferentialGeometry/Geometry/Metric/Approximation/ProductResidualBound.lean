@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.L2Product
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

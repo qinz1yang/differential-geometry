@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
 
 noncomputable section
 

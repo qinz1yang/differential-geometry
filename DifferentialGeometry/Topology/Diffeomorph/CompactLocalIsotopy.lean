@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
 
 open Set Filter
 open scoped ContDiff Manifold Topology

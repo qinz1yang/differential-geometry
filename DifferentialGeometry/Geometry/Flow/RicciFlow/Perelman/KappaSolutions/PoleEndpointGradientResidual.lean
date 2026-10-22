@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GradientResidual
 import DifferentialGeometry.Analysis.Integration.Integral.SpatialResidual
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GradientResidual
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiabilityTail
 
 noncomputable section

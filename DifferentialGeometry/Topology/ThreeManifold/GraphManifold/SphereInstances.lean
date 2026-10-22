@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureConsequences
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
 
 set_option autoImplicit false

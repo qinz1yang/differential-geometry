@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximation
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 

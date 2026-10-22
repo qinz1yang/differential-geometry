@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Operator
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Parabolic.Operator
+import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 
 set_option autoImplicit false
 

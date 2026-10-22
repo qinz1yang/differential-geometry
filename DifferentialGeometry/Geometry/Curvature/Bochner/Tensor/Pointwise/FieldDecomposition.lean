@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TraceDiscrepancy
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
 
 open DifferentialGeometry.TensorMetric
   (tensor0S_eq_sum_slot0_uncurry)

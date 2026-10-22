@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundleMaps
 import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
+import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundleMaps
 
 noncomputable section
 

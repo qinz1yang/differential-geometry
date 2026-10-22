@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
+import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
 import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
+import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 

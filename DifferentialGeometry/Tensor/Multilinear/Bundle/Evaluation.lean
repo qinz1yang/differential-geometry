@@ -1,9 +1,9 @@
-import DifferentialGeometry.Tensor.RSTensor.Field
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
 
 noncomputable section
 

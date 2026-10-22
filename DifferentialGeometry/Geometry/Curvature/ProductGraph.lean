@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Geometry.Curvature.RoundCylinderSectionalCurvature
 import Mathlib.LinearAlgebra.Dimension.RankNullity
+import DifferentialGeometry.Geometry.Curvature.RoundCylinderSectionalCurvature
+import DifferentialGeometry.Topology.GraphBand
+import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import DifferentialGeometry.Topology.Manifold.TransverseGraph
 
 set_option autoImplicit false
 noncomputable section

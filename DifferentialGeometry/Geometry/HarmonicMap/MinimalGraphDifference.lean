@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-import DifferentialGeometry.Analysis.Calculus.Hadamard.Within
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
 
 set_option autoImplicit false
 

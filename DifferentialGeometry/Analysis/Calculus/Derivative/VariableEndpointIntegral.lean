@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import Mathlib.MeasureTheory.Constructions.UnitInterval
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 
 set_option autoImplicit false
 

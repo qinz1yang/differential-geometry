@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionAssembly
 
 set_option autoImplicit false
 noncomputable section

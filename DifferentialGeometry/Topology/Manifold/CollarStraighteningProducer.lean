@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RelativeCollarStraightening
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
-import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
-import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.RelativeCollarStraightening
 
 set_option autoImplicit false
 

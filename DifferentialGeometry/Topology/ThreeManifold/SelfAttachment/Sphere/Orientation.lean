@@ -1,6 +1,7 @@
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Interior
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 
 set_option autoImplicit false
 noncomputable section

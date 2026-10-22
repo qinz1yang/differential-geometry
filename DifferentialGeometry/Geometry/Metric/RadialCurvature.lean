@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.RadialConnection
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import DifferentialGeometry.Geometry.Metric.RadialConnection
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection

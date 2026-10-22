@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RowConsequences
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 
 set_option autoImplicit false
 open Set Metric

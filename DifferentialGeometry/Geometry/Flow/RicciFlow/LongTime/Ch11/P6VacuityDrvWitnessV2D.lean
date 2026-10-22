@@ -1,15 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverQUniDT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHI
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHIDHT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverCgDC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverQUniCgDC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHICgDHT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHIDHT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvHIDHTCg
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverFinalDF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverFinalQUniDF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverFinalQUniCgDF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ScaleSepP6SS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverDrvW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverQUniCgDC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverQUniDT
 
 set_option autoImplicit false
 

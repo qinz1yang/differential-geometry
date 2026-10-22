@@ -1,15 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Restriction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.MetricDifference
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 noncomputable section
 open Set Manifold

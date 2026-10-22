@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
 import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

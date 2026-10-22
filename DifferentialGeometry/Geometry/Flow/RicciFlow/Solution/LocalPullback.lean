@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Defs
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 noncomputable section
 

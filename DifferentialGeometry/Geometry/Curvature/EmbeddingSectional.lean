@@ -1,6 +1,8 @@
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
 set_option autoImplicit false
 noncomputable section

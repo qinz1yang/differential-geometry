@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Homology.SphereGenerator
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 noncomputable section

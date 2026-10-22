@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
 import Mathlib.Order.Preorder.Finite
+import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
 
 set_option autoImplicit false
 noncomputable section

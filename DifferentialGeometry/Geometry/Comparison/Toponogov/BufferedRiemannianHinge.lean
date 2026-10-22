@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
-import DifferentialGeometry.Geometry.Comparison.FourPoint
 
 set_option autoImplicit false
 noncomputable section

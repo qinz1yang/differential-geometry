@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 
 set_option autoImplicit false
 noncomputable section

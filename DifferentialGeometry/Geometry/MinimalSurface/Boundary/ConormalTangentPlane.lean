@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 set_option autoImplicit false
 noncomputable section

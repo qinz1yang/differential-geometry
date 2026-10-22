@@ -1,7 +1,13 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedStep
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
 import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachmentModel
 
 namespace DifferentialGeometry.Topology.Engulfing
 

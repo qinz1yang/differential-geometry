@@ -3,10 +3,10 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.LocalizedGraph
-import DifferentialGeometry.Topology.Diffeomorph.Graph
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Abs
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+import DifferentialGeometry.Topology.Diffeomorph.Graph
+import DifferentialGeometry.Topology.Homeomorph.LocalizedGraph
 
 open Set Metric
 open scoped ContDiff Manifold NNReal

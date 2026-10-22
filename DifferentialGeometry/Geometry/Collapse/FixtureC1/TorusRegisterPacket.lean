@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEZComplete
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsC14Z
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Complete
 
 set_option autoImplicit false
 

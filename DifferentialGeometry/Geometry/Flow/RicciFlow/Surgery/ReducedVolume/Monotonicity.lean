@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.EventBase
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Measurability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryScalarFloor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaInequality
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.InjectiveAreaInequality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.EventBase
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Measurability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
 
 set_option autoImplicit false
 

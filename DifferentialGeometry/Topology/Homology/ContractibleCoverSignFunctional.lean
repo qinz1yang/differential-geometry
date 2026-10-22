@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.Homology.RayComplementCoverEvaluation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
+import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
 import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 
 noncomputable section

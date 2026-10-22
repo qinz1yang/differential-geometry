@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10TailJT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10CgJP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10CgDJ3JT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverCgDC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DextDriverQUniCgDC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvResJ10DJ4T0X
 
 set_option autoImplicit false

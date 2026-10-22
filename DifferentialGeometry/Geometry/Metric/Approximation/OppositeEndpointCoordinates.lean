@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.LineBusemann
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedEndpointLines
 import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
-import DifferentialGeometry.Geometry.Comparison.LineBusemann
 
 open Set Filter Metric
 open scoped Topology

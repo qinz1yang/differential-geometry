@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesEdge74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesTriv74
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceDerivatives
 import DifferentialGeometry.Geometry.Connection.DifferenceJets
 import DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
+import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceDerivatives
 import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Geometry.Metric.Path.Speed

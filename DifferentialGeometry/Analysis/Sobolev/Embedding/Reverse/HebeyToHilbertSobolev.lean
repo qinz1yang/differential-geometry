@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 noncomputable section
 

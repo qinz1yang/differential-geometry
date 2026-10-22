@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.GermSegment
 import DifferentialGeometry.Geometry.Comparison.HingeModel
+import DifferentialGeometry.Topology.MetricSpace.GermSegment
 
 set_option autoImplicit false
 

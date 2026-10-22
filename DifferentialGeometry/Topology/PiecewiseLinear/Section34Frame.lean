@@ -3,17 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLPastingManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise308Nested
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Endpoint
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.Logic.Relation
+import DifferentialGeometry.Topology.PiecewiseLinear.Moise308Nested
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set Topology
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
+import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
 
 set_option autoImplicit false
 

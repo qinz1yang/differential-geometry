@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointProtectionC11G
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthDriverR4P6DP4D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FirstFailureP6FF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointProtectionC11G
 
 set_option autoImplicit false
 

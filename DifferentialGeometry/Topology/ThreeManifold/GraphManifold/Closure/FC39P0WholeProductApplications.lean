@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0WholeProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42FinalApplications
 
 set_option autoImplicit false
 

@@ -1,16 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalCoordinate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalCoordinate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 
 noncomputable section
 

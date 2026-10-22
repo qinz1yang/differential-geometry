@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorTransferApproximation
 import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+import DifferentialGeometry.Geometry.Metric.Approximation.FactorTransferApproximation
 
 set_option autoImplicit false
 

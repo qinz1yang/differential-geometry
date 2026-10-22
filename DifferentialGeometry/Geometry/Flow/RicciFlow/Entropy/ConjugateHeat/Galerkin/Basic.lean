@@ -1,9 +1,8 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Measurability
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.LaplacianDifferenceCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

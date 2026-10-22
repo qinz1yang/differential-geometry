@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 
 noncomputable section
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialSet.RealizationHomology
-import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
-import DifferentialGeometry.Topology.Homology.Relative.Map
-import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
+import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
+import DifferentialGeometry.Topology.Homology.Relative.Map
+import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
+import DifferentialGeometry.Topology.SimplicialSet.RealizationHomology
 
 set_option autoImplicit false
 

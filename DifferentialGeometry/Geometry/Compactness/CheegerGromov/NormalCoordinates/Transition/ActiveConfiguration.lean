@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Fill
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 section
 

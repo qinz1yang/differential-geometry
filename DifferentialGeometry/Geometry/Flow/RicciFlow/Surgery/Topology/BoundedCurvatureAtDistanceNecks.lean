@@ -1,15 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
-import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Geometry.Neck.PointedEndpoint
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
+import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
 
 set_option autoImplicit false
 

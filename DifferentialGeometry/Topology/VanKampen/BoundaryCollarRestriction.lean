@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 
 noncomputable section
 

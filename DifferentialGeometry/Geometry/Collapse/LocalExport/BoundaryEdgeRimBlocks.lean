@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
 set_option autoImplicit false
 

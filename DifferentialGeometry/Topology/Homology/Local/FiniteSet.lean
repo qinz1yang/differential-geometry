@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Relative.DisjointExcision
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
 import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Homology.Relative.MapZero
 import Mathlib.Algebra.Category.ModuleCat.Products
+import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+import DifferentialGeometry.Topology.Homology.Relative.DisjointExcision
+import DifferentialGeometry.Topology.Homology.Relative.MapZero
 
 set_option autoImplicit false
 noncomputable section

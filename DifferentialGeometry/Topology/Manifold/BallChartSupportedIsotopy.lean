@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionDet
 import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
+import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
 
 set_option autoImplicit false
 noncomputable section

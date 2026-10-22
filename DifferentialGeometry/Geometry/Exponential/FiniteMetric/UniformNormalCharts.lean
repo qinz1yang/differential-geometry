@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.NormalBall
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 
 set_option autoImplicit false
 

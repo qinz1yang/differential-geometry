@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LocalRealization
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
 import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+import DifferentialGeometry.Geometry.Metric.LocalRealization
 
 set_option autoImplicit false
 noncomputable section

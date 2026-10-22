@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.TransportedCarrier
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
 set_option autoImplicit false
 

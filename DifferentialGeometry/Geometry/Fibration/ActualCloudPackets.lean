@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
 
 set_option autoImplicit false
 

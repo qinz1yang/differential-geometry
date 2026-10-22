@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Measurability
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.C1Continuity
 
 open DifferentialGeometry.Geometry.Curvature
 

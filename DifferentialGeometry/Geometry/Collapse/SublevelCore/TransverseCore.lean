@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 set_option autoImplicit false
 

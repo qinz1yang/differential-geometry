@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
-import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
+import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
+import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
 
 namespace DifferentialGeometry.Topology.Engulfing
 

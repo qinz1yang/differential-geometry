@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
 import DifferentialGeometry.Geometry.Comparison.Soul.NearestPointAngles
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
 
 set_option autoImplicit false
 

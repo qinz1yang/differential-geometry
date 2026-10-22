@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestPP
-import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTestPP
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearestApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestPP
 
 set_option autoImplicit false
 

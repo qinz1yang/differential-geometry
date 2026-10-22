@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ProperMap.CompactSupport
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.ProperMap.CompactSupport
 
 open Set Filter
 open scoped Topology

@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
 set_option autoImplicit false
 

@@ -6,8 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.JoinStandard
 import DifferentialGeometry.Topology.PiecewiseLinear.JoinTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
 
 open Set
 

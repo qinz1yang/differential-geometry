@@ -1,15 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Compactness
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Signs
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Certification
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Defs
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

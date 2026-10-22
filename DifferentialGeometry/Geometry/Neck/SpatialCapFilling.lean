@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapConnectedInterior
 import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Topology.Connected.InteriorUnion
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 
 noncomputable section
 open Set Metric Manifold

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.PuncturedConnected
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.Piecewise
+import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+import DifferentialGeometry.Topology.PuncturedConnected
 
 noncomputable section
 

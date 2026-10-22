@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBall
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set Topology
 

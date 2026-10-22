@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateCgP6S3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaRegionalCenterC11Q4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateCgP6S3
 
 set_option autoImplicit false
 

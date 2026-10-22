@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
-import DifferentialGeometry.Geometry.Comparison.GermAngle
 
 set_option autoImplicit false
 

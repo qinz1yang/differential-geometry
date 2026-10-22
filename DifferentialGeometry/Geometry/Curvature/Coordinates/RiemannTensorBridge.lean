@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
+import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 open DifferentialGeometry.Geometry.Curvature
 

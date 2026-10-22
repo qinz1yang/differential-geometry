@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Attachment.Basic
 import Mathlib.Topology.Category.TopCat.Limits.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+import DifferentialGeometry.Topology.Attachment.Basic
 
 set_option autoImplicit false
 noncomputable section

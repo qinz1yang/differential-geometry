@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
 
 set_option autoImplicit false

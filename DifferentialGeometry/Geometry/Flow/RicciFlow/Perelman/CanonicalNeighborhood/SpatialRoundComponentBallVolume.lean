@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 set_option autoImplicit false

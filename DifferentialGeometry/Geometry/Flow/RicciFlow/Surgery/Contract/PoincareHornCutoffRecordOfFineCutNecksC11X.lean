@@ -1,6 +1,6 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordC11X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
 
 open private exists_uniform_selected_neck_retained_append_backward
   nonempty_incomingBackwardNeck_record_of_selected_restrictions from

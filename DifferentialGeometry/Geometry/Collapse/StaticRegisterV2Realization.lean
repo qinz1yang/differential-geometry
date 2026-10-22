@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Provenance
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Provenance
 
 set_option autoImplicit false
 

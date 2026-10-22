@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedGoodPointBounds
 import DifferentialGeometry.Geometry.Curvature.RicciRayleighOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SpatialNoncollapse
 
 noncomputable section
 open Set

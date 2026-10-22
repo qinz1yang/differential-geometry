@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Homotopy.RayComplement
 import Mathlib.Topology.Clopen
 import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubspaceCarriers
+import DifferentialGeometry.Topology.Homotopy.RayComplement
 
 noncomputable section
 

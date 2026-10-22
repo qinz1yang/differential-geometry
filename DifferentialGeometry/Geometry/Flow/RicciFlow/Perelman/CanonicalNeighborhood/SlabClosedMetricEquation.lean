@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabLimitMetricEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciTensorLimit
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransportBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainERowsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransportBGR
 
 set_option autoImplicit false
 

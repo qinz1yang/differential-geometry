@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 
 set_option autoImplicit false
 

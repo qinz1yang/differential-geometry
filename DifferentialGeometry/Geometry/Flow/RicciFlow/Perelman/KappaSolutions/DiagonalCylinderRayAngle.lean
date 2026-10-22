@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.DiagonalCylinderDistance
 import DifferentialGeometry.Geometry.Comparison.Toponogov.BoundedCrossAngle
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.DiagonalCylinderDistance
 
 noncomputable section
 open Set Filter

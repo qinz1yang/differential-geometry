@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicPrimitive
+import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
 
 set_option autoImplicit false
 noncomputable section

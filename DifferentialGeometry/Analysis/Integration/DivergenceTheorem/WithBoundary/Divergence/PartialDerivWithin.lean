@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -8,6 +7,21 @@ import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.TangentCone.Basic
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
 
 noncomputable section
 

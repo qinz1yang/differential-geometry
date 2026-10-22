@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRankOne
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
+import DifferentialGeometry.Geometry.Curvature.Product
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureProduct
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRankOne
+import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Geometry.Metric.Pullback.Product
+import DifferentialGeometry.Topology.Morse.EuclideanModel
 
 set_option autoImplicit false
 noncomputable section

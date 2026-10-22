@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
 
 set_option autoImplicit false
 

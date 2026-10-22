@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
-import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 open Set Topology Manifold

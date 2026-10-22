@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 set_option autoImplicit false
 

@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.MetricCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TailFrameRegularity
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

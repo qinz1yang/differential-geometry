@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstCloud
+import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
 set_option autoImplicit false

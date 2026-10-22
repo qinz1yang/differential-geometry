@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -3,8 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.PartialBoundaryGermExtension
 import DifferentialGeometry.Topology.Manifold.RelativeDiffeomorphPasting
+import DifferentialGeometry.Topology.PlanarJordan.PartialBoundaryGermExtension
+import DifferentialGeometry.Topology.PlanarJordan.Regions
 
 open Set
 open scoped ContDiff Manifold

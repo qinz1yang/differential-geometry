@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.BundleMusical
+import DifferentialGeometry.Geometry.Connection.HomBundle.General
 import DifferentialGeometry.Geometry.Connection.Trivial
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+import DifferentialGeometry.Geometry.Metric.BundleMusical
 
 noncomputable section
 

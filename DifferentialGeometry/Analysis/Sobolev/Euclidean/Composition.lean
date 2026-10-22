@@ -1,12 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import DifferentialGeometry.Analysis.Integration.Lp.Compact
+import DifferentialGeometry.Analysis.Integration.Lp.Composition
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
 noncomputable section
 

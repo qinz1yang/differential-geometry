@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Congr
+import DifferentialGeometry.Analysis.InnerProductSpace.PrunedGraphRank
 
 set_option autoImplicit false
 

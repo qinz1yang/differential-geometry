@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
-import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 
 noncomputable section
 

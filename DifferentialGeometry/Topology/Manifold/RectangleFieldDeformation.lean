@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
-import DifferentialGeometry.Topology.Connected.RectangleComplement
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
 import Mathlib.Dynamics.Flow
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
+import DifferentialGeometry.Topology.Connected.RectangleComplement
+import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
 
 noncomputable section
 open Set

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
 import DifferentialGeometry.Geometry.Metric.SharpCovectorPerturbation
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponentsBCF
 import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurveBCF
 
 set_option autoImplicit false

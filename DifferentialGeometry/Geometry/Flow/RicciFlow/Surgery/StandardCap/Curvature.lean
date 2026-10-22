@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RadialCurvature
 import DifferentialGeometry.Geometry.Curvature.Nonnegative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TipCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ProfileEstimates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TipCurvature
+import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 set_option autoImplicit false
 noncomputable section

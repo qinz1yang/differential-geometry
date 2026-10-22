@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 

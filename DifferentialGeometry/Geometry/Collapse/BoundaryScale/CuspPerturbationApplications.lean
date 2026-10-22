@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
+import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
 
 set_option autoImplicit false
 noncomputable section

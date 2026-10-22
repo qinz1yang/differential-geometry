@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
 import DifferentialGeometry.Topology.Homology.HurewiczOneKernel
 
 noncomputable section

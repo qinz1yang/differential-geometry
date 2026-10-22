@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtensionPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.BoundedHistoryEventsPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtensionPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPortC11P
 
 set_option autoImplicit false

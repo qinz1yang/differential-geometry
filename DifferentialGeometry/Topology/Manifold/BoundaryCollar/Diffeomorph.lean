@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Compactness.Strip
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowDiffeomorph
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
-import DifferentialGeometry.Topology.Compactness.Strip
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
 
 open Set Function Manifold Topology TopologicalSpace

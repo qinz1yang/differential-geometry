@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
 
 set_option autoImplicit false
 

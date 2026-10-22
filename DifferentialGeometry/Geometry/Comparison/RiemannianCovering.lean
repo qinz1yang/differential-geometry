@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Comparison.EightChartCovering
 import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 

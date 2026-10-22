@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
-import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 
 set_option autoImplicit false
 noncomputable section

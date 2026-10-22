@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCap
-import DifferentialGeometry.Topology.Diffeomorph.Graph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+import DifferentialGeometry.Topology.Embedding.CylinderCap
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 open Set Metric
 open scoped ContDiff Manifold Topology

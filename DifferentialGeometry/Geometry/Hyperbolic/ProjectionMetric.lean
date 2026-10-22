@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
 
 noncomputable section
 

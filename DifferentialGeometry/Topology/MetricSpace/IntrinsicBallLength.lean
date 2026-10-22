@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicVariation
 import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallTopology
+import DifferentialGeometry.Topology.MetricSpace.IntrinsicVariation
 
 set_option autoImplicit false
 

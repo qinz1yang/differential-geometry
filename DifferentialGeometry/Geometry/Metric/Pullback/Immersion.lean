@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+import DifferentialGeometry.Geometry.Metric.Basic
 
 namespace DifferentialGeometry
 

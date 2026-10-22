@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.DifferenceFields
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
 set_option autoImplicit false
 

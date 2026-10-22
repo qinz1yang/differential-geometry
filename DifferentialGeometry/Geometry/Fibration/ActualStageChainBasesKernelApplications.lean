@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainBasesKernel
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainBasesApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCentresEmpty
 
 set_option autoImplicit false

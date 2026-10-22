@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LocalDegree.LinearComposition
-import DifferentialGeometry.Topology.LocalDegree.CoordinateChangeHomotopy
 import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+import DifferentialGeometry.Topology.LocalDegree.CoordinateChangeHomotopy
+import DifferentialGeometry.Topology.LocalDegree.LinearComposition
 import DifferentialGeometry.Topology.LocalDegree.LinearDegree
 
 set_option autoImplicit false

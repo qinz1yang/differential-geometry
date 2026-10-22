@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylinder
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
 
 noncomputable section
 

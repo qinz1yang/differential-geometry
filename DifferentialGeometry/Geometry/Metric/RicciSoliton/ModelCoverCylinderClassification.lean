@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuotient
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientDiffeomorph
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderOrientation
-import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuotient
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
 import DifferentialGeometry.Tensor.Exterior.Diffeomorph
+import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

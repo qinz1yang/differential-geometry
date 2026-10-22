@@ -1,10 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PortAdapterPersistent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PresentationOfCutPorts
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Producer1AssemblyBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PresentationOfCut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 
 set_option autoImplicit false
 noncomputable section

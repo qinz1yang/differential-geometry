@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.HausdorffRescaling
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphCloudTruncation
+import DifferentialGeometry.Geometry.Metric.HausdorffRescaling
 
 set_option autoImplicit false
 noncomputable section

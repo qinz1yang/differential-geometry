@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
 import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
 
 set_option autoImplicit false
 noncomputable section

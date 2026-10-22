@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.H0MultiplicationInclusion
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 
 set_option autoImplicit false
 

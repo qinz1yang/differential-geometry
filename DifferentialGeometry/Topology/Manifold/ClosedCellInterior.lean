@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import Mathlib.Geometry.Manifold.Diffeomorph
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Topology.Manifold.ClosedBall
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 set_option autoImplicit false
 noncomputable section

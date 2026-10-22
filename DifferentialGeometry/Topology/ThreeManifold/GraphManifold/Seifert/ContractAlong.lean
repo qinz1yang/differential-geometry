@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
 import Mathlib.Topology.LocalAtTarget
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
 
 set_option autoImplicit false
 

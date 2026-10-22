@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCollarReversalTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 
 set_option autoImplicit false
 

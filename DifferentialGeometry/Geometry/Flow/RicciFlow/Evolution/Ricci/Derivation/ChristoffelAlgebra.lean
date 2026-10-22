@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
 import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 
 noncomputable section

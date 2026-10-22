@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
-import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.Real
+import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
 
 noncomputable section
 

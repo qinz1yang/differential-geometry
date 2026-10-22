@@ -4,10 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactCellSeparation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactOuterFace
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactPatchRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactCellSeparation
 
 open Set Topology
 

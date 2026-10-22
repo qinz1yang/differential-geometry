@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlimCores
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleRows
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialHeightRelative
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusSlimCores
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRimsConsumerSTR
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerLocalJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusFacesSTR
 
 set_option autoImplicit false
 

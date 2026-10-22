@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanChartRefinement
 import Mathlib.Geometry.Manifold.ChartedSpace
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanChartRefinement
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,11 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
-import DifferentialGeometry.Topology.ThreeManifold.Poincare
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+import DifferentialGeometry.Topology.ThreeManifold.Poincare
 
 set_option autoImplicit false
 noncomputable section

@@ -1,17 +1,20 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Multilinear.PredualBasis
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import DifferentialGeometry.Tensor.Multilinear.BundleComp
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
-import DifferentialGeometry.Bundle.Dual
-import DifferentialGeometry.Bundle.Equiv
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Bundle.Dual
+import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Tensor.Alternating.Composition
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
+import DifferentialGeometry.Tensor.Multilinear.BundleComp
+import DifferentialGeometry.Tensor.Multilinear.PredualBasis
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 
 open DifferentialGeometry.Tensor.Multilinear
 

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
 
 set_option autoImplicit false
 noncomputable section

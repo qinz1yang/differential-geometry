@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialCanonicalMargins
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMargins
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
 
 open private distance_lower_of_radial distance_upper_of_radial radial_neck_image_eq from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical

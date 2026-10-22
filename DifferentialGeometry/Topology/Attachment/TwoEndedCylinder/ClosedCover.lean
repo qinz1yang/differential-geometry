@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 
 noncomputable section
 

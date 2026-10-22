@@ -4,10 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
-import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Determinant
+import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
 
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold

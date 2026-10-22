@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.TimeInterval
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
 set_option autoImplicit false
 

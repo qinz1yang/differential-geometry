@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 set_option autoImplicit false
 

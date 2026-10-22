@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 
 set_option autoImplicit false
 

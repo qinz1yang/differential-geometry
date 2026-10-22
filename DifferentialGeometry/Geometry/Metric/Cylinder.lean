@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
 
 noncomputable section
 open Bundle Manifold

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceReflection
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceReflection
 
 set_option autoImplicit false
 noncomputable section

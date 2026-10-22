@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembranePreparation
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
 import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexSpaces
 
 namespace DifferentialGeometry.Topology.Engulfing

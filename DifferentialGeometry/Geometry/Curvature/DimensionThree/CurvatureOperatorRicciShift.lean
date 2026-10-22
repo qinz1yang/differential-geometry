@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
 set_option autoImplicit false
 

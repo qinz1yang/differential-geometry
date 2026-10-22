@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import DifferentialGeometry.Topology.VectorField.CollarNormalization
 import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

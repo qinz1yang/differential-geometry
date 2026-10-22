@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
 import Mathlib.Basic.Sign.Basic
+import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
 
 set_option autoImplicit false
 open Metric Submodule

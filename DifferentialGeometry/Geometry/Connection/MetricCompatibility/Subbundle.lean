@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Subbundle
-import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
+import DifferentialGeometry.Geometry.Metric.Subbundle
 
 set_option autoImplicit false
 

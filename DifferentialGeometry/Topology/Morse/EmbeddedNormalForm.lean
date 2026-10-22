@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.SmoothNormalForm
-import DifferentialGeometry.Topology.Manifold.Projection
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Projection
+import DifferentialGeometry.Topology.Morse.SmoothNormalForm
 
 open Set Manifold
 open scoped Manifold ContDiff

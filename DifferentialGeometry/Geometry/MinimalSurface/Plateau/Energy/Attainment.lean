@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

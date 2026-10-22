@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
-import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
 import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
+import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
 
 open Set Topology
 open DifferentialGeometry.Topology.Homotopy

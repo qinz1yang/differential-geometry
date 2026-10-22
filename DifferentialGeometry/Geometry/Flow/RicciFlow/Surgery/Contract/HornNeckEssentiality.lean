@@ -1,12 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
-import DifferentialGeometry.Topology.SphereSeparation.Transport
-import DifferentialGeometry.Topology.Covering.CylindricalModel
-import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
-import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
+import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
+import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
+import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
 
 set_option autoImplicit false
 noncomputable section

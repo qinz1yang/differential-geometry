@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
 
 set_option autoImplicit false
 

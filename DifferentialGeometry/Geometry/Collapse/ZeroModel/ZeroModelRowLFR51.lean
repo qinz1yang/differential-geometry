@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 
 set_option autoImplicit false

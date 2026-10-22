@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivative
-import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClauses
+import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 set_option autoImplicit false
 

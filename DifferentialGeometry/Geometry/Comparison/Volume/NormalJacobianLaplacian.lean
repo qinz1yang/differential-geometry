@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartTools
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainPatches
-import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
 set_option autoImplicit false
 

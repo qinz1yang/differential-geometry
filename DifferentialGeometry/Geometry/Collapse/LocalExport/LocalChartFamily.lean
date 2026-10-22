@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 
 set_option autoImplicit false
 

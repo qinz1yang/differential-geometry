@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCornerScale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
 
 set_option autoImplicit false
 

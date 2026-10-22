@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCFApplications
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
 
 set_option autoImplicit false

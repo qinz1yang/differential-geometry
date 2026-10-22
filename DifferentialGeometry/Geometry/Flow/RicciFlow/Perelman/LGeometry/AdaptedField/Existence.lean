@@ -1,14 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Chart
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 import Mathlib.Algebra.Order.Field.Pi
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Defs
+import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Topology.Compactness.TimeInterval
 
 set_option autoImplicit false

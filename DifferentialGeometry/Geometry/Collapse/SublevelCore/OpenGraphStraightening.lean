@@ -1,10 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.FiberHeightCoordinate
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import DifferentialGeometry.Topology.Manifold.FiberHeightCoordinate
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
+import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
 set_option autoImplicit false
 

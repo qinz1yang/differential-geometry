@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.BasedRotations
+import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.NearConjugateAxes
 
 set_option autoImplicit false

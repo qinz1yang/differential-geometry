@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 
 set_option autoImplicit false
 open Set Function Bundle Manifold

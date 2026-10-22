@@ -3,21 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SplitDiskIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Statements
-import DifferentialGeometry.Topology.PiecewiseLinear.TameNestedCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TerminalFaceBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBalls
+import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BigonSlide
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionLeaf
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34TraceNormalization
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Control
 
 open Set Topology
 

@@ -1,18 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.ContMDiff.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Topology.Constructions.SumProd
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

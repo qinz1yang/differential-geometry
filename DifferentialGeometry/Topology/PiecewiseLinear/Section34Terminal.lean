@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34Endpoint
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetRecognitionOfTiling
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SourceFaceOrder
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualBalls
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34Normalization
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualBalls
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SourceFaceOrder
 
 open Set Topology
 

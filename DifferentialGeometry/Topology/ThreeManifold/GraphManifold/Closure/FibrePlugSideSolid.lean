@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideFill
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCutComponents
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideBall
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideFill
 
 set_option autoImplicit false
 

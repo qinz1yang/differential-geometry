@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
 
 set_option autoImplicit false
 noncomputable section

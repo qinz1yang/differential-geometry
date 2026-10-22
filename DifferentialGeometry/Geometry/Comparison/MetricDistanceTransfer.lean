@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.BallCapture
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Geometry.Comparison.BallCapture
 
 noncomputable section
 

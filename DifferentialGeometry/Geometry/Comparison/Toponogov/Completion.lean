@@ -1,10 +1,10 @@
 import DifferentialGeometry.Analysis.Convex.Closure
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
 import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
-import DifferentialGeometry.Geometry.Metric.Distance.Completion
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
 import DifferentialGeometry.Geometry.Curve.Reparametrization
+import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+import DifferentialGeometry.Geometry.Metric.Distance.Completion
 
 set_option autoImplicit false
 noncomputable section

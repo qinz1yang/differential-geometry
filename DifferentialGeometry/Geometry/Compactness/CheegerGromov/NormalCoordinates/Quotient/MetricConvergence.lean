@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Extraction
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.SourceMetricConvergence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Extraction
 
 section
 

@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
+import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set
 open scoped Manifold

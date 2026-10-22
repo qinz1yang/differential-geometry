@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace

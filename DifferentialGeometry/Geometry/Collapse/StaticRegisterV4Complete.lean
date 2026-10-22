@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RawDelta
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Endpoint
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Gram
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RawDelta
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Staged
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4VolumeExit
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4WholeSupportCountInstance
 

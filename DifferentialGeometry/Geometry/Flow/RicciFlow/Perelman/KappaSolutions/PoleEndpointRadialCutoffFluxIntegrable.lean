@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointIntegratedRadialCutoffFlux
 import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointIntegratedRadialCutoffFlux
 
 noncomputable section
 

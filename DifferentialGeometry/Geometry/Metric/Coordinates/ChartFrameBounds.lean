@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.Analysis.Normed.Group.Bounded
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 set_option autoImplicit false
 

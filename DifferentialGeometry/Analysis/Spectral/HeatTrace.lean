@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
 
 set_option autoImplicit false
 

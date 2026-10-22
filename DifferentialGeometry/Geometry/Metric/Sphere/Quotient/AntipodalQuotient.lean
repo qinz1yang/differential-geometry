@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
+import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology

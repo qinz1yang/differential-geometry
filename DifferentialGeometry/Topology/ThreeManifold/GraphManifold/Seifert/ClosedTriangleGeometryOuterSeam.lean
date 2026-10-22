@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPunctured
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
 
 set_option autoImplicit false
 

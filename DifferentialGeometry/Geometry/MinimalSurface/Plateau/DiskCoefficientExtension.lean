@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
 noncomputable section
 

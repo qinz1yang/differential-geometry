@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Adapter
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 
 noncomputable section

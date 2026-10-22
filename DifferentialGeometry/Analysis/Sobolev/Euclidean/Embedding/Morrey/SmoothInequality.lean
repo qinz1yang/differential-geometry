@@ -1,8 +1,3 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.External.DeGiorgi.Poincare
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Covering.DensityTheorem

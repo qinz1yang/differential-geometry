@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 set_option autoImplicit false
 noncomputable section

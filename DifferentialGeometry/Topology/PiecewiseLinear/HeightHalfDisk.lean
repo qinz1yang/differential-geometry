@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Connected.LevelSet
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
+import DifferentialGeometry.Topology.PiecewiseLinear.SphericalComponents
 
 open Set
 

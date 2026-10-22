@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
 
 set_option autoImplicit false
 

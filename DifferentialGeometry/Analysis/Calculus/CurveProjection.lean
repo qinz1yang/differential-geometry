@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Displacement
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.Displacement
 
 open Set MeasureTheory
 open scoped InnerProductSpace

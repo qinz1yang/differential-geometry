@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 set_option autoImplicit false
 

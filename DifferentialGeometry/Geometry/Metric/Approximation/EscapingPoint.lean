@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import DifferentialGeometry.Geometry.Metric.Approximation.Correspondence
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 set_option autoImplicit false
 

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.Calculus.Rademacher
+import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
 noncomputable section
 

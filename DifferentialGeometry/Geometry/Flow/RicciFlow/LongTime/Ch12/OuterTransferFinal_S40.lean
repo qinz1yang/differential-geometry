@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferAssembly_S40
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvature_S41
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvatureLow_S41
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferAssembly_S40
 
 set_option autoImplicit false
 noncomputable section

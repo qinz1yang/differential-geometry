@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 
 set_option autoImplicit false
 

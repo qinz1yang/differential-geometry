@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.CubePrismImage
 import Mathlib.Topology.Homotopy.Basic
+import DifferentialGeometry.Topology.Homotopy.CubePrism
 
 noncomputable section
 

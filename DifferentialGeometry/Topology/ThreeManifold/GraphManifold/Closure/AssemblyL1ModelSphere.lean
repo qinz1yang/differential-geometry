@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelRadial
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 set_option autoImplicit false
 

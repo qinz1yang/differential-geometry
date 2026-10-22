@@ -1,9 +1,9 @@
+import Mathlib.Algebra.FiveLemma
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
+import DifferentialGeometry.Topology.Homology.CompactHomologyFamilyNaturality
 import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapMayerVietoris
 import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
 import DifferentialGeometry.Topology.Homology.MayerVietorisExactness
-import DifferentialGeometry.Topology.Homology.CompactHomologyFamilyNaturality
-import Mathlib.Algebra.FiveLemma
 
 noncomputable section
 

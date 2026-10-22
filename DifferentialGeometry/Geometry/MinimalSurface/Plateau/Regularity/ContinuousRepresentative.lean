@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
 import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
 import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

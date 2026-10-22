@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialExport
+import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
+import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
+import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiability
 import DifferentialGeometry.Topology.Manifold.ProductDifferentiability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
-import Mathlib.Analysis.Calculus.Deriv.Prod
 
 noncomputable section
 

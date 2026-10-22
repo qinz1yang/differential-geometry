@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeClauses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphSupply
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraph
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRowsSupply
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 
 set_option autoImplicit false
 

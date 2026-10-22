@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ActualCloudCutoffSequence
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
+import DifferentialGeometry.Geometry.Metric.ActualCloudCutoffSequence
 
 set_option autoImplicit false
 noncomputable section

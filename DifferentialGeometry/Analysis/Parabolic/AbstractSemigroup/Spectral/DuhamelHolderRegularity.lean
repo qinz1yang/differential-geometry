@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
-import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.MetricSpace.HolderNorm
+import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
 
 noncomputable section
 

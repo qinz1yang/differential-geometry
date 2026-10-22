@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 
 set_option autoImplicit false
 

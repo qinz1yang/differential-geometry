@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckPerturbation
-import DifferentialGeometry.Geometry.Neck.ScalarNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.SpatialCapFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.SpatialCapFrontier
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
+import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 
 set_option autoImplicit false
 noncomputable section

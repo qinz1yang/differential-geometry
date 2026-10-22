@@ -1,3 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldQuotient
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPunctured
 

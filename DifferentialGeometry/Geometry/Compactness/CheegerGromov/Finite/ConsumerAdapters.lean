@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ArbitraryCharts
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
 
 set_option autoImplicit false
 

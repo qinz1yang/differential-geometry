@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.ForceRegularity
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.C1Velocity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.MomentumRegularity
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 set_option autoImplicit false
 

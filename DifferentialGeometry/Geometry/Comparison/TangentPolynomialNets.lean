@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
-import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
-import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
-import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFactsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimsCornersConsumerOBDe
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleTrivOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIMExits
 
 set_option autoImplicit false

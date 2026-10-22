@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Convex.PathConnected
 import DifferentialGeometry.Geometry.Hyperbolic.CuspSlice
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
-import Mathlib.Analysis.Convex.PathConnected
 
 set_option autoImplicit false
 noncomputable section

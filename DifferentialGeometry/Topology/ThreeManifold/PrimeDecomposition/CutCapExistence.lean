@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
-import DifferentialGeometry.Topology.Manifold.Interval.Interior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import DifferentialGeometry.Compat.Ch567.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
+import DifferentialGeometry.Topology.Manifold.Interval.Interior
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
 
 set_option autoImplicit false
 

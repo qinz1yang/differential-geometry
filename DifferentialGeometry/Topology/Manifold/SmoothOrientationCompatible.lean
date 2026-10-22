@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
 
 set_option autoImplicit false
 

@@ -1,16 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarComposition
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarMultiplication
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
-import DifferentialGeometry.Tensor.RSTensor.RankZero
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarComposition
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarMultiplication
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+import DifferentialGeometry.Bundle.PartialMfderiv.Composition
 
 section
 

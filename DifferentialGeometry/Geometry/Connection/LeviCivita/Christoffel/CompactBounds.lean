@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import Mathlib.Topology.Order.Compact
+import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 noncomputable section
 

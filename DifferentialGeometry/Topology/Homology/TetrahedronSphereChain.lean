@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homology.SimplexSphereChain
 import DifferentialGeometry.Topology.Homology.CycleClassMaps
-import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
+import DifferentialGeometry.Topology.Homology.SimplexSphereChain
 import DifferentialGeometry.Topology.Homology.SphereHurewicz
+import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
 
 noncomputable section
 open CategoryTheory AlgebraicTopology ContinuousMap

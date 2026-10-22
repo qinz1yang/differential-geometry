@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Operator.Product
 
 set_option autoImplicit false
 

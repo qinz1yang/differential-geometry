@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WholeCompNeckCXHB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HtransEventCXHT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WholeCompNeckCXHB2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
 
 set_option autoImplicit false

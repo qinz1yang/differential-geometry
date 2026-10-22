@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.SupportFace
 import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+import DifferentialGeometry.Topology.Simplex.SupportFace
 
 noncomputable section
 

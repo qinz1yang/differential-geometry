@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.FixedInitialGerm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EndpointPairing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.EndpointVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.TailVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EndpointPairing
 
 set_option autoImplicit false
 noncomputable section

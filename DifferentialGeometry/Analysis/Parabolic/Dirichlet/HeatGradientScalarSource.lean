@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeEquation
 
 noncomputable section
 

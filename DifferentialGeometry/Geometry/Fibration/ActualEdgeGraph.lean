@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphPoint
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparisonApplications
 
 set_option autoImplicit false
 

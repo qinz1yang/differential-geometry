@@ -1,6 +1,8 @@
+import Mathlib.Geometry.Manifold.ContMDiff.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Topology.Manifold.AddCircle
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
 import DifferentialGeometry.Topology.Manifold.Coincidences
 
 noncomputable section

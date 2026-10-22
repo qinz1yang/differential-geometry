@@ -1,5 +1,12 @@
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.WithDensity
+import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 import DifferentialGeometry.Topology.Attachment.MappingCylinder
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 
 open Set Function Manifold Topology
 open scoped ContDiff

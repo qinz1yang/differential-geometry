@@ -1,6 +1,11 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IncidentEdgeFinite
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingComponentTrapping
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 
 open Set Topology
 

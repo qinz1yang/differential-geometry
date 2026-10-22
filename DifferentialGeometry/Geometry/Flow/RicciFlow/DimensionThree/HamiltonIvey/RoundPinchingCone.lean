@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import Mathlib.Analysis.Matrix.PosDef
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
 set_option autoImplicit false
 noncomputable section

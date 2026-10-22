@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.RadialChartNet
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 set_option autoImplicit false
 

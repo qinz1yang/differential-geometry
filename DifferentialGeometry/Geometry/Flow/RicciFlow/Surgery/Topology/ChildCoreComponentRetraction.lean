@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
 
 set_option autoImplicit false
 

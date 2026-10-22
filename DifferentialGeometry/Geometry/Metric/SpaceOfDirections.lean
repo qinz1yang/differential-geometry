@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 import Mathlib.Topology.MetricSpace.Completion
+import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 
 set_option autoImplicit false
 

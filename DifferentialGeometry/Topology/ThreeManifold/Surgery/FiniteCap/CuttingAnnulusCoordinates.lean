@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
 
 set_option autoImplicit false
 noncomputable section

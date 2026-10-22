@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

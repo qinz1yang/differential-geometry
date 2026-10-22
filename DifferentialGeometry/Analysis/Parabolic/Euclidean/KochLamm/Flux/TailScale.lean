@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Scale
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Tail
 
 noncomputable section

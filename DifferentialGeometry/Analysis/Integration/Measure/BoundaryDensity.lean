@@ -1,7 +1,4 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Geometry.Boundary.EuclideanHalfSpaceOrientation
 
 open MeasureTheory

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Tensor.Exterior.Basic
-import DifferentialGeometry.Tensor.Exterior.Pullback
 import Mathlib.Algebra.Homology.HomologicalComplex
 import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Algebra.Category.ModuleCat.Abelian
+import DifferentialGeometry.Tensor.Exterior.Pullback
 
 noncomputable section
 

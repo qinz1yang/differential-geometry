@@ -1,8 +1,8 @@
-import DifferentialGeometry.Tensor.RSTensor.Evaluation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Tensor.RSTensor.Evaluation
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
 import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
+import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
 import DifferentialGeometry.Topology.MetricSpace.CradleStep
 
 set_option autoImplicit false

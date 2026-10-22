@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStagePackage
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleStageOne
+import DifferentialGeometry.Geometry.Fibration.ActualStagePackage
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
 set_option autoImplicit false

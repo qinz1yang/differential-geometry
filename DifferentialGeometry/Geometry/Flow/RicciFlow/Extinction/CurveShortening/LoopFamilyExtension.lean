@@ -1,10 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.IntervalExtension
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ImmersedPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
+import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
+import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.IntervalExtension
 
 noncomputable section
 

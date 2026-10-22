@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import DifferentialGeometry.Topology.LoopSpace.Family
 
 noncomputable section
 

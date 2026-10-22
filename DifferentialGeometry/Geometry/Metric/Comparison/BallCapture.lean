@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.FirstExit
 
 set_option autoImplicit false

@@ -1,4 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardWireFinalWireP6GWF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCGuardedP6HK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceFinalD1P6HK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceGuardedFinalCoreP6HK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceLateCgFinalLocalP6SD
 
 set_option autoImplicit false
 

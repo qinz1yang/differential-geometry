@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.OpenCollapse
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.Homotopy.OpenCollapse
 
 noncomputable section
 

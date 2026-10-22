@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
 
 noncomputable section
 

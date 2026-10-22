@@ -3,19 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleHalfSpaceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.LocalAtTarget
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
 
 open Set Topology Metric
 open scoped Manifold

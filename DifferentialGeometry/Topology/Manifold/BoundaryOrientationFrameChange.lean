@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
 
 set_option autoImplicit false
 noncomputable section

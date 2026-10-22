@@ -1,5 +1,5 @@
+import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 
 set_option autoImplicit false
 

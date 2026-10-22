@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian.HolderRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.IteratedDerivative
 
 noncomputable section
 open Set Metric MeasureTheory

@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangleFIX
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 
 set_option autoImplicit false
 noncomputable section

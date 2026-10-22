@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
-import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 
 set_option autoImplicit false
 

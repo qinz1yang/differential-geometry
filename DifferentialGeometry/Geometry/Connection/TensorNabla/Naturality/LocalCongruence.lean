@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

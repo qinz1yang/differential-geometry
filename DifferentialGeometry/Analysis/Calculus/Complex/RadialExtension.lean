@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.Complex.Determinant
@@ -7,7 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexSlitPlane
+import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 
 noncomputable section
 

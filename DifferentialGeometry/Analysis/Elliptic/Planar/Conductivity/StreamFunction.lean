@@ -1,10 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
+import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
 import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.AffineBoundary
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
+import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
 
 section
 

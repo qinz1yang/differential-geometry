@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 
 set_option autoImplicit false
 

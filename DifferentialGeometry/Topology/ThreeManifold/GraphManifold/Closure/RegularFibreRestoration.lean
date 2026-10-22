@@ -1,9 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryPortPairing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcision
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
 
 set_option autoImplicit false
 

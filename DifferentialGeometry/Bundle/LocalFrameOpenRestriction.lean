@@ -1,6 +1,7 @@
-import DifferentialGeometry.Bundle.LocalFramePullback
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

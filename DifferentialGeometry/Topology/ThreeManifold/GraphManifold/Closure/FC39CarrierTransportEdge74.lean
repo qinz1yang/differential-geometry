@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportCircle74
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
 set_option autoImplicit false
 

@@ -1,8 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutBallChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelocationApplications
-import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
 
 set_option autoImplicit false
 

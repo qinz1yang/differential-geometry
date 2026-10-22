@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorScalar
 import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorScalar
 
 set_option autoImplicit false
 

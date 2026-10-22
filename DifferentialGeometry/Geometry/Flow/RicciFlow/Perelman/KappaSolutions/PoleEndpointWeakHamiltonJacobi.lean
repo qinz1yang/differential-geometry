@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiQuadratic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointLipschitz
-import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
 
 noncomputable section
 

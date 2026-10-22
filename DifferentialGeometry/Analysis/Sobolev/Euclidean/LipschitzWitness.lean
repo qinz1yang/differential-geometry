@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Analysis.Integration.LpNorm
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
 noncomputable section
 

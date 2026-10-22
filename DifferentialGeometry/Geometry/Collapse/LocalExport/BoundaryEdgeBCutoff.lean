@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 
 set_option autoImplicit false
 

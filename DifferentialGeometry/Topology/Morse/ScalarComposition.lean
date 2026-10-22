@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
 import DifferentialGeometry.Tensor.QuadraticForm.Scaling
 import DifferentialGeometry.Topology.Morse.Defs
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 open scoped Manifold
 

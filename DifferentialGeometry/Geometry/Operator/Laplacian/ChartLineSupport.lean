@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.UpperSupportDrift
-import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
 import DifferentialGeometry.Analysis.Calculus.Derivative.AffineLineSecond
+import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
 import DifferentialGeometry.Geometry.Coordinates.Fields.LocalScalarRegularity
+import DifferentialGeometry.Geometry.Operator.Laplacian.UpperSupportDrift
 
 noncomputable section
 

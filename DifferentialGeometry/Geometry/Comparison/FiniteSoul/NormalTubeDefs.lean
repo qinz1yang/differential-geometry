@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 
 set_option autoImplicit false
 

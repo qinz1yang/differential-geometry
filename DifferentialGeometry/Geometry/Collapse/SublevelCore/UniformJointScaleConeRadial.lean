@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffMetricEquation
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
 
 noncomputable section
 

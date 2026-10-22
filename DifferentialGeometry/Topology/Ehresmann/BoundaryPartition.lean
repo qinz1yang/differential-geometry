@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 import DifferentialGeometry.Topology.PartitionOfUnity.Locality
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 noncomputable section
 open Set Filter Topology

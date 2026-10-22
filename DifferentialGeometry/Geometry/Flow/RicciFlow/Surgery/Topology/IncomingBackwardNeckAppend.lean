@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 
 noncomputable section
 

@@ -1,8 +1,9 @@
+import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
-import Mathlib.Topology.Instances.Matrix
 
 set_option autoImplicit false
 

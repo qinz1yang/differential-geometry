@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 
 set_option autoImplicit false
 

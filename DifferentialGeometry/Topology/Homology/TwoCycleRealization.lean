@@ -1,9 +1,9 @@
+import DifferentialGeometry.Topology.Homology.CycleClassMaps
 import DifferentialGeometry.Topology.Homology.PathCones
 import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.CycleClassMaps
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
 import DifferentialGeometry.Topology.Homology.SphereGenerator
+import DifferentialGeometry.Topology.Homology.SphereHurewicz
+import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
 
 noncomputable section
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCovariantContinuity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
 
 set_option autoImplicit false
 noncomputable section

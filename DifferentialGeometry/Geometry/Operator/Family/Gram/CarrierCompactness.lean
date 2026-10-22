@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 
 noncomputable section

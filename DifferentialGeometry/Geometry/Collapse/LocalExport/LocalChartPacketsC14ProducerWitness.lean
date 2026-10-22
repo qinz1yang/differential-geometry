@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedWitness
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
 
 noncomputable section
 

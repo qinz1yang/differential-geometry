@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.Algebra.Category.ModuleCat.Colimits
+import Mathlib.Algebra.Homology.QuasiIso
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 open Metric Module Set unitInterval

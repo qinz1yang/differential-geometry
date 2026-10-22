@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 noncomputable section
 

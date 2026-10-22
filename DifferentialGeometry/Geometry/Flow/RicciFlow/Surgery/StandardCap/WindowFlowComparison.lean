@@ -1,14 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialMetricTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.MovingShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowConvergence
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullbackCurvature
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowConvergence
 
 set_option autoImplicit false
 noncomputable section

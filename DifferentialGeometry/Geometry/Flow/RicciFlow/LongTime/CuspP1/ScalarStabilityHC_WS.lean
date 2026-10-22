@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
 import DifferentialGeometry.Geometry.Curvature.StabilityGaussWS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
 
 set_option autoImplicit false
 noncomputable section

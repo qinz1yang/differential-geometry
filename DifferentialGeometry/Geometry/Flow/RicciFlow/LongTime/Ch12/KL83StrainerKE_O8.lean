@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83HingeLinear_O8
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83HingeLinear_O8
 
 set_option autoImplicit false
 

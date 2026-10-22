@@ -3,7 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
 
 open Set

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2K
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeLevelDiskEFE
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSmoothEFE
 
 set_option autoImplicit false
 

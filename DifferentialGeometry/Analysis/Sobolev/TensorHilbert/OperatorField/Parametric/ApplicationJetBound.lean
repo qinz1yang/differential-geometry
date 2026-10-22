@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 
 open DifferentialGeometry.TensorMetric

@@ -1,7 +1,5 @@
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 set_option autoImplicit false
 noncomputable section

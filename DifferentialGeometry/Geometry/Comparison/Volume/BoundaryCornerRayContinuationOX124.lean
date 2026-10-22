@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrameOX124
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrameOX124
 
 set_option autoImplicit false
 

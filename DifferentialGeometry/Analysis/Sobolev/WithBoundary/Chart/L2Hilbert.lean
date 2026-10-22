@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.IteratedL2
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Normed.Group.NullSubmodule
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Analysis.InnerProductSpace.Completion
 import Mathlib.Analysis.InnerProductSpace.Basic
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.IteratedL2
 
 noncomputable section
 

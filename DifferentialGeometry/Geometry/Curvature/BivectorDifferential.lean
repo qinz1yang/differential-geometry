@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Normed.Module.Normalize
 import DifferentialGeometry.Geometry.Curvature.ConformalOperator
 import DifferentialGeometry.Geometry.Operator.GradientPerturbation
 import DifferentialGeometry.Geometry.Operator.JetComparison
-import Mathlib.Analysis.Normed.Module.Normalize
 
 set_option autoImplicit false
 noncomputable section

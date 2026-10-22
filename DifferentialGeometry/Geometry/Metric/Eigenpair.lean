@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Bundle.RightInverse
 import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
 
 noncomputable section
 open Set Bundle

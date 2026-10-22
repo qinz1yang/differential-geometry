@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
 namespace DifferentialGeometry.Tensor0SBundle
 

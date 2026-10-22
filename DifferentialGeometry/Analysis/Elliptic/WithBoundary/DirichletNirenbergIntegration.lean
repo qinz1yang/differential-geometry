@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
 
 noncomputable section
 

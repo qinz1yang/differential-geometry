@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorImmersion
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
 
 set_option autoImplicit false
 noncomputable section

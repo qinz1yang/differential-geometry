@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
+import DifferentialGeometry.Topology.StandardModel
 
 set_option autoImplicit false
 noncomputable section

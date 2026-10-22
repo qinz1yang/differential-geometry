@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.IsotopyOrientationModel
-import DifferentialGeometry.Topology.FixedPoint.Brouwer
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
+import DifferentialGeometry.Topology.FixedPoint.Brouwer
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.IsotopyOrientationModel
 
 set_option autoImplicit false
 

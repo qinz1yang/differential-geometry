@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 set_option autoImplicit false
 

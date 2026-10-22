@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import Mathlib.Analysis.Calculus.ParametricIntegral
 import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
 import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
-import Mathlib.Analysis.Calculus.ParametricIntegral
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
 noncomputable section
 

@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldLimitEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LimitUniqueness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.ReferenceChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SameManifoldSlabWindowLink
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LimitUniqueness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 
 set_option autoImplicit false
 

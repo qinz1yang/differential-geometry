@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
-import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 
 noncomputable section
 

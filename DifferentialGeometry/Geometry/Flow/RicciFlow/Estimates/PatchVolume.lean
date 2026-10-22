@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Measure.MetricComparison
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Geometry.Measure.MetricComparison
 
 noncomputable section
 open Set Function Manifold MeasureTheory DifferentialGeometry

@@ -1,12 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Realization
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.Realization
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

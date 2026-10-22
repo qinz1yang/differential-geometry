@@ -1,4 +1,7 @@
+import DifferentialGeometry.Analysis.Elliptic.Operator.ChartMeasureEquiv
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Defs
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_right
   tensorInnerPointwise_zero_right)

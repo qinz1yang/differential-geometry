@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Commutator
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow

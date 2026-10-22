@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OrientationDegree
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryAncestry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryAncestry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCompatibility
 
 noncomputable section
 open Bundle Manifold Set

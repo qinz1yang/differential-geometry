@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
 import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
 
 set_option autoImplicit false
 noncomputable section

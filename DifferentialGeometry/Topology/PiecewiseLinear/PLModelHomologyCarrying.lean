@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
 
 open Set
 open scoped ContinuousMap

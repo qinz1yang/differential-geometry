@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 

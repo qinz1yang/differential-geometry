@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalApplicationsBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
 
 set_option autoImplicit false
 

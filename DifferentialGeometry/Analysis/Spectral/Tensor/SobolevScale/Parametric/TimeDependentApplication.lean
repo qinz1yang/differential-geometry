@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.TimeDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.TimeDerivative
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.FiniteZeros
-import DifferentialGeometry.Topology.VectorField.CollarExtension
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Topology.VectorField.CollarExtension
+import DifferentialGeometry.Topology.VectorField.FiniteZeros
 
 set_option autoImplicit false
 

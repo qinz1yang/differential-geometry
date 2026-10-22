@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
-import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.MeasureTheory.Function.Jacobian
+import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
 
 noncomputable section
 

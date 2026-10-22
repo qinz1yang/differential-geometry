@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
-import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
 
 set_option autoImplicit false
 

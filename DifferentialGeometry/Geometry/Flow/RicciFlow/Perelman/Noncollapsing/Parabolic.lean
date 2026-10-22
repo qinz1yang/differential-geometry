@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
-import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
+import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
 
 set_option autoImplicit false
 

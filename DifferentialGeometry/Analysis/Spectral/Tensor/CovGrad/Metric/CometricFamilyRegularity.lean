@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
-import DifferentialGeometry.Tensor.RSTensor.Smoothness.Parametric
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Smoothness
+import DifferentialGeometry.Tensor.RSTensor.Smoothness.Parametric
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

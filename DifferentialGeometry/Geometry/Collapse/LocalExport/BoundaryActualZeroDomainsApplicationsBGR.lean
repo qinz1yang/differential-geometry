@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontierBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceV2Corollaries
 
 set_option autoImplicit false
 

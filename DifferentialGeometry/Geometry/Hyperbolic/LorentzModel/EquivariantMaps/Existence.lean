@@ -2,9 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.StabilizerCompactness
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 noncomputable section
 

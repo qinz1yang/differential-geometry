@@ -1,5 +1,4 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg

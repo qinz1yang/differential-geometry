@@ -1,7 +1,6 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 open scoped ContDiff Manifold Topology
 

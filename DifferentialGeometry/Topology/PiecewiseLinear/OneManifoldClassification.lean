@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OneComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Combinatorics.SimpleGraph.Matching
+import DifferentialGeometry.Topology.PiecewiseLinear.OneComplex
+import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

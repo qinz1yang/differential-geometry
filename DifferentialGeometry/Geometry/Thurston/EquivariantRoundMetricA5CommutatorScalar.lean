@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Background
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Shi
 
 set_option autoImplicit false
 

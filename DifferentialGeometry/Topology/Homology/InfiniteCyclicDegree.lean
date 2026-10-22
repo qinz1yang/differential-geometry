@@ -3,8 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 import Mathlib.Algebra.Group.Int.Units
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 
 namespace DifferentialGeometry.Topology
 

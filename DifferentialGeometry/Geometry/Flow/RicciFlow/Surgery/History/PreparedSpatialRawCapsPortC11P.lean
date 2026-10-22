@@ -1,11 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgeryPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthBlockLookupPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgeryPortC11P
 
 set_option autoImplicit false
 noncomputable section

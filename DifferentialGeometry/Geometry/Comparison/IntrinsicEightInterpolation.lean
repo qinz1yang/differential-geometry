@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
 import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
+import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
 
 set_option autoImplicit false
 

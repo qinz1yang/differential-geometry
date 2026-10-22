@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import Mathlib.Geometry.Manifold.Metrizable
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 
 set_option autoImplicit false

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.Topology.Homotopy.LocallyContractible
+import DifferentialGeometry.Topology.VanKampen.CoveredPath
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

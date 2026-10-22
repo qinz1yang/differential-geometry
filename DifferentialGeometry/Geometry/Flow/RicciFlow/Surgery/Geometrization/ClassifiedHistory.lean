@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.RawHistory
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
 
 set_option autoImplicit false
 noncomputable section

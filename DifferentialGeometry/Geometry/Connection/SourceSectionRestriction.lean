@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 
 noncomputable section

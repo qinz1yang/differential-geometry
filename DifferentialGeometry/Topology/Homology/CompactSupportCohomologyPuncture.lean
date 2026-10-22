@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Homology.CohomologyHomeomorphInvariance
 import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
 
 noncomputable section

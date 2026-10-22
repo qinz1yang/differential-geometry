@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartOED
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
+import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.RicciFlow

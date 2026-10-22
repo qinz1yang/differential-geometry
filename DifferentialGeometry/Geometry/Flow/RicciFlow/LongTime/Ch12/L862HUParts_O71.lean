@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862ExtBoot_O71
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HbsPack_O57
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StripBarrier_O70
 
 set_option autoImplicit false

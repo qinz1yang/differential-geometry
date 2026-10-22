@@ -1,8 +1,7 @@
+import Mathlib.Basic.Real.Pointwise
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ParabolicScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.RegularizedEquality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
-import Mathlib.Basic.Real.Pointwise
 
 noncomputable section
 

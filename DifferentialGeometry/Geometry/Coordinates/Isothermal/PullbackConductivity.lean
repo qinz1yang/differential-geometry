@@ -1,10 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
+import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
 
 section
 

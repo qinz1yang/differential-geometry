@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 
 set_option autoImplicit false
 

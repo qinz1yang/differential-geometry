@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
+import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
 set_option autoImplicit false
 

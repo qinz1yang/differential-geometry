@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.ProjectorTraceBounds
 
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor

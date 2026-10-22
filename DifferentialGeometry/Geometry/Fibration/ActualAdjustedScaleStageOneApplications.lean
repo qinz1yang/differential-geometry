@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleBlendApplications
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleStageOne
 
 set_option autoImplicit false

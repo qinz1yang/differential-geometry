@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitAt3OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSaturationJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitAt3OCL
 
 set_option autoImplicit false
 

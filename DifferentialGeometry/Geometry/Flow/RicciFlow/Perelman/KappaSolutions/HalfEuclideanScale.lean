@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmallBallEuclideanRatio
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmallBallEuclideanRatio
 
 set_option autoImplicit false
 

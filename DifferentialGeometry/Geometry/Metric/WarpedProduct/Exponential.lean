@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.ProductSlice
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.ProductSlice
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 set_option autoImplicit false
 noncomputable section

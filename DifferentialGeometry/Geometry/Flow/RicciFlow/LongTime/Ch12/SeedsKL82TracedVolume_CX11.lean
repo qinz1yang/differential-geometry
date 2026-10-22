@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82SetVolume_CX11
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Measure.LocalIsometry
 
 set_option autoImplicit false
 

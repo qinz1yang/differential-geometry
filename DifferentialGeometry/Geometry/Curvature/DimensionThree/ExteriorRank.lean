@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+import Mathlib.LinearAlgebra.Matrix.Rank
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import Mathlib.LinearAlgebra.Matrix.Rank
 
 noncomputable section
 

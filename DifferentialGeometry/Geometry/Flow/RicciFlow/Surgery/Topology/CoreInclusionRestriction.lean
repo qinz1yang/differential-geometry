@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
 
 set_option autoImplicit false
 noncomputable section

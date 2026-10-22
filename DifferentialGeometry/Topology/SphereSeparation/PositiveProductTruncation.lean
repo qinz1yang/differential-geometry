@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.SphereSeparation.PositiveProductFrontier
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 

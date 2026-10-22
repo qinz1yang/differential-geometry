@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 
 open Set Topology
 

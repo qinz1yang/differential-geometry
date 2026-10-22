@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EscapingStrongNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckCapPlacement
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.MinimizingRay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckSides
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckCapPlacement
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EscapingStrongNecks
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 
 set_option autoImplicit false

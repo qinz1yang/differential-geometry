@@ -1,6 +1,6 @@
+import Mathlib.MeasureTheory.Integral.Prod
 import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
-import Mathlib.MeasureTheory.Integral.Prod
 
 noncomputable section
 

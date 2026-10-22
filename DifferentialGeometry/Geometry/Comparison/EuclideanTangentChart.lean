@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicUniformStrutChart
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
-import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
+import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
 import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+import DifferentialGeometry.Geometry.Comparison.IntrinsicUniformStrutChart
 
 set_option autoImplicit false
 

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.GCongr
@@ -8,6 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
 
 set_option autoImplicit false
 

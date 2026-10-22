@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularNearby
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+import DifferentialGeometry.Topology.LoopSpace.RegularNearby
 
 noncomputable section
 

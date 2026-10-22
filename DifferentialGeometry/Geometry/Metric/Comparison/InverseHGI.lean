@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Geometry.Metric.Comparison.BallCaptureHGI
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 set_option autoImplicit false
 

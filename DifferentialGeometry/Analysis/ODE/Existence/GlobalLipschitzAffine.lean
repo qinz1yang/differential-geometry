@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 import Mathlib.Analysis.ODE.Gronwall
+import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
 
 open DifferentialGeometry.Analysis.Calculus
 

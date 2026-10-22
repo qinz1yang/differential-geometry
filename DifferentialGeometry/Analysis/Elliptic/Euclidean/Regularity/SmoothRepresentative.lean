@@ -1,11 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
-import DifferentialGeometry.External.DeGiorgi.Localization
 import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 
 section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalMotion
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalMotion
 
 open Set
 

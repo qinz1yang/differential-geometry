@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.Manifold.InverseFunction
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

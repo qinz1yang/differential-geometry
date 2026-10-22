@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
+import Mathlib.Analysis.Normed.Lp.PiLp
 import DifferentialGeometry.Analysis.Convex.HyperbolicSine
 
 set_option autoImplicit false

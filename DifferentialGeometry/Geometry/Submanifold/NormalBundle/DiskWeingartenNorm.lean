@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.WeingartenNorm
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+import DifferentialGeometry.Geometry.Submanifold.NormalBundle.WeingartenNorm
 
 set_option autoImplicit false
 noncomputable section

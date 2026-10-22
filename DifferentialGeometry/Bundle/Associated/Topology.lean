@@ -1,6 +1,6 @@
+import Mathlib.Topology.Algebra.Module.Equiv
 import DifferentialGeometry.Bundle.Associated.Equivariant
 import DifferentialGeometry.Topology.GroupAction.Hom
-import Mathlib.Topology.Algebra.Module.Equiv
 
 open Set
 

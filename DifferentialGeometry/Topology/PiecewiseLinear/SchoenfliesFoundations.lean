@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexStraightening
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
+import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskGluing
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

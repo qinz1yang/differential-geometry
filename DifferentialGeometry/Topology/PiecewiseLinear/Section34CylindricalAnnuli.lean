@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalMotion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCylinder
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalMotion
 
 open Set
 

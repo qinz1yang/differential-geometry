@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.Connected.DiskFaceDegree
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
-import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 import DifferentialGeometry.Topology.Surface.Recognition.IntervalBundleTrivial
 
 set_option autoImplicit false

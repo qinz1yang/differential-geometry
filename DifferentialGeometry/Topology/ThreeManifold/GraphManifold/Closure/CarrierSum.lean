@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false
 

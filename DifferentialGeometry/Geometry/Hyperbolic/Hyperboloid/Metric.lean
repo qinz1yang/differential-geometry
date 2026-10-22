@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
-import DifferentialGeometry.Geometry.Lorentz.InnerProduct
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Analysis.SpecialFunctions.Arcosh
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+import DifferentialGeometry.Geometry.Lorentz.InnerProduct
 
 noncomputable section
 

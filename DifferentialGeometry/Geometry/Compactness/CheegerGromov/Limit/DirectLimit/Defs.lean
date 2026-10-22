@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Exhaustion
+import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 set_option autoImplicit false
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Ehresmann.BandMargin
 import DifferentialGeometry.Topology.Ehresmann.FaceTransport
 import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 

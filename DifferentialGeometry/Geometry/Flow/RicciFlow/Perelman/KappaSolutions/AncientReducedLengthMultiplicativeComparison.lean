@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedCostAsymptotics
 import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedCostAsymptotics
 
 noncomputable section
 

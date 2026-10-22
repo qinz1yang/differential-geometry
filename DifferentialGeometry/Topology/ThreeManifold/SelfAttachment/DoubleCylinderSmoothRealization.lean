@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderRealization
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderInterior
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.DoubleSlabMatching
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderInterior
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderRealization
 
 noncomputable section
 

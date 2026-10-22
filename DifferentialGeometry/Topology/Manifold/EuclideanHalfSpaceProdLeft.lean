@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
 set_option autoImplicit false
 noncomputable section

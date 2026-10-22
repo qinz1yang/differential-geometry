@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+import DifferentialGeometry.Topology.ThreeManifold.Poincare
 
 set_option autoImplicit false
 noncomputable section

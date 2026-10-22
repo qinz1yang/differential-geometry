@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
 
 noncomputable section
 

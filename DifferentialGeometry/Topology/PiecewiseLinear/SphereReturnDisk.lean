@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
 import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskContainment
 
 open Set Topology
 

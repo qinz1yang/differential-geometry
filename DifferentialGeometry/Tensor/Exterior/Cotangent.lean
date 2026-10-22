@@ -1,4 +1,5 @@
-import DifferentialGeometry.Tensor.Exterior.Basic
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Tensor.Exterior.Defs
 
 noncomputable section
 

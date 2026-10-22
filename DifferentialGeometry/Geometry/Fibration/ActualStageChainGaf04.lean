@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarkerApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
 set_option autoImplicit false
 

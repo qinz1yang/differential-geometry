@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.Assembly
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.Assembly
 
 set_option autoImplicit false
 

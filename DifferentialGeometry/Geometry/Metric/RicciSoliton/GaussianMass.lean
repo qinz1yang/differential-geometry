@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 
 set_option autoImplicit false
 noncomputable section

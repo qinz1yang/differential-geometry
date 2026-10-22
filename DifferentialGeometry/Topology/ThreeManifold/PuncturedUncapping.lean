@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
-import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
 import DifferentialGeometry.Topology.Diffeomorph.IntervalGerm
+import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
+import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
 
 noncomputable section
 

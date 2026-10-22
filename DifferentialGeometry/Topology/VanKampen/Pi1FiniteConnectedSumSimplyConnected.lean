@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
 set_option autoImplicit false
 

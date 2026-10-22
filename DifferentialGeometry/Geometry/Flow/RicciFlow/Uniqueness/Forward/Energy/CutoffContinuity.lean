@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
 
 noncomputable section

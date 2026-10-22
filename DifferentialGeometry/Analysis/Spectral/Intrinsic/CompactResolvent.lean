@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.CompactInclusion
 import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
 
 noncomputable section
 

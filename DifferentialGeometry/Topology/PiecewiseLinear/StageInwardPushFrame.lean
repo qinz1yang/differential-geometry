@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteBoundaryExhaustion
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteLocalModel
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 
 open Set Topology
 

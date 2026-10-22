@@ -1,7 +1,3 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
 import DifferentialGeometry.Topology.Homology.OpenCoverSphereLinking
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaAttainment
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
 
 noncomputable section
 

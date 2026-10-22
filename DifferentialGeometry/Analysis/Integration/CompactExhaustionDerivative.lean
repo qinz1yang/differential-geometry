@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 
 noncomputable section
 

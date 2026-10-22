@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleThirdPieceApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSides
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSides
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleThirdPieceApplications
 
 set_option autoImplicit false
 

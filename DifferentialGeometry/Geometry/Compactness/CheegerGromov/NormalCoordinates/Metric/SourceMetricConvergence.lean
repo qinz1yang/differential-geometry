@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.OpenCover
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.SourceConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.OpenCover
 
 section
 

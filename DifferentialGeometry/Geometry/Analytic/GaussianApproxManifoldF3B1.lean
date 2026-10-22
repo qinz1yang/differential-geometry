@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Analytic.GaussianTensorApproxF3B1
-import DifferentialGeometry.Geometry.Analytic.ExtensionDataF3A
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Geometry.Analytic.ExtensionDataF3A
 
 set_option autoImplicit false
 

@@ -3,13 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactTargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactSplitDiskIntersection
+import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactFaceEnvelopes
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallUpdate
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactSplitDiskIntersection
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionPocket
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionReroute
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallUpdate
 
 open Set Topology
 

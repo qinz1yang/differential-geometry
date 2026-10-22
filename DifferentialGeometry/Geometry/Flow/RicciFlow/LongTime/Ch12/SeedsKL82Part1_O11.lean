@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84BlowupCore_O9
+import Mathlib
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.SimplicialVertexMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.RealizedPolyhedralQuotient
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.GeometricQuotientSubdivision
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.RealizedPolyhedralQuotient
 
 namespace DifferentialGeometry.Topology.Engulfing
 

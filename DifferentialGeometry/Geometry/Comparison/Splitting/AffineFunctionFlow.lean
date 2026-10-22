@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 set_option autoImplicit false
 

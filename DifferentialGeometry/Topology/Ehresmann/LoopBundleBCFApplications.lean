@@ -1,5 +1,8 @@
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Ehresmann.LoopBundleBCF
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
 set_option autoImplicit false
 

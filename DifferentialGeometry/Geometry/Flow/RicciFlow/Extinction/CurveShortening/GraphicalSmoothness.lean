@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Uniqueness
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Graphical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductProjection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
 
 noncomputable section
 

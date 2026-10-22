@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationOrient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutAlongToriCarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationStretch
 
 set_option autoImplicit false
 noncomputable section

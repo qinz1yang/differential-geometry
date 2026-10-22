@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Localization
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.WeakSolution
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmooth
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Localization
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Localization
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmooth
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.WeakSolution
 
 noncomputable section
 

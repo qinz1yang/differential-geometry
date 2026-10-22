@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialFaceIndex
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialSafeNeighbourhoods
 
 set_option autoImplicit false
 noncomputable section

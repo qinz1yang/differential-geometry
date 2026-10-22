@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
 import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernelCompactness
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
+import DifferentialGeometry.Geometry.Metric.ConeDistance
 
 set_option autoImplicit false
 noncomputable section

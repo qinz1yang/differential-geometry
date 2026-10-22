@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
 
 noncomputable section
 

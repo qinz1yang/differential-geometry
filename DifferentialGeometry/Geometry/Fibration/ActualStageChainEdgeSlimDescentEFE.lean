@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroDescentEFE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDescentEFE
 
 set_option autoImplicit false

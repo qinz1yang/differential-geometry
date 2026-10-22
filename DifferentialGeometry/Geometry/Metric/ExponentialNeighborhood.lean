@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.UniformExponential
+import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 noncomputable section
 

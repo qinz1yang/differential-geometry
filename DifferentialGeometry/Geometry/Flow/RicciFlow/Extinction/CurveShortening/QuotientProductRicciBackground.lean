@@ -1,14 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveSmoothLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
-import DifferentialGeometry.Topology.Covering.AddCircleLift
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 
 noncomputable section
 

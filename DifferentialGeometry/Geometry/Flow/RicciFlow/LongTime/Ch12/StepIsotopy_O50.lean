@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJets_S80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicWindow_O20
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.IdGerm_O40
 
 set_option autoImplicit false

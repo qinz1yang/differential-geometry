@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.LocallyConvex.Bounded
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Mathlib.Topology.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
 noncomputable section
 

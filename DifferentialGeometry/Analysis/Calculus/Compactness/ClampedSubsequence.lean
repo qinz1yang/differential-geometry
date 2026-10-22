@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Order.IsLUB
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
 set_option autoImplicit false
 

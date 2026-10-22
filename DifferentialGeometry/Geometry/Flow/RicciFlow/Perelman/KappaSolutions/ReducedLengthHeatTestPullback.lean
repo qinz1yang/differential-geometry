@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTest
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTest
 import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
-import DifferentialGeometry.Geometry.Operator.Scaling
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 
 set_option autoImplicit false
 noncomputable section

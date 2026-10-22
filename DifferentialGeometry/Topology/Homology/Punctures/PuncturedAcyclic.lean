@@ -1,7 +1,4 @@
-import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
-import DifferentialGeometry.Topology.Homology.Local.ChartTransport
 import DifferentialGeometry.Topology.Homology.Local.Injectivity
-import DifferentialGeometry.Topology.Morse.Strip.Defs
 
 open CategoryTheory Limits
 open scoped ContinuousMap

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
+import DifferentialGeometry.Geometry.Coordinates.RadialPairing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNeckTimeJetIdentity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
+import DifferentialGeometry.Geometry.Neck.Recentering
+import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 
 noncomputable section

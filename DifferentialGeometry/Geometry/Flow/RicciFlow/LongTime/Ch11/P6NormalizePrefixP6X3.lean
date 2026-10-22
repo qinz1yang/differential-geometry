@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosNormalizeSmallP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosNormalizeP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeSmallP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RoomDistSigmaP6R2
 
 set_option autoImplicit false

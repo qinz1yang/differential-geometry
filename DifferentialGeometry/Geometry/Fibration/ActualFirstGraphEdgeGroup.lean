@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
+import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
+import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTags
 
 set_option autoImplicit false
 

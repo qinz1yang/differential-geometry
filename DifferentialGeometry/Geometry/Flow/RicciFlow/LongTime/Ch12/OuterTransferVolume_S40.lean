@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferC0_S40
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeOrder
 
 set_option autoImplicit false
 noncomputable section

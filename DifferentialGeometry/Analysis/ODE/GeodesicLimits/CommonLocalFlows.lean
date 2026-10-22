@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.FlowComparison
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.FlowComparison
 
 set_option autoImplicit false
 

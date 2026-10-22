@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.FirstDerivativeBound
 
 open DifferentialGeometry.Geometry.Curvature

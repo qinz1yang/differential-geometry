@@ -1,8 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
-import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar
-import DifferentialGeometry.Topology.Connected.RegularClosedComponents
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Connected.CoverBySides
 
 set_option autoImplicit false
 noncomputable section

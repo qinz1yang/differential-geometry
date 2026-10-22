@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 
 set_option autoImplicit false
 noncomputable section

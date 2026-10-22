@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseJointCXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainACXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainBCXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainCCXOU2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainDTimeC11G7B
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointTimeP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainE1CXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ReserveAccuracyCXOU2
 
 set_option autoImplicit false
 

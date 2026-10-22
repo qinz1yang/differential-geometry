@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 open DifferentialGeometry.Analysis.ODE
 

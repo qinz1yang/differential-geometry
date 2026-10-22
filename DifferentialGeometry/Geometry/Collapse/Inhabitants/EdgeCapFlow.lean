@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+import Mathlib.Topology.Algebra.ConstMulAction
 import DifferentialGeometry.Analysis.ODE.Flow.Complete
 import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
-import Mathlib.Topology.Algebra.ConstMulAction
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
 
 set_option autoImplicit false
 noncomputable section

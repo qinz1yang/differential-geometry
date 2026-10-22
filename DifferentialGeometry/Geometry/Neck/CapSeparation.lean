@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 
 noncomputable section
 open Set Manifold

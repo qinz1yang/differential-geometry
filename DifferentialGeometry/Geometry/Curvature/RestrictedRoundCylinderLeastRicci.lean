@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderRicciGap
 import DifferentialGeometry.Geometry.Curvature.LeastRicciDirection
-import DifferentialGeometry.Geometry.Metric.AxisOperatorPerturbation
-import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
+import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderRicciGap
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

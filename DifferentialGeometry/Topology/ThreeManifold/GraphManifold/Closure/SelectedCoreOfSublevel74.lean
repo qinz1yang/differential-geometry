@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedCoreOfDiscCore74
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedCoreOfDiscCore74
 
 set_option autoImplicit false
 

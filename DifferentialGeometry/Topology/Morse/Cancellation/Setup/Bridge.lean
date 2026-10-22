@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Strip.Terminal
+import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
 import DifferentialGeometry.Topology.Morse.Strip.StripConnected
-import Mathlib.Analysis.Normed.Module.Connected
 
 namespace DifferentialGeometry.Topology
 

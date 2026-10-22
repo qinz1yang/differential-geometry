@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransport74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPieceExit74
 
 set_option autoImplicit false
 

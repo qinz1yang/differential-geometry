@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarEscape
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarEscape
 
 open Set Metric
 open scoped ContDiff

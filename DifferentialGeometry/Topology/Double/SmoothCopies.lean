@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Double.SeamPatch
 import DifferentialGeometry.Topology.Manifold.ContMDiff.DomainOpenSubtype
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 noncomputable section

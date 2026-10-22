@@ -1,10 +1,8 @@
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 noncomputable section

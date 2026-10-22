@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothedEmbedding_S72
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.AlphaCkErrS71_S72
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiring_S61
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiringTail_S118
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceInBall_S61
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothedEmbedding_S72
 
 set_option autoImplicit false
 

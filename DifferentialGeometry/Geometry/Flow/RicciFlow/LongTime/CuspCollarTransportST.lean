@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorStaticST
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

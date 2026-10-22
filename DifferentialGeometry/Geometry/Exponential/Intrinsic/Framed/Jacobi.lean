@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
 set_option autoImplicit false
 

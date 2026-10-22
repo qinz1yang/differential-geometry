@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
+import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
-import Mathlib.Analysis.Calculus.MeanValue
 
 set_option autoImplicit false
 noncomputable section

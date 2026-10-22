@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
 import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
 
 noncomputable section
 

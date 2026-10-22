@@ -1,12 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 

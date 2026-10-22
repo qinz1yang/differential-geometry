@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Topology.Order.LiminfSum
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+import DifferentialGeometry.Topology.Order.LiminfSum
 
 noncomputable section
 

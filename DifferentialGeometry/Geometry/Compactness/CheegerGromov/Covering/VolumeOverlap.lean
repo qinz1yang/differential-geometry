@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Basic
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

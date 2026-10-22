@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
-import DifferentialGeometry.Topology.Homology.Naturality
 import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
+import DifferentialGeometry.Topology.Homology.Naturality
 import DifferentialGeometry.Topology.Homology.Spheres.SphereTopology
 
 open CategoryTheory Limits HomologicalComplex AlgebraicTopology

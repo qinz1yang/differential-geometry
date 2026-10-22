@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
-import DifferentialGeometry.Topology.FixedPoint.Brouwer
 import Mathlib.Data.Set.Card
 import Mathlib.Dynamics.FixedPoints.Defs
 import Mathlib.Analysis.InnerProductSpace.Convex
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
+import DifferentialGeometry.Topology.FixedPoint.Brouwer
 
 noncomputable section
 

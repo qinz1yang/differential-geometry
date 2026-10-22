@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 set_option autoImplicit false
 

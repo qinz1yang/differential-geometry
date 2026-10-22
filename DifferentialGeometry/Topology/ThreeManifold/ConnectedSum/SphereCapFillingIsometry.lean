@@ -1,3 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+import DifferentialGeometry.Topology.Manifold.StereographicChart
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingSmooth
 
 set_option autoImplicit false

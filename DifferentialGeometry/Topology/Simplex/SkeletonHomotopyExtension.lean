@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
+import DifferentialGeometry.Topology.Homotopy.ClosedCoverHomotopy
 import DifferentialGeometry.Topology.Simplex.HomotopyExtension
 import DifferentialGeometry.Topology.Simplex.Reindex
 import DifferentialGeometry.Topology.Simplex.Skeleton
-import DifferentialGeometry.Topology.Homotopy.ClosedCoverHomotopy
 
 noncomputable section
 

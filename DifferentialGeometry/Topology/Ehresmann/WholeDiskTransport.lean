@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportProducer
+import DifferentialGeometry.Topology.Ehresmann.BandMargin
+import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
+import DifferentialGeometry.Topology.Ehresmann.FaceTransportInvariance
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 
 set_option autoImplicit false
 

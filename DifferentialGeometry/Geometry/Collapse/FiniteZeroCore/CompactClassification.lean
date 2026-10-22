@@ -1,10 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
-import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
 
 set_option autoImplicit false
 

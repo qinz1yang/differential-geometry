@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Order.Directed
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 
 open Set Manifold Bundle
 open scoped Manifold ContDiff

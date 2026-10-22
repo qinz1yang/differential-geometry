@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
-import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
 
 set_option autoImplicit false
 noncomputable section

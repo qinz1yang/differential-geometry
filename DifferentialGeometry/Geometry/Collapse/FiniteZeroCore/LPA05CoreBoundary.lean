@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrierApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreCollar
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 
 set_option autoImplicit false
 noncomputable section

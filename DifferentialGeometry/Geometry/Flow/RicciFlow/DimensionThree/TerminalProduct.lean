@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Curvature.Line
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.TerminalRound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
 noncomputable section
 open Set

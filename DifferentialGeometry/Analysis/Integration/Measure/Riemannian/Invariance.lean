@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Restrict
@@ -9,6 +7,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
 noncomputable section
 

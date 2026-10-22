@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
 
 set_option autoImplicit false
 

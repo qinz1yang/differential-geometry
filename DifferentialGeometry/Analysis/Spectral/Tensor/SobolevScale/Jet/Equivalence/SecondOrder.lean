@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.L2BanachIsomorphism
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
 import Mathlib.Analysis.Normed.Operator.Extend
+import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev

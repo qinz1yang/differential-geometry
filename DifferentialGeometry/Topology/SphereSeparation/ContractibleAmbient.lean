@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+import Mathlib.CategoryTheory.Abelian.CommSq
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.Data.Fin.SuccPredOrder
+import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
 
 set_option autoImplicit false
 

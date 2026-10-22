@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Parabolic.Operator.Logarithmic
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Analysis.Parabolic.Operator.Logarithmic
 
 noncomputable section
 

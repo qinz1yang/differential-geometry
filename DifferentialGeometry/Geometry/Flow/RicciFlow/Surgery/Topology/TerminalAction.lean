@@ -1,22 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.PrefixMinimality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CarrierC1Regularity
 import Mathlib.Topology.ContinuousMap.Ordered
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldAbsolutelyContinuous
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.LocalPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompactSublevel
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Boundary
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IntervalLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierLowerSemicontinuity
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldAbsolutelyContinuous
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.LocalPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompactSublevel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.PrefixMinimality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
+import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IntervalLift
 
 noncomputable section
 

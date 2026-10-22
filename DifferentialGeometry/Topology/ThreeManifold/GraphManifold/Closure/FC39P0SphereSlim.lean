@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRP3Pieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereZero
 
 set_option autoImplicit false
 

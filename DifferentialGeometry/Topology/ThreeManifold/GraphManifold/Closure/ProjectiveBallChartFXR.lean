@@ -1,8 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ProjectiveHeightFXR
-import DifferentialGeometry.Topology.Manifold.BallChartOrientation
-import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 
 set_option autoImplicit false
 

@@ -1,4 +1,18 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

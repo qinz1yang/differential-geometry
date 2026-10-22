@@ -1,15 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
+import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 
 open MeasureTheory Set Bundle Manifold DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff

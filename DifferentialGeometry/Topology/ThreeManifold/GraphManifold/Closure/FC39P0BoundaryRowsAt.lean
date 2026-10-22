@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
 set_option autoImplicit false
 

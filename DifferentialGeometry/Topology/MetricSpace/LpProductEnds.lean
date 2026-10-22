@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.ProductEnds
 import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.MetricSpace.Isometry
+import DifferentialGeometry.Topology.MetricSpace.ProductEnds
 
 set_option autoImplicit false
 

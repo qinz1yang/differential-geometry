@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
-import DifferentialGeometry.Geometry.Metric.UnitTangentPair
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

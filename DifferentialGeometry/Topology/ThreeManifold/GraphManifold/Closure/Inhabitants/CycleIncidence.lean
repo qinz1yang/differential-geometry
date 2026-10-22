@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleHandles
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
 
 open Bundle Filter
 open scoped Manifold ContDiff Topology

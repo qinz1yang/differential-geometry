@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
 
 set_option autoImplicit false
 

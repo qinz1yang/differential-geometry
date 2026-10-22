@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 import DifferentialGeometry.Topology.Connected.InteriorUnion
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 
 open Set
 

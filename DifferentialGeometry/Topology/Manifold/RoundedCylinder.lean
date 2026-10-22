@@ -3,9 +3,9 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.RoundedStrip
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.RoundedStrip
 
 open Set Metric Topology
 open scoped Manifold ContDiff

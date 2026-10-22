@@ -2,10 +2,8 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 
 set_option autoImplicit false
 

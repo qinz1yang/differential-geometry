@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
 
 set_option autoImplicit false
 noncomputable section

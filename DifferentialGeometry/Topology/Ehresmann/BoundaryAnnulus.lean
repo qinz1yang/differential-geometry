@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryFiberTransport
-import DifferentialGeometry.Topology.Ehresmann.Interval
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Ehresmann.BoundaryFiberTransport
+import DifferentialGeometry.Topology.Ehresmann.Interval
 
 noncomputable section
 open Set Topology Manifold

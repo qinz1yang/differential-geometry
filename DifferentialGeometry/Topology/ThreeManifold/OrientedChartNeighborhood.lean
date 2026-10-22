@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
-import DifferentialGeometry.Bundle.Orientation.Map
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
 
 noncomputable section
 

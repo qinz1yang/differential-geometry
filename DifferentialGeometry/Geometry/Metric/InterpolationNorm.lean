@@ -1,11 +1,8 @@
+import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
 import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
 import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.Handle.AttachingDisk
-import DifferentialGeometry.Topology.Handle.SphereEmbedding
 import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Handle.AttachingDisk
 import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 open Set Metric
 open scoped ContDiff Manifold

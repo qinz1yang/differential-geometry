@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 
 noncomputable section

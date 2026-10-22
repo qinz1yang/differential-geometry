@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCornersSTR
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusCornersSTR
 
 set_option autoImplicit false
 

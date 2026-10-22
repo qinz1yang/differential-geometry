@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
 
 noncomputable section
 

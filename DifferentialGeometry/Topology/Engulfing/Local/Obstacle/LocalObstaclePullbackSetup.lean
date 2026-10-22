@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleChartSetup
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFiniteGPModel
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFaceOscillation
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleRawComplex
 import DifferentialGeometry.Topology.Engulfing.Local.Charts.CorrectedBufferedChart
 import DifferentialGeometry.Topology.Engulfing.Local.Charts.FixedChartFromLocalModel
+import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleChartSetup
 import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanGlobalData
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFaceOscillation
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFiniteGPModel
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleRawComplex
 
 namespace DifferentialGeometry.Topology.Engulfing
 

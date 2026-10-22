@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.RegularSublevel
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
 import DifferentialGeometry.Geometry.Curvature.ModelChange
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 import DifferentialGeometry.Geometry.Operator.ModelChange
 
 namespace DifferentialGeometry.Geometry

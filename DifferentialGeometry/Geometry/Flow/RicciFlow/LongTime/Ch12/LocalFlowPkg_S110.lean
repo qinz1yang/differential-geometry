@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StageGlue_S110
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PullbackFlowOnU_S67
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNaturalityRaw
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 set_option autoImplicit false
 

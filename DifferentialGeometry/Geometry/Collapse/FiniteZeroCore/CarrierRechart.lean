@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.LinearRechart
-import DifferentialGeometry.Topology.Manifold.TransportedCarrier
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+import DifferentialGeometry.Topology.Manifold.LinearRechart
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
 set_option autoImplicit false
 

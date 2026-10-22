@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

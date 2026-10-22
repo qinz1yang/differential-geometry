@@ -1,6 +1,12 @@
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false
 

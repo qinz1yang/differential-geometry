@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
 
 section
 

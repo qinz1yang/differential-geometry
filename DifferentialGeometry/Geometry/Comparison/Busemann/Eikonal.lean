@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 set_option autoImplicit false
 

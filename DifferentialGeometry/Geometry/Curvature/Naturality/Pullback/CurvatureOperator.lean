@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 set_option autoImplicit false
 noncomputable section

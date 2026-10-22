@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import Mathlib.RepresentationTheory.Character
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
 
 set_option autoImplicit false
 

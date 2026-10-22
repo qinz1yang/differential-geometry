@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 set_option autoImplicit false
 

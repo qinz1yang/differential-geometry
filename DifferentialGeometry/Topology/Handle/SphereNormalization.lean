@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Handle.SphereEmbedding
 import DifferentialGeometry.Topology.Manifold.BallNormalization
-import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 
 open scoped ContDiff Manifold
 

@@ -4,11 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 
 open Set

@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.Coordinates
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ActiveConfiguration
 import DifferentialGeometry.Topology.Manifold.Gluing.PartitionOfUnity
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.Coordinates
 
 section
 

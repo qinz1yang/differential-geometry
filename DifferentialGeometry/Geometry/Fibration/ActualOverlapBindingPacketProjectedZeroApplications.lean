@@ -1,9 +1,7 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparison
 import DifferentialGeometry.Geometry.Fibration.ActualOverlapBindingPacketProjectedZero
 import DifferentialGeometry.Geometry.Fibration.ActualOverlapBindingPacketZero
 import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
-import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentZeroApplications
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparison
-import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 
 set_option autoImplicit false
 

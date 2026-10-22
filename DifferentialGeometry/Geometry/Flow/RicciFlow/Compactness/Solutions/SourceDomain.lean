@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

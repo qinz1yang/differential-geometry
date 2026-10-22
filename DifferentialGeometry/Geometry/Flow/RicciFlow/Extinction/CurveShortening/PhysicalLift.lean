@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoverCovariantDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSliceSmoothness
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSliceSmoothness
+import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 
 noncomputable section
 

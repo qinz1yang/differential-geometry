@@ -1,12 +1,4 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.External.DeGiorgi.WholeSpaceSobolev
-import DifferentialGeometry.External.DeGiorgi.Poincare
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
 import DifferentialGeometry.External.DeGiorgi.Holder.PublicEstimate
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
 
 namespace DifferentialGeometry.Sobolev.Euclidean
 

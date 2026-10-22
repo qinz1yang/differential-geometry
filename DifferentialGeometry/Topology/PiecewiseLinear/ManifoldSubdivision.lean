@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFaces
 import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.StarJoin
 
 open Set

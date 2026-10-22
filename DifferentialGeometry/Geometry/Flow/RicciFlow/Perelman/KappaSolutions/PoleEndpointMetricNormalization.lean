@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.VectorField.Pullback
+import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 
 open Bundle Set
 open scoped Manifold ContDiff Topology

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Gaussian.AnnularIntegral
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Analysis.SpecialFunctions.Exp
+import DifferentialGeometry.Analysis.Integration.Gaussian.AnnularIntegral
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SeparatingCollar
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+import DifferentialGeometry.Topology.Manifold.SeparatingCollar
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

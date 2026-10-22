@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Coordinates.Calculus.SpatialDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDirectionalDerivativeConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiability
-import DifferentialGeometry.Geometry.Coordinates.Calculus.SpatialDerivative
 import DifferentialGeometry.Geometry.Geodesic.LocalSegment
 
 noncomputable section

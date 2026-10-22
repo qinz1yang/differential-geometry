@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Homology.Algebra.PrimitiveSummand
 import DifferentialGeometry.Topology.PiecewiseLinear.CollaredHomologyGeneration
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusBoundaryDeletionHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
-import Mathlib.Geometry.Manifold.Instances.Sphere
 
 open Set Topology
 open scoped ContinuousMap

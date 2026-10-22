@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
 import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
-import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
-import DifferentialGeometry.Topology.Simplex.ConeContraction
 import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
-import DifferentialGeometry.Topology.Homotopy.SphereClasses
+import DifferentialGeometry.Topology.Simplex.ConeContraction
+import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
 
 noncomputable section
 

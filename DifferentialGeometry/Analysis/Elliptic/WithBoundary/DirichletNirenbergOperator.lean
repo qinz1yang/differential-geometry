@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergTest
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolevNorm
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergTest
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
 
 noncomputable section

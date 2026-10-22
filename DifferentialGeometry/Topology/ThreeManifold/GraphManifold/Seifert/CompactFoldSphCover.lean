@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 
 set_option autoImplicit false
 

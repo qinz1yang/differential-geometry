@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelDefs
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 
 set_option autoImplicit false
 

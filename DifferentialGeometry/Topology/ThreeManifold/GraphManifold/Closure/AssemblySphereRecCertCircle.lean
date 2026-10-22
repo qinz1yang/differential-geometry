@@ -1,7 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSphereFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCircle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecPortsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSphereFaces
 
 set_option autoImplicit false
 

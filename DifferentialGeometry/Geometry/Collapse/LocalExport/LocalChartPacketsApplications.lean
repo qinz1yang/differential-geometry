@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsFinal
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 
 set_option autoImplicit false

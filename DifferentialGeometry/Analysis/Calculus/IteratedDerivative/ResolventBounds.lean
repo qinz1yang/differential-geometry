@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Resolvent
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import DifferentialGeometry.Analysis.Calculus.Resolvent
 
 set_option autoImplicit false
 

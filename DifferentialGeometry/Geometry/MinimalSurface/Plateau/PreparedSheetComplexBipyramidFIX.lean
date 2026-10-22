@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
+import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangleFIX
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
+import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 set_option autoImplicit false
 noncomputable section

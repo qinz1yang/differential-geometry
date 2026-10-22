@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
 import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 
 set_option autoImplicit false
 

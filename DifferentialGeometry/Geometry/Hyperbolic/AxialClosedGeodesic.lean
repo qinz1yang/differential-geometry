@@ -1,9 +1,8 @@
+import Mathlib.Algebra.Field.Periodic
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.PeriodicAxis
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import Mathlib.Algebra.Field.Periodic
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 
 noncomputable section
 

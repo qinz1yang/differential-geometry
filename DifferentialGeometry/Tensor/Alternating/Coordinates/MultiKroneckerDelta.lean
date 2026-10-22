@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.Alternating.Reindexing.Permutation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import DifferentialGeometry.Tensor.Alternating.Reindexing.Permutation
 
 open Equiv.Perm
 

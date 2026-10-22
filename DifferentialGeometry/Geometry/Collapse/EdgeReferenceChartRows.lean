@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
+import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
 set_option autoImplicit false

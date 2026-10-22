@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Homeomorph.Conjugate
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 

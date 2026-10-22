@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticRequests
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WideModelChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteStaticRequests
-import DifferentialGeometry.Geometry.Neck.InsertionOrientation
+import DifferentialGeometry.Geometry.Neck.Orientation
 
 set_option autoImplicit false
 noncomputable section

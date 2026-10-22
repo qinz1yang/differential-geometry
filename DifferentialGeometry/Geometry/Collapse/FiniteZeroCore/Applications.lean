@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
-import DifferentialGeometry.Geometry.Thurston.Atlas
+import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
 set_option autoImplicit false
 

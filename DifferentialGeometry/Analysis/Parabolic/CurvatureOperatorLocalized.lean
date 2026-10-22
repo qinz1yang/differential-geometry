@@ -1,8 +1,7 @@
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LocalizedEigenvalue
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LocalizedEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
 
 noncomputable section
 

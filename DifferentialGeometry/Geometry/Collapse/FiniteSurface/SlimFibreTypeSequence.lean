@@ -1,7 +1,8 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
 set_option autoImplicit false
 

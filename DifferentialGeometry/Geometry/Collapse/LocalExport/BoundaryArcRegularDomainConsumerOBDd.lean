@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.ArcRegularDomainOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.ArcRegularDomainOBDd
 
 set_option autoImplicit false
 

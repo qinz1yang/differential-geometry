@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 
 noncomputable section
 

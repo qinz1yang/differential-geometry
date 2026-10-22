@@ -1,15 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2Bound
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise
   tensorInnerPointwise_nonneg)

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.LinearAlgebra.Trace
@@ -9,6 +7,8 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
+import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

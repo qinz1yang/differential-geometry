@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 
 section

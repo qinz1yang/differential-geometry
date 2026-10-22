@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 noncomputable section
 

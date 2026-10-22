@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowFinalFCW
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp05RowApplicationsEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
 set_option autoImplicit false

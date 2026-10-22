@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Transition
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.Analysis.Normed.Group.Bounded
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
+import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Transition
 
 section
 

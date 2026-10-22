@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCollar
+import DifferentialGeometry.Topology.PiecewiseLinear.CollarBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.CollarExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
 
 open Set Topology
 

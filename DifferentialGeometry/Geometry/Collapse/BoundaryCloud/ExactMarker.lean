@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 import Mathlib.Analysis.Normed.Ring.Lemmas
+import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 
 set_option autoImplicit false
 open Set

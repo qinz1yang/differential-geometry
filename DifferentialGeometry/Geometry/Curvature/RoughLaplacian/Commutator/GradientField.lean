@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
+import Mathlib
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 
 open DifferentialGeometry.Geometry.Curvature
 

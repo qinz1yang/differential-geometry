@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SourceFormula
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
 
 noncomputable section
 

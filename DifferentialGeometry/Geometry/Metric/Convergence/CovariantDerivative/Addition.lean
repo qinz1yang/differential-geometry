@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 open DifferentialGeometry.Geometry.Curvature
 

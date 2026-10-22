@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageNewEndOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHprimOBDe
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceTop
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesHorizJN74
 
 set_option autoImplicit false
 

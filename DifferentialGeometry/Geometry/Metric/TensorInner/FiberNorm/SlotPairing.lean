@@ -1,11 +1,11 @@
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Metric.Duality
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
+import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
+import Mathlib.Analysis.InnerProductSpace.Trace
 import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
 
 set_option autoImplicit false
 

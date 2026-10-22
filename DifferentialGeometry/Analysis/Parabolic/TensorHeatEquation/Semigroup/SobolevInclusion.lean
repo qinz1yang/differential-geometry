@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 
 noncomputable section
 open scoped Manifold ContDiff

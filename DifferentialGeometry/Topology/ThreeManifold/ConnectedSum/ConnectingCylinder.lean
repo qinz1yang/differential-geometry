@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LocalDiffeomorphism
 import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 
 noncomputable section
 

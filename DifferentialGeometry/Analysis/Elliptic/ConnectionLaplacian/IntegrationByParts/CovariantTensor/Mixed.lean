@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
 import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
 

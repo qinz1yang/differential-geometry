@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CoreOrientationTransport
 import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CoreOrientationTransport
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Topology.Handle.Embedding
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import DifferentialGeometry.Topology.Attachment.Basic
+import DifferentialGeometry.Topology.Embedding.Extension
+import DifferentialGeometry.Topology.Handle.Embedding
+import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
 open scoped ContDiff Manifold Topology
 

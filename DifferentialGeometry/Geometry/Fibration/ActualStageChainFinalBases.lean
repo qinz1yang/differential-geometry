@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartCircle
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartEdge
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartSlim
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 
 set_option autoImplicit false
 

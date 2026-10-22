@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.FiniteLimits
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Transition
 import Mathlib.Analysis.Calculus.ContDiff.Defs
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.FiniteLimits
+import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
+import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Transition
 
 set_option autoImplicit false
 noncomputable section

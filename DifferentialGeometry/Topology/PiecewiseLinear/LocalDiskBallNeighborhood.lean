@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 
 open Set Topology

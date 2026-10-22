@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PeripheralReduction
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DefectJetsAllOrders_S67
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DuhamelWindow_S57
 
 set_option autoImplicit false
 

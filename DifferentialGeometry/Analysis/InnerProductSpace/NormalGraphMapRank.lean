@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphMapDerivative
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionSurjectivity
 
 set_option autoImplicit false
 noncomputable section

@@ -1,13 +1,12 @@
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Geometry.Thurston.Descent
+import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
+import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+import DifferentialGeometry.Geometry.Thurston.Transport
+import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

@@ -1,13 +1,7 @@
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 import Mathlib.Topology.Order.LiminfLimsup
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Profiles
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition.OpenBall
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
 
 noncomputable section
 open Set Filter MeasureTheory

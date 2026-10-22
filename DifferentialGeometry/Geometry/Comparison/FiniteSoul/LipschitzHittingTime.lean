@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierSphereGeneral
 
 set_option autoImplicit false

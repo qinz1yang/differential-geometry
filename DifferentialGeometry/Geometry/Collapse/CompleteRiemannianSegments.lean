@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
 set_option autoImplicit false
 

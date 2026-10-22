@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 
 set_option autoImplicit false

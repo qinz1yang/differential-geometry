@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.InfiniteVolume
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWang
 
 set_option autoImplicit false

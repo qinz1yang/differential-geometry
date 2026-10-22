@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 
 noncomputable section
 

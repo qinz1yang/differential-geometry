@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

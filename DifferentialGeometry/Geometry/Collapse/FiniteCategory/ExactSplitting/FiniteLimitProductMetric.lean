@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistanceApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
 
 set_option autoImplicit false
 

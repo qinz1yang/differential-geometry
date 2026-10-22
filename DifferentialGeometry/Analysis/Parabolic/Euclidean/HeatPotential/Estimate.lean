@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Measurability
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.TimeRealization
 
 noncomputable section
 

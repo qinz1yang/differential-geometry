@@ -1,11 +1,35 @@
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
+import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.Pullback.CompactDiskDomain
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+import DifferentialGeometry.Geometry.Operator.GradientPullback
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
 import DifferentialGeometry.Topology.Attachment.Basic
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FunctionExtension
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 set_option autoImplicit false
 noncomputable section

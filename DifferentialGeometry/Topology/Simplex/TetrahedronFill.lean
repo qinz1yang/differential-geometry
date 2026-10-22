@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
-import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
 import DifferentialGeometry.Topology.Homotopy.CubicalBoundaryFilling
 import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyRelation
+import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
 
 noncomputable section
 open scoped unitInterval

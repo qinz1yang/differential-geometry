@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
+import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 
 set_option autoImplicit false
 

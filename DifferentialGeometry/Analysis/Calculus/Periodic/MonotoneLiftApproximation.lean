@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneConvolution
 import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneConvolution
 
 noncomputable section
 

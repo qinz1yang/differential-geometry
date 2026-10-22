@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.Rotation
 import Mathlib.Topology.Connected.PathConnected
+import DifferentialGeometry.Topology.LoopSpace.Rotation
 
 noncomputable section
 

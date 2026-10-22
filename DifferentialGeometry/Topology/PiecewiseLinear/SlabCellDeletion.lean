@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSlab
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightCellDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskCellDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.HeightCellDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.RegionCellPush
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSlab
 
 open Set
 

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
 import DifferentialGeometry.Geometry.Neck.OrderReduction
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 
 set_option autoImplicit false
 noncomputable section

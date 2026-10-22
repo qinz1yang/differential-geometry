@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Retraction
+import DifferentialGeometry.Geometry.Metric.Family.Product
 import DifferentialGeometry.Geometry.Metric.Family.Pullback
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.Family.Product
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Retraction
 

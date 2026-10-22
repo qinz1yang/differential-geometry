@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

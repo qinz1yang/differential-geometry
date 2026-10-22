@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 
 noncomputable section
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-import DifferentialGeometry.External.DeGiorgi.FiniteCover
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
+import DifferentialGeometry.External.DeGiorgi.FiniteCover
 
 noncomputable section
 

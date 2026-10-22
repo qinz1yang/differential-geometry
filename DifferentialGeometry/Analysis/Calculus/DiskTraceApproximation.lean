@@ -1,17 +1,16 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.Integration.BallBoundary
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+import DifferentialGeometry.Analysis.Integration.BallBoundary
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 noncomputable section
 

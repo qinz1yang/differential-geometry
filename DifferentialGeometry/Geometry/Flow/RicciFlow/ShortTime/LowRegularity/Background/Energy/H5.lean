@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.H4
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
 
 noncomputable section
 

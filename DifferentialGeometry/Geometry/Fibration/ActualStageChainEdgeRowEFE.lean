@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
 
 set_option autoImplicit false
 

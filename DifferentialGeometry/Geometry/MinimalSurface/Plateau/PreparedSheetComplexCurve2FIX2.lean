@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocal2FIX2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocal2FIX2
 
 set_option autoImplicit false
 noncomputable section

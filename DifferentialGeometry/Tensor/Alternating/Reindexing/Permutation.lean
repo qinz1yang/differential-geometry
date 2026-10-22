@@ -2,8 +2,8 @@
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Alternating.Reindexing.FiniteEquivalence
 import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import DifferentialGeometry.Tensor.Alternating.Reindexing.FiniteEquivalence
 
 namespace Equiv.Perm
 

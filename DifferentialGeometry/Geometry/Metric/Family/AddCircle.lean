@@ -1,9 +1,7 @@
-import DifferentialGeometry.Bundle.Section
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 noncomputable section
 

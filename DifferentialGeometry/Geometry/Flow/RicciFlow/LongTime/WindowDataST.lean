@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IsotopyExtendST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTransportSG
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStaticST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorStaticST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierIF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryTransportSG
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IsotopyExtendST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStaticST
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConjugate
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
 
 noncomputable section
 

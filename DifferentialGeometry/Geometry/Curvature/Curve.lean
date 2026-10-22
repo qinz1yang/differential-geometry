@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
 import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
 import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
 
 noncomputable section
 

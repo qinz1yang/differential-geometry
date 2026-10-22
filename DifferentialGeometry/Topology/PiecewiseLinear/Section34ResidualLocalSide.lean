@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartLocalSide
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualBall
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TerminalFaceBalls
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34IncidentEdges
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraCarriers
 
 open Set Topology
 

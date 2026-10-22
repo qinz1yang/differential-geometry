@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
 import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
 
 set_option autoImplicit false
 noncomputable section

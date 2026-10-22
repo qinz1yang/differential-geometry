@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeMarkerConvention
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf05Edge
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInterior
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeMarkerConvention
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 
 set_option autoImplicit false
 

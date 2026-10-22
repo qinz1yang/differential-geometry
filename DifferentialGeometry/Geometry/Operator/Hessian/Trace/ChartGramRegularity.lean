@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 
 noncomputable section
 

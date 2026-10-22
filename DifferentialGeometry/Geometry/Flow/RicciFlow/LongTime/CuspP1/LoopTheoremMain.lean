@@ -3,12 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopSurface
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremCut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopCollarStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Producer1AssemblyBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PortAdapterPersistent
 import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
 
 set_option autoImplicit false

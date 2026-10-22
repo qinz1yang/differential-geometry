@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 
 set_option autoImplicit false
 

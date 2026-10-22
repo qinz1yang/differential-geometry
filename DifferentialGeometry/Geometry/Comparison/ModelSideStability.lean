@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.ModelSide
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+import DifferentialGeometry.Geometry.Comparison.ModelSide
 
 set_option autoImplicit false
 

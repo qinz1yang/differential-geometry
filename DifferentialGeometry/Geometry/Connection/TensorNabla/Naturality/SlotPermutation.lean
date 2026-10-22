@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Tensor.Multilinear.Bundle.DomainPermutation
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 
 set_option autoImplicit false
 

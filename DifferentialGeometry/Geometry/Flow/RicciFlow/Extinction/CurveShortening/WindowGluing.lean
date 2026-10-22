@@ -1,5 +1,26 @@
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.Calculus.TaylorIntegral
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
 
 noncomputable section
 open Bundle Manifold Set Filter

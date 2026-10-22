@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
-import DifferentialGeometry.Tensor.Alternating.Composition
 
 set_option autoImplicit false
 

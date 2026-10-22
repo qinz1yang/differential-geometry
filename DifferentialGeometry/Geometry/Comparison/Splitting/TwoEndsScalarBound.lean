@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
 import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
+import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Topology.Ends.ProductLineEnds
 

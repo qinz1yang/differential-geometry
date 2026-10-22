@@ -5,17 +5,20 @@ Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.Alternating.Reindexing.Permutation
-import DifferentialGeometry.Tensor.Alternating.Coordinates.MultiKroneckerDelta
-import DifferentialGeometry.Tensor.Multilinear.PredualBasis
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Split
-import DifferentialGeometry.Tensor.Alternating.Reindexing.Domain
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Alternating.Curry
-import DifferentialGeometry.Tensor.Product.Defs
 import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+import DifferentialGeometry.Tensor.Alternating.Coordinates.MultiKroneckerDelta
+import DifferentialGeometry.Tensor.Alternating.Curry
+import DifferentialGeometry.Tensor.Alternating.Reindexing.Domain
+import DifferentialGeometry.Tensor.Alternating.Reindexing.Permutation
 import DifferentialGeometry.Tensor.Alternating.Shuffle.Derivative
 import DifferentialGeometry.Tensor.Alternating.Shuffle.Placement
+import DifferentialGeometry.Tensor.Alternating.Shuffle.Split
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.PredualBasis
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Defs
 
 noncomputable section
 

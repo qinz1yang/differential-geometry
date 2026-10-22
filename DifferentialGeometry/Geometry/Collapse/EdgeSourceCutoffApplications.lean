@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 
 set_option autoImplicit false

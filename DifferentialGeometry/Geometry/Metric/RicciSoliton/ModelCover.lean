@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 
 set_option autoImplicit false
 

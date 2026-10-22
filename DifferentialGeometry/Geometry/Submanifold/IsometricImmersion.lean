@@ -1,8 +1,8 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 
 set_option autoImplicit false
 

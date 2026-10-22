@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCapped
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
 
 set_option autoImplicit false

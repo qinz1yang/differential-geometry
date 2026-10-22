@@ -3,9 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Analysis.Convex.GaugeRescale
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+import DifferentialGeometry.Topology.PlanarJordan.PolarStrip
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

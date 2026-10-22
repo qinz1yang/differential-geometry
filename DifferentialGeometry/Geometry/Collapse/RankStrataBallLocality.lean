@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Collapse.RankStrata
 
 set_option autoImplicit false

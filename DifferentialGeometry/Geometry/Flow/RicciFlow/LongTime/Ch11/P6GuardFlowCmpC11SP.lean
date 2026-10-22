@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardFlowC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedWindowJetsCXSP
 
 set_option autoImplicit false
 

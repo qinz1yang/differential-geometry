@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionCovariant
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
 noncomputable section
 

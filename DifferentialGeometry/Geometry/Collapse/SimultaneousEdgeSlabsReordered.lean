@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
 
 set_option autoImplicit false
 

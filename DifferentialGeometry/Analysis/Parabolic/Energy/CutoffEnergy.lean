@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)

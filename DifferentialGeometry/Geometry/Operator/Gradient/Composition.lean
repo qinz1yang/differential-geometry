@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 
 noncomputable section
 open Bundle DifferentialGeometry.Tensor0SBundle

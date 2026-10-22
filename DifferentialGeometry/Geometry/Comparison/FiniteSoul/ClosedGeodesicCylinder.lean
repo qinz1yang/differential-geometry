@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeConsumers
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicOrientation
-import DifferentialGeometry.Topology.Manifold.AddCircle
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeConsumers
 
 set_option autoImplicit false
 

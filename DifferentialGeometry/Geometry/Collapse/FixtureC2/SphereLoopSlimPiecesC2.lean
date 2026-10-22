@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimPieces
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows5
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimPieces
 
 set_option autoImplicit false
 noncomputable section

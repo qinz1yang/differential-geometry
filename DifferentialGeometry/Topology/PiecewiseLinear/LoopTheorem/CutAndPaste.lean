@@ -3,11 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Tactic.Group
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
-import Mathlib.Tactic.Group
 
 open Set Topology
 

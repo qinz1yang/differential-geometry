@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonGerm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonFlow
-import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonFlow
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonGerm
 
 set_option autoImplicit false
 

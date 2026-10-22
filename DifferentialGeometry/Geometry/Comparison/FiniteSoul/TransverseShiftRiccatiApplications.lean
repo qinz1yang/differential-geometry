@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccati
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccati
 
 set_option autoImplicit false
 

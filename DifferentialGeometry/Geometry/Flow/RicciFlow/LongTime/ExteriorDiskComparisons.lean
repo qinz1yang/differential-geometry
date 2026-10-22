@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 
 set_option autoImplicit false
 noncomputable section

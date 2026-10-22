@@ -3,12 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.RadialCone
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Geometry.Metric.ConvexProjection
+import DifferentialGeometry.Geometry.Measure.Area.RadialCone
 import DifferentialGeometry.Geometry.Metric.CurveLength
+import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.MeshChains
-import DifferentialGeometry.Topology.Homology.SmallChains.Compactness
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
+import DifferentialGeometry.Topology.Homology.SmallChains.Compactness
+import DifferentialGeometry.Topology.Homology.Subdivision.MeshChains
 
 set_option autoImplicit false
 

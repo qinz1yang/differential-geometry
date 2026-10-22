@@ -1,7 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
-import Mathlib.Analysis.Calculus.Deriv.Comp
 
 set_option autoImplicit false
 

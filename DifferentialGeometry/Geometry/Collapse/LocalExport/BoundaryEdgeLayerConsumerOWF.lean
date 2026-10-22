@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOWF
 
 set_option autoImplicit false
 

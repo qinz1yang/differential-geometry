@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convexity
 import DifferentialGeometry.Geometry.CenterOfMass.Basic
+import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convexity
 
 noncomputable section
 

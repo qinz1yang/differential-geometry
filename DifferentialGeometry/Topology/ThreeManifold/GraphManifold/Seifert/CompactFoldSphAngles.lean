@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 

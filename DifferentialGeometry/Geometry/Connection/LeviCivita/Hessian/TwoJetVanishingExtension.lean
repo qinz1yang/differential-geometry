@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

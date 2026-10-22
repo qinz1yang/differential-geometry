@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
 
 namespace DifferentialGeometry.Topology

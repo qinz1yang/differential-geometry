@@ -3,25 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
 import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismComparison
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
-import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
 
 open Set Topology
 

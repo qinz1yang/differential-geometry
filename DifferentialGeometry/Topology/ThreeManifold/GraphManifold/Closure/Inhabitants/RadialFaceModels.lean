@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialVertexSeams
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesParams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialVertexSeams
 
 set_option autoImplicit false
 noncomputable section

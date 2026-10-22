@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegister
 import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+import DifferentialGeometry.Geometry.Collapse.StaticRegister
 
 set_option autoImplicit false
 

@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
-import DifferentialGeometry.Geometry.Metric.Euclidean
 
 set_option autoImplicit false
 

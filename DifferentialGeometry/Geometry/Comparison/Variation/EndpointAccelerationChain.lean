@@ -1,10 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 import Mathlib.Algebra.BigOperators.Fin
+import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
+import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+import DifferentialGeometry.Geometry.Exponential.Radial
+import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

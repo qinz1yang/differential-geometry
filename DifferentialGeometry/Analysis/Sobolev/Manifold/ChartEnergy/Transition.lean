@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.OpenCover
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition
 import DifferentialGeometry.Geometry.Coordinates.Chart.CompactTransition
-import DifferentialGeometry.Analysis.Integration.Measure.OpenCover
 import DifferentialGeometry.Topology.Homeomorph.SigmaCompact
 
 section

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 
 open DifferentialGeometry.Geometry.Curvature

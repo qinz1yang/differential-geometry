@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
 import DifferentialGeometry.Geometry.Exponential.Flat.FiniteOrbitCounts
+import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
 
 set_option autoImplicit false
 

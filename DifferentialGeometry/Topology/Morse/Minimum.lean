@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import DifferentialGeometry.Topology.Handle.Embedding
+import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 open scoped ContDiff Manifold Topology
 

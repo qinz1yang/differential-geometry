@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamMarkedBandFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentCollaredFillingCylinder
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentPairedFillingSeamNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamMarkedBandFilling
 
 open Set Topology
 

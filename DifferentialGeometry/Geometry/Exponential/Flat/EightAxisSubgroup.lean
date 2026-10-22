@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.LineHolonomySubgroup
+import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 
 set_option autoImplicit false
 

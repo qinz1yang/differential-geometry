@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
 set_option autoImplicit false

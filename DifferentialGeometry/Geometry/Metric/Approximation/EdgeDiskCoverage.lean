@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Analysis.Normed.Lp.ProdLp
+import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

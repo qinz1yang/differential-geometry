@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 
 set_option autoImplicit false
 

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.UniformWindowJets_S54
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowMetricComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
 
 set_option autoImplicit false
 

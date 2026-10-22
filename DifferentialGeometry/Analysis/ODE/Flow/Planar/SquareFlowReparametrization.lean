@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareOrbitStrip
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordinates
-import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalReparametrization
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareOrbitStrip
 
 noncomputable section
 open Set

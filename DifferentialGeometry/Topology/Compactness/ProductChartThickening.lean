@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Compactness.ProductChartBand
-import DifferentialGeometry.Topology.Compactness.TimeInterval
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+import DifferentialGeometry.Topology.Compactness.TimeInterval
 
 noncomputable section
 

@@ -1,4 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

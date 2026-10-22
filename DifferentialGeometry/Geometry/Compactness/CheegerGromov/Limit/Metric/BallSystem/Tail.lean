@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Images
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
 open DifferentialGeometry.Geometry.Curvature
 

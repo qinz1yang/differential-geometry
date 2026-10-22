@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUPartsV2b_O71
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedStripBig_O69
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HScaleExact_S119
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUPartsV2b_O71
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiringTail_S118
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862UnscathedRegion_S111
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Core_CX7
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFamily_S130
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedStripBig_O69
 
 set_option autoImplicit false
 

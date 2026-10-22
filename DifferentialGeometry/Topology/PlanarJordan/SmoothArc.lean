@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 import DifferentialGeometry.Topology.PlanarJordan.CutPair
-import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
 
 open Set
 open scoped Manifold ContDiff

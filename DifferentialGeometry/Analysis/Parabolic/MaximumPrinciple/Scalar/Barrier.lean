@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false
 

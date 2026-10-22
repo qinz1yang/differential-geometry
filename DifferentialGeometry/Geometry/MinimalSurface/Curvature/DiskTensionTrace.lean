@@ -1,7 +1,7 @@
+import Mathlib.LinearAlgebra.Basis.SMul
+import DifferentialGeometry.Geometry.Metric.SourceTangent
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.LinearAlgebra.Basis.SMul
 
 set_option autoImplicit false
 

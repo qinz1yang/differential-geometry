@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
+import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
 
 open DifferentialGeometry.Geometry.Curvature
 

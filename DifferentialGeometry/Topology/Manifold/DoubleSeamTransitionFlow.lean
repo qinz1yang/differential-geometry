@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Double.ClosedCover
+import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
 import DifferentialGeometry.Topology.Double.SeamPatch
-import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
-import DifferentialGeometry.Topology.VectorField.Pushforward
+import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
 set_option autoImplicit false
 noncomputable section

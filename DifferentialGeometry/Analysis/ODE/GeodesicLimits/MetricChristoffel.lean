@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
 import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
 set_option autoImplicit false
 

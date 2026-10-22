@@ -1,12 +1,13 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.Product.Bundle
-import DifferentialGeometry.Bundle.Section
 import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
+import DifferentialGeometry.Tensor.Product.Bundle
 
 open DifferentialGeometry.Tensor.Multilinear
 

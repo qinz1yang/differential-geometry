@@ -1,9 +1,8 @@
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowOfMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
 
 section
 

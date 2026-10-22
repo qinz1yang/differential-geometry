@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.SmoothReconstruction
+import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 
 set_option autoImplicit false
 noncomputable section

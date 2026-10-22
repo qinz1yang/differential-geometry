@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
 
 set_option autoImplicit false
 

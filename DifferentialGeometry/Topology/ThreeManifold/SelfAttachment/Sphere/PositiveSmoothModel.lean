@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveCoreOrientation
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveCoreOrientation
 
 set_option autoImplicit false
 noncomputable section

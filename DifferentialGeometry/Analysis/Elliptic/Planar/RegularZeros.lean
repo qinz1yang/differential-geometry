@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Convex.PathConnected
@@ -8,6 +6,8 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
 
 set_option autoImplicit false
 

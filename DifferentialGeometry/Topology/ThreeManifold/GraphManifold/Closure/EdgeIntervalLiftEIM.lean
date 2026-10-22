@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false

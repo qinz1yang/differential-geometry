@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Homology.SmallChains
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Topology.Algebra.Module.LocallyConvex
+import DifferentialGeometry.Topology.Homology.SmallChains
 import DifferentialGeometry.Topology.Simplex.Coordinates
 
 set_option autoImplicit false

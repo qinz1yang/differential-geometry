@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformLifetime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.DerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
 
 set_option autoImplicit false
 noncomputable section

@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
+import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
+import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
+import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
 set_option autoImplicit false
 noncomputable section

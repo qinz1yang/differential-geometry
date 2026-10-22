@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopySupported
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
+import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopySupported
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MetricTruncationNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ReferenceCurvatureBounds
 import DifferentialGeometry.Geometry.Curvature.DerivativeIsometry
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MetricTruncationNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ReferenceCurvatureBounds
 
 set_option autoImplicit false
 noncomputable section

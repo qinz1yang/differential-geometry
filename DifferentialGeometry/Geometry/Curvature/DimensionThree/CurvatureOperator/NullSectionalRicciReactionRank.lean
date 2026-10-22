@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRankRigidity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 
 set_option autoImplicit false
 

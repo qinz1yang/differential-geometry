@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersBaseOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbeddedOBD
 
 set_option autoImplicit false

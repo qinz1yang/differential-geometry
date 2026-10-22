@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.OrthogonalLineFactor
 import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProductCoordinates
+import DifferentialGeometry.Geometry.Comparison.OrthogonalLineFactor
 
 set_option autoImplicit false
 open Set Filter Topology

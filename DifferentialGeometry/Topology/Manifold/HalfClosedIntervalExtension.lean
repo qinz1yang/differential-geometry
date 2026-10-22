@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.Order.ProjIcc
+import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 
 set_option autoImplicit false
 

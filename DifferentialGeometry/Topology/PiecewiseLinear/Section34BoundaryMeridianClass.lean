@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingLongitudes
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.FundamentalGroup.Product
 
 open Set DifferentialGeometry.Topology
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignmentApplications
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeRawAlignment
+import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignmentApplications
 
 set_option autoImplicit false
 

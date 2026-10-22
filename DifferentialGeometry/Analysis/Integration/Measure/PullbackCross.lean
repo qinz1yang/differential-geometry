@@ -1,7 +1,7 @@
+import Mathlib.Tactic.NormNum
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import Mathlib.Tactic.NormNum
 
 namespace DifferentialGeometry.Integral.Measure
 

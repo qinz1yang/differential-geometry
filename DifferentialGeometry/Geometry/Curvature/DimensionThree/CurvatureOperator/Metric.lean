@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 
 set_option autoImplicit false
 

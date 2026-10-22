@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
 
 set_option autoImplicit false
 

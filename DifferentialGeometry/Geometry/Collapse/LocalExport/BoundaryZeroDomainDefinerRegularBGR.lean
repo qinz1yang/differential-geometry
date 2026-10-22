@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerSmoothBGR
+import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 
 set_option autoImplicit false
 

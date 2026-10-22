@@ -3,7 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
 
 open Set
 

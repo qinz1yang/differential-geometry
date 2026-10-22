@@ -1,6 +1,8 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.Normed.Module.Complemented
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
 set_option autoImplicit false
 

@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MobiusRegularCoordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
 set_option autoImplicit false

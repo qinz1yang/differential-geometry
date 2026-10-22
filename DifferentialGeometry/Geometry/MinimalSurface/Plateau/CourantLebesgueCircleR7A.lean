@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Instances.AddCircle.Real
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimitR7A
 
 set_option autoImplicit false

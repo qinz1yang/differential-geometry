@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialFirstDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionClosedSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialFirstDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalBoundsHorizon
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 
 set_option autoImplicit false
 

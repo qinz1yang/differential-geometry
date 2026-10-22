@@ -4,8 +4,8 @@ import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.CategoryTheory.Abelian.CommSq
 import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
 import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
 
 set_option autoImplicit false
 

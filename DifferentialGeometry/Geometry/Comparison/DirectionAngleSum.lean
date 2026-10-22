@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
-import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
 
 set_option autoImplicit false
 

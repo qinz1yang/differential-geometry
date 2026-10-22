@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ThreeQuadratic
 import DifferentialGeometry.Analysis.Calculus.Multilinear
 import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
 import DifferentialGeometry.Geometry.Curvature.RicciAction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ThreeQuadratic
 
 noncomputable section
 

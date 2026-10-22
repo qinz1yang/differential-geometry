@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallMerge
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 
 section
 

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalAnnuli
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34RegularCircleCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 
 open Set
 

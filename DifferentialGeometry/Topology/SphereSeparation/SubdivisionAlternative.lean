@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
 import Mathlib.GroupTheory.Perm.Fin
+import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
 
 set_option autoImplicit false
 

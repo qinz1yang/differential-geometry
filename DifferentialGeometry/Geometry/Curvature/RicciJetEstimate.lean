@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

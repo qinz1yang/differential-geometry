@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 
 set_option autoImplicit false
 

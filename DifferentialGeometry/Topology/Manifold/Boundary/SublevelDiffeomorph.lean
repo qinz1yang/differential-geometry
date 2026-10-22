@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
 import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
-import DifferentialGeometry.Topology.Manifold.RegularLevel.InteriorSublevel
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
 import DifferentialGeometry.Topology.Manifold.Collar.InverseRescaling
+import DifferentialGeometry.Topology.Manifold.Collar.Rescaling
 import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
+import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+import DifferentialGeometry.Topology.Manifold.RegularLevel.InteriorSublevel
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Construction.Existence
+import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 
 noncomputable section
 

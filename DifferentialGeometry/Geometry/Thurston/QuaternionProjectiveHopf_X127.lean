@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 
 set_option autoImplicit false
 

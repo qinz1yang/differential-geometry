@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor

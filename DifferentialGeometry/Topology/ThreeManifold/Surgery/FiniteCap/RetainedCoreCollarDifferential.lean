@@ -1,8 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalInclusion
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
 
 set_option autoImplicit false
 noncomputable section

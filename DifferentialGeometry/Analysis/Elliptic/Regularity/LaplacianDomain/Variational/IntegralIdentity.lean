@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.WeakPartialLimit
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.SmoothApproximation
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
 
 noncomputable section
 

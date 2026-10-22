@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 
 set_option autoImplicit false
 

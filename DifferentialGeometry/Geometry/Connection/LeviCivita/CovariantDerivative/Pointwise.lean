@@ -1,8 +1,6 @@
-import DifferentialGeometry.Bundle.VectorField.Pushforward
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import DifferentialGeometry.Bundle.VectorField.LieBracket
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

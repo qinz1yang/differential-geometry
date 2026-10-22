@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
+import DifferentialGeometry.Topology.Homology.SimplexBoundaryFilling
 import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
+import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
 
 noncomputable section

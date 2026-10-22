@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileDefsC11E
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapWireFinalP6WR2
 
 set_option autoImplicit false

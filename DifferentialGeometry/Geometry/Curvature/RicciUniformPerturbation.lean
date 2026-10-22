@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 import DifferentialGeometry.Geometry.Curvature.RicciTraceEstimate
+import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

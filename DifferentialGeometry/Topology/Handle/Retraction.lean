@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Handle.Defs
 import DifferentialGeometry.Topology.Handle.Duality
 import DifferentialGeometry.Topology.Homotopy.ClosedCell
 

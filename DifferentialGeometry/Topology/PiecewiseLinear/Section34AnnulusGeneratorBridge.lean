@@ -1,8 +1,10 @@
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.GroupTheory.PushoutI
 import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
 import DifferentialGeometry.Topology.PiecewiseLinear.CellTraceFirstHomology
 import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialTrace
+import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusDiskLocalization
 
 open Set Metric Topology
 

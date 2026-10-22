@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckAlgebra
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckAlgebra
 
 set_option autoImplicit false
 

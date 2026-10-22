@@ -3,8 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraEdges
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraClaws
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraFaces
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraPaths
 
 open Set
 

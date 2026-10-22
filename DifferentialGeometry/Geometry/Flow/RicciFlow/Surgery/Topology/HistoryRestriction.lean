@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 import Mathlib.Data.Finset.Max
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 
 noncomputable section
 open Set

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.ScalarControl
-import DifferentialGeometry.Geometry.Neck.PointwiseMetric
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Neck.PointwiseMetric
+import DifferentialGeometry.Geometry.Neck.ScalarControl
 
 set_option autoImplicit false
 noncomputable section

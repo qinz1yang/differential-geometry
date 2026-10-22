@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
 import DifferentialGeometry.Analysis.Calculus.Taylor.JetProd
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
 
 set_option autoImplicit false
 

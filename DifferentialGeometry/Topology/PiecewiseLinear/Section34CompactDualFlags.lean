@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceOrderOfInteriors
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnIntrinsicInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualCellRecognition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualFlagBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualInteriorSeparation

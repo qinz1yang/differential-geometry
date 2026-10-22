@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
-import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
 import DifferentialGeometry.Geometry.Metric.CurveEnergy.Chart
+import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
 section
 

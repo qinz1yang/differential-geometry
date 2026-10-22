@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
 set_option autoImplicit false
 noncomputable section

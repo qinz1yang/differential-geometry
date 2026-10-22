@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 
 open Set Topology
 

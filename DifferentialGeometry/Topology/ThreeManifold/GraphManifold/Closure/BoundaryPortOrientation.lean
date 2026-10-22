@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryPortPairing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 
 set_option autoImplicit false

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusRank
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCount
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity

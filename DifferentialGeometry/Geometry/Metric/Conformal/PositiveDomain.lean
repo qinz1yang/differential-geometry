@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
+import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
 
 set_option autoImplicit false

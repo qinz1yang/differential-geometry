@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
 import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+import DifferentialGeometry.Topology.Morse.Strip.Defs
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
 
 namespace DifferentialGeometry.Topology
 

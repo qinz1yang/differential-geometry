@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+import Mathlib.Analysis.Normed.Module.WeakDual
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 import DifferentialGeometry.Geometry.Operator.Family.Gram.KineticEnergy
 
 set_option autoImplicit false

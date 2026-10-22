@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCarrier
+import Mathlib
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 
 set_option autoImplicit false
 

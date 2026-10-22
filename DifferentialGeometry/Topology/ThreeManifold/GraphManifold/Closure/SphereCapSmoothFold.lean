@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapHalfFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 

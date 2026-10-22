@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
 
 noncomputable section

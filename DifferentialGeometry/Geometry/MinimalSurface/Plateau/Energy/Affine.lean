@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 section
 

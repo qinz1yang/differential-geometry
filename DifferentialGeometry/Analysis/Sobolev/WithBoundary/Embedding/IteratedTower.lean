@@ -1,8 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
 
 noncomputable section
 

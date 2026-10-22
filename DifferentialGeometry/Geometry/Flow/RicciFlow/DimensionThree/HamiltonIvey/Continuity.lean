@@ -1,12 +1,9 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
 import Mathlib.Analysis.Matrix.Hermitian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Isometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
+import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.FiberRegion
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
 
 set_option autoImplicit false
 

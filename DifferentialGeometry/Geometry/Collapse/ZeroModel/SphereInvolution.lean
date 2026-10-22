@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoice
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactApplicationsEDP23
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 
 set_option autoImplicit false
 

@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
-import DifferentialGeometry.Geometry.Operator.Divergence
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
+import DifferentialGeometry.Analysis.DenseExtension
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletForms
+import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+import DifferentialGeometry.Geometry.Operator.Divergence
 
 noncomputable section
 

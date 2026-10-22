@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Envelope
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq

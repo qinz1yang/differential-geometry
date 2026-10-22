@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Data.Finset.Lattice.Fold
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
 
 noncomputable section
 open Set Function Filter Bundle

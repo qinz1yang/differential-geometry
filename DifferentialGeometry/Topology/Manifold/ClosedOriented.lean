@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 noncomputable section
 

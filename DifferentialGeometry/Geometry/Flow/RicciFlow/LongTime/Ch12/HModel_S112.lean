@@ -1,4 +1,11 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJets_S80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompAbstract_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ErrModel_O43
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HChart_O43
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HadamardJets_S112
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThetaModel_S112
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyInput_CX3
 
 set_option autoImplicit false
 

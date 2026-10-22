@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 
 set_option autoImplicit false
 

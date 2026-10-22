@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalApplications
+import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
 
 set_option autoImplicit false
 

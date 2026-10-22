@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSpatialCap
-import DifferentialGeometry.Geometry.Neck.SpatialIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowScalarBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowSpatialCap
+import DifferentialGeometry.Geometry.Neck.SpatialIsometry
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
 
 open Set Topology
 

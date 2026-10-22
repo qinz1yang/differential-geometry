@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
-import DifferentialGeometry.Bundle.OrthonormalFrame
 import Mathlib.Analysis.Matrix.Hermitian
+import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+import DifferentialGeometry.Bundle.OrthonormalFrame
 
 noncomputable section
 open Bundle Filter Set

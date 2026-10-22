@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Double.ClosedCover
 import DifferentialGeometry.Topology.Double.Seam
 
 set_option autoImplicit false

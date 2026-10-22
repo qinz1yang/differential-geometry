@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
+import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
 
 set_option autoImplicit false
 

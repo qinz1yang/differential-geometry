@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.RawConnLapL2SobolevBounds.RawTensorConnLapWtwokTwoZeroSquaredAggregate
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
 
 open DifferentialGeometry.Analysis.Elliptic
 

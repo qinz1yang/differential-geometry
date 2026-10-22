@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6R4DriverGateHCT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KframeHelpersDrvHI
 
 set_option autoImplicit false
 

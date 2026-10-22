@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 
 set_option autoImplicit false
 

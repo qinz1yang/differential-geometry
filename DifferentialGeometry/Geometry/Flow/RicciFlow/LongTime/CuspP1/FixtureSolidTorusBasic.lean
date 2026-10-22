@@ -3,8 +3,24 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib
+import DifferentialGeometry.Compat.Ch567.Geometry.Thurston.NonnegativeClassificationImport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileFullC11F
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.GluingInjectionTheorem
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopCollarStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTheoremMain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PortAdapterPersistent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Producer1AssemblyBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
+import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
 
 set_option autoImplicit false
 

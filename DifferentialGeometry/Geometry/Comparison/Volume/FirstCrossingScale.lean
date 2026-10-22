@@ -1,12 +1,11 @@
+import Mathlib.MeasureTheory.Measure.Continuity
+import Mathlib.Topology.Order.AtTopBotIxx
 import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
 import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.Topology.Order.AtTopBotIxx
+import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
+import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 
 set_option autoImplicit false
 

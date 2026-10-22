@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProductBCFApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
 
 set_option autoImplicit false

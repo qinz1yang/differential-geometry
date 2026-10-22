@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
 import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
 
 set_option autoImplicit false
 

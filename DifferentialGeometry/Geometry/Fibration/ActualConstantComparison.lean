@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
+import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
 set_option autoImplicit false
 

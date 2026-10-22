@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Shell
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Cover
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Shell
 
 noncomputable section
 

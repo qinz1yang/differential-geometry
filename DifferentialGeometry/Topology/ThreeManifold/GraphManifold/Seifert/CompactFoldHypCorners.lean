@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
 
 noncomputable section
 

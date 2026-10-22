@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
+import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
 import DifferentialGeometry.Topology.Simplex.SphereCollapse
 import DifferentialGeometry.Topology.Simplex.TetrahedronCubeSphere
-import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
+import DifferentialGeometry.Topology.Simplex.TetrahedronSphere
 
 noncomputable section
 

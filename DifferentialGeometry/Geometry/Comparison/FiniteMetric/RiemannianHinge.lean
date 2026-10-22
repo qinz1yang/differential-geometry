@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.GlobalComparison
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
 
 set_option autoImplicit false
 

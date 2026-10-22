@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
 
 set_option autoImplicit false
 

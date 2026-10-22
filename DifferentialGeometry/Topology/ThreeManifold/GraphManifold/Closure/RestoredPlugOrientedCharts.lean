@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingFactorMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedRestorationOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
 
 set_option autoImplicit false
 

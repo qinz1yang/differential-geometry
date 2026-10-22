@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumCommutation
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorComposition
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallPairMembership
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorComposition
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LocalMaps
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumCommutation
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CoreExtension
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
 
 set_option autoImplicit false
 noncomputable section

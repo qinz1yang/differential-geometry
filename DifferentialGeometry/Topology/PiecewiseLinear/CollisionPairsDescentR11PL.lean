@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CollisionPairsLiftADP
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
 
 set_option autoImplicit false
 noncomputable section

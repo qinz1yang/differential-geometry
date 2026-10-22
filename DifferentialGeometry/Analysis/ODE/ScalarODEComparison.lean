@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
 set_option autoImplicit false
 noncomputable section

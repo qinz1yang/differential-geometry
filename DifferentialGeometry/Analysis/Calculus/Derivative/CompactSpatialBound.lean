@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
 noncomputable section
 

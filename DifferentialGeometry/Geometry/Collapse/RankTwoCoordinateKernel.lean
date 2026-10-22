@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Analysis.InnerProductSpace.AlmostOrthonormalPair
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
 

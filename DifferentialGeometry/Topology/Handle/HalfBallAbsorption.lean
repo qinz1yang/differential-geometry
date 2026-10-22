@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Handle.HalfBallCornerRoof
 import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
-import DifferentialGeometry.Topology.MetricSpace.SphereNeighborhood
-import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
+import DifferentialGeometry.Topology.MetricSpace.SphereNeighborhood
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

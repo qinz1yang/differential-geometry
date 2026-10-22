@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFirstTimeJet
 import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry

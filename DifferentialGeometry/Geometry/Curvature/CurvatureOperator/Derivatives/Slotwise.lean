@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 
 open DifferentialGeometry.Geometry.Curvature

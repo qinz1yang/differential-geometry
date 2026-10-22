@@ -3,9 +3,20 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set Topology
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedQuotient
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 import DifferentialGeometry.Topology.Homeomorph.Sigma
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedQuotient
 
 set_option autoImplicit false
 noncomputable section

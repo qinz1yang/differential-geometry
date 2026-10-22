@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
 set_option autoImplicit false
 

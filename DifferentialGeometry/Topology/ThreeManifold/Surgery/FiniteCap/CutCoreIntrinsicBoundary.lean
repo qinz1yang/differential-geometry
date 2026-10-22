@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
 
 set_option autoImplicit false
 noncomputable section

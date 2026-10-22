@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RadialDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+import DifferentialGeometry.Geometry.Metric.RadialDerivative
 
 noncomputable section
 

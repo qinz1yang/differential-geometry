@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankPrimJN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointJN74
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelJN74
 
 set_option autoImplicit false
 

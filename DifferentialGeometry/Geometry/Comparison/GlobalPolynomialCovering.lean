@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalCovering
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalCovering
 import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
 
 set_option autoImplicit false

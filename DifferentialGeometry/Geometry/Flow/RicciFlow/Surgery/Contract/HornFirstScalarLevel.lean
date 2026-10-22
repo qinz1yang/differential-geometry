@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutRetention
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-import DifferentialGeometry.Topology.Order.IntermediateValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutRetention
+import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
+import DifferentialGeometry.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
 
 set_option autoImplicit false

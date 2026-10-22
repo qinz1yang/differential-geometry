@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
+import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
 import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
 
 set_option autoImplicit false
 

@@ -1,11 +1,7 @@
-import DifferentialGeometry.Tensor.RSTensor.OutputLowering
-import DifferentialGeometry.Geometry.Curvature.MetricPairing
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Curvature.MetricPairing
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
 noncomputable section
 

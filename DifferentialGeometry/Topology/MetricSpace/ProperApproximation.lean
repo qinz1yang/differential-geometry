@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Compactness.ImageConvergence
-import DifferentialGeometry.Topology.MetricSpace.DenseExtension
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Topology.Sequences
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Compactness.ImageConvergence
+import DifferentialGeometry.Topology.MetricSpace.DenseExtension
 
 open Filter Set
 open scoped Topology

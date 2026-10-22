@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortCuspsXPI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortCuspsXPI
 
 set_option autoImplicit false
 

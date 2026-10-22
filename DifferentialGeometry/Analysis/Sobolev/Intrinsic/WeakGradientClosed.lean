@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientLimit
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakProduct
-import DifferentialGeometry.Analysis.Integration.L2Convergence
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import DifferentialGeometry.Analysis.Integration.L2Convergence
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 set_option autoImplicit false
 

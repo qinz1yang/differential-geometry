@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyClosedModelApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
 set_option autoImplicit false
 

@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Trivial
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Trivial
 
 set_option autoImplicit false
 

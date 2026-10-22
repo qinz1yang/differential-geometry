@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 
 open DifferentialGeometry.Geometry.Curvature
 

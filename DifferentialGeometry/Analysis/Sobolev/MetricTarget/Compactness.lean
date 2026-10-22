@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Lp.CountableCompactness
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BallExhaustion
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.ComplexCutoff
+import DifferentialGeometry.Analysis.Integration.Lp.CountableCompactness
 import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetConvergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.ComplexCutoff
 
 section
 

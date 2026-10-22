@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
+import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 
 noncomputable section
 

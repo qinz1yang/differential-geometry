@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -13,14 +12,15 @@ import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Tactic.Module
 import Mathlib.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section
 open MeasureTheory Set Filter Metric

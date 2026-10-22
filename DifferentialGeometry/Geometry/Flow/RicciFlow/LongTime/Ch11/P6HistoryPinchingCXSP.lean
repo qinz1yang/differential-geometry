@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TraceAnalyticFirstExitCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StatementP6A
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRP3Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRimShrinkApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitSphereApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitVertex
 
 set_option autoImplicit false
 

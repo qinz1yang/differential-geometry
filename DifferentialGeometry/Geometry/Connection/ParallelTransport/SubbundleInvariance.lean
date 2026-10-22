@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hom
+import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 
 set_option autoImplicit false
 noncomputable section

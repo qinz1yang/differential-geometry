@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerApplications
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

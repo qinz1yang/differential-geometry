@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.EntropyLp
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Integration.EntropyLp
 
 set_option autoImplicit false
 

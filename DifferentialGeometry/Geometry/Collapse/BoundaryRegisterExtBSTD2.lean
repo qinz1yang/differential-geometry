@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStagedBSTD1
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentBSTD1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementRegisterBCF2K
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow

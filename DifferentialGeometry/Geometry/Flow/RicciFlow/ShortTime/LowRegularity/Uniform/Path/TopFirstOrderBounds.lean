@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.CurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.TopDeviationBounds
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 
 set_option autoImplicit false
 

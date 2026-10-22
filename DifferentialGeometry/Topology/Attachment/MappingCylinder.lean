@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Attachment.Basic
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.Attachment.Basic
 
 open Set Function Topology
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import Mathlib.Topology.Algebra.Module.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
 noncomputable section
 

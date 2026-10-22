@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeSmooth_S10
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
 
 set_option autoImplicit false
 noncomputable section

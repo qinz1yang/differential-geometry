@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
-import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.Bundled
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
+import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

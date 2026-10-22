@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Abstract
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 
 open DifferentialGeometry.Geometry.Curvature
 

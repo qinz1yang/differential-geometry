@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
-import DifferentialGeometry.Topology.SphereSeparation.OuterBoundary
-import DifferentialGeometry.Topology.VanKampen.SphereBoundaryInjection
-import DifferentialGeometry.Topology.Connected.DomainEquality
 import DifferentialGeometry.Geometry.Boundary.NestedBallInterior
+import DifferentialGeometry.Topology.Connected.DomainEquality
+import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
+import DifferentialGeometry.Topology.SphereSeparation.OuterBoundary
+import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
+import DifferentialGeometry.Topology.VanKampen.SphereBoundaryInjection
 
 noncomputable section
 open Set Metric Topology Manifold

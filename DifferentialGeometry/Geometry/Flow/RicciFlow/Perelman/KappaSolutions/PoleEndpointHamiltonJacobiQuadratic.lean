@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiAE
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiabilityTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiabilityTail
 import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
+import DifferentialGeometry.Topology.Manifold.ProductDifferentiability
 
 noncomputable section
 

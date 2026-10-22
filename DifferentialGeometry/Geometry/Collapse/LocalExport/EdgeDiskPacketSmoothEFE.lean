@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSlice
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 
 set_option autoImplicit false
 

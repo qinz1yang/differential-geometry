@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 
 noncomputable section
 

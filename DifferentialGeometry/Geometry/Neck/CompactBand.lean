@@ -1,6 +1,6 @@
+import Mathlib.Topology.Algebra.GroupWithZero
 import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Topology.Compactness.OpensProductChartBand
-import Mathlib.Topology.Algebra.GroupWithZero
 
 noncomputable section
 open Set

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 

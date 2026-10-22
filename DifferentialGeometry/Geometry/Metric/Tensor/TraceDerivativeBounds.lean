@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 
 set_option autoImplicit false
 noncomputable section

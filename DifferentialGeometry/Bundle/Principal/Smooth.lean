@@ -1,7 +1,7 @@
-import DifferentialGeometry.Bundle.Principal.Defs
-import DifferentialGeometry.Bundle.TotalSpace
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import DifferentialGeometry.Bundle.Principal.Defs
+import DifferentialGeometry.Bundle.TotalSpace
 
 noncomputable section
 

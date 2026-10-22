@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import DifferentialGeometry.External.DeGiorgi.Poincare
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import DifferentialGeometry.Analysis.Integration.L2Convergence
+import DifferentialGeometry.External.DeGiorgi.Poincare
+import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Approximation
 
 noncomputable section
 

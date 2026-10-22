@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.TopFormNormal
-import DifferentialGeometry.Bundle.PositiveSection
 import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import DifferentialGeometry.Bundle.PositiveSection
+import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.TopFormNormal
 
 open Set Bundle DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

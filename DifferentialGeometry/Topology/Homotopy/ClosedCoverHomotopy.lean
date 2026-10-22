@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ClosedCover
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.ClosedCover
 
 open Set
 

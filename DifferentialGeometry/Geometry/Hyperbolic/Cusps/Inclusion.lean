@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 
 noncomputable section
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSourceIntegral
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSourceIntegral
 
 noncomputable section
 

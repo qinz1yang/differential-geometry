@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Module.Ball.Action
+import Mathlib.Analysis.Normed.Module.Normalize
+import DifferentialGeometry.Topology.ProjectiveSpace.Topology
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquationOBD
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
 set_option autoImplicit false
 

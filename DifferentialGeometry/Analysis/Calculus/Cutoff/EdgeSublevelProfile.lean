@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 
 set_option autoImplicit false
 

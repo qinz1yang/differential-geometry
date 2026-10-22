@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicFlatCover
 import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
-import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 set_option autoImplicit false
 noncomputable section

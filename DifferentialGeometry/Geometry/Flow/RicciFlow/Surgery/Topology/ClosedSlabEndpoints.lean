@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
 noncomputable section
 open Bundle Manifold Set Filter

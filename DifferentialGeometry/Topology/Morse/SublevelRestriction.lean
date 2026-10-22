@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Defs
 import DifferentialGeometry.Topology.Attachment.Union
 import DifferentialGeometry.Topology.Homotopy.EquivUnder
+import DifferentialGeometry.Topology.Morse.Defs
 
 set_option autoImplicit false
 noncomputable section

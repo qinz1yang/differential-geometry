@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 open DifferentialGeometry.Geometry.Curvature
 

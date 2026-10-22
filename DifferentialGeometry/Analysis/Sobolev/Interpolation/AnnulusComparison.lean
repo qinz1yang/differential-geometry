@@ -1,15 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Analysis.Sobolev.Interval.UniformConvergence
-import DifferentialGeometry.Analysis.Integration.Integral.Selection
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Order.Filter.IsBounded
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-import DifferentialGeometry.Topology.MetricSpace.CompactInterpolation
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+import DifferentialGeometry.Analysis.Integration.Integral.Selection
+import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
+import DifferentialGeometry.Analysis.Sobolev.Interval.UniformConvergence
+import DifferentialGeometry.Topology.MetricSpace.CompactInterpolation
 
 noncomputable section
 

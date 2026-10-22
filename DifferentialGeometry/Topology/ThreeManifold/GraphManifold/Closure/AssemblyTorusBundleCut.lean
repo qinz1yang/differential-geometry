@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyClosedModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystem
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 
 set_option autoImplicit false
 

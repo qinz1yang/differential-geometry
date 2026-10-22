@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.LoopSpace.SmoothingC1
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+import DifferentialGeometry.Topology.LoopSpace.SmoothingC1
 
 noncomputable section
 

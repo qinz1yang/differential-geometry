@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.Associated.FiberBundle
 import Mathlib.RepresentationTheory.Continuous.Basic
+import DifferentialGeometry.Bundle.Associated.FiberBundle
 
 noncomputable section
 

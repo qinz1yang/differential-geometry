@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+import DifferentialGeometry.Geometry.Curvature.Components.Basic
 import DifferentialGeometry.Geometry.Curvature.Components.Lowering
 
 open DifferentialGeometry.Tensor.RicciIdentity

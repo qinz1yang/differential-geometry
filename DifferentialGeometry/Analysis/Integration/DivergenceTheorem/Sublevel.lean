@@ -1,7 +1,7 @@
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 set_option autoImplicit false
 

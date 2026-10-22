@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiring_S61
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BridgeIooF_S89
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingTheta_CX5
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
-import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
-import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 import DifferentialGeometry.Geometry.Comparison.AngleShortening
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
 import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
+import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
 
 set_option autoImplicit false

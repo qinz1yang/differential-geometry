@@ -1,6 +1,6 @@
+import Mathlib.Order.Filter.AtTopBot.Tendsto
 import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
 import DifferentialGeometry.Geometry.Metric.Approximation.CeilComparisonExtraction
-import Mathlib.Order.Filter.AtTopBot.Tendsto
 
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry

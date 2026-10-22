@@ -1,3 +1,4 @@
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
 
 set_option autoImplicit false

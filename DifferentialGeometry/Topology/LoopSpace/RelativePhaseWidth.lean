@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 
 noncomputable section
 

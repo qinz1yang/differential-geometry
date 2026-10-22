@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Analysis.Complex.Harmonic.Analytic
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
 import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskImage
-import DifferentialGeometry.Geometry.Boundary.StrictExteriorBall
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.BoundaryBarrier
+import DifferentialGeometry.Geometry.Boundary.StrictExteriorBall
 
 section
 

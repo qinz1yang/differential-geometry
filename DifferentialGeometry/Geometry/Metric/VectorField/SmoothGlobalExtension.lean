@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothExtension
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.BumpFunction
+import DifferentialGeometry.Geometry.Metric.VectorField.SmoothExtension
 
 noncomputable section
 

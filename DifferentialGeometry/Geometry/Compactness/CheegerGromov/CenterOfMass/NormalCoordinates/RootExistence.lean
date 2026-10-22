@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseVelocityConvergence
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseVelocityConvergence
 
 noncomputable section
 open Set

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 set_option autoImplicit false

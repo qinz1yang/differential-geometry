@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 
 open Set

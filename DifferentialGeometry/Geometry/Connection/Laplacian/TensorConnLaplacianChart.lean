@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
+import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
 
 open DifferentialGeometry.Geometry.Curvature
 

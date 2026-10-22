@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
 import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.Homeomorph.SubsetImage
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
 open Set Metric
 open scoped ContDiff Manifold

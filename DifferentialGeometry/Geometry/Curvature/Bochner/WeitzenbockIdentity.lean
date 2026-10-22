@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 open DifferentialGeometry.Geometry.Curvature
 

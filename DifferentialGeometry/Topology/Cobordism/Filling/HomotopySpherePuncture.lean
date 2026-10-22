@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
 import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
 import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
 

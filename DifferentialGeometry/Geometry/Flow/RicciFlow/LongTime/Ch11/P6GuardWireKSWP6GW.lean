@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWGuardedCone3C11KX
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWShallowConsumerC11KS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceDichotomyP6M2
 
 set_option autoImplicit false
 

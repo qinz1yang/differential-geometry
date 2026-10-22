@@ -1,13 +1,13 @@
-import DifferentialGeometry.Topology.LevelSet.Connected
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.LevelSet.Regular
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
 import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import DifferentialGeometry.Topology.LevelSet.Connected
+import DifferentialGeometry.Topology.LevelSet.Disk.StrictLevels
+import DifferentialGeometry.Topology.LevelSet.Regular
 
 section
 

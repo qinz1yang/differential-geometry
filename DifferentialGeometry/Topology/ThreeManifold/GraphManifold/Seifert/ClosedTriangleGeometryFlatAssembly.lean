@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPairs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidFoldData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassConsumers
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
 
 set_option autoImplicit false
 

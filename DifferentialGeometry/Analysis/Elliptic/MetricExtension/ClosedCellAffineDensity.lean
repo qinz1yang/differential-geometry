@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellDensity
-import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
-import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
 import Mathlib.Tactic.Abel
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension.GramDensity
+import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
+import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
 
 noncomputable section
 

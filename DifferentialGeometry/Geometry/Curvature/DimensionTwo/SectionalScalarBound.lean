@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 set_option autoImplicit false
 

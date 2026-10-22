@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeOrder
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeOrder
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraph
-import DifferentialGeometry.Geometry.Fibration.ActualModelMarkerPlanes
 
 set_option autoImplicit false
 

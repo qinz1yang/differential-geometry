@@ -1,9 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -13,6 +7,10 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Metric.Duality
 
 set_option autoImplicit false
 

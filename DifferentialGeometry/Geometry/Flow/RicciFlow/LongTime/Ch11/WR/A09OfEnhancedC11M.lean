@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.WR.EnhancedBridgeC11M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.MGLAdmission
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.WR.EnhancedBridgeC11M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.A09Final_S153
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.NonemptyHG03
 import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterHGA
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation.NonemptyHG03
 
 set_option autoImplicit false
 

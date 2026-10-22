@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCertificates
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Path.Composition
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Path.Composition
 
 noncomputable section
 

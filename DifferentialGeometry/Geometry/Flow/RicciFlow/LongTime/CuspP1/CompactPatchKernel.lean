@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchPatch
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKernelHistory
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
 import Mathlib.GroupTheory.FreeGroup.Basic
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
 
 set_option autoImplicit false
 

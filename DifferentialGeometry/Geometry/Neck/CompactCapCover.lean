@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.StaticQuarterBand
-import DifferentialGeometry.Geometry.Neck.CompactCapGrowth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierRecentering
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Geometry.Neck.QuarterBandPacking
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapConnectedInterior
+import DifferentialGeometry.Geometry.Neck.CompactCapGrowth
+import DifferentialGeometry.Geometry.Neck.QuarterBandPacking
+import DifferentialGeometry.Geometry.Neck.SpatialFrontierRecentering
+import DifferentialGeometry.Geometry.Neck.StaticQuarterBand
 
 noncomputable section
 open Set Manifold

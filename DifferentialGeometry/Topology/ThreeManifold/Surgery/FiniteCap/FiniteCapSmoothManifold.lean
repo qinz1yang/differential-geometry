@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapForwardTransition
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapReverseTransition
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapHomogeneousTransitions
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapReverseTransition
 
 set_option autoImplicit false
 noncomputable section

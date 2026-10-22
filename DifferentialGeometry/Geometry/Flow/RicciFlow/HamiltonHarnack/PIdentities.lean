@@ -1,5 +1,6 @@
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.Order.Hom.PowersetCard
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Defs
 
 set_option autoImplicit false
 

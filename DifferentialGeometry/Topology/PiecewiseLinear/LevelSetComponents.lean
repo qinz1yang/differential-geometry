@@ -5,8 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetOneManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
 import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
 
 open Set

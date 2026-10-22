@@ -1,13 +1,12 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.ContinuousLinearMap
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 
 noncomputable section
 

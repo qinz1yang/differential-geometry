@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapIntrinsicBoundaryOrientation
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 
 set_option autoImplicit false
 noncomputable section

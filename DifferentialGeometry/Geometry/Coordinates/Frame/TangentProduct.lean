@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.LinearAlgebra.Basis.Prod
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 noncomputable section
 

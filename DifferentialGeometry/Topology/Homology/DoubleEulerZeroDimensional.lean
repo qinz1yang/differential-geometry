@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Double.EmptyBoundary
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
 set_option autoImplicit false

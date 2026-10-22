@@ -1,9 +1,7 @@
+import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseAdaptedChartEIM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseAtlasEIM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
 set_option autoImplicit false
 

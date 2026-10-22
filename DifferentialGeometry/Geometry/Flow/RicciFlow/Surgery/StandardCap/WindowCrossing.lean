@@ -1,15 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowDistance
-import DifferentialGeometry.Geometry.Curvature.LocalPullbackRicci
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRadialSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
+import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 
 set_option autoImplicit false
 noncomputable section

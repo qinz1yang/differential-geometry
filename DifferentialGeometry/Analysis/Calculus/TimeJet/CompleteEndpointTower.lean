@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
+import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
 import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
 import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 
 set_option autoImplicit false
 noncomputable section

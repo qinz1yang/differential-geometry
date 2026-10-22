@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
-import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 noncomputable section
 

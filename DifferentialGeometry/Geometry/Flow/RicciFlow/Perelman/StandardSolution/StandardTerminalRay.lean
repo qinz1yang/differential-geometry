@@ -1,11 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarEscape
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Curves
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Connected
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
 
 set_option autoImplicit false
 noncomputable section

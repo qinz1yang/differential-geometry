@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.SphereDirection
+import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
+import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
 
 noncomputable section
 

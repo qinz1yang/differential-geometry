@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

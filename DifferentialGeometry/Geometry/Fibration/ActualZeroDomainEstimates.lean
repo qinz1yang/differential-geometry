@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroBlockIsolation
+import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 import DifferentialGeometry.Geometry.Metric.ZeroDomainEstimates
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionResolvent
+import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
 import DifferentialGeometry.Analysis.Integration.Integral.Resolvent
 
 set_option autoImplicit false

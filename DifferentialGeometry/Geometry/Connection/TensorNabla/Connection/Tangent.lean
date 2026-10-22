@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
+import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

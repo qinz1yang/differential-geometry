@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFillingClosedBall
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
 import DifferentialGeometry.Topology.Handle.Embedding
+import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
 
 open scoped ContDiff Manifold
 open Set Metric Manifold

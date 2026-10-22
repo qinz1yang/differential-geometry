@@ -1,7 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.SphereSeparation.Bicollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
 import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 

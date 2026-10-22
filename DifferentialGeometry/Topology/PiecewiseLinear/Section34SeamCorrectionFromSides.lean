@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionCharts
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionShortening
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionVolume
 
 open Set
 

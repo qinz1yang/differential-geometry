@@ -1,10 +1,12 @@
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Embedding.Factor
 import DifferentialGeometry.Topology.Embedding.Graph
 import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
 open Set
 open scoped ContDiff Manifold

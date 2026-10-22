@@ -1,12 +1,16 @@
+import Mathlib.Topology.Covering.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import Mathlib.Topology.Covering.Basic
+import DifferentialGeometry.Topology.Manifold.SphereOrientation
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
 noncomputable section
 

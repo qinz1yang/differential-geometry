@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceTorusFamilyComponent_S19
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BlockCoreAbstract_S28
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceTorusFamilyComponent_S19
 
 set_option autoImplicit false
 noncomputable section

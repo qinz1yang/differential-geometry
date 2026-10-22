@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrders
+import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
+import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
 
 set_option autoImplicit false
 

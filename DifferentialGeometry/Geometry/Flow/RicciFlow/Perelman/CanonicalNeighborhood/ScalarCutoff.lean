@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.PositiveApproximation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Functional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

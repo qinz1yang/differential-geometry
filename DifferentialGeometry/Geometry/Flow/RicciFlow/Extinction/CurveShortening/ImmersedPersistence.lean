@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Compactness.TimeInterval
 import Mathlib.Algebra.Field.Periodic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
+import DifferentialGeometry.Topology.Compactness.TimeInterval
 import DifferentialGeometry.Topology.Manifold.AddCircle
 
 noncomputable section

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.Poincare
+import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
 
 set_option autoImplicit false
 noncomputable section

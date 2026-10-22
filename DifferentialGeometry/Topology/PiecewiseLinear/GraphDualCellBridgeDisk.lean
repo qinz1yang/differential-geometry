@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellCurveTrace
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurfaceTrace
 
 open Set Topology
 

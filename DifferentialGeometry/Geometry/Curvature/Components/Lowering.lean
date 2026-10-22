@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Curvature.Sections.Connection
 
 open DifferentialGeometry.Geometry.Curvature
 

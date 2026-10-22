@@ -1,6 +1,18 @@
-import DifferentialGeometry.Topology.Covering.FiberContact
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.MeasureTheory.Function.UniformIntegrable
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+import DifferentialGeometry.Topology.Covering.FiberContact
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InteriorRetraction
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InteriorRetraction
 
 set_option autoImplicit false
 

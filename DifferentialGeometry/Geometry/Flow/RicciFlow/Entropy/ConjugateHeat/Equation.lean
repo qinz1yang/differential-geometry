@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
+import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

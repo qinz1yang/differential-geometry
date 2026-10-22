@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

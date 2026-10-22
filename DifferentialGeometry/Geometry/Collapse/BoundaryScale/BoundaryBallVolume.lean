@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartMeasure
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartMeasure
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
+import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyBasic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.FamilyIsotopyBasic
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

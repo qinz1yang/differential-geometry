@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 
 set_option autoImplicit false
 

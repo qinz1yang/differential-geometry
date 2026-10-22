@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InwardComponentTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingInwardMotion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingInwardPreprocessing
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InwardComponentTransport
 
 open Set Topology
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdc04Fc39FinalJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdc04CompleteAtOCLFD4
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGateFinalJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GeometryFiniteFCP
 
 set_option autoImplicit false

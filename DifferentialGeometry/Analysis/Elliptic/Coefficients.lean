@@ -1,6 +1,6 @@
+import Mathlib.Topology.Instances.Matrix
 import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
 import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
-import Mathlib.Topology.Instances.Matrix
 
 noncomputable section
 

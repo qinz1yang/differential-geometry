@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
 set_option autoImplicit false
 

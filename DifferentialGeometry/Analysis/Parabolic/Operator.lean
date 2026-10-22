@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 noncomputable section
 

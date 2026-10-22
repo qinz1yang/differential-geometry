@@ -1,8 +1,6 @@
+import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
-import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
 
 noncomputable section
 open Set MeasureTheory

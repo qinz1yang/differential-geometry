@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GlobalSurgeryPath_CX2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.G3bTracedRegion_CX2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OutgoingSurvivor_CX2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathInduction_CX2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WindowConstants_CX2
 
 set_option autoImplicit false
 

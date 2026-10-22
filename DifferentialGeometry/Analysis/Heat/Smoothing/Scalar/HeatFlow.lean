@@ -1,19 +1,14 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
-import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import DifferentialGeometry.Analysis.Heat.Semigroup.Mass
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
+import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
+import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
 import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
 import DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Strong
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
+import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)

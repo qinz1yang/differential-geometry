@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
 
 set_option autoImplicit false

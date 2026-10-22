@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Differential
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import DifferentialGeometry.Geometry.Metric.Distance.Differential
 
 noncomputable section
 

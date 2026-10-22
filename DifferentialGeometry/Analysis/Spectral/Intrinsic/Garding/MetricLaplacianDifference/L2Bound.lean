@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.TimeDependence
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

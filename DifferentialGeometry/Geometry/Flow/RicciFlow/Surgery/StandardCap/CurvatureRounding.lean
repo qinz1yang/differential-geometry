@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ScalarRounding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CompatibleEnd
 import DifferentialGeometry.Geometry.Curvature.ConformalLeastImprovement
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CompatibleEnd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ScalarRounding
 
 set_option autoImplicit false
 noncomputable section

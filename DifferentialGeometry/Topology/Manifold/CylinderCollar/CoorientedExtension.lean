@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalSign
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalExtension
 import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalExtension
+import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalSign
 
 set_option autoImplicit false
 noncomputable section

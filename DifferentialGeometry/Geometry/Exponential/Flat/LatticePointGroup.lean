@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
 import Mathlib.Data.Set.Finite.Powerset
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Normed.Affine.MazurUlam
 
 set_option autoImplicit false
 

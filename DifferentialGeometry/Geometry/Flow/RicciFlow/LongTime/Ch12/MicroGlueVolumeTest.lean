@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
+import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
 set_option autoImplicit false
 

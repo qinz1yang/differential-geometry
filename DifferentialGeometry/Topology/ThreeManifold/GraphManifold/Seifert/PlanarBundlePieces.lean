@@ -1,8 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+import Mathlib.LinearAlgebra.Orientation
 
 namespace LinearEquiv
 

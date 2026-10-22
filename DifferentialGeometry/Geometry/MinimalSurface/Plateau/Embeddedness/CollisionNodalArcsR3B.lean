@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularCollisionContactR3B
 import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
 import DifferentialGeometry.Analysis.Elliptic.Planar.SmoothNodalArcs
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularCollisionContactR3B
 
 set_option autoImplicit false
 

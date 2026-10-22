@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedFiniteNormalCharts
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.RotatedBallImage
 import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistance
 

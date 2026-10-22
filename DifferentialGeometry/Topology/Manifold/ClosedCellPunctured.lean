@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option autoImplicit false
 noncomputable section

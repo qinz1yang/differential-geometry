@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
 import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Topology.Manifold.Path.Segment
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Topology.Manifold.Path.Segment
 
 set_option autoImplicit false
 

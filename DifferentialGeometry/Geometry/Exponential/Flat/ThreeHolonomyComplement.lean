@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeNormalizerFixedAxis
 import Mathlib.GroupTheory.Transfer
+import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeNormalizerFixedAxis
 
 set_option autoImplicit false
 

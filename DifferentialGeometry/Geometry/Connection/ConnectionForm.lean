@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Regularity
-import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Bundle.Equiv
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Connection.Regularity
 
 noncomputable section
 

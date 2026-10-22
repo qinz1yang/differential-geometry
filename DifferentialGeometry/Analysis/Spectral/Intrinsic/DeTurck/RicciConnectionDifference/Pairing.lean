@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.OperatorField.Composition
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent riemannianFiberNormSq

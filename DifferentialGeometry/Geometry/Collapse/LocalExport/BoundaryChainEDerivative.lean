@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
-import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
-import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 set_option autoImplicit false
 

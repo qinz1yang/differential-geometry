@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSmooth
-import DifferentialGeometry.Topology.Manifold.Interval.Immersion
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 
 set_option autoImplicit false
 noncomputable section

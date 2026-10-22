@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
 
 set_option autoImplicit false
 

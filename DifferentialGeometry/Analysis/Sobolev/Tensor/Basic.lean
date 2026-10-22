@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
 
 open DifferentialGeometry.Geometry.Curvature

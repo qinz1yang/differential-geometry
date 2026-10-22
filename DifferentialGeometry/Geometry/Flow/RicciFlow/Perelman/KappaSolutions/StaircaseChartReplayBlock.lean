@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.MetricLimits
 
 set_option autoImplicit false
 

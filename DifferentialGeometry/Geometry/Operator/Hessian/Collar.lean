@@ -3,9 +3,9 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
+import Mathlib.Topology.Compactness.Compact
 import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import Mathlib.Topology.Compactness.Compact
 
 set_option autoImplicit false
 noncomputable section

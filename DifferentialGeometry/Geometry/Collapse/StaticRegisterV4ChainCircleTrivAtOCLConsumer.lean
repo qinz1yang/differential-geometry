@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCircleTrivAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
 
 set_option autoImplicit false
 

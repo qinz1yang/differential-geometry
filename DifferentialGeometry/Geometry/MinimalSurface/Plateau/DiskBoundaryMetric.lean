@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import Mathlib.MeasureTheory.Integral.CircleIntegral
+import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+import DifferentialGeometry.Geometry.Metric.SourceTangent
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
 noncomputable section
 

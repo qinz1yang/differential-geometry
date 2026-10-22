@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRankTwoOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDiskOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCbaseDomainOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCbaseDomainOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDiskOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRankTwoOBD
 
 set_option autoImplicit false
 

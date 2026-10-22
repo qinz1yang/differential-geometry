@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance.Defs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometryReplay
+import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 
 set_option autoImplicit false
 

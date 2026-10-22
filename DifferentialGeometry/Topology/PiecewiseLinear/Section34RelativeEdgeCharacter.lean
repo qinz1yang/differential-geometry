@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34RelativeVertexSigns
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryDiskFamilies
-import DifferentialGeometry.Topology.PiecewiseLinear.CellPairRelativeOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.CellPairBoundaryOrientation
+import DifferentialGeometry.Topology.PiecewiseLinear.CellPairRelativeOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrientationParity
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryDiskFamilies
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34EdgeCommonChart
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34RelativeVertexSigns
 
 open Set Topology
 open scoped Manifold

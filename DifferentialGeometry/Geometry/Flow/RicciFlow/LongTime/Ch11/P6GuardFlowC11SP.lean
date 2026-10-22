@@ -1,10 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedWindowJetsCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedLocalFlow
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Topology.VectorBundle.Basic
 import DifferentialGeometry.Bundle.Orientation.Basic
 import DifferentialGeometry.Bundle.Orientation.BasisContinuity
-import Mathlib.Topology.VectorBundle.Basic
 
 noncomputable section
 open Bundle Set Filter

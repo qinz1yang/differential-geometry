@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereChordConnector
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereChordConnector
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 
 noncomputable section
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 namespace DifferentialGeometry.Geometry.Operator
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
 
 set_option autoImplicit false
 

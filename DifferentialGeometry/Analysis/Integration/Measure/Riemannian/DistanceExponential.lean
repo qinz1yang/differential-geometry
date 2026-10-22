@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Estimates.DistanceExponential
 import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
 noncomputable section
 

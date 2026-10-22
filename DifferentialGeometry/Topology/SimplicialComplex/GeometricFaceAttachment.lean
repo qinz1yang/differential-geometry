@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
 import DifferentialGeometry.Topology.Simplex.Attachment
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricCompactness
+import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
 
 set_option autoImplicit false

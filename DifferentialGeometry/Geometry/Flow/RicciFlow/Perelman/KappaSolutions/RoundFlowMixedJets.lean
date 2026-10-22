@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
-import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
 set_option autoImplicit false
 noncomputable section

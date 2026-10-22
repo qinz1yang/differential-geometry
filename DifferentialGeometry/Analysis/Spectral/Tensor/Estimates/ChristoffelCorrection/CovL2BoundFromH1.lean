@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
+import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise_nonneg)
 

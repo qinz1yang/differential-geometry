@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionCompatibleFlows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 
 set_option autoImplicit false
 

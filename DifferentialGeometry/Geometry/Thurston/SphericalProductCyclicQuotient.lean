@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 import Mathlib.Topology.Homeomorph.Quotient
+import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 
 set_option autoImplicit false
 

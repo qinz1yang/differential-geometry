@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NonconstantCoefficient
 import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity
 import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NonconstantCoefficient
 
 noncomputable section
 

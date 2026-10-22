@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Topology.Algebra.ConstMulAction
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import Mathlib.Analysis.InnerProductSpace.Laplacian
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.RSTensor.Evaluation
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Tensor.RSTensor.Evaluation
 
 set_option autoImplicit false
 

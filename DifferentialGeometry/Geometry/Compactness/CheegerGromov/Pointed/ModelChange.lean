@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
-import DifferentialGeometry.Geometry.Metric.ModelChange
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Metric.ModelChange
+import DifferentialGeometry.Topology.Manifold.ModelChangeRoundtrip
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ModelChange
 
 noncomputable section

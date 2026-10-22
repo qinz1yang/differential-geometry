@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Curve.Reparametrization
 
 set_option autoImplicit false
 

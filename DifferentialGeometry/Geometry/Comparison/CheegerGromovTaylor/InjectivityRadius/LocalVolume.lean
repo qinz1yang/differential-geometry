@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
+import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
 
 set_option autoImplicit false
 

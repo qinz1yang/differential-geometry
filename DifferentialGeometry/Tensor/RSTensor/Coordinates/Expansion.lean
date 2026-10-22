@@ -1,12 +1,7 @@
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Multilinear.Composition
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.Alternating.Basic
@@ -19,9 +14,6 @@ import Mathlib.Data.Bundle
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 

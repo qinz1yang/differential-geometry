@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
 import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
 
 set_option autoImplicit false
 noncomputable section

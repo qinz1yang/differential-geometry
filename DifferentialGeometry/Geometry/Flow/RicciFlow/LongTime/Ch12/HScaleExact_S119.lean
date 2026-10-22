@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HScale_S108
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 
 set_option autoImplicit false
 

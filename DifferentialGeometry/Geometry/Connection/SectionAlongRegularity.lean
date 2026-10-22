@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 noncomputable section
 

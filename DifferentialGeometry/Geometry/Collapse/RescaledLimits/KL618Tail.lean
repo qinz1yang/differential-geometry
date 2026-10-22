@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 set_option autoImplicit false
 

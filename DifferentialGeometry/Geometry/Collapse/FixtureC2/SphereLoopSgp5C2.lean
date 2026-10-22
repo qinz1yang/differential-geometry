@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows5
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2BranchOuts
 
 set_option autoImplicit false
 noncomputable section

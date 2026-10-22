@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
@@ -6,6 +5,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 
 noncomputable section
 

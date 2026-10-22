@@ -1,9 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
 import DifferentialGeometry.Topology.Covering.DeckGroup
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 import DifferentialGeometry.Topology.StandardModel
 
 open DifferentialGeometry.Geometry.Curvature

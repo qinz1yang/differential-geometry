@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.StabilityGaussWS
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 
 set_option autoImplicit false
 noncomputable section

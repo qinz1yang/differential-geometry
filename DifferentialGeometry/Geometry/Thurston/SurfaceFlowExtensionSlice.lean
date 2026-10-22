@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionProduct
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
 
 set_option autoImplicit false
 noncomputable section

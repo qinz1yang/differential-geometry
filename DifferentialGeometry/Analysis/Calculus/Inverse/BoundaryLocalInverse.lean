@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
-import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
+import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 
 noncomputable section
 open Set Filter Topology

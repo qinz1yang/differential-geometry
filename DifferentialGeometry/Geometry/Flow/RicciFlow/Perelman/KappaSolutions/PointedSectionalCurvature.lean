@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.Basic
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Curvature.MetricDifference
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.Basic
 
 set_option autoImplicit false
 

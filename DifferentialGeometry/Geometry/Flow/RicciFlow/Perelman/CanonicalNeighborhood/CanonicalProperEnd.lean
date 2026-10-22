@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
+import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 
 noncomputable section
 open Set Manifold

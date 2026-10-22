@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CurveDistance
-import DifferentialGeometry.Geometry.Compactness.SegmentTail
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.InverseCurves
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chain
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.FiniteRadius
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Tail
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.InverseCurves
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CurveDistance
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 
 set_option autoImplicit false
 

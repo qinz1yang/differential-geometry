@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 noncomputable section
 

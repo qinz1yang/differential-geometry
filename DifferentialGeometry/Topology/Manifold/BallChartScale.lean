@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 import DifferentialGeometry.Topology.Manifold.BallChartTransport
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
 set_option autoImplicit false

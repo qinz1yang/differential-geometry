@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 
 set_option autoImplicit false
 

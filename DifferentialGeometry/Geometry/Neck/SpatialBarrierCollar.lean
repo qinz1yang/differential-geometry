@@ -1,7 +1,7 @@
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
 import DifferentialGeometry.Topology.Connected.LastIntersection
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.SegmentSide
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 set_option autoImplicit false
 noncomputable section

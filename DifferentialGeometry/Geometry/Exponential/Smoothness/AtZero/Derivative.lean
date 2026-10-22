@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Smoothness
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

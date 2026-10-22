@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.FlatCap
+import DifferentialGeometry.Topology.Handle.FlatCapCollarRounding
+import DifferentialGeometry.Topology.Handle.HalfBallComparison
 import DifferentialGeometry.Topology.SphereSeparation.FlatCapCollar
 import DifferentialGeometry.Topology.SphereSeparation.FlatCapCorner
-import DifferentialGeometry.Topology.Handle.FlatCapCollarRounding
 import DifferentialGeometry.Topology.SphereSeparation.FlatCapRoundedRegions
-import DifferentialGeometry.Topology.Handle.HalfBallComparison
 
 open Set Metric
 open scoped ContDiff Manifold

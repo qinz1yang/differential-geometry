@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
+import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 set_option autoImplicit false
 noncomputable section

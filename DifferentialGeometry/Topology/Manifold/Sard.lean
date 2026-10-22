@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Sard
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Analysis.Calculus.Sard
 
 noncomputable section
 

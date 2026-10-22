@@ -1,6 +1,6 @@
+import Mathlib.Topology.Algebra.Module.Cardinality
 import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
 import DifferentialGeometry.Topology.Morse.Strip.Terminal
-import Mathlib.Topology.Algebra.Module.Cardinality
 
 namespace DifferentialGeometry.Topology
 

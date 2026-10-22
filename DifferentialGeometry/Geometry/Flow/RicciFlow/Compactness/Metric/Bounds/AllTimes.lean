@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
+import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

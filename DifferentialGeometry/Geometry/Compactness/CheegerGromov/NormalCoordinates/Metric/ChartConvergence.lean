@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 
 set_option autoImplicit false

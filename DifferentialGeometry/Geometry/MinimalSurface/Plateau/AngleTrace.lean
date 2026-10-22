@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 
 noncomputable section
 

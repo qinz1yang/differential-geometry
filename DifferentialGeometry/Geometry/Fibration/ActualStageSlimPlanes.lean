@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
+import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestPP
 
 set_option autoImplicit false
 

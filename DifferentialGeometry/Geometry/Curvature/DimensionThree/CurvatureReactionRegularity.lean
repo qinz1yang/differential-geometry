@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
 
 noncomputable section
 

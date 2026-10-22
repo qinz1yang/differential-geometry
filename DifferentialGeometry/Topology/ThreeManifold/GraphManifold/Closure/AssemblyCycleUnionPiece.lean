@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSetApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleIncidence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionSet
 
 set_option autoImplicit false
 

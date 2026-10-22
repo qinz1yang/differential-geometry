@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 
 open Filter
 open scoped Topology

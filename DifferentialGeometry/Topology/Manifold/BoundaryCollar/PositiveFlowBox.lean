@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowBox
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowBox
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff

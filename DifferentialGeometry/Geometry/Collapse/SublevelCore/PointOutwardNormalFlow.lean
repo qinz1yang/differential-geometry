@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
 
 set_option autoImplicit false
 

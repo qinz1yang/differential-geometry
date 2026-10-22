@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteClosedCoreTypeApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
 set_option autoImplicit false

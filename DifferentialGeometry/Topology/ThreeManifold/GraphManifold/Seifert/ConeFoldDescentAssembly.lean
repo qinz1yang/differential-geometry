@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentBound
 import DifferentialGeometry.Geometry.Thurston.FoldDescent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentBound
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentSurj
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryNormalise
 
 set_option autoImplicit false

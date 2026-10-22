@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
 import DifferentialGeometry.Topology.Embedding.TangentLift
+import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
 
 open Set Manifold Matrix
 open scoped ContDiff

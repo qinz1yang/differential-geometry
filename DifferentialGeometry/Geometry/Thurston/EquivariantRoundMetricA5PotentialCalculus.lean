@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5GaugeFlow
+import Mathlib.MeasureTheory.Constructions.UnitInterval
+import Mathlib
 import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
-import Mathlib.MeasureTheory.Constructions.UnitInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 set_option autoImplicit false
 

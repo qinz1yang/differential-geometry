@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalCompetitorWS
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalCompetitorWS
 
 set_option autoImplicit false
 noncomputable section

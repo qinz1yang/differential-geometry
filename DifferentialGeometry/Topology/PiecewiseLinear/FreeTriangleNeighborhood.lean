@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDerivedNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedCellBase
 
 open Set

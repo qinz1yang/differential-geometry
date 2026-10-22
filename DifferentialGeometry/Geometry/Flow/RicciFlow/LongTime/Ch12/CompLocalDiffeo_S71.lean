@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompImmersion_S60
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 set_option autoImplicit false
 

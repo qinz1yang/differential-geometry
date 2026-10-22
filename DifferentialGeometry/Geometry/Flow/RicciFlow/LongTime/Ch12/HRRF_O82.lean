@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenImage_O82
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenStep_S145
 
 set_option autoImplicit false
 

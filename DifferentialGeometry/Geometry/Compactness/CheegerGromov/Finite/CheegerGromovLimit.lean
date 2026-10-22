@@ -1,19 +1,11 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import Mathlib.Basic.Real.Sign
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ComparisonAssembly
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CompactLimit
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ComparisonAssembly
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureSign
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartData
 

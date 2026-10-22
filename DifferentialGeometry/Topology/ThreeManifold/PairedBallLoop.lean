@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.FactorBallImage
-import DifferentialGeometry.Topology.Homeomorph.Sigma
-import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
 
 set_option autoImplicit false
 noncomputable section

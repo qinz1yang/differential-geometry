@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 
 open MeasureTheory Filter
 open scoped NNReal

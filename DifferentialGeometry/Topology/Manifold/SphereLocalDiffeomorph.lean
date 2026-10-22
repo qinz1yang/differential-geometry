@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Embedding.Sphere
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.Manifold.SphereDirection
 
 open Set Metric
 open scoped ContDiff Manifold Topology

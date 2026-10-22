@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
 
 set_option autoImplicit false
 

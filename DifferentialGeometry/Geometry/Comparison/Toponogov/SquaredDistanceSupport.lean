@@ -3,13 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
 import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
+import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
+import DifferentialGeometry.Geometry.Curvature.Nonnegative
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Analysis.Estimates.GaussianSeries
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
 noncomputable section
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCoverR5
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Analysis.Complex.StrictRadius
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
-import DifferentialGeometry.Analysis.Complex.StrictRadius
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCoverR5
 
 set_option autoImplicit false
 noncomputable section

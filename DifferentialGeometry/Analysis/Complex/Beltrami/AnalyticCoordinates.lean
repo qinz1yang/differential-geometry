@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
 
 section
 

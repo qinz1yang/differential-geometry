@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.ChartFlowDerivative
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.UniformBijective
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.ChartFlowDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 

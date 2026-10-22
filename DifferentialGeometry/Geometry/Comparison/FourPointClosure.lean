@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FourPoint
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Comparison.FourPoint
 
 set_option autoImplicit false
 

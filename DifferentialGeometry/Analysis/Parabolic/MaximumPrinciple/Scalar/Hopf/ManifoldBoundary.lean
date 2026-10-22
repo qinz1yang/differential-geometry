@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
-import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
 import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
+import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
 
 set_option autoImplicit false
 

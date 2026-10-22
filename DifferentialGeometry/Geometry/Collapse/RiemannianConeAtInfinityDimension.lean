@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
+import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
 
 set_option autoImplicit false
 

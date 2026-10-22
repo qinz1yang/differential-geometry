@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
-import DifferentialGeometry.Geometry.Thurston.Transport
 import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
 
 set_option autoImplicit false
 noncomputable section

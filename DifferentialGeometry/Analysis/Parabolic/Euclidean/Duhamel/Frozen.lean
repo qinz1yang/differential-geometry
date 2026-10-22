@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PDE
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
 
 noncomputable section
 open Asymptotics Filter MeasureTheory Real Set

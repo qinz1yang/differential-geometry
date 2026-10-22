@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Handle.Manifold
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Topology.Connected.TotallyDisconnected
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 noncomputable section
 

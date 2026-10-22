@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentPieceGluing
 
 set_option autoImplicit false
 

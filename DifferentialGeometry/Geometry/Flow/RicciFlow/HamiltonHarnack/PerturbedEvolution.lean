@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
 
 set_option autoImplicit false
 

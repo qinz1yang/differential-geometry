@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
+import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 open DifferentialGeometry.Geometry.Curvature
 

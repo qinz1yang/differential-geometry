@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Topology.Homotopy.Equiv
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 set_option autoImplicit false
 

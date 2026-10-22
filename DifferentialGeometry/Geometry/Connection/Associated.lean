@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Principal
-import DifferentialGeometry.Bundle.Associated.Smooth
-import DifferentialGeometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Topology.GroupAction.Module
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import DifferentialGeometry.Bundle.Associated.Smooth
+import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Geometry.Connection.Principal
+import DifferentialGeometry.Topology.GroupAction.Module
 
 noncomputable section
 

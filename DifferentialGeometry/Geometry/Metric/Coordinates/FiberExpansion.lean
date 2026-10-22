@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.Basic
 
 open Bundle
 open scoped Manifold ContDiff

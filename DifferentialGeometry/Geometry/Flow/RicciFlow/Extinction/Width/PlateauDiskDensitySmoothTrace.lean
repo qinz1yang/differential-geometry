@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDensityBridge
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 
 noncomputable section
 

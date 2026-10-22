@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
-import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerIsolate
+import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 
 open Set Filter
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 
 noncomputable section
 open MeasureTheory Set

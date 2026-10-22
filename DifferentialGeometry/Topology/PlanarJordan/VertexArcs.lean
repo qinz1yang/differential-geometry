@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
-import DifferentialGeometry.External.Schoenflies.Subarc
 
 open Set
 

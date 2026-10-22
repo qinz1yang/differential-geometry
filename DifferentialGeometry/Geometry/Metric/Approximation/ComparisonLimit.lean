@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
-import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
-import DifferentialGeometry.Geometry.Comparison.FourPoint
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
 
 open Filter Set
 open scoped Topology

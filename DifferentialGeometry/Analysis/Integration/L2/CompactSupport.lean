@@ -1,7 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.ContMDiffMap
@@ -11,6 +7,9 @@ import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
 
 open DifferentialGeometry.Geometry.Connection.Realization
 

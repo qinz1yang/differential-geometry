@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
 
 set_option autoImplicit false
 noncomputable section

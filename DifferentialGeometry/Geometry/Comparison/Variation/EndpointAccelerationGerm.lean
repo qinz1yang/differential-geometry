@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
+import Mathlib.Analysis.ODE.Basic
+import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 open Filter
 open scoped Manifold ContDiff Topology

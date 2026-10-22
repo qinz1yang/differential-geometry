@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.WholeBallRecentring
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 
 set_option autoImplicit false
 

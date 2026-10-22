@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import DifferentialGeometry.Topology.Homotopy.CubeBoundaryAdjunction
 import DifferentialGeometry.Topology.Simplex.FourSimplexJoinSkeleton
 

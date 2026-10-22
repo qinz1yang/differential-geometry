@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 set_option autoImplicit false
 

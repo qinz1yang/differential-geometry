@@ -1,5 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingDomC11CL2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HPB3TruncP6KT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HlocHProducerP6LH
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestLocP6KT2c
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestSlotsGateHCT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestGateLocP6KT3
 
 set_option autoImplicit false
 

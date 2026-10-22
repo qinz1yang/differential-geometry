@@ -1,10 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
 
 set_option autoImplicit false
 

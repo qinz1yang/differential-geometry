@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.BoundaryExcellent
-import DifferentialGeometry.Topology.Morse.Affine
 import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
+import DifferentialGeometry.Topology.Morse.Affine
+import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 
 set_option autoImplicit false
 noncomputable section

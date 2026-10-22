@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
+import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 
 noncomputable section
 

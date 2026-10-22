@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
 noncomputable section
 

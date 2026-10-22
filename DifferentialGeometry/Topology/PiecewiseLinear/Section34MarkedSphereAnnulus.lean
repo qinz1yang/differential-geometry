@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleAdjacency
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandComponents
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnermostDisk
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDiskBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
+import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDiskBCF
 
 set_option autoImplicit false
 

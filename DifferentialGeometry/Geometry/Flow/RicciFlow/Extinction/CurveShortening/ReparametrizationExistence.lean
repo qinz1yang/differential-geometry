@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
-import DifferentialGeometry.Topology.Compactness.UniformBounds
-import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
-import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
+import DifferentialGeometry.Topology.Compactness.UniformBounds
+import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
+import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
+import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
 
 noncomputable section
 

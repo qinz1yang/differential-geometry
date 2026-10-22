@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 
 set_option autoImplicit false
 

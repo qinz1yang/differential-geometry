@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
-import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.Homology.DerivedCategory.KProjective
 import Mathlib.Algebra.Homology.HomologySequence
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 import Mathlib.LinearAlgebra.Basis.Basic
+import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
 
 set_option autoImplicit false
 

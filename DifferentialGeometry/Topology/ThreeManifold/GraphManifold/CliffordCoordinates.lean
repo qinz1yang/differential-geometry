@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 

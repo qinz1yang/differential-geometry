@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
 
 noncomputable section
 

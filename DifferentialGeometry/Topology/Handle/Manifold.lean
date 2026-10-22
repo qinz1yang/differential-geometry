@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Handle.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -7,6 +5,7 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import DifferentialGeometry.Topology.Handle.Defs
 
 open scoped Manifold Topology
 

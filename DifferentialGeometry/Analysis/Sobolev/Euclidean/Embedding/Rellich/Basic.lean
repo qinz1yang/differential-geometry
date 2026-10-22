@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
+import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 
 noncomputable section
 

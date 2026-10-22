@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedStandard
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
 
 set_option autoImplicit false
 

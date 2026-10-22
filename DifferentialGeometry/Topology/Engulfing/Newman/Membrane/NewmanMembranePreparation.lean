@@ -1,5 +1,8 @@
+import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
 import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
 import DifferentialGeometry.Topology.Engulfing.Simplex.ConeAttachment
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
 import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
 
 namespace DifferentialGeometry.Topology.Engulfing

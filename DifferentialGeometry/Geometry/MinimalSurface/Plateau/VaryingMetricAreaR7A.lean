@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
 import DifferentialGeometry.Bundle.Orientation.FrameTransport
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
 
 noncomputable section
 open Bundle Manifold Set

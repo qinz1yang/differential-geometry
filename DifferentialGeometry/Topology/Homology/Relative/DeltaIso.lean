@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
 import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
+import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
 
 open CategoryTheory Limits
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
 import Mathlib.Topology.VectorBundle.Hom
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.GeodesicStrip
 import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
+import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
 noncomputable section
 

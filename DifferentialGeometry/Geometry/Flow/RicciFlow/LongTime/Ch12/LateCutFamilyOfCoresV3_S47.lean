@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.AmbientSliceThin_O17
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BoundaryWiringG2_S16
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinAlternativesFinite_S27
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferFinal_S40
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinAlternativesFinite_S27
 
 set_option autoImplicit false
 

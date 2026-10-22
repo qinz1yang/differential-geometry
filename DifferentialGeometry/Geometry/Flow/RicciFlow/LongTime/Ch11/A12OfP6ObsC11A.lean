@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12OfP6C11A
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.AccuracyDecayC11RA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.RadiusAntitoneC11RA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.CanonicalWindowsSupplyC11RB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.RecentCutoffSupplyC11RC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.HistoryCanonicalSupplyC11RD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.NoncollapseProfileC11RO
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.RadiusAntitoneC11RA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.RecentCutoffSupplyC11RC
 
 set_option autoImplicit false
 

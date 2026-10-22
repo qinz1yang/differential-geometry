@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
 
 set_option autoImplicit false
 

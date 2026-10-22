@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 
 noncomputable section
 

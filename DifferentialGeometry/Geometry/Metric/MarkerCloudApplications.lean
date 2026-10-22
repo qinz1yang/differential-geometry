@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Normed.Module.Convex
+import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
 set_option autoImplicit false
 

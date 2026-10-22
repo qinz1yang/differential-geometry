@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalWS2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RegularStabilityHC_WS
 
 set_option autoImplicit false
 noncomputable section

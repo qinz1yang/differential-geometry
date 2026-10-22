@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ProjectiveSpace.AffineThree
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 section
 open private realProjectiveThreeSplit realProjectiveThreeScalarLine

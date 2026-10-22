@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapAdaptKappaP6HA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapAdaptKappaWireP6HA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCHN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProdLocCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProdFinalLocCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProdLocCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapAdaptKappaCHN
 
 set_option autoImplicit false

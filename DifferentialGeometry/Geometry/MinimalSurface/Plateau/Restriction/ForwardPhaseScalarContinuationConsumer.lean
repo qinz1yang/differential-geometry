@@ -3,14 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseGraphCauchyConsumer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.TwoDiskGraphDifference
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
+import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseGraphCauchyConsumer
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.TwoDiskGraphDifference
 
 noncomputable section
 

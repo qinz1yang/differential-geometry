@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerOpenJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRank74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialStageGeomJN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerLocalJN74
 
 set_option autoImplicit false
 

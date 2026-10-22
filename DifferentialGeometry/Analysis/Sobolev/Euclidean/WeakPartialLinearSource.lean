@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
 
 noncomputable section
 

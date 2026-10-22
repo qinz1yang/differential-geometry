@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRound
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
 
 set_option autoImplicit false
 

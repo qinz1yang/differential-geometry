@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelStandard
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
 
 set_option autoImplicit false
 

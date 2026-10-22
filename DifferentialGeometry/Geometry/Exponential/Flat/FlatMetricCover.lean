@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
 import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
 
 set_option autoImplicit false

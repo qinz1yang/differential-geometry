@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 

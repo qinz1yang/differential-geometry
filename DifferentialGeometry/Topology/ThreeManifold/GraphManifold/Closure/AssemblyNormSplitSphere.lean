@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitTools
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRimShrinkApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitTools
 
 set_option autoImplicit false
 

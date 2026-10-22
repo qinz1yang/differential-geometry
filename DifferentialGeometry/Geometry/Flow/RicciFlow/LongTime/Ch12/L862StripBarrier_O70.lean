@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathAlgebra_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StripEvent_O70
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathAlgebra_CX2
 
 set_option autoImplicit false
 

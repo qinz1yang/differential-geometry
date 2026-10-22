@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 import DifferentialGeometry.Geometry.Neck.ControlledCollarPatch
 import DifferentialGeometry.Geometry.Neck.RegularEndpoints
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 import DifferentialGeometry.Topology.Ehresmann.BoundaryAnnulus
 
 noncomputable section

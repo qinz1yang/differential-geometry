@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.Flow
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 open scoped ContDiff Topology Manifold
 

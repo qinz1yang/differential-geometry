@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionGraph
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
 
 set_option autoImplicit false
 

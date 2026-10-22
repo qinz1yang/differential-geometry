@@ -3,11 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import DifferentialGeometry.Topology.Combinatorics.EvenDegree
 import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
-import DifferentialGeometry.Topology.Combinatorics.EvenDegree
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 open Set
 

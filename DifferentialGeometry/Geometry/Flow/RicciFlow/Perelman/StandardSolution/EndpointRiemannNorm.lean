@@ -1,9 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointChartCurvature
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 set_option autoImplicit false
 noncomputable section

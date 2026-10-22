@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSublevelTypesBFZD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransport
 
 set_option autoImplicit false
 

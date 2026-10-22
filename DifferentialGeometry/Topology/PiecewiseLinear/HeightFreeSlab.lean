@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeCellSlab
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
 import DifferentialGeometry.Topology.SlabBoundary
 
 open Set

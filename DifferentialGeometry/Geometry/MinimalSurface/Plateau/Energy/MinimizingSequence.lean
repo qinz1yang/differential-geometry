@@ -1,6 +1,6 @@
+import Mathlib.Topology.Order.IsLUB
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
-import Mathlib.Topology.Order.IsLUB
 
 noncomputable section
 

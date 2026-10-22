@@ -1,11 +1,8 @@
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.External.Schoenflies.Concatenate
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 import DifferentialGeometry.External.Schoenflies.JordanClosed
+import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
 section
 

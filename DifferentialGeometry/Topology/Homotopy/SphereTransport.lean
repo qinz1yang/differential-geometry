@@ -1,5 +1,7 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.Homotopy.SphereFamilyDescent
-import DifferentialGeometry.Topology.Homotopy.BasepointGroup
+import DifferentialGeometry.Topology.Homotopy.TransportComposition
+import DifferentialGeometry.Topology.Homotopy.TransportContinuity
 
 noncomputable section
 

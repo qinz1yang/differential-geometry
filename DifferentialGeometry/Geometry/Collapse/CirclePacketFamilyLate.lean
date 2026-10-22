@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CirclePacketFamily
 import DifferentialGeometry.Geometry.Collapse.CirclePacketSupport
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 

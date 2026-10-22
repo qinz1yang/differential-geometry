@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 
 open Set Topology
 

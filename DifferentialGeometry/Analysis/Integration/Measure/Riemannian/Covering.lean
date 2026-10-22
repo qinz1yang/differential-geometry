@@ -1,6 +1,6 @@
+import Mathlib.Topology.Compactness.SigmaCompact
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import Mathlib.Topology.Compactness.SigmaCompact
 
 set_option autoImplicit false
 

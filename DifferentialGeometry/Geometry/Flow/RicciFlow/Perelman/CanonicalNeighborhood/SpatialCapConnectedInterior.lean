@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialFiniteCapFrontier
+import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 import DifferentialGeometry.Topology.Connected.InteriorUnion
 import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 

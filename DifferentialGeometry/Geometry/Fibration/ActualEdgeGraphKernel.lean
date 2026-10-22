@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModelApplications
-import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 
 set_option autoImplicit false
 

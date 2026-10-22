@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 import Mathlib.Topology.Algebra.Order.Field
+import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 
 set_option autoImplicit false
 

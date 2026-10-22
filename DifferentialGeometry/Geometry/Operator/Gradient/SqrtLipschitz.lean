@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 noncomputable section
 

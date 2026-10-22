@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskPatchPush
+import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
+import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
 
 open Set Topology
 

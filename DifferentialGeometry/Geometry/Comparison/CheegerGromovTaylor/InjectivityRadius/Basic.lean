@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Iteration
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.HomotopyLift
+import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
+import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
 
 set_option autoImplicit false
 

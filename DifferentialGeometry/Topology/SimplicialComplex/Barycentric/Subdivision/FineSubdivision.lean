@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricComplexSubdivision
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricMesh
 import Mathlib.Order.Interval.Finset.Nat
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricMesh
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricComplexSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing
 

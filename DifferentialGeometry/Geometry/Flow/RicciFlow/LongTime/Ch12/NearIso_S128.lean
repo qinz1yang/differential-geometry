@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDrift_S90
-import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MemberOfDrift_S90
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingDomain_CX5
 
 set_option autoImplicit false
 

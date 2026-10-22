@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
-import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusDescent
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolutionLattice
+import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
 
 set_option autoImplicit false
 

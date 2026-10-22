@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NonroundShrinkerFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardCylinderNecks
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NonroundShrinkerFlow
 
 section
 set_option autoImplicit false

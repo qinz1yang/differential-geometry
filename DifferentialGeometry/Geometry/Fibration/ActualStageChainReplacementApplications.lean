@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacement
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementCentreDecisionApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacement
 
 set_option autoImplicit false
 

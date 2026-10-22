@@ -1,8 +1,6 @@
+import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelCorrectionL2Bound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise
   tensorInnerPointwise_nonneg)

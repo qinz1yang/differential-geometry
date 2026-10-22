@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
 
 set_option autoImplicit false
 

@@ -3,7 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SmoothHandleModelAttachment
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import DifferentialGeometry.Topology.PiecewiseLinear.ConcaveCornerChart
 
 open Set Complex
 open scoped Manifold ContDiff

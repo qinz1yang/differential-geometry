@@ -1,11 +1,8 @@
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
-import DifferentialGeometry.Geometry.Connection.Subbundle
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 
 open DifferentialGeometry.Geometry.Connection.Realization
 

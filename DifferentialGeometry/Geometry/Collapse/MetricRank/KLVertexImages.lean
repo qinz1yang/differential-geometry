@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KLWitnessError
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Geometry.Collapse.MetricRank.KLWitnessError
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

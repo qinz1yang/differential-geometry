@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreTopology
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 
 set_option autoImplicit false
 

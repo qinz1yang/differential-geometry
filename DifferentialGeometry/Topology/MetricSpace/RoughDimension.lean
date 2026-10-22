@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
-import DifferentialGeometry.Topology.MetricSpace.FinitePacking
 import Mathlib.Basic.Real.ENatENNReal
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
+import DifferentialGeometry.Topology.MetricSpace.FinitePacking
 
 set_option autoImplicit false
 

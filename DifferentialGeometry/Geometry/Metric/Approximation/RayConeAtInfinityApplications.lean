@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
+import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 
 set_option autoImplicit false
 

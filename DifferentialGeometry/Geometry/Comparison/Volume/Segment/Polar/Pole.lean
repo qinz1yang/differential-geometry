@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
 
 set_option autoImplicit false
 

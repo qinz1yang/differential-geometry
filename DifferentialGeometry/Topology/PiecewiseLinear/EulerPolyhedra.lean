@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

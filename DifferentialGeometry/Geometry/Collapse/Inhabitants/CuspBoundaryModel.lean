@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
-import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
 set_option autoImplicit false
 

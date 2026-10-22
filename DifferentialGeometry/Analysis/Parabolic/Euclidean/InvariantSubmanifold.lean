@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.RetractionResidual
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ChristoffelContraction
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantImage
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+import DifferentialGeometry.Geometry.Geodesic.Chart.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ChristoffelContraction
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.RetractionResidual
 
 noncomputable section
 open Set

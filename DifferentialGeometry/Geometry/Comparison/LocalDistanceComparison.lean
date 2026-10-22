@@ -1,6 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 noncomputable section
 

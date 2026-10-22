@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.HalfClosedJets
-import DifferentialGeometry.Topology.ClosureSupremum
 import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+import DifferentialGeometry.Geometry.Metric.HalfClosedJets
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+import DifferentialGeometry.Topology.ClosureSupremum
 
 set_option autoImplicit false
 noncomputable section

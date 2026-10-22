@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 noncomputable section
 

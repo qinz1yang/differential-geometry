@@ -1,6 +1,6 @@
+import Mathlib.LinearAlgebra.Basis.Prod
 import DifferentialGeometry.Analysis.Calculus.Matrix.Factorization
 import DifferentialGeometry.Analysis.Viscosity.Distribution
-import Mathlib.LinearAlgebra.Basis.Prod
 
 noncomputable section
 

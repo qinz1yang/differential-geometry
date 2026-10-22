@@ -1,7 +1,7 @@
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 noncomputable section
 open Set MeasureTheory Filter

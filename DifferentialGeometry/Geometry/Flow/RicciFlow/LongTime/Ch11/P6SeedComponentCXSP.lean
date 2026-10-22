@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGeodesicConsumerCXSP
-import DifferentialGeometry.Geometry.Metric.Restriction.Ball
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
+import DifferentialGeometry.Geometry.Geodesic.Ray
+import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Restriction
 
 set_option autoImplicit false
 

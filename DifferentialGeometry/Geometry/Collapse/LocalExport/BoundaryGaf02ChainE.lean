@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainAssembly
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceV2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivativeBDFB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutputV3
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
 set_option autoImplicit false

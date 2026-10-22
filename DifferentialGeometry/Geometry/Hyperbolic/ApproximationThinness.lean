@@ -1,8 +1,8 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
 import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 
 noncomputable section
 

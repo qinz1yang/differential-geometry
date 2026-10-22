@@ -1,6 +1,4 @@
-import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakLimit
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

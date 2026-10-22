@@ -1,6 +1,6 @@
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 set_option autoImplicit false
 

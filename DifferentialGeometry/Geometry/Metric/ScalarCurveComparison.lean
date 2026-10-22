@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
 noncomputable section
 

@@ -1,8 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeFlowNC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNeckC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeStrongTracedCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6MinimizerStrongNeckCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageEscapeRayCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeFlowNC11SP
 
 set_option autoImplicit false
 

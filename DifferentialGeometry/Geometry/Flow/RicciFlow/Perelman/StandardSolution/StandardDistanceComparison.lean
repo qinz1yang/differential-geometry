@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.JointRealization
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.JointRealization
 
 set_option autoImplicit false
 

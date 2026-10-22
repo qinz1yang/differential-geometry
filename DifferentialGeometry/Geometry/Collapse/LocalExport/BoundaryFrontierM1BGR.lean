@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 
 set_option autoImplicit false
 

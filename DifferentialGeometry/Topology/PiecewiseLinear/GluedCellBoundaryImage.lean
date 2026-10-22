@@ -3,7 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 
 open Set
 

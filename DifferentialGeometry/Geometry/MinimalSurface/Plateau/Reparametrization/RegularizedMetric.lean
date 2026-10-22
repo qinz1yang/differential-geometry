@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Regularization
 import DifferentialGeometry.Geometry.Measure.Area.Regularization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 

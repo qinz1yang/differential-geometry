@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 
 set_option autoImplicit false
 

@@ -1,14 +1,11 @@
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedBall
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
 import DifferentialGeometry.Analysis.Parabolic.WeakEquationAffine
 import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 
 noncomputable section
 

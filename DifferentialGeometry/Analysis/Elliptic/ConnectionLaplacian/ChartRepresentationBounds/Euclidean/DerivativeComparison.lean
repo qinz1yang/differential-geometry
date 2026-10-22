@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
 noncomputable section
 

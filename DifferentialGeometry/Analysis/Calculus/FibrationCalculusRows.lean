@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.FinitePacketCalculus
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
+import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+import DifferentialGeometry.Geometry.Fibration.FinitePacketCalculus
 
 set_option autoImplicit false
 

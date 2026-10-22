@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 

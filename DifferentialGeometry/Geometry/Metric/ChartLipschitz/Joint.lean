@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LipschitzComposition
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+import DifferentialGeometry.Topology.LipschitzComposition
 
 noncomputable section
 

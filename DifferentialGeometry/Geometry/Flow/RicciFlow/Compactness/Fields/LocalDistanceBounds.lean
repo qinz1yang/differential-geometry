@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedDistanceBounds
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 
 noncomputable section
 

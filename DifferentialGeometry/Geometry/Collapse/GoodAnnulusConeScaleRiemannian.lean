@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinityDimension
+import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 
 set_option autoImplicit false
 

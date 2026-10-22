@@ -1,13 +1,10 @@
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import DifferentialGeometry.External.Schoenflies.PrePolygonArc
-import DifferentialGeometry.External.Schoenflies.PrePolygonSep
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
 import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
+import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
 section
 open Set Metric

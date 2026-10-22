@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInteriorClosure
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ImageLocalFiniteness
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetCells
 
 open Set Topology
 

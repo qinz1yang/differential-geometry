@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 
 noncomputable section

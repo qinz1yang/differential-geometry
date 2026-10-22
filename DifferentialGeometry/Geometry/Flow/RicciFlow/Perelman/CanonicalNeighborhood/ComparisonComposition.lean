@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
-import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+import DifferentialGeometry.Geometry.Neck.Spatial
 
 set_option autoImplicit false
 noncomputable section

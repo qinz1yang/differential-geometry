@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

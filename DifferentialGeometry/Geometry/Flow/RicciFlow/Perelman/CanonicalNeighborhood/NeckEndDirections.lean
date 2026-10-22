@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
+import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
 import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckPacking
 import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 import DifferentialGeometry.Topology.DenseEmbedding

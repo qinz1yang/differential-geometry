@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 noncomputable section

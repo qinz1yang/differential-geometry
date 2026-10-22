@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Inverse.PuncturedHessian
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NormalizedHessian
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.RootCoordinateSecondDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.PuncturedHessian
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiPhase
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiExponential
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CompactSmoothExtension
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiExponential
+import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiPhase
+import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CompactSmoothExtension
 
 set_option autoImplicit false
 

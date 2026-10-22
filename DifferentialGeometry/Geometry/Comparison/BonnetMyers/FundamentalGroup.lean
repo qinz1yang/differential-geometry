@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.Topology.Covering.Basic
 import Mathlib.Basic.Finite.Defs
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
 
 open DifferentialGeometry.Geometry.Curvature
 

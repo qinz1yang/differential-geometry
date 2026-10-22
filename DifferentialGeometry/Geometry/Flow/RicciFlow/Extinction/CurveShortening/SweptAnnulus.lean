@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAreaEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SpanningArea
-import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
+import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
 
 noncomputable section
 

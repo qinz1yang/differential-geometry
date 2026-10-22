@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArc
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PlanarJordan.ArcGap
 import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 

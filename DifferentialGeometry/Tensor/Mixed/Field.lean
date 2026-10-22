@@ -2,9 +2,9 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
+import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Tensor.Mixed.Bundle
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
-import DifferentialGeometry.Bundle.Section
 
 noncomputable section
 namespace DifferentialGeometry

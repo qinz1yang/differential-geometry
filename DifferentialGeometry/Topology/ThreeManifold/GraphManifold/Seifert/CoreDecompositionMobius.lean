@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedSlab
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedSlab
 
 set_option autoImplicit false
 

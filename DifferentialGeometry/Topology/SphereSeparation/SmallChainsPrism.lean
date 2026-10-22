@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
-import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
-import DifferentialGeometry.Topology.SphereSeparation.LocallyNilpotentHomotopy
 import DifferentialGeometry.Topology.SphereSeparation.SubdivisionSmallness
 
 set_option autoImplicit false

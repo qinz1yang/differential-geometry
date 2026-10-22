@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 

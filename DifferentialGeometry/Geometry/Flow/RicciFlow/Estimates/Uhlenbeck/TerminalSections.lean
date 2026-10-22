@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FixedRicciGauge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TerminalEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRegularity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 
 noncomputable section
 

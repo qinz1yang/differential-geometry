@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
+import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreAmbientFundamentalGroup
 

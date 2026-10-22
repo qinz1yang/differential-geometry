@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3AssemblyV3_S114
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepModelSlack_O80
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneSlack_O80
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndSfamV5_O75
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoldGood_O66
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HRRF_O82
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoldGood_O66
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneSlack_O80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3Assembly_O41
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepModelSlack_O80
 
 set_option autoImplicit false
 

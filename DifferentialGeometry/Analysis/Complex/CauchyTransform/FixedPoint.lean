@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Topology.UniformSpace.CompactConvergence
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
 
 set_option autoImplicit false
 noncomputable section

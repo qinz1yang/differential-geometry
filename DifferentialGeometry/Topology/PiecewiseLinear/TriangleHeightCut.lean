@@ -3,7 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexHeightCut
+import DifferentialGeometry.Topology.PiecewiseLinear.FiberInterior
+import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 import DifferentialGeometry.Topology.PiecewiseLinear.TriangleConvexification
 
 open Set Topology

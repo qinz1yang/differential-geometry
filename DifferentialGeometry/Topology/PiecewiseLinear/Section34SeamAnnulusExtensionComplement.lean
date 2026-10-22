@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCirclePair
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedAnnulusRecognition
 
 open Set

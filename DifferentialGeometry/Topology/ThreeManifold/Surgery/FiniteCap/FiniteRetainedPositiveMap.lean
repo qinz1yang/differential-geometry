@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPositiveOverlap
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPositiveOverlap
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteRetainedInterior
 
 set_option autoImplicit false

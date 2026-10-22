@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.MaximalFaceChart
-import DifferentialGeometry.Topology.Homology.Local.Graded
 import Mathlib.Order.Preorder.Finite
+import DifferentialGeometry.Topology.Homology.Local.Graded
+import DifferentialGeometry.Topology.SimplicialComplex.MaximalFaceChart
 
 set_option autoImplicit false
 noncomputable section

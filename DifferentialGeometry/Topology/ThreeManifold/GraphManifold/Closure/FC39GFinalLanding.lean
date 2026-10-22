@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGlobalFacesExist
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcLayer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGlobalFacesExist
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFaces
 
 set_option autoImplicit false
 

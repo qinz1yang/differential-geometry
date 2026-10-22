@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudLargeCover
-import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
+import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 
 set_option autoImplicit false

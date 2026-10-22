@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-import DifferentialGeometry.Topology.VectorField.Pushforward
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import DifferentialGeometry.Topology.VectorField.Pushforward
 
 set_option autoImplicit false
 

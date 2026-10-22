@@ -1,10 +1,10 @@
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import DifferentialGeometry.Analysis.Calculus.Taylor
 import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
 import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
 import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 noncomputable section
 open Set Filter MeasureTheory Metric

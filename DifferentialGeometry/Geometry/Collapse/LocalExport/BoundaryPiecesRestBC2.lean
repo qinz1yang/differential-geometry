@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCornersBC2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCornersBC2
 
 set_option autoImplicit false
 

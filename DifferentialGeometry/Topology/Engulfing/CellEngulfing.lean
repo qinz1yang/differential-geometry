@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement
 import DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity
 
 namespace DifferentialGeometry.Topology.Engulfing

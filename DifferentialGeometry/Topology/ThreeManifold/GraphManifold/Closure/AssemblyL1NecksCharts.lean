@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksProfilesApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksBallChart
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksProfiles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksSlices
 
 set_option autoImplicit false
 

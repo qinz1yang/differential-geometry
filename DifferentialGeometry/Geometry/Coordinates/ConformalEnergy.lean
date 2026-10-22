@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 noncomputable section

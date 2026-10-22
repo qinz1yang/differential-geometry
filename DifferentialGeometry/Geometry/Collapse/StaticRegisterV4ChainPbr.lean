@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainComplete
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
 set_option autoImplicit false
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 

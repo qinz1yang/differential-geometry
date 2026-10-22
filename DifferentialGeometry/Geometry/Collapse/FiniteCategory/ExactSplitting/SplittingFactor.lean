@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldTangent
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Applications
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldTangent
 
 set_option autoImplicit false
 noncomputable section

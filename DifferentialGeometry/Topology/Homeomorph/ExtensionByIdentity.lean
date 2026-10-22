@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Logic.Equiv.Basic
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 
 namespace DifferentialGeometry.Topology
 

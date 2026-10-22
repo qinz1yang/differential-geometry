@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.AlongCurveHom
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
-import DifferentialGeometry.Bundle.Equiv
 
 set_option autoImplicit false
 

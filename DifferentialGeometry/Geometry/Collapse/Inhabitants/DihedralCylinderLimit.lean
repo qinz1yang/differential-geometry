@@ -1,9 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
-import DifferentialGeometry.Geometry.Metric.LocalPullDistance
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
-import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 
 set_option autoImplicit false
 noncomputable section

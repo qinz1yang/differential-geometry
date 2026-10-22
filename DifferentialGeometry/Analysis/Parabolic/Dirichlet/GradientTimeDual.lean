@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientH1
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakPartialDual
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientH1
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
 
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 import Mathlib.Dynamics.Flow
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleInputs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleInputs
 
 set_option autoImplicit false
 

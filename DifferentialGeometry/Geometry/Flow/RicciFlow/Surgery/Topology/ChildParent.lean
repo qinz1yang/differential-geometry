@@ -1,9 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
 noncomputable section
 

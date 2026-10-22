@@ -1,4 +1,6 @@
+import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePiecesBCF
 import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBaseBCF
+import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionOfFamilyBCF
 
 set_option autoImplicit false
 

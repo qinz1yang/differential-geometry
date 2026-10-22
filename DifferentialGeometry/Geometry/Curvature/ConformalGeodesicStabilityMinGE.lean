@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
 import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityConsumerGE
+import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
 
 set_option autoImplicit false
 noncomputable section

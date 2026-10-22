@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathInduction_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBarrier_S88
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
 set_option autoImplicit false
 

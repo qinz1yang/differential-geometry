@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 
 noncomputable section
 

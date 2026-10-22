@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.CovariantJetBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Elliptic

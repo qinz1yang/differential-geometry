@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalP6HR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestBoundaryP6HR
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalP6HR
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeHIP6X2
 
 set_option autoImplicit false
 

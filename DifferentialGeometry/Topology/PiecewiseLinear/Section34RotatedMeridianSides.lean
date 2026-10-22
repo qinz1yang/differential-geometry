@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalSeamRotation
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 
 open Set Topology
 

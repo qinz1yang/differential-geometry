@@ -1,6 +1,5 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 import Mathlib.Topology.Sets.Compacts
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 
 noncomputable section
 

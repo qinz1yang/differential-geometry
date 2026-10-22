@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 
 set_option autoImplicit false
 

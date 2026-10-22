@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 

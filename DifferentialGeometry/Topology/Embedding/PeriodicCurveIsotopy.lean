@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 
 open Set
 open scoped Manifold ContDiff

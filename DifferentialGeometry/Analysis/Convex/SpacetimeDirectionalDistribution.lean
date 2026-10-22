@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivativeProduct
 import DifferentialGeometry.Analysis.Integration.Integral.ProductComparison
-import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 
 noncomputable section
 

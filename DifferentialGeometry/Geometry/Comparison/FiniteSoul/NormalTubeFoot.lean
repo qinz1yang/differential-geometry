@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 
 set_option autoImplicit false
 

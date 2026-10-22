@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.PairedCoordinateMove
+import DifferentialGeometry.Topology.MetricSpace.CoordinateResidual
+import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 
 set_option autoImplicit false
 

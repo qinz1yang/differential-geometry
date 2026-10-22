@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 
 set_option autoImplicit false
 

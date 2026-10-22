@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecShellChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSides
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapBall
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecShellChart
 
 set_option autoImplicit false
 

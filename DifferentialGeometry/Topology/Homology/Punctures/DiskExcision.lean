@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Homology.Punctures.ChartDiskRetract
-import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
 import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
+import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
 
 open CategoryTheory Limits Set
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKL
 
 set_option autoImplicit false
 noncomputable section

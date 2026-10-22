@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Radial
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Countable
 
 set_option autoImplicit false

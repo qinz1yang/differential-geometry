@@ -1,8 +1,7 @@
+import Mathlib.Analysis.Normed.Operator.Banach
 import DifferentialGeometry.Topology.Handle.Extension
 import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import Mathlib.Analysis.Normed.Operator.Banach
 
 open scoped ContDiff Manifold
 

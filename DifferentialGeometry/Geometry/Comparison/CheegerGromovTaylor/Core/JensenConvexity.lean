@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.CenterOfMass.Basic
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.MinimizingVector
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.MinimizingVector
 
 set_option autoImplicit false
 

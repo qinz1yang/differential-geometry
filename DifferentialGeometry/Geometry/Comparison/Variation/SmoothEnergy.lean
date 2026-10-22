@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
+import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 import DifferentialGeometry.Topology.Manifold.SmoothInterval
 
 noncomputable section

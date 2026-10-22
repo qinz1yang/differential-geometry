@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.IteratedApplication
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.Parallelism
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.SliceBound
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent

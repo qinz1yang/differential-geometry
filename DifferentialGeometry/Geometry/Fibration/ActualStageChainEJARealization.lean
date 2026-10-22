@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 
 set_option autoImplicit false
 

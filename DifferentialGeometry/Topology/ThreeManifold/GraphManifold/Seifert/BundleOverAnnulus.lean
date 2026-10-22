@@ -1,8 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Convex.Contractible
@@ -10,6 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Algebra.Ring.Periodic
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
 
 set_option autoImplicit false
 

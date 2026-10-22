@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphResidualBounds
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
 
 set_option autoImplicit false
 noncomputable section

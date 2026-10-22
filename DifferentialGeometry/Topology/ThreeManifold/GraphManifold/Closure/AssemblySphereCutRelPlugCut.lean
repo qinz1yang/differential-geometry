@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapShell
 
 set_option autoImplicit false
 

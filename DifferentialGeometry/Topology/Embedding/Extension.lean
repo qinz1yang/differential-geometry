@@ -3,15 +3,13 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-import DifferentialGeometry.Topology.Embedding.Retraction
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
+import DifferentialGeometry.Topology.Embedding.Retraction
 
 section
 open scoped ContDiff Manifold Topology

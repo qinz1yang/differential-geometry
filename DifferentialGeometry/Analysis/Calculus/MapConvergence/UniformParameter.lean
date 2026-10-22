@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
 set_option autoImplicit false
 noncomputable section

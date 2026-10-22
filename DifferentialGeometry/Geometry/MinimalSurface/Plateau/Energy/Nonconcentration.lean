@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
 import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
 
 section
 

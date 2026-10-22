@@ -3,8 +3,26 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallHeightMove
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
 open Set Topology
 

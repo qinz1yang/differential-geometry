@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Hyperbolic.RigidityProofHGI
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
 import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
 import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
 

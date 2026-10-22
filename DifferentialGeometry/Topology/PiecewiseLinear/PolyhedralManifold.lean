@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

@@ -4,9 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompressionDiskNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
+import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
 import DifferentialGeometry.Topology.PiecewiseLinear.ProperDiskCompression
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallUpdate
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBalls
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
 import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
 
 open Set Topology

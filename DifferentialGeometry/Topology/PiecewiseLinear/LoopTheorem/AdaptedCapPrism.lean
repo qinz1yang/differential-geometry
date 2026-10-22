@@ -3,12 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
-import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.StdChart
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
 
 open Set Topology
 

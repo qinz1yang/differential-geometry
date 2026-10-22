@@ -1,4 +1,38 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
+import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.Order.Fin.Finset
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Separation.Connected
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
 open DifferentialGeometry.Geometry.Operator
 

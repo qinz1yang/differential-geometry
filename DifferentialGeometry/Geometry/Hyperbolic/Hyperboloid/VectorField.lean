@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
 
 noncomputable section
 

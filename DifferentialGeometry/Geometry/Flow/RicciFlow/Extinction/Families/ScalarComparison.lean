@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ScalarThreshold
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Topology.Instances.EReal.Lemmas
+import DifferentialGeometry.Analysis.Calculus.DiniComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ScalarThreshold
 
 noncomputable section
 

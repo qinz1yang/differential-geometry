@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 
 set_option autoImplicit false
 noncomputable section

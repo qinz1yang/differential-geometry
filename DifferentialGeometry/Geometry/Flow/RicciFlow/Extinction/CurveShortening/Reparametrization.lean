@@ -1,10 +1,19 @@
-import DifferentialGeometry.Topology.Maps.LocallyInjective
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
-import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 import Mathlib.Topology.Covering.AddCircle
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
 import DifferentialGeometry.Geometry.Metric.SourceTangent
+import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 import DifferentialGeometry.Topology.Manifold.MFDeriv.TimeComposition
+import DifferentialGeometry.Topology.Maps.LocallyInjective
 
 noncomputable section
 

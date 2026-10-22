@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.Quotient
-import Mathlib.Analysis.Calculus.Deriv.Slope
 
 open scoped ContDiff Manifold
 namespace AddCircle

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
 set_option autoImplicit false
 noncomputable section

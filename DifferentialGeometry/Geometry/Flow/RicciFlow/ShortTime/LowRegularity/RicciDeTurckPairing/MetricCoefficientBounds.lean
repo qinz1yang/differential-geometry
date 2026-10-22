@@ -1,9 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.SymmetricRaiseEndomorphism
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder.CurvatureBounds
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
+import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
 import DifferentialGeometry.Topology.Ehresmann.SmoothLift
-import DifferentialGeometry.Topology.Manifold.OpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
 
 open scoped NNReal
 

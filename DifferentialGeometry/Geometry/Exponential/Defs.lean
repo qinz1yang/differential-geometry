@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 import Mathlib.Topology.Connected.Clopen
+import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 
 open DifferentialGeometry.Geometry.Curvature
 

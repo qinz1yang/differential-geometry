@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponent
-import DifferentialGeometry.Geometry.Metric.Restriction.Ball
 import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponent
 
 noncomputable section
 open Set Filter DifferentialGeometry

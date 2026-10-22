@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.TangentPairedNets
 import DifferentialGeometry.Geometry.Comparison.UniformRayEndpoint
-import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+import DifferentialGeometry.Geometry.Metric.CompactDirections
+import DifferentialGeometry.Geometry.Metric.EuclideanConeComplete
+import DifferentialGeometry.Geometry.Metric.TangentPairedNets
+import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
 
 set_option autoImplicit false
 

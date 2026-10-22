@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Topology.Manifold.ClosedBall
 
 noncomputable section
 

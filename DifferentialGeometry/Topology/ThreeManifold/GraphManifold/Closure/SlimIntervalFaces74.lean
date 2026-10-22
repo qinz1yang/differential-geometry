@@ -1,6 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRP3Pieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusIntervalPiece74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
-import DifferentialGeometry.Topology.Manifold.ModelTransport
 
 set_option autoImplicit false
 

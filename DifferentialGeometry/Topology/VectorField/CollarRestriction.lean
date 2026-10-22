@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.CollarPullback
-import DifferentialGeometry.Topology.VectorField.PullbackRestriction
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Compactness.Strip
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
+import DifferentialGeometry.Topology.VectorField.FiniteZeros
+import DifferentialGeometry.Topology.VectorField.OpenRestriction
+import DifferentialGeometry.Topology.VectorField.PullbackRestriction
 
 set_option autoImplicit false
 noncomputable section

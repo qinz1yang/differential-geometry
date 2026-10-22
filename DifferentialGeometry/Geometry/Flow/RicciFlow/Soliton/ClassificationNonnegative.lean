@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRankModels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeModelCovers
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverGaussian
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
 
 set_option autoImplicit false
 

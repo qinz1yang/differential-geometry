@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.RealizedPolyhedralQuotient
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+import DifferentialGeometry.Topology.SimplicialComplex.Realization.BarycentricRealization
 
 namespace DifferentialGeometry.Topology.Engulfing
 

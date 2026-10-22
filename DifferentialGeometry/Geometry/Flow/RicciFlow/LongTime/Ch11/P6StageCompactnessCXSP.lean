@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageVolumeFromJetsCXSP
 
 set_option autoImplicit false

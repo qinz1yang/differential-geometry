@@ -3,11 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
-import DifferentialGeometry.Topology.PiecewiseLinear.ConnectedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeLoopFilling
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.PiecewiseLinear.FreeLoopFilling
+import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
 
 open Set
 

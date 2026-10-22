@@ -1,5 +1,6 @@
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 noncomputable section
 

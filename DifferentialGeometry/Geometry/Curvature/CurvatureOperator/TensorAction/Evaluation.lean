@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.UnitEvaluation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
 import Mathlib.Topology.Order.Compact
+import Mathlib
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

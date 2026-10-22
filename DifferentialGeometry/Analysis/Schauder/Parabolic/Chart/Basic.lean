@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Composition
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section
 

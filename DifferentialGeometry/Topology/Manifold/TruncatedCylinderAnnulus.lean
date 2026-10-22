@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.PositiveCylinderAnnulus
+import DifferentialGeometry.Topology.Manifold.CylinderAnnulus
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.SphereSeparation.PositiveProductFrontier
 import DifferentialGeometry.Topology.SphereSeparation.PositiveProductTruncation
 
 set_option autoImplicit false

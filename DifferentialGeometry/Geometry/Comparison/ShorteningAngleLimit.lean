@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
 import Mathlib.Topology.Order.LiminfLimsup
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
 
 open Filter
 open scoped Topology

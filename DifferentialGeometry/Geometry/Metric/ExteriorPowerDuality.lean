@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Metric.BundleAlternating
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Bundle.Hom.Regularity
 
 noncomputable section
 

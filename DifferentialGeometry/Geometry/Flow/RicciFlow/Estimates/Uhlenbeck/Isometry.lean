@@ -1,13 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
+import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
 
 set_option autoImplicit false
 

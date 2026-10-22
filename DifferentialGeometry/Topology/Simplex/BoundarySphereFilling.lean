@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
+import Mathlib.Topology.Homotopy.Contractible
 import DifferentialGeometry.Topology.Simplex.BoundaryGluing
 import DifferentialGeometry.Topology.Simplex.VertexContraction
-import Mathlib.Topology.Homotopy.Contractible
 
 noncomputable section
 

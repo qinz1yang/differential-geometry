@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxDistortionExamples
+import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 
 set_option autoImplicit false
 

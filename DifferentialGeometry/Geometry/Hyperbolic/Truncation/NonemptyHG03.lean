@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.UniformizationHG03
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLatticeHG03
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OrientationHG03
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLatticeHG03
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation.UniformizationHG03
 
 set_option autoImplicit false
 

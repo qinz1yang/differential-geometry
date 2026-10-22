@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.PositiveTimeUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PositiveTimeNoncollapsing
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.UniformInjectivityRadius
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometryCanonical
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PositiveTimeNoncollapsing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.PositiveTimeUniform
 import DifferentialGeometry.Geometry.Metric.Comparison.CompactBilipschitz
 
 set_option autoImplicit false

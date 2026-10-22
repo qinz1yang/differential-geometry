@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SquareShellArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SquareShellCrosscutTools
 
 open Set

@@ -1,6 +1,17 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+import DifferentialGeometry.Analysis.ODE.Flow.Complete
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+import DifferentialGeometry.Geometry.Exponential.Defs
+import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
+import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
+import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 
 set_option autoImplicit false
 

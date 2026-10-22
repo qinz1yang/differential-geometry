@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RankOneKernelProjection.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.LinearAlgebra.Trace
 
 set_option autoImplicit false
 noncomputable section

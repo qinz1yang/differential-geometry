@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFactsOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGaf02ChainE
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.NormedRing.Units
-import DifferentialGeometry.Topology.Algebra.Group.Nilpotent
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Topology.Algebra.Constructions
+import DifferentialGeometry.Analysis.NormedRing.Units
+import DifferentialGeometry.Topology.Algebra.Group.Nilpotent
 
 namespace Units
 

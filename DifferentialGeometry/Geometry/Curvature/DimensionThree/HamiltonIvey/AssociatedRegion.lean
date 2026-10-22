@@ -1,11 +1,9 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.SelfAdjointRegion
 import DifferentialGeometry.Geometry.Metric.SelfAdjointAssociated
-import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
 
 noncomputable section
 

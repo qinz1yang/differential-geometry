@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Compactness.TimeInterval
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+import DifferentialGeometry.Topology.Compactness.TimeInterval
 
 open Set
 

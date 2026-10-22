@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 import Mathlib.Topology.ContinuousMap.Compact
+import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
 open Set
 open scoped NNReal ENNReal

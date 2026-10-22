@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransportBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingBGR
 
 set_option autoImplicit false
 

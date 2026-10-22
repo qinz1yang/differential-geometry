@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
-import DifferentialGeometry.Bundle.Section
 
 set_option autoImplicit false
 

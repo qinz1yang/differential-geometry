@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
 
 noncomputable section
 

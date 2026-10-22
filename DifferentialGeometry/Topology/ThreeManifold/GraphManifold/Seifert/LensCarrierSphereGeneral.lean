@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierNormalize
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
-import DifferentialGeometry.Topology.Manifold.CircleComponents
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
 set_option autoImplicit false

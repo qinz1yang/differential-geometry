@@ -6,14 +6,10 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Topology.NatEmbedding
 import Mathlib.Topology.Order.AtTopBotIxx
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTower
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
 
 open Set Topology

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
 import DifferentialGeometry.Analysis.Parabolic.Moser.BombieriGiusti.Basic
+import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
 
 set_option autoImplicit false

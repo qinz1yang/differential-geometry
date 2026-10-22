@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveExit
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveSteps
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneral
 

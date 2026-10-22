@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SecondSlotDerivative
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import Mathlib.Analysis.Convex.Deriv
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SecondSlotDerivative
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.SmoothEigenpair
 import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenvectorAxisEstimate
 import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvalueGap
+import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.SmoothEigenpair
 
 noncomputable section
 open Set

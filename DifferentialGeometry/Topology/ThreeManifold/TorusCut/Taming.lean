@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTorusBicollar
 import DifferentialGeometry.Topology.Homeomorph.ExtendNearIdentity
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Homeomorph
 import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.Compact
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTorusBicollar
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
 
 set_option autoImplicit false
 

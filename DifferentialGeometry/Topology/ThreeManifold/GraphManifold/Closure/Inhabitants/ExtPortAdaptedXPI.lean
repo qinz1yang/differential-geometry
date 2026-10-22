@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortRegressionXPI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimBundleRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortRegressionXPI
 
 set_option autoImplicit false
 

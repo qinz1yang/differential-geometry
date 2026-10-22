@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 

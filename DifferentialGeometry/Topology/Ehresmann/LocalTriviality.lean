@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
 import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 import DifferentialGeometry.Topology.Manifold.VectorField
-import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
 
 noncomputable section
 open scoped ContDiff Manifold Topology

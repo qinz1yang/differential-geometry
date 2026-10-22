@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalLanding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSphereConsumersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereGlobalFacesV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointCertificate
 
 set_option autoImplicit false
 

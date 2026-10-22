@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReordered
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReordered
 
 set_option autoImplicit false
 

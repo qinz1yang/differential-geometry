@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 

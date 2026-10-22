@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelRegionTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34TubeInwardMotion
 

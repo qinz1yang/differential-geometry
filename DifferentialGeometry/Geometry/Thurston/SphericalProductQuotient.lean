@@ -1,9 +1,6 @@
+import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
 import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandardDiscardedModels
 
 set_option autoImplicit false
 

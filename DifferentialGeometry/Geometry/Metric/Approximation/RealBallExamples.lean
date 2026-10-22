@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
 namespace DifferentialGeometry.MetricGeometry
 open PointedBallApprox

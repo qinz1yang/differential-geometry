@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Rank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
 
 noncomputable section
 

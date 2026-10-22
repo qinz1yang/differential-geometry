@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
 
 set_option autoImplicit false
 

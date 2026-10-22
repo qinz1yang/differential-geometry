@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 
 set_option autoImplicit false
 

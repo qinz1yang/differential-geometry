@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartitionWeightEstimate
 import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+import DifferentialGeometry.Topology.Manifold.PartitionWeightEstimate
 
 noncomputable section
 open Set Filter Topology

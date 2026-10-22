@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepAssembly
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 
 noncomputable section
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.GraphManifold
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 
 set_option autoImplicit false
 

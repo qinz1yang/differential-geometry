@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 
 set_option autoImplicit false
 noncomputable section

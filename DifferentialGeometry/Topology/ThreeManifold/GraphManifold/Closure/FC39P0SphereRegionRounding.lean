@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersChart
 import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersChart
 
 set_option autoImplicit false
 

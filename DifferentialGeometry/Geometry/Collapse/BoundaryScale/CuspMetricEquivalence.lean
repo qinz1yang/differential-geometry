@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
 set_option autoImplicit false
 noncomputable section

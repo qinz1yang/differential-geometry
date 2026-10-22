@@ -1,9 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Rescaling
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import DifferentialGeometry.Analysis.Integration.LpNorm
+import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
 
 noncomputable section
 

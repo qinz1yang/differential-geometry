@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernelBoundary
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
 import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
 
 noncomputable section

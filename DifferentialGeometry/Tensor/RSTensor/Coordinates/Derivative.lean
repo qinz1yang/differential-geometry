@@ -1,6 +1,6 @@
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 
 set_option autoImplicit false
 noncomputable section

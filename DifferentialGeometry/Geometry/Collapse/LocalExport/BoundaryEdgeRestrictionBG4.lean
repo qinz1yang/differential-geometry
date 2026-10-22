@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJointBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RestRimConjBC3e
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJointBG4
 
 set_option autoImplicit false
 

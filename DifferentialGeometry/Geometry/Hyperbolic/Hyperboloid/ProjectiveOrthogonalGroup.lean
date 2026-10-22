@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Topology.Algebra.ContinuousMonoidHom
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.StabilizerCompactness
 
 noncomputable section
 

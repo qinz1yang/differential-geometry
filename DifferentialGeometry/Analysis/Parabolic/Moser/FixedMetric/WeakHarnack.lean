@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
 import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.ReverseHolder
+import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
 
 noncomputable section
 

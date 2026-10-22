@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
 set_option autoImplicit false
 

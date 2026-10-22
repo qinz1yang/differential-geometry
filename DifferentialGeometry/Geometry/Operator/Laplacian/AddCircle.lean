@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.AddCircle
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 open scoped Manifold ContDiff

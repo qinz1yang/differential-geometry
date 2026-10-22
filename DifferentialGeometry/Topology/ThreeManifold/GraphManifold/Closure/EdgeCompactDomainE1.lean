@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeFibreDiskE0
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false
 

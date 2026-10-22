@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 
 set_option autoImplicit false
 

@@ -1,4 +1,7 @@
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Elliptic

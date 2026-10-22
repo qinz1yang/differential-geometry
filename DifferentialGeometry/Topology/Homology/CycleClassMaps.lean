@@ -1,4 +1,5 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
 import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
 
 noncomputable section

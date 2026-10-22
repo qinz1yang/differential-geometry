@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
+import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairDerivative
 
 noncomputable section
 open Set Filter Topology

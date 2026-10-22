@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 import DifferentialGeometry.Topology.Manifold.AddCircle
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 noncomputable section
 

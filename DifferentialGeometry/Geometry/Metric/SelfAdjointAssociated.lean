@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.LieGroup.Representation.SelfAdjoint
-import DifferentialGeometry.Bundle.Associated.Topology
+import DifferentialGeometry.Topology.GroupAction.Hom
 
 noncomputable section
 

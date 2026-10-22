@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Difference
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
 
 set_option autoImplicit false
 

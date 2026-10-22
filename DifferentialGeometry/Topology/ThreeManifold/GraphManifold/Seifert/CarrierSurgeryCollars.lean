@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.Manifold.CollarFamily
 
 set_option autoImplicit false
 

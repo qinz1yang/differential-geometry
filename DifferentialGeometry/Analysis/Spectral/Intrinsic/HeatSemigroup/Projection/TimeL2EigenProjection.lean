@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
 
 open DifferentialGeometry.Geometry.Curvature
 

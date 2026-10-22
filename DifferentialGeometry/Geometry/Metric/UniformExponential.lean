@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniformFiberInjectivity
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import DifferentialGeometry.Geometry.Metric.UniformFiberInjectivity
 
 noncomputable section
 

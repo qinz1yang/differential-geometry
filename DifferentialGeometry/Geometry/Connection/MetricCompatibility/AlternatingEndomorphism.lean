@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
 import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
 
 noncomputable section
 

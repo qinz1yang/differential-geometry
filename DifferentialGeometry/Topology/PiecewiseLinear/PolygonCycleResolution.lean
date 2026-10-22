@@ -6,8 +6,8 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.Homology.CompactChainSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactSubsurfaceNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceHomologyRange
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusSeparatingSubsurface
+import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceHomologyRange
 
 open Set Topology
 open scoped BigOperators ContinuousMap

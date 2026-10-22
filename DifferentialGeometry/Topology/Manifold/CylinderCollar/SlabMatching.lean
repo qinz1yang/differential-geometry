@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoorientedExtension
 import DifferentialGeometry.Topology.Homeomorph.ProductBand
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoorientedExtension
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 
 open Set Function Topology
 open scoped Manifold ContDiff

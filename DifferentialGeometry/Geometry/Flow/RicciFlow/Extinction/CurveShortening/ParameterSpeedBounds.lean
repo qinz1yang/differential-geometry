@@ -1,11 +1,8 @@
+import DifferentialGeometry.Analysis.ODE.ScalarParameterDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthTensorBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RicciDerivativeBounds
-import DifferentialGeometry.Analysis.ODE.ScalarParameterDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RicciDerivativeBounds
 
 open Set
 open scoped Manifold ContDiff

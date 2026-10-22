@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.VectorField
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
 noncomputable section
 

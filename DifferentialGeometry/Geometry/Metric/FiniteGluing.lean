@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 
 set_option autoImplicit false
 noncomputable section

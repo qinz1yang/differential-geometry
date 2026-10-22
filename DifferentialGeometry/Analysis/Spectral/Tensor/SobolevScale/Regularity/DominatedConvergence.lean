@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 import Mathlib.Analysis.Normed.Group.Tannery
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open Manifold Set Filter

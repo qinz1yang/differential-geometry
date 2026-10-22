@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateCutAssemblyReal_S31
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BlockCoreSlice_S28
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleMain
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 set_option autoImplicit false
 

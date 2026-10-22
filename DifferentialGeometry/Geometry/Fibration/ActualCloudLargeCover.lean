@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherenceApplications
+import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 import DifferentialGeometry.Geometry.Metric.LargeCloudCoverBindings
 
 set_option autoImplicit false

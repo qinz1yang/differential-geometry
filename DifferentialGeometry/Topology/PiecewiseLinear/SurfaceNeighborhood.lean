@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
 
 open Set Topology
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
 set_option autoImplicit false
 

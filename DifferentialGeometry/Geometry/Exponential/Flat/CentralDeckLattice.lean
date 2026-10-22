@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 import Mathlib.Analysis.InnerProductSpace.Dual
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
 set_option autoImplicit false
 

@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticResidual
 import DifferentialGeometry.Analysis.Complex.HolomorphicMoments
+import DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RecoveryStationarity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
 
 section
 

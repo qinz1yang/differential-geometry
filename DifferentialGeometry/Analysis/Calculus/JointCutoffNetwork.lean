@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.JointCutoffBounds
-import DifferentialGeometry.Analysis.Calculus.WeightedCoordinateCutoff
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Analysis.Calculus.CompositionBounds
+import DifferentialGeometry.Analysis.Calculus.JointCutoffBounds
+import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+import DifferentialGeometry.Analysis.Calculus.WeightedCoordinateCutoff
 
 set_option autoImplicit false
 

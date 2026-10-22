@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 
 open DifferentialGeometry.Geometry.Connection
 

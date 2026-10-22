@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
 set_option autoImplicit false
 noncomputable section

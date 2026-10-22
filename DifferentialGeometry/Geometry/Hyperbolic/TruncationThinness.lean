@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphBalls
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
+import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphBalls
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
 
 set_option autoImplicit false
 

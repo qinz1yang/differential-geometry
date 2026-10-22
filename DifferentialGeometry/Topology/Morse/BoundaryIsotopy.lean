@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
 import DifferentialGeometry.Topology.Diffeomorph.BoundaryFlow
+import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
+import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
 import DifferentialGeometry.Topology.Morse.BoundaryRegularVectorField
 import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
-import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
 
 open scoped ContDiff Manifold Topology
 

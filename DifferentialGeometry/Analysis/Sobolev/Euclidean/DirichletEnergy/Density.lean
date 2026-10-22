@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Integrability
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 
 noncomputable section
 open Set Filter MeasureTheory

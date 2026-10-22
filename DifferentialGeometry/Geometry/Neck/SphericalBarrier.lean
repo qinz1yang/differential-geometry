@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
 import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+import DifferentialGeometry.Geometry.Neck.SpatialChart
+import DifferentialGeometry.Topology.Embedding.Factor
+import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 
 open private exists_compactDomain_of_cylinder_slab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 

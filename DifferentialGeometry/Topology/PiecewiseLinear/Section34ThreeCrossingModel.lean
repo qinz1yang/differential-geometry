@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
 open Set

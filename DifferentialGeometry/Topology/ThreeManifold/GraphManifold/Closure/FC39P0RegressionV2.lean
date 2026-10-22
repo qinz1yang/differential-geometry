@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCornersDry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Regression
 
 set_option autoImplicit false
 

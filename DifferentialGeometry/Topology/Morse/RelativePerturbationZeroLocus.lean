@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationDifferential
-import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
 import DifferentialGeometry.Topology.Morse.CriticalImageNull
+import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
+import DifferentialGeometry.Topology.Morse.RelativePerturbationDifferential
 
 set_option autoImplicit false
 noncomputable section

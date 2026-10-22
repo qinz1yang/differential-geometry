@@ -1,8 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 
 set_option autoImplicit false
 

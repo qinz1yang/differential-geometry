@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Pi
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
+import DifferentialGeometry.Topology.Manifold.Pi
 
 open scoped ContDiff Manifold
 

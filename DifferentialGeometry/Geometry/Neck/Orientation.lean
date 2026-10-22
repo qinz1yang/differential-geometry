@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import DifferentialGeometry.Geometry.Metric.CylinderAxial
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 set_option autoImplicit false
 noncomputable section

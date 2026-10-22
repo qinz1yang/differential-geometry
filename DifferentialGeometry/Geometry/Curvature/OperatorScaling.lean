@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import Mathlib.Basic.Real.Pointwise
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 set_option autoImplicit false
 noncomputable section

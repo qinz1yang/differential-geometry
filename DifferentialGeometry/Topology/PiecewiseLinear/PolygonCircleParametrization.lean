@@ -5,7 +5,8 @@ Authors: Yuan Liao
 -/
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
+import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

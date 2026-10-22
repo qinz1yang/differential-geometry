@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
+import Mathlib
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import Mathlib.Tactic.FieldSimp
 import DifferentialGeometry.Geometry.Comparison.Variation.Curve.TangentVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalLift
-import Mathlib.Tactic.FieldSimp
 
 noncomputable section
 

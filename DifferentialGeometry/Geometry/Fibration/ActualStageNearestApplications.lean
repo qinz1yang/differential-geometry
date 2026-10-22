@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestApplications
 

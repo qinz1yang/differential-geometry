@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolumeLimit_O5
-import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 set_option autoImplicit false
 noncomputable section

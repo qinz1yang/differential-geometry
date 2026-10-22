@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 
 set_option autoImplicit false
 

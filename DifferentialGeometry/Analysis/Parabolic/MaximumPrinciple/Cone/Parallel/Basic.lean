@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.InnerDual
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
 

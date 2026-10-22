@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6A12TopV8FnActualS14CXW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6A12TopV8FnActualCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12StrongCoarsenC11G7B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCHN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HaccuracyTowerC12C
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpbaseV8P6HV8
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreDefP6TC
 
 set_option autoImplicit false
 

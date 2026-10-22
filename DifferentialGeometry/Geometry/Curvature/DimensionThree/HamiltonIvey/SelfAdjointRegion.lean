@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 import Mathlib.Analysis.Matrix.Hermitian
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 
 noncomputable section
 open scoped RealInnerProductSpace

@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 noncomputable section
 open Bundle Set

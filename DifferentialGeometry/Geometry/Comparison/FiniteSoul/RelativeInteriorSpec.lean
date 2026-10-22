@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 
 set_option autoImplicit false
 

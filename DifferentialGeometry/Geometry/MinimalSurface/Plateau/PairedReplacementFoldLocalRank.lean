@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedReplacementFold
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

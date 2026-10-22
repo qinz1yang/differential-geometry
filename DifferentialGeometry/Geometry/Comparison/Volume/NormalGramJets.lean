@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Power
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialGramJets
 import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartSmoothness
+import DifferentialGeometry.Geometry.Comparison.Volume.RadialGramJets
 
 noncomputable section
 

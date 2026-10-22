@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.Interval.SignedCoordinate
-import DifferentialGeometry.Topology.VectorField.InwardCollarOutwardization
+import DifferentialGeometry.Topology.VectorField.CollarExtension
+import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
 set_option autoImplicit false
 noncomputable section

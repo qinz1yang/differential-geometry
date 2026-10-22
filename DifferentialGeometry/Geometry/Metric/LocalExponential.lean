@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

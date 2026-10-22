@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 
 open DifferentialGeometry.TensorMetric
   (tensor00Scalar

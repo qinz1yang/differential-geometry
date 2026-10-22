@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPatches
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCoordinates
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPatches
 
 set_option autoImplicit false
 

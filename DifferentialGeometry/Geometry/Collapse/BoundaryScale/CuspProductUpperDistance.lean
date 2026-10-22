@@ -1,9 +1,8 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 

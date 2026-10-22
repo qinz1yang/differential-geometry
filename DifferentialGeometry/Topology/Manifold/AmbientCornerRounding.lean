@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Homeomorph.ChartExtension
 import DifferentialGeometry.Topology.Manifold.ComplementarySectorRounding
-import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
 
 open Set Metric
 open scoped ContDiff Manifold Topology

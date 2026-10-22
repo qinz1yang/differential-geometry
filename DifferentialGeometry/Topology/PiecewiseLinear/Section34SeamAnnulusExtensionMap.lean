@@ -1,4 +1,21 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionComplement
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 
 open Set
 

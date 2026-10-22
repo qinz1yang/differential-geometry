@@ -1,6 +1,6 @@
+import Mathlib.Data.Nat.Choose.Sum
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import Mathlib.Data.Nat.Choose.Sum
 
 noncomputable section
 open Bundle Manifold Set

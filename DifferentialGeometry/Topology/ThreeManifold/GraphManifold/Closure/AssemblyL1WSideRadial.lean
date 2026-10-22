@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1StandardFacts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideCompress
 
 set_option autoImplicit false

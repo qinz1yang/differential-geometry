@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimClosedComponent
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimLoopCircleZSP35
 
 set_option autoImplicit false

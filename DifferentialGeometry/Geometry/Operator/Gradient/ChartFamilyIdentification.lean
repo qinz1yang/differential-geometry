@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
 import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
 
 noncomputable section
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.TangentScaling
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 noncomputable section

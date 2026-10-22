@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryExitsKernelLND
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStage74Applications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSphereInhabitant74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ExitsKernelU74ApplicationsLND
 
 set_option autoImplicit false

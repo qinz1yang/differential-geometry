@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
 
 set_option autoImplicit false
 noncomputable section

@@ -1,22 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecovery
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
+import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecovery
+import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
 import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
 section
 

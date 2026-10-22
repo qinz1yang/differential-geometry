@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
 
 set_option autoImplicit false
 

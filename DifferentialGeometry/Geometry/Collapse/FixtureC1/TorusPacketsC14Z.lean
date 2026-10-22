@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdapted
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 

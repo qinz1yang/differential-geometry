@@ -1,6 +1,6 @@
+import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.Morse.CriticalPoints
 import DifferentialGeometry.Topology.Order.FiniteSeparation
-import Mathlib.Topology.Order.IntermediateValue
 
 open Set
 open scoped Manifold ContDiff

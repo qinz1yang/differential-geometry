@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialLoopBase
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 
 set_option autoImplicit false
 noncomputable section

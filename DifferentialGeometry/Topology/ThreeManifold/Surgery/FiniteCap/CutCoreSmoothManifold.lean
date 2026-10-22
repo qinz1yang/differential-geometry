@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreCollarToInterior
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorToCollar
 
 set_option autoImplicit false

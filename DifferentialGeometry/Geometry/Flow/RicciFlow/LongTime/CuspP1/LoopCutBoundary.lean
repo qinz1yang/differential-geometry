@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopCutPL
+import DifferentialGeometry.Topology.Connected.LocalSeparation
+import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 
 set_option autoImplicit false
 

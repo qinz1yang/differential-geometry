@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.CapSeparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Neck.CapSeparation
 
 set_option autoImplicit false
 

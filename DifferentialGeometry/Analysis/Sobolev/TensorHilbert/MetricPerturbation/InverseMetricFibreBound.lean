@@ -1,4 +1,6 @@
+import Mathlib
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
+import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

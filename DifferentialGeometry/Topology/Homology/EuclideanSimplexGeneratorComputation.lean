@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassMinimalHypotheses
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Metric Set Module

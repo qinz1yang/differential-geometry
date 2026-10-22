@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovCore_O35
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovCore_O35
 
 set_option autoImplicit false
 

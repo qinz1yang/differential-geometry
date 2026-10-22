@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.BallPasting
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import Mathlib
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartFilling
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import DifferentialGeometry.Topology.MetricSpace.BallPasting
 
 section
 

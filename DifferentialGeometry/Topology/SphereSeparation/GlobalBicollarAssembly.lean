@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSeparationAssembly
 import DifferentialGeometry.Topology.SphereSeparation.NestingSeparation
+import DifferentialGeometry.Topology.SphereSeparation.SeparationAssembly
 import DifferentialGeometry.Topology.SphereSeparation.TubularBicollar
+import DifferentialGeometry.Topology.SphereSeparation.TubularExcision
 
 set_option autoImplicit false
 

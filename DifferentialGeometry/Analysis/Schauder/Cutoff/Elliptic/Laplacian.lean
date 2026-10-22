@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
+import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section
 

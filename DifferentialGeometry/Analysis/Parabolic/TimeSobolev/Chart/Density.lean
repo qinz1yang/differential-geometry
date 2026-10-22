@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
 import DifferentialGeometry.Topology.Manifold.NormalSectionSubmersion
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
 
 set_option autoImplicit false
 noncomputable section

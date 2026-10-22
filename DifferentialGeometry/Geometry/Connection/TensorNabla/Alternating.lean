@@ -1,9 +1,15 @@
-import DifferentialGeometry.Tensor.Alternating.BundleComp
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Tensor.Alternating.BundleMaps
+import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
+import DifferentialGeometry.Tensor.Alternating.BundleComp
+import DifferentialGeometry.Tensor.Alternating.BundleMaps
 import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 
 set_option autoImplicit false
 

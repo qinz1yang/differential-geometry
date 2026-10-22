@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Defs
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import DifferentialGeometry.Analysis.Integration.CauchyPeak
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Topology.Morse.Defs
 
 set_option autoImplicit false
 

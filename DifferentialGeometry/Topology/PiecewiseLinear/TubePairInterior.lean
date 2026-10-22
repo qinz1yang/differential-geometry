@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.TubeCenteredPrismCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 
 open Set Topology
 

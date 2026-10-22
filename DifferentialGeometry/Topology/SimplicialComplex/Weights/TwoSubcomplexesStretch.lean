@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
 import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveStretch
 import DifferentialGeometry.Topology.SimplicialComplex.Weights.VertexCoordinates
-import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
 
 namespace DifferentialGeometry.Topology.Engulfing
 

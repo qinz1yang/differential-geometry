@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureBounds
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.FiniteRegularity
 
 set_option autoImplicit false
 

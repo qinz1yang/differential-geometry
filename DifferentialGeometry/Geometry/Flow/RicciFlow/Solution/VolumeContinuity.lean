@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramContinuity
 import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramContinuity
 
 noncomputable section
 

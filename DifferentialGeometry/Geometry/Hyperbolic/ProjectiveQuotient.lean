@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.Instances.Quotient
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
 import DifferentialGeometry.Geometry.Hyperbolic.Quotient
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
 noncomputable section
 

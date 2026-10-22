@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.ScalarGaussTrace
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.ScalarGaussTrace
 
 set_option autoImplicit false
 noncomputable section

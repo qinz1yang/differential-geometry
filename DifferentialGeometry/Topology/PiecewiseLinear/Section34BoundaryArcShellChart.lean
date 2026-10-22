@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
 import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BigonChartTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 
 open Set Topology
 

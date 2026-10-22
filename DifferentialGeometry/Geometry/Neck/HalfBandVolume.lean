@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.VolumeComparison
 import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+import DifferentialGeometry.Geometry.Neck.VolumeComparison
 
 noncomputable section
 

@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialEquivalence
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandTargetTrace
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialEquivalence
 
 open Set
 

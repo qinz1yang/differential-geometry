@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.PuncturedConnected
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.PuncturedConnected
 
 noncomputable section
 

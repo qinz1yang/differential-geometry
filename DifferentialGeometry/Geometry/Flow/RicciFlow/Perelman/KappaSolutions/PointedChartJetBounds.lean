@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformCovariantBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
 set_option autoImplicit false
 

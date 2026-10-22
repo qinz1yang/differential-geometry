@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
 
 set_option autoImplicit false
 noncomputable section

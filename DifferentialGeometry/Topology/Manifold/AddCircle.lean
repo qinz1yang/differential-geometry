@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
-import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.Trace
+import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
 
 noncomputable section
 

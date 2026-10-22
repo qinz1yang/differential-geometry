@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Coordinates.OrthogonalCurve
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
 import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 noncomputable section
 open Set Filter Bundle Manifold

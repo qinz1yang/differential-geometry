@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
 noncomputable section
 

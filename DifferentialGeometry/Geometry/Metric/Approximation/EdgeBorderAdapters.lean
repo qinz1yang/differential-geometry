@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
-import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
+import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
 set_option autoImplicit false

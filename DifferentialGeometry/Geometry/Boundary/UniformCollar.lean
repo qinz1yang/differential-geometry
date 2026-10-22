@@ -1,6 +1,6 @@
+import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import Mathlib.Topology.Order.Compact
 
 noncomputable section
 open Set Filter Function Topology Manifold

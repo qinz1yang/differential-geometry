@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
 noncomputable section
 

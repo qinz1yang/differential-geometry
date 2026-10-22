@@ -5,7 +5,6 @@ Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 
 open Set
 

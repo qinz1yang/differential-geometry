@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
+import Mathlib.Topology.CompactOpen
 import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
 import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import Mathlib.Topology.CompactOpen
 
 set_option autoImplicit false
 

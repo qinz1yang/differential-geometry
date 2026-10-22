@@ -1,5 +1,12 @@
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 noncomputable section
 

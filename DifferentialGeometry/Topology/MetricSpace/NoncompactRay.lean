@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
 set_option autoImplicit false
 

@@ -1,10 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreSurvivorLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeInputs
-import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
 attribute [local instance]
   DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.coreCharts

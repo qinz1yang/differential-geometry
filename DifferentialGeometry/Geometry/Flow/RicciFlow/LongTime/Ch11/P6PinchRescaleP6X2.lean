@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeRecord_P6M
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistoryRescale_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 
 set_option autoImplicit false
 

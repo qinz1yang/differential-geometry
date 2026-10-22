@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Gradient.Normalized
-import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
 import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
-import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
+import DifferentialGeometry.Geometry.Gradient.Normalized
 
 noncomputable section
 open scoped ContDiff Manifold Topology

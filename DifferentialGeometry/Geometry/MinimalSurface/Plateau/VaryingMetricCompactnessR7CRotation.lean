@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryCap
+import Mathlib
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 set_option autoImplicit false
 

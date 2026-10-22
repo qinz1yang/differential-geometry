@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.HingeModel
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+import DifferentialGeometry.Geometry.Comparison.HingeModel
 
 set_option autoImplicit false
 

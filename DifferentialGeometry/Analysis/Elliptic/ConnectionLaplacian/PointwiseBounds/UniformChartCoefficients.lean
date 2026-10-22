@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalSecondDerivativeFormula
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

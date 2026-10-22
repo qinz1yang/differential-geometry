@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 
 noncomputable section
 open MeasureTheory Filter Set

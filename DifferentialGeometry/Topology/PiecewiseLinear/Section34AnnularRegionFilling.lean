@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
 
 open Set
 

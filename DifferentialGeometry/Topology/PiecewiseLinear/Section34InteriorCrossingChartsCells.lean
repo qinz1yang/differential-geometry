@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorCrossingCharts
+import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorCrossingCharts
 
 open Set Topology
 

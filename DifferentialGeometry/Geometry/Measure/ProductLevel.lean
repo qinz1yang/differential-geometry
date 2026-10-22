@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.ChartVolume
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Geometry.Measure.ChartVolume
 
 set_option autoImplicit false
 noncomputable section

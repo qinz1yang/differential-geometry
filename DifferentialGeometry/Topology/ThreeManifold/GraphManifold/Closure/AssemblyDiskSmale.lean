@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
-import DifferentialGeometry.Topology.Manifold.ChartSupportedIsotopy
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
 set_option autoImplicit false
 

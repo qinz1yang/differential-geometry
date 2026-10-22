@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Handle.Basic
+import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.Handle.Duality
 import DifferentialGeometry.Topology.Homotopy.ClosedCell
 import DifferentialGeometry.Topology.Homotopy.Interval

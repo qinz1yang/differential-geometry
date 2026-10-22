@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
 
 noncomputable section
 

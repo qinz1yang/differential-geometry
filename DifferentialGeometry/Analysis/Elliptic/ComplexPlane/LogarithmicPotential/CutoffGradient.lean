@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.CutoffPoisson
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.CutoffPoisson
 
 set_option autoImplicit false
 

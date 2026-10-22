@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 
 set_option autoImplicit false
 noncomputable section

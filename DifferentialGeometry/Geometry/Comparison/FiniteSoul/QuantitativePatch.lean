@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
 
 set_option autoImplicit false
 

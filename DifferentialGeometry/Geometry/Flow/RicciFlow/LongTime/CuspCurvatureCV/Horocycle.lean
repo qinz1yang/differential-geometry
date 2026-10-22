@@ -1,8 +1,6 @@
+import DifferentialGeometry.Geometry.Connection.OpenTarget
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.NormalKernel
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
-import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 noncomputable section

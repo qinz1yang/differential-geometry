@@ -1,9 +1,35 @@
 import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.Riemannian.PathELength
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
+import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Tensor.RSTensor.Defs
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 

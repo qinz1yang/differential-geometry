@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
-import DifferentialGeometry.Topology.Connected.ComponentFilling
 
 noncomputable section
 open Set Manifold

@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

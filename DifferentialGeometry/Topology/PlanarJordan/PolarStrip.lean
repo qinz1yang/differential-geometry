@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing
 
 open Set Metric Filter
 open scoped Topology ContDiff

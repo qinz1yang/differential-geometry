@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PositiveDefinitePerturbation
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomTensorRSFiberNorm
+import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.Analysis.Normed.Operator.Mul
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 
 noncomputable section
 

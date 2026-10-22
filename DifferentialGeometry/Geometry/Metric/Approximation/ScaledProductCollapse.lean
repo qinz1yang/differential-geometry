@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

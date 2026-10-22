@@ -1,10 +1,10 @@
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
+import DifferentialGeometry.Geometry.Curvature.ModelChange
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Curvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRank
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCoverRankThree
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangCompactness
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Curvature.ModelChange
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
 import DifferentialGeometry.Geometry.Operator.ModelChange
 
 set_option autoImplicit false

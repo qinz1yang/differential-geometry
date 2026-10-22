@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrameIndependentOperator
 
 open DifferentialGeometry.TensorMetric

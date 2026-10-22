@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
 import Mathlib.Algebra.Ring.Int.Parity
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Trace
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowContractC11SH
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AlphaHalfMarginC11AL
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.HdistCondAnySeedC11G3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AlphaHalfMarginC11AL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ShallowContractC11SH
 
 set_option autoImplicit false
 

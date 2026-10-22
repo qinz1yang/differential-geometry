@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
 
 set_option autoImplicit false
 

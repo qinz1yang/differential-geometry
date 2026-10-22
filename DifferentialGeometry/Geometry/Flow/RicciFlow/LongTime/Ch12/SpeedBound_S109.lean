@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.QuasiIsometry_S109
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyFinal_S15
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCX3ExtNoSpeed_S109
 
 set_option autoImplicit false
 

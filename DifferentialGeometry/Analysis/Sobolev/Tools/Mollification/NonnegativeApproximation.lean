@@ -1,7 +1,7 @@
+import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.CompactSupport
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LipschitzApproximation
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Support
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.CompactSupport
-import Mathlib.Analysis.SpecificLimits.Basic
 
 noncomputable section
 

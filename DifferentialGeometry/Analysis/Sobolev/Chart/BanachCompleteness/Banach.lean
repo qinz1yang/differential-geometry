@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Normed.Group.NullSubmodule
 import Mathlib.Analysis.Normed.Group.Uniform
+import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 
 noncomputable section
 

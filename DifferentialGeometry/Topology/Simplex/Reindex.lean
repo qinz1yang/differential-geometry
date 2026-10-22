@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.VertexMap
 import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+import DifferentialGeometry.Topology.Simplex.VertexMap
 
 set_option autoImplicit false
 noncomputable section

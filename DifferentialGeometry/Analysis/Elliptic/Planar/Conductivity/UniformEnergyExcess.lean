@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Asymptotics.CoupledEnergyExcess
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.PrescribedFrozenReplacement
-import DifferentialGeometry.External.DeGiorgi.Localization
 
 set_option autoImplicit false
 

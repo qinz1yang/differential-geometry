@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
 import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
 
 noncomputable section
 open Set Filter

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import Mathlib.Analysis.Complex.RealDeriv
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 noncomputable section
 

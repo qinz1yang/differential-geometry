@@ -1,4 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option autoImplicit false
 

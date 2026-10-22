@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 
 set_option autoImplicit false
 

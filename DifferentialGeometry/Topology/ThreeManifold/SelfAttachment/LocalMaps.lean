@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 
 set_option autoImplicit false
 noncomputable section

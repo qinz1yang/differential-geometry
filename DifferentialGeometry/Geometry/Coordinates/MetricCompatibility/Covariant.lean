@@ -1,4 +1,7 @@
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 open DifferentialGeometry.Geometry.Curvature
 

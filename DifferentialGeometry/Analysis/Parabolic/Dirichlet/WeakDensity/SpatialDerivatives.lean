@@ -1,9 +1,9 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityGradientEquation
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Extension
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Restriction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedDivergenceSource
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedGradientSource
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
 
 noncomputable section
 

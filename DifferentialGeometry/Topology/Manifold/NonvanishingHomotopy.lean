@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ComplexLogarithm
 import Mathlib.Geometry.Manifold.Algebra.SMul
-import DifferentialGeometry.Topology.Connected.BallComplement
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.MetricSpace.ProperSpace
+import DifferentialGeometry.Topology.Connected.BallComplement
+import DifferentialGeometry.Topology.Manifold.ComplexLogarithm
 
 noncomputable section
 open Set Filter Topology

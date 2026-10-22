@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolumeLimit_O5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GronwallLog_S45
 
 set_option autoImplicit false
 

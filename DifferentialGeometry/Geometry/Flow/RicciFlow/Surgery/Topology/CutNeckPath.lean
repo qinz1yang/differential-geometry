@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
+import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
 
 noncomputable section
 

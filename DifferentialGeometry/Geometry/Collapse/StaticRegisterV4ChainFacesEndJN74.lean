@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesM2JN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHorizontalDisksJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimSmoothJN74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 
 set_option autoImplicit false
 

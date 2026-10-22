@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskTransportK8
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAreaTransportK8
+import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskTransportK8
 
 set_option autoImplicit false
 noncomputable section

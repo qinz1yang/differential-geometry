@@ -1,9 +1,9 @@
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
 
 section
 

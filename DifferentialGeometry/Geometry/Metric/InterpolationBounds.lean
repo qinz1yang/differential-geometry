@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
+import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
 noncomputable section
 

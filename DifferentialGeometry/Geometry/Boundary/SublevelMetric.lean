@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.Morse.SublevelBoundaryDiffeomorph
-import DifferentialGeometry.Topology.Morse.LevelSetInclusion
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 import DifferentialGeometry.Geometry.Metric.ModelChange
-import DifferentialGeometry.Topology.Morse.CriticalPoints
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Topology.Morse.LevelSetInclusion
+import DifferentialGeometry.Topology.Morse.SublevelBoundaryDiffeomorph
 
 namespace DifferentialGeometry.Topology.Morse
 

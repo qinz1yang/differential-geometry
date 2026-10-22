@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Lipschitz
-import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
-import DifferentialGeometry.Geometry.Measure.Area.DiskExtensionSupport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbe
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import Mathlib.Analysis.InnerProductSpace.Dual
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Lipschitz
+import DifferentialGeometry.Geometry.Measure.Area.DiskExtensionSupport
 import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbe
+import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
 
 section
 

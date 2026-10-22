@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksSlices
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksFlip
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksBallChart
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksFlip
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksSlices
 
 set_option autoImplicit false
 

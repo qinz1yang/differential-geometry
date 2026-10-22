@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonCompactSupport
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildTerminalDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
 
 noncomputable section
 open Set Bundle Manifold

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Fibration.ActualCfs26RowCFSB
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainE
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneZeroBlock
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualCfs26RowCFSB
 
 set_option autoImplicit false
 

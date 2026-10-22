@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.DiscardedSideGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
 
 set_option autoImplicit false
 

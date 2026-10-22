@@ -1,7 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCornerCollarExterior
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCornerNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 
 open Set Topology
 

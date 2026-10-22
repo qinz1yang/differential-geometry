@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.Basic
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.LieCorrectionJets
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

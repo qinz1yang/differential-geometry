@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Displacement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Bernstein
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Analysis.Calculus.Displacement
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

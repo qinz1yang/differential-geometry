@@ -1,12 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
 set_option autoImplicit false
 noncomputable section

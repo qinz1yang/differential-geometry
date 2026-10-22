@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Tensor.RSTensor.RankZero
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+import DifferentialGeometry.Tensor.RSTensor.RankZero
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply separableFormAt
   separableFormAt_apply tensorInnerPointwise tensorInnerPointwise_0s_zero_arity)

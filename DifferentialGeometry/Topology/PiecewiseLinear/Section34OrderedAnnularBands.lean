@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleOrder
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandComponents
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleOrder
 
 open Set
 

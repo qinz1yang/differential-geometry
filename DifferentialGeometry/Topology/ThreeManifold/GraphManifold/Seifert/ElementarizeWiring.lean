@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 

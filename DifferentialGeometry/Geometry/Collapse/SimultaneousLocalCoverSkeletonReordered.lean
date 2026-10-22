@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignmentReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 
 set_option autoImplicit false
 

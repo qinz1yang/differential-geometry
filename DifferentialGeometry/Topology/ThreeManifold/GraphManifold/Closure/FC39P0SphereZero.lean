@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleBalls
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
 set_option autoImplicit false
 

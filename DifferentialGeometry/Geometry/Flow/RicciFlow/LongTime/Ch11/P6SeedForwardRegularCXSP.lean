@@ -1,11 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedPresentationCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedRestrictionCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedShiftP6B
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RegularCanonicalCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageRightST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBallForwardFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeWindowContinuity
-import DifferentialGeometry.Geometry.Measure.BallComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.S15.SliceBridgeC11S15
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HK03Bridge_S132
 
 set_option autoImplicit false
 

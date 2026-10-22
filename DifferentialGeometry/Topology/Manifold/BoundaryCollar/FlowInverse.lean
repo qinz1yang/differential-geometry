@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.HalfSpaceFlowBox
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SmoothInverse
 
 open Set Function Topology Filter Manifold

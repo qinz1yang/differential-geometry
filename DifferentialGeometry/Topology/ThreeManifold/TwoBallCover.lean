@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
 import DifferentialGeometry.Topology.ThreeManifold.BallCapTrim
+import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
 
 set_option autoImplicit false
 noncomputable section

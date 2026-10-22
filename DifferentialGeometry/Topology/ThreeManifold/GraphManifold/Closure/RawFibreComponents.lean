@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreBaseWithBoundaryExcision
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRestriction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
 set_option autoImplicit false
 

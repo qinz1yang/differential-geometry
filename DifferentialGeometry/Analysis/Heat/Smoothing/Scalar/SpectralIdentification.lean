@@ -1,22 +1,8 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.HeatOutput
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
 import DifferentialGeometry.Geometry.Connection.Laplacian.RankZero
-import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 import DifferentialGeometry.Tensor.RSTensor.RankZero
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply separableFormAt
   separableFormAt_apply tensorInnerPointwise tensorInnerPointwise_0s_zero_arity)

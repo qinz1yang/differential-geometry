@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.LpIdentity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 
 open DifferentialGeometry.Geometry.Curvature
 

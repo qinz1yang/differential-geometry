@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
 
 set_option autoImplicit false
 

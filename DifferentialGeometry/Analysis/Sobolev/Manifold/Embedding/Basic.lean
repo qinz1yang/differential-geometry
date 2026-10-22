@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Topology.Bornology.BoundedOperation
+import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 
 noncomputable section
 

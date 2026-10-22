@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
+import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

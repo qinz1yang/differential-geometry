@@ -1,11 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceTracedCone_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreDefP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12OfNarrowTupleC11A
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileDefsC11E
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ConeExclusion
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
-import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreDefP6TC
 
 set_option autoImplicit false
 noncomputable section

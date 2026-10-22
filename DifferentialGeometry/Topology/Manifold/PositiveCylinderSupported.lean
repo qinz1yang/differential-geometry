@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.TruncatedCylinderAnnulus
 import DifferentialGeometry.Topology.Manifold.CylinderAnnulusSupported
+import DifferentialGeometry.Topology.Manifold.TruncatedCylinderAnnulus
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightBinding
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KL
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleDifferential
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 
 set_option autoImplicit false
 

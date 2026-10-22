@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Operator.Divergence
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 
 namespace DifferentialGeometry.Geometry.Operator
 

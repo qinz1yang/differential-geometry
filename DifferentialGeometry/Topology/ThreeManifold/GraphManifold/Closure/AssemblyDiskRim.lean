@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
 import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
-import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 
 set_option autoImplicit false
 noncomputable section

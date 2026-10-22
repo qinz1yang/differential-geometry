@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowSpliceShiftC12X
+import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowDeepC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPortHGI
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 
 set_option autoImplicit false
 

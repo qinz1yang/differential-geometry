@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 
 set_option autoImplicit false
 

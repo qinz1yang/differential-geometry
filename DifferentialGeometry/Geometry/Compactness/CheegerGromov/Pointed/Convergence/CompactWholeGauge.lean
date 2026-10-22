@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.FixedDomain
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
-import DifferentialGeometry.Geometry.Metric.Convergence.Locality
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometryCanonical
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.FixedDomain
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricSeq
+import DifferentialGeometry.Geometry.Metric.Convergence.Locality
 
 set_option autoImplicit false
 

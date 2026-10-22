@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 
 set_option autoImplicit false
 

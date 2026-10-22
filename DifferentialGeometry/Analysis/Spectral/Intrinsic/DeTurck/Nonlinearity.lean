@@ -1,10 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Linearization
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+import Mathlib
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearOperatorNorm
+import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
 
 open DifferentialGeometry.TensorMetric (
   tensorInnerPointwise tensorPointwiseNorm)

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothTwo
 
 set_option autoImplicit false

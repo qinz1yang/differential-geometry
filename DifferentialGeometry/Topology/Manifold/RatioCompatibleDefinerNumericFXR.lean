@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.LineDistance
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Geometry.Comparison.LineDistance
 
 set_option autoImplicit false
 

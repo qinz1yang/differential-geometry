@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0507Slim
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Stage
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf06Axis
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 set_option autoImplicit false
 

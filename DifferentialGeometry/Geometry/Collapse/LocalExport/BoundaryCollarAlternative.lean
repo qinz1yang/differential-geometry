@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBCP03Unit
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Contract
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
 
 set_option autoImplicit false
 

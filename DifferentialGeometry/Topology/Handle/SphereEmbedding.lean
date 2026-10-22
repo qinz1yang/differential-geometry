@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.Embedding.CompactFrontier
 import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import DifferentialGeometry.Topology.Handle.BoundaryEmbedding

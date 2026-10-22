@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusClauseBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 
 set_option autoImplicit false
 

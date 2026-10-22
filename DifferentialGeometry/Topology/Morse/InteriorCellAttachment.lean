@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 import DifferentialGeometry.Topology.Morse.CellAttachment
+import DifferentialGeometry.Topology.Morse.InteriorRestriction
 import DifferentialGeometry.Topology.Morse.ModelTransport
 import DifferentialGeometry.Topology.Morse.SublevelRestriction
 

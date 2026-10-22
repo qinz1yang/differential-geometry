@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
 import Mathlib.RepresentationTheory.Continuous.Basic
+import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
 
 noncomputable section
 

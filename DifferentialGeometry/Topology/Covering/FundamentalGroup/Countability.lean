@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
-import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
 import Mathlib.Topology.Bases
 import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.Subpath
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
+import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
 
 open Set Function
 

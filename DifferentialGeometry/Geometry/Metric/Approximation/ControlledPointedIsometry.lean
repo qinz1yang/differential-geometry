@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 set_option autoImplicit false
 

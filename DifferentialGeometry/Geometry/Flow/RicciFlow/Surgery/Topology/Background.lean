@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
-import DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 noncomputable section
 

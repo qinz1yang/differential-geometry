@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferTable
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelCircle
 
 set_option autoImplicit false
 

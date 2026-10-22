@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.RayCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Geometry.Manifold.Instances.Sphere
 
 noncomputable section
 

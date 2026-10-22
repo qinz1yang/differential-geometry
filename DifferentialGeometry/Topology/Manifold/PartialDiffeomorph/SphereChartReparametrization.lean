@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
 import DifferentialGeometry.Topology.Diffeomorph.SphereExtension
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
 
 noncomputable section
 

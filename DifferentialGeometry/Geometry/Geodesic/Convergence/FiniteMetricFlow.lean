@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ChristoffelLimit
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 set_option autoImplicit false
 

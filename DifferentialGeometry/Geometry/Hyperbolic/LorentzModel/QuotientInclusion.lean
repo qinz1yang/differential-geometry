@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
 import DifferentialGeometry.Topology.Manifold.QuotientMap
 
 noncomputable section

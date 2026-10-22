@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Gluing.EventualAgreement
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
+import DifferentialGeometry.Topology.Manifold.Gluing.EventualAgreement
 import DifferentialGeometry.Topology.Maps.OpenCoordinateAgreement
 
 section

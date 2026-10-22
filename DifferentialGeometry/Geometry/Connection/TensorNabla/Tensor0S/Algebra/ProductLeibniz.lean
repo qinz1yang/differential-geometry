@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Tensor.Multilinear.Bundle.DomainPermutation
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
+import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 
 set_option autoImplicit false
 

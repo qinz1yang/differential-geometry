@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchEmbed
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.StageTransportRaw
 
 set_option autoImplicit false
 

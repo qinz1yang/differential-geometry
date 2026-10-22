@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
 
 noncomputable section

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
 
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateLines
 
 set_option autoImplicit false
 

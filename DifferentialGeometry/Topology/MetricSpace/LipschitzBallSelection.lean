@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
 set_option autoImplicit false
 open Set

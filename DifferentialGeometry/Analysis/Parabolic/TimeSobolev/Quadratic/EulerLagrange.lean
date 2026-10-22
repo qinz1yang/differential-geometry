@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 
 set_option autoImplicit false
 

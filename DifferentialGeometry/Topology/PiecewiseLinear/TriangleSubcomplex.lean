@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 
 open Set
 

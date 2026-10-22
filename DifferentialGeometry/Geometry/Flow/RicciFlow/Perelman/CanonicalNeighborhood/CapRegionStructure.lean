@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.PuncturedConnected
 
 section

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
 set_option autoImplicit false
 

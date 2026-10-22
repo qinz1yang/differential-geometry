@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
 import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
 
 set_option autoImplicit false
 

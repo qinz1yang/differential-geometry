@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 
 noncomputable section

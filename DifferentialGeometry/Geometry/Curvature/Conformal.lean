@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Connection
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Bundle.Section
 
 set_option autoImplicit false
 noncomputable section

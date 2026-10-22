@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
 
 noncomputable section
 

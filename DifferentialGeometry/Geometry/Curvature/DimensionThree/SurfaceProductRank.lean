@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureNullityRank
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 
 noncomputable section

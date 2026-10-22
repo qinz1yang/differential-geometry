@@ -1,6 +1,6 @@
+import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalProperEnd
 import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
-import Batteries.Tactic.OpenPrivate
 
 noncomputable section
 open Set Manifold

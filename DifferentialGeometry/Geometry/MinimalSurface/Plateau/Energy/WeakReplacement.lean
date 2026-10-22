@@ -1,12 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
+import DifferentialGeometry.Analysis.Integration.Lp.StrongConvergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Integrability
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
-import DifferentialGeometry.Analysis.Integration.Lp.StrongConvergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakLocalComparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroExtension
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Integrability
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakLocalComparison
 
 noncomputable section
 

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchInjection
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedCell
 
 open Set Topology

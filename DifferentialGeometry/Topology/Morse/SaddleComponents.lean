@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
+import Mathlib.Analysis.Convex.Topology
 import DifferentialGeometry.Topology.Connected.ComponentIn
 import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import Mathlib.Analysis.Convex.Topology
 
 open Set Metric
 open scoped Topology Manifold ContDiff

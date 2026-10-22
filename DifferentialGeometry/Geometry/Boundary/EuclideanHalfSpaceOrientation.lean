@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
 noncomputable section
 

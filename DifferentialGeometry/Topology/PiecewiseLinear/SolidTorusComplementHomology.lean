@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.Homology.CollaredCoverProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 import DifferentialGeometry.Topology.PiecewiseLinear.TorusBicollar
-import Mathlib.Analysis.Normed.Module.Connected
 
 open Set
 

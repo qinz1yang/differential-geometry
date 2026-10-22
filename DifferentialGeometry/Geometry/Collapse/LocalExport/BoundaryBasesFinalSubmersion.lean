@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 

@@ -1,8 +1,8 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentBandMatching
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentOrientedBands
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterMatchedAnnularRegion
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
 
 open Set
 

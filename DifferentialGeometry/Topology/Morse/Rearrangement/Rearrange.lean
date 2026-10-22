@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
 import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 
 namespace DifferentialGeometry.Topology
 

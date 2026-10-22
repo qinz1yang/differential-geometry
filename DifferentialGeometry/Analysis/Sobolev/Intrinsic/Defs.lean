@@ -1,15 +1,3 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
@@ -17,6 +5,13 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.Tactic.Cases
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 noncomputable section
 

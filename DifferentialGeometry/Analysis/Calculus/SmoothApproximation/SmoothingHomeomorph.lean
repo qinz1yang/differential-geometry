@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart
 import DifferentialGeometry.Analysis.Calculus.ContDiff.QuadraticJetZeroExtension
 import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
+import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart
 
 set_option autoImplicit false
 

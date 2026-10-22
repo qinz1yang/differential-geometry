@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteConePackage
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteCompactModelType
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteCompactModelType
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteConePackage
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 import DifferentialGeometry.Topology.Manifold.TransportedCarrier

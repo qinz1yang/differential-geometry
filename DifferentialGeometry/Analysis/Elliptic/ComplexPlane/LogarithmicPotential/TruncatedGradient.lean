@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
 
 set_option autoImplicit false
 noncomputable section

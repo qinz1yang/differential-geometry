@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
 
 set_option autoImplicit false
 

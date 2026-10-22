@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Staged
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Rows
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
+import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 

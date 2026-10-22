@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteEuclideanComparison
-import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
 import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
+import DifferentialGeometry.Geometry.Comparison.FiniteEuclideanComparison
 
 set_option autoImplicit false
 

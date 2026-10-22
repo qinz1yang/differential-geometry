@@ -1,9 +1,7 @@
+import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import DifferentialGeometry.Analysis.Estimates.Absorption
 import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Estimate
 import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
-import DifferentialGeometry.Analysis.Estimates.Absorption
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
 noncomputable section
 

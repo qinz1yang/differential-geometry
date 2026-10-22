@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SurgerySuppliesC11S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 
 set_option autoImplicit false
 noncomputable section

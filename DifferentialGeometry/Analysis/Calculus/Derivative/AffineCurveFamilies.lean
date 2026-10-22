@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 noncomputable section
 

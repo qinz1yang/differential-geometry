@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SlabForward_S147
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HBirthPt_S146
 
 set_option autoImplicit false
 

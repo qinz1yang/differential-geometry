@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
 import Mathlib.Analysis.Normed.Operator.Extend
+import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 noncomputable section
 

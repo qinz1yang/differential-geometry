@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Components
 
 set_option autoImplicit false

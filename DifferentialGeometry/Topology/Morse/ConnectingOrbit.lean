@@ -3,9 +3,9 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

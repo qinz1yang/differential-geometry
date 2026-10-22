@@ -1,8 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Noncollapse_CX7
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83StrainerVolume_CX7
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
-import DifferentialGeometry.Geometry.Comparison.UniformLiftedPacket
 
 set_option autoImplicit false
 

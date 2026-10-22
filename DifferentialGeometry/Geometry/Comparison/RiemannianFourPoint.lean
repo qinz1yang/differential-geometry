@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 import DifferentialGeometry.Geometry.Comparison.FourPoint
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 
 set_option autoImplicit false
 noncomputable section

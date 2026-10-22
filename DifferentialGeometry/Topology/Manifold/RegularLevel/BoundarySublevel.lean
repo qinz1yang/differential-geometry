@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
 import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
+import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
 
 set_option autoImplicit false
 noncomputable section

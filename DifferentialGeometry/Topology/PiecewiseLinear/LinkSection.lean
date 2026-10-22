@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkHalfSpace
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 
 open Set Topology

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrame
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
 set_option autoImplicit false
 

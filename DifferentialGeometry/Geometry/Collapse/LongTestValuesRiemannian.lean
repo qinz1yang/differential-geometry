@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.DirectionTestIntegration
-import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.DirectionTestIntegration
+import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
 import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false

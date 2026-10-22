@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.RegularZeroCoordinates
 import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
 
 set_option autoImplicit false

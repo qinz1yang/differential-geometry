@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 
 set_option autoImplicit false
 

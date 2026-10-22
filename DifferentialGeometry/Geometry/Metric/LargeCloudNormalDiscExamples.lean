@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscCoordinates
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
+import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscCoordinates
 
 set_option autoImplicit false
 noncomputable section

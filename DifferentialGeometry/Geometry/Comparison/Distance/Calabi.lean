@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
+import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.IntrinsicLocal
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

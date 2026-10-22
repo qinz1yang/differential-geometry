@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeCurvature
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCoverRankThree
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangCompactness
-import DifferentialGeometry.Geometry.Curvature.ModelChange
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeCurvature
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangCompactness
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
 import DifferentialGeometry.Geometry.Operator.ModelChange
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 set_option autoImplicit false
 noncomputable section

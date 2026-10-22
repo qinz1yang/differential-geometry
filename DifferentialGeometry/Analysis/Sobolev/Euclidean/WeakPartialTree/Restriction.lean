@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
 noncomputable section

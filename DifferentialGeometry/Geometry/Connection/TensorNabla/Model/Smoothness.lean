@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 
 namespace DifferentialGeometry

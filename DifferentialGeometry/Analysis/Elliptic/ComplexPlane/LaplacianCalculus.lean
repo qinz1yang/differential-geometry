@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 
 noncomputable section
 

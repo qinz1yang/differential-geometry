@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 

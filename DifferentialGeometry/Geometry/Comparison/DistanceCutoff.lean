@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 import DifferentialGeometry.Geometry.Comparison.DistanceFamily
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 noncomputable section
 

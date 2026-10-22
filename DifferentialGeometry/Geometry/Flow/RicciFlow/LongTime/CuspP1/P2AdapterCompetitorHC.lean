@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction

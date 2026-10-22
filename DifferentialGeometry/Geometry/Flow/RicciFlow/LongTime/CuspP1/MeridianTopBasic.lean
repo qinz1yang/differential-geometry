@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicPrimitiveBasic
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
+import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
 import DifferentialGeometry.Geometry.Metric.Cylinder.IsometryExtension
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialSplitting
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
-import DifferentialGeometry.Geometry.Operator.Pullback
 
 set_option autoImplicit false
 noncomputable section

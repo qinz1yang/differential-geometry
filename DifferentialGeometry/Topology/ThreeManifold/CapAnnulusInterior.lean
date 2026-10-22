@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,6 @@
 import DifferentialGeometry.Topology.Covering.Separation
 import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
 
 noncomputable section
 

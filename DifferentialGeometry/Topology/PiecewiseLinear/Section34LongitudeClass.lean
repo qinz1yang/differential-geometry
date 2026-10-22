@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingLongitudes
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingInTubeModel
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingLongitudes
 
 open Set DifferentialGeometry.Topology
 

@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
 

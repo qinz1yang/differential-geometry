@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 noncomputable section
 

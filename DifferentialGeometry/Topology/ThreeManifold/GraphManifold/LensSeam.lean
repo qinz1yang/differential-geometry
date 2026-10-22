@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
 set_option autoImplicit false
 noncomputable section

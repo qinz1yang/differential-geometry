@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
 
 noncomputable section
 

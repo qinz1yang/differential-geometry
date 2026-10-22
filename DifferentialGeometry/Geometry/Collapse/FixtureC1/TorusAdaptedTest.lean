@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusAdaptedLines
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusGeodesic
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 
 set_option autoImplicit false
 

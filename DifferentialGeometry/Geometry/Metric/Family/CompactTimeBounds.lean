@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
 
 noncomputable section
 

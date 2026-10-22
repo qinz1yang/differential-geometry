@@ -1,11 +1,8 @@
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import DifferentialGeometry.Analysis.Integration.Lp.AffineDilation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
 
 section
 

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.UniformFamily
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.FirstDerivativeUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.UniformFamily
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
 open DifferentialGeometry.Analysis.Spectral

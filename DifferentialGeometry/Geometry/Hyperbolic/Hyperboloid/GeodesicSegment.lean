@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 import Mathlib.Analysis.Convex.StrictConvexBetween
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
 
 noncomputable section
 

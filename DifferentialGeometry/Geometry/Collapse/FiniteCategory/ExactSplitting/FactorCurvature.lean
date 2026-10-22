@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ProductCurvature
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductRegularity
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ProductCurvature
 
 set_option autoImplicit false
 

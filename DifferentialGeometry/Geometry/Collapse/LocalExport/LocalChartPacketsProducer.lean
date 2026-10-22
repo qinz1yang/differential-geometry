@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleAdaptedKernels
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 
 set_option autoImplicit false
 

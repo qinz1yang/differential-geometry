@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 
 noncomputable section
 

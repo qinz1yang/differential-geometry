@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannAffinity
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 
 set_option autoImplicit false

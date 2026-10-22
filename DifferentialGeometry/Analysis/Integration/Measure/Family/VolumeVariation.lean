@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,7 @@
+import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
+import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvature_S41
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBarrierTransferA_O27
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferFinal_S40
 
 set_option autoImplicit false
 

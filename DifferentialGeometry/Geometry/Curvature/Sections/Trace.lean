@@ -1,3 +1,12 @@
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Tactic.Cases
 import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 import DifferentialGeometry.Tensor.RSTensor.Field
 

@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 import DifferentialGeometry.Analysis.Convex.LocalToGlobal
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
 set_option autoImplicit false
 

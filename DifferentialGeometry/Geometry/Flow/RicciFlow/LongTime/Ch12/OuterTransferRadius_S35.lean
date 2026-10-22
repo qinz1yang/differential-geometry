@@ -1,5 +1,5 @@
+import Mathlib
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
 
 set_option autoImplicit false
 noncomputable section

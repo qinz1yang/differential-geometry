@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Algebra.Structures
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
-import Mathlib.Geometry.Manifold.Algebra.Structures
 
 noncomputable section
 

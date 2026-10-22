@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
+import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
+import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
+import DifferentialGeometry.Geometry.Metric.Family.Stationary
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTraceContinuity
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
 set_option autoImplicit false
 noncomputable section

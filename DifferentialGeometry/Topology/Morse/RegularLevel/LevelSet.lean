@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.ChartedSpace
+import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 open scoped Manifold Topology
 

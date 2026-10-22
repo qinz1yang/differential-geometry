@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.Curve
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryAcceleration
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
-import DifferentialGeometry.Geometry.Curvature.Curve
 
 noncomputable section
 

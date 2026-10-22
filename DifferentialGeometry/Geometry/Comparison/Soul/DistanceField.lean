@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.RegularClosedComponents
 import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.Connected.RegularClosedComponents
 
 set_option autoImplicit false
 noncomputable section

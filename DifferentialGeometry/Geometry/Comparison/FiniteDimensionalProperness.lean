@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
-import DifferentialGeometry.Topology.MetricSpace.HopfRinow
 
 set_option autoImplicit false
 

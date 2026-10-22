@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 set_option autoImplicit false
 

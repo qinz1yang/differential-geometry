@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Thurston.ScrewLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
-import DifferentialGeometry.Geometry.Thurston.ScrewLift
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 set_option autoImplicit false
 

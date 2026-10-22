@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.MetricComparison
 

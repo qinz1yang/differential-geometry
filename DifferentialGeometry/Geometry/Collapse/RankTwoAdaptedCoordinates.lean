@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RankTwoProductAnchors
-import DifferentialGeometry.Geometry.Collapse.RankTwoCoordinateKernel
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+import DifferentialGeometry.Geometry.Collapse.RankTwoCoordinateKernel
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RankTwoProductAnchors
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
 set_option autoImplicit false
 noncomputable section

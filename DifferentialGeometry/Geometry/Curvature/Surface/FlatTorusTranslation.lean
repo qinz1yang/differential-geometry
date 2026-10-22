@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
+import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
 
 set_option autoImplicit false
 

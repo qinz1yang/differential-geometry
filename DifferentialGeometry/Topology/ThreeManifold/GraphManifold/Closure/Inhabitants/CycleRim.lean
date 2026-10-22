@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 
 set_option autoImplicit false
 

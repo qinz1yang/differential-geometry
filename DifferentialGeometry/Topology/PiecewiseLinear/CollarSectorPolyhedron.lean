@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
 import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 
 open Set

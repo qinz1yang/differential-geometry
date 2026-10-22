@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutBoundaryDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DerivativeAssembly
 
 set_option autoImplicit false
 

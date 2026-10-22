@@ -1,9 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
 set_option autoImplicit false
 

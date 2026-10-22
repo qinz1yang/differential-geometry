@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
 import Mathlib.Analysis.Convex.Deriv
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
 
 set_option autoImplicit false
 

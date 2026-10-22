@@ -1,7 +1,9 @@
 
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.LinearAlgebra.Determinant
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 
 noncomputable section
 

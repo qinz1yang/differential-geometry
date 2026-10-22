@@ -2,8 +2,8 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
 
 noncomputable section
 

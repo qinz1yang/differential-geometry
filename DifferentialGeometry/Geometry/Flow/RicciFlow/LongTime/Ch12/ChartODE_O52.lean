@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartConnection_O52
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Prod
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartConnection_O52
 
 set_option autoImplicit false
 

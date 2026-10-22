@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FreshRescaleP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinchGateLateP6HP2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FreshRescaleConsumersP6JA
 
 set_option autoImplicit false
 

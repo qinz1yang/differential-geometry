@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
 import DifferentialGeometry.Topology.Homology.CubeSphereGenerator
+import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
 
 noncomputable section
 

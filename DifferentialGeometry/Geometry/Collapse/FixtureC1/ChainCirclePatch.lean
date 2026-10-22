@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterRows
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainJA
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 
 set_option autoImplicit false

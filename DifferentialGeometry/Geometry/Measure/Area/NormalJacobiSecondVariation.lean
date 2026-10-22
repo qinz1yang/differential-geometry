@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
 import DifferentialGeometry.Geometry.Measure.Area.NormalSecondVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
 
 set_option autoImplicit false
 noncomputable section

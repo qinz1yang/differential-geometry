@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
+import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 namespace DifferentialGeometry.Topology.Morse
 

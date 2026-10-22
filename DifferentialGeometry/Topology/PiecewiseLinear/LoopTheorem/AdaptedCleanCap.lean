@@ -3,14 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostCleanDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
 
 open Set Topology
 

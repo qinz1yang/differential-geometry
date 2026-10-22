@@ -1,4 +1,18 @@
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Tensor.RSTensor.Field
 
 open DifferentialGeometry.Geometry.Curvature
 

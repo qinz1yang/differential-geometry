@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Geodesic.Ray
+import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
 set_option autoImplicit false
 

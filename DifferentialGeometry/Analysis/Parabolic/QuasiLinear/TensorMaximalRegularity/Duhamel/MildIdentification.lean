@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
 import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
 
 noncomputable section
 

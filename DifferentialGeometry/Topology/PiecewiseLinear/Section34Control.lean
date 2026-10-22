@@ -3,13 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CarrierSupportLocallyFinite
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteCover
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Statements
-import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsLocallyFinitePLPieceInOfIsOpen
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteCover
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CarrierSupportLocallyFinite
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34Statements
 import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
 
 open Set Topology

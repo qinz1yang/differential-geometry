@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 
 set_option autoImplicit false
 

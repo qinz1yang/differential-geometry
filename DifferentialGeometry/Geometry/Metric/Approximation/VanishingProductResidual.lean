@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
+import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
+import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 

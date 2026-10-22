@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ConformalCoefficientIM6
 import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlaneWS2
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ConformalCoefficientIM6
 
 set_option autoImplicit false
 noncomputable section

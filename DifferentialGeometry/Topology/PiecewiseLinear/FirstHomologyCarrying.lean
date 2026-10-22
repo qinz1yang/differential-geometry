@@ -3,13 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
-import DifferentialGeometry.Topology.Homology.HurewiczOne
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
+import DifferentialGeometry.Topology.Homology.HurewiczOne
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
 
 open Set CategoryTheory

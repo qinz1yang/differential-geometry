@@ -5,7 +5,6 @@ Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 
 open Set Topology
 open scoped Manifold

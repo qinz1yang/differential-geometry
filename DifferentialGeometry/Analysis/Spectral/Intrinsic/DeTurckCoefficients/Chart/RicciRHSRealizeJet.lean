@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.JetLipschitzClosure
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Jets.ChartRicciLieLipschitz
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.GramRealizeDifferenceJet
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Jets.ChartRicciLieLipschitz
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

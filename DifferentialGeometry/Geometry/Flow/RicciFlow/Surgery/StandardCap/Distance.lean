@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
-import DifferentialGeometry.Geometry.Metric.Completeness
 import Mathlib.Topology.MetricSpace.ProperSpace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
 
 set_option autoImplicit false
 

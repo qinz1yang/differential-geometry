@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarPinching
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarPinching
 
 set_option autoImplicit false
 

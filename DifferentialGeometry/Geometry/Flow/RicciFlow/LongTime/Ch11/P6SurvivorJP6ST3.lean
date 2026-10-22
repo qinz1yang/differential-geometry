@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TerminalComparisonP6ST3
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 

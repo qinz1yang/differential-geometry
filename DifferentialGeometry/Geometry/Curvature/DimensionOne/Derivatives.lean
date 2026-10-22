@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 noncomputable section
 

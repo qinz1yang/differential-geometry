@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
-import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClausesApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
+import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClauses
 
 set_option autoImplicit false
 

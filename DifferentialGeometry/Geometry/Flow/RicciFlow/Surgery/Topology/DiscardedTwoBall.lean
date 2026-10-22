@@ -1,13 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollar
 import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
-import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
+import DifferentialGeometry.Topology.Manifold.Components
+import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
+import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
 
 noncomputable section
 

@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTube
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingSource
 
 open Set Topology
 

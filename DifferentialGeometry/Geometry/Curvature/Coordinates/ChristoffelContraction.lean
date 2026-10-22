@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
+import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 set_option autoImplicit false
 noncomputable section

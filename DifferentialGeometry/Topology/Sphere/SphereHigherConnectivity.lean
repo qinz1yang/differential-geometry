@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 namespace DifferentialGeometry.Topology
 

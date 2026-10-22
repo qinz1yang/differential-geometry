@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarIntegration
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 
 set_option autoImplicit false
 

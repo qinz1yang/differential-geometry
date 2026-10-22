@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ParabolicScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ParabolicScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
 set_option autoImplicit false
 noncomputable section

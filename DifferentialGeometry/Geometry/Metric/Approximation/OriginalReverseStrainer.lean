@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.QuantitativeReverseStrainer
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
+import DifferentialGeometry.Geometry.Metric.Approximation.QuantitativeReverseStrainer
 
 set_option autoImplicit false
 

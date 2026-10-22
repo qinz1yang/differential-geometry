@@ -1,8 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDerivative
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
 noncomputable section
 

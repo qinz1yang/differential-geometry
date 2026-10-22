@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import Mathlib.GroupTheory.Torsion
+import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 
 set_option autoImplicit false
 

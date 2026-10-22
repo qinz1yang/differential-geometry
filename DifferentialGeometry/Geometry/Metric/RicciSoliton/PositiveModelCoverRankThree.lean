@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCover
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 
 set_option autoImplicit false

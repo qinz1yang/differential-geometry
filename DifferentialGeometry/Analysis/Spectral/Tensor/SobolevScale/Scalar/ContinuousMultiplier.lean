@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
 
 noncomputable section
 

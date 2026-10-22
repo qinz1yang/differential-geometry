@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
-import DifferentialGeometry.Topology.Planar.PolygonVertexArcs
-import DifferentialGeometry.Topology.Planar.CornerRounding
-import DifferentialGeometry.Analysis.Calculus.RegularRegion
 import Mathlib.Data.Finset.Lattice.Fold
+import DifferentialGeometry.Analysis.Calculus.RegularRegion
+import DifferentialGeometry.Topology.Planar.CornerRounding
+import DifferentialGeometry.Topology.Planar.PolygonVertexArcs
+import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
 
 open Set Metric Filter
 open scoped Topology

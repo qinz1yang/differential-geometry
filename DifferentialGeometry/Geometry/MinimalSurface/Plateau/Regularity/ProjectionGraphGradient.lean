@@ -3,8 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedNormalizedGradient
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedGraph
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedNormalizedGradient
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 set_option autoImplicit false
 

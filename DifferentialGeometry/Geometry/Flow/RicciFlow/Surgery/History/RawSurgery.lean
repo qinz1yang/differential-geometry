@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CoherentSurgeryTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.LateOrEmpty
 
 set_option autoImplicit false
 noncomputable section

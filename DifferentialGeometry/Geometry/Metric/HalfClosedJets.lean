@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.OnDomain
 import DifferentialGeometry.Geometry.Metric.HalfSpaceExtension
 import DifferentialGeometry.Geometry.Metric.LocalJoinJets
+import DifferentialGeometry.Geometry.Metric.OnDomain
 
 set_option autoImplicit false
 noncomputable section

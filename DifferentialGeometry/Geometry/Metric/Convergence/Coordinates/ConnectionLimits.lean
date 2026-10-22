@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 
 set_option autoImplicit false
 

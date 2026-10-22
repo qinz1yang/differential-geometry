@@ -1,6 +1,6 @@
+import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.PointwiseBound
-import Mathlib.Topology.Order.Compact
 
 open DifferentialGeometry.TensorMetric
   (exists_riemannianFiberNormSq_pointwise_bound

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompleteMetricMinimizingCurve
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
 import DifferentialGeometry.Topology.Manifold.OrientationCover
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
 set_option autoImplicit false

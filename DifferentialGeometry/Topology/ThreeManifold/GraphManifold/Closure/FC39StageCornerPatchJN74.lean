@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 
 set_option autoImplicit false
 

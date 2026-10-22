@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
 
 noncomputable section
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionCommutator
-import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionCommutator
 
 set_option autoImplicit false
 

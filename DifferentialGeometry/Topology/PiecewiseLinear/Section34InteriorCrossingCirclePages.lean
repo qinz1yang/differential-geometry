@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BicollarPages
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 
 open Set Topology
 

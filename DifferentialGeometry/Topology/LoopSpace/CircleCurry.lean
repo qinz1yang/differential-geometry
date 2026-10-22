@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.LoopSpace.BasedAdjunctionNaturality
+import DifferentialGeometry.Topology.LoopSpace.BasedAdjunction
 
 noncomputable section
 

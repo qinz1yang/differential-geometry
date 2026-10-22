@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Geometry.Manifold.LocalInvariantProperties
+import Mathlib.Topology.MetricSpace.Contracting
 import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 open Set Topology Metric Filter
 

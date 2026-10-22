@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39LocalFacesFiniteFCP
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39RegionFiniteFCP
 
 set_option autoImplicit false

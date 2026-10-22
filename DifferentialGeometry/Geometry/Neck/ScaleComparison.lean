@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Geometry.Curvature.ScalarTrace
 
 noncomputable section
 open Set

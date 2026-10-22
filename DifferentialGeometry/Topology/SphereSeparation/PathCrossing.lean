@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Path
+import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 
 open Set
 

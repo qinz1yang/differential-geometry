@@ -1,6 +1,6 @@
-import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
 
 open Set
 

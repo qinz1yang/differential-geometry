@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.Real.Sqrt
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 
 noncomputable section
 

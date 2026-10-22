@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepWrap_O54
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoneS83_S129
 
 set_option autoImplicit false
 

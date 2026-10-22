@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKernelCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubeFreeFactors
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreComponentRetraction
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKernelCollar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
+import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
 set_option autoImplicit false
 

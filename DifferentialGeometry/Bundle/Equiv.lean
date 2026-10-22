@@ -5,10 +5,10 @@ Modified by: Ziyang Qin
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Bundle.Zero
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Bundle.Zero
 
 open Bundle
 

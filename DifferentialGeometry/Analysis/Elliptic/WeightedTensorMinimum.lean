@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomainsSupported
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomainsSupported
 
 set_option autoImplicit false
 

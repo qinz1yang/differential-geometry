@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityRegularity
 
 noncomputable section
 

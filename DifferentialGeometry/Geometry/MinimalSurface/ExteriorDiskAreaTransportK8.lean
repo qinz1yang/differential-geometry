@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 
 set_option autoImplicit false
 noncomputable section

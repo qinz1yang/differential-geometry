@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortBandXPI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 
 set_option autoImplicit false
 

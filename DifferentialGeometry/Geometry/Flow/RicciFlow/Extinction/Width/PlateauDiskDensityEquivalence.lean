@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaBridge
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
 
 noncomputable section
 

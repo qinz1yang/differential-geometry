@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.Regressions
 import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
+import DifferentialGeometry.Geometry.Thurston.Regressions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 
 set_option autoImplicit false

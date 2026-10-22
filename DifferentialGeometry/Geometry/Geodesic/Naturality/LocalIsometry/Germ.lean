@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 set_option autoImplicit false

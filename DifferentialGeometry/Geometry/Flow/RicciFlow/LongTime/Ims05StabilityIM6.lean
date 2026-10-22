@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ims05EigenIM6
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex_EG
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ims05EigenIM6
 
 set_option autoImplicit false
 noncomputable section

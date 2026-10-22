@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
 set_option autoImplicit false
 

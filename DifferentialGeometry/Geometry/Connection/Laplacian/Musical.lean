@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.MixedTensor
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian

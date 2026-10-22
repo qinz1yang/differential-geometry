@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 
 namespace DifferentialGeometry.Topology
 

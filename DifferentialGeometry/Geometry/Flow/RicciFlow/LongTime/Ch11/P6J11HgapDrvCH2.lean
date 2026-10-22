@@ -1,6 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11StayDrvJ11S
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11HgapWireJ11S
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11HgapDrvJ11S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCH2
 
 set_option autoImplicit false

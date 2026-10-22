@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackPartial
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
 
 set_option autoImplicit false
 noncomputable section

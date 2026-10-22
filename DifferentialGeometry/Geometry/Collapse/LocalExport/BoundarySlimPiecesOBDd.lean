@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChoiceV2bOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
-import DifferentialGeometry.Topology.Manifold.OneManifold.ArcRegularDomainOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChoiceV2bOBD
 import DifferentialGeometry.Topology.Ehresmann.ArcEndNotInteriorOBDd
 import DifferentialGeometry.Topology.Ehresmann.SubArcOBDd
+import DifferentialGeometry.Topology.Manifold.OneManifold.ArcRegularDomainOBDd
 
 set_option autoImplicit false
 

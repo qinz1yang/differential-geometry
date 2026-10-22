@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardBoundedRestart
 import Mathlib.Order.LiminfLimsup
 import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Basic.ENNReal.Inv
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardBoundedRestart
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
 import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ParameterPullbackPairing
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Metric.ParameterPullbackPairing
 
 noncomputable section
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Group.Continuity
+import DifferentialGeometry.Geometry.Comparison.ModelAngle
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
 set_option autoImplicit false
 

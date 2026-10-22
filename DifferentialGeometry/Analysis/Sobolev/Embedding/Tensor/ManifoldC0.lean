@@ -1,10 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

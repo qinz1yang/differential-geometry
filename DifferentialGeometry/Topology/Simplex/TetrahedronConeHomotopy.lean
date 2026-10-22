@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
 import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
 
 noncomputable section
 

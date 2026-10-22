@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Homology.SingularSubcomplex
 import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
 import DifferentialGeometry.Topology.Homology.Subdivision.SmallSimplices
 

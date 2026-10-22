@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
 import DifferentialGeometry.Geometry.Coordinates.StereographicConvergence
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
 
 noncomputable section
 

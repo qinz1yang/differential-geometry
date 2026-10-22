@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 noncomputable section
 

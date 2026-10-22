@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
-import DifferentialGeometry.Analysis.Integration.Integral.Comparison
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Integration.Integral.Comparison
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
 
 section

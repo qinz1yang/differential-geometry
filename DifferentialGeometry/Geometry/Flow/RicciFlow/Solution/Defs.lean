@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.Smoothness
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+import DifferentialGeometry.Geometry.Connection.Smoothness
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,9 +1,7 @@
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.MetricFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.BufferedControl
 import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.MetricFamily
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
 
 set_option autoImplicit false

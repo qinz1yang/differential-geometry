@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 
 section

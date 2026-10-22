@@ -1,11 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximum
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq

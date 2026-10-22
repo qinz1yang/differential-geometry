@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
 set_option autoImplicit false
 

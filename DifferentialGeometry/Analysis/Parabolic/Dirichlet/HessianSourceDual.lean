@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianEquation
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing
 

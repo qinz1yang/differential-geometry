@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCoverBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFunBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFunBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFunBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFunBG4
 
 set_option autoImplicit false
 

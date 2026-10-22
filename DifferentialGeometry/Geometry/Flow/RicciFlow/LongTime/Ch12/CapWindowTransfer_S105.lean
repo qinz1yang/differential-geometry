@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapBallInWindow_S73
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BarrierFromWindows_S95
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCurvatureJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapBallInWindow_S73
 
 set_option autoImplicit false
 

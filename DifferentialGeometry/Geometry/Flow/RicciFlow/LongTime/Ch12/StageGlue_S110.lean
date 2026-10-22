@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevel_S98
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrLocalPull_S98
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SurvivorFlowIdent_S107
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LiftBridge_S65
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PullbackFlowOnU_S67
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SurvivorFlowIdent_S107
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingPatch_CX5
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevel_S98
 
 set_option autoImplicit false
 

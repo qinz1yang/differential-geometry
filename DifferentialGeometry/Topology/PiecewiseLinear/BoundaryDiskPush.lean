@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set
 

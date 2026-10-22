@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 noncomputable section

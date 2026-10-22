@@ -1,6 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 import Mathlib.MeasureTheory.Measure.OpenPos
@@ -9,6 +6,7 @@ import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Algebra.Support
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.Geometry.Manifold.Metrizable
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 noncomputable section

@@ -1,14 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ReparametrizationExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SobolevExistence
 import DifferentialGeometry.Geometry.Metric.Family.AddCircle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ReparametrizationExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TimeTranslation
-import DifferentialGeometry.Geometry.Metric.Family.TimeShift
 
 noncomputable section
 

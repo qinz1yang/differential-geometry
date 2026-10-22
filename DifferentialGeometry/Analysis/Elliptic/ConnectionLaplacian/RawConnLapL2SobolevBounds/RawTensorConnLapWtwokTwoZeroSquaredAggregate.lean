@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.SecondDerivativeRepresentation
+import Mathlib
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.SecondDerivativeRepresentation
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Section.L2Bound
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

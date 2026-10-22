@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactRegularNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeBicollar
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactRegularNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
 
 open Set Topology
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteLateP6LT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KDataSuppliedP6D
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceRecords_P6N
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.SliceTerminalRt_P6LS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KDataSupplyP6D
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KRouteLateP6LT
 
 set_option autoImplicit false
 

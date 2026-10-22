@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ManifoldValued
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ManifoldValued
 
 set_option autoImplicit false
 

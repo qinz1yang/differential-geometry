@@ -1,12 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
-import DifferentialGeometry.Topology.Manifold.StereographicHemisphere
-import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
-import DifferentialGeometry.Topology.Manifold.StereographicChart
 import DifferentialGeometry.Topology.Manifold.StereographicCylinder
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
 
 set_option autoImplicit false
 

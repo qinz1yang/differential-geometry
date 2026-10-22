@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowDihedral
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 
 set_option autoImplicit false
 

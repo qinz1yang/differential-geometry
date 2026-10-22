@@ -2,10 +2,10 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
 import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.Tactic.Ext
+import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
 
 open MeasureTheory DifferentialGeometry.ProjectiveOrthogonalGroup
 

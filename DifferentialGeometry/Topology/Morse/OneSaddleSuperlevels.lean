@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.OneSaddleOrder
-import DifferentialGeometry.Topology.Morse.CriticalLevelComponents
 import DifferentialGeometry.Topology.Compactness.ConnectedIntersection
+import DifferentialGeometry.Topology.Morse.CriticalLevelComponents
+import DifferentialGeometry.Topology.Morse.OneSaddleOrder
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

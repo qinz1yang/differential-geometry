@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension.PullbackGram
-import DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
 import DifferentialGeometry.Geometry.Metric.Family.ClosedCellPullback
+import DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
 
 noncomputable section
 

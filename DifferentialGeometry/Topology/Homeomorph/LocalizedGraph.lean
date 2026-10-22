@@ -3,8 +3,8 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.LipschitzFamily
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import DifferentialGeometry.Topology.Homeomorph.LipschitzFamily
 
 open Set Metric
 open scoped ContDiff NNReal

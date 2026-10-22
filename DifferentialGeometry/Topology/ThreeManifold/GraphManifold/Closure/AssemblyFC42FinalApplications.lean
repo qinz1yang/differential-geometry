@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Final
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholdsApplications
 
 set_option autoImplicit false
 

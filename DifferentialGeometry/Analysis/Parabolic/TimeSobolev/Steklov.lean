@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Steklov
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+import DifferentialGeometry.Analysis.Integration.Lp.Steklov
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 
 noncomputable section
 

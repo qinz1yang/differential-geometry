@@ -1,16 +1,19 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Tensor
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Tensor
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Tensor.Mixed.Field
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

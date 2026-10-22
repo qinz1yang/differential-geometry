@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Connected
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 
 set_option autoImplicit false
 noncomputable section

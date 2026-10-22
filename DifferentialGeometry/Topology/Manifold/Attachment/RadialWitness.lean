@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
+import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 
 set_option autoImplicit false
 noncomputable section

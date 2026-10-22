@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciJetOperators
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConcurrentRicciEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalChartJets
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 
 set_option autoImplicit false
 noncomputable section

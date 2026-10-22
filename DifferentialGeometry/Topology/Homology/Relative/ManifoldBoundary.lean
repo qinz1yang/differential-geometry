@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
 import DifferentialGeometry.Topology.Homology.Manifold
-import DifferentialGeometry.Topology.Homology.Relative
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Topology.Homology.ManifoldBoundary
 
 set_option autoImplicit false
 noncomputable section

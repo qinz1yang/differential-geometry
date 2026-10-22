@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 
 set_option autoImplicit false

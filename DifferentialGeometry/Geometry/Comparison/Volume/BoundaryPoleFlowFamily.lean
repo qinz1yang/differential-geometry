@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCompleteChart
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
 import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallMerge
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallPuncturedAtlas
 
 section
 

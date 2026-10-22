@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 
 set_option autoImplicit false
 

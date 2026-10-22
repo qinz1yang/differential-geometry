@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 
 set_option autoImplicit false

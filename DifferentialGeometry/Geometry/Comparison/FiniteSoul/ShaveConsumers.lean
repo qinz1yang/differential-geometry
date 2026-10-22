@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
 
 set_option autoImplicit false
 noncomputable section

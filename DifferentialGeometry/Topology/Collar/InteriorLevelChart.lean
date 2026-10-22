@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Collar.VerticalChartLevel
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

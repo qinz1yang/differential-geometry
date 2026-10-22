@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 set_option autoImplicit false
 

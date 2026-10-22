@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 
 set_option autoImplicit false
 

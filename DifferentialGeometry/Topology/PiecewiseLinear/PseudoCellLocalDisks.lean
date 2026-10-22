@@ -3,12 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellFlatChart
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 
 open Set Topology
 

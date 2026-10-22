@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 
 set_option autoImplicit false
 

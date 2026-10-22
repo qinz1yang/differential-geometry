@@ -1,8 +1,7 @@
 import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
+import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 set_option autoImplicit false
 noncomputable section

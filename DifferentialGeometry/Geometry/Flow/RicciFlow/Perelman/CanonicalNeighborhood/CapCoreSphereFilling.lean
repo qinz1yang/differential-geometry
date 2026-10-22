@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 
 noncomputable section
 

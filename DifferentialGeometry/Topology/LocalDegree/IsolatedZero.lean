@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Topology.Homotopy.Basic
 
 set_option autoImplicit false
 open Filter Metric Set

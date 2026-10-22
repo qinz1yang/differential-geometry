@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 
 noncomputable section
 open Set Topology

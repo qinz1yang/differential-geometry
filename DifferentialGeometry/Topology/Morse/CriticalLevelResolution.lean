@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.Morse.ExcellentFamily
 import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 import DifferentialGeometry.Topology.Morse.EmbeddedNormalNeighborhood
-import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
+import DifferentialGeometry.Topology.Morse.ExcellentFamily
 import DifferentialGeometry.Topology.Morse.GraphReplacement
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

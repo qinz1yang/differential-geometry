@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 noncomputable section
 

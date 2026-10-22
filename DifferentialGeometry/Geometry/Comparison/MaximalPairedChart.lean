@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.MaximalPairedRank
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
+import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 
 set_option autoImplicit false
 

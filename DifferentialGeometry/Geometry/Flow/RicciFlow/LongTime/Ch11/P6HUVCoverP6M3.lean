@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HUVCondP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HUVSurvivalClosure_P6L3
 
 set_option autoImplicit false

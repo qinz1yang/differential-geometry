@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false

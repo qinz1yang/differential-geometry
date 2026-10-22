@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SupportedPointMotion
-import DifferentialGeometry.Topology.Manifold.BallChartSupportedIsotopy
 import DifferentialGeometry.Topology.ClosedBallComplement
+import DifferentialGeometry.Topology.Manifold.BallChartSupportedIsotopy
+import DifferentialGeometry.Topology.Manifold.SupportedPointMotion
 
 set_option autoImplicit false
 noncomputable section

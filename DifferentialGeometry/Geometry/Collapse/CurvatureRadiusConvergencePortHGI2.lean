@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsHGI2
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsHGI2
 
 set_option autoImplicit false
 

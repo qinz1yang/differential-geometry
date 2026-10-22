@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
 
 noncomputable section
 

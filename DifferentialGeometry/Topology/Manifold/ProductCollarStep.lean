@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 import DifferentialGeometry.Topology.CollarSeparator
 import DifferentialGeometry.Topology.Manifold.CollarStep
 import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
-import Mathlib.Geometry.Manifold.Diffeomorph
 
 noncomputable section
 open Set Filter Topology

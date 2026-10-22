@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.ArcEndSideG6C
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Ehresmann.ArcEndSideG6C
 
 set_option autoImplicit false
 

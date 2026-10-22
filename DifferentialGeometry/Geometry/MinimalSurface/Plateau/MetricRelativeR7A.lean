@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricAreaR7A
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricAreaR7A
 
 set_option autoImplicit false
 noncomputable section

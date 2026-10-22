@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.SubbundlePullback
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+import DifferentialGeometry.Geometry.Connection.SubbundlePullback
 import DifferentialGeometry.Geometry.Connection.TensorNabla.AlternatingEndomorphismPullback
 
 noncomputable section

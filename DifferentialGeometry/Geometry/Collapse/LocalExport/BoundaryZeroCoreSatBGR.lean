@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlot
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlot
 
 set_option autoImplicit false
 

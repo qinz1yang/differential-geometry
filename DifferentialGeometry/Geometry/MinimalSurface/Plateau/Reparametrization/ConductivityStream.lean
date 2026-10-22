@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
-import DifferentialGeometry.Geometry.Measure.Area.Regularization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
+import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 section
 

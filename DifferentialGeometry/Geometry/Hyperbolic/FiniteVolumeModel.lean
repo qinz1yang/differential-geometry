@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
+import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false

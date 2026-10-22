@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 import DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
+import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 
 set_option autoImplicit false
 

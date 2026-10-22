@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveJordanHomotopy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveJordanPlane
+import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
 
 set_option autoImplicit false
 noncomputable section

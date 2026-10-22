@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
 import DifferentialGeometry.Geometry.Exponential.Flat.FlatMetricCover
+import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false
 

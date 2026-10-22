@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 
 open DifferentialGeometry.Geometry.Curvature
 

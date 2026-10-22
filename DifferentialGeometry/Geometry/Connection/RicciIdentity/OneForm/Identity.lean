@@ -1,9 +1,3 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
 import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 
 open DifferentialGeometry.Tensor.RicciIdentity

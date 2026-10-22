@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.DistanceControl
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
 open DifferentialGeometry.Geometry.Curvature
 

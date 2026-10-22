@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalContractP6R8B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateHICgFinalP6HF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateKappaOnlyP6CK
 
 set_option autoImplicit false
 

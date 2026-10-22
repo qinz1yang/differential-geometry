@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 
 noncomputable section
 open Set Filter Topology

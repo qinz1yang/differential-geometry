@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 
 section
 

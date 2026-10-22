@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.OneSaddle
-import DifferentialGeometry.Topology.SphereSeparation.CylinderCapSaddles
-import DifferentialGeometry.Topology.SphereSeparation.CylinderCapBall
 import DifferentialGeometry.Topology.Morse.Embedding
+import DifferentialGeometry.Topology.SphereSeparation.CylinderCapBall
+import DifferentialGeometry.Topology.SphereSeparation.CylinderCapSaddles
+import DifferentialGeometry.Topology.SphereSeparation.OneSaddle
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

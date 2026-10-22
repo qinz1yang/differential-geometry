@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffelC1
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffelC1
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
 set_option autoImplicit false
 

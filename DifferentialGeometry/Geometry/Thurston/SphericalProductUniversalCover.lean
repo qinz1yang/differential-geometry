@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductIsometry
+import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Geometry.Thurston.SphericalProductDevelopingMap
 import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Topology.Covering.CylindricalModel
-import DifferentialGeometry.Topology.Covering.SmoothLift
 
 set_option autoImplicit false
 

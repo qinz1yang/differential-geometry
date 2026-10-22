@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 
 noncomputable section
 

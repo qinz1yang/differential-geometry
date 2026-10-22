@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
 
 set_option autoImplicit false
 

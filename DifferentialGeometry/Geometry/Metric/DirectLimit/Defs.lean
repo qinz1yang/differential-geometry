@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.DirectLimit.Manifold
-import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.DirectLimit.Manifold
 
 set_option autoImplicit false
 

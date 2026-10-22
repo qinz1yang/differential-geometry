@@ -1,10 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Classical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.WeightedHessian
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Classical
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.WeightedHessian
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

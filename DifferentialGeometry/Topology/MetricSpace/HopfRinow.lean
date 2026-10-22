@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
-import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
+import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 
 set_option autoImplicit false
 

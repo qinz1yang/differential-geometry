@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageOfBundlesCircle74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRank74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
 set_option autoImplicit false
 

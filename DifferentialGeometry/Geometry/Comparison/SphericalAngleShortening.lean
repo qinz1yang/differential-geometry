@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
 import DifferentialGeometry.Geometry.Comparison.ConeSineInterpolation
+import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
 
 set_option autoImplicit false
 

@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
+import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
 import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 noncomputable section
 

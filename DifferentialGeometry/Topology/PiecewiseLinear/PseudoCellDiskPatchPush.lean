@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 open Set Topology
 

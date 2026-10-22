@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Handle.Defs
 import Mathlib.Topology.Constructions
+import DifferentialGeometry.Topology.Handle.Defs
 
 namespace DifferentialGeometry.Topology.Handle
 

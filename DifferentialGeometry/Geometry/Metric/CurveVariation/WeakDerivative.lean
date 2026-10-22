@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
 import DifferentialGeometry.Geometry.Metric.WeakLength
+import DifferentialGeometry.Topology.Manifold.LocalCompactness
 
 noncomputable section
 

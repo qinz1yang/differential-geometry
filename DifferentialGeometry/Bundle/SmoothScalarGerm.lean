@@ -1,5 +1,6 @@
-import DifferentialGeometry.Bundle.Frame
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
 noncomputable section
 

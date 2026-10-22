@@ -1,5 +1,17 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.Tactic.Cases
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 open Bundle Set

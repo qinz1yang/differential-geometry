@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import Mathlib.Topology.Separation.Regular
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 open Set Filter Topology
 open scoped ContDiff Manifold

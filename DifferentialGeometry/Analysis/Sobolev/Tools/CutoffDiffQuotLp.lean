@@ -1,7 +1,7 @@
+import Mathlib.MeasureTheory.Function.Holder
 import DifferentialGeometry.Analysis.Integration.Lp.Product
 import DifferentialGeometry.Analysis.Integration.Lp.ZeroExtension
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
-import Mathlib.MeasureTheory.Function.Holder
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

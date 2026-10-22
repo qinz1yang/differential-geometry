@@ -1,5 +1,7 @@
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Flow
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Ode
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Volume
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
 
 set_option autoImplicit false
 

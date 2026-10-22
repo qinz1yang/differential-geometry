@@ -3,14 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
 import Mathlib.Analysis.Complex.ReImTopology
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Topology.Constructions
+import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
+import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
 
 noncomputable section
 

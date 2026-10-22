@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CalculusBackground
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import Mathlib.Analysis.Convex.Measure
 import Mathlib.Analysis.Complex.ReImTopology
@@ -6,22 +5,22 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.LinearAlgebra.Basis.VectorSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
-import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
-import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
+import Mathlib
 import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
+import DifferentialGeometry.Topology.StandardModel
 
 noncomputable section
 

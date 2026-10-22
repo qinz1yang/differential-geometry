@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
 import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
 
 set_option autoImplicit false
 noncomputable section

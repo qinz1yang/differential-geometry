@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEvtLate_O75
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoldAssembly_O66
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HNewLimWired_O73
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndWired_S143
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPRrev_O76
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HoldAssembly_O66
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L1Assembly_O62
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingDomain_CX5
 
 set_option autoImplicit false
 

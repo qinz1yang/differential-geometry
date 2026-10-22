@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
 
 set_option autoImplicit false
 

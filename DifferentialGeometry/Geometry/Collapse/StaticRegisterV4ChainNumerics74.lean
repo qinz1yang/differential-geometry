@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsOfRows74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutChoiceRegister74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsOfRows74
 
 set_option autoImplicit false
 

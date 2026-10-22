@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.Tactic.Cases
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Trivialization
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

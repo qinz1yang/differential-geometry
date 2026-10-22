@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSphericalModelOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSphericalModelOrientation
+import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
+import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 
 set_option autoImplicit false
 noncomputable section

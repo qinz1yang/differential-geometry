@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankReduction
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 set_option autoImplicit false

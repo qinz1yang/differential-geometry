@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 import Mathlib.Analysis.SpecialFunctions.Arsinh
+import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 
 noncomputable section
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
 
 set_option autoImplicit false
 

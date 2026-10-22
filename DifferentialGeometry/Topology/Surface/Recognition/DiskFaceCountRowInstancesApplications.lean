@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRowApplications
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRowInstances
 
 set_option autoImplicit false

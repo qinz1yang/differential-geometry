@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
 
 noncomputable section
 open Set Filter MeasureTheory Metric InnerProductSpace

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.ScrewLift
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import Mathlib.Analysis.Quaternion
+import DifferentialGeometry.Geometry.Thurston.ScrewLift
 
 set_option autoImplicit false
 noncomputable section

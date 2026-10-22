@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 import Mathlib.Analysis.Complex.Isometry
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 
 set_option autoImplicit false
 noncomputable section

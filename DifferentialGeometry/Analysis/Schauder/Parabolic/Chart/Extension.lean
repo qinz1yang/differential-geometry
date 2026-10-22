@@ -1,5 +1,5 @@
+import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.BallExtension
 import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Regularity
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Operator
 
 noncomputable section
 

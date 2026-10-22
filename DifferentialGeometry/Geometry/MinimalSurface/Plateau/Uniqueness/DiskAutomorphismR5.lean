@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 
 set_option autoImplicit false
 noncomputable section

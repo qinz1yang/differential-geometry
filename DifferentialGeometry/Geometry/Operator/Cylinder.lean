@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import DifferentialGeometry.Geometry.Connection.Cylinder
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 set_option autoImplicit false
 noncomputable section

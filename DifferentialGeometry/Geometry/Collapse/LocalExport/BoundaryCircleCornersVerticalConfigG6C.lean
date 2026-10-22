@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturationG6CApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturationG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 
 set_option autoImplicit false
 

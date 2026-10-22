@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import DifferentialGeometry.Geometry.Curvature.RicciPullback
 
 noncomputable section
 open scoped Manifold ContDiff

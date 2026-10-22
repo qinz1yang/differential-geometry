@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Completeness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.BumpFamilyChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalWindow
 
 section
 

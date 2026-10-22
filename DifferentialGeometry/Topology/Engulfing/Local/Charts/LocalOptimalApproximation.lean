@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
 import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
 
 namespace DifferentialGeometry.Topology.Engulfing

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrabilityTests
 import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivative
 import DifferentialGeometry.Analysis.Convex.IntegrableDirectionalDistribution
+import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrabilityTests
 
 noncomputable section
 

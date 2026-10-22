@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZeroOBD
 
 set_option autoImplicit false

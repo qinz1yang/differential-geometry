@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 
 noncomputable section
 

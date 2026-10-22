@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 
 set_option autoImplicit false
 

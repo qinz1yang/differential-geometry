@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
-import DifferentialGeometry.Geometry.Collapse.RankStrata
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
 set_option autoImplicit false
 

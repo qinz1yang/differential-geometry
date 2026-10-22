@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.PositivePlanarLinearMap
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Tensor.LinearAlgebra.PositivePlanarLinearMap
 
 noncomputable section
 open Set

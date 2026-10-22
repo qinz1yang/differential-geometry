@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Product.VerticalCoefficient
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.ProductSlice
 import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.Product.VerticalCoefficient
+import DifferentialGeometry.Geometry.Metric.ProductSlice
+import DifferentialGeometry.Geometry.Metric.WarpedProduct
 import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
 set_option autoImplicit false
 noncomputable section

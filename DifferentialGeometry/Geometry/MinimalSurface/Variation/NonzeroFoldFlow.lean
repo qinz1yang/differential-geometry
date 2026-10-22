@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
 
 set_option autoImplicit false
 noncomputable section

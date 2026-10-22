@@ -1,9 +1,9 @@
+import Mathlib.Topology.TietzeExtension
+import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryIdentity
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
 import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import Mathlib.Topology.TietzeExtension
+import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
 
 section
 

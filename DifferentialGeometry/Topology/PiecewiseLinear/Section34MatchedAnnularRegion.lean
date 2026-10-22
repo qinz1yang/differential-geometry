@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MatchingAnnularBand
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularContactControl
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeRims
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MatchingAnnularBand
 
 open Set
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalParabolicCompactness
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 
 set_option autoImplicit false
 noncomputable section

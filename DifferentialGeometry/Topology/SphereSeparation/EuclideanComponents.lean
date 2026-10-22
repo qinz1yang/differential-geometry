@@ -1,7 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
 set_option autoImplicit false

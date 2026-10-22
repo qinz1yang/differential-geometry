@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PrescribedAnnularRegion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularRegionSecondTrace
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PrescribedAnnularRegion
 
 open Set
 

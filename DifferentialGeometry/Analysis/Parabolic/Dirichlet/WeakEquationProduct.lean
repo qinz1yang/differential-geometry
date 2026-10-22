@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import DifferentialGeometry.Analysis.Integration.Integral.Prod
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 
 noncomputable section
 

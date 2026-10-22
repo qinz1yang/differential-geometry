@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Closed
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+import DifferentialGeometry.Topology.ThreeManifold.Closed
 
 set_option autoImplicit false
 

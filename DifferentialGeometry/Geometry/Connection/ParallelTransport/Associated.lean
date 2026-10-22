@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Associated
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexFamily
 import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
-import DifferentialGeometry.Topology.Order.Interval
 import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
 
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugZeroImage
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugTwoComponentsTopology
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugZeroImage
 
 set_option autoImplicit false
 

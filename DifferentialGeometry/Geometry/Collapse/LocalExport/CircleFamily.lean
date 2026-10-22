@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratum
+import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 
 set_option autoImplicit false
 

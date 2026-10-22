@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 
 section
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MobiusRegularCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MobiusTwistedCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiece
 
 set_option autoImplicit false
 

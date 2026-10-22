@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallPair
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 
 set_option autoImplicit false

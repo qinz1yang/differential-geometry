@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 
 set_option autoImplicit false
 

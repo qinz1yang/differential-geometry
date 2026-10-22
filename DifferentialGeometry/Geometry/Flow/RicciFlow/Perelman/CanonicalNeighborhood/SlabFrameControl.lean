@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 set_option autoImplicit false
 noncomputable section

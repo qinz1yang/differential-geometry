@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.JinvContinuity
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.GramUpperBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
 
 open DifferentialGeometry.TensorMetric

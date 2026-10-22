@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.PositiveExtensionGM
+import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ArcReparamGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizerGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ConformalCompleteGM
+import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.PositiveExtensionGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SegmentDistanceGM
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ArcReparamGM
 
 set_option autoImplicit false
 

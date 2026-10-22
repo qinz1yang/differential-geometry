@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaBallVolumeC11Q
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Kappa.KappaSeedPatchC11Q
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.WindowGlueC11V
 
 set_option autoImplicit false
 

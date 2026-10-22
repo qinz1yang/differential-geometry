@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1HandleProductApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBallApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBallApplications
 
 set_option autoImplicit false
 

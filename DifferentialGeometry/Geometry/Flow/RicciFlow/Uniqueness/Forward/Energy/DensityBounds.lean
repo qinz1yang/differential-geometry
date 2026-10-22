@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConnectionDifferenceBound
 import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNormBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
+import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConnectionDifferenceBound
 
 set_option autoImplicit false
 

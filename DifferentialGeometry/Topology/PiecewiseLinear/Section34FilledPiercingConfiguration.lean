@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedPiercingConfiguration
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingCylinder
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedPiercingConfiguration
 
 open Set
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
-import DifferentialGeometry.Topology.UniformConvergence
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+import DifferentialGeometry.Topology.UniformConvergence
 
 set_option autoImplicit false
 

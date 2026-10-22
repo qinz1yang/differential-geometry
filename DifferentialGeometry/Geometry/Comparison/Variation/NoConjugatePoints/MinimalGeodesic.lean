@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.NegativeDirection
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
 import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
 set_option autoImplicit false
 

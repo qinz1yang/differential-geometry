@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksOrientationHandle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksFlip
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksSlices
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
 set_option autoImplicit false

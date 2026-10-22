@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.VecNotation
+import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 
 set_option autoImplicit false
 

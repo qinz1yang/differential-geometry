@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeConstantComparison
-import DifferentialGeometry.Geometry.Fibration.ActualSupportRows
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportRows
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
-import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentZeroApplications
+import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
 
 set_option autoImplicit false
 

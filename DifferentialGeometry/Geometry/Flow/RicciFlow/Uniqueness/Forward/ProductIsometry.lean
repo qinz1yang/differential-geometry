@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ProductIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Isometry
+import DifferentialGeometry.Geometry.Metric.ProductIsometry
 
 noncomputable section
 open Bundle Set

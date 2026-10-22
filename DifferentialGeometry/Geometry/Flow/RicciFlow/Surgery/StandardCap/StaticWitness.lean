@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegionMargin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 import DifferentialGeometry.Geometry.Neck.InsertionOrientation
 import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 

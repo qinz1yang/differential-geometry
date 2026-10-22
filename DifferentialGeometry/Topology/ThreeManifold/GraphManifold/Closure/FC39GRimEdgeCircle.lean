@@ -1,11 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
-import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
 set_option autoImplicit false
 

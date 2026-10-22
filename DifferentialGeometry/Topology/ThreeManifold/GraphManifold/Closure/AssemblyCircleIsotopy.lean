@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
-import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
+import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
 
 set_option autoImplicit false
 

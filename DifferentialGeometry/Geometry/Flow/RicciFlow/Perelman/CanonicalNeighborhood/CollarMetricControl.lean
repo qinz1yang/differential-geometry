@@ -1,8 +1,7 @@
+import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 set_option autoImplicit false
 noncomputable section

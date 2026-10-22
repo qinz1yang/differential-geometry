@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothFirstExit_CX2
 import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothFirstExit_CX2
 
 set_option autoImplicit false
 

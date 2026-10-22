@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
 open Set
 

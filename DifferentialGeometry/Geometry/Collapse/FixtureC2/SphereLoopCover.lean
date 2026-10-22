@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
-import DifferentialGeometry.Geometry.Metric.AddCircle
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Geometry.Comparison.ParallelLines
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 import DifferentialGeometry.Geometry.Metric.Approximation.CeilComparisonExtraction
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 
 set_option autoImplicit false
 

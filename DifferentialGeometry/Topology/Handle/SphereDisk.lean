@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Embedding.Stereographic
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
 import DifferentialGeometry.Topology.Handle.SphereComplement
+import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

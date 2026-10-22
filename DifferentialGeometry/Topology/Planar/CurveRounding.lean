@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Planar.InscribedPolygon
-import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+import DifferentialGeometry.Topology.Planar.InscribedPolygon
 
 open Set
 open scoped ContDiff NNReal

@@ -1,12 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Geometry.Manifold.Metrizable
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 
 noncomputable section
 

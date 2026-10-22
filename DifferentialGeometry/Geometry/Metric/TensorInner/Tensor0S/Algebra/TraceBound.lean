@@ -1,5 +1,11 @@
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
+import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
+import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.RankOneTwo
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 noncomputable section
 

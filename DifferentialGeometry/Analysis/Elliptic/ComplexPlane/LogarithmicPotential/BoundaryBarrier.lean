@@ -1,5 +1,7 @@
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
 
 section
 

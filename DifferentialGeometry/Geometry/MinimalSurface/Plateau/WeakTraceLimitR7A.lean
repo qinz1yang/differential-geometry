@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimitR7A
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimitR7A
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.BallComplement
-import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarSpatialNeck
+import DifferentialGeometry.Geometry.Neck.BallComplement
 import DifferentialGeometry.Geometry.Neck.SeparatingSphere
 import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 

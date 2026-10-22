@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 import DifferentialGeometry.Geometry.Neck.SpatialReflection
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 
 set_option autoImplicit false
 noncomputable section

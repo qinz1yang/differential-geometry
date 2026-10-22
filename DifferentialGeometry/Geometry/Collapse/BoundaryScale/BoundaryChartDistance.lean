@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Geometry.Metric.EuclideanChart
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphAssembly
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphData
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 
 set_option autoImplicit false
 

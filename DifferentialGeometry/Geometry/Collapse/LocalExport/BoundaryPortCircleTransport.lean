@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClauses
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
 
 open Set
 

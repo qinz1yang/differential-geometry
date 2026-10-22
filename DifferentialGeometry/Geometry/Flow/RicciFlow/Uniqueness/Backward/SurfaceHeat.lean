@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.DirichletQuotient
-import DifferentialGeometry.Analysis.Parabolic.Energy.Continuity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Energy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.HeatEnergy
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Energy
+import DifferentialGeometry.Analysis.Parabolic.Energy.Continuity
+import DifferentialGeometry.Analysis.Parabolic.Energy.DirichletQuotient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.HeatEnergy
 
 noncomputable section
 open Set MeasureTheory Filter

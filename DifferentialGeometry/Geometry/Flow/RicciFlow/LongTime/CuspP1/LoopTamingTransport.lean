@@ -1,4 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Complex.OperatorNorm
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 
 set_option autoImplicit false
 

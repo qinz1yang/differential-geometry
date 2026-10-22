@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.Orientation.Cover
 import DifferentialGeometry.Bundle.Orientation.Basic
+import DifferentialGeometry.Bundle.Orientation.Cover
 import DifferentialGeometry.Topology.Covering.Sections
 
 noncomputable section

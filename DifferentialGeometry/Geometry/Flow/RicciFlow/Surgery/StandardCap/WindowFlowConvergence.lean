@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowConvergence
 
 set_option autoImplicit false
 noncomputable section

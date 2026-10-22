@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientWeightedDensityTail
-import DifferentialGeometry.Analysis.Integration.Measure.Estimates.GaussianTail
 
 noncomputable section
 

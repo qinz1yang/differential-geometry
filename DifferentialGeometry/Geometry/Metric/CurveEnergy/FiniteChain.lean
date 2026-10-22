@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
 import Mathlib.Analysis.Real.Sqrt
+import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 noncomputable section
 open Set MeasureTheory

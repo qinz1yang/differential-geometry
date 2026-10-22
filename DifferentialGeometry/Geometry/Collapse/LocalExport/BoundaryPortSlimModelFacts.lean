@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
-import DifferentialGeometry.Geometry.Fibration.ActualModelMarkerPlanes
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarker
 
 set_option autoImplicit false

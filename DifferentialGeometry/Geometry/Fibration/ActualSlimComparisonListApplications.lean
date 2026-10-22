@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
 import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
 
 set_option autoImplicit false
 

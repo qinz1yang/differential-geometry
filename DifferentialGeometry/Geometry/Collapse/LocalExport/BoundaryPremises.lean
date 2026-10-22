@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.GraphManifold
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 

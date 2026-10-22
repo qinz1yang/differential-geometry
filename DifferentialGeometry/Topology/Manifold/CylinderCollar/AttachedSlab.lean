@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
 
 set_option autoImplicit false
 noncomputable section

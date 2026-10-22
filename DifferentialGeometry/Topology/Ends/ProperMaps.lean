@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ends.FiniteEnds
 import Mathlib.Topology.Maps.Proper.Basic
+import DifferentialGeometry.Topology.Ends.FiniteEnds
 
 set_option autoImplicit false
 

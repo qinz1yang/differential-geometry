@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugOpenSides
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapRadial
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapShell
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugOpenSides
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapComponents
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutComponents
 
 set_option autoImplicit false
 

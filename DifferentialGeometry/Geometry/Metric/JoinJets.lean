@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 
 set_option autoImplicit false
 noncomputable section

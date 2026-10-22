@@ -1,3 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialPreparedRows
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialSharedCollar
 
 set_option autoImplicit false

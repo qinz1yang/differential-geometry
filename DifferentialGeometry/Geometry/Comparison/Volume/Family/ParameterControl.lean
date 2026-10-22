@@ -1,8 +1,18 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+import DifferentialGeometry.Analysis.ODE.Flow.Complete
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.Family.Basic
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 
 open DifferentialGeometry.Geometry.Curvature
 

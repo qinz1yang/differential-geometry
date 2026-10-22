@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.FiberInclusion
 import DifferentialGeometry.Topology.LoopSpace.BasedAdjunctionNaturality
+import DifferentialGeometry.Topology.LoopSpace.FiberInclusion
 
 noncomputable section
 

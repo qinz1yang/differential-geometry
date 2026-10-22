@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.A12FullConsumerC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
 
 set_option autoImplicit false
 

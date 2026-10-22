@@ -1,6 +1,6 @@
+import Mathlib.Data.Fin.Tuple.Basic
 import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarStep
 import DifferentialGeometry.Topology.Manifold.OrderedStepPartitionSupport
-import Mathlib.Data.Fin.Tuple.Basic
 
 noncomputable section
 open Set Filter Topology

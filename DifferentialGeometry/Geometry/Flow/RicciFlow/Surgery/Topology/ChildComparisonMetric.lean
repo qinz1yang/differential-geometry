@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 
 noncomputable section
 

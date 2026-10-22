@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ProductAnchorInnerRadius
 import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
+import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
 
 set_option autoImplicit false
 

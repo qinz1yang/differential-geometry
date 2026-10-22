@@ -1,6 +1,6 @@
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Multilinear.Basis
+import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
 
 set_option autoImplicit false
 

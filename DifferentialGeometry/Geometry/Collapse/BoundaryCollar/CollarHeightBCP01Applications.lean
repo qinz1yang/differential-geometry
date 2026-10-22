@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 
 set_option autoImplicit false
 

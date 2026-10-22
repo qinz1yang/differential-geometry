@@ -1,9 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 section
 

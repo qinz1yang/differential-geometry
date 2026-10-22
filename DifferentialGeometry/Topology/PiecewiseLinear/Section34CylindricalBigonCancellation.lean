@@ -1,7 +1,8 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BigonSideDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceBigonSlide
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalFibers
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CircleSubfamily
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCancellation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalFibers
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceBigonSlide
 
 open Set Topology
 

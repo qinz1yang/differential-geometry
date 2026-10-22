@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Exhaustion
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 noncomputable section
 open Set Filter Manifold

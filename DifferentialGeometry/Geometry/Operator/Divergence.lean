@@ -1,8 +1,6 @@
 import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Bundle.Hom.Trace
 import DifferentialGeometry.Geometry.Connection.ConnectionForm
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 

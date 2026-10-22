@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Geodesic.Chart.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
 
 noncomputable section

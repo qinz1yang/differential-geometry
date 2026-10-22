@@ -1,8 +1,8 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCornerScale
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndProfile
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimPartialOfImm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimParam
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimPartialOfImm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCornerScale
 
 set_option autoImplicit false
 

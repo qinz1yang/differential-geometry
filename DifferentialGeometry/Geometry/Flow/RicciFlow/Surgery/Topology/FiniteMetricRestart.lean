@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricJetBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricCutCapJetBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledRestart
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricCutCapJetBounds
 
 set_option autoImplicit false
 noncomputable section

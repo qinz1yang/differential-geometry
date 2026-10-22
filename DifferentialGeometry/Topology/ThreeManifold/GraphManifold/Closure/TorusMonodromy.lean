@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 set_option autoImplicit false
 

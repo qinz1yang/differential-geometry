@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.GraphBand
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar

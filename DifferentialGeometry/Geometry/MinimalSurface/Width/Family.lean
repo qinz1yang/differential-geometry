@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
+import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 import DifferentialGeometry.Topology.LoopSpace.RegularFamily
 
 noncomputable section

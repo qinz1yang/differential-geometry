@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12GapTopV6FwdC11GT6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateSupplyP6LT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventExtension
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
 
 noncomputable section

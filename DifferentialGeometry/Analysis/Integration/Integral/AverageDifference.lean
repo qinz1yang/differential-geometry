@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import Mathlib.MeasureTheory.Integral.Average
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 
 noncomputable section
 

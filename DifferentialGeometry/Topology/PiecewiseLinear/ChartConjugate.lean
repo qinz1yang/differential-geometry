@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Homeomorph.Conjugate
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 
 open Set Topology
 open scoped Manifold

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 import Mathlib.Topology.Sequences
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 
 set_option autoImplicit false
 

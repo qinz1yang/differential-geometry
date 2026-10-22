@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFunBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPointBG4
 
 set_option autoImplicit false
 

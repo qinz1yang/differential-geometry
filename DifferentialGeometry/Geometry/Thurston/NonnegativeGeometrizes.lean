@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandardClassification
+import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 
 set_option autoImplicit false
 

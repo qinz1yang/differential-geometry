@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Tensor.RSTensor.Defs
 
 set_option autoImplicit false
 noncomputable section

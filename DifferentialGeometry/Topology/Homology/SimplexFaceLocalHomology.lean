@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.FaceLocalHomeomorph
 import DifferentialGeometry.Topology.Homology.LocalGerm
+import DifferentialGeometry.Topology.Simplex.FaceLocalHomeomorph
 
 noncomputable section
 

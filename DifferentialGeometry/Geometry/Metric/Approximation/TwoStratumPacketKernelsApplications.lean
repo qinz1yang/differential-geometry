@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 import DifferentialGeometry.Analysis.InnerProductSpace.TwoStratumGraphRank
 import DifferentialGeometry.Geometry.Metric.Approximation.OrthogonalAnchorAlignment
+import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
 
 set_option autoImplicit false
 

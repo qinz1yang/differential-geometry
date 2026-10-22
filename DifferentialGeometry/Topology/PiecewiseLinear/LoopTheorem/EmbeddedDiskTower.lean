@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CoverReduction
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalBasepoint
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SphereCase
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 
 open Set
 

@@ -2,11 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
-import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 noncomputable section
 

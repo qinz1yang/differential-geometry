@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositiveApplications
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import DifferentialGeometry.Topology.Manifold.SphereOrientation
 
 set_option autoImplicit false
 

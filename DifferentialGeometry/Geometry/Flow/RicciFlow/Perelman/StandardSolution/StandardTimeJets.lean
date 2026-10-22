@@ -1,10 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 set_option autoImplicit false
 noncomputable section

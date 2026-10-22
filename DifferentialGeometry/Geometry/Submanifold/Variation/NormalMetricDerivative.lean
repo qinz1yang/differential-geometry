@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
 import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
 import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
 noncomputable section
 

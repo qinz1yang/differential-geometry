@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulNormalLineBundle
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
 
 set_option autoImplicit false
 

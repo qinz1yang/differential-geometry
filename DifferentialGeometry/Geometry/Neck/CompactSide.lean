@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
-import DifferentialGeometry.Geometry.Neck.SpatialReflection
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Geometry.Neck.SpatialExtension
-import DifferentialGeometry.Topology.SphereSeparation.Transport
-import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Topology.MetricSpace.Cover
+import DifferentialGeometry.Geometry.Neck.SpatialExtension
+import DifferentialGeometry.Geometry.Neck.SpatialReflection
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
+import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
+import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
+import DifferentialGeometry.Topology.SphereSeparation.Transport
 
 set_option autoImplicit false
 noncomputable section

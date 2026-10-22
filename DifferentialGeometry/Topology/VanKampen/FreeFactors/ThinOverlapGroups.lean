@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 
 set_option autoImplicit false

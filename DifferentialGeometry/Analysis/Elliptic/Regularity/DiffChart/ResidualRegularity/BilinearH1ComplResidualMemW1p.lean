@@ -1,8 +1,17 @@
+import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow2
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
 import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
+import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.IntegralForm
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

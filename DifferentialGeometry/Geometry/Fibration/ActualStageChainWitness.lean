@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainPlateau
-import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Metric.Cfs15MarkedWitness
 
 set_option autoImplicit false

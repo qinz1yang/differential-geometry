@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianWithinSign
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianWithinSign
+import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
+import DifferentialGeometry.Topology.Manifold.SphereDirection
 
 noncomputable section
 open Set Metric Manifold Module

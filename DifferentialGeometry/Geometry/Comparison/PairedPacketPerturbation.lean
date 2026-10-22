@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacket
 import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
+import DifferentialGeometry.Geometry.Comparison.PairedPacket
 
 set_option autoImplicit false
 

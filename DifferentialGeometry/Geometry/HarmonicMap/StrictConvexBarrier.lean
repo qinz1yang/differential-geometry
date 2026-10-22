@@ -1,6 +1,6 @@
+import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
 import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
-import Mathlib.Topology.Order.Compact
 
 set_option autoImplicit false
 noncomputable section

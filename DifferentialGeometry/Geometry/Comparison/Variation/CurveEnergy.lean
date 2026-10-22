@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SpeedDerivative
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 

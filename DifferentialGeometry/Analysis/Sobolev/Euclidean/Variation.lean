@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 
 noncomputable section
 

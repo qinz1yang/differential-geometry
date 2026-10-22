@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.PiecewiseLinear.DiskDeletionBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDiskShelling
 import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskDeletionBoundary
 
 open Set
 

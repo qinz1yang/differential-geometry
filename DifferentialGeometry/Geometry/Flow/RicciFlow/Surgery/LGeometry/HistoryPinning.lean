@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Realization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.EmptyAdmissiblePaths
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
 set_option autoImplicit false
 

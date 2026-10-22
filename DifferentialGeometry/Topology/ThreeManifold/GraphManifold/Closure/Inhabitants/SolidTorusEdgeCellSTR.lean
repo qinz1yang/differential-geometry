@@ -1,10 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeStageSTR
-import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
 import DifferentialGeometry.Topology.Embedding.CrossModelInstancesOCX
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
+import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeStageSTR
 
 set_option autoImplicit false
 

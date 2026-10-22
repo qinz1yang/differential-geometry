@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
-import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 
 set_option autoImplicit false
 

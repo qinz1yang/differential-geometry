@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
 set_option autoImplicit false
 noncomputable section

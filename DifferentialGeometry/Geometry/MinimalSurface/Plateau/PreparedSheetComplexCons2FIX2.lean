@@ -1,5 +1,25 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotionFIX2
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.CategoryTheory.Adhesive.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve2FIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 set_option autoImplicit false
 noncomputable section

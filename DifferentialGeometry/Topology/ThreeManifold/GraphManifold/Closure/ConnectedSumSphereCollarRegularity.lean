@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFold
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFold
 
 set_option autoImplicit false
 

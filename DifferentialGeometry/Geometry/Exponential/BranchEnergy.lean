@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 
 noncomputable section
 

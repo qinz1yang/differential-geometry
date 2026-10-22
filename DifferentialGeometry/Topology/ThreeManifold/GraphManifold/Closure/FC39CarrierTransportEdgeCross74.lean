@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportFaces74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierCrossKind74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransportFaces74
 
 set_option autoImplicit false
 

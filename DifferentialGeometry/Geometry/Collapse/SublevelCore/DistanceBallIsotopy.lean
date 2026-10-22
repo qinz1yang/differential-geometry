@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceCrossing
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 
 set_option autoImplicit false
 

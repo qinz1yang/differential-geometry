@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.ChangeOfBasis
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+import DifferentialGeometry.Geometry.Coordinates.Connection.ChangeOfBasis
 
 noncomputable section
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircleResidual
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
 
 set_option autoImplicit false
 

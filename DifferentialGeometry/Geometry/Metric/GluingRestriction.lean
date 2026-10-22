@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.FamilyGluing
-import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
 import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+import DifferentialGeometry.Geometry.Metric.FamilyGluing
 
 set_option autoImplicit false
 noncomputable section

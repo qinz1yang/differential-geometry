@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
 import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
+import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 
 noncomputable section
 

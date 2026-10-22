@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
+import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
 
 set_option autoImplicit false

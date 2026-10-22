@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
+import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
 
 set_option autoImplicit false
 

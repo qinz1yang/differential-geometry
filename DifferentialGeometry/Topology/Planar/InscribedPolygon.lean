@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Embedding.PeriodicCurve
 import DifferentialGeometry.External.Schoenflies.Realization
+import DifferentialGeometry.Topology.Embedding.PeriodicCurve
 
 open Set Metric
 

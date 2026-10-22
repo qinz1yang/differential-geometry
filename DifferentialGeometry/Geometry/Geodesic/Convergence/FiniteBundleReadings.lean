@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+import Mathlib.Analysis.Normed.Module.Complemented
+import Mathlib.Dynamics.Flow
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.Topology.UniformSpace.Dini
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
 set_option autoImplicit false
 

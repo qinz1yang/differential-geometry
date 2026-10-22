@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 
 namespace DifferentialGeometry.Topology

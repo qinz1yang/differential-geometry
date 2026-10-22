@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
 
 set_option autoImplicit false
 

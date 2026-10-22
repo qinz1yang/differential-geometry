@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
 
 noncomputable section
 

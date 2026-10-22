@@ -1,12 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticBounds
-import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticBounds
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
 
 section
 

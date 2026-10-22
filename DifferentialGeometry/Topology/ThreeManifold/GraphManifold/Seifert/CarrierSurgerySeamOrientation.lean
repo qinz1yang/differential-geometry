@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTangent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTangent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 
 set_option autoImplicit false
 

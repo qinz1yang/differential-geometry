@@ -1,11 +1,8 @@
+import Mathlib.Analysis.Calculus.FDeriv.Norm
+import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import Mathlib.Analysis.Calculus.FDeriv.Norm
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
 
 set_option autoImplicit false
 

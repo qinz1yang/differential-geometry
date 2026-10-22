@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.SourceCoefficients
-import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
+import DifferentialGeometry.Geometry.Metric.SourceCoefficients
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

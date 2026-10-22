@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 import DifferentialGeometry.Geometry.Comparison.Busemann.Line.HigherSobolev
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
 set_option autoImplicit false
 

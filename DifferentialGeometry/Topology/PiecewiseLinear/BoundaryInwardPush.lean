@@ -7,7 +7,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
 import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 
 open Set Topology
 

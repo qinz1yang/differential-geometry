@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
 import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 
 set_option autoImplicit false

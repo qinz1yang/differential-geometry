@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcision
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRestriction
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 set_option autoImplicit false
 

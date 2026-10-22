@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HpiEndS_O32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndBetaLinked_O32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndInitial_O32
 
 set_option autoImplicit false
 

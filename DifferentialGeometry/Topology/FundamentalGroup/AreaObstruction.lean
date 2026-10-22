@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.ReciprocalTimeBarrier
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerPatchJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
 
 set_option autoImplicit false
 

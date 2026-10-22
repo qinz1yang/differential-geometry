@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
 import DifferentialGeometry.Analysis.ODE.PhaseFlow.EndpointInverse
+import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
 

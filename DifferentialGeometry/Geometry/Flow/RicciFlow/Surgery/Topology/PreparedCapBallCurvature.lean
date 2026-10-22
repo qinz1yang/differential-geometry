@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCurvatureBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 
 set_option autoImplicit false
 noncomputable section

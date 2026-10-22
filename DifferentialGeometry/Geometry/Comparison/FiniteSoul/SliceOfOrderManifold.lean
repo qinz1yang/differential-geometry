@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 
 set_option autoImplicit false
 

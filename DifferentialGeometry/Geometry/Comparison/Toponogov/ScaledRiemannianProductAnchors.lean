@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAnchorParameters
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
+import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAnchorParameters
 
 set_option autoImplicit false
 noncomputable section

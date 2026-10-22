@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
 
 set_option autoImplicit false
 

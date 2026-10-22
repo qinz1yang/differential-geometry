@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepPieces_O40
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S57
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CTaylor
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CGradient
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CMajorant
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CTaylor
 
 set_option autoImplicit false
 

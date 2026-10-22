@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
+import DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile
+import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 set_option autoImplicit false
 

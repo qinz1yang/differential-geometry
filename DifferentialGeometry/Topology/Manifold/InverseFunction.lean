@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 noncomputable section
 open scoped ContDiff Manifold Topology

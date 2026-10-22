@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Ends.CylindricalCore
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.Ends.CylindricalCore
 
 noncomputable section
 

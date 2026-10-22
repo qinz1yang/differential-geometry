@@ -1,15 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Manifold
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.ChartSobolevDensity
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
 
 noncomputable section
 

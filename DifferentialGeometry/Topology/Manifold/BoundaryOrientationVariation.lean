@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
-import DifferentialGeometry.Topology.Manifold.OrientationTransportVariation
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.Topology.LocallyConstant.Basic
+import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
 
 set_option autoImplicit false
 noncomputable section

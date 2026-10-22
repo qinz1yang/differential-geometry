@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

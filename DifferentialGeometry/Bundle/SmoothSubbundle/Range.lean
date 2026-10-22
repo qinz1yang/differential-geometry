@@ -1,6 +1,6 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Bundle.SmoothSubbundle.Defs
 
 set_option autoImplicit false
 

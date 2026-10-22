@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 
 set_option autoImplicit false
 

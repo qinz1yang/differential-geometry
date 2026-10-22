@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
 import Mathlib.Analysis.Convex.PathConnected
+import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
+import DifferentialGeometry.Geometry.Metric.Path.Length
+import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
 
 noncomputable section
 

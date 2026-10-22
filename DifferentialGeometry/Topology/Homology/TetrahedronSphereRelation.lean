@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
 import DifferentialGeometry.Topology.Homology.FourSimplexTerminalFaces
+import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
 import DifferentialGeometry.Topology.Simplex.FourSimplexHomotopyRelation
 
 noncomputable section

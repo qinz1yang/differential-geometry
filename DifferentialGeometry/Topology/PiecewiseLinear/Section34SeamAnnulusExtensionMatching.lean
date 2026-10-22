@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionChart
 
 open Set
 

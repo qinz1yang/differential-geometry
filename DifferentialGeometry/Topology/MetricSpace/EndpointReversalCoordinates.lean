@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 import DifferentialGeometry.Topology.MetricSpace.CompactChart
+import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
 
 set_option autoImplicit false
 

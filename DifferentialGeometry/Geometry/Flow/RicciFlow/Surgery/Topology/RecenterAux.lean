@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
+import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Neck.Recentering
+import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import DifferentialGeometry.Geometry.Neck.RecenteringMetric
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 
 noncomputable section

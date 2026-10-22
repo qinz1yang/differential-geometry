@@ -1,8 +1,7 @@
+import Mathlib.Geometry.Manifold.GroupLieAlgebra
+import DifferentialGeometry.Bundle.TangentSpace
 import DifferentialGeometry.Geometry.LieGroup.Orthogonal
 import DifferentialGeometry.Geometry.LieGroup.Representation
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
-import Mathlib.Geometry.Manifold.GroupLieAlgebra
 
 noncomputable section
 

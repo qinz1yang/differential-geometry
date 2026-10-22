@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 set_option autoImplicit false
 noncomputable section

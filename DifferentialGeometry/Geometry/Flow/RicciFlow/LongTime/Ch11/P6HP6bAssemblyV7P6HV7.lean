@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bAssemblyCollarV3P6HPC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6Foot3MarginRecordsP6F5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6Foot3GradSlotP6F5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NonCWPP6NC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscaleSepSlotP6HC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6Foot3MarginRecordsP6F5
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bAssemblyV2CollarP6HPB2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bSwitchHrestP6HPB3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinchFreshLateP6HP2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscaleSepSlotP6HC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NonCWPP6NC
 
 set_option autoImplicit false
 

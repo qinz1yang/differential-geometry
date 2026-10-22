@@ -1,10 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RegularCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RegularCut
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
 
 set_option autoImplicit false
 

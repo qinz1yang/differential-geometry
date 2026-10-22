@@ -1,17 +1,14 @@
-import DifferentialGeometry.Topology.Embedding.LevelFamily
-import DifferentialGeometry.Topology.Embedding.Factor
+import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 import DifferentialGeometry.Topology.Embedding.Graph
+import DifferentialGeometry.Topology.Embedding.LevelFamily
+import DifferentialGeometry.Topology.Embedding.Lift
+import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticCap
 import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
 import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.Lift
+import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

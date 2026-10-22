@@ -1,6 +1,6 @@
+import Mathlib.Tactic.FieldSimp
 import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
-import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 noncomputable section

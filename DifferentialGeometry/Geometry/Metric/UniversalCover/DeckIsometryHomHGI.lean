@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
-import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
+import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
 
 set_option autoImplicit false
 noncomputable section

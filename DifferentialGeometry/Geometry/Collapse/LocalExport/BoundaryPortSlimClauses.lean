@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarker
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 
 set_option autoImplicit false
 

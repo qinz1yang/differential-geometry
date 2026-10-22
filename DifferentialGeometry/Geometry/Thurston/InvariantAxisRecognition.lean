@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.InvariantAxisCoordinate
-import DifferentialGeometry.Geometry.Thurston.CyclicFibre
+import DifferentialGeometry.Geometry.Thurston.PlaneFibre
+import DifferentialGeometry.Geometry.Thurston.PlaneLattice
+import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleRaw
 
 set_option autoImplicit false
 

@@ -5,8 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
 import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedDoublePoints
+import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
 
 open Set Topology
 

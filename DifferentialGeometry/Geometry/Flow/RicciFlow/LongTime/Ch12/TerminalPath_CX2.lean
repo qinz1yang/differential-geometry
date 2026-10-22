@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PathLengthFlow_CX2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 
 set_option autoImplicit false
 

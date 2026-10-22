@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarPacket
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Dynamics.Flow
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.Topology.Separation.CompletelyRegular
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Connected.Frontier
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Order.Filter.Cofinite
+import DifferentialGeometry.Topology.Connected.Frontier
 
 open Set Filter
 

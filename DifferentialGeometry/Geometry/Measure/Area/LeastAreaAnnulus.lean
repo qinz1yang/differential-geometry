@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 
 noncomputable section
 

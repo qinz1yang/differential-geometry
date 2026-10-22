@@ -1,10 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesBoundary
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundarySurfaceEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
 set_option autoImplicit false
 

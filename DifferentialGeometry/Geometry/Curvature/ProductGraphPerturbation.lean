@@ -1,21 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.GraphBandChart
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
+import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.GraphBandChart
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+import DifferentialGeometry.Topology.Manifold.TransverseGraph
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 noncomputable section

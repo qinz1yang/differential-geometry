@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Metric.Segment
 
 set_option autoImplicit false
 noncomputable section

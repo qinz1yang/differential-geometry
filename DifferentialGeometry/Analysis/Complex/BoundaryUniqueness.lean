@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
+import Mathlib.Analysis.Complex.OpenMapping
 import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
 import DifferentialGeometry.Analysis.Complex.Univalent
-import Mathlib.Analysis.Complex.OpenMapping
+import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
 
 section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
 import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusCollar
 import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusIntrinsicBoundary
+import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
 import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing

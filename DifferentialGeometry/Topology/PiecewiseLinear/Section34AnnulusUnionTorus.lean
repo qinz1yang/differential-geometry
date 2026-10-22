@@ -1,6 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero

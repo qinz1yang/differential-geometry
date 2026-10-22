@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
+import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
 
 set_option autoImplicit false
 noncomputable section

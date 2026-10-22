@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapQuotientReparametrization
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
 
 section

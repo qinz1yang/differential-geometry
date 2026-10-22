@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Connection.Trivial
+import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
 
 noncomputable section
 

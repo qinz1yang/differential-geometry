@@ -1,12 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
 
 open DifferentialGeometry.Geometry.Curvature
 

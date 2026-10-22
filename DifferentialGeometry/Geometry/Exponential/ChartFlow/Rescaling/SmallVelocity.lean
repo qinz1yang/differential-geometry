@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
 
 open DifferentialGeometry.Geometry.Curvature
 

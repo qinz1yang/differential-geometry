@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.Packing
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

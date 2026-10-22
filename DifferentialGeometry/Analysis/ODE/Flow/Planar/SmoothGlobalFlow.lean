@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Calculus.Deriv.Add
+import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
 noncomputable section
 open Set Filter Topology

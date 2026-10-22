@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabClassification
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
+import DifferentialGeometry.Topology.Manifold.ClosedBallInducedBoundaryOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreInducedBoundaryOrientation
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
 
 set_option autoImplicit false
 noncomputable section

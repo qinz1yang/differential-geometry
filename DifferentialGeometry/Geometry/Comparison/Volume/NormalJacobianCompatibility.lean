@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
 import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 
 noncomputable section
 

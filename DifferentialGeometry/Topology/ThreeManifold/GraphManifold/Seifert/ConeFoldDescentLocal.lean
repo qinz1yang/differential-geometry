@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentCarrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
 
 set_option autoImplicit false
 noncomputable section

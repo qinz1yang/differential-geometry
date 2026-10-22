@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeStage74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRestrictOCL
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageU74
 
 set_option autoImplicit false
 

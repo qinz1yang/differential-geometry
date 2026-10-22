@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
 import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 
 noncomputable section
 open Set Topology Manifold

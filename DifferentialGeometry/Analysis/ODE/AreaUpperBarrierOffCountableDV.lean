@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1DV
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Compactness
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Spectrum
+import DifferentialGeometry.Analysis.Spectral.Scalar.Compactness
 
 noncomputable section
 

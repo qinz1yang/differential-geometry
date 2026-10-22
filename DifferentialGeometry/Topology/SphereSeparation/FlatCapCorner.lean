@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Handle.CylinderCorner
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.SphereSeparation.FlatCapCylinderSides
 
 open Set Metric

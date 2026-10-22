@@ -1,7 +1,6 @@
+import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineTransport
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 
 noncomputable section
 

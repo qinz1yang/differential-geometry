@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartGluing
-import DifferentialGeometry.Geometry.Neck.Spatial
 import Mathlib.Topology.MetricSpace.Completion
+import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.Manifold.ProductChartGluing
 
 set_option autoImplicit false
 noncomputable section

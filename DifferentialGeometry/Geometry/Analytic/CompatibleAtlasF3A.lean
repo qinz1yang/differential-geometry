@@ -1,8 +1,8 @@
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

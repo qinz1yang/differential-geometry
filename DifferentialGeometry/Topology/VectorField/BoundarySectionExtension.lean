@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.CollarPatch
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+import DifferentialGeometry.Topology.VectorField.CollarExtension
+import DifferentialGeometry.Topology.VectorField.CollarPatch
+import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
 set_option autoImplicit false
 noncomputable section

@@ -1,13 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPointedFlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ClosedWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
-import DifferentialGeometry.Geometry.Measure.BallComparison
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPointedFlowLimit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import DifferentialGeometry.Geometry.Measure.BallComparison
 
 set_option autoImplicit false
 

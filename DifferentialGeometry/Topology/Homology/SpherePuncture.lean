@@ -1,3 +1,4 @@
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
 
 noncomputable section

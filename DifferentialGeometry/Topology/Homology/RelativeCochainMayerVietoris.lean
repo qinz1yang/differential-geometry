@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
 import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
 
 noncomputable section
 

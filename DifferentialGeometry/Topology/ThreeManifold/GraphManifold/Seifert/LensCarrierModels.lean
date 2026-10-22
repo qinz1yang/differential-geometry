@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSpacePresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
 
 set_option autoImplicit false
 

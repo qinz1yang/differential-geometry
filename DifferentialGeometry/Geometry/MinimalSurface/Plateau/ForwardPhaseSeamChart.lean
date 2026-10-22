@@ -3,18 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
 import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 set_option autoImplicit false
 noncomputable section

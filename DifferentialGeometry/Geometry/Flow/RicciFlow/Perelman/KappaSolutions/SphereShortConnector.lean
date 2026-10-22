@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
+import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
 set_option autoImplicit false
 

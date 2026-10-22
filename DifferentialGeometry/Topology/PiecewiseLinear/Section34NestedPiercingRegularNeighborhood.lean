@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
 
 open Set Topology
 

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Bundle.Section
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 set_option autoImplicit false
 

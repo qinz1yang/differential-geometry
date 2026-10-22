@@ -1,8 +1,7 @@
+import Mathlib.Topology.Bases
 import DifferentialGeometry.Geometry.Thurston.QuaternionHopfBaseSign_X127
 import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivializationEFE
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawUniverseLift
-import Mathlib.Topology.Bases
 
 set_option autoImplicit false
 

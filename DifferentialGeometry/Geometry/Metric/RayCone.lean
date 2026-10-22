@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.RayChord
 import DifferentialGeometry.Geometry.Comparison.RayDensity
 import DifferentialGeometry.Geometry.Metric.RadialConeQuotient
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Topology.MetricSpace.PseudometricLimit
 import DifferentialGeometry.Topology.MetricSpace.ProperRadialImage
+import DifferentialGeometry.Topology.MetricSpace.PseudometricLimit
 
 set_option autoImplicit false
 

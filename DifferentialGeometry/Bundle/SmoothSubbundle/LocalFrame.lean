@@ -1,7 +1,7 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Bundle.SmoothSubbundle.Basic
 
 set_option autoImplicit false
 

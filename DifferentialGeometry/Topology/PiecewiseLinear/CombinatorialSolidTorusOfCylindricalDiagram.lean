@@ -3,16 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
 open Set Topology
 

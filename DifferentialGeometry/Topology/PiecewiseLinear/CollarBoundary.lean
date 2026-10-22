@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
 open Set

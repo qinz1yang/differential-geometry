@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapRadial
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapNormal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 

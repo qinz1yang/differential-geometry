@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import DifferentialGeometry.Geometry.Thurston.Atlas
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSourceIntegral
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergEstimate
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
 
 noncomputable section
 

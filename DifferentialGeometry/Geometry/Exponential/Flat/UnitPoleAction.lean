@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.RotationUnitPoles
 import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTwoFixedOrbits
+import DifferentialGeometry.Geometry.Exponential.Flat.RotationUnitPoles
 
 set_option autoImplicit false
 

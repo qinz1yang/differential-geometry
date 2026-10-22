@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
 import Mathlib.Topology.Baire.Lemmas
+import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
 
 set_option autoImplicit false
 

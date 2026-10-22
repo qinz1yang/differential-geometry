@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
-import DifferentialGeometry.Geometry.Metric.Scaling
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.Pullback.Product
 
 set_option autoImplicit false
 

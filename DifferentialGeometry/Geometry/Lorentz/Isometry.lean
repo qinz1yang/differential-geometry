@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Lorentz.InnerProduct
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+import DifferentialGeometry.Geometry.Lorentz.InnerProduct
 
 noncomputable section
 

@@ -1,14 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointSpatialDerivative
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionLimits
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateBounds
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoordinateConvergence
 import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialIntegrability
-import DifferentialGeometry.Topology.Manifold.ChartNeighborhood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointSpatialDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialIntegrability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoordinateConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionLimits
+import DifferentialGeometry.Topology.Manifold.ChartNeighborhood
 
 set_option autoImplicit false
 

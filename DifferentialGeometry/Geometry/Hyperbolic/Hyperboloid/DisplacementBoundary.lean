@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
 
 open scoped Topology
 

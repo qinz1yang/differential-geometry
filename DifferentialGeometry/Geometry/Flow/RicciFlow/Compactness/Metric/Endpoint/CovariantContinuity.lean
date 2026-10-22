@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Convergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCovariantBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CovariantEvolution
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Convergence
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 noncomputable section
 

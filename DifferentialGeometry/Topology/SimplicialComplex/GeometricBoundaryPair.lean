@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldLinks
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldFaceLinks
 import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
+import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldFaceLinks
+import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldLinks
 
 set_option autoImplicit false
 noncomputable section

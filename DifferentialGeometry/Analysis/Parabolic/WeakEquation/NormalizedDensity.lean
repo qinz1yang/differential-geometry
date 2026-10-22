@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
+import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
+import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
 
 noncomputable section
 

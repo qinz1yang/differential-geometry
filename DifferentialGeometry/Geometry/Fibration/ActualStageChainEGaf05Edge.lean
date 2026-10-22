@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf05Circle
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0507Slim
 
 set_option autoImplicit false

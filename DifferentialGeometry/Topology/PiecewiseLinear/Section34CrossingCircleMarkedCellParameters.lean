@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set
 

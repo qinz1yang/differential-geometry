@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
+import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
 import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
 
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
-import DifferentialGeometry.Geometry.Connection.Laplacian.FrozenFrameTrace
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
+import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

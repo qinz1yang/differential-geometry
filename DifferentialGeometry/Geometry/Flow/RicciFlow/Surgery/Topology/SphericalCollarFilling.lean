@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
 import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
 
 set_option autoImplicit false

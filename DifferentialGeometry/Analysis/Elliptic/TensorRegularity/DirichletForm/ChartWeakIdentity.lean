@@ -1,6 +1,8 @@
+import DifferentialGeometry.Analysis.Elliptic.Operator.ChartMeasureEquiv
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.PrincipalForm
-import DifferentialGeometry.Analysis.Elliptic.Operator.ChartMeasureEquiv
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
 
 open DifferentialGeometry.Geometry.Curvature
 

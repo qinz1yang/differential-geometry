@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Core
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.FiniteSpectralRepresentation
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarMultiplication
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 open DifferentialGeometry.Analysis.Sobolev

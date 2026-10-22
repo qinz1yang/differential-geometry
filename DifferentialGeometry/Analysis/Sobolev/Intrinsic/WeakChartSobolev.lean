@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartDerivative
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartLp
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 
 set_option autoImplicit false
 

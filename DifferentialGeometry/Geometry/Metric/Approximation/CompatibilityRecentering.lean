@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NormalizedSplittingRecentering
 import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+import DifferentialGeometry.Geometry.Metric.Approximation.NormalizedSplittingRecentering
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

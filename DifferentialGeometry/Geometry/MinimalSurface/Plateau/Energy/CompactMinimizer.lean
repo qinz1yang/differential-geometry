@@ -1,13 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.EmbeddedLoop
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ClosedDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 
 noncomputable section
 

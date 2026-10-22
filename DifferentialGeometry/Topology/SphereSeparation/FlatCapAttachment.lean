@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
+import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
 import DifferentialGeometry.Topology.Handle.HalfBallInversion
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
 
 open Set Metric
 open scoped ContDiff Manifold

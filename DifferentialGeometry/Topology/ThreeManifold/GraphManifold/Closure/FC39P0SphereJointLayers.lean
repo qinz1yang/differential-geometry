@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointJunctions
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointShell
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereRegion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereSlimRegions
 
 set_option autoImplicit false
 

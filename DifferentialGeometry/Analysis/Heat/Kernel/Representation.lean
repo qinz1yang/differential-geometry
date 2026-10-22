@@ -1,7 +1,3 @@
-import DifferentialGeometry.Analysis.Heat.Kernel.Regularity
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Analysis.Heat.Kernel.Approximation
 
 noncomputable section

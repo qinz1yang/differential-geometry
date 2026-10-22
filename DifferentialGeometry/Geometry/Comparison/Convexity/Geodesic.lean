@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Continuity
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Completeness
 import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

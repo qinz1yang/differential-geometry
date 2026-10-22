@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryGrowth
-import DifferentialGeometry.Analysis.Complex.LogarithmicGradient
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicGradient
-import DifferentialGeometry.Topology.MetricSpace.FrontierBall
 import Mathlib.Topology.UniformSpace.UniformEmbedding
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryGrowth
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicGradient
+import DifferentialGeometry.Topology.MetricSpace.FrontierBall
 
 section
 

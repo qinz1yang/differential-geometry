@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LocalDiffeomorphism
 
 set_option autoImplicit false
 noncomputable section

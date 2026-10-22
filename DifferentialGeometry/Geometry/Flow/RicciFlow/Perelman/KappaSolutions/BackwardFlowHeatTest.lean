@@ -1,15 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHamiltonJacobi
 import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Topology.LocallyUniformConvergence
-import DifferentialGeometry.Analysis.Viscosity.Stability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Viscosity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTestPullback
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Viscosity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHamiltonJacobi
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHeatTestPullback
 
 set_option autoImplicit false
 noncomputable section

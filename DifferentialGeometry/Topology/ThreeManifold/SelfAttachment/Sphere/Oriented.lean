@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.OrientedRetainedChart
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
 
 set_option autoImplicit false

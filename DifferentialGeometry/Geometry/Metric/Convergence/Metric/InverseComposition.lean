@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

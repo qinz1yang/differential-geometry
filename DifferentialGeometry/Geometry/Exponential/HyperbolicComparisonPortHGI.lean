@@ -1,11 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Cartan.NormGeneralHGI
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Exponential
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
-import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 import DifferentialGeometry.Geometry.Metric.Polarization
-import DifferentialGeometry.Geometry.Metric.Completeness
 
 noncomputable section
 

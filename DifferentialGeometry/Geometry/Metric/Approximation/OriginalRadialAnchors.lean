@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
-import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
 
 set_option autoImplicit false
 

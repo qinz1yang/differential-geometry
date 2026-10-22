@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 set_option autoImplicit false
 

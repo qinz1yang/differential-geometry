@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.IntrinsicExponential
+import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
-import DifferentialGeometry.Geometry.Geodesic.CompactDisplacement
+import DifferentialGeometry.Geometry.Comparison.Variation.IntrinsicExponential
 
 noncomputable section
 open Bundle Manifold Set

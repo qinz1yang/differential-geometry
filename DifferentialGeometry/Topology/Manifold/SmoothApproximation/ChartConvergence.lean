@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false
 

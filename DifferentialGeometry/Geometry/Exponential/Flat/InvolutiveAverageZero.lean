@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutiveHolonomy
 import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 
 set_option autoImplicit false
 

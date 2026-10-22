@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Representation
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Coefficients
 
 noncomputable section
 

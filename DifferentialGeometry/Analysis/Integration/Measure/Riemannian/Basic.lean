@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 
 noncomputable section
 

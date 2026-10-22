@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Morse.SmoothMorseChart
-import DifferentialGeometry.Topology.Morse.ModifiedFunction
-import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
-import DifferentialGeometry.Topology.Morse.SublevelDeformation
 import DifferentialGeometry.Topology.Morse.CellAdjunction
+import DifferentialGeometry.Topology.Morse.ModifiedFunction
+import DifferentialGeometry.Topology.Morse.SmoothMorseChart
+import DifferentialGeometry.Topology.Morse.SublevelDeformation
 
 set_option autoImplicit false
 noncomputable section

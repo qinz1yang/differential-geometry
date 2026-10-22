@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34OrientedTubeBicollar
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BicollarLocalization
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34OrientedTubeBicollar
 
 open Set Topology
 

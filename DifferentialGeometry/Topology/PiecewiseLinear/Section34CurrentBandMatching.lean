@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CircleOrderAdjacency
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentBandNoncrossing
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentBandParity
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34LateralBandReversal
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CircleOrderAdjacency
 
 open Set
 

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualSubcomplex
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualTetraBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactPatchRecognition
 
 open Set
 

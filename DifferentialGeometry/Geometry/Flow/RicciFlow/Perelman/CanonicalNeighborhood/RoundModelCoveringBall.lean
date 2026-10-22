@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelDistanceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
 

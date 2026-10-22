@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleCore
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularSideAlternation
 
 open Set Topology

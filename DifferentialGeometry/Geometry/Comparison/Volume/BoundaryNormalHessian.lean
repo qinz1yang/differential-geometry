@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHessian
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Analysis.ODE.ExistUnique
+import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 
 set_option autoImplicit false
 

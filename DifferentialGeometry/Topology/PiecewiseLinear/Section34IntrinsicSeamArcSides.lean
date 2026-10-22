@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellSeam
 import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingArcCharts
 import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallUpdate
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexFrontier
 
 open Set Topology

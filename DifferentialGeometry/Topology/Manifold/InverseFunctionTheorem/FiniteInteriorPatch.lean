@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
 set_option autoImplicit false
 

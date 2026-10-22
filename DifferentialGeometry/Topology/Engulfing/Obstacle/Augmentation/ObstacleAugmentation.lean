@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.DisjointGeometricUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeBarycentricApproximation
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.FlatJoin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalCoordinate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TerminalProfile
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.FlatJoin
 
 set_option autoImplicit false
 noncomputable section

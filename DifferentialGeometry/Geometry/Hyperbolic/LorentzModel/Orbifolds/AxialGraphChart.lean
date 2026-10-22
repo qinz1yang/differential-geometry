@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGrap
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 noncomputable section
 

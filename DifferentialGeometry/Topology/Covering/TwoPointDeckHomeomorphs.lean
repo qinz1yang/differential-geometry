@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 import Mathlib.Topology.Covering.Basic
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option autoImplicit false
 

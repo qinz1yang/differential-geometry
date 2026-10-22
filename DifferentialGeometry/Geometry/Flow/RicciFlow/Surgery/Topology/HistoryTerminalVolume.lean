@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
-import DifferentialGeometry.Geometry.Measure.BallComparison
-import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallAlternative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
 
 noncomputable section
 

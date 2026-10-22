@@ -1,16 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
 
 noncomputable section
 open MeasureTheory Set Filter InnerProductSpace

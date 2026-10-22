@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderChartMetric
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderChartMetric
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
 
 set_option autoImplicit false
 noncomputable section

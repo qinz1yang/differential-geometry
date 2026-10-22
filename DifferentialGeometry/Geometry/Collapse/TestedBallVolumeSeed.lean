@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 
 set_option autoImplicit false
 

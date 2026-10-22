@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
-import DifferentialGeometry.Analysis.Integration.Measure.Boundary
 import DifferentialGeometry.Analysis.Integration.Measure.NullImage
+import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
 import DifferentialGeometry.Geometry.Boundary.SublevelMetric
 
 namespace DifferentialGeometry.Topology.Morse

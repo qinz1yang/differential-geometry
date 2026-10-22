@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.LowJets
-import DifferentialGeometry.Geometry.Metric.DeTurck.CovariantDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+import DifferentialGeometry.Geometry.Metric.DeTurck.CovariantDerivative
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

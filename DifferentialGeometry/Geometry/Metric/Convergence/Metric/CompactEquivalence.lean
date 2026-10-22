@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 set_option autoImplicit false
 

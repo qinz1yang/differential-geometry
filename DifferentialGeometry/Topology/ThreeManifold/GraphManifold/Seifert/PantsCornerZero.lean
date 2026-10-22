@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeTwo
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
-import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
 set_option autoImplicit false
 

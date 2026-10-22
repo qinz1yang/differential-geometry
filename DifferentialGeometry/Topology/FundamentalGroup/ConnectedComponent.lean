@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 
 set_option autoImplicit false
 

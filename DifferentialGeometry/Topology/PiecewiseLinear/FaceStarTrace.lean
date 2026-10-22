@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
 
 open Set
 

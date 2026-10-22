@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorCoordinates
+import Mathlib
+import DifferentialGeometry.Geometry.Metric.CylinderAxial
 
 set_option autoImplicit false
 noncomputable section

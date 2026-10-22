@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
 
 noncomputable section
 

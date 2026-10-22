@@ -1,6 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
 
 set_option autoImplicit false

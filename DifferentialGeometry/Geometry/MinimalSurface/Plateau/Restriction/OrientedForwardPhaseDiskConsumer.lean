@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.StrictSignedTraceLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ForwardTracePhase
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.StrictSignedTraceLift
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 
 noncomputable section
 

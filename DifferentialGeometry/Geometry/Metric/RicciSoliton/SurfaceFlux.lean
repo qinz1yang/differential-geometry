@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false
 

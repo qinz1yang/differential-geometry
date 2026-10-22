@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
-import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
+import DifferentialGeometry.Analysis.Integration.L2.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Topology.Manifold.LocalExtrema
 
 open scoped Manifold ContDiff Topology Convex
 

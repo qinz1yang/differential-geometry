@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 
 open Set
 

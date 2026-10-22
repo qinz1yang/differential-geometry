@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 set_option autoImplicit false

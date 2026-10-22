@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudTests
+import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTest
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
+import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestApplications
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 noncomputable section
 

@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Handle.Basic
+import Mathlib.Topology.CompactOpen
+import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.Handle.Defs
 import DifferentialGeometry.Topology.Homotopy.ClosedCell
 import DifferentialGeometry.Topology.Homotopy.EquivUnder
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.UnitInterval
 
 namespace DifferentialGeometry.Topology.Handle
 

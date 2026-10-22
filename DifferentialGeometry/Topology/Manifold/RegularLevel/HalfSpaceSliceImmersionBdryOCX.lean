@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
+import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 
 set_option autoImplicit false
 noncomputable section

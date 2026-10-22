@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoice
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPiece
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 set_option autoImplicit false
 

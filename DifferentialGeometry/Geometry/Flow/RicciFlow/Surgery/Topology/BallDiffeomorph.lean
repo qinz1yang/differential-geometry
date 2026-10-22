@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCompletion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Topology.Manifold.ClosedBall
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 set_option autoImplicit false
 noncomputable section

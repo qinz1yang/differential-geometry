@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Elliptic.Coefficients
+import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 
 section
 

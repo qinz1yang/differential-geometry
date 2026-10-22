@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Ends.FiniteEnds
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Ends.FiniteEnds
 
 set_option autoImplicit false
 

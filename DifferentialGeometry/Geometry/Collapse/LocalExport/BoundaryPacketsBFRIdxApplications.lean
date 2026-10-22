@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
 set_option autoImplicit false
 

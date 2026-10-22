@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Agmon
-import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
+import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Agmon
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Set MeasureTheory Filter

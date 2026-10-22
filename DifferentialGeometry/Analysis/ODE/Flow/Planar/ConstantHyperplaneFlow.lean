@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
 noncomputable section
 open Set Topology

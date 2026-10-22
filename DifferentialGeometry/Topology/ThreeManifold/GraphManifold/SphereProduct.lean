@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 

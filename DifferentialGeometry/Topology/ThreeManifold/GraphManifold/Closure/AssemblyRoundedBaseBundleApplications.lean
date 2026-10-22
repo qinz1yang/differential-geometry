@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedBaseAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedBaseBundle
 
 set_option autoImplicit false

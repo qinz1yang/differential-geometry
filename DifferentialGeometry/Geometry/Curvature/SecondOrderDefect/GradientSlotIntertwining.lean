@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
+import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
 
 open DifferentialGeometry.Geometry.Curvature
 

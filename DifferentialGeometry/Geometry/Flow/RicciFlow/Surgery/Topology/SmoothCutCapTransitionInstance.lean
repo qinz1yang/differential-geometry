@@ -1,7 +1,6 @@
+import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventModelConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 
 noncomputable section

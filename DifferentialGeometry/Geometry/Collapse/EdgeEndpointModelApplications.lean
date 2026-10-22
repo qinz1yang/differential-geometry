@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
 import Mathlib.Topology.Instances.NNReal.Lemmas
+import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
 
 set_option autoImplicit false
 

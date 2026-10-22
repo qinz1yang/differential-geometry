@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.CurveExtension
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifold
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifold
 
 set_option autoImplicit false
 

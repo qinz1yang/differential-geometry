@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTamingModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopTamingTransport
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 
 set_option autoImplicit false
 

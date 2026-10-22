@@ -1,9 +1,7 @@
+import Mathlib.Topology.UniformSpace.HeineCantor
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuityPortHGI
 import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuityPortHGI
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import Mathlib.Topology.UniformSpace.HeineCantor
 
 noncomputable section
 

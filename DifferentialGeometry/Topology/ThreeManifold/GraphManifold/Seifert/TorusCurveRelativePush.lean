@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveStraightening
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveAnnulus
 
 set_option autoImplicit false
 

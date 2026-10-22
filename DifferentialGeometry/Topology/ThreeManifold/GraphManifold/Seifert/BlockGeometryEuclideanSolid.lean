@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
 
 set_option autoImplicit false
 

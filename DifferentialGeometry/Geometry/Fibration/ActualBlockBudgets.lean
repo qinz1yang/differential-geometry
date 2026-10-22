@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
+import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 
 set_option autoImplicit false
 

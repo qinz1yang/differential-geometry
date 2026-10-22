@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.RadialExtension
 import DifferentialGeometry.Topology.LocalDegree.SphereCover
+import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.RadialExtension
 
 set_option autoImplicit false
 open Metric Set

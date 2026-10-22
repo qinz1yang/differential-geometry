@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TransportedAreaVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaBridge
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
 
 section
 

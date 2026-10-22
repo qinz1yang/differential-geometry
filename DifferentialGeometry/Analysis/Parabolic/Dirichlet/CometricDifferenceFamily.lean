@@ -1,7 +1,16 @@
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricDifference
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.CurvatureJetBounds
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Bound
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.SmallC0
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 
 noncomputable section
 

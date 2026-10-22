@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCores
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 set_option autoImplicit false
 noncomputable section

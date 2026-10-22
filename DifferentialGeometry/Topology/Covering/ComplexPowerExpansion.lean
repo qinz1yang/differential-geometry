@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.LocalDegree.ComplexPower
-import DifferentialGeometry.Topology.PuncturedConnected
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Instances.Sign
 import Mathlib.Topology.Algebra.Module.Determinant
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.LocalDegree.ComplexPower
+import DifferentialGeometry.Topology.PuncturedConnected
 
 set_option autoImplicit false
 

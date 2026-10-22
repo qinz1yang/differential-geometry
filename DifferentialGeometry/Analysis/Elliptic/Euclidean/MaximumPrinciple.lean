@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 open Filter Set InnerProductSpace
 open scoped Topology

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianDiskNormalization
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridian
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalSeamRotation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianSlideInvariants
 
 open Set
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Integration.Lp.Product
 import Mathlib.Analysis.LocallyConvex.WeakSpace
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+import DifferentialGeometry.Analysis.Integration.Lp.Product
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 
 noncomputable section
 

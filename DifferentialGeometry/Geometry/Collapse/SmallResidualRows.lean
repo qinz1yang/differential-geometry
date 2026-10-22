@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
-import DifferentialGeometry.Geometry.Collapse.SmallRadial
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
+import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Covering.OrderedFiber
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Covering.SimplyConnected
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Topology.Covering.OrderedFiber
+import DifferentialGeometry.Topology.Covering.SimplyConnected
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 noncomputable section
 open Set Function

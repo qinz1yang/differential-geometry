@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosedSlabVolumeCXSP
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
 set_option autoImplicit false
 

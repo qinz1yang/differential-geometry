@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Defs
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Defs
 
 noncomputable section
 

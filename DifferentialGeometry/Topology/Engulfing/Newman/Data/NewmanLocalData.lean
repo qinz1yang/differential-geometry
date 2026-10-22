@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing
 

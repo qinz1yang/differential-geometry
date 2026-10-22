@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
 import DifferentialGeometry.Topology.Manifold.CollarStretch
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 
 set_option autoImplicit false
 

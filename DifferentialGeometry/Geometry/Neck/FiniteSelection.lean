@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.SeparatedCover
-import DifferentialGeometry.Topology.Combinatorics.IntersectionChain
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 import DifferentialGeometry.Geometry.Neck.SpatialCollar
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Topology.Combinatorics.IntersectionChain
+import DifferentialGeometry.Topology.MetricSpace.SeparatedCover
 
 set_option autoImplicit false
 

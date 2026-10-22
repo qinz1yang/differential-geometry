@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.Strip.Defs
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+import DifferentialGeometry.Topology.Morse.Strip.Defs
 
 namespace DifferentialGeometry.Topology
 

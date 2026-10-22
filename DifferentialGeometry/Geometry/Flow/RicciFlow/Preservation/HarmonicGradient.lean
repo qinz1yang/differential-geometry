@@ -1,11 +1,10 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteHeatComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
 import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CotangentNorm
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 
 noncomputable section
 

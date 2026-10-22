@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 
 set_option autoImplicit false
 

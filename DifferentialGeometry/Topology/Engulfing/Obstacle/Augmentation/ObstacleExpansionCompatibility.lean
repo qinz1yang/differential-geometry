@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSourceSubdivision
 import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleRefinement
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSourceSubdivision
 import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ExpansionImageRefinement
 import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExtension
 

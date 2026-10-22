@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 
 noncomputable section
 open Set Topology Manifold

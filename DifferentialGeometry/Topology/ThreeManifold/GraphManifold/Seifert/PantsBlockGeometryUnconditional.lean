@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldFinal
 
 set_option autoImplicit false

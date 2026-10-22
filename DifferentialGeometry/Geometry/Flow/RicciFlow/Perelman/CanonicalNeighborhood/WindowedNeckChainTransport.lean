@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedStrongNeckTransport
 import Mathlib.Data.Finset.Lattice.Fold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedStrongNeckTransport
 
 set_option autoImplicit false
 noncomputable section

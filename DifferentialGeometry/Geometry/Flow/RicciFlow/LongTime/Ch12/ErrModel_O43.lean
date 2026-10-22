@@ -1,5 +1,11 @@
+import Mathlib
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJets_S80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompAbstract_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HChart_O43
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PullbackModel_O43
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyBounds_CX3
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 set_option autoImplicit false
 

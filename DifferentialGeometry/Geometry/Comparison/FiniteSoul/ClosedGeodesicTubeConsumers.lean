@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
 set_option autoImplicit false
 

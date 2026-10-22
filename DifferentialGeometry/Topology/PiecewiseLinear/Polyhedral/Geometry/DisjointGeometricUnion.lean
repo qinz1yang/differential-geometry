@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
 
 namespace DifferentialGeometry.Topology.Engulfing
 

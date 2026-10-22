@@ -1,5 +1,8 @@
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.ModelChange
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
 namespace DifferentialGeometry.Integral.Measure
 

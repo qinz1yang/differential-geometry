@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
 
 set_option autoImplicit false
 

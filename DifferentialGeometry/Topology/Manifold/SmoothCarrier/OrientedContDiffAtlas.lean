@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Orientation
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Orientation
+import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Orientation
 
 set_option autoImplicit false
 

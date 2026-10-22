@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
 import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
 import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
+import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
 import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
 
 set_option autoImplicit false

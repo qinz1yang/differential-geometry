@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.TransitionSubconvergence
+import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
 
 set_option autoImplicit false
 

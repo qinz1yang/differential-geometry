@@ -1,6 +1,6 @@
-import DifferentialGeometry.Bundle.Principal.Defs
-import DifferentialGeometry.Bundle.Associated.Topology
 import Mathlib.Topology.VectorBundle.Basic
+import DifferentialGeometry.Bundle.Associated.Topology
+import DifferentialGeometry.Bundle.Principal.Defs
 
 noncomputable section
 

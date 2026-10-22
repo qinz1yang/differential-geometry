@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Basic
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 import DifferentialGeometry.Analysis.Integration.L2.Pairing.CauchySchwarz
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 
 open DifferentialGeometry.Analysis.Elliptic
 

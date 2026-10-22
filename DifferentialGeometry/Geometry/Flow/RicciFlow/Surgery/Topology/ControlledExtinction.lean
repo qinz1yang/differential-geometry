@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
 
 noncomputable section
 

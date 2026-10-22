@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.Subbundle
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import DifferentialGeometry.Bundle.SmoothSubbundle.Hom
+import DifferentialGeometry.Geometry.Connection.Subbundle
 
 set_option autoImplicit false
 

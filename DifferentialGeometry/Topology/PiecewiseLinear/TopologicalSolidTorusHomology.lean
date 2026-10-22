@@ -3,12 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 import Mathlib.RingTheory.Noetherian.Orzech
+import DifferentialGeometry.Topology.Homology.LiftedSphere
+import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
 
 open Set
 open scoped ContinuousMap

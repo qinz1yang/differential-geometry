@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Pi
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 
 namespace DifferentialGeometry.Topology
 

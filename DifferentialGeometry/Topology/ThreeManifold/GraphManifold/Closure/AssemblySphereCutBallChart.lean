@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelocation
+import Mathlib
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 
 set_option autoImplicit false
 

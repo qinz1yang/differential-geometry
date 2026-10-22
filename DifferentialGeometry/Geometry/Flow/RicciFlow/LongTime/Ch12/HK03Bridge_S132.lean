@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LTF03Vector_S45
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RegularInterchange_S74
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EmptyThickCores_S37
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HregS117
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrCast_S103
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakBootstrap_S93
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FixedRadiusDisj_O44
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LTF03Vector_S45
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LiftBridge_S65
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RegularInterchange_S74
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakBootstrap_S93
 
 set_option autoImplicit false
 

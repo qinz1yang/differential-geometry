@@ -3,11 +3,11 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
 import DifferentialGeometry.Topology.Homeomorph.SubsetImage
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 
 open Set Metric Topology
 

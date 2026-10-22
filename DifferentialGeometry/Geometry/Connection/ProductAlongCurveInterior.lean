@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
 noncomputable section
 

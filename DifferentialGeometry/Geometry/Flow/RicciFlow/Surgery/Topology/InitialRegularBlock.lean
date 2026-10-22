@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSpatialMinimum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialEndpointPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Geodesic.Seam
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialEndpointPerturbation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialSpatialMinimum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularMinimizerEndpointBarrier
 
 set_option autoImplicit false
 

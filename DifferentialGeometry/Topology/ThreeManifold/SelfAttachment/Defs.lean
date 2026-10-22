@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 
 set_option autoImplicit false
 noncomputable section

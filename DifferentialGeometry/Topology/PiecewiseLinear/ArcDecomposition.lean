@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Connected.FiniteComponents
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
 import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
-import DifferentialGeometry.Topology.Connected.FiniteComponents
 
 open Set
 

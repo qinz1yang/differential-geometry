@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

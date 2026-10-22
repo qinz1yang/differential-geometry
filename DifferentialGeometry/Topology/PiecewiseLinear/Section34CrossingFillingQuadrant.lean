@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 
 open Set Topology
 

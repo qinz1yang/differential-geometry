@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.CompactFiniteComponentsFCP
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.Connected.CompactFiniteComponentsFCP
 
 set_option autoImplicit false
 

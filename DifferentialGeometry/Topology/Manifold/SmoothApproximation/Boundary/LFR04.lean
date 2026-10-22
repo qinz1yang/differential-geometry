@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Straighten
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Applications
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Straighten
 
 set_option autoImplicit false
 

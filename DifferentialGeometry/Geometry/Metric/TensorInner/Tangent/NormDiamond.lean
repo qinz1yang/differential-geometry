@@ -1,10 +1,10 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 noncomputable section
 

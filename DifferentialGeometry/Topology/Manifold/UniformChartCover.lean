@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
-import DifferentialGeometry.Topology.Manifold.AffineCharts
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+import DifferentialGeometry.Topology.Manifold.AffineCharts
+import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
 
 open Set Manifold
 open scoped ContDiff Manifold

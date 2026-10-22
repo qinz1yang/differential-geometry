@@ -1,13 +1,8 @@
-import DifferentialGeometry.Topology.Planar.PolygonRounding
-import DifferentialGeometry.External.Schoenflies.PolygonBridge
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Topology.Diffeomorph.Convex
-import DifferentialGeometry.External.Schoenflies.PrePolygonSep
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
-import DifferentialGeometry.Analysis.Convex.AffineBasis
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import DifferentialGeometry.Topology.Diffeomorph.Convex
+import DifferentialGeometry.Topology.Planar.PolygonRounding
 
 open Set Metric
 open scoped ContDiff Manifold

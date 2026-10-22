@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
 
 noncomputable section
 

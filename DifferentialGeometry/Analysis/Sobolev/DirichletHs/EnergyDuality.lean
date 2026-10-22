@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
 import Mathlib.Analysis.InnerProductSpace.Dual
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
+import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
 
 noncomputable section
 

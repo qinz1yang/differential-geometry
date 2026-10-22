@@ -1,8 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.CylinderAxial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+import DifferentialGeometry.Geometry.Metric.CylinderAxial
 import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 
 set_option autoImplicit false
 noncomputable section

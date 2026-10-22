@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskKernelOED
-import DifferentialGeometry.Topology.Handle.Embedding
 import DifferentialGeometry.Topology.Embedding.Graph
+import DifferentialGeometry.Topology.Handle.Embedding
 
 set_option autoImplicit false
 

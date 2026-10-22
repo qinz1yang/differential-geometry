@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCancellation
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
 
 open Set

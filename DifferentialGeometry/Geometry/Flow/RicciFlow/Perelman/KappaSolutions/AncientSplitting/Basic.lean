@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalCurvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 
 set_option autoImplicit false
 

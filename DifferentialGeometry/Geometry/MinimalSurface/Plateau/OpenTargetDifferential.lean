@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 open Bundle Manifold DifferentialGeometry Set
 open DifferentialGeometry.Topology

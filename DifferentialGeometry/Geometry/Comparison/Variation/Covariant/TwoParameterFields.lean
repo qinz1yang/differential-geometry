@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 
 set_option autoImplicit false
 

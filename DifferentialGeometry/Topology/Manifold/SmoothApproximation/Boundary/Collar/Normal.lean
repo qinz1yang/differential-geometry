@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
 
 set_option autoImplicit false
 

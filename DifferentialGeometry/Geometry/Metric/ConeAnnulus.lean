@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Topology.MetricSpace.ContinuousDistance
 import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 set_option autoImplicit false
 noncomputable section

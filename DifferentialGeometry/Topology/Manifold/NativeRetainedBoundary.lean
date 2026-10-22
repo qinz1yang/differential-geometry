@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 import DifferentialGeometry.Topology.Manifold.Attachment.RadialInducedBoundaryOrientation
+import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 
 set_option autoImplicit false
 noncomputable section

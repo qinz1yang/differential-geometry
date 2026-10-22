@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
 
 set_option autoImplicit false
 

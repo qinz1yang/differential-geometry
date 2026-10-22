@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameEquivalence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.ClosedIntervalRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorClosedIntervalRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameEquivalence
 
 noncomputable section
 

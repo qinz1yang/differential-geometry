@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureSliceP6M
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorKappaP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal2Window_P6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6AnchorKappaP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureSliceP6M
 
 set_option autoImplicit false
 

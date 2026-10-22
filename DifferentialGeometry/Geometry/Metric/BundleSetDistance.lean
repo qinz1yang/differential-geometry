@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.LocalTrivialization
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.LocalTrivialization
 
 noncomputable section
 

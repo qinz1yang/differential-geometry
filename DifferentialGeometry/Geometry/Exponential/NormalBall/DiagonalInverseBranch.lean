@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
-import DifferentialGeometry.Geometry.Exponential.NormalBall.TangentCoordinates
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+import DifferentialGeometry.Geometry.Exponential.NormalBall.TangentCoordinates
 
 noncomputable section
 open Set Bundle

@@ -3,12 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
 import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SplittingLineVelocity
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SplittingLineVelocity
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 
 set_option autoImplicit false
 

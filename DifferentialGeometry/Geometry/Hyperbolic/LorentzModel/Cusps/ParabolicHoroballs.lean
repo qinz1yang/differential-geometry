@@ -2,9 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.RingTheory.SimpleRing.Principal
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
-import Mathlib.RingTheory.SimpleRing.Principal
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsHeadV2bOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 
 set_option autoImplicit false
 

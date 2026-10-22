@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 
 set_option autoImplicit false
 

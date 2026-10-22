@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.RadialAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
+import DifferentialGeometry.Geometry.Collapse.RadialAdaptedCoordinates
+import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 set_option autoImplicit false

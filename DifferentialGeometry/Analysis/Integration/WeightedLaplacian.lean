@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 
 set_option autoImplicit false

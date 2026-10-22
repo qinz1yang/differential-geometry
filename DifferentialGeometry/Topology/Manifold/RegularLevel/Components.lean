@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Morse.CriticalPoint
 import Mathlib.Analysis.Convex.Topology
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+import DifferentialGeometry.Topology.Morse.CriticalPoint
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

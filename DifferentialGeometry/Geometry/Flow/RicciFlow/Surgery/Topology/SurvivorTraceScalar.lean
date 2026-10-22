@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 
 set_option autoImplicit false
 noncomputable section

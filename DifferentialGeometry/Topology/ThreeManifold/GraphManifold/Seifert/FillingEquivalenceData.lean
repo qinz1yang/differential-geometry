@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
 set_option autoImplicit false
 noncomputable section

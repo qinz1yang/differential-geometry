@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
+import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.WeightedCalculus
 
 open DifferentialGeometry.Tensor.RSTensor

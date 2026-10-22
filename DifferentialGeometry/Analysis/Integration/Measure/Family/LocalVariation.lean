@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 
 set_option autoImplicit false
 

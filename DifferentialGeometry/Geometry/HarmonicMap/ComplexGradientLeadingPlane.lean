@@ -1,9 +1,9 @@
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientConformality
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientConformality
 
 set_option autoImplicit false
 

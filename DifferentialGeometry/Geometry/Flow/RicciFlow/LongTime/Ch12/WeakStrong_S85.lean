@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StageContinuity_S85
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RicciNormDefect_S70
 
 set_option autoImplicit false
 

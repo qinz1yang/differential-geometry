@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.JetDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
-import DifferentialGeometry.Tensor.Mixed.Field
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq

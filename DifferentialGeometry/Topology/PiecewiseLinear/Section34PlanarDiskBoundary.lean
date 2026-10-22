@@ -1,5 +1,5 @@
+import Mathlib.Topology.MetricSpace.Contracting
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 open Set
 

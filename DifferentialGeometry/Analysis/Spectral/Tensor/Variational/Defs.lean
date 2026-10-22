@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.Analysis.InnerProductSpace.Dual
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 
 noncomputable section
 

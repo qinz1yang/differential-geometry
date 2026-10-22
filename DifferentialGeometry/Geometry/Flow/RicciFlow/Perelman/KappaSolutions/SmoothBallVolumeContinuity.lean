@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
 
 set_option autoImplicit false
 

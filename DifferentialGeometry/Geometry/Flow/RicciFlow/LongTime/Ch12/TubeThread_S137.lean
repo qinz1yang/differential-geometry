@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HShiftReduceV4_S137
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PrefixTrace_S106
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedRestrictionBounds_CX2
 
 set_option autoImplicit false
 

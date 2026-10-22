@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RadialPrefixOrthogonality
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedRadialEndpointLines
-import DifferentialGeometry.Topology.MetricSpace.BoundaryRadialSegment
 import DifferentialGeometry.Geometry.Comparison.OppositeAngleExcess
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedRadialEndpointLines
+import DifferentialGeometry.Geometry.Metric.Approximation.RadialPrefixOrthogonality
+import DifferentialGeometry.Topology.MetricSpace.BoundaryRadialSegment
 
 open Set Filter Metric
 open scoped Topology

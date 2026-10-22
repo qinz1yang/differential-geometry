@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffDimension
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPointApplications
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffDimension
+import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 
 set_option autoImplicit false
 

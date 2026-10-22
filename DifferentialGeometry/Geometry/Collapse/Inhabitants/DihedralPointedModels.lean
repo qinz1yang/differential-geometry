@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
 
 set_option autoImplicit false
 noncomputable section

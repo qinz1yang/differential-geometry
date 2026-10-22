@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
 set_option autoImplicit false
 

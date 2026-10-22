@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

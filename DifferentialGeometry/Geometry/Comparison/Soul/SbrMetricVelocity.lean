@@ -1,7 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import Mathlib.Analysis.Calculus.Deriv.Slope
 
 set_option autoImplicit false
 

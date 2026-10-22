@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Module.Complemented
+import Mathlib.Dynamics.Flow
+import Mathlib.Topology.UniformSpace.Dini
+import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 
 set_option autoImplicit false

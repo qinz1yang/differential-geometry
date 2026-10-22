@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeSetEqOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCbaseDomainOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroExit74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFdc04RowFD4
 

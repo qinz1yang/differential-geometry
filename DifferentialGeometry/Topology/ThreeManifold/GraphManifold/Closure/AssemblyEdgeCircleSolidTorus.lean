@@ -1,8 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleLiftFlow
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskOrientedIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskBundleTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
 
 set_option autoImplicit false
 

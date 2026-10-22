@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 import DifferentialGeometry.Geometry.Measure.EuclideanChart
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
-import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 import DifferentialGeometry.Topology.LocalLipschitzVariation
 
 set_option autoImplicit false

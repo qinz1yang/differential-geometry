@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
 
 set_option autoImplicit false
 

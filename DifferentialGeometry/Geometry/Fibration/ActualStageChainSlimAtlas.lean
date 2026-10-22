@@ -2,7 +2,6 @@ import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0507Slim
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Stage
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimImage
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Flux
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.FluxSeries
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carleson
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
 
 noncomputable section
 

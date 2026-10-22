@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelRegionTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 
 open Set Topology
 

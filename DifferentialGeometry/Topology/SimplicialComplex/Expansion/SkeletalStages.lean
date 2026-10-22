@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
 import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
 
 namespace DifferentialGeometry.Topology.Engulfing

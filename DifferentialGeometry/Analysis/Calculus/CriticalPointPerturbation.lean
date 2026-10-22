@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
 open scoped ContDiff
 

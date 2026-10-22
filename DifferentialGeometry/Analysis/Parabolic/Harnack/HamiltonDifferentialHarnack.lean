@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
 import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
 
 noncomputable section

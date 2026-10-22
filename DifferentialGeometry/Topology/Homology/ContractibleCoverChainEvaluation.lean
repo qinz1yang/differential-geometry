@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionIterationHomotopy
+import DifferentialGeometry.Topology.Homology.Relative.Basic
 
 noncomputable section
 

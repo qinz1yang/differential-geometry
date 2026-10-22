@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.RingTheory.Complex
 import Mathlib.RingTheory.Norm.Transitivity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
 
 noncomputable section

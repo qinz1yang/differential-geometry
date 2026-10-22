@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
 
 open DifferentialGeometry.Geometry.Curvature

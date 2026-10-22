@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Submersion
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import Mathlib.Geometry.Manifold.Submersion
 
 set_option autoImplicit false
 noncomputable section

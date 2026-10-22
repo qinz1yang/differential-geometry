@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.SectionCurvature
 import DifferentialGeometry.Geometry.Curvature.ProductGraphPerturbation
-import DifferentialGeometry.Topology.GraphBandChart
+import DifferentialGeometry.Geometry.Neck.SectionCurvature
 import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 
 set_option autoImplicit false
 noncomputable section

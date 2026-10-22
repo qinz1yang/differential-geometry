@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseComponentsEIM
 
 set_option autoImplicit false

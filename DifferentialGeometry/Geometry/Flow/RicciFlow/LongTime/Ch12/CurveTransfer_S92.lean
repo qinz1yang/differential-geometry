@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.OpenTarget
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.Tactic
+import DifferentialGeometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 set_option autoImplicit false

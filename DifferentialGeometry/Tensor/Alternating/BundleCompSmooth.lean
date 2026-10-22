@@ -1,7 +1,8 @@
-import DifferentialGeometry.Tensor.Alternating.BundleMaps
-import DifferentialGeometry.Tensor.Multilinear.BundleComp
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+import DifferentialGeometry.Bundle.Equiv
 import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Tensor.Alternating.BundleMaps
+import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+import DifferentialGeometry.Tensor.Multilinear.BundleComp
 
 noncomputable section
 

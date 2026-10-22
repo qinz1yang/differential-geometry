@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
 
 set_option autoImplicit false
 noncomputable section

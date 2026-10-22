@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 set_option autoImplicit false
 noncomputable section

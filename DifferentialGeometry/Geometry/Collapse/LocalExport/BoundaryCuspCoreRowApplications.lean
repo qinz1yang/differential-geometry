@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupplyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 
 set_option autoImplicit false

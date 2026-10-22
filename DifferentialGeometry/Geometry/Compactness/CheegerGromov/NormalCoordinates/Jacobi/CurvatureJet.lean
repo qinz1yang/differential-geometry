@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
 
 set_option autoImplicit false
 

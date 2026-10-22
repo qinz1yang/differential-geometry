@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 
 set_option autoImplicit false
 noncomputable section

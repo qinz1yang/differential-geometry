@@ -1,10 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 
 noncomputable section
 

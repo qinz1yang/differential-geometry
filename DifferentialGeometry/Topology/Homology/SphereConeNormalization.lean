@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
 import DifferentialGeometry.Topology.Homology.SphereFaceChains
 import DifferentialGeometry.Topology.Homology.TriangleConeHomotopy
-import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
 import DifferentialGeometry.Topology.Simplex.FaceCompatibility
 
 noncomputable section

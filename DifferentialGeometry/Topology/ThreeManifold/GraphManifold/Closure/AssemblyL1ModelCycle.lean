@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelPieces
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelPieces
 
 set_option autoImplicit false
 

@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionAssembly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphereDiffeomorphismIsotopyConnected
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
 import DifferentialGeometry.Topology.ThreeManifold.CutCapDecompositionAssembly
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
 set_option autoImplicit false
 

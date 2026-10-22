@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatchMobius
-import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapSphere
 
 open Set

@@ -1,9 +1,8 @@
+import DifferentialGeometry.Topology.Morse.Naturality
+import DifferentialGeometry.Topology.Morse.ScalarComposition
 import DifferentialGeometry.Topology.SphereSeparation.OneSaddleBand
 import DifferentialGeometry.Topology.SphereSeparation.OneSaddleCutoffStraightening
 import DifferentialGeometry.Topology.SphereSeparation.TwoCriticalPoints
-import DifferentialGeometry.Topology.Morse.ScalarComposition
-import DifferentialGeometry.Topology.Morse.ConstantGerm
-import DifferentialGeometry.Topology.Morse.Naturality
 
 open Set Filter Metric Manifold
 open scoped ContDiff Manifold Topology

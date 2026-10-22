@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssembly
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
 set_option autoImplicit false
 

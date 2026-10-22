@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCircleFactsAtOCL
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 
 set_option autoImplicit false
 

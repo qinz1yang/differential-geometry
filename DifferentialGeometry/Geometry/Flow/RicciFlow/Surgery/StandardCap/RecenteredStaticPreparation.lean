@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.OrderReduction
-import DifferentialGeometry.Geometry.Neck.Recentering
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmitsC11PB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
+import DifferentialGeometry.Geometry.Neck.OrderReduction
 
 set_option autoImplicit false
 noncomputable section

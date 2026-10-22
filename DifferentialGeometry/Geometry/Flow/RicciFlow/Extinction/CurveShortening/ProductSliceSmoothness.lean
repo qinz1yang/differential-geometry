@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoverCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
-import DifferentialGeometry.Bundle.VelocityLift
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoverCovariantDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
 noncomputable section
 

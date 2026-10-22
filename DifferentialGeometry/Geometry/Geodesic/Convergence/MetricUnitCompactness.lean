@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Topology.VectorBundle.Compactness
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+import DifferentialGeometry.Topology.VectorBundle.Compactness
 
 set_option autoImplicit false
 

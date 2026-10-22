@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.ChartLocalFlux
-import DifferentialGeometry.Topology.PartitionOfUnity
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
+import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
+import DifferentialGeometry.Topology.PartitionOfUnity
 
 noncomputable section
 

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicPolygonFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicVertexTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicVertexCompression
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicVertexTrace
 
 open Set Topology
 

@@ -1,8 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreTube
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false
 

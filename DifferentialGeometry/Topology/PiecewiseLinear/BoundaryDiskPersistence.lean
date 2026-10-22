@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 
 open Set
 

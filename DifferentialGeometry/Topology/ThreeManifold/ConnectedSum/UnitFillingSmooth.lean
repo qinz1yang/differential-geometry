@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 
 set_option autoImplicit false
 

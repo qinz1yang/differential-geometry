@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 set_option autoImplicit false
 

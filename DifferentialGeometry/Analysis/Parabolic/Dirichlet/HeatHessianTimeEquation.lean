@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTensorEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
 
 noncomputable section
 

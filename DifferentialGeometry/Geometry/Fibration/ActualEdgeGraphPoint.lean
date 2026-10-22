@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRV
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphBlocks
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparisonApplications
 
 set_option autoImplicit false
 

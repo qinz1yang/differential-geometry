@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
 
 noncomputable section
 

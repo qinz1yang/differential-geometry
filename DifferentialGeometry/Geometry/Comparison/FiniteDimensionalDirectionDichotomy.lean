@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
 import DifferentialGeometry.Geometry.Comparison.ConeDirectionDichotomy
+import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
 
 set_option autoImplicit false
 

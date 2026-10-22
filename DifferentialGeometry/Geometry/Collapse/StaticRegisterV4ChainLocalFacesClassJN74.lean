@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesVertJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeRegionJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesClassJN74
 
 set_option autoImplicit false

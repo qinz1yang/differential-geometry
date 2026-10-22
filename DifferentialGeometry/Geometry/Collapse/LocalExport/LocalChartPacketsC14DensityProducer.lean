@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Density
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 
 set_option autoImplicit false
 

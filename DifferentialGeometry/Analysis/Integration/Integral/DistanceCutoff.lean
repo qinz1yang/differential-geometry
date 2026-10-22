@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 
 noncomputable section
 

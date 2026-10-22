@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
-import DifferentialGeometry.Bundle.HomNorm
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
+import DifferentialGeometry.Bundle.HomNorm
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 

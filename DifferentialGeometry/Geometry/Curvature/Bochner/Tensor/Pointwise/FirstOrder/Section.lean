@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.LocalValues
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Fiber
 
 open DifferentialGeometry.TensorMetric

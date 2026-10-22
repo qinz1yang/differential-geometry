@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.RegularIndexComparison
 import DifferentialGeometry.Topology.VectorField.FinitePerturbationIndexSum
+import DifferentialGeometry.Topology.VectorField.RegularIndexComparison
 
 set_option autoImplicit false
 noncomputable section

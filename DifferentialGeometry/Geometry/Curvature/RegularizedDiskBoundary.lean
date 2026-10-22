@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
 import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
 

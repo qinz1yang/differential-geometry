@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
 import Mathlib.Topology.Homeomorph.Quotient
+import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
 
 set_option autoImplicit false
 

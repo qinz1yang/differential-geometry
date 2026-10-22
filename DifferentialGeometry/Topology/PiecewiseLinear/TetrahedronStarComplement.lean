@@ -5,8 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set Topology
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingOutsideDensity
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSideConnectivity
 
 open Set Topology
 

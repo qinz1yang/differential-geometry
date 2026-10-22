@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSpectrum
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSpectrum
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
 
 noncomputable section
 

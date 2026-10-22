@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainV3BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainV3BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
 set_option autoImplicit false

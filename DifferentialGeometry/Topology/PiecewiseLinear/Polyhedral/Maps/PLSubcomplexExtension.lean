@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
 import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
 
 namespace DifferentialGeometry.Topology.Engulfing

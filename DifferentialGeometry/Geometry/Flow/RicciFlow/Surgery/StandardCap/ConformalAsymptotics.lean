@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalFactor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TerminalAsymptotics
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalFactor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TerminalAsymptotics
 
 set_option autoImplicit false
 

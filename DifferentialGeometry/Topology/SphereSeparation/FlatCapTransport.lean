@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Embedding.FlatCapTransport
 import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
-import DifferentialGeometry.Topology.SphereSeparation.Transport
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Topology.Order.Lattice
+import DifferentialGeometry.Topology.Simplex.Coordinates
 
 set_option autoImplicit false
 

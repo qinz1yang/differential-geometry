@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicClosedRange
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
 
 set_option autoImplicit false
 

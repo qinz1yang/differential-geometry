@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelCrossingPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCrossingGerms
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelCrossingPullback
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSideConnectivity
 
 open Set Topology
 

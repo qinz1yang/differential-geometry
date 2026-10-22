@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularity
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 
 set_option autoImplicit false
 

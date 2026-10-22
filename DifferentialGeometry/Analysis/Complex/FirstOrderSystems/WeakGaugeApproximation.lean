@@ -1,12 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeMollifierBounds
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeMollifierBounds
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
+import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
+import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
 
 set_option autoImplicit false
 

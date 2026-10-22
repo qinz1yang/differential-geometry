@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 
 set_option autoImplicit false
 

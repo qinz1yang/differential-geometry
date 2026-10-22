@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
-import DifferentialGeometry.Geometry.Operator.HessianComposition
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
+import DifferentialGeometry.Geometry.Operator.HessianComposition
 
 set_option autoImplicit false
 noncomputable section

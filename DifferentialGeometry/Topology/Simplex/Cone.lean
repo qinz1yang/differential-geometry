@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import DifferentialGeometry.Topology.Simplex.Face
 
 noncomputable section

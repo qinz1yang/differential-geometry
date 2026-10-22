@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphSheetExclusion
+import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
 
 set_option autoImplicit false
 noncomputable section

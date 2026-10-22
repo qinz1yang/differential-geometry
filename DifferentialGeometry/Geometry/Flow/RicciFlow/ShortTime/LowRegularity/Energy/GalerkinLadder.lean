@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.FatouMass
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.FatouIdentification
 
 noncomputable section
 

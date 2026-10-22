@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
-import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+import Mathlib.Analysis.Complex.Isometry
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Equivariance
-import Mathlib.Analysis.Complex.Isometry
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedQuotientTubeChains
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDiagonalCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedQuotientTubeChains
 
 section
 set_option autoImplicit false

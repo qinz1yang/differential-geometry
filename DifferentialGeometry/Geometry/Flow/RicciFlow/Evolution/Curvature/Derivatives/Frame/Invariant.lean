@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Solution
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.OrthonormalComponents
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

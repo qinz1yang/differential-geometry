@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.BallPasting
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+import DifferentialGeometry.Topology.MetricSpace.BallPasting
 
 set_option autoImplicit false
 

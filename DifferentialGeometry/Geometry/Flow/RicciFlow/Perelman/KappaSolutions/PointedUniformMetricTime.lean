@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedCompactTime
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
 
 set_option autoImplicit false
 

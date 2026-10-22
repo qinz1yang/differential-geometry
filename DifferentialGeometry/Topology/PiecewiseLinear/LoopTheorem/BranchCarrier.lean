@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
 import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
 import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryPair
 

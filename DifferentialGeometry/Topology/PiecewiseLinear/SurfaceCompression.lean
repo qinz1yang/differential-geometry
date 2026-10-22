@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.Connected.PhragmenBrouwer
-import DifferentialGeometry.Topology.Connected.ClosedCover
+import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
 import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
 
 open Set Topology
 

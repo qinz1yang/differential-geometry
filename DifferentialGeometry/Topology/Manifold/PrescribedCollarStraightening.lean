@@ -2,9 +2,10 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.CollarStraighteningProducer
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Topology.Diffeomorph.Flow
+import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 

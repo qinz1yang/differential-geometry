@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.HoleFilling
 import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
 
 noncomputable section
 open Set Filter MeasureTheory

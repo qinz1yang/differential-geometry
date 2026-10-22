@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedCornerCollarExterior
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingExteriorModel
 import DifferentialGeometry.Topology.PiecewiseLinear.Collar.RelativeExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingExteriorModel
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedCornerCollarExterior
 
 open Set Topology
 

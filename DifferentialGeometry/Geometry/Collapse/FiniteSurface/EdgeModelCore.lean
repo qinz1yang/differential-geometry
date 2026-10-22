@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
+import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 
 set_option autoImplicit false
 

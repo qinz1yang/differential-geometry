@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentreBCF2K
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2K
 
 set_option autoImplicit false

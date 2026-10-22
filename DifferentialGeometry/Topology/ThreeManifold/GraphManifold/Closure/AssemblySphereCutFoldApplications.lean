@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutFoldCompare
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawConnectedSumConnector
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawConnectedSumConnector
 
 set_option autoImplicit false
 

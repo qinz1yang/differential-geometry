@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 
 set_option autoImplicit false

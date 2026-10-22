@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
 
 noncomputable section
 

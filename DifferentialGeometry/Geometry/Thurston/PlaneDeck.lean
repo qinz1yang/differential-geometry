@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Thurston.CyclicCovector
-import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
+import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
+import DifferentialGeometry.Geometry.Thurston.CyclicCovector
 
 set_option autoImplicit false
 

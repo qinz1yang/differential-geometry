@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
+import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
 
 noncomputable section
 

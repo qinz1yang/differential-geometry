@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 
 noncomputable section
 

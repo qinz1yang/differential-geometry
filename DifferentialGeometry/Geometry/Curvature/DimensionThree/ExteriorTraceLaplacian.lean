@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTracePullback
 import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTracePullback
 
 noncomputable section
 open Bundle

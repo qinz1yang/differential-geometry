@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
+import DifferentialGeometry.Tensor.Mixed.Field
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise

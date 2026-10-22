@@ -1,15 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
 import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
 set_option autoImplicit false
 

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDd4_S101
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndInitial_O32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PathDrift_S101
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingPatch_CX5
 
 set_option autoImplicit false
 

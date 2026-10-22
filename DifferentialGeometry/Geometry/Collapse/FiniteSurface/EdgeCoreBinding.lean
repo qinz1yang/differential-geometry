@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointDiskBand
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelCircle
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointDiskBand
 
 set_option autoImplicit false
 

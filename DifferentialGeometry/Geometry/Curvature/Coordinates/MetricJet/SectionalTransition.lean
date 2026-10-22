@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 
 set_option autoImplicit false

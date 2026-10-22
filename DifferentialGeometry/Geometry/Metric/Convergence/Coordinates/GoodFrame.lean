@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

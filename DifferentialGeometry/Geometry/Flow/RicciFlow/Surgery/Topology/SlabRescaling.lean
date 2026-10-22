@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricJetScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 noncomputable section
 open Bundle Set Filter

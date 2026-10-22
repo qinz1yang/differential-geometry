@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksCollarDomain
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NecksProfilesApplications
 
 set_option autoImplicit false
 

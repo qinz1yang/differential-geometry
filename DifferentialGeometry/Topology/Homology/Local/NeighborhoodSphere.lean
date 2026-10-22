@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Local.NeighborhoodReduced
 import DifferentialGeometry.Topology.Homology.Local.Euclidean
+import DifferentialGeometry.Topology.Homology.Local.NeighborhoodReduced
 
 set_option autoImplicit false
 noncomputable section

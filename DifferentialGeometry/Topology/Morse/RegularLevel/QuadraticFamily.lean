@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurveManifold
 import DifferentialGeometry.Topology.Morse.RegularLevel.Family
 import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurveManifold
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology

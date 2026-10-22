@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreCollarAvoidance
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 
 set_option autoImplicit false
 

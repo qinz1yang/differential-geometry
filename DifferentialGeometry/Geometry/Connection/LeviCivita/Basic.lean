@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Metric.Family.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
+import DifferentialGeometry.Geometry.Curvature.Curve
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 
 noncomputable section
 

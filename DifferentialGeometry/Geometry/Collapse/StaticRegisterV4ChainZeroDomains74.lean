@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCusp74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAInhabitant
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroDomains74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatioInstance
 
 set_option autoImplicit false
 

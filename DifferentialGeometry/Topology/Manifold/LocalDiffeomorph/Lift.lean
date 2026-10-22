@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import Mathlib.Topology.Path
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 set_option autoImplicit false
 

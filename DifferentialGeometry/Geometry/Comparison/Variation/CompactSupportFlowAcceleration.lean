@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 

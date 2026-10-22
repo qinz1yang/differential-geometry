@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.SmoothScalar
 import Mathlib.Topology.UniformSpace.Completion
 import Mathlib.Topology.Algebra.GroupCompletion
 import Mathlib.Analysis.Normed.Group.Completion
@@ -9,6 +8,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.Analysis.Normed.Operator.Extend
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.SmoothScalar
 
 open DifferentialGeometry.Geometry.Operator
 

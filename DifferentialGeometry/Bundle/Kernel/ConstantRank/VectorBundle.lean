@@ -1,6 +1,6 @@
+import Mathlib.LinearAlgebra.Matrix.Rank
 import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
-import Mathlib.LinearAlgebra.Matrix.Rank
 
 set_option autoImplicit false
 noncomputable section

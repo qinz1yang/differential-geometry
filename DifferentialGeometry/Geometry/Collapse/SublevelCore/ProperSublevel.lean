@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Topology.Manifold.RegularDomain
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+import DifferentialGeometry.Topology.Manifold.RegularDomain
 
 set_option autoImplicit false
 

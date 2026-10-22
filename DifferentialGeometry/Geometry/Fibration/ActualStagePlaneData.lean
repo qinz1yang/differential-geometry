@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualModelMarkerPlanes
-import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
 set_option autoImplicit false
 

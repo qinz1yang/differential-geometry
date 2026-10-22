@@ -1,10 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalRiccati
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 
 set_option autoImplicit false
 

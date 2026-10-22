@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 
 set_option autoImplicit false
 

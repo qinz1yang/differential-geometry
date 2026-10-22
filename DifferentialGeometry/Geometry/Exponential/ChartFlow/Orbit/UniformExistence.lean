@@ -1,11 +1,4 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Chart
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 open DifferentialGeometry.Geometry.Curvature
 

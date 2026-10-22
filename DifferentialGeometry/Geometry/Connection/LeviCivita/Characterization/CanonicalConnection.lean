@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 
 namespace DifferentialGeometry
 namespace Geometry

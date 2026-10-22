@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.Order.Interval.Set.IsoIoo
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 
 noncomputable section
 

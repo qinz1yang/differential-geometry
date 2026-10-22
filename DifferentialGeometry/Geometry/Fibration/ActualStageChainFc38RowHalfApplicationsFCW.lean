@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38RowHalfFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationHalfFCW
 
 set_option autoImplicit false
 

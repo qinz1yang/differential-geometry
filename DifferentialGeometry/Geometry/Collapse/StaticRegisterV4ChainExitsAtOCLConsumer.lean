@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.Immersion
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeBaseAdaptedChartEIM
 
 set_option autoImplicit false
 

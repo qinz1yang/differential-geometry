@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterA4NumericsRNUM
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStdBSTD2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEProducer
 
 set_option autoImplicit false
 

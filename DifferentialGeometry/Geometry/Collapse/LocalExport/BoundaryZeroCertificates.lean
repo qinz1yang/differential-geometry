@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
 
 set_option autoImplicit false
 

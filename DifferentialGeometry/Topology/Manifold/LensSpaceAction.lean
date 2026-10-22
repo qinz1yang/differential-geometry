@@ -1,10 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import Mathlib.Analysis.Complex.Isometry
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import Mathlib.Order.Interval.Set.IsoIoo
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
 
 set_option autoImplicit false
 

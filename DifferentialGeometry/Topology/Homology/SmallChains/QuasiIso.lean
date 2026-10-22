@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Homology.Algebra.EventualImage
-import DifferentialGeometry.Topology.Homology.Subdivision.SingularSupport
 import DifferentialGeometry.Topology.Homology.Subdivision.EventualSmallness
+import DifferentialGeometry.Topology.Homology.Subdivision.SingularSupport
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

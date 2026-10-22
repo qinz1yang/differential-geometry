@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport
 import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

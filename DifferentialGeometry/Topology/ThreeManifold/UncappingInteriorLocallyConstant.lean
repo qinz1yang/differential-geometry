@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 noncomputable section
 

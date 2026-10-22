@@ -1,5 +1,6 @@
 import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Topology.SphereSeparation.Bicollar
+import DifferentialGeometry.Topology.SphereSeparation.Sides
 
 set_option autoImplicit false
 

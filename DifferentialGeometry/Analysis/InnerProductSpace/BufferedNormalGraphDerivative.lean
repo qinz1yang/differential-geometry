@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalEquationMapDerivative
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphMapDerivative
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
 set_option autoImplicit false
 noncomputable section

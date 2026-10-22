@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LFR49InputsApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacket
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransportApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
 
 set_option autoImplicit false
 

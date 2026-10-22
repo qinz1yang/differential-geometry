@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Maps.SheetTransitionR3B
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollarMR1
+import DifferentialGeometry.Topology.Maps.SheetTransitionR3B
 
 set_option autoImplicit false
 noncomputable section

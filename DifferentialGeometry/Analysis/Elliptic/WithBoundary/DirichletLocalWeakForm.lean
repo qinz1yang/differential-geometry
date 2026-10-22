@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDivergence
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
 noncomputable section
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.AntipodalSphereBall
 import DifferentialGeometry.Topology.Covering.AntipodalSphereLift
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.AntipodalSphereBall
 
 noncomputable section
 

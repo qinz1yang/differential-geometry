@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 

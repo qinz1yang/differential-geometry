@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreSeparatedWidth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreCollarAvoidance
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreTube
 
 set_option autoImplicit false
 

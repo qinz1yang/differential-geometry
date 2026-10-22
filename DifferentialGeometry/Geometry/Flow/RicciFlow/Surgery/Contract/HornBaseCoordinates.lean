@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-import DifferentialGeometry.Topology.Connected.CoverBySides
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.Connected.CoverBySides
 
 set_option autoImplicit false
 noncomputable section

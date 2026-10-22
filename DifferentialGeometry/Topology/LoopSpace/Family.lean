@@ -1,6 +1,6 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
 noncomputable section
 

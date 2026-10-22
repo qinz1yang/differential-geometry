@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
 set_option autoImplicit false

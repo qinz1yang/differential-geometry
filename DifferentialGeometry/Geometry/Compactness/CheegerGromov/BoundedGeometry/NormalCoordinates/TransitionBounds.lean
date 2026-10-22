@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientH1
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 
 noncomputable section
 

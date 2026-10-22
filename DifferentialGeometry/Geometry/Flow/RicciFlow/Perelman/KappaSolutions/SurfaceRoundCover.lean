@@ -1,14 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Covering.Basic
 import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 

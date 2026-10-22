@@ -1,8 +1,7 @@
+import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import Mathlib.Analysis.Normed.Module.Connected
 
 set_option autoImplicit false
 

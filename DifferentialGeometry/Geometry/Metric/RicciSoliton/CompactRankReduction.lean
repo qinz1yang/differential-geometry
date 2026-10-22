@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.RankReduction
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCoverRankThree
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.RankReduction
 import DifferentialGeometry.Geometry.Operator.HessianExtrema
 
 set_option autoImplicit false

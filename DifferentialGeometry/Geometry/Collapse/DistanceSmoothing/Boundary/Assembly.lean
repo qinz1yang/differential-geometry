@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 set_option autoImplicit false
 

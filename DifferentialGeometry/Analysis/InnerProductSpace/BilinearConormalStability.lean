@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

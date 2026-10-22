@@ -3,11 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BallComplementFamily
 import Mathlib.Order.Filter.Finite
+import DifferentialGeometry.Topology.PiecewiseLinear.BallComplementFamily
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
 
 open Set Topology
 

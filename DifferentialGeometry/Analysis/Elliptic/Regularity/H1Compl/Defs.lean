@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 import Mathlib.Topology.UniformSpace.Completion
 import Mathlib.Topology.Algebra.GroupCompletion
 import Mathlib.Analysis.Normed.Group.Completion
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.InnerProductSpace.Completion
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 
 noncomputable section
 

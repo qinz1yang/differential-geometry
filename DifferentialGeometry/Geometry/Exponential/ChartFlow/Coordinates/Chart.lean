@@ -1,13 +1,7 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
-import DifferentialGeometry.Geometry.Exponential.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
+import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 
 open DifferentialGeometry.Geometry.Curvature
 

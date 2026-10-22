@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 

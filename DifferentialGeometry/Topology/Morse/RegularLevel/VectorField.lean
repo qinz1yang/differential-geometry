@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
 
 namespace DifferentialGeometry.Topology.Morse
 

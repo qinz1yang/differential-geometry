@@ -3,18 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 
 open Set Topology
 open scoped ContinuousMap

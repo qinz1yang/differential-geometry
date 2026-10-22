@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Lipschitz
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Lipschitz
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84VolumeDeficit_O10
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84VolumeDeficit_O10
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverGenericBCFApplications
 
 set_option autoImplicit false
 

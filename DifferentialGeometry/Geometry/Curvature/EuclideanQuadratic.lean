@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 
 set_option autoImplicit false
 

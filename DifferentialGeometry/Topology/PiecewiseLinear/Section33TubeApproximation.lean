@@ -3,7 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33Approximation
+import DifferentialGeometry.Topology.PiecewiseLinear.NoHandleLoopTheoremDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.NotLoopTheoremDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33BoundaryMatch
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33Extension
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33FundamentalGroupBijective
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33TubeFrame
 
 open Set Topology
 

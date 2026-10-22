@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferLocal_S35
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
-import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
-import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferLocal_S35
 
 set_option autoImplicit false
 noncomputable section

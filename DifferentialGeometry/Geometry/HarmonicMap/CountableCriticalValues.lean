@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
 import Mathlib.Topology.Compactness.SigmaCompact
+import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
 
 set_option autoImplicit false
 noncomputable section

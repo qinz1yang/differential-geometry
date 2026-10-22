@@ -1,6 +1,6 @@
+import Mathlib.Data.Finset.Sort
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleAdjacency
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
-import Mathlib.Data.Finset.Sort
 
 open Set
 

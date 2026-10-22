@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 
 set_option autoImplicit false
 

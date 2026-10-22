@@ -1,5 +1,7 @@
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Geometry.Manifold.Submersion
+import Mathlib.Geometry.Manifold.VectorField.Pullback
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
 
 set_option autoImplicit false
 

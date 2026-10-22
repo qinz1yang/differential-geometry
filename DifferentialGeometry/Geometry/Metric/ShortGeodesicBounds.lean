@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ShortGeodesic
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
 import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 
 noncomputable section
 

@@ -1,8 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionLocalGluing
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopyFrontier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionLocalGluing
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
 import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicTrace
+import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
 
 set_option autoImplicit false
 

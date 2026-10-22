@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 open DifferentialGeometry.Geometry.Curvature

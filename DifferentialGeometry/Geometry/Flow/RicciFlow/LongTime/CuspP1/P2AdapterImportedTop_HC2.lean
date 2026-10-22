@@ -1,12 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterReal1_HC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterReal2_HC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterReal3_HC2
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
-import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterOwnDisk
 
 set_option autoImplicit false
 noncomputable section

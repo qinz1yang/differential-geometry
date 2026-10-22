@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
 
 set_option autoImplicit false
 

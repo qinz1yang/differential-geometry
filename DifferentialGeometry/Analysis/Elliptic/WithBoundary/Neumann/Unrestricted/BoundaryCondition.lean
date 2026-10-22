@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.InteriorSupport
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.SurfaceIntegralIdentification
 
 open DifferentialGeometry.Geometry.Operator
 

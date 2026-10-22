@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.PartitionOfUnitySobolevSummand
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.Measurability
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.PartitionOfUnitySobolevSummand
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Elliptic

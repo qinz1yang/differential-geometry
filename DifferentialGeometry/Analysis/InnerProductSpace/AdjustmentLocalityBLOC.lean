@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import Mathlib.Analysis.Convex.Segment
+import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
+import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
 
 noncomputable section
 

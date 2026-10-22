@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 
 noncomputable section
 

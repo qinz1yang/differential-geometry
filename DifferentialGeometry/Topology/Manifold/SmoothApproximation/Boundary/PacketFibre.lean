@@ -1,5 +1,14 @@
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Applications
 
 set_option autoImplicit false
 

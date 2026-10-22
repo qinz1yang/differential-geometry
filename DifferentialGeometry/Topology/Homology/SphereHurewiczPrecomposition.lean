@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
 import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+import DifferentialGeometry.Topology.Homology.SphereHurewicz
 import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
 
 noncomputable section

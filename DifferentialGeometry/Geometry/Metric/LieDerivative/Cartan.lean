@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,7 +1,7 @@
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

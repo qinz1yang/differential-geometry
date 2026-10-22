@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Analysis.Normed.Group.Continuity
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
 
 namespace DifferentialGeometry.Hyperboloid
 

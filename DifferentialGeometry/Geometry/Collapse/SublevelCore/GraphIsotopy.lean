@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 set_option autoImplicit false
 

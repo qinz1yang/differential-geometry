@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Coordinates
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Coordinates
 
 noncomputable section
 

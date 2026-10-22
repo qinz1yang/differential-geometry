@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity
 import DifferentialGeometry.Analysis.Integration.Measure.OpenPartialHomeomorph
+import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
 noncomputable section
 

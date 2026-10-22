@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 import DifferentialGeometry.Geometry.Collapse.RankStrata
+import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false

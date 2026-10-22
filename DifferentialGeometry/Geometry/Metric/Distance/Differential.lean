@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Geometry.Comparison.Distance.EndpointRate
 import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
 set_option autoImplicit false
 noncomputable section

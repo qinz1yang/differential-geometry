@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 noncomputable section
 

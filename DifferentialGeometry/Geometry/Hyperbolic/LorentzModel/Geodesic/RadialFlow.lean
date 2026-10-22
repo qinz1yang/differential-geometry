@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
 
 noncomputable section
 

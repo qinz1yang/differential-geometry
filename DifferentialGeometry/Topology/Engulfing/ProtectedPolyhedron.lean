@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
-import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
 import Mathlib.Geometry.Manifold.HasGroupoid
+import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
+import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
+import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
+import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+import DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity
 
 namespace DifferentialGeometry.Topology.Engulfing
 

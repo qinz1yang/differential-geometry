@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 import Mathlib.Topology.Instances.ZMultiples
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 
 set_option autoImplicit false
 

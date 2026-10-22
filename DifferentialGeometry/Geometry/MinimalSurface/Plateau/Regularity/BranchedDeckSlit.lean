@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
-import DifferentialGeometry.Topology.Planar.RadialStraightening
 import Lean.Elab.Tactic.Omega
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
+import DifferentialGeometry.Topology.Planar.RadialStraightening
 
 set_option autoImplicit false
 noncomputable section

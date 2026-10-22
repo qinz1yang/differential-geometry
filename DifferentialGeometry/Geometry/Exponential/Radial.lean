@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
 import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
 
 open Filter Set
 open scoped Manifold Topology ContDiff

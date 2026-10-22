@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
-import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Boundary.SurfaceMeasure
 
 noncomputable section
 

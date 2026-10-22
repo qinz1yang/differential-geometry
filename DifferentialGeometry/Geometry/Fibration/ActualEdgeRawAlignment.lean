@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
+import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
 set_option autoImplicit false
 

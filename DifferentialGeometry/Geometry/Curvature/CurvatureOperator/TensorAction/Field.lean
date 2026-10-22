@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
 
 open DifferentialGeometry.Geometry.Connection.Realization

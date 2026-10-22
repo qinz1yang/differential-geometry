@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
-import Mathlib.Analysis.Normed.Module.Connected
 
 set_option autoImplicit false
 noncomputable section

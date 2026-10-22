@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Geometry.Thurston.ModelAtlas
 
 set_option autoImplicit false
 noncomputable section

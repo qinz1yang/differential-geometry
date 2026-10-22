@@ -1,15 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.A12FullConsumerC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.TimeDerivativeC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.FrontierCollarFullC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.CompatibleCapsC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeltaKnobC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.P5LinkedSupplyC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.FrontierCollarFullC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.LinkedWindowsC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.P5LinkedSupplyC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongSupplyV2PackMainC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.TimeDerivativeC12X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Outer.RequestCofinalC11W4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Outer.ReserveByPointC11W6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.S8WireC11V4
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRawCapsPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthVolumeOrReserve
 
 set_option autoImplicit false

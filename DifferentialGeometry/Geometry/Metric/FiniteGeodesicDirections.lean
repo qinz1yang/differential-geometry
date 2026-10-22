@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CompactDirections
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
+import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 set_option autoImplicit false
 

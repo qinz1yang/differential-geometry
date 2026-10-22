@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimPacketClauses
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 
 set_option autoImplicit false
 

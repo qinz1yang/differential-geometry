@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 noncomputable section
 

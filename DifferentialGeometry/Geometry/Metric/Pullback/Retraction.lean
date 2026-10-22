@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Group.Bounded
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Analysis.Normed.Group.Bounded
 
 noncomputable section
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 
 set_option autoImplicit false

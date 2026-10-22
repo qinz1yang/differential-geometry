@@ -1,7 +1,8 @@
+import Mathlib
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Assembly_S86
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
 import Mathlib.Analysis.Normed.Operator.NNNorm
+import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
+import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
 
 noncomputable section
 

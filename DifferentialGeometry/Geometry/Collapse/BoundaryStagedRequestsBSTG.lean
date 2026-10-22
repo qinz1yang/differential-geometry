@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
 
 set_option autoImplicit false
 

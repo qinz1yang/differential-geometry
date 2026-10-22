@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeighborhoodSmooth
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorSmooth
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 
 set_option autoImplicit false
 noncomputable section

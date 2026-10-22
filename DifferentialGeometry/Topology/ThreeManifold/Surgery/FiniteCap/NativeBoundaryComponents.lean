@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCuttingSpheres
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.SetTheory.Cardinal.Finite
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCuttingSpheres
 
 set_option autoImplicit false
 noncomputable section

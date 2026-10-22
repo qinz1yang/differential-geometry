@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ComplementSmooth
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ComplementSmooth
 
 set_option autoImplicit false
 noncomputable section

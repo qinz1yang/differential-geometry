@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeRegularity
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakSpatialDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 
 noncomputable section
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Bridge
 
 open DifferentialGeometry.Geometry.Curvature

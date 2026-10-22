@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonRestriction
 import Mathlib.Topology.Constructions.SumProd
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import Mathlib.Topology.Order.DenselyOrdered
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false
 noncomputable section

@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
 
 open Set Topology
 

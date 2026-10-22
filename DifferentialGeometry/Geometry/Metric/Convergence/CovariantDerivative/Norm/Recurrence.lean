@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

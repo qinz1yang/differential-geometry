@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescaledCoverage
+import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
 
 set_option autoImplicit false
 noncomputable section

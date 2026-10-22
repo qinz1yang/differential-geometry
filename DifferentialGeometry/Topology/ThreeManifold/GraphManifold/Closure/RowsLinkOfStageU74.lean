@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStage74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRowsLink74
 
 set_option autoImplicit false
 

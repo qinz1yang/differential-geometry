@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 import DifferentialGeometry.Geometry.Metric.StageSmallMarkerNear
 
 set_option autoImplicit false

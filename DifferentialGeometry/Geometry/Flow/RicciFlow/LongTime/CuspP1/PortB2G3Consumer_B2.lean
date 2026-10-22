@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchExclusion
+import Mathlib
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFoldArc
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.CriticalValues
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.SeamProjection
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ProfileAlternateConfinement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.RegularValueSourceConnected
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseSeamChartConsumer
 
 set_option autoImplicit false
 noncomputable section

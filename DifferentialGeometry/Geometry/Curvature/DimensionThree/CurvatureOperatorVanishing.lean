@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 
 set_option autoImplicit false
 

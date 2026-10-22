@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions_X127_R17b
 import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions_X127_R17b
 
 set_option autoImplicit false
 

@@ -1,10 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TimeDerivative
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

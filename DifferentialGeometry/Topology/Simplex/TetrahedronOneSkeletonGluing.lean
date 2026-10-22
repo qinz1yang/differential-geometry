@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.CompactOpen
+import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
 
 noncomputable section
 

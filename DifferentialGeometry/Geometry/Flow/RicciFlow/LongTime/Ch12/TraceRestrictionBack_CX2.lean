@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceRestriction_CX2
 
 set_option autoImplicit false

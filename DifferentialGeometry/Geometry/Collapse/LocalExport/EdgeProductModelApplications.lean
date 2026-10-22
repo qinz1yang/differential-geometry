@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketComparison
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 
 set_option autoImplicit false
 

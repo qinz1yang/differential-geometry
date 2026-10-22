@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverSubdivision
 import Mathlib.GroupTheory.Finiteness
+import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverSubdivision
+import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

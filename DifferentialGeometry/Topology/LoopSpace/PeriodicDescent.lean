@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
+import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
 noncomputable section
 

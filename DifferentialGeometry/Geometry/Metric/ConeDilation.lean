@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.ConeRadius
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Bundle.Section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleInputs
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScaleManifold
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
+import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleInputs
 
 set_option autoImplicit false
 

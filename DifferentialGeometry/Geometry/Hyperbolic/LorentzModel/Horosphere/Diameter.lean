@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+import DifferentialGeometry.Topology.GroupAction.CompactLifting
 
 open scoped Topology NNReal ENNReal
 

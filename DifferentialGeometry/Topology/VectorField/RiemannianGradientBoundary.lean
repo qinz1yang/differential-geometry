@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 
 set_option autoImplicit false
 noncomputable section

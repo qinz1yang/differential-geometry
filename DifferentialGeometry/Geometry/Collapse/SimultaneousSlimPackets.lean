@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
+import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 
 set_option autoImplicit false
 

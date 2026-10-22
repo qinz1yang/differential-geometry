@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 

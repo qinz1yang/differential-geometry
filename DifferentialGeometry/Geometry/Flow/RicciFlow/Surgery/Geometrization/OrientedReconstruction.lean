@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
 set_option autoImplicit false
 noncomputable section

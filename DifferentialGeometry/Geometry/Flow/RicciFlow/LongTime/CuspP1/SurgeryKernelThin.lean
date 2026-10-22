@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
+import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
 
 set_option autoImplicit false
 

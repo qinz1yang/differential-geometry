@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 import DifferentialGeometry.Topology.Manifold.GraphBandComplement
-import DifferentialGeometry.Topology.Order.DisjointGraphs
 
 set_option autoImplicit false
 noncomputable section

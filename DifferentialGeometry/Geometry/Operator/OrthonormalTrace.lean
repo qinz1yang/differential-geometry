@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 set_option autoImplicit false
 noncomputable section

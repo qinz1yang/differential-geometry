@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornPatchC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornFlowC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornShiScaledC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LinkedBirthJetsCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedInnerJetsCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreDefP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LinkedBirthJetsCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornFlowC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornPatchC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeBornShiScaledC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedInnerJetsCXSP
 
 set_option autoImplicit false
 

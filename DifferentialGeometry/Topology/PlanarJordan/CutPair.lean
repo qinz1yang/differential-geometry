@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
 import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
 import DifferentialGeometry.External.Schoenflies.JordanSeparates
 
 open Set

@@ -1,7 +1,6 @@
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
 open DifferentialGeometry.Geometry.Curvature
 

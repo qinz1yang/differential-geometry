@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
 import Mathlib.Topology.Order.LiminfLimsup
+import DifferentialGeometry.Geometry.Comparison.GermAngle
 
 set_option autoImplicit false
 

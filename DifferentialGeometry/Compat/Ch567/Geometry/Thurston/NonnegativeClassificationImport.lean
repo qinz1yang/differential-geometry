@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import Mathlib
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 set_option autoImplicit false
 

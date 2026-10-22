@@ -1,8 +1,7 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Embedding.Extension
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 open Set
 open scoped ContDiff Manifold Topology

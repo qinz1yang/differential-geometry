@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformLocalFlows
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.TwoSidedGronwall
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformLocalFlows
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 
 set_option autoImplicit false
 

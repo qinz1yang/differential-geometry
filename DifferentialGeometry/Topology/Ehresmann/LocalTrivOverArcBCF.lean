@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.BundleOverArcBCF
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.Ehresmann.BundleOverArcBCF
 
 set_option autoImplicit false
 

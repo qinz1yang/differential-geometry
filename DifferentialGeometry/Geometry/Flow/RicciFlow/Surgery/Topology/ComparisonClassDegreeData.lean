@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonAssembly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 
 set_option autoImplicit false
 noncomputable section

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryCircleFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryInnermostDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34MouthConnectivity
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexIncidentFacesFinite

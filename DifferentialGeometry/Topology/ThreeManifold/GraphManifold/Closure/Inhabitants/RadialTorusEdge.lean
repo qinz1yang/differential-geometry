@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCores
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusCarrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusHeight
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 
 set_option autoImplicit false

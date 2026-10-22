@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Covering.EmbeddedLift
-import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Topology.Covering.ImmersionLift
+import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
 section
 

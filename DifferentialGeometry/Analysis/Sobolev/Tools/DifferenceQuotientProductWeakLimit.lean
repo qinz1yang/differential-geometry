@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Lp.SpatialSteklov
-import DifferentialGeometry.Analysis.Sobolev.Tools.SteklovAverage
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialGraph
+import DifferentialGeometry.Analysis.Sobolev.Tools.SteklovAverage
 
 noncomputable section
 

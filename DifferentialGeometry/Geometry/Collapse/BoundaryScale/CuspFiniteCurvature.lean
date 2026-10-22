@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteBoundary
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
-import DifferentialGeometry.Geometry.Curvature.FiniteJetTransferInterior
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalOperatorBound
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteBoundary
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
 import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalOperatorBound
+import DifferentialGeometry.Geometry.Curvature.FiniteJetTransferInterior
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 set_option autoImplicit false
 

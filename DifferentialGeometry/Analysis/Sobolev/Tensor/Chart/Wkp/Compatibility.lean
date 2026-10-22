@@ -1,4 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.HigherOrderBounds
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Support
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Transport
 
 open DifferentialGeometry.Geometry.Curvature
 

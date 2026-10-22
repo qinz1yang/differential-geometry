@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 import Mathlib.GroupTheory.Index
+import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 
 open DifferentialGeometry.Geometry.Curvature
 

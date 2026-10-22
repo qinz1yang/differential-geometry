@@ -1,18 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Continuation
 import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
-import DifferentialGeometry.Topology.Manifold.SpatialJets
-import DifferentialGeometry.Topology.Manifold.EndpointRegularity
-import DifferentialGeometry.Topology.Manifold.LeftInverse
-import DifferentialGeometry.Topology.Order.Interval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Continuation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContinuationFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpatialDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpeedBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SpeedContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContinuationFrontier
+import DifferentialGeometry.Topology.Manifold.EndpointRegularity
+import DifferentialGeometry.Topology.Manifold.LeftInverse
+import DifferentialGeometry.Topology.Manifold.SpatialJets
 
 section
 

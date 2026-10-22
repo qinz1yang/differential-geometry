@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.Curve
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Algebra.Module.Basic
+import DifferentialGeometry.Topology.Manifold.Curve
 
 set_option autoImplicit false
 

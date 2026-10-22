@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 set_option autoImplicit false
 noncomputable section

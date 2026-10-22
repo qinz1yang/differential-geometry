@@ -1,6 +1,6 @@
+import Mathlib.Topology.MetricSpace.Contracting
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
-import Mathlib.Topology.MetricSpace.Contracting
 
 noncomputable section
 

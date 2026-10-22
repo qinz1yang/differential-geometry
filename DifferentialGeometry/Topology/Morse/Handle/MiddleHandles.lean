@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
 import DifferentialGeometry.Topology.Morse.Handle.Middle.MiddleStep
+import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
 
 namespace DifferentialGeometry.Topology
 

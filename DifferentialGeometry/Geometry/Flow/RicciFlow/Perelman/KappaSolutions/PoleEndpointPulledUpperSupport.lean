@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalLaplacianPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Differentiability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalLaplacianPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleLaplacianSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Differentiability
 
 noncomputable section
 

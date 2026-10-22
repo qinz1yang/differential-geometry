@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SquareFlowIsotopy
-import DifferentialGeometry.Topology.Manifold.RectangleFieldDeformation
 import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
+import DifferentialGeometry.Topology.Manifold.RectangleFieldDeformation
+import DifferentialGeometry.Topology.Manifold.SquareFlowIsotopy
 
 noncomputable section
 open Set

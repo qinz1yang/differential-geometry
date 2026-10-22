@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
+import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

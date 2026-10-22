@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ReloweringDivergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
 
 noncomputable section
 

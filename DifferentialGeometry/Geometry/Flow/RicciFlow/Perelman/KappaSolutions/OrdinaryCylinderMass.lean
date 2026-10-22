@@ -1,7 +1,8 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerNormalization
-import Mathlib.Analysis.Complex.ExponentialBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Asymptotic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
 
 set_option autoImplicit false
 noncomputable section

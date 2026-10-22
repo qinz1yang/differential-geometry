@@ -4,10 +4,10 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.CircleIntegral
+import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 
 noncomputable section
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 
 set_option autoImplicit false
 

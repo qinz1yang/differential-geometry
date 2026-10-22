@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Geometry.Analytic.ChartIndependenceF3A
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 set_option autoImplicit false
 

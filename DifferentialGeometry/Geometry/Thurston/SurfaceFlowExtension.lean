@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionRestart
+import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
 
 set_option autoImplicit false
 

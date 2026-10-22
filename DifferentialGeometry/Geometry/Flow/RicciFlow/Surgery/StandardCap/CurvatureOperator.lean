@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Curvature
 import DifferentialGeometry.Geometry.Curvature.RadialOperator
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Curvature
 
 set_option autoImplicit false
 noncomputable section

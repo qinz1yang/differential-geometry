@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.ModelTransport
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Morse.ModelTransport
+import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
 
 open scoped Manifold Topology ContDiff
 

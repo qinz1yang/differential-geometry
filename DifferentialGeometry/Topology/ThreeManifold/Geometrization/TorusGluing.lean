@@ -1,8 +1,7 @@
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Attachment.BoundaryGluing
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option autoImplicit false
 noncomputable section

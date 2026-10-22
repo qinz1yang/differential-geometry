@@ -1,5 +1,12 @@
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.Homotopy.HomotopyGroup
 import DifferentialGeometry.Topology.Homology.ManifoldLocalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
+import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 
 noncomputable section
 open Set Module

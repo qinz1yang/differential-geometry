@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 
 set_option autoImplicit false
 

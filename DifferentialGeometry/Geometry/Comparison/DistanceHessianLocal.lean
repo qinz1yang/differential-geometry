@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
+import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 

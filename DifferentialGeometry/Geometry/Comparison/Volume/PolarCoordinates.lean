@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
+import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
+import DifferentialGeometry.Geometry.Comparison.Volume.PolarIntegration
 
 set_option autoImplicit false
 

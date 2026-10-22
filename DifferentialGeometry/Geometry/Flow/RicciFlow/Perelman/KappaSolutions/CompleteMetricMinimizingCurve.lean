@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 
 set_option autoImplicit false
 

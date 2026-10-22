@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
 

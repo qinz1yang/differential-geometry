@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RawFaceNeighborhood
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexSpaces
+import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
 
 namespace DifferentialGeometry.Topology.Engulfing
 

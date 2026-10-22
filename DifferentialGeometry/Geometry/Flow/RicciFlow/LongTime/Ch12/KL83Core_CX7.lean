@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83UnitCore_CX7
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL83Reduce_O6
 
 set_option autoImplicit false
 

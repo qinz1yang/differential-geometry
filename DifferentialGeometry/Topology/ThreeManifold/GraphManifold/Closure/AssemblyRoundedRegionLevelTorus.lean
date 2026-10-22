@@ -1,10 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleFibredSurface
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
 import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
 import DifferentialGeometry.Topology.Manifold.LinearRechart
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleFibredSurface
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 
 set_option autoImplicit false
 

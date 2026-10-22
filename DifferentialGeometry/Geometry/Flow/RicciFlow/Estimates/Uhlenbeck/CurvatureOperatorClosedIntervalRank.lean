@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank.ClosedInterval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 
 noncomputable section
 

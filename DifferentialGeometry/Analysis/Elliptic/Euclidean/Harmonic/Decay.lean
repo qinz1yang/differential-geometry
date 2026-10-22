@@ -1,12 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicDecay
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicDecay
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 
 noncomputable section
 open Set Filter MeasureTheory InnerProductSpace

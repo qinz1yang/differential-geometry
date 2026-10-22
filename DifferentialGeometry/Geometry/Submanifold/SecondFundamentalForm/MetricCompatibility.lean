@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 
 set_option autoImplicit false
 

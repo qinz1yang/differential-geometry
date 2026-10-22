@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCaps
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainJA
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlots
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainERow
 
 set_option autoImplicit false

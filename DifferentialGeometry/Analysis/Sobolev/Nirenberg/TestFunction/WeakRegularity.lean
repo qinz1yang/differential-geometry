@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
 
 noncomputable section
 

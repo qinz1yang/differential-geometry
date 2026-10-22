@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
-import DifferentialGeometry.Topology.Attachment.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.Attachment.Basic
+import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
 
 set_option autoImplicit false
 noncomputable section

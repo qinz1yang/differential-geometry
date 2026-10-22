@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 open Manifold Set
 open scoped ContDiff Manifold ENNReal

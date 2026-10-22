@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeSection
 import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.HalfSpaceModel
-import DifferentialGeometry.Topology.Morse.SublevelInclusion
-import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Morse.HalfSpaceModel
+import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
+import DifferentialGeometry.Topology.Morse.SublevelInclusion
 
 open scoped Manifold ContDiff
 

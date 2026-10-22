@@ -1,5 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Schauder
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PDE
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Schauder
 
 noncomputable section
 

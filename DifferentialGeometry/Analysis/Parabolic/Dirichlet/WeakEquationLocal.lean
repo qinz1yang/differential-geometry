@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1IntegrationByParts
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationChart
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalWeakForm
 import DifferentialGeometry.Analysis.Integration.Lp.Product
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationChart
 
 noncomputable section
 

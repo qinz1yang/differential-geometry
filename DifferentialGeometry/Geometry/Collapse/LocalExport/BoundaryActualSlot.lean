@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
-import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 
 set_option autoImplicit false
 

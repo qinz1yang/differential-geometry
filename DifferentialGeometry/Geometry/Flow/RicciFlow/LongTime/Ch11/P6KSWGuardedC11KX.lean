@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminalWindow_C11KS2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KSWShortWindowC11KS
 
 set_option autoImplicit false
 

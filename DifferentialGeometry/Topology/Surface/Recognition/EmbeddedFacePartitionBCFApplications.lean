@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCF
-import DifferentialGeometry.Topology.Surface.Recognition.RecognitionApplications
 
 set_option autoImplicit false
 

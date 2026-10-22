@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 
 set_option autoImplicit false
 

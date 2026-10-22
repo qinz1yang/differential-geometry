@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 
 noncomputable section
 open MeasureTheory

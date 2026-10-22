@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Polar
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Scalar
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 set_option autoImplicit false
 

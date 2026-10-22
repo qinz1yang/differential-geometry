@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactLensAngle
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ForwardDistance
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
+import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactLensAngle
 
 set_option autoImplicit false
 noncomputable section

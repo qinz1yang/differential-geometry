@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Operators
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszul
+import DifferentialGeometry.Geometry.Metric.Conformal.Basic
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SphereAnnulusBoundaryMatching
 import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+import DifferentialGeometry.Topology.Manifold.SphereAnnulusBoundaryMatching
 
 set_option autoImplicit false
 noncomputable section

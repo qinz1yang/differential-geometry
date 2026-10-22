@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.AbsolutelyContinuous
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
+import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleEnvelope
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.ScalarSmoothing
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBinding
 
 set_option autoImplicit false
 

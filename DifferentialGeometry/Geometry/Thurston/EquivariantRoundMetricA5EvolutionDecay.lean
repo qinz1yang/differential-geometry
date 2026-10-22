@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRegularity
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Decay
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionNorm
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRegularity
 
 set_option autoImplicit false
 

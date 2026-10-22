@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricGeometric
 import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricGeometric
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NetTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Floor.Ring
+import DifferentialGeometry.Geometry.Metric.Approximation.NetTransfer
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 open Filter Set
 

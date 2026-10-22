@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import Mathlib.Topology.MetricSpace.Completion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.ConeDistance
 
 set_option autoImplicit false
 noncomputable section

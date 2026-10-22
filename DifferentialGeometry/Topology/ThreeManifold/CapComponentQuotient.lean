@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.Components
+import Mathlib.Topology.Homeomorph.Quotient
 import DifferentialGeometry.Topology.ThreeManifold.CapComponentBallChart
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
-import Mathlib.Topology.Homeomorph.Quotient
 
 set_option autoImplicit false
 noncomputable section

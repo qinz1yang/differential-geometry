@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryHomHGI
 import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryHomHGI
 
 noncomputable section
 

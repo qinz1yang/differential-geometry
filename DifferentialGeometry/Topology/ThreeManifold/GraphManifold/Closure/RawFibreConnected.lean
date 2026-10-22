@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 import Mathlib.Topology.Connected.TotallyDisconnected
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 
 set_option autoImplicit false
 

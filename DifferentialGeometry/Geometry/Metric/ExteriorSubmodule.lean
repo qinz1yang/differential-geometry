@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import DifferentialGeometry.Geometry.Metric.ExteriorPower
 import DifferentialGeometry.Tensor.Alternating.Contraction
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 set_option autoImplicit false
 

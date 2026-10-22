@@ -1,9 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Integral.Prod
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 
 noncomputable section
 

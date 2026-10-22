@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Geometry.Manifold.HasGroupoid
 import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 
 open Set
 

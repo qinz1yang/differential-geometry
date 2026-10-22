@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import DifferentialGeometry.Geometry.Thurston.Descent
+import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 
 set_option autoImplicit false
 noncomputable section

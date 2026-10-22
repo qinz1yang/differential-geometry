@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

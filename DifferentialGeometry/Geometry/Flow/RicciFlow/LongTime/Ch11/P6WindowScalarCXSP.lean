@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 set_option autoImplicit false
 

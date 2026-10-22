@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderDeckClassification
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
 set_option autoImplicit false
 

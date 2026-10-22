@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyTransport
+import Mathlib.Analysis.Analytic.Uniqueness
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
-import Mathlib.Analysis.Analytic.Uniqueness
+import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyTransport
 
 set_option autoImplicit false
 noncomputable section

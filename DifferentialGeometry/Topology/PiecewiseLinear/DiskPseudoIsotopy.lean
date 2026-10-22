@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 
 open Set

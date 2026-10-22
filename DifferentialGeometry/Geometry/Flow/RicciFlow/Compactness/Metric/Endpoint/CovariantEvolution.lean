@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 
 set_option autoImplicit false
 

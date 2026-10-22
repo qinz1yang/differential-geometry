@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapSmoothFold
-import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapAtlas
 
 set_option autoImplicit false
 

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Exponential.IntrinsicBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialReducedLength
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeSetLower
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
 
 set_option autoImplicit false
 

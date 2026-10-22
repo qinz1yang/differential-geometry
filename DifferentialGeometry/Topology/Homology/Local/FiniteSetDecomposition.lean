@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Local.FiniteSet
 import Mathlib.LinearAlgebra.Pi
+import DifferentialGeometry.Topology.Homology.Local.FiniteSet
 
 set_option autoImplicit false
 noncomputable section

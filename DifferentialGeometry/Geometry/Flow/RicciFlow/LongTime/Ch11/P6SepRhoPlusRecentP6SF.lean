@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepRhoPlusFixV2P6SF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepWindowLateCXW
 
 set_option autoImplicit false

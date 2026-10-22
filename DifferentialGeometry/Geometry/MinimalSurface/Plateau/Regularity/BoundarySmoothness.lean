@@ -1,10 +1,8 @@
+import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 
 noncomputable section
 

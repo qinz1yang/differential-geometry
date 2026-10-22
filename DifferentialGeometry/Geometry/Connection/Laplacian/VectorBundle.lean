@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Connection.Subbundle
 import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
 
 set_option autoImplicit false

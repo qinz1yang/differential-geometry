@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
 
 set_option autoImplicit false
 

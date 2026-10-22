@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
 
 set_option autoImplicit false

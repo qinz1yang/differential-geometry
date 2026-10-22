@@ -1,12 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ShortFamilyContraction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SpanningArea
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaWeakBoundary
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaHomeomorphism
 import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Topology.StandardModel
+import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 noncomputable section
 

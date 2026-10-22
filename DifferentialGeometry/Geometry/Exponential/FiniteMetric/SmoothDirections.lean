@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
 set_option autoImplicit false
 

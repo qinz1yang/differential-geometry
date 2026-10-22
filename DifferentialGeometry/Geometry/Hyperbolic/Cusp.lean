@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 
 set_option autoImplicit false

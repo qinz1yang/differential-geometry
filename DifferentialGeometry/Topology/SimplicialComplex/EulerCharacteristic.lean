@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Incidence
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.SimplicialComplex.Incidence
 
 open Finset
 

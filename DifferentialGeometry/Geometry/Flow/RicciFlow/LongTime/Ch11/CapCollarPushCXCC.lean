@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Topology.Manifold.CollarReparametrization
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Topology.Diffeomorph.Translation
+import DifferentialGeometry.Topology.FirstExit
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
 set_option autoImplicit false
 

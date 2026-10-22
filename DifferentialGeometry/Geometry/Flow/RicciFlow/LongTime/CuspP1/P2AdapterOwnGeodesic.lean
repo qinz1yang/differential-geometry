@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.Uniqueness
 import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 set_option autoImplicit false
 noncomputable section

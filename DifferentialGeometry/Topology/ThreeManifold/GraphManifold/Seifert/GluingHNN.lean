@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 import Mathlib.GroupTheory.HNNExtension
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 
 set_option autoImplicit false
 

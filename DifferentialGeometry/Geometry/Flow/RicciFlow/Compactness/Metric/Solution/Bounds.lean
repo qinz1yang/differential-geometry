@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.WindowPrecompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

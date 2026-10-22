@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
 noncomputable section
 

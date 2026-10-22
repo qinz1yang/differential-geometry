@@ -1,5 +1,11 @@
+import DifferentialGeometry.Analysis.Calculus.Hadamard.Within
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterOwnDisk
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredNotTransverseR13
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedSubdiskReplacement
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.CompactDiskMetricIntegral
 
 set_option autoImplicit false
 noncomputable section

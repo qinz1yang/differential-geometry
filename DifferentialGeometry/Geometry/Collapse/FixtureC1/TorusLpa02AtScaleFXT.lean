@@ -1,11 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusLpa02ChartFXT
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterFamilyFXR
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
 import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
 set_option autoImplicit false
 

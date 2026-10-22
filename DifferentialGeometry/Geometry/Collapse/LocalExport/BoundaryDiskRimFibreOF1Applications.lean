@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZeroOF1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZeroOF1
 
 set_option autoImplicit false
 

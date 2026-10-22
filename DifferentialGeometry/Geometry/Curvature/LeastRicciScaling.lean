@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.CompletionCharts
-import DifferentialGeometry.Geometry.Boundary.InteriorCollar
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import DifferentialGeometry.Topology.Ehresmann.CompletionCharts
+import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionInterior
+import DifferentialGeometry.Topology.Manifold.HalfLine
 
 noncomputable section
 open Set Topology Manifold

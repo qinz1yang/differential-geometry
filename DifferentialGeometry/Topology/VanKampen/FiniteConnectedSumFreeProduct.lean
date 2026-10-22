@@ -1,12 +1,7 @@
+import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
-import DifferentialGeometry.Topology.VanKampen.ConnectorFreeProductCover
-import DifferentialGeometry.Topology.VanKampen.ConnectedSum
 import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckRealization
 import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactApplicationsEDP23
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFibreDiskEFE
 
 set_option autoImplicit false
 

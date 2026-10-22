@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
 
 set_option autoImplicit false
 

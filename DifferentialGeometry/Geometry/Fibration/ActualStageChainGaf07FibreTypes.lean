@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07LevelSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeGaf07
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07LevelSlim
 
 set_option autoImplicit false
 

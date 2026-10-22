@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryProducerBase_S51
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryAssembleReal_S39
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNaturalityFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvatureBridge_S41
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryAssemble
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryMetricTransfer_S34
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNaturalityFull
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryProducerBase_S51
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationLevelDiam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCores
 
 set_option autoImplicit false
 

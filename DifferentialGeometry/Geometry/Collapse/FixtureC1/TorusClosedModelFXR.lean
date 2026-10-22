@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCirclePatch
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterRows
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsExamples
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
 set_option autoImplicit false
 

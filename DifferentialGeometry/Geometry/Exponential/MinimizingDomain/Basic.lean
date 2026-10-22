@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Defs
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
 
 noncomputable section
 

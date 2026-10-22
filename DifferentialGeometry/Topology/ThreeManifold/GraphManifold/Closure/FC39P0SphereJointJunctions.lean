@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointRegions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointFaces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointRegions
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Covering.Basic
-import DifferentialGeometry.Topology.Covering.CoveringMap
 import Mathlib.Topology.Path
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import Mathlib.Topology.Subpath
 
 noncomputable section
 

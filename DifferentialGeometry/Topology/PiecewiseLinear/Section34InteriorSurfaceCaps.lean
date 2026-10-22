@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedSurfaceCap
+import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
+import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
 
 open Set
 

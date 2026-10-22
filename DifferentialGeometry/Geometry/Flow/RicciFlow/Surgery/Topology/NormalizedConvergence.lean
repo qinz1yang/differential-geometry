@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import DifferentialGeometry.Topology.Exhaustion
 
 set_option autoImplicit false

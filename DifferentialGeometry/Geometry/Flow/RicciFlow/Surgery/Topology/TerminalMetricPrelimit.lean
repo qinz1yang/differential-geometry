@@ -1,8 +1,8 @@
+import Mathlib.Topology.Order.IsLUB
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricJetBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Topology.SigmaCompactOpen
-import Mathlib.Topology.Order.IsLUB
 
 noncomputable section
 

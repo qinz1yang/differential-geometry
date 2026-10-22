@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Convex.SupConvolution
-import DifferentialGeometry.Analysis.Calculus.Taylor
 import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Interpolation
 
 noncomputable section

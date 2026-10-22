@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Bundle.Orientation.Transport
-import DifferentialGeometry.Bundle.Orientation.Cover
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.Adjunction
-import DifferentialGeometry.Topology.Homotopy.Reindex
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Homotopy.LoopTopology
 
 noncomputable section
 

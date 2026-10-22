@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 import DifferentialGeometry.Analysis.ODE.Flow.Complete
+import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 open Set Manifold
 open scoped ContDiff

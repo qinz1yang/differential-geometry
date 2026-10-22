@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 
 noncomputable section
 

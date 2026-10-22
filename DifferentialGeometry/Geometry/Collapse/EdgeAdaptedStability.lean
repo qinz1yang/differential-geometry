@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
 import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 
 set_option autoImplicit false
 noncomputable section

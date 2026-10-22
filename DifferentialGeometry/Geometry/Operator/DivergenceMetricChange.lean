@@ -1,6 +1,8 @@
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+import DifferentialGeometry.Geometry.Operator.Divergence
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.CovariantTrace
 
 noncomputable section
 

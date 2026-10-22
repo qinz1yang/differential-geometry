@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 
 set_option autoImplicit false
 

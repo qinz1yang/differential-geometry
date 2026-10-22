@@ -1,11 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
 noncomputable section
 

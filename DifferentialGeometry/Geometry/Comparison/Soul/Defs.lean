@@ -1,8 +1,7 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 import DifferentialGeometry.Geometry.Geodesic.Convex
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 set_option autoImplicit false
 

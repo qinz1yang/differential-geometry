@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
 set_option autoImplicit false
 

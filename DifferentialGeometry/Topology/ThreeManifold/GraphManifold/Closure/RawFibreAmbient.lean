@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcisionWithBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
 
 set_option autoImplicit false
 

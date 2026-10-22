@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 
 noncomputable section
 

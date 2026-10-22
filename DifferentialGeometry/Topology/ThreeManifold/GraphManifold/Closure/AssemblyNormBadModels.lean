@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormMeasure
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ModelsApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormMeasure
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecPorts
 
 set_option autoImplicit false

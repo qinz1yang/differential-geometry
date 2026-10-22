@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.Product
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Family.ProductSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
 
 set_option autoImplicit false
 

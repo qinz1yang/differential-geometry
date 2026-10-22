@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.SectionalNonnegative
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
 
 set_option autoImplicit false

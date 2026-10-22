@@ -1,8 +1,6 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 
 noncomputable section
 

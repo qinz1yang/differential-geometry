@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.HamiltonEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedSecondBianchi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PIdentities
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PerturbedEvolution
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
 

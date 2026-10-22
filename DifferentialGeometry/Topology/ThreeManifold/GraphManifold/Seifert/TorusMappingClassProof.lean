@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonAnnulus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveStraightening
 
 set_option autoImplicit false
 

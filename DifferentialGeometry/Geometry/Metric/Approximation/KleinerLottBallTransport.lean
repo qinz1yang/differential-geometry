@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
+import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 
 set_option autoImplicit false
 

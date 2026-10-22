@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Boundary.EuclideanCoverAnnulus
-import DifferentialGeometry.Geometry.Neck.CylindricalChainSimpleConnected
-import DifferentialGeometry.Geometry.Boundary.SphericalCoverAnnulus
 import DifferentialGeometry.Geometry.Boundary.EuclideanOpenCoverAnnulus
+import DifferentialGeometry.Geometry.Boundary.SphericalCoverAnnulus
+import DifferentialGeometry.Geometry.Neck.CylindricalChainSimpleConnected
 
 noncomputable section
 open Set Metric Topology Manifold

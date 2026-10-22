@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceGerm
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
 
 set_option autoImplicit false
 noncomputable section

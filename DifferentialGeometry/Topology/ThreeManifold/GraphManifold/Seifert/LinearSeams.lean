@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 
 set_option autoImplicit false
 

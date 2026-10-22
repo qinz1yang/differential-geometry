@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 
 set_option autoImplicit false
 noncomputable section

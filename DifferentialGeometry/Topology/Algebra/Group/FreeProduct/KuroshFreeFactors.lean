@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
 import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.Finiteness
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.GroupTheory.OrderOfElement
+import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 
 set_option autoImplicit false
 

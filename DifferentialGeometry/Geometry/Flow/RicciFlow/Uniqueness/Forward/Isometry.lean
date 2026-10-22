@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.NonnegativeRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.NonnegativeRicci
 
 noncomputable section
 

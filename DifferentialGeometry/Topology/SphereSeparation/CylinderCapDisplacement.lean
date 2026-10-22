@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.SphereSeparation.CylinderCapMorse
-import DifferentialGeometry.Topology.SphereSeparation.CylinderCapTransport
 import DifferentialGeometry.Topology.SphereSeparation.CylinderCapMorseTransport
+import DifferentialGeometry.Topology.SphereSeparation.CylinderCapTransport
 import DifferentialGeometry.Topology.SphereSeparation.LevelComponents
 
 open Set Metric Manifold

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
-import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 
 set_option autoImplicit false
 noncomputable section

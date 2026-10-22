@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
 
 set_option autoImplicit false
 

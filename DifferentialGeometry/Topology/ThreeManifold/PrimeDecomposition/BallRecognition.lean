@@ -1,13 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
-import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
-import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
-import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
-import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
 
 set_option autoImplicit false
 

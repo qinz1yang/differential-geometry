@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
+import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 
 noncomputable section
 open Set Metric Manifold

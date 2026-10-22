@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialSet.MaximalCell
 import Mathlib.Order.Preorder.Finite
+import DifferentialGeometry.Topology.SimplicialSet.MaximalCell
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
+import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PeriodicLateralExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34RegularCircleCylinder
 

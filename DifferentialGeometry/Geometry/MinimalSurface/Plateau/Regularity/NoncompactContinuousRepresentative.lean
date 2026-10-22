@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProbeEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanato
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
 import Mathlib.Geometry.Manifold.Metrizable
+import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanato
+import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProbeEnergy
+import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
 
 section
 

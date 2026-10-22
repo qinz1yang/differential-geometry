@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleField
-import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeFamily
-import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
 import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+import DifferentialGeometry.Topology.Morse.NormalForm.SaddleField
+import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
+import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeFamily
 
 open Set Manifold
 open scoped Manifold ContDiff

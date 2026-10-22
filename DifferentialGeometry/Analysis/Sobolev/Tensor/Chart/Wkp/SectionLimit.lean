@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
 import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

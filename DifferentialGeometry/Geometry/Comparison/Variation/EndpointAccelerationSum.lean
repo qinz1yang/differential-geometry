@@ -1,7 +1,6 @@
+import Mathlib.Algebra.BigOperators.Fin
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import Mathlib.Algebra.BigOperators.Fin
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
 
 open Filter

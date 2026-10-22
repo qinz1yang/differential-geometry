@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.OrbitHaar
 import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomain
+import DifferentialGeometry.Analysis.Integration.Measure.OrbitHaar
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoostContinuity
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryVolume
 import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 noncomputable section
 

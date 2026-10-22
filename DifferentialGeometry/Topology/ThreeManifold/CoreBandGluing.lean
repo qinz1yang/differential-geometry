@@ -1,5 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCoreTubeGluing
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 import DifferentialGeometry.Topology.Attachment.Union
+import DifferentialGeometry.Topology.Collar.Attachment
+import DifferentialGeometry.Topology.Covering.SmoothLift
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
+import DifferentialGeometry.Topology.ThreeManifold.CutCapCollaredQuotientGluing
+import DifferentialGeometry.Topology.ThreeManifold.CutCapCoreTubeGluing
 
 set_option autoImplicit false
 

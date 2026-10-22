@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.DenseEmbedding
-import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckCurvatureDistance
+import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
+import DifferentialGeometry.Topology.DenseEmbedding
 
 set_option autoImplicit false
 noncomputable section

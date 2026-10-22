@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ATransv
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmoothF4A
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexR3AWAlignFIX2
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ABallify
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ACross
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AHeight
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ATransv
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve2FIX2
 
 set_option autoImplicit false
 noncomputable section

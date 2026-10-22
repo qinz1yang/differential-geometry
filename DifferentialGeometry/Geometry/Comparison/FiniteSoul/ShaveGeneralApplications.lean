@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.Data.Nat.Factorial.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 
 set_option autoImplicit false
 

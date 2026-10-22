@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 open Filter Set
 open scoped Topology ContDiff Manifold

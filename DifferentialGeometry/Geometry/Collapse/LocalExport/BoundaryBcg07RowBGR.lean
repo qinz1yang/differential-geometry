@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1Applications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1Applications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovedRegionBufferBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
 
 set_option autoImplicit false
 

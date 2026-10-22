@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
 set_option autoImplicit false
 

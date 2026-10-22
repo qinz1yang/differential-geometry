@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.RelativeCollar
-import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Topology.Diffeomorph.Flow
+import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 
 set_option autoImplicit false
 

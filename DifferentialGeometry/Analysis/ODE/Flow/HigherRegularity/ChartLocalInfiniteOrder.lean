@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
 
 noncomputable section
 

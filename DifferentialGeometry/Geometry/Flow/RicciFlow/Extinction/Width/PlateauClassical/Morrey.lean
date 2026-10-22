@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousCoordinatesTransport
-import DifferentialGeometry.Geometry.Metric.Completeness.Transport
-import DifferentialGeometry.Topology.StandardModelChartedSpace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.MinimizingDiskTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyInteriorBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
+import DifferentialGeometry.Geometry.Metric.Completeness.Transport
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
+import DifferentialGeometry.Topology.StandardModelChartedSpace
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

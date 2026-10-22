@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
 open DifferentialGeometry.RicciFlow
 

@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskLocalDegreeOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 import DifferentialGeometry.Topology.LocalDegree.HomeomorphConjugation
+import DifferentialGeometry.Topology.PiecewiseLinear.DiskLocalDegreeOrientation
+import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 
 open Set Metric
 

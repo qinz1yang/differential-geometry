@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureUpperSupport
-import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCubicCutoff
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalCubicBarrier
+import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureUpperSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCubicCutoff
+import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
 
 noncomputable section
 

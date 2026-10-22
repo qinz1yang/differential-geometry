@@ -3,8 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeChain
+import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
 
 open Set
 

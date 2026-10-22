@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileFiniteCriticalSet
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
-import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
-import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
 import DifferentialGeometry.Geometry.EuclideanDisk.FinitePunctures
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileFiniteCriticalSet
+import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
+import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
 
 set_option autoImplicit false
 noncomputable section

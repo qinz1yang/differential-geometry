@@ -5,8 +5,8 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FunProp
-import DifferentialGeometry.Analysis.Integration.Integral.RegionBetween
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import DifferentialGeometry.Analysis.Integration.Integral.RegionBetween
 
 noncomputable section
 

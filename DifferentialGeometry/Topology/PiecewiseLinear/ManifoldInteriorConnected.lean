@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Connected.Dense
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity

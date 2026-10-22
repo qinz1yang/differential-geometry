@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBoundaryBuffers
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBoundaryBuffers
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 
 set_option autoImplicit false
 

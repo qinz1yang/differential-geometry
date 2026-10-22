@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SecondDerivativeBernstein
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SecondDerivativeBernstein
 
 noncomputable section
 

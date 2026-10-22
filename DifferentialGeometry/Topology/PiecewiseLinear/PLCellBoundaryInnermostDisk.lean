@@ -6,8 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.LocalInnermostDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryDiskSeparation
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSourceBicollar
 
 open Set Topology
 

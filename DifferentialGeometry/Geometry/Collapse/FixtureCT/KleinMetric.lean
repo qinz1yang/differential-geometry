@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureCT.KleinCarrier
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
+import DifferentialGeometry.Geometry.Collapse.FixtureCT.KleinCarrier
 
 set_option autoImplicit false
 

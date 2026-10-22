@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0FixOwner
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimQuadrantProducer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GVertexPortLayers
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 
 set_option autoImplicit false
 

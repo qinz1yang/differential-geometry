@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualHeightComparison
 import DifferentialGeometry.Geometry.Fibration.ActualConstantComparisonApplications
+import DifferentialGeometry.Geometry.Fibration.ActualHeightComparison
 
 set_option autoImplicit false
 

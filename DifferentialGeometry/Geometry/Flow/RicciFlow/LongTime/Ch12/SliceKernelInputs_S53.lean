@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueSliceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarLower_S53
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 
 set_option autoImplicit false
 

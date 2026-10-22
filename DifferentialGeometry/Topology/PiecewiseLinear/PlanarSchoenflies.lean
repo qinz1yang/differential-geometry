@@ -3,13 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
 import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.RelativeThinKite
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise

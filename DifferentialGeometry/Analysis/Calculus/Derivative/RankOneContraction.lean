@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.RankOneBilinear
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import DifferentialGeometry.Tensor.LinearAlgebra.RankOneBilinear
 
 open scoped BigOperators
 

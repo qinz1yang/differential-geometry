@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 set_option autoImplicit false
 noncomputable section

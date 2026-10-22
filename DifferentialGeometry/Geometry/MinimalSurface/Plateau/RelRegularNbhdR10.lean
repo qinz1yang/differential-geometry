@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
+import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
 set_option autoImplicit false
 noncomputable section

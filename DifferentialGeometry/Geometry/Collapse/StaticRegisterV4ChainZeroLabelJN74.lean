@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHorizontalDisksJN74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimSmoothJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalDisksJN74
 
 set_option autoImplicit false
 

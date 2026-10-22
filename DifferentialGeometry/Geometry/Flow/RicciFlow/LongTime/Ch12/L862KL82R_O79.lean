@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HG2cR_O79
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82RegMain_O78
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862RegEvent_O77
 
 set_option autoImplicit false
 

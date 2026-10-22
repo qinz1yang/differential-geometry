@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 noncomputable section

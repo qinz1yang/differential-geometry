@@ -1,7 +1,6 @@
+import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
 set_option autoImplicit false
 

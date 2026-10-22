@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing
 

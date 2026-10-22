@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 

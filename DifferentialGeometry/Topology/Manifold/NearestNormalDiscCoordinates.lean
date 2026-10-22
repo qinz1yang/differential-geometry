@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
 
 set_option autoImplicit false
 noncomputable section

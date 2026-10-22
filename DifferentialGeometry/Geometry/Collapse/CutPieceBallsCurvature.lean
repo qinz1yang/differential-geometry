@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
-import DifferentialGeometry.Topology.Simplex.VertexMap
 import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+import DifferentialGeometry.Topology.Simplex.VertexMap
+import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 
 set_option autoImplicit false
 noncomputable section

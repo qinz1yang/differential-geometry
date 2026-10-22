@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Geometry.Metric.DistancePullback
 import Mathlib.Analysis.Normed.Group.AddCircle
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
+import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 
 set_option autoImplicit false
 

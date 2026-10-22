@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 
 set_option autoImplicit false
 

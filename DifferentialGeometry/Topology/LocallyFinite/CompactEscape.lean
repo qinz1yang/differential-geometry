@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocallyFinite.Superlevel
 import Mathlib.Topology.Compactness.LocallyFinite
+import DifferentialGeometry.Topology.LocallyFinite.Superlevel
 
 set_option autoImplicit false
 open Set Filter

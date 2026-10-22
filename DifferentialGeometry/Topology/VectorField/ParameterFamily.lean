@@ -1,6 +1,5 @@
 import DifferentialGeometry.Bundle.ParameterFamily
 import DifferentialGeometry.Topology.VectorField.Transport
-import DifferentialGeometry.Topology.VectorField.Pushforward
 
 set_option autoImplicit false
 noncomputable section

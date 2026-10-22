@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 noncomputable section
 

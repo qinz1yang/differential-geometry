@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 set_option autoImplicit false
 

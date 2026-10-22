@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmoothOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 
 set_option autoImplicit false
 

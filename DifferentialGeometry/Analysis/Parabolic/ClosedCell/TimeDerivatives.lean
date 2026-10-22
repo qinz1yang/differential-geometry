@@ -1,6 +1,21 @@
+import DifferentialGeometry.Analysis.Elliptic.Coefficients
+import DifferentialGeometry.Analysis.Elliptic.MetricDensity
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellDensity
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
 import DifferentialGeometry.Analysis.Parabolic.ClosedCell.WeakEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.TimeDerivatives
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 import DifferentialGeometry.Topology.Attachment.Basic
+import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 noncomputable section
 

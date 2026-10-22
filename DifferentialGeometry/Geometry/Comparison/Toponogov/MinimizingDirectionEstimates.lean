@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
 import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
+import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
 import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 
 set_option autoImplicit false

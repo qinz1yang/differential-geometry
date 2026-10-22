@@ -1,4 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLiftAux_S86
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLift_S86
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Embed_S86
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
-import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 
 noncomputable section
 

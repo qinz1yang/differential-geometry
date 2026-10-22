@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
 
 set_option autoImplicit false
 

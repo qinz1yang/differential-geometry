@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniformWitnesses
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRank
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05ModelMetric
 
 set_option autoImplicit false
 

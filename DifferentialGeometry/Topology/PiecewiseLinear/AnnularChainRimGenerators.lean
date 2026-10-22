@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise308Nested
+import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCylinder
+import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
 
 open Set Topology
 open scoped ContinuousMap

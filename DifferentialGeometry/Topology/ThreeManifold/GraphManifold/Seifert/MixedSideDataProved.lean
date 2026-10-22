@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGerm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataAdapter
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGerm
 
 set_option autoImplicit false
 

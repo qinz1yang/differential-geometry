@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Density
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Naturality
-import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Convergence
 import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
-import DifferentialGeometry.Geometry.Metric.Family.Retraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Naturality
 
 noncomputable section
 open Filter MeasureTheory Set

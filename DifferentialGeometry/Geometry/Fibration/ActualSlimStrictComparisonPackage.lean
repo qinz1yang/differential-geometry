@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 
 set_option autoImplicit false
 

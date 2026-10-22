@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField
 import Mathlib.Dynamics.OmegaLimit
+import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField
 
 open Set Filter
 

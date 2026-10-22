@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 
 set_option autoImplicit false
 

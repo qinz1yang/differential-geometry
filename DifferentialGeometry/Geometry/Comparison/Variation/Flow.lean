@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 
 open DifferentialGeometry.Geometry.Curvature

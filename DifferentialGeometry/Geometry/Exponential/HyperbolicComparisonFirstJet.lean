@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Exponential.HyperbolicComparisonPortHGI
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Exponential
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
 
 set_option autoImplicit false

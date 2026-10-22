@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Topology.MetricSpace.CoarseGap
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Normed.Lp.ProdLp
+import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Topology.MetricSpace.CoarseGap
 
 set_option autoImplicit false
 

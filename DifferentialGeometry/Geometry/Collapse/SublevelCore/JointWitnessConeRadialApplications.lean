@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScaleApplications
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 
 set_option autoImplicit false
 

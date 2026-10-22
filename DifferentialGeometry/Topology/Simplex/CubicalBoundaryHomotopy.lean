@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
 import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+import DifferentialGeometry.Topology.Simplex.CubeParametrization
 
 noncomputable section
 

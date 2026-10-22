@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
 import DifferentialGeometry.Geometry.Neck.CollarRegularData
-import DifferentialGeometry.Topology.Ehresmann.SphereTube
+import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
 
 noncomputable section
 open Set Filter Topology

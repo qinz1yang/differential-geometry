@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EscapePersistence_S83
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDrift_S90
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndInitial_O32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingPatch_CX5
 
 set_option autoImplicit false
 

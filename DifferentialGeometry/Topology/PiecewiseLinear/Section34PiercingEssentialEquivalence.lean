@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialGenerator
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingAnnularBand
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandComponents
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusGenerators
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingAnnularBand
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialGenerator
 
 open Set
 

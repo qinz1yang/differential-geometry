@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarJacobianR7E
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFieldR7E
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarJacobianR7E
 
 set_option autoImplicit false
 noncomputable section

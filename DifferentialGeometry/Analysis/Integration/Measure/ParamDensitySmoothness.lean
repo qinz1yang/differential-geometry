@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import Mathlib.Analysis.Matrix.Normed
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 
 noncomputable section
 

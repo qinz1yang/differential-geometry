@@ -1,6 +1,6 @@
+import Mathlib.Topology.Separation.Regular
 import DifferentialGeometry.Topology.Manifold.ChartPatch.CoordinateConvergence
 import DifferentialGeometry.Topology.UniformConvergence.Chart
-import Mathlib.Topology.Separation.Regular
 
 set_option autoImplicit false
 

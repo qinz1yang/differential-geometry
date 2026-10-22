@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
 import DifferentialGeometry.Geometry.Neck.BallVolume
 
 set_option autoImplicit false

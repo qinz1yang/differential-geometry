@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderAdapters
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
 
 set_option autoImplicit false
 

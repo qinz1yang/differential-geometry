@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Homotopy.LoopTopology
 import DifferentialGeometry.Topology.LoopSpace.BasedAdjunction
 
 noncomputable section

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 

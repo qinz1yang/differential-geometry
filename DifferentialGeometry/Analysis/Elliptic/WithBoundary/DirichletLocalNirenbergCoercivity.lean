@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMulDerivative
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergDerivative
-import DifferentialGeometry.Analysis.Elliptic.MetricDensity
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMulDerivative
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
 
 noncomputable section
 

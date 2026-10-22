@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RfsTopologyFrontier
-import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
 set_option autoImplicit false
 

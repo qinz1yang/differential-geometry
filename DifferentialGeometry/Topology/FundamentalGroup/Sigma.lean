@@ -1,6 +1,6 @@
+import Mathlib.Topology.Constructions
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import Mathlib.Topology.Constructions
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceDual
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 
 noncomputable section
 

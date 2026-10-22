@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
-import DifferentialGeometry.Analysis.Calculus.ParamVariationGE
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Calculus.ParamVariationGE
+import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
 
 set_option autoImplicit false
 noncomputable section

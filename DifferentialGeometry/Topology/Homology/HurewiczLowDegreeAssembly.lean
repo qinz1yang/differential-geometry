@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegrees
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HomotopyGroupsAssembly
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
+import DifferentialGeometry.Topology.Homology.HurewiczLowDegrees
 import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
 

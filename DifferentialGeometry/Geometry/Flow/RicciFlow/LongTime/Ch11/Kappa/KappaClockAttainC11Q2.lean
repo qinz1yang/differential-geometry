@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizerGM
 
 set_option autoImplicit false

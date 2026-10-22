@@ -1,6 +1,6 @@
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphResidualBounds
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Tensor.Coordinates

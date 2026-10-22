@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
 set_option autoImplicit false

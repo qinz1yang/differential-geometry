@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.ActualCloudPrunedPlanes
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
+import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
+import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CylinderPreservation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
-import DifferentialGeometry.Geometry.Curvature.RicciNonnegativeConvergence
 
 noncomputable section
 

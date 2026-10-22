@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCutTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceTraceReduction
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SupportedSurfaceTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceGeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceTraceReduction
 
 open Set
 

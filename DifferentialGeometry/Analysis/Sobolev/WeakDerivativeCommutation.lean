@@ -2,12 +2,12 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
 
 noncomputable section
 

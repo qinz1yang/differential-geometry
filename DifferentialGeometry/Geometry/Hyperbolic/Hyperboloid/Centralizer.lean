@@ -1,3 +1,6 @@
+import Mathlib.GroupTheory.Torsion
+import Mathlib.Topology.Covering.Quotient
+import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper

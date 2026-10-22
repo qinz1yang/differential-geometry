@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
 
 noncomputable section

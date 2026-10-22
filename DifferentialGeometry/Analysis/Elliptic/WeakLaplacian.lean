@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 open DifferentialGeometry.Geometry.Operator

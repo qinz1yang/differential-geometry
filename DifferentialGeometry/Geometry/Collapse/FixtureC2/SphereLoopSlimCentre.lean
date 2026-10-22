@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCentres
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 set_option autoImplicit false
 noncomputable section

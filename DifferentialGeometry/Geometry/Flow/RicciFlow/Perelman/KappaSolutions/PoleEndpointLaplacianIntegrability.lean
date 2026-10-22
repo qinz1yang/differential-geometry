@@ -1,11 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointVolumeDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientCoefficients
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceScalarContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
-import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
-import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
@@ -17,6 +9,13 @@ import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
+import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientCoefficients
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointVolumeDensity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceScalarContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputBlendBLOC
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOCApplications
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
 set_option autoImplicit false
 

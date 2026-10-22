@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 
 set_option autoImplicit false
 noncomputable section

@@ -5,8 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Manifold.SurfaceSimplicialSkeleton
 import DifferentialGeometry.Topology.Manifold.SurfaceTriangleReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 
 open Set Filter Topology
 open scoped ContDiff Manifold

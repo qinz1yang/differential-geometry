@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 open DifferentialGeometry.Geometry.Curvature
 

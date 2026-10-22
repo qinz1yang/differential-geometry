@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutBases74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExportsU74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesOCL
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
-import DifferentialGeometry.Geometry.Metric.Approximation.OpenBallApproximation
 import Mathlib.Order.Filter.AtTopBot.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.OpenBallApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
 
 namespace DifferentialGeometry.MetricGeometry
 

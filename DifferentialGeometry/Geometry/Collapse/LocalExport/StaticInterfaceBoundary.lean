@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 
 set_option autoImplicit false
 noncomputable section

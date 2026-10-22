@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
+import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 
 set_option autoImplicit false
 

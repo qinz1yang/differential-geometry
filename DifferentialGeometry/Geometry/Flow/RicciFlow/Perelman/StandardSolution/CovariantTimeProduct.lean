@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
-import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
 
 set_option autoImplicit false
 noncomputable section

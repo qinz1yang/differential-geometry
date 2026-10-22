@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
-import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
+import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
 
 set_option autoImplicit false
 

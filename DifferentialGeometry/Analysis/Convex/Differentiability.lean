@@ -1,6 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Convex.Proximal
-import DifferentialGeometry.Analysis.Calculus.Sard
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.InnerProductSpace.Dual
@@ -8,6 +5,9 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.Sard
+import DifferentialGeometry.Analysis.Calculus.Taylor
+import DifferentialGeometry.Analysis.Convex.Proximal
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.Relative.Reduced
-import DifferentialGeometry.Topology.Homology.Relative.Map
 import DifferentialGeometry.Topology.Homology.Algebra.AugmentHomology
+import DifferentialGeometry.Topology.Homology.Relative.Map
+import DifferentialGeometry.Topology.Homology.Relative.Reduced
 
 set_option autoImplicit false
 noncomputable section

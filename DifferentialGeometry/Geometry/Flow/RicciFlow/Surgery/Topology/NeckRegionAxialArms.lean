@@ -1,12 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornNeckImprovement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 noncomputable section
 

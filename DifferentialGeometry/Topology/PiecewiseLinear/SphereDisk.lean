@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskStraightening
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.ConvexFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskStraightening
 
 open Set
 

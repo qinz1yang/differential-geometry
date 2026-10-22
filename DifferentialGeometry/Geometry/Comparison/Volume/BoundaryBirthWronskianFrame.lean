@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleWronskian
 
 set_option autoImplicit false

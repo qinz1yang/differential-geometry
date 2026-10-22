@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartPullback
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 
 noncomputable section
 

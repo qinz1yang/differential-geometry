@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalization
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 
 set_option autoImplicit false
 

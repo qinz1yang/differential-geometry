@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainHderBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerWBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
-import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainHderBGR
 
 set_option autoImplicit false
 

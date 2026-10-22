@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
 set_option autoImplicit false
 

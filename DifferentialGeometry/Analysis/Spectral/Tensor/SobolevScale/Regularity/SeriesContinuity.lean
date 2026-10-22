@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 import Mathlib.Analysis.Normed.Group.FunctionSeries
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
+import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
 
 open DifferentialGeometry.Geometry.Curvature
 

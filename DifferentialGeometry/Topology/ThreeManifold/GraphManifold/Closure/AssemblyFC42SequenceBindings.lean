@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholds
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42FinalTheorem
 
 set_option autoImplicit false

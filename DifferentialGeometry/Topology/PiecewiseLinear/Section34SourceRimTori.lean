@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleTorus
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterTorusTransport
 
 open Set Topology

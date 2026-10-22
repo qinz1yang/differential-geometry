@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ChartEnergy
-import DifferentialGeometry.Geometry.HarmonicMap.ChartCoercivity
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
-import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ChartEnergy
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

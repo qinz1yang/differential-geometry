@@ -1,7 +1,7 @@
+import Mathlib.Data.Set.Finite.Lattice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBernstein
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductHigherDerivativeBernstein
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSecondDerivativeBernstein
-import Mathlib.Data.Set.Finite.Lattice
 
 noncomputable section
 

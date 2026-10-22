@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 
 set_option autoImplicit false
 open Set

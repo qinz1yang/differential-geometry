@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 
 set_option autoImplicit false
 

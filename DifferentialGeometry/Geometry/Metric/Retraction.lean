@@ -1,8 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Product
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 
 noncomputable section
 

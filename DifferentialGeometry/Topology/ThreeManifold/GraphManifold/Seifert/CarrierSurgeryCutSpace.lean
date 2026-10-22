@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
 
 set_option autoImplicit false
 noncomputable section

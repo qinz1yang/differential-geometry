@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
 import DifferentialGeometry.Topology.Manifold.OrientationTransportVariation
 import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Order.Basic
+import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
 
 set_option autoImplicit false
 

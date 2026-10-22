@@ -1,5 +1,5 @@
+import Mathlib
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerInf
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerZero
 

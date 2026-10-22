@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPrescribedSplitting
 import Mathlib.Data.Fintype.Pigeonhole
+import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPrescribedSplitting
 
 set_option autoImplicit false
 

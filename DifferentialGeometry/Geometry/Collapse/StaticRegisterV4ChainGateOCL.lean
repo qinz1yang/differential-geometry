@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeFactsAtOCL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornersU74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtOCL
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIMExits
 
 set_option autoImplicit false

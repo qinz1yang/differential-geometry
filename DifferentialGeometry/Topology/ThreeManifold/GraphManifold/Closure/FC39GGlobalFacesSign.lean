@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
-import DifferentialGeometry.Geometry.Metric.Approximation.LineSplitting
 
 set_option autoImplicit false
 

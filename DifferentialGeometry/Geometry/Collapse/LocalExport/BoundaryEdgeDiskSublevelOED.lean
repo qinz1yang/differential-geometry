@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 
 set_option autoImplicit false
 noncomputable section

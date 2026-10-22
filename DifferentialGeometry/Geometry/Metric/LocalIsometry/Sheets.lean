@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
 import Mathlib.Analysis.Convex.Star
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
 
 noncomputable section
 

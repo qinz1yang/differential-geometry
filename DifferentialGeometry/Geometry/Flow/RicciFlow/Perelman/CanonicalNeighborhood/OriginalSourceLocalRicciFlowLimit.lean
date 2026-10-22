@@ -1,9 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceLocalMetricLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TerminalConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FixedDomain
 
 noncomputable section
 open Filter Set

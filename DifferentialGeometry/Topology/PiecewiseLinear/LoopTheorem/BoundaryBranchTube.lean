@@ -3,9 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchArc
+import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraightening
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchArc
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
 
 open Set Topology Metric Filter
 

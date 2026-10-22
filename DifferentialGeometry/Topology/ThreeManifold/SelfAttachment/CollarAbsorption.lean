@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
-import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension
-import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import Mathlib.Analysis.Calculus.Deriv.Inverse
+import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension
+import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 
 set_option autoImplicit false
 noncomputable section

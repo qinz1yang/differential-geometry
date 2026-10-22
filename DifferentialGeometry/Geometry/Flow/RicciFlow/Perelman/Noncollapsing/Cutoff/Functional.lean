@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Energy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
-import DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import DifferentialGeometry.Analysis.Integration.LpNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Energy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedImageBall
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Basic
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
 
 set_option autoImplicit false
 noncomputable section

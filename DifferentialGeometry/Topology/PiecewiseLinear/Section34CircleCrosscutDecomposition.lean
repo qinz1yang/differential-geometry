@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 import Mathlib.Topology.Perfect
+import DifferentialGeometry.Topology.Connected.FiniteComponents
+import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
+import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 
 open Set Topology
 

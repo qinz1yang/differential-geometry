@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
-import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
+import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 
 set_option autoImplicit false
 

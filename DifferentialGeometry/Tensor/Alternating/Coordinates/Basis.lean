@@ -1,15 +1,14 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Alternating.Reindexing.FiniteEquivalence
-import DifferentialGeometry.Tensor.Alternating.Coordinates.MultiKroneckerDelta
-import DifferentialGeometry.Tensor.Multilinear.PredualBasis
-import DifferentialGeometry.Tensor.Alternating.Curry
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Tensor.Alternating.Coordinates.MultiKroneckerDelta
+import DifferentialGeometry.Tensor.Alternating.Curry
+import DifferentialGeometry.Tensor.Multilinear.PredualBasis
 
 noncomputable section
 

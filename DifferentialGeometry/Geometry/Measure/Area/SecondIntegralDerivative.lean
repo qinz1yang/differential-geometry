@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ImmersedMetricSmoothness
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.Measure.Area.Pullback
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
+import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 set_option autoImplicit false

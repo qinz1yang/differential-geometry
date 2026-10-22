@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 import Mathlib.Topology.NhdsSet
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 
 noncomputable section
 open Set Filter Topology

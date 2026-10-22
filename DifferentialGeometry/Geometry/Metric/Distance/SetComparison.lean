@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 set_option autoImplicit false
 

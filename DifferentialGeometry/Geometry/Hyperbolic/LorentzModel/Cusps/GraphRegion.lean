@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionClosure
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
 import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 noncomputable section
 

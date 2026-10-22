@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 namespace DifferentialGeometry.MetricGeometry.PointedGHConverges
 

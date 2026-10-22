@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 
 set_option autoImplicit false
 

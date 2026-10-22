@@ -1,17 +1,11 @@
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
 import DifferentialGeometry.Geometry.Coordinates.RadialPairing
-import DifferentialGeometry.Bundle.Frame
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
 import DifferentialGeometry.Geometry.Metric.ConeRadialCurve
-import DifferentialGeometry.Geometry.Metric.ConeDistance
 import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
 import DifferentialGeometry.Topology.Manifold.ULift
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 section
 

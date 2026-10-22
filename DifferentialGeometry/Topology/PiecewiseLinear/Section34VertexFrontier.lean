@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.LocallyFiniteFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ImageLocalFiniteness
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IncidentEdges
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetCells
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexPairModel
 
 open Set Topology

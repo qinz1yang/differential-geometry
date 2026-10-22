@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
-import DifferentialGeometry.Geometry.Curvature.EuclideanQuadratic
 import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
 
 set_option autoImplicit false

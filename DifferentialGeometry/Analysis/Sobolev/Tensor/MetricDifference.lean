@@ -1,11 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Jet.CompactBound
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Metric.IntrinsicThirdJet
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnityLeibniz
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartL2Convergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Metric.IntrinsicThirdJet
+import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
 section
 

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutFoldFactor
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumSphereCollarRegularity
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFixedFold
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
 
 set_option autoImplicit false
 

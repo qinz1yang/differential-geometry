@@ -3,11 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
+import DifferentialGeometry.External.Schoenflies.MatchedArc
+import DifferentialGeometry.Topology.Homology.PathCones
 import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
+import DifferentialGeometry.Topology.PiecewiseLinear.CompressionDiskNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
+import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
+import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
 
 open Set Topology
 

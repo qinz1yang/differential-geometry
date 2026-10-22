@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homology.Reduced
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+import DifferentialGeometry.Topology.Homology.Reduced
 
 open CategoryTheory CategoryTheory.Limits
 open scoped Simplicial

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexInterior
 import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexInterior
 
 namespace DifferentialGeometry.Topology.Engulfing
 

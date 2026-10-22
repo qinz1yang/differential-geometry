@@ -1,6 +1,7 @@
+import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
+import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 import DifferentialGeometry.Topology.Homology.SphereNullity
 import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyInverse
-import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
 
 noncomputable section
 

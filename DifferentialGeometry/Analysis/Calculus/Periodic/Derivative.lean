@@ -1,9 +1,9 @@
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import Mathlib.Algebra.Field.Periodic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
 noncomputable section
 

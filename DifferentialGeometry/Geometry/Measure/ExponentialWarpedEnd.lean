@@ -1,5 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity.LinearChange
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Embedding
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
 set_option autoImplicit false

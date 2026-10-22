@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyAreaPositivity
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 
 set_option autoImplicit false
 

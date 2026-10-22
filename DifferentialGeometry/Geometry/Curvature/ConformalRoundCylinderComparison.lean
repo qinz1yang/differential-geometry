@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.RoundCylinderOperatorPerturbation
+import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
-import DifferentialGeometry.Geometry.Operator.Restriction
+import DifferentialGeometry.Geometry.Curvature.RoundCylinderOperatorPerturbation
+import DifferentialGeometry.Geometry.Operator.Cylinder
 import DifferentialGeometry.Geometry.Operator.HessianComposition
 import DifferentialGeometry.Geometry.Operator.ParallelPotential
-import DifferentialGeometry.Geometry.Operator.Cylinder
-import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Operator.Restriction
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq)

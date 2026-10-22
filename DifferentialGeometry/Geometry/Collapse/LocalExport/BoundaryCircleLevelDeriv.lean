@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelValues
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 
 set_option autoImplicit false
 

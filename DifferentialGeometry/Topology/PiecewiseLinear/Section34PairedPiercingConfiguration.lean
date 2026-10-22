@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SimultaneousEmptyBands
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorInnermostDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InwardPreparation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SimultaneousEmptyBands
 
 open Set Topology
 

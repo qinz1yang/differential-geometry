@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.RelativeCollarUniqueness
-import DifferentialGeometry.Topology.Manifold.HalfLine
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.Manifold.RelativeCollarUniqueness
 
 set_option autoImplicit false
 

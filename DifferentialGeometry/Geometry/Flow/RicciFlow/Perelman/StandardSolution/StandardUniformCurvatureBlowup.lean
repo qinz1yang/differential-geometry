@@ -1,9 +1,6 @@
+import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBlowup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarControl
-import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
 noncomputable section
 open Set Filter Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle

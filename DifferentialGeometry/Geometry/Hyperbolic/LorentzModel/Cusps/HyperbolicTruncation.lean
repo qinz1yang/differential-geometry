@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.RetainedCore
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.OutwardMap
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Metric
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.OutwardMap
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.RetainedCore
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Torus
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 noncomputable section
 

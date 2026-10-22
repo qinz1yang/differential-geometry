@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
 
 set_option autoImplicit false
 noncomputable section

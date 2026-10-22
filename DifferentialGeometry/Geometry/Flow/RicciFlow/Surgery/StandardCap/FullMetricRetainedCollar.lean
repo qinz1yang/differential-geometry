@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBoundaryCollar
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreCollarDifferential
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreCollarDifferential
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 
 set_option autoImplicit false
 

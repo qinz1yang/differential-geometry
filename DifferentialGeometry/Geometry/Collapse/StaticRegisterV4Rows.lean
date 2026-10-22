@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsCircle
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsCircle
 
 set_option autoImplicit false
 

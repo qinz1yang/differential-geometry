@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Exponential
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.CompactBall
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
-import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 

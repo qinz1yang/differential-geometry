@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
 
 set_option autoImplicit false

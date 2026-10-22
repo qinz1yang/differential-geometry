@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetractionR7E
 import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlowR7E
 
 set_option autoImplicit false
 noncomputable section

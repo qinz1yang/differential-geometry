@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
 
 noncomputable section

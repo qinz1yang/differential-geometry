@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
 set_option autoImplicit false
 

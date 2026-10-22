@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BusemannConvexity
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 
 set_option autoImplicit false
 

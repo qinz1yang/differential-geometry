@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FreeLoopClass
-import DifferentialGeometry.Topology.Homotopy.CubeInterior
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Data.Fin.VecNotation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FreeLoopClass
 
 noncomputable section
 open Set Filter

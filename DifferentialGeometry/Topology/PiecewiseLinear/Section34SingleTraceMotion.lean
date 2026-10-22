@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialSubfamilyMotion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CarrierBandDescent
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialSubfamilyMotion
 
 open Set
 

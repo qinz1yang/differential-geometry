@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 

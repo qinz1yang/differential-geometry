@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalCurvatureDerivativeBounds_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistorySurvivorIncomingDerivativesWindow_P6WA
+import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 
 set_option autoImplicit false
 

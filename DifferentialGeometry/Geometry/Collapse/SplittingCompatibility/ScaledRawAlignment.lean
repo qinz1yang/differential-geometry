@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RawReferenceScale
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianUniformCompatibility
-import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
 
 set_option autoImplicit false
 

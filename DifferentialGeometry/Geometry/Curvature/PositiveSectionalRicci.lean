@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
 noncomputable section

@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
+import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
 set_option autoImplicit false
 

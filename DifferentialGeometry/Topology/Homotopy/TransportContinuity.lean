@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.CubePathExtension
+import DifferentialGeometry.Topology.Homotopy.LoopTopology
 import DifferentialGeometry.Topology.Homotopy.Map
 
 noncomputable section

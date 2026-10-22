@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopySupportedBGR
 
 set_option autoImplicit false
 

@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
+import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
 
 set_option autoImplicit false
 

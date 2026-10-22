@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
 import Mathlib.Topology.Algebra.Group.Basic
+import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
 
 set_option autoImplicit false
 

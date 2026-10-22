@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.VanKampen.ConnectedSum
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Topology.VanKampen.ConnectedSum
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 
 set_option autoImplicit false
 

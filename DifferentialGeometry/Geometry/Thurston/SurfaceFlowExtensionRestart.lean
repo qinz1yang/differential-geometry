@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 
 set_option autoImplicit false
 noncomputable section

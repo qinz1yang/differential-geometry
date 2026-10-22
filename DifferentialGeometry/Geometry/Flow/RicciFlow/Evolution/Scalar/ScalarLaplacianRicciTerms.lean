@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
+import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 
 set_option autoImplicit false
 

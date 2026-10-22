@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NullSets
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.NormalizedDerivative
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Quasiconformal
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoarseMaps
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.BoundaryPairErgodicity

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

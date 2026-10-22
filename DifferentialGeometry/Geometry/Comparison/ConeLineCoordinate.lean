@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
 import DifferentialGeometry.Geometry.Comparison.LineDistance
+import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
 
 set_option autoImplicit false
 

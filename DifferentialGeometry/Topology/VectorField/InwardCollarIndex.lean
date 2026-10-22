@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.InwardCollarIndexGerm
-import DifferentialGeometry.Topology.VectorField.DiffeomorphPatchGerm
 import DifferentialGeometry.Topology.VectorField.CollarIndexTransport
 import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
+import DifferentialGeometry.Topology.VectorField.DiffeomorphPatchGerm
+import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
+import DifferentialGeometry.Topology.VectorField.InwardCollarIndexGerm
 
 set_option autoImplicit false
 noncomputable section

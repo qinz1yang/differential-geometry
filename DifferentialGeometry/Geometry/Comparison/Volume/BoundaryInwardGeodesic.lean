@@ -1,10 +1,9 @@
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
-import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
 import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
-import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
 
 set_option autoImplicit false
 

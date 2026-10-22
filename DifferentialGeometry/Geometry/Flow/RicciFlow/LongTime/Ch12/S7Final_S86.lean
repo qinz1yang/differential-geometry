@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLiftMain_S86
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Assembly_S86
 
 set_option autoImplicit false
 

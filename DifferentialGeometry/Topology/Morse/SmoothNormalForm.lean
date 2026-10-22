@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationChart
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+import DifferentialGeometry.Topology.Morse.RelativePerturbationChart
 
 set_option autoImplicit false
 noncomputable section

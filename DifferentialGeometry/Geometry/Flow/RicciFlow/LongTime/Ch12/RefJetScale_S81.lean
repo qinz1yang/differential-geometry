@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DuhamelWindow_S57
 import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
 set_option autoImplicit false
 

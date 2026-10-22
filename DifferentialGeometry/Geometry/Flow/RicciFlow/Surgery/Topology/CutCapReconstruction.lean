@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology

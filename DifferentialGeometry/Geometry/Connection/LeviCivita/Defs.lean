@@ -1,12 +1,11 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

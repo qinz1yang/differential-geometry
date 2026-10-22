@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
-import DifferentialGeometry.Geometry.Metric.Scaling
 
 noncomputable section
 open scoped Manifold ContDiff

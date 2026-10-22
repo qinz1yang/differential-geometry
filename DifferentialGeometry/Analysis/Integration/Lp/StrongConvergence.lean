@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import DifferentialGeometry.Analysis.Integration.LpNorm
 
 noncomputable section
 

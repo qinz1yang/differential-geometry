@@ -1,6 +1,6 @@
+import Mathlib.Order.Interval.Set.Infinite
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
-import Mathlib.Order.Interval.Set.Infinite
 
 open Set Topology
 

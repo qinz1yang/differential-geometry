@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Images
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Estimates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Images
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
 

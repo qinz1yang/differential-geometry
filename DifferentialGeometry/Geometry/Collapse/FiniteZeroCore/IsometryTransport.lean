@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

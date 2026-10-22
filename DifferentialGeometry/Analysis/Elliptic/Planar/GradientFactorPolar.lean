@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -6,6 +5,7 @@ import Mathlib.Topology.TietzeExtension
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FunProp
+import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 
 set_option autoImplicit false
 noncomputable section

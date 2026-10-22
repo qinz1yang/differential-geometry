@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
 
 noncomputable section
 

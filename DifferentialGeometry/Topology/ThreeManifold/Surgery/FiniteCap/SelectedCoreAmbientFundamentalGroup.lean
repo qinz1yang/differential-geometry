@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreBoundaryCollar
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreCapComplement
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreCapComplement
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreBoundaryCollar
+import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 
 set_option autoImplicit false
 noncomputable section

@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.PulledCurvatureEvolution
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
-import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorEndomorphism
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
 import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
+import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorEndomorphism
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.PulledCurvatureEvolution
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipalR3AW
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolarR3AW
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.TaylorIntegral
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 set_option autoImplicit false
 

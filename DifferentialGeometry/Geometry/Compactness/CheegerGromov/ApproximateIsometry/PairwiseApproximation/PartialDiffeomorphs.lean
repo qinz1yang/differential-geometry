@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Monotonicity
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Inverse
 
 set_option autoImplicit false

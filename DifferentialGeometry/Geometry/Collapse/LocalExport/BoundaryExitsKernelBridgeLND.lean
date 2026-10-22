@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfExitsLND
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsLND
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLandingLND
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryExitsKernelLND
 
 set_option autoImplicit false

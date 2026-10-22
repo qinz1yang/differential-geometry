@@ -1,10 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA2Inputs_O45
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862DepthReach_O63
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862EnlargeKL82_O42
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862UnscathedRegion_S111
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862EnlargeTower_O37
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA2Inputs_O45
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
 
 set_option autoImplicit false
 

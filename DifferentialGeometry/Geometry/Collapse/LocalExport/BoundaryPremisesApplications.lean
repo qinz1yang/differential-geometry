@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 
 set_option autoImplicit false

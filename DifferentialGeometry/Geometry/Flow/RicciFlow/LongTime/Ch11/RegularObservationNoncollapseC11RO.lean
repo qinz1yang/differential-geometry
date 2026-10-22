@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.HistoryNoncollapsePrefixC11RO
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
 set_option autoImplicit false
 

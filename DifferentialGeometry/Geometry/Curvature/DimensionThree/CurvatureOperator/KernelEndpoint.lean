@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullReactionRank
 import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullReactionRank
 
 set_option autoImplicit false
 

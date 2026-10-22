@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Vanishing
+import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 
 noncomputable section
 

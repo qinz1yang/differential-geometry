@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeApplications
+import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 
 set_option autoImplicit false
 

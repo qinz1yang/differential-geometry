@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Geometry.Boundary.ModelCollarInverse
 import DifferentialGeometry.Topology.Manifold.ModelRestriction
-import Mathlib.Geometry.Manifold.Instances.Real
 
 noncomputable section
 open Set Filter Topology

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphApprox
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphApprox
 
 set_option autoImplicit false
 

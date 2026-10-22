@@ -3,14 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TubePrism
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactGeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionPocket
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.FiberBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TubePrism
 
 open Set Topology Metric
 

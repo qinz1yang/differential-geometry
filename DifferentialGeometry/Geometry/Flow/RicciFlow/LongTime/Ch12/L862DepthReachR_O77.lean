@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862DepthAdvance_O57
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Reg_O77
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862DepthReach_O63
 
 set_option autoImplicit false
 

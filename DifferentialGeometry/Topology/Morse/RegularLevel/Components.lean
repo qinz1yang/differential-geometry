@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 open Set Manifold
 open scoped Manifold ContDiff

@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set
 

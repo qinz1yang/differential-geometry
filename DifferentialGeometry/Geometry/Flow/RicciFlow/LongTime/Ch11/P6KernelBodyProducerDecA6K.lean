@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelRowsGuardedDecA6K
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCBodyTruncA6K
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyAnchorA6K
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelRowsGuardedDecA6K
 
 set_option autoImplicit false
 

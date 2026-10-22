@@ -1,9 +1,8 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
+import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
 import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
-import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module

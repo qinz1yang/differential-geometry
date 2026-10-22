@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripLipschitz
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
+import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
 noncomputable section

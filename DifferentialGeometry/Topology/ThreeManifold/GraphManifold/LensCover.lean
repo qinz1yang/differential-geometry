@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.MappingCylinder
-import DifferentialGeometry.Topology.Collar.Rescaling
 import Mathlib.Topology.Piecewise
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.Attachment.MappingCylinder
+import DifferentialGeometry.Topology.Collar.Rescaling
 
 open Set Function Topology
 set_option autoImplicit false

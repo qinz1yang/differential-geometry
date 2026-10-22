@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,7 @@
+import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRP3Pieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransport74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusIntervalPiece74
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
 set_option autoImplicit false
 

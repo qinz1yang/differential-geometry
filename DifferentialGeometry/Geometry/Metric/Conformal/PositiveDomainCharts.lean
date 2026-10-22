@@ -1,13 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Hadamard.NormalizedFactor
-import DifferentialGeometry.Topology.Manifold.AffineCharts
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Operator.Banach
+import DifferentialGeometry.Analysis.Calculus.Hadamard.NormalizedFactor
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
+import DifferentialGeometry.Topology.Manifold.AffineCharts
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Analysis.Normed.Operator.Banach
 
 set_option autoImplicit false
 noncomputable section

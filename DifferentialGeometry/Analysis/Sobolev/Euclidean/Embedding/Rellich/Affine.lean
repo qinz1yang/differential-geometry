@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 
 noncomputable section

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import Mathlib.Order.Hom.Set
 import Mathlib.Topology.Order.MonotoneContinuity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
 
 set_option autoImplicit false
 

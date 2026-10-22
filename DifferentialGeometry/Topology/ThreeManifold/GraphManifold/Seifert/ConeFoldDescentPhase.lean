@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
-import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
 set_option autoImplicit false
 noncomputable section

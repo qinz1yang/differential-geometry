@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorConstDiskWitness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity

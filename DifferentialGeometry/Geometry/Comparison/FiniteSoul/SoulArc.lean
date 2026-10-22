@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
 
 set_option autoImplicit false
 

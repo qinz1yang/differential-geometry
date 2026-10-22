@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
-import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 
 set_option autoImplicit false
 

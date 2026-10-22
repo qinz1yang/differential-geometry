@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryFrameOrientationSign
+import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
 
 set_option autoImplicit false
 noncomputable section

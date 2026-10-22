@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Topology.MetricSpace.UniformConvergence
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 
 noncomputable section
 

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorus
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.Quotient
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorus
 
 set_option autoImplicit false
 noncomputable section

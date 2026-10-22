@@ -1,6 +1,6 @@
+import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
 set_option autoImplicit false
 

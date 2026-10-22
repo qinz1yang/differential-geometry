@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
 import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 import DifferentialGeometry.Geometry.Comparison.DirectionDimension
+import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
 import DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
 
 set_option autoImplicit false

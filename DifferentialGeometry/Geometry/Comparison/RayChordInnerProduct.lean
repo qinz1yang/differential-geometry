@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.RayChord
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import DifferentialGeometry.Geometry.Comparison.RayChord
 
 set_option autoImplicit false
 

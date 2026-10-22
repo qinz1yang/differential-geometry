@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ModelWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
+import DifferentialGeometry.Geometry.Neck.Scaling
 
 set_option autoImplicit false
 noncomputable section

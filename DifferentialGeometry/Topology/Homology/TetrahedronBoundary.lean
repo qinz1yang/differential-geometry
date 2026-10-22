@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.RayComplement
 import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSimplex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubspaceCarriers
+import DifferentialGeometry.Topology.Homotopy.RayComplement
 
 noncomputable section
 

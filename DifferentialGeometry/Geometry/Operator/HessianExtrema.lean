@@ -1,10 +1,11 @@
+import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
+import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import DifferentialGeometry.Topology.Manifold.Curve
 import DifferentialGeometry.Topology.Manifold.LocalExtrema
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 
 set_option autoImplicit false
 

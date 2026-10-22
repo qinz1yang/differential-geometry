@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 

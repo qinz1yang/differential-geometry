@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
 noncomputable section
 open Bundle Manifold

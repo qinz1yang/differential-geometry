@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf06
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf05
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf06
 
 set_option autoImplicit false
 

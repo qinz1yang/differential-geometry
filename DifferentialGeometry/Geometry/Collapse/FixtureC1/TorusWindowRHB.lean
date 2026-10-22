@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.RhoWindowRHB
-import DifferentialGeometry.Geometry.Collapse.RegisterSmallWRHB
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallVolumeRHB
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
+import DifferentialGeometry.Geometry.Collapse.RegisterSmallWRHB
+import DifferentialGeometry.Geometry.Collapse.RhoWindowRHB
 
 set_option autoImplicit false
 

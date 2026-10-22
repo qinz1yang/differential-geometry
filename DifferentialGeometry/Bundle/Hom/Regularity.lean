@@ -1,4 +1,4 @@
-import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 import DifferentialGeometry.Bundle.Hom
 
 open Bundle Filter Set

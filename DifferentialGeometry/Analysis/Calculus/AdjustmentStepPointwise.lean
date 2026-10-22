@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 
 set_option autoImplicit false
 

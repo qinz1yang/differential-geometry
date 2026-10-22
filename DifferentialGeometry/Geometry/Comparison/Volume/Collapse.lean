@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 
 noncomputable section
 

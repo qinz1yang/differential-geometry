@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
 
 set_option autoImplicit false
 noncomputable section

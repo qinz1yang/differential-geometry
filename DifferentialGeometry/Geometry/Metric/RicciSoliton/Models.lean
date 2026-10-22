@@ -1,17 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Operator.Product
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Real.Sqrt
+import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 
 set_option autoImplicit false
 

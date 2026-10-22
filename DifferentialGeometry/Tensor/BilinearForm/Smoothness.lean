@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 
 set_option autoImplicit false
 noncomputable section

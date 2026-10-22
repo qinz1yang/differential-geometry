@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.LinearAlgebra.Trace
 
 set_option autoImplicit false
 noncomputable section

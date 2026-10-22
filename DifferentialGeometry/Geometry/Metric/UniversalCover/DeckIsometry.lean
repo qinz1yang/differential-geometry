@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Covering.DeckAction
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+import DifferentialGeometry.Topology.Covering.DeckAction
 
 set_option autoImplicit false
 

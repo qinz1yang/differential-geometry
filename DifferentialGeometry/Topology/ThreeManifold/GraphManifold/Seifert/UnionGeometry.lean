@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 
 set_option autoImplicit false
 

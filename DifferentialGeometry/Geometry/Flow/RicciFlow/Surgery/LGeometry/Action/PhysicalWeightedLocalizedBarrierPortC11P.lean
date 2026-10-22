@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
 
 set_option autoImplicit false
 noncomputable section

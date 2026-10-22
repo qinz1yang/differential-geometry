@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.OrientedRetainedChart
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import Mathlib.Order.Interval.Set.IsoIoo
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
 
 set_option autoImplicit false
 noncomputable section

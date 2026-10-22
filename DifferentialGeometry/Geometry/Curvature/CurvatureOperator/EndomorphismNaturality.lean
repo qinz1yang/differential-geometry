@@ -1,5 +1,12 @@
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.KernelNaturality
+import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
 
 set_option autoImplicit false
 

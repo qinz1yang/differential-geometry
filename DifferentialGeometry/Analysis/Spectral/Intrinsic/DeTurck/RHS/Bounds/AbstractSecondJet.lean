@@ -1,9 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.MatrixChartIdentification
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.LieDerivative.Pairing
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

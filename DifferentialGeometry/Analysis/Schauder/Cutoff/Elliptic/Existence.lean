@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Laplacian
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
+import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section
 

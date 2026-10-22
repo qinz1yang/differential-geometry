@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Determinant
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
 
 noncomputable section
 

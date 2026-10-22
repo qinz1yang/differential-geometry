@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciHessian
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 
 set_option autoImplicit false
 noncomputable section

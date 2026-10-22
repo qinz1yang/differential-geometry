@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 
 set_option autoImplicit false
 

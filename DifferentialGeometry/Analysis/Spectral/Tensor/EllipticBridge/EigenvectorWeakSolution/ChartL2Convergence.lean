@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
 
 open DifferentialGeometry.Geometry.Curvature

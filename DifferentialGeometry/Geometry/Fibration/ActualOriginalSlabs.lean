@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
-import DifferentialGeometry.Geometry.Fibration.ActualSlimSlabs
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesInhabitant
+import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
+import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
+import DifferentialGeometry.Geometry.Fibration.ActualSlimSlabs
 
 set_option autoImplicit false
 

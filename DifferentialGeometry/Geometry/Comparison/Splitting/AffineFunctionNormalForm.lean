@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionFlow
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
 set_option autoImplicit false
 

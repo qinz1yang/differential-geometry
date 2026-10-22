@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
+import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
 
 set_option autoImplicit false

@@ -1,8 +1,8 @@
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Topology.Diffeomorph.Flow
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
+import DifferentialGeometry.Geometry.Metric.Cylinder
+import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 set_option autoImplicit false
 noncomputable section

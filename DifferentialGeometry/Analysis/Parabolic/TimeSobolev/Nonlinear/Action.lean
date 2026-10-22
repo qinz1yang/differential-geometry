@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
 
 set_option autoImplicit false
 

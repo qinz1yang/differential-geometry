@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import Mathlib.Topology.Connected.Clopen
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 set_option autoImplicit false
 

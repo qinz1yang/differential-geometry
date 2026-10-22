@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelOBDe
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCuspKitOBDe
 
 set_option autoImplicit false
 

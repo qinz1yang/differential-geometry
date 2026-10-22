@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZero
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZero
 
 set_option autoImplicit false
 

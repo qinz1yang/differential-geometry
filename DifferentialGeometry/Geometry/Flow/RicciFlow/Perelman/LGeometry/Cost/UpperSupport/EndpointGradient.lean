@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 

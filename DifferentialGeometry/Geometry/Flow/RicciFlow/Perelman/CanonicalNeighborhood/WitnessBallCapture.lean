@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Distance
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
-import DifferentialGeometry.Topology.FirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMetricMonotonicity
+import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
 
 set_option autoImplicit false
 

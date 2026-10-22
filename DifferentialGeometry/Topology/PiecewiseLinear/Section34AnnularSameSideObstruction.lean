@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCrossingGerms
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandSeparation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCrossingGerms
 
 open Set Topology
 

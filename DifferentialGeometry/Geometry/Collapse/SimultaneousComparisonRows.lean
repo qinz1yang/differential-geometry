@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularStrainers
-import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
 import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 
 set_option autoImplicit false

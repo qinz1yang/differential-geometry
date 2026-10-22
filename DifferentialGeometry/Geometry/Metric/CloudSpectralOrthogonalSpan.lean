@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
 set_option autoImplicit false
 

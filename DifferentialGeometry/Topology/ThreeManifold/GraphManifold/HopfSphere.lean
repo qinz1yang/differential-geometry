@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
 set_option autoImplicit false
 

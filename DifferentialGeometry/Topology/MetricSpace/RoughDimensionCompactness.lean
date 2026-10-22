@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.RoughDimension
 import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+import DifferentialGeometry.Topology.MetricSpace.RoughDimension
 
 set_option autoImplicit false
 

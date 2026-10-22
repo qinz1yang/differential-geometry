@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRestriction
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 set_option autoImplicit false
 

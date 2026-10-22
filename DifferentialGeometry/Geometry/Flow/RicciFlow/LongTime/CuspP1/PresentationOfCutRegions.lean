@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PresentationOfCutCast
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
 
 set_option autoImplicit false
 noncomputable section

@@ -1,15 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ControlledDomains
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
+import Mathlib.Analysis.SpecificLimits.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Local
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ControlledDomains
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.LocalProperness
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
-import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import Mathlib.Analysis.SpecificLimits.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponentVolume
 
 noncomputable section
 open Set Filter

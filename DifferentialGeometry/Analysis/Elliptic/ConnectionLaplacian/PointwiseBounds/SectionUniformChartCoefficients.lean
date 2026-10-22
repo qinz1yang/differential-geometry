@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.SmoothCoefficientFormula
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.UniformChartCoefficients
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.RiemannianNormCoordinateBound
 
 open DifferentialGeometry.Analysis.Elliptic

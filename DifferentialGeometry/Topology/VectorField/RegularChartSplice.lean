@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.RegularSplice
 import DifferentialGeometry.Topology.VectorField.ChartPatchIndex
-import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
 import DifferentialGeometry.Topology.VectorField.FiniteZeros
+import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
 
 set_option autoImplicit false
 noncomputable section

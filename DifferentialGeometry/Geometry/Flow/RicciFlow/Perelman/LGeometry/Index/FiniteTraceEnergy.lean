@@ -1,6 +1,6 @@
+import Mathlib.Algebra.BigOperators.Fin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
-import Mathlib.Algebra.BigOperators.Fin
 
 set_option autoImplicit false
 

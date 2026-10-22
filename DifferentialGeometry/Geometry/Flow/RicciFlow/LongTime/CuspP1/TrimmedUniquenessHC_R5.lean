@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NoSheetCoincidenceHC_R3B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedUniquenessR5
 
 set_option autoImplicit false

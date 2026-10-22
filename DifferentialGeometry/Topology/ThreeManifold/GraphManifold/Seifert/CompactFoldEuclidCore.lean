@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreJordan
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 
 set_option autoImplicit false

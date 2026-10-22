@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereInsideProjectiveCap
 import DifferentialGeometry.Topology.ThreeManifold.BallSphereSides
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Topology.ThreeManifold.SphereInsideProjectiveCap
 
 noncomputable section
 

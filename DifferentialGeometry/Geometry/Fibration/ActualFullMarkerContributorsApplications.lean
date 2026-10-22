@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 
 set_option autoImplicit false

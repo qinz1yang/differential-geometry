@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowReadyRNUM
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainERNUM
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowReadyRNUM
 
 set_option autoImplicit false
 

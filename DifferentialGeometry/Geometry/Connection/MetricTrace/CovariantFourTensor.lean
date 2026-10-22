@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 open DifferentialGeometry.Tensor.Multilinear

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34LongitudeClass
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
 
 open Set
 

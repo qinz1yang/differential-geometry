@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierDV
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDV
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierDV
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDV
 
 set_option autoImplicit false
 noncomputable section

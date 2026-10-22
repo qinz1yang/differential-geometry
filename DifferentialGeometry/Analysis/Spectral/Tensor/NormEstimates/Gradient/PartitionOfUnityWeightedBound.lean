@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.ChartBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

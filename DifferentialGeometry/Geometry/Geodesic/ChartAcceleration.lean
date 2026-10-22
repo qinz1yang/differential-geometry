@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
-import DifferentialGeometry.Geometry.Geodesic.Local
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CompactBounds
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+import DifferentialGeometry.Geometry.Geodesic.Local
 
 noncomputable section
 

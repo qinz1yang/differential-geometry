@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862TraceFamily_CX12
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Selection_CX12
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MacroWholeBallWbd01
 
 set_option autoImplicit false
 

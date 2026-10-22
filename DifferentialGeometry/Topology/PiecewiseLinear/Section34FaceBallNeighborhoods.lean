@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSeparatingNeighborhoods
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34Control
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TerminalFaceBalls
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
 
 open Set Topology

@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 
 set_option autoImplicit false
 

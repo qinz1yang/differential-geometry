@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationR5
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphismR5
 import Mathlib.MeasureTheory.Function.Jacobian
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphismR5
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationR5
 
 set_option autoImplicit false
 noncomputable section

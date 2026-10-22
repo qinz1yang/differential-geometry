@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+import Mathlib
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false
 

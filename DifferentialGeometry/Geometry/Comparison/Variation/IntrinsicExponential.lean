@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 import DifferentialGeometry.Geometry.Exponential.IsometryEquivariance
 
 noncomputable section

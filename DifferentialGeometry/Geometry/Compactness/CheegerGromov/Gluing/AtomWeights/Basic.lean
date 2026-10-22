@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
 
 open DifferentialGeometry.Geometry.Curvature
 

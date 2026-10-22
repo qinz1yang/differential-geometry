@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 
 section
 

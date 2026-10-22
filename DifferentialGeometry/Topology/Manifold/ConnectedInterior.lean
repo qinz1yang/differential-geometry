@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Connected.Dense
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Algebra.Module.LocallyConvex
+import DifferentialGeometry.Topology.Connected.Dense
 
 open Set Filter Topology
 open scoped Manifold ContDiff

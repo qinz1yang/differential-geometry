@@ -1,24 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
-import DifferentialGeometry.Geometry.Curvature.SurfaceProductBounds
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.FlatPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductCompactness
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
+import DifferentialGeometry.Geometry.Curvature.SurfaceProductBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.FlatPersistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ProductRankPersistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
 
 noncomputable section
 

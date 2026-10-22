@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankOnePersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.FlatPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
 
 noncomputable section
 

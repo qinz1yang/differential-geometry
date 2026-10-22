@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
+import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 set_option autoImplicit false
 noncomputable section

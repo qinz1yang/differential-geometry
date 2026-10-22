@@ -1,10 +1,8 @@
+import Mathlib.RingTheory.Finiteness.Basic
 import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumAbelianization
 import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
-import Mathlib.RingTheory.Finiteness.Basic
 
 noncomputable section
 

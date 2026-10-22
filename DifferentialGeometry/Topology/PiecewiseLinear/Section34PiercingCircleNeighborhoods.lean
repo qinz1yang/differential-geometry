@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphCores
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set Topology Function
 

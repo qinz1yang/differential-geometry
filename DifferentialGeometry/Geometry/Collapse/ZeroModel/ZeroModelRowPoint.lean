@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivializationApplications
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 import DifferentialGeometry.Topology.Manifold.ClosedBall
+import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 
 set_option autoImplicit false
 

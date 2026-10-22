@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42FinalTheorem
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleIncidence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionBallFace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SphereCertificate
 
 set_option autoImplicit false
 

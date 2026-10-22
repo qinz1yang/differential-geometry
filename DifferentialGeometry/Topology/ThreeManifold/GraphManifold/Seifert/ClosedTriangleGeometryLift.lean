@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalVolumePackets
+import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeDimension
+import DifferentialGeometry.Geometry.Collapse.LocalVolumePackets
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeSequence
 
 set_option autoImplicit false

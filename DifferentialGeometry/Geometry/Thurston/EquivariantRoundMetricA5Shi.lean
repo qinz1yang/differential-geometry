@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3
 
 set_option autoImplicit false
 

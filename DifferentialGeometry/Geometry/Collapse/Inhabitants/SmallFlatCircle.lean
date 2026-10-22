@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 
 set_option autoImplicit false
 

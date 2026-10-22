@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+import Mathlib
 
 noncomputable section
 

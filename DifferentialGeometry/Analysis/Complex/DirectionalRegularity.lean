@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 import Mathlib.Analysis.Calculus.LineDeriv.Measurable
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
@@ -6,6 +5,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 
 namespace Homeomorph
 

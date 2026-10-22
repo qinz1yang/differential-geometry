@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 
 set_option autoImplicit false
 

@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Connected.FiniteIntervalCuts
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcBoundaryCuts
+import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
 
 open Set Topology

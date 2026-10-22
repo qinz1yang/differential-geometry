@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RadialAnnulusOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothOverlap
 
 set_option autoImplicit false
 noncomputable section

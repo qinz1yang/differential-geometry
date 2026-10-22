@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SphereDerivative
 import DifferentialGeometry.Analysis.Calculus.BallBoundary
 import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
+import DifferentialGeometry.Analysis.InnerProductSpace.SphereDerivative
 import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
+import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
 
 open Set Metric Filter
 open scoped ContDiff Manifold RealInnerProductSpace Topology

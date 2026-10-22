@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf05Edge
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowsInhabitant
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
 
 set_option autoImplicit false
 

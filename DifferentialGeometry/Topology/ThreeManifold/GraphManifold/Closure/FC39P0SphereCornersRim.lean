@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereRegion
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereEdge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereRegion
 
 set_option autoImplicit false
 

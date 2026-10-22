@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 
 open DifferentialGeometry.Geometry.Curvature

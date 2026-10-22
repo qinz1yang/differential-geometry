@@ -1,7 +1,3 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Chart
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
-import DifferentialGeometry.Geometry.Exponential.Defs
 import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 open DifferentialGeometry.Geometry.Curvature

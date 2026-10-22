@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesZeroJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndOfArcOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimKeyJN74
 
 set_option autoImplicit false
 

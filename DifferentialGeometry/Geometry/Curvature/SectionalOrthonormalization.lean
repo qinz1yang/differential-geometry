@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
 import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 
 noncomputable section
 open Bundle Manifold

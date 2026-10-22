@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ProductBusemann
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Geometry.Metric.ProductBusemann
 
 open Filter
 open scoped Topology

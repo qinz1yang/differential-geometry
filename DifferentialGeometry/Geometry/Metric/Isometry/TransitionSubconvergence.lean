@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
 import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
+import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
 
 set_option autoImplicit false
 

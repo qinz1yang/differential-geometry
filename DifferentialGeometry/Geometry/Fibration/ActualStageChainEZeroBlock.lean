@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBlock
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneZeroBlock
 
 set_option autoImplicit false

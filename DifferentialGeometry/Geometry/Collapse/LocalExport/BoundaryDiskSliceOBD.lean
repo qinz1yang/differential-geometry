@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskCompositionOED
 import DifferentialGeometry.Topology.Embedding.CrossModelInstancesOCX
 import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentWkpNormBoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientLpNormPerIndex
 import Mathlib.Topology.Compactness.LocallyFinite
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise_nonneg)

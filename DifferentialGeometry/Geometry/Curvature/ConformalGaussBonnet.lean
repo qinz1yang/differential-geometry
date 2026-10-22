@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
-import DifferentialGeometry.Geometry.Curvature.ConformalPlane
 import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+import DifferentialGeometry.Geometry.Curvature.ConformalPlane
 
 noncomputable section
 

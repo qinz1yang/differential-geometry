@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerRegularBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 
 set_option autoImplicit false
 

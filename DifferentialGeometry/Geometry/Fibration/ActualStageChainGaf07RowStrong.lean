@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Trivial
 
 set_option autoImplicit false

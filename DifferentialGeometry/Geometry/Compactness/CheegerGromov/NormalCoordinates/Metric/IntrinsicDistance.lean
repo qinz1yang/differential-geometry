@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
-import DifferentialGeometry.Topology.UniformConvergence
 import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
 
 noncomputable section
 open Set Bundle Manifold

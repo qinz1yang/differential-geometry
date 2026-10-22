@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Basic
+import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
 
 set_option autoImplicit false
 

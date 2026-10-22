@@ -1,9 +1,9 @@
+import Mathlib.Topology.ClusterPt
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderAxialDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 import DifferentialGeometry.Geometry.Metric.DistancePullback
-import Mathlib.Topology.ClusterPt
 
 noncomputable section
 open Set Filter

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 
 set_option autoImplicit false

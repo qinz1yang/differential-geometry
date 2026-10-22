@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convergence
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.GeodesicRealization
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Geodesic
 
 set_option autoImplicit false
 noncomputable section

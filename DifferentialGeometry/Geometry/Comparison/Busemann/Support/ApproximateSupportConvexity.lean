@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 import Mathlib.Tactic.LinearCombination
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
 set_option autoImplicit false
 

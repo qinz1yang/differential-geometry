@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 
 noncomputable section
 

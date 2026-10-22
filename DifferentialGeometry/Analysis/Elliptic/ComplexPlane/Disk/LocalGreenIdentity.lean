@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 
 noncomputable section
 

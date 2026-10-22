@@ -1,12 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Modulus
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

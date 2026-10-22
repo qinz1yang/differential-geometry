@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Constants
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
+import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Constants
+import DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
 
 open DifferentialGeometry.Geometry.Curvature
 

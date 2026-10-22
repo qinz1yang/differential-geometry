@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
-import DifferentialGeometry.Bundle.VectorField.LieBracket
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

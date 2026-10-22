@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereAntipodal
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+import DifferentialGeometry.Topology.LocalDegree.SphereAntipodal
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

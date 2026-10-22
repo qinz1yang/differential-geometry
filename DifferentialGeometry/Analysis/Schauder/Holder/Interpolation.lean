@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
 noncomputable section
 

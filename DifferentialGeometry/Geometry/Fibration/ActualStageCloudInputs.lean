@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 
 set_option autoImplicit false
 

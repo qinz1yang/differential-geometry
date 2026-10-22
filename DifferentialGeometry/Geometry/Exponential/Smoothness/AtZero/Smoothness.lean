@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
 
 open DifferentialGeometry.Geometry.Curvature
 

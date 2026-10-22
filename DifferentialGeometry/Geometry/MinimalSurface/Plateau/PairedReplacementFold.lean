@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedSubdiskReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedSubdiskReplacement
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 noncomputable section

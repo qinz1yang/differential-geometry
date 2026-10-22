@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2SequenceValidity
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeq
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Realization
 
 set_option autoImplicit false
 

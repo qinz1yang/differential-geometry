@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingCoordinates
+import DifferentialGeometry.Topology.Attachment.TransitionGluing
 
 section
 

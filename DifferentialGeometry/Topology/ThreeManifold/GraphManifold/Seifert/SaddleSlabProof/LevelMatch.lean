@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Diffeomorph.Translation
 import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import DifferentialGeometry.Topology.Diffeomorph.Translation
 
 set_option autoImplicit false
 

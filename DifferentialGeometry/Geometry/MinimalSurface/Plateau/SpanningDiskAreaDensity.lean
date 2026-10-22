@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 noncomputable section
 

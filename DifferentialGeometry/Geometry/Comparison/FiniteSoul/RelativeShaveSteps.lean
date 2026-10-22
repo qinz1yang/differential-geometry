@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveExit
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralSteps
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveBall
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
 
 set_option autoImplicit false
 

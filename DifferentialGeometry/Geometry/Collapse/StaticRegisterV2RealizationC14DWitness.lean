@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducerWitness
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
 set_option autoImplicit false
 

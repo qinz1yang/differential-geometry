@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.EightChartCovering
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
 import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
 import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
-import DifferentialGeometry.Geometry.Comparison.EightChartCovering
 
 set_option autoImplicit false
 

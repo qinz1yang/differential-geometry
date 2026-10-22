@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDiskR13
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Instances.Int
 import Mathlib.Analysis.Complex.Convex
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDiskR13
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 set_option autoImplicit false
 noncomputable section

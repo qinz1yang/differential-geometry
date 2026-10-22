@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Dynamics.Ergodic.MeasurePreserving
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 

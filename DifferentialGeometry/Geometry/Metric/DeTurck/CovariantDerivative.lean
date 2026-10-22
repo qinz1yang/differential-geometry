@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
-import DifferentialGeometry.Geometry.Comparison.RayRecognition
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
+import DifferentialGeometry.Geometry.Comparison.RayRecognition
+import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiscCoreType
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 
 set_option autoImplicit false
 

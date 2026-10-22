@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
 import DifferentialGeometry.Geometry.Exponential.Flat.RotationRestriction
+import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 
 set_option autoImplicit false
 

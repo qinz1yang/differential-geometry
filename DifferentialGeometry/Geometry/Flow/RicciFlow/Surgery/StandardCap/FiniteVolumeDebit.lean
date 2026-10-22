@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.VolumeMargin
 import DifferentialGeometry.Geometry.Neck.RetainedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
 
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry MeasureTheory

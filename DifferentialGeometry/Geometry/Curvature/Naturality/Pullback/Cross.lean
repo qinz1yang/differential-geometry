@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
 open DifferentialGeometry.Geometry.Curvature

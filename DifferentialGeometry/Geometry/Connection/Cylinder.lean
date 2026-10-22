@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.Product
 import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 
 set_option autoImplicit false
 noncomputable section

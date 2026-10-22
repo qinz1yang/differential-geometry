@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphPoint
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeZeroComparison
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
 
 set_option autoImplicit false
 

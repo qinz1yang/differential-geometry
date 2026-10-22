@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Handle.SphereChartSign
 import DifferentialGeometry.Topology.Handle.BallPairExtension
-import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
+import DifferentialGeometry.Topology.Handle.SphereChartSign
 
 set_option autoImplicit false
 

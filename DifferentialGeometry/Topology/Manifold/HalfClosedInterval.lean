@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Handle.Manifold
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Handle.Manifold
 
 set_option autoImplicit false
 noncomputable section

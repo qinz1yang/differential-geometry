@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
 import DifferentialGeometry.Topology.Manifold.OrientedBallChartOpenImage
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Orientation
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
 
 set_option autoImplicit false
 noncomputable section

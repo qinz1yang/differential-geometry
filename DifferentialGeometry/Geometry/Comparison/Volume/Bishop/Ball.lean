@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature

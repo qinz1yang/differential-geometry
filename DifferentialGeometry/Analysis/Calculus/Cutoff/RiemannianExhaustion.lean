@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
-import DifferentialGeometry.Geometry.Metric.Distance.Approximation
 import Mathlib.Topology.Compactness.SigmaCompact
 import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Metric.Distance.Approximation
+import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
 
 noncomputable section
 

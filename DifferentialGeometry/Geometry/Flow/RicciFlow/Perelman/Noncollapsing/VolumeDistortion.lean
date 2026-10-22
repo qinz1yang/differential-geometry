@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
-import DifferentialGeometry.Geometry.Measure.MetricComparison
 
 set_option autoImplicit false
 

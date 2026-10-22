@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 
 set_option autoImplicit false
 

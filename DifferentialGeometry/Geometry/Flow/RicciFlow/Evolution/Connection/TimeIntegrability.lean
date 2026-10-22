@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.DifferenceTimeDerivative
-import DifferentialGeometry.Geometry.Connection.VariationNorm
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.DifferenceTimeDerivative
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
 
 noncomputable section
 open Bundle

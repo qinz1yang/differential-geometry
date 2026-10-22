@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCoverScalarNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderMetric
+import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 
 section
 

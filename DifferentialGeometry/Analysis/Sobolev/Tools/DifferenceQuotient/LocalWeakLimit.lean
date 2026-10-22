@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Distribution
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Distribution
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

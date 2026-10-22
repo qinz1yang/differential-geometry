@@ -1,10 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.UniformSpace.Compact
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import DifferentialGeometry.Geometry.Metric.Basic
 
 open Set Function Filter Bundle Manifold Metric MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal NNReal Uniformity

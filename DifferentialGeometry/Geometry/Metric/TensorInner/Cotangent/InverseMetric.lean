@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Dual.Basis
+import DifferentialGeometry.Geometry.Metric.Duality
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 set_option autoImplicit false
 

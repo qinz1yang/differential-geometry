@@ -1,24 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ShiControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.AncientLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.SlabExhaustion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankOneSupport
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 import Mathlib.Topology.FiberBundle.Constructions
 import Mathlib.Topology.VectorBundle.Constructions
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Topology.Connected.LocallyConnected
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankOneSupport
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.SlabExhaustion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ShiControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
+import DifferentialGeometry.Geometry.Metric.Restriction
+import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 
 set_option autoImplicit false
 

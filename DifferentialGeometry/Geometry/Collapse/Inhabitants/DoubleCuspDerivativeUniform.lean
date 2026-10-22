@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspInterior
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormLocalPull
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 
 set_option autoImplicit false
 

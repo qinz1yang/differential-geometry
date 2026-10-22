@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
 import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 
 open Set Topology
 

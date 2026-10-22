@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCurvHI_S20
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCurvHI_S20
 
 set_option autoImplicit false
 

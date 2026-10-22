@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionInitial
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
 
 open Set Topology

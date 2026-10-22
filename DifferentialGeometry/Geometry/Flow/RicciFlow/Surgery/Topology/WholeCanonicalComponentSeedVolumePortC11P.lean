@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
 
 set_option autoImplicit false
 noncomputable section

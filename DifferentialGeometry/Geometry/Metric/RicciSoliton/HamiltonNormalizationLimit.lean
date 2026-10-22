@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 noncomputable section
 

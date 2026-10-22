@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitGradient
 import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderOppositeBusemann
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitGradient
 
 set_option autoImplicit false
 noncomputable section

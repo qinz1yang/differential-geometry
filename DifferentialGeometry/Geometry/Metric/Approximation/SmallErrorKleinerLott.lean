@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+import Mathlib.Analysis.Normed.Lp.ProdLp
+import Mathlib.Tactic.Positivity
+import Mathlib.Topology.MetricSpace.GromovHausdorff
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 set_option autoImplicit false
 noncomputable section

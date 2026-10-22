@@ -1,6 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.F5aApplications
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Dynamics.Flow
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Topology.Separation.CompletelyRegular
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 set_option autoImplicit false
 

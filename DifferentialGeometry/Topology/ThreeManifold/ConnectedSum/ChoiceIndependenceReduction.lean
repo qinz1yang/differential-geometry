@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceAttachment
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
 
 set_option autoImplicit false
 

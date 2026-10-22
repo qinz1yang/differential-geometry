@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBochner
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalSecondPartial
-import DifferentialGeometry.Geometry.Metric.OrthogonalPlaneNormal
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 import DifferentialGeometry.Geometry.Curvature.SectionalContraction
+import DifferentialGeometry.Geometry.Metric.OrthogonalPlaneNormal
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalSecondPartial
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBochner
 
 noncomputable section
 

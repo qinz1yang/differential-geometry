@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
 import DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegrability
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
 
 noncomputable section
 

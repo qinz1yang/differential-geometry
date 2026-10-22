@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacket
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Comparison.PairedCorrection
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
-import DifferentialGeometry.Topology.MetricSpace.CoordinateResidual
+import DifferentialGeometry.Geometry.Comparison.PairedPacket
 
 set_option autoImplicit false
 

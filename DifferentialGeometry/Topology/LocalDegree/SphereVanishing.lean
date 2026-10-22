@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereHomology
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.LocalDegree.SphereHomology
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Metric

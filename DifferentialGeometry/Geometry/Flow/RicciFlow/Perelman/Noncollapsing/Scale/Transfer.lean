@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 open DifferentialGeometry.Geometry.Curvature
 

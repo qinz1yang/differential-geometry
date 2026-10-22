@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
 
 set_option autoImplicit false
 

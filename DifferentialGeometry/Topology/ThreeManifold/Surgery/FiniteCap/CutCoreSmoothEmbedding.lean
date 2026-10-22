@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreCollarImmersion
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInteriorImmersion
 
 set_option autoImplicit false
 noncomputable section

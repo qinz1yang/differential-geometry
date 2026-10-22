@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Heat.Parametrix.BranchKernelComparison
 import DifferentialGeometry.Analysis.Heat.Parametrix.UniformBound
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 noncomputable section
 

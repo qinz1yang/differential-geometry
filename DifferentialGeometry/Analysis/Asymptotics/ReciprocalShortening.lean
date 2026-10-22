@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
 
 open Filter
 open scoped Topology

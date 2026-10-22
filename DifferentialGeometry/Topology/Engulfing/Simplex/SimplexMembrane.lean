@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
 
 namespace DifferentialGeometry.Topology.Engulfing
 

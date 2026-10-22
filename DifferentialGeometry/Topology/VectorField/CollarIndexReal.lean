@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.CollarExtension
 import DifferentialGeometry.Topology.LocalDegree.Real
+import DifferentialGeometry.Topology.VectorField.CollarExtension
 
 set_option autoImplicit false
 open Set

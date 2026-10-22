@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
 open Set
 

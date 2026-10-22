@@ -1,10 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
 import DifferentialGeometry.Topology.Homology.ChainSupportCompact
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
 
 noncomputable section
 

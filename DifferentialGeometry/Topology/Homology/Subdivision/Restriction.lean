@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Support
 import DifferentialGeometry.Topology.Homology.Subdivision.Naturality
-import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
+import DifferentialGeometry.Topology.Homology.Subdivision.Support
 
 set_option autoImplicit false
 

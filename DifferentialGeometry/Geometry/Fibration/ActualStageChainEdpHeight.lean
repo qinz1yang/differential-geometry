@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FaceIndependence
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 
 set_option autoImplicit false
 

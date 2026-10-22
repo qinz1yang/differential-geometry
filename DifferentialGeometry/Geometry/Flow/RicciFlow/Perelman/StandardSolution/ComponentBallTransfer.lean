@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 
 set_option autoImplicit false
 

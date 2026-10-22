@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Gradient
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 open Set Filter MeasureTheory

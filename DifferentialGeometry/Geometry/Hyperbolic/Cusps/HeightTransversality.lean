@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.TangentGeodesic
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+import DifferentialGeometry.Geometry.Hyperbolic.Cusps.TangentGeodesic
 
 noncomputable section
 open scoped Manifold ContDiff Bundle ENNReal Topology

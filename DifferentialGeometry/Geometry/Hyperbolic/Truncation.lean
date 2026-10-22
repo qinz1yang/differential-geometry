@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false

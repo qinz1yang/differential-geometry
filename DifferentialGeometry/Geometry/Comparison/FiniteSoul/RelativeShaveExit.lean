@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveFoot
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
-import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
+import DifferentialGeometry.Topology.Surface.Recognition.DiskCollarGluing
 
 set_option autoImplicit false
 

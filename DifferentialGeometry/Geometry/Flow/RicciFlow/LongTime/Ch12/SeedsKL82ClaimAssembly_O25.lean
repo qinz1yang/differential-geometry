@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82VolumeTransfer_CX11
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82HistoryDistance_CX11
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82Part1_O11
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL82VolumeTransfer_CX11
 
 set_option autoImplicit false
 

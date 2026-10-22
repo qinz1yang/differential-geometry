@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarComposition
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
 
 noncomputable section
 open scoped Manifold ContDiff

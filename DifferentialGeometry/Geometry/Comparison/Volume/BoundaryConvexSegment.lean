@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShortSegment
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicConcavity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShortSegment
 
 set_option autoImplicit false
 

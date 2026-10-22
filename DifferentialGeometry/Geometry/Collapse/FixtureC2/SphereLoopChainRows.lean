@@ -1,7 +1,8 @@
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRegister
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSgpRows
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrong
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesStandard
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrong
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
 
 set_option autoImplicit false
 

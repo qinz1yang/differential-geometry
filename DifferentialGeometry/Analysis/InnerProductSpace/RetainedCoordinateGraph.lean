@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 
 set_option autoImplicit false
 

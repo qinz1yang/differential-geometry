@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
 import DifferentialGeometry.Topology.Manifold.Quotient
 
 noncomputable section

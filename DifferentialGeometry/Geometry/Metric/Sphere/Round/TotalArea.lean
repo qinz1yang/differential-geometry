@@ -1,7 +1,7 @@
+import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Area
 import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
 
 set_option autoImplicit false
 noncomputable section

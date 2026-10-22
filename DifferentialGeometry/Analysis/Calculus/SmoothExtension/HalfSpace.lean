@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 
 open scoped ContDiff Manifold Topology
 

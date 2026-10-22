@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifoldOBD
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageSrc74
 
 set_option autoImplicit false

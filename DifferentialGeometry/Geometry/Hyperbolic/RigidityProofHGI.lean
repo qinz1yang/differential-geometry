@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
-import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
-import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.Topology.Homotopy.Equiv
+import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
+import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
+import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
 
 set_option autoImplicit false
 noncomputable section

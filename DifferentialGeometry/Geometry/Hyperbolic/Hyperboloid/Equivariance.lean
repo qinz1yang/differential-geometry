@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFaithfulness
 import Mathlib.Topology.MetricSpace.IsometricSMul
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFaithfulness
 
 namespace DifferentialGeometry.Hyperboloid
 

@@ -1,16 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.BallBoundary
-import DifferentialGeometry.Tensor.LinearAlgebra.HyperplaneInterpolation
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
-import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import DifferentialGeometry.Analysis.Calculus.BallBoundary
+import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
+import DifferentialGeometry.Tensor.LinearAlgebra.HyperplaneInterpolation
+import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
+import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 open Set Metric Filter
 open scoped Topology RealInnerProductSpace ContDiff Manifold

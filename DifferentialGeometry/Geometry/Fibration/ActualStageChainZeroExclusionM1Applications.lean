@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFourPieceCover
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1
 
 set_option autoImplicit false
 

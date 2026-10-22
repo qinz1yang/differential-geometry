@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 
 set_option autoImplicit false
 

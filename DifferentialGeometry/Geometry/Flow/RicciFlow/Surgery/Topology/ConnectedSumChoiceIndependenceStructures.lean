@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConnectedSumChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 
 set_option autoImplicit false
 noncomputable section

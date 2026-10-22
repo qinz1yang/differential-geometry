@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.Parameters
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Collapse.Parameters
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
 import DifferentialGeometry.Geometry.Hyperbolic.Isometry
+import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
 import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
 import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
 

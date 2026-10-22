@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Morse.Excellent
 import DifferentialGeometry.Topology.Morse.FiniteBandEuler
 import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
-import DifferentialGeometry.Topology.Morse.Excellent
 
 set_option autoImplicit false
 noncomputable section

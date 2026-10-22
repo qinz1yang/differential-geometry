@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Analysis.Normed.Matrix.WeightedInverseCovector
 import DifferentialGeometry.Analysis.Normed.Matrix.InverseCovector
-import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
+import DifferentialGeometry.Analysis.Normed.Matrix.WeightedInverseCovector
+import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 
 noncomputable section
 

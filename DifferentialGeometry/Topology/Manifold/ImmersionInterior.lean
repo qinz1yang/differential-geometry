@@ -1,5 +1,5 @@
+import Mathlib.Geometry.Manifold.Immersion
 import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 

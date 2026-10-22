@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
-import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 import Mathlib.Analysis.ODE.Gronwall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
 
 set_option autoImplicit false
 

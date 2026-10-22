@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.PartitionOfUnity
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Const
+import DifferentialGeometry.Topology.PartitionOfUnity
 
 noncomputable section
 

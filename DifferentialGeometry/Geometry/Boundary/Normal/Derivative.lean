@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Boundary.Orientation
+import DifferentialGeometry.Geometry.Boundary.Normal.Outward
 import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
 set_option autoImplicit false

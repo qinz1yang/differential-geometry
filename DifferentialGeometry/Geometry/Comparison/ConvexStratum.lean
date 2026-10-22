@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
-import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 
 set_option autoImplicit false
 noncomputable section

@@ -1,11 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
 import Mathlib.Analysis.MeanInequalities
+import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
 
 noncomputable section
 

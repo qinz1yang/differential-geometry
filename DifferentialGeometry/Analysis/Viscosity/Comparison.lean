@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -8,6 +7,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 
 set_option autoImplicit false
 

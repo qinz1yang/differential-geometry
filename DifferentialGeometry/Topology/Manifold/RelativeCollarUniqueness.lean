@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.RelativeCollar
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 set_option autoImplicit false
 

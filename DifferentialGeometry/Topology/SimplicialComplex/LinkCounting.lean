@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 
 open Finset
 

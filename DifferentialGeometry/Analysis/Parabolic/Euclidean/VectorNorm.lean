@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
+import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 
 open Filter
 open scoped Topology InnerProductSpace ContDiff

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import DifferentialGeometry.Bundle.Equiv
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 
 open scoped Manifold ContDiff Topology
 open Set Function Filter

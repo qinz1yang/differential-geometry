@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
 
 namespace DifferentialGeometry.Topology.Engulfing
 

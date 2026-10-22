@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.SectionUniformChartCoefficients
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)

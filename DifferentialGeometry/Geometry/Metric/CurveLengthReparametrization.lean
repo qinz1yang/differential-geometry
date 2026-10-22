@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation
 import DifferentialGeometry.Analysis.Calculus.Variation.Periodic
+import DifferentialGeometry.Geometry.Metric.CurveVariation
 
 noncomputable section
 

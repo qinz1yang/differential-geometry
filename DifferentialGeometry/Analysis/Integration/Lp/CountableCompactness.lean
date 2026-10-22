@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Compactness.CountableSubsequence
-import DifferentialGeometry.Analysis.Integration.Measure.CountableAEConvergence
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import DifferentialGeometry.Analysis.Integration.Measure.CountableAEConvergence
+import DifferentialGeometry.Topology.Compactness.CountableSubsequence
 
 section
 

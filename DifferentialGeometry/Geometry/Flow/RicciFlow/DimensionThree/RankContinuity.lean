@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 noncomputable section
 

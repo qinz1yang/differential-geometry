@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
 noncomputable section
 

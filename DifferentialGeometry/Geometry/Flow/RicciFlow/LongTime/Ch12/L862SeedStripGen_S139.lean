@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862SeedsKL82_O42
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Glue_O12
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
 set_option autoImplicit false
 

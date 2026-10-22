@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedCartan
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedOverlap
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Topology.Covering.SimplyConnected
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 import DifferentialGeometry.Geometry.Metric.UniformCharts
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

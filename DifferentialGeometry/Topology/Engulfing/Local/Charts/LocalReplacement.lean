@@ -1,7 +1,14 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
 import Mathlib.Topology.UrysohnsLemma
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.OpenPartialHomeomorph.Defs
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Radon
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Tactic
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing
 

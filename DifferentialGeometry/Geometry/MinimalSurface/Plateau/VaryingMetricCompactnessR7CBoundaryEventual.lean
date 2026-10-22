@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryDecay
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueR7A
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CoveringLift
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryDecay
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CLift
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 set_option autoImplicit false

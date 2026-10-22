@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set

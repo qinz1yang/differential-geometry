@@ -1,22 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import DifferentialGeometry.Topology.LocallyFinite.Frontier
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
+import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 noncomputable section

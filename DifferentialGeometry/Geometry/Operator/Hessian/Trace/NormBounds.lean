@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
 import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSeparation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
 import Mathlib.Analysis.Convex.PathConnected
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSeparation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
 
 set_option autoImplicit false
 

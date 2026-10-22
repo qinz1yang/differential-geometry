@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 
 open Set

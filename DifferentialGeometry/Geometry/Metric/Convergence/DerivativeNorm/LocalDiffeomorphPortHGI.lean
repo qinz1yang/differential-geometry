@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.GeneralHGI
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.PartialDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
 

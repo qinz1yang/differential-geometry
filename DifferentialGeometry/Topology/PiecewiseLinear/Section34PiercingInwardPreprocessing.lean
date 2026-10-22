@@ -1,7 +1,14 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingPreservation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingComponentTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingConditionsAfterCancellation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProtectedBoundaryPreservation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SupportedVertexModification
 
 open Set Topology

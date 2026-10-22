@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.Ballwise
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 
 set_option autoImplicit false
 noncomputable section

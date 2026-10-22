@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.InverseManifoldChain
 import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Topology.FiberBundle.Separation
 
 set_option autoImplicit false

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Sard
-import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Real.Pi.Bounds
+import DifferentialGeometry.Topology.Manifold.Sard
+import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
 
 set_option autoImplicit false
 

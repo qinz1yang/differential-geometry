@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
+import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

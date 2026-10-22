@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.Spectral.GramBounds
+import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
+import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

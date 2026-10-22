@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesChainBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPieceBGR
 
 set_option autoImplicit false
 

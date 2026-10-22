@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand

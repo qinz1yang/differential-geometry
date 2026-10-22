@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleLinks
+import Mathlib.Topology.LocalAtTarget
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSurfaceTrace
 
 open Set
 

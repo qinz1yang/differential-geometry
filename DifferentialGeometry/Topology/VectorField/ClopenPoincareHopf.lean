@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.VectorField.ClosedPoincareHopf
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
 set_option autoImplicit false
 noncomputable section

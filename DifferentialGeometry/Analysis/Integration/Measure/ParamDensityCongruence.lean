@@ -1,4 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.MeasureTheory.Function.Jacobian
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 
 noncomputable section
 

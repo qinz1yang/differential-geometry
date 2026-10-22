@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 
 noncomputable section
 

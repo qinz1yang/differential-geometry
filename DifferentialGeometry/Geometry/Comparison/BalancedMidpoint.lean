@@ -1,7 +1,7 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
-import DifferentialGeometry.Topology.MetricSpace.BalancedMidpoint
 import DifferentialGeometry.Geometry.Comparison.ModelAngle
+import DifferentialGeometry.Topology.MetricSpace.BalancedMidpoint
 
 set_option autoImplicit false
 

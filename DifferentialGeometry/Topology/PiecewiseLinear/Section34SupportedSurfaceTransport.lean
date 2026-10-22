@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 

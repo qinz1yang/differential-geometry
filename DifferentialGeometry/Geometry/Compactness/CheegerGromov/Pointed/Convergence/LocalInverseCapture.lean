@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
 noncomputable section
 open Filter Set Bundle TopologicalSpace

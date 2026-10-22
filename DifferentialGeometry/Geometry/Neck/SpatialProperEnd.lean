@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
+import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 
 set_option autoImplicit false
 noncomputable section

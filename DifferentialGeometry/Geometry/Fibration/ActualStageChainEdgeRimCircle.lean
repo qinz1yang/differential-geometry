@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInterior
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleCover
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInterior
 
 set_option autoImplicit false
 

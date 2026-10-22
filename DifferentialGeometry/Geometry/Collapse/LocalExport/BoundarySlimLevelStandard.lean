@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInputs
 
 set_option autoImplicit false
 

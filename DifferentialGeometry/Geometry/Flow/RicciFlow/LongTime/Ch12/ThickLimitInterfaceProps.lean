@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterface
-import DifferentialGeometry.Topology.Manifold.ULift
-import DifferentialGeometry.Geometry.Metric.Euclidean
 
 set_option autoImplicit false
 noncomputable section

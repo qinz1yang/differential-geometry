@@ -3,9 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 import DifferentialGeometry.Topology.RegularClosed
 
 open Set

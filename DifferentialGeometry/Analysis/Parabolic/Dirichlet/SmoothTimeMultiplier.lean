@@ -1,10 +1,8 @@
 import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivative
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 open Filter Set
 open scoped Topology

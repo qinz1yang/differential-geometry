@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplitting
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 
 set_option autoImplicit false
 

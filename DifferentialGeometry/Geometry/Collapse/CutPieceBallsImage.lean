@@ -1,8 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 
 set_option autoImplicit false
 

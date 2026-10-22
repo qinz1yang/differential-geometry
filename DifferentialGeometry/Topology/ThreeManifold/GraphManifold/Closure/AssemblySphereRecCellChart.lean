@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
-import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutBallChart
+import Mathlib
+import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.OpenTarget
+import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
 
 set_option autoImplicit false

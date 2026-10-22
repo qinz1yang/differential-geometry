@@ -1,11 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 
 noncomputable section
 

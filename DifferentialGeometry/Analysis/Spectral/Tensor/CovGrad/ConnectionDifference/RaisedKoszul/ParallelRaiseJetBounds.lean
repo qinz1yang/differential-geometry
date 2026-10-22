@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_smul_left

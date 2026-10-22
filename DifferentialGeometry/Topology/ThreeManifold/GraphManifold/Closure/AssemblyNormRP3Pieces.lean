@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormPushShell
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitTools
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapProjectiveShell
 
 set_option autoImplicit false
 

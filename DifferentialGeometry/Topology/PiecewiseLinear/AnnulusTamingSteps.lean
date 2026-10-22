@@ -3,11 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
 import DifferentialGeometry.Topology.PiecewiseLinear.RadialAnnulusSqueeze
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbedding
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 
 open Set Metric Topology Manifold
 open scoped Manifold ContDiff

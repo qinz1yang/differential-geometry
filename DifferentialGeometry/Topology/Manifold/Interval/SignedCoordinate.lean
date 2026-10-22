@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import DifferentialGeometry.Topology.Manifold.Interval.Interior
 import DifferentialGeometry.Topology.Manifold.Interval.StripHeight
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.Deriv.Mul
 
 set_option autoImplicit false
 noncomputable section

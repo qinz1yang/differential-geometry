@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.DiskBoundary
-import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
+import DifferentialGeometry.Geometry.Curvature.DiskBoundary
 
 noncomputable section
 

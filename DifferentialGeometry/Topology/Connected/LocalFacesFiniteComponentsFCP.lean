@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Connected.CompactFiniteComponentsFCP
 import Mathlib.Analysis.Calculus.Implicit
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Analysis.LocallyConvex.HahnBanach
+import DifferentialGeometry.Topology.Connected.CompactFiniteComponentsFCP
 
 set_option autoImplicit false
 

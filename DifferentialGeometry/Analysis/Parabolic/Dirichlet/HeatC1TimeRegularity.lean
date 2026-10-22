@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatSecondTimeDerivative
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeakDerivative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
 
 noncomputable section
 

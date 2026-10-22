@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.CompactComplementaryComponents
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
+import DifferentialGeometry.Geometry.Neck.CompactComplementaryComponents
 import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
-import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Embedding.Frontier
 
 open private exists_ambient_spherical_region from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion

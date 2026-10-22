@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SurgeryNoShortcutBufferC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
 
 set_option autoImplicit false
 

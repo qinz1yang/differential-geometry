@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Dynamics.OmegaLimit
+import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
 
 open Set Filter
 

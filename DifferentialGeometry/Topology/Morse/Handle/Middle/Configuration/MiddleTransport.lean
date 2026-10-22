@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexStratum
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
 
 set_option autoImplicit false
 noncomputable section

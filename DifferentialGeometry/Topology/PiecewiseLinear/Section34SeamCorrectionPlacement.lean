@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionPlacementArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PlanarDiskBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionPlacementArcs
 
 open Set Topology
 

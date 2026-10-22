@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HVWSlice_O72
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HtraceU_O56
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanTree_O67
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HKL70Direct_O65
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 
 section
 

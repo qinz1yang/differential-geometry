@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 
 noncomputable section
 open Set Manifold

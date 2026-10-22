@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Planar.CurveRounding
 import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
+import DifferentialGeometry.Topology.Planar.CurveRounding
 
 open Set
 open scoped ContDiff Manifold

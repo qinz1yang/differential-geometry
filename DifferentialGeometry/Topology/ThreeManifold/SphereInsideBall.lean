@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
-import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 
 noncomputable section
 

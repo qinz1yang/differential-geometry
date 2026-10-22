@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Corners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleHalfSpace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Corners
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
 
 set_option autoImplicit false
 

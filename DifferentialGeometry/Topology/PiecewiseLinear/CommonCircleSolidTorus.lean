@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 open Set Topology
 

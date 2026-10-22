@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.SublevelMetric
 import DifferentialGeometry.Geometry.Boundary.ExtremumNormal
 import DifferentialGeometry.Geometry.Boundary.PullbackNormal
+import DifferentialGeometry.Geometry.Boundary.SublevelMetric
 
 namespace DifferentialGeometry.Topology.Morse
 

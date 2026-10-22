@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatMixedTimeSpatialRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
 noncomputable section
 

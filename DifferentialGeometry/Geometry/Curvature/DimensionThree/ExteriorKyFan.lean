@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
 
 noncomputable section
 

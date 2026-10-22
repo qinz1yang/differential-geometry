@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
 
 noncomputable section
 

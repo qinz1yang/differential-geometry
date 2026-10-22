@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Topology.Order.Basic
 import Mathlib.Tactic.FunProp
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
+import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 
 set_option autoImplicit false
 noncomputable section

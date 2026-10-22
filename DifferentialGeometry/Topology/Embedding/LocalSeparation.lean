@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
-import DifferentialGeometry.Topology.Embedding.SliceChart
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.SetTheory.Cardinal.Finite
+import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
+import DifferentialGeometry.Topology.Embedding.FiniteDimension
 
 open Set Metric Topology
 open scoped ContDiff Manifold

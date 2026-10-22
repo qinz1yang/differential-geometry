@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Curve.Reparametrization
 import DifferentialGeometry.Bundle.TangentSpace
 
 noncomputable section

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthR4DriverP6DP4E2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthHtimeLeP6DP4E2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DepthR4NotTRP6DP4E2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HpinRescaledP6HI
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
 
 section
 

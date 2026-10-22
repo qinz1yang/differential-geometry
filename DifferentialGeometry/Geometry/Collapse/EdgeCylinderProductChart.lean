@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
 
 set_option autoImplicit false
 

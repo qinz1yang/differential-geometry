@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
 import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
 
 set_option autoImplicit false
 

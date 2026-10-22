@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
 set_option autoImplicit false
 

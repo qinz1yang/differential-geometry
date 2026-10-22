@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
-import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
-import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeLimit
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 import Mathlib.Topology.UniformSpace.HeineCantor
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
+import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
+import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeLimit
 
 noncomputable section
 open Set Filter MeasureTheory Metric

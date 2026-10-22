@@ -1,6 +1,18 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.ODE.Flow.Complete
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
 import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
 noncomputable section
 

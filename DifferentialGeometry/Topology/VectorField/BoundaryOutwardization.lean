@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.VectorField.CollarPatch
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
+import DifferentialGeometry.Topology.VectorField.CollarPatch
+import DifferentialGeometry.Topology.VectorField.InwardCollarOutwardization
+import DifferentialGeometry.Topology.VectorField.InwardCollarZeros
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
 noncomputable section
 

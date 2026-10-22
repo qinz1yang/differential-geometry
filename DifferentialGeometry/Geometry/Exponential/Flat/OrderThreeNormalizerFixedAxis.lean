@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
+import Mathlib.GroupTheory.IndexNormal
 import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
 set_option autoImplicit false

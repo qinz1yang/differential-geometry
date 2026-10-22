@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Corners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeRows
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Topology.Manifold.ClosedBall
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Corners
 
 set_option autoImplicit false
 

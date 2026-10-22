@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Topology.Instances.NNReal.Lemmas
+import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 noncomputable section

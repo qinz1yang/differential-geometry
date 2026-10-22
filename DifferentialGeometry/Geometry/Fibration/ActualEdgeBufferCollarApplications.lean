@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
 
 set_option autoImplicit false
 

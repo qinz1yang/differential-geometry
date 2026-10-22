@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 
 set_option autoImplicit false
 noncomputable section

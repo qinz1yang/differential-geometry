@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 set_option autoImplicit false

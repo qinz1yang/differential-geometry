@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartDensity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ComponentCompactness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartDensity
 
 section
 

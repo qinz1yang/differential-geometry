@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.LineTranslation
 import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Geometry.Comparison.LineTranslation
 
 set_option autoImplicit false
 

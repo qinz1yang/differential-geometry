@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 noncomputable section

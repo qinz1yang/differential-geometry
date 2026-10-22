@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannGlobal
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannGlobal
 
 set_option autoImplicit false
 

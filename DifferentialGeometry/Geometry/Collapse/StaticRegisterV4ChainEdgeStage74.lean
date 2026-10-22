@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCusp74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLinkValues74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSmoothBases
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCusp74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSmoothBasesEuclid
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 

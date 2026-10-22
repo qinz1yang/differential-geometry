@@ -3,13 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.FundamentalGroup.Torus
 import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.LoopSpace.BasedNaturality
 import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
-import Mathlib.Geometry.Manifold.Instances.Sphere
 
 open Set Topology
 

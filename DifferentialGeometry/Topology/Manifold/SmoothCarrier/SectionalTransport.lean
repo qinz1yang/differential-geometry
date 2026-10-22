@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
 
 set_option autoImplicit false
 

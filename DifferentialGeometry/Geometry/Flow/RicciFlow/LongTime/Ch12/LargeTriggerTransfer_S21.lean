@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleMain
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
+import DifferentialGeometry.Geometry.Collapse.CutPieceBallsApplications
 
 set_option autoImplicit false
 

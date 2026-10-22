@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorCrossingChartsSurface
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorCrossingCirclePages
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34LocalBicollarSides
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorCrossingChartsSurface
 
 open Set Topology
 

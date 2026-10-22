@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLTF04IcoV2_S91
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLTF04Strong_S93
 
 set_option autoImplicit false

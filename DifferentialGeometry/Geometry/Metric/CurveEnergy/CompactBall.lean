@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.Algebra.Category.ModuleCat.Colimits
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 
 noncomputable section
 open Set Manifold Bundle

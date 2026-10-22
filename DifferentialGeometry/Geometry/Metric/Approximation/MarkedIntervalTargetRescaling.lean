@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import DifferentialGeometry.Geometry.Metric.Approximation.RayRescalingBounds
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

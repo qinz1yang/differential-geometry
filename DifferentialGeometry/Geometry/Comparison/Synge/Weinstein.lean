@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.SyngeReturnDeterminant
-import DifferentialGeometry.Geometry.Geodesic.ParallelOrientation
 import DifferentialGeometry.Bundle.Orientation.Map
+import DifferentialGeometry.Geometry.Geodesic.ParallelOrientation
+import DifferentialGeometry.Geometry.Geodesic.SyngeReturnDeterminant
 
 noncomputable section
 open Bundle Manifold

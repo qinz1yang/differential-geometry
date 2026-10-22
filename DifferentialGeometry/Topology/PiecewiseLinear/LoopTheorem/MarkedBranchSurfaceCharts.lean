@@ -5,9 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartTransitionRealisation
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchChartPL
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarQuarterReading
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchChartPL
 
 open Set
 

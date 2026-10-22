@@ -1,6 +1,6 @@
+import Mathlib.Tactic.FunProp
 import DifferentialGeometry.Analysis.Calculus.SmoothMax
 import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
-import Mathlib.Tactic.FunProp
 
 open scoped ContDiff Manifold
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Handle.RoundedHalfBallDisk
 import DifferentialGeometry.Topology.Handle.BallPairComparison
+import DifferentialGeometry.Topology.Handle.RoundedHalfBallDisk
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -2,12 +2,16 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Dynamics.Ergodic.Action.Regular
+import Mathlib.MeasureTheory.Group.FundamentalDomain
+import Mathlib.Tactic.Ext
+import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
+import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 open MeasureTheory

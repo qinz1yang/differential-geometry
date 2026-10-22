@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
 import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 open Set Metric

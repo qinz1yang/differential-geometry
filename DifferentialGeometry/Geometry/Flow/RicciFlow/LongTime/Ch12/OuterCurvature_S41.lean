@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvatureBridge_S41
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CuspThickDistanceRadius_S26
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationBallInputs_S29
-import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CuspThickDistanceRadius_S26
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvatureBridge_S41
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationBallInputs_S29
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 
 set_option autoImplicit false
 noncomputable section

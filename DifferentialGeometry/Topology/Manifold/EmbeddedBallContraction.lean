@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
 import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 open Set Metric Filter Topology Manifold

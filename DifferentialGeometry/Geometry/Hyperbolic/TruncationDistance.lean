@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationBall
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Geometry.Hyperbolic.TruncationBall
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
 set_option autoImplicit false
 

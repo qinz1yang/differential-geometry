@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 
 set_option autoImplicit false
 

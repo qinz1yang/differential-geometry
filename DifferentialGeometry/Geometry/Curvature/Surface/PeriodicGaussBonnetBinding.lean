@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnet
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnet
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

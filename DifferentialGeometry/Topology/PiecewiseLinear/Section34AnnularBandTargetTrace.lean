@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingAnnularBand
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialTrace
 
 open Set

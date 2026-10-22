@@ -1,11 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceMorse
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Metric.ModelChange
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
 
 set_option autoImplicit false
 

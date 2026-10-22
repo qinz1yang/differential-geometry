@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
 noncomputable section
 

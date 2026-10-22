@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 
 set_option autoImplicit false
 

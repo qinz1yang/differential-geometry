@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Topology.Connected.PathConnected
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 set_option autoImplicit false
 

@@ -1,10 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian.HolderRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
-import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
-import DifferentialGeometry.Analysis.Schauder.Holder.IteratedDerivative
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
 
 section
 

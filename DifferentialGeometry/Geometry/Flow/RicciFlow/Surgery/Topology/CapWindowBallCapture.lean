@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowFlowPushforward
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.ProductEnds
 import DifferentialGeometry.Geometry.Boundary.EmbeddedParametrization
+import DifferentialGeometry.Topology.Ehresmann.ProductEnds
 import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 noncomputable section
 open Set Topology Manifold

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 
 open Set Metric
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldSmooth
 import DifferentialGeometry.Topology.Manifold.RegularLevel.AtlasCompatibility
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldSmooth
 
 set_option autoImplicit false
 

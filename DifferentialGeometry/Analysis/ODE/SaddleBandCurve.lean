@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
 
 open Set
 open scoped ContDiff

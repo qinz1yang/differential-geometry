@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
 set_option autoImplicit false
 noncomputable section

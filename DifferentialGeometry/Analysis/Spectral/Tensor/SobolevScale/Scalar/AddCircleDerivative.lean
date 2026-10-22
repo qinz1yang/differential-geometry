@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ScalarEvaluation
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 
 section
 

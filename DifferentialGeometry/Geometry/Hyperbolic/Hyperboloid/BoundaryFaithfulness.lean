@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.LinearAlgebra.Dimension.Finite
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 
 noncomputable section
 

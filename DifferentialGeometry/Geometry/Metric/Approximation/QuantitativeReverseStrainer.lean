@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ExactRadiusLifts
 import DifferentialGeometry.Geometry.Metric.Approximation.EqualRadiusStrainerConfiguration
+import DifferentialGeometry.Geometry.Metric.Approximation.ExactRadiusLifts
 
 set_option autoImplicit false
 

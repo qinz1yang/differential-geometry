@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryFoldGeometry
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
 set_option autoImplicit false
 

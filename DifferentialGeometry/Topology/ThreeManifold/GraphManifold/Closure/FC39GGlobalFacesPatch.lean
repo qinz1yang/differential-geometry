@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGlobalFacesSign
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 
 set_option autoImplicit false
 

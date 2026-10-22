@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
 
 set_option autoImplicit false
 

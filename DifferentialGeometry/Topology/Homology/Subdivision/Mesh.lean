@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
 
 set_option autoImplicit false
 

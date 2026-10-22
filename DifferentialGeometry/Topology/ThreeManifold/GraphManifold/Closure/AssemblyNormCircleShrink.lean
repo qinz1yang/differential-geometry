@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormBoxBlend
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormBoxBlend
 
 set_option autoImplicit false
 

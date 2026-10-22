@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialDerivatives
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
 noncomputable section
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
 
 open DifferentialGeometry.TensorMetric (gramMatrixAt tensorInnerPointwise
   tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left

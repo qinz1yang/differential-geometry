@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
 import DifferentialGeometry.Analysis.ODE.Existence.SecondOrderLinear
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
 
 open DifferentialGeometry.Geometry.Curvature
 

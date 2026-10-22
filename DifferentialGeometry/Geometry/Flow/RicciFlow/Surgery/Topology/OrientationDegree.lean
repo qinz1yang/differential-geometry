@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
 
 noncomputable section
 open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology

@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+import DifferentialGeometry.Geometry.Metric.SourceTangent
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 
 noncomputable section

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 set_option autoImplicit false
 noncomputable section

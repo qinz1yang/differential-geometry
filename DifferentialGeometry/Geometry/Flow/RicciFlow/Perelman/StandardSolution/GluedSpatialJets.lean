@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 import Mathlib.Topology.ContinuousOn
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
 
 set_option autoImplicit false
 noncomputable section

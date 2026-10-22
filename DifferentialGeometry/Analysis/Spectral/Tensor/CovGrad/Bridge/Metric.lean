@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
   lowerAllUpperIndices lowerAllUpperIndices_apply separableFormAt tensorInnerPointwise

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerMove
+import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
+import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
 
 set_option autoImplicit false
 

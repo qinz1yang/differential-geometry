@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import DifferentialGeometry.Analysis.ODE.PhaseFlow.Existence
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

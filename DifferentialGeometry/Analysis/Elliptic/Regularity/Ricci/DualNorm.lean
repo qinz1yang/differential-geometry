@@ -1,5 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import Mathlib
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 open DifferentialGeometry.Geometry.Curvature

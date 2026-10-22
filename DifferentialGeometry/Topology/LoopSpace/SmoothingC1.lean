@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.LoopSpace.SmoothingDerivatives
+import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 
 noncomputable section
 

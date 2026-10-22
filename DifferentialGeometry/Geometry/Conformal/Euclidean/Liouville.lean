@@ -2,9 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.QuadraticConformalFactor
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.RingTheory.SimpleRing.Principal
+import DifferentialGeometry.Geometry.Conformal.Euclidean.QuadraticConformalFactor
 
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology

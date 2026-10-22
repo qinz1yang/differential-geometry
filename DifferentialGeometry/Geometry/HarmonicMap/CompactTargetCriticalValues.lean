@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 
 set_option autoImplicit false
 noncomputable section

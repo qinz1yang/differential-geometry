@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.LieDerivative.Pairing
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
 import DifferentialGeometry.Tensor.Mixed.Field
 import DifferentialGeometry.Tensor.Multilinear.Curry.FiniteNorm
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
 
 open DifferentialGeometry.Tensor.Multilinear
 

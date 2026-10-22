@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
 
 set_option autoImplicit false
 

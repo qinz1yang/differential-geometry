@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedFillingFoliation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FullLongitudeStraightening
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalReparametrization
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FullLongitudeStraightening
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedFillingFoliation
 
 open Set
 

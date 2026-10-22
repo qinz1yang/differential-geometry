@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusEdgeBaseSTR
-import DifferentialGeometry.Topology.Manifold.Interval.Immersion
 
 set_option autoImplicit false
 

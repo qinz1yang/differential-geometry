@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.CompactSmoothChart
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.CompactSmoothChart
 
 set_option autoImplicit false
 

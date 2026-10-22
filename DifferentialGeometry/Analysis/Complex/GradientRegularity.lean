@@ -1,13 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Complex.SquareRoot
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import DifferentialGeometry.Analysis.Complex.SquareRoot
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 
 noncomputable section
 open Set Filter InnerProductSpace

@@ -8,8 +8,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.PlanarJordan.Transport
 
 open Set Topology Metric
 

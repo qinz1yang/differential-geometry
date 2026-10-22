@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 
 noncomputable section
 open Set Filter Topology

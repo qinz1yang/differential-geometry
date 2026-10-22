@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
+import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
 import DifferentialGeometry.Geometry.Curvature.ConformalGaussBonnet
+import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
 
 noncomputable section
 

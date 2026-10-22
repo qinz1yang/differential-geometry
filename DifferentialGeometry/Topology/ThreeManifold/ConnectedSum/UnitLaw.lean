@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 set_option autoImplicit false
 

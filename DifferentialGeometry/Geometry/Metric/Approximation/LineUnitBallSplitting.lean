@@ -1,12 +1,10 @@
+import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
+import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
 import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
-import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
 import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
-import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
 
 set_option autoImplicit false
 

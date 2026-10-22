@@ -7,7 +7,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremOrientab
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPositionInDouble
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CoverReductionOrientableProducer
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentStepOrientable
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoOrientable
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

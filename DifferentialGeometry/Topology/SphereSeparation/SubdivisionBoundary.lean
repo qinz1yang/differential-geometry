@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
-import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
 import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
 
 set_option autoImplicit false

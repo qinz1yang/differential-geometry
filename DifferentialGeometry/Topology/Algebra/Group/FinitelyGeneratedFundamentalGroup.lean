@@ -1,15 +1,11 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopologicalAssembly
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 import Mathlib.GroupTheory.Abelianization.Finite
 import Mathlib.GroupTheory.CoprodI
 import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
+import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopologicalAssembly
 
 set_option autoImplicit false
 

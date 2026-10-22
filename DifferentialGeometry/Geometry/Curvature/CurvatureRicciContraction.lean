@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 
 set_option autoImplicit false
 

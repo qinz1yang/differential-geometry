@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
+import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
 import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNonvacuity
 

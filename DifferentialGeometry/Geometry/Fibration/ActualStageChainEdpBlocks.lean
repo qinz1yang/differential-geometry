@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Fibration.ActualFreezeScale
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickRadiusTransfer_O27
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoverRegular_O27
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickRadiusTransfer_O27
 
 set_option autoImplicit false
 

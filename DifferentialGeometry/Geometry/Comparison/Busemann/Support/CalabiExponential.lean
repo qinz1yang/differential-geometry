@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false
 

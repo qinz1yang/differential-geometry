@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
 import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
 
 open Set
 

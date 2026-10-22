@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

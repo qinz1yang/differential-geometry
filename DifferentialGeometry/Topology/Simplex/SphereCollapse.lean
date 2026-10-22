@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Sphere
-import DifferentialGeometry.Topology.Simplex.InactiveFaceContraction
-import DifferentialGeometry.Topology.Simplex.VertexContraction
 import Mathlib.Topology.Homotopy.Equiv
+import DifferentialGeometry.Topology.Simplex.InactiveFaceContraction
+import DifferentialGeometry.Topology.Simplex.Sphere
 
 noncomputable section
 

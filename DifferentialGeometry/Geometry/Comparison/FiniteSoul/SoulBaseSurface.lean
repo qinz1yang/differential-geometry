@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseTube
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseTube
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
 set_option autoImplicit false
 

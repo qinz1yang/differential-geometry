@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
 set_option autoImplicit false
 

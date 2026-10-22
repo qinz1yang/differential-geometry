@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Bundle.Orientation.Classes
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Order.OrderIsoNat
+import DifferentialGeometry.Bundle.Orientation.Classes
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 
 set_option autoImplicit false
 noncomputable section

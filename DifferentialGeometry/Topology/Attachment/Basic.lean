@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Defs
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Topology.Constructions
 import Mathlib.Topology.Defs.Induced
 import Mathlib.Topology.Maps.Basic
+import DifferentialGeometry.Topology.Attachment.Defs
 
 namespace DifferentialGeometry.Topology
 

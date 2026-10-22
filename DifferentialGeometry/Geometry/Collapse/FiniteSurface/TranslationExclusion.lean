@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
 import Mathlib.Topology.MetricSpace.IsometricSMul
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
 
 set_option autoImplicit false
 

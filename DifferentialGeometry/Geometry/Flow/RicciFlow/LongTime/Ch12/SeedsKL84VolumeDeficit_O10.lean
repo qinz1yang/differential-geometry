@@ -1,16 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.BallVolume
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 
 set_option autoImplicit false
 

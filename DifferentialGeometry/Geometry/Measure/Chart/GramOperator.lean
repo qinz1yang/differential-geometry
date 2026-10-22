@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 

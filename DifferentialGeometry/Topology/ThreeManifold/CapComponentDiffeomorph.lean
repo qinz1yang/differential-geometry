@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
-import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
-import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
+import DifferentialGeometry.Topology.Manifold.Sigma
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
-import DifferentialGeometry.Topology.ThreeManifold.UncappingProjectionInterior
+import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
+import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
 
 noncomputable section
 open Set Metric Function

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertRestrict
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertRestrict
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
 set_option autoImplicit false
 

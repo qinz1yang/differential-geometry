@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 
 set_option autoImplicit false
 

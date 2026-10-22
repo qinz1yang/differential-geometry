@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TubeThread_S137
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HBirthPt_S146
 
 set_option autoImplicit false
 

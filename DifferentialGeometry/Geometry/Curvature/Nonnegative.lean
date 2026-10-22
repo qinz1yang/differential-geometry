@@ -1,6 +1,6 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
 set_option autoImplicit false
 

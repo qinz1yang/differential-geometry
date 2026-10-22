@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
-import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
 
 open DifferentialGeometry.Geometry.Curvature
 

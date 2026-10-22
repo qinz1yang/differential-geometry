@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Sets.Opens
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
 section
 

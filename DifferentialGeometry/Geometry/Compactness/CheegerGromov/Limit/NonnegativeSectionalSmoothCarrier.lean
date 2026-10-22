@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCurvatureSign
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.SectionalTransport
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.IntrinsicSectional
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.SectionalTransport
 
 set_option autoImplicit false
 

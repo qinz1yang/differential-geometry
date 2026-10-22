@@ -1,13 +1,6 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Distance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Pullback
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Convergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 
 open DifferentialGeometry.Geometry.Curvature
 

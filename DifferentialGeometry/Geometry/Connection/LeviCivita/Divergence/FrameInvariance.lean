@@ -1,10 +1,6 @@
+import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

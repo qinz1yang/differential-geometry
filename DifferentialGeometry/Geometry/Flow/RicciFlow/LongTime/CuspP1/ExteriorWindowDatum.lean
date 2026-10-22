@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchMain
 
 set_option autoImplicit false
 noncomputable section

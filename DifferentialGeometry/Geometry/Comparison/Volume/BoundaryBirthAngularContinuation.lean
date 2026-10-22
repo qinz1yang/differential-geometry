@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthIntervalFlow
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 
 set_option autoImplicit false
 

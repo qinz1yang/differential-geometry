@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.HoleFilling
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.BombieriGiusti
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Supremum
 

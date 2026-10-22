@@ -1,19 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.EndpointPositivity
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometry
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
+import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
 import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 
 set_option autoImplicit false

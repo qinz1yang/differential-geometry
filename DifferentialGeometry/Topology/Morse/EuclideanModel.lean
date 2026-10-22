@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
 import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
 
 namespace DifferentialGeometry.Topology.Engulfing
 

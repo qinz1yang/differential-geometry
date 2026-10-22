@@ -1,9 +1,8 @@
+import Mathlib.MeasureTheory.Group.Integral
+import DifferentialGeometry.Analysis.Calculus.Trace
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
 import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import Mathlib.MeasureTheory.Group.Integral
 
 set_option autoImplicit false
 

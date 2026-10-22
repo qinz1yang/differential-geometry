@@ -3,13 +3,9 @@ Copyright (c) 2026 Antigravity. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antigravity
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
 open Set Topology
 

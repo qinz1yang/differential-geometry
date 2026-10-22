@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
 import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 
 set_option autoImplicit false

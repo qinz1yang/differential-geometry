@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageMeanInterior
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
+import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
+import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
 
 set_option autoImplicit false
 

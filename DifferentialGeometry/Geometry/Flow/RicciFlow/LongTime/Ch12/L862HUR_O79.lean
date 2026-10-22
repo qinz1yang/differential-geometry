@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StripR_O79
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HU_O69
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HScaleExact_S119
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862RegEvent_O77
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862StripR_O79
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiringTail_S118
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedStripBig_O69
 
 set_option autoImplicit false
 

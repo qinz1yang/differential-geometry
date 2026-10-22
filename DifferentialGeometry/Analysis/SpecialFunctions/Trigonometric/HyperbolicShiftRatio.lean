@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicLogShift
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 namespace Real
 

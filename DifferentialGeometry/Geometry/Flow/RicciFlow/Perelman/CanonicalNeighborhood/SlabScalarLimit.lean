@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciTensorLimit
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 
 set_option autoImplicit false
 noncomputable section

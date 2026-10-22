@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSaturationJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeSetEqOCL
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimRelIntJN74
 
 set_option autoImplicit false
 

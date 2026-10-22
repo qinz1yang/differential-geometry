@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.FixedPoint
 import Mathlib.Algebra.Group.Action.End
 import Mathlib.Basic.Finite.Prod
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryFixedPoint
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.FixedPoint
 
 noncomputable section
 

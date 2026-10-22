@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
 import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw_X127_R2b
+import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyClosedModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 
 set_option autoImplicit false
 

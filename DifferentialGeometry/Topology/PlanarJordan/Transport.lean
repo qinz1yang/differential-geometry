@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.JordanClosed
 import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import DifferentialGeometry.External.Schoenflies.CrosscutCells
 
 open Set
 

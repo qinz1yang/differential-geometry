@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.BundleMultilinear
 import DifferentialGeometry.Geometry.Metric.ExteriorPower
 import DifferentialGeometry.Tensor.Alternating.BundleMaps
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
 
 noncomputable section
 

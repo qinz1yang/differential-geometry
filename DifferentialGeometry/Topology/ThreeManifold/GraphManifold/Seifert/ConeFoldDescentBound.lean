@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentReduce
 
 set_option autoImplicit false
 noncomputable section

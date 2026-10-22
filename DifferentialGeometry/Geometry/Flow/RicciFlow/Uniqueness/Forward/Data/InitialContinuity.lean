@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.EndpointConvergence
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Continuity
 
 set_option autoImplicit false

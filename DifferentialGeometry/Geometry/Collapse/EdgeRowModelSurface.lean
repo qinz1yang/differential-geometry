@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
 import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
 
 set_option autoImplicit false
 

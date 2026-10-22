@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
 import Mathlib.Analysis.Normed.Module.Basic
+import DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
 
 noncomputable section
 

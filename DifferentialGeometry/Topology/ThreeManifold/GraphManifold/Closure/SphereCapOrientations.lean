@@ -1,10 +1,8 @@
+import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapTransitions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 
 set_option autoImplicit false
 

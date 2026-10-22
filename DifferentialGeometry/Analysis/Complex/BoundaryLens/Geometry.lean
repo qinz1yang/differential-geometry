@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Analysis.Complex.CircleArc
 import Mathlib.Analysis.Normed.Module.Normalize
+import DifferentialGeometry.Analysis.Complex.CircleArc
+import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
 noncomputable section

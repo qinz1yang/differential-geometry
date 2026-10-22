@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 
 open Set Filter
 open scoped ContDiff Topology NNReal

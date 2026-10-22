@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFixedFold
 
 set_option autoImplicit false

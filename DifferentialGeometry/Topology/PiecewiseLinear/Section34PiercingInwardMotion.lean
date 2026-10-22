@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ContactSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetTubeMotion
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProtectedCellMotion
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetTubeMotion
 
 open Set Topology
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
 import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 set_option autoImplicit false
 

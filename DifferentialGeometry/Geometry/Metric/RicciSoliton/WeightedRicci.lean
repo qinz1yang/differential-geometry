@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
 set_option autoImplicit false
 

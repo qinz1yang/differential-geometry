@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
 

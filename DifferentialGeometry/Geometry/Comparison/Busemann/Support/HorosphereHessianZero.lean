@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HessianEnergyDecay
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 set_option autoImplicit false
 

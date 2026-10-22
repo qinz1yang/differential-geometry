@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Complex.CircleRotation
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import Mathlib.Analysis.Complex.Isometry
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 noncomputable section
 

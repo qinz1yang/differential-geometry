@@ -2,9 +2,9 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
 
 noncomputable section
 open Set Filter Topology

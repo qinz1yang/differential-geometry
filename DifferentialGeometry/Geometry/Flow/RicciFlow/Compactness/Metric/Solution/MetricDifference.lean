@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.TimeDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CovariantContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.TimeDifference
 
 noncomputable section
 open Set DifferentialGeometry.Geometry.Curvature

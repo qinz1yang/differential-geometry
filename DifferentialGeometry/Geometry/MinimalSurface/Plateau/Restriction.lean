@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
 
 set_option autoImplicit false
 noncomputable section

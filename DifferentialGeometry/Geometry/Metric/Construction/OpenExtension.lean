@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 
 noncomputable section
 

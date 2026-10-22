@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Connected.FibreComponentsFCP
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39LocalFacesFiniteFCP
-import DifferentialGeometry.Topology.Connected.FibreComponentsFCP
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompleteGlobal
 
 set_option autoImplicit false
 noncomputable section

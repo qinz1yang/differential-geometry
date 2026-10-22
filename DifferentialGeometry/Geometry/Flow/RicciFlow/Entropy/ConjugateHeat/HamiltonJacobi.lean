@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityInverse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
 
 set_option autoImplicit false
 

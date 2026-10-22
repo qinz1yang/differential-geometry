@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.VectorBundle.Compactness
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Topology.VectorBundle.Compactness
 
 set_option autoImplicit false
 

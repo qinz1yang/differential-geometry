@@ -1,5 +1,6 @@
+import Mathlib
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 
 open DifferentialGeometry.Geometry.Connection
 

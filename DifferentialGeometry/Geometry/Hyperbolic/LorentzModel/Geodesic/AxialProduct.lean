@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialQuotient
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathState_CX2
-import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 

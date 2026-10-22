@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 open Set Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal

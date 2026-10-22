@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 noncomputable section
 

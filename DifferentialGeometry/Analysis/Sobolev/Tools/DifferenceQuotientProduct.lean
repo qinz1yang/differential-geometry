@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 import DifferentialGeometry.Analysis.Integration.Lp.Product
+import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
 noncomputable section
 

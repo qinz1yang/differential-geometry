@@ -1,5 +1,14 @@
+import DifferentialGeometry.External.Schoenflies.MatchedArc
+import DifferentialGeometry.Topology.Connected.TwoComponentPartition
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
+import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
 
 open Set
 

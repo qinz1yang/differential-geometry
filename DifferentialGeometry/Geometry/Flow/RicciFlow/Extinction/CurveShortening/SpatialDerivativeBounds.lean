@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthTensorBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterDerivatives
-import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterSpeedBounds
+import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
 
 open scoped ContDiff
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import Mathlib.Analysis.Normed.Lp.PiLp
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 
 noncomputable section
 

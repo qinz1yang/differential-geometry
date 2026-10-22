@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
 set_option autoImplicit false

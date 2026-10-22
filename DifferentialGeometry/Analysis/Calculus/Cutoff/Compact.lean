@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 import Mathlib.Geometry.Manifold.Metrizable
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 
 set_option autoImplicit false
 

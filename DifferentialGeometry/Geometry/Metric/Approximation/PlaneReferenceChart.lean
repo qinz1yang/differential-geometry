@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Normed.Group.Continuity
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
 
 namespace DifferentialGeometry.Topology.Engulfing
 

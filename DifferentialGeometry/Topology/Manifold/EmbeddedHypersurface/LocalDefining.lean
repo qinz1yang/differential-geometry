@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionProduct
 import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
+import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionProduct
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
 
 set_option autoImplicit false
 

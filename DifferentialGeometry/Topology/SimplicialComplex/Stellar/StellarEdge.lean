@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeWeights
 import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
 import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeCoverage
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeWeights
 
 namespace DifferentialGeometry.Topology.Engulfing
 

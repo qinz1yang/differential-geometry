@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
-import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
 
 set_option autoImplicit false
 

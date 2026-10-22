@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.BlockKernelGraph
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+import DifferentialGeometry.Tensor.LinearAlgebra.BlockKernelGraph
 
 set_option autoImplicit false
 noncomputable section

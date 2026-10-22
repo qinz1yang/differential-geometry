@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
 set_option autoImplicit false
 

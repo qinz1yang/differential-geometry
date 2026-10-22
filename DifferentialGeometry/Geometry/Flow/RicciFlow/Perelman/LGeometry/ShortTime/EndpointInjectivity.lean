@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false
 

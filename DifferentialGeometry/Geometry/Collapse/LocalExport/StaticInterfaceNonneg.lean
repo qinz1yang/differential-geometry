@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
+import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
 
 set_option autoImplicit false

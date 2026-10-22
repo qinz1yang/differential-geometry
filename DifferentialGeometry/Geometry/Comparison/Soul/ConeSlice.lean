@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.ImmersedSlice
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import DifferentialGeometry.Geometry.Comparison.Soul.ImmersedSlice
 
 set_option autoImplicit false
 noncomputable section

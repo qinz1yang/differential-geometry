@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementRadialCollar
 import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementRadialCollar
 
 set_option autoImplicit false
 noncomputable section

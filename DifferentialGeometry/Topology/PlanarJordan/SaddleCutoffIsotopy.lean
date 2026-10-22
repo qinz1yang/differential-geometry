@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
 import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoff
+import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology

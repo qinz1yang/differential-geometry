@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
 set_option autoImplicit false
 

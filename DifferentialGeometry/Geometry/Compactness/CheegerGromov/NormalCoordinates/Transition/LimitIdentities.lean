@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 section
 

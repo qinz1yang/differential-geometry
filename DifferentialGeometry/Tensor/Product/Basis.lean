@@ -2,8 +2,8 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.Product.Bundle
 import Mathlib.LinearAlgebra.TensorProduct.Basis
+import DifferentialGeometry.Tensor.Product.Bundle
 
 namespace DifferentialGeometry.Tensor.Product
 

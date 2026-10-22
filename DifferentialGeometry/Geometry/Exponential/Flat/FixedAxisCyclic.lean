@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FinitePlaneRotations
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import DifferentialGeometry.Geometry.Exponential.Flat.FinitePlaneRotations
 
 set_option autoImplicit false
 

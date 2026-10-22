@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -11,6 +10,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Compactness.LocallyFinite
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 
 noncomputable section
 

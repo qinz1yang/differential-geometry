@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreOrientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapInterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreOrientation
 
 noncomputable section
 open Set Manifold

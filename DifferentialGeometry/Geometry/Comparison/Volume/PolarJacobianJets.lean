@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
+import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 
 set_option autoImplicit false
 

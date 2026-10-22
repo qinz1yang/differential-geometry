@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
 set_option autoImplicit false
 noncomputable section

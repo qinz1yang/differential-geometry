@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reindex
 import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reindex
 
 noncomputable section
 open Set Function TopologicalSpace Manifold

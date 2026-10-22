@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
 import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianProductAnchors
 

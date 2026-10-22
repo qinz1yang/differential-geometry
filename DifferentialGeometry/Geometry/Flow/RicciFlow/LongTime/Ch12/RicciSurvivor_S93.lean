@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TerminalDefect_S85
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakEvent_S85
 
 set_option autoImplicit false
 

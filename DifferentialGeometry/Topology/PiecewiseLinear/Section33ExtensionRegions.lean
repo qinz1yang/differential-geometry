@@ -3,8 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.BicollaredComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatchMobius
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 
 open Set
 

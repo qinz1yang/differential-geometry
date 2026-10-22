@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugSideCapping
 
 set_option autoImplicit false

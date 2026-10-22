@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereOrthogonalFixedPoint
 import Mathlib.Analysis.Normed.Affine.Isometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereOrthogonalFixedPoint
 
 set_option autoImplicit false
 

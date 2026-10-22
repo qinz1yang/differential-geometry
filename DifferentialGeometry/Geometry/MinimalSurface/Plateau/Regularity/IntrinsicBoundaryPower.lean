@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryEnergy
 import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
-import DifferentialGeometry.Analysis.Calculus.Manifold.LinearEquiv
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryEnergy
 
 section
 

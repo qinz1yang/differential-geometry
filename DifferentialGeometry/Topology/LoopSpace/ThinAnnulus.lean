@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 import Mathlib.Analysis.Normed.MulAction
 import DifferentialGeometry.Analysis.Calculus.Interpolation.AffineLipschitz
+import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 
 noncomputable section
 

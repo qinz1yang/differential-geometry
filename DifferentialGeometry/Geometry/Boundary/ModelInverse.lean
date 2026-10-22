@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Boundary.ModelExtension
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Boundary.ModelExtension
 
 noncomputable section
 open Set Filter Topology

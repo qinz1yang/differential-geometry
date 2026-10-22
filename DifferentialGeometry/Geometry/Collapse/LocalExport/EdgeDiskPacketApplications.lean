@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 
 set_option autoImplicit false
 

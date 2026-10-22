@@ -1,8 +1,7 @@
+import Mathlib.MeasureTheory.Measure.Restrict
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import Mathlib.MeasureTheory.Measure.Restrict
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 set_option autoImplicit false
 

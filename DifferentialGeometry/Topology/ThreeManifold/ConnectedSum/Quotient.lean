@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Attachment.Basic
 import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
 import DifferentialGeometry.Topology.Manifold.BallChart.Defs
 

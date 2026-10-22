@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.EmbeddedNormalForm
 import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
+import DifferentialGeometry.Topology.Morse.EmbeddedNormalForm
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

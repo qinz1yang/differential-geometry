@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1GluingApplications
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Gluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelForm
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
 import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 noncomputable section
 open Set Filter Topology

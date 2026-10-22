@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 
 set_option autoImplicit false
 noncomputable section

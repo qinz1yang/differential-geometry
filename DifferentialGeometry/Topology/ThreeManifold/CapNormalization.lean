@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
-import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
+import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 
 noncomputable section
 

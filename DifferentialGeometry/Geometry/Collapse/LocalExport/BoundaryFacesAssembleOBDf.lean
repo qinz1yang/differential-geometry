@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFacesOBDf
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM2OBDe
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalConsumerOBDe
 
 set_option autoImplicit false
 

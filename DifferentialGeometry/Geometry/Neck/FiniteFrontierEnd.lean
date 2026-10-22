@@ -1,19 +1,14 @@
-import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
-import DifferentialGeometry.Topology.Compactness.FrontierSurvival
-import DifferentialGeometry.Topology.Order.AntitoneSteps
 import DifferentialGeometry.Geometry.Neck.SelectedProperEnd
 import DifferentialGeometry.Geometry.Neck.SpatialBandCoverage
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarReturn
-import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
+import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
+import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
 import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
-import DifferentialGeometry.Topology.Frontier
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
-import DifferentialGeometry.Topology.Connected.InteriorUnion
-import DifferentialGeometry.Topology.Connected.ClosedAttachments
 import DifferentialGeometry.Topology.Compactness.ComplementCore
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+import DifferentialGeometry.Topology.Compactness.FrontierSurvival
+import DifferentialGeometry.Topology.Connected.ClosedAttachments
 import DifferentialGeometry.Topology.Manifold.ImmersionRange
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
+import DifferentialGeometry.Topology.Order.AntitoneSteps
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorMetricSeam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageLeftWindowCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CrossingLeftWindowCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EndpointCurvatureC11G
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CrossingLeftWindowCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6StageLeftWindowCXSP
 
 set_option autoImplicit false
 

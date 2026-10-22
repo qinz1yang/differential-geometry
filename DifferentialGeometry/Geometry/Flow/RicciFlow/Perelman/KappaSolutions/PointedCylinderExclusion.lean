@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
+import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
 
 set_option autoImplicit false
 

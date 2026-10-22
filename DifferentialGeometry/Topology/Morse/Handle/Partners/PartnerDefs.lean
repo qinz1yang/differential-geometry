@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
-import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
-import DifferentialGeometry.Topology.Morse.Strip.Terminal
-import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
-import DifferentialGeometry.Topology.Morse.Strip.Substrip
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Dynamics.OmegaLimit
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
 
 set_option autoImplicit false
 

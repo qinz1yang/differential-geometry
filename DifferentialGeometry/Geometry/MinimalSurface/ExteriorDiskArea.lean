@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import Mathlib.Analysis.SpecialFunctions.Exp
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
+import Mathlib.Tactic.Ring
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
 import DifferentialGeometry.Geometry.Operator.Heat.Tensor
-import Mathlib.Tactic.Ring
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

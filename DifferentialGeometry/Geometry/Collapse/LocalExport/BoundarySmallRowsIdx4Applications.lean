@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsApplicationsIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerV2ApplicationsIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportApplicationsIdx
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 
 set_option autoImplicit false
 

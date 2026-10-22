@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 
 set_option autoImplicit false
 

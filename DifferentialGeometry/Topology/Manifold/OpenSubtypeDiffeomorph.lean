@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 set_option autoImplicit false
 

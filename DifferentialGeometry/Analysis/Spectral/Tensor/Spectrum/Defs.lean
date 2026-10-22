@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
+import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
+import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

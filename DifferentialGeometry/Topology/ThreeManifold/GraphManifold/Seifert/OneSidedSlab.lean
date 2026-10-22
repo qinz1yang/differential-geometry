@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 
 set_option autoImplicit false
 

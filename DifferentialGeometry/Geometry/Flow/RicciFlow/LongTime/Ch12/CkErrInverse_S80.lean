@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompGeometry_S60
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThreeMetric_S76
 
 set_option autoImplicit false

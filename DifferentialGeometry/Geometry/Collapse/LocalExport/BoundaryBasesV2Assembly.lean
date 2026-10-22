@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
 
 set_option autoImplicit false

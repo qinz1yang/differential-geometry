@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskRim
-import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 

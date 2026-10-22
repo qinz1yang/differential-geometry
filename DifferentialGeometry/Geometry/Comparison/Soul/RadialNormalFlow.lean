@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
 
 set_option autoImplicit false
 noncomputable section

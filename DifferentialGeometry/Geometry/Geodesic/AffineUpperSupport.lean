@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.ChartAcceleration
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.AffineComparison
+import DifferentialGeometry.Geometry.Geodesic.ChartAcceleration
 
 noncomputable section
 

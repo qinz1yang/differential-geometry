@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamilyB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamilyB
 
 set_option autoImplicit false
 

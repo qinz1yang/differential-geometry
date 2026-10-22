@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Connected.Sum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreComponentCount
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+import DifferentialGeometry.Topology.Connected.Sum
 
 set_option autoImplicit false
 noncomputable section

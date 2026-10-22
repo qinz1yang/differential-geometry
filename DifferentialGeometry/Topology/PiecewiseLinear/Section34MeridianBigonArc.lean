@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnulusParametrizationOfProductCircleCut
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnulusParametrizationOfProductCircleCut
 
 open Set Topology
 

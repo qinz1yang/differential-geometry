@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 
 noncomputable section
 

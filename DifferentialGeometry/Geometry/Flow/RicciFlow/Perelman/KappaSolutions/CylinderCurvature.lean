@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
 import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
+import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ComponentPatchTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawBoundaryAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawBoundaryGluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutCarrier
 
 set_option autoImplicit false

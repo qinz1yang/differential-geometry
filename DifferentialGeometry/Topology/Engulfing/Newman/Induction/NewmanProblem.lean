@@ -1,7 +1,11 @@
+import Mathlib.Topology.Homotopy.Path
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanGlobalData
 import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
-import DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity
-import Mathlib.Topology.Homotopy.Path
 
 namespace DifferentialGeometry.Topology.Engulfing
 

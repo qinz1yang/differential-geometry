@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
 
 noncomputable section
 

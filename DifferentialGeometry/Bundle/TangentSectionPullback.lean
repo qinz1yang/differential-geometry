@@ -1,5 +1,4 @@
 import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 namespace DifferentialGeometry

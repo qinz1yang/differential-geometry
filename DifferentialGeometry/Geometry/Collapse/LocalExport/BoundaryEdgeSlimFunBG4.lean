@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPointBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunctionBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPointBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverseBG4
 
 set_option autoImplicit false
 

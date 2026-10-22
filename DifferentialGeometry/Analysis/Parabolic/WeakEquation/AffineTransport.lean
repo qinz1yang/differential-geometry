@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import DifferentialGeometry.Analysis.Calculus.AffineComposition
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.AffineComposition
+import DifferentialGeometry.Analysis.Integration.Measure.Affine
 
 noncomputable section
 

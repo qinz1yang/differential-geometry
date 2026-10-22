@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFreeSlab
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightSlab
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellPush
-import DifferentialGeometry.Topology.ConvexFrontier
 
 open Set
 

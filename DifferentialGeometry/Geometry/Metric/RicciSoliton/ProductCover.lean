@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderProduct
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
 
 set_option autoImplicit false
 

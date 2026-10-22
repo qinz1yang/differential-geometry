@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
+import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 import DifferentialGeometry.Analysis.Integration.WeightedIntegrationByParts
 import DifferentialGeometry.Geometry.Comparison.Distance.Distribution
+import DifferentialGeometry.Geometry.Comparison.Distance.RadialPairing
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Ray
 import DifferentialGeometry.Geometry.Comparison.Volume.SegmentBallIntegral
 import DifferentialGeometry.Geometry.Comparison.Volume.SegmentRadialDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Ray
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCuspConfigG6CApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturationG6C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
 import DifferentialGeometry.Topology.Ehresmann.ArcInteriorOpenG6C
 
 set_option autoImplicit false

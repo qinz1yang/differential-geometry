@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 

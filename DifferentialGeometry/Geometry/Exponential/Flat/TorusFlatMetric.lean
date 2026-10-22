@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanTorusQuotient
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Metric.DistancePullback
+import Mathlib
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
+import DifferentialGeometry.Geometry.Metric.Quotient
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false
 noncomputable section

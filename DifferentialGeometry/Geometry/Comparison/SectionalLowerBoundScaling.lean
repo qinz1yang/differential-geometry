@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 set_option autoImplicit false

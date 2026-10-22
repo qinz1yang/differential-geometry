@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

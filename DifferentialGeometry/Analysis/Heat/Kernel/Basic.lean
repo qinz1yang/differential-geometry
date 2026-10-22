@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
-import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
-import DifferentialGeometry.Analysis.Spectral.HeatTrace
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.UniformSpace.HeineCantor
+import DifferentialGeometry.Analysis.Spectral.HeatTrace
+import DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
+import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
-import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 noncomputable section

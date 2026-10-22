@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryFactorQuotients
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCutFactorGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugDoubleBoundaryAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.DoubleBoundaryFactorQuotients
 
 set_option autoImplicit false
 noncomputable section

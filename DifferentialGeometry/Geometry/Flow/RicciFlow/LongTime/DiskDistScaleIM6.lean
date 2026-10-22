@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskConformalLengthIM6
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckDiskDistNK
 
 set_option autoImplicit false
 noncomputable section

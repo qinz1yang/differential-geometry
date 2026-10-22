@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetChartGerm
 
 open Set Topology

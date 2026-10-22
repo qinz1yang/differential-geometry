@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 
 set_option autoImplicit false
 

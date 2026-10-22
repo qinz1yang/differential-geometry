@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeComponentModelsEIM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialEdgeRegistry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialEdgeBundle
 
 set_option autoImplicit false
 

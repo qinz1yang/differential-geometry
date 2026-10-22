@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import DifferentialGeometry.Analysis.Convex.SupportFunction
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+import DifferentialGeometry.Analysis.Convex.SupportFunction
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 
 set_option autoImplicit false
 

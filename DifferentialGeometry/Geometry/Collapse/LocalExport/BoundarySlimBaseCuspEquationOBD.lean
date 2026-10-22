@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
 
 set_option autoImplicit false
 

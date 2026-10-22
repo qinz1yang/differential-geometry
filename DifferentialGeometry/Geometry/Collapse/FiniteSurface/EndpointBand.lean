@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 

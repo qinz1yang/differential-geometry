@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.NormalizedCoverFrame
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverCommutation
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.NormalizedCoverFrame
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.SliceLift
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectedNormalizedCoverJet
+import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
 
 set_option autoImplicit false
 noncomputable section

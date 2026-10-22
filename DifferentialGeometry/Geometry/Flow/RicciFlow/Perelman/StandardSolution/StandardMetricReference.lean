@@ -1,8 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
 
 set_option autoImplicit false
 noncomputable section

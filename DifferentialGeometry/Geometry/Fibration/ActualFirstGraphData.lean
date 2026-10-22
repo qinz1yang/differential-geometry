@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphAssembly
+import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualHeightComparison
 
 set_option autoImplicit false

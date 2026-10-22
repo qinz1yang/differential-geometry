@@ -5,6 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ClawIncidence
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraClaws
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraPaths
 
 open Set
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionDet
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 set_option autoImplicit false
 noncomputable section

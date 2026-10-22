@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CellAttachment
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellAttachment
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodTriangle
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodMaximalCell
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellAttachment
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodMaximalCell
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodTriangle
 
 open Set Topology
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterChain
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc30
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainBases
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0405
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf05Circle
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainBases
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJA
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc30
 
 set_option autoImplicit false
 

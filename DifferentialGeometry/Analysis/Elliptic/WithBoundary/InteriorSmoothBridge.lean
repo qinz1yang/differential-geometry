@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorVariational
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
 
 open DifferentialGeometry.Geometry.Operator
 

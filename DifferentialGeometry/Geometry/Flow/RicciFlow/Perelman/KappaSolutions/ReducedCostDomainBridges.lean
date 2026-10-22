@@ -1,8 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 import DifferentialGeometry.Analysis.Calculus.DiniComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
 
 set_option autoImplicit false

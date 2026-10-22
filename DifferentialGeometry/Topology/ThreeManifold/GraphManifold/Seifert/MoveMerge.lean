@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 
 set_option autoImplicit false
 

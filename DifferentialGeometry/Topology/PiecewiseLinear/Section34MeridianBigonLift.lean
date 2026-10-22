@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 
 open Set Topology
 

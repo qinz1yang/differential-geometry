@@ -1,6 +1,6 @@
+import Mathlib.Topology.Homeomorph.Defs
 import DifferentialGeometry.Geometry.Metric.ConeDistance
 import DifferentialGeometry.Topology.Compactness.MapLimits
-import Mathlib.Topology.Homeomorph.Defs
 
 set_option autoImplicit false
 noncomputable section

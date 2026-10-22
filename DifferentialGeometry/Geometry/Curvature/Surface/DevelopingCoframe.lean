@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 
 set_option autoImplicit false
 

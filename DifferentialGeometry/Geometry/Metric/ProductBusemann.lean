@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecificLimits.Basic
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
 import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Analysis.SpecificLimits.Basic
 
 open Filter
 open scoped Topology

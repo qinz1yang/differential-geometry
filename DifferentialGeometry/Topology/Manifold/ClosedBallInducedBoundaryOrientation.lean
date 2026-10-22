@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
+import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponentBCFApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 
 set_option autoImplicit false
 

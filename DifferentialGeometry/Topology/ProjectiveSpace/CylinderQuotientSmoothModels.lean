@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
-import DifferentialGeometry.Topology.Manifold.Involution.QuotientProjection
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.Manifold.Involution.QuotientProjection
+import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
+import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
 
 set_option autoImplicit false
 

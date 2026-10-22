@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskPseudoCellFamily
+import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 
 open Set Topology
 

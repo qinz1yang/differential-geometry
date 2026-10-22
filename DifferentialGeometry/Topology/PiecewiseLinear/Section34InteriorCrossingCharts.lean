@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingSideConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorCrossingChartsSurface
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 
 open Set Topology
 

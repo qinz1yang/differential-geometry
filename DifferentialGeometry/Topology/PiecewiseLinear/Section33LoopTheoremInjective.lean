@@ -3,9 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremStatement
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEssentialDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
 
 open Set Topology
 

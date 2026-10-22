@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
 
 set_option autoImplicit false
 

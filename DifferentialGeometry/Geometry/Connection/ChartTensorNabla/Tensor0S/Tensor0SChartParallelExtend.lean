@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 
 noncomputable section
 

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
-import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
 
 set_option autoImplicit false
 

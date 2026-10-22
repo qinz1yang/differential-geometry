@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
 import DifferentialGeometry.Topology.Manifold.EllipsoidShell
+import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
 
 noncomputable section
 open Set Metric Manifold Module

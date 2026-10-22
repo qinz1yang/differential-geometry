@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Complex.GradientRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Complex.GradientRegularity
+import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 
 noncomputable section
 open Set InnerProductSpace

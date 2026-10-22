@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 
 noncomputable section
 

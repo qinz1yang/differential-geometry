@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
+import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteCurvature
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 
 set_option autoImplicit false
 

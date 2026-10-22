@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,21 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Norm
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.OperatorNorm
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.TensorPullback
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Completeness
 import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.JinvContinuity
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacianChart
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

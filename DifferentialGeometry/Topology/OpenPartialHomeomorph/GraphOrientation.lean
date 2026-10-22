@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.CylinderBoundarySide
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+import DifferentialGeometry.Topology.CylinderBoundarySide
 
 open Set
 

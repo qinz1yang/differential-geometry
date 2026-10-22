@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
+import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
 set_option autoImplicit false
 

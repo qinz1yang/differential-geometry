@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 import DifferentialGeometry.Topology.FundamentalGroup.SigmaFundamentalGroup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 
 set_option autoImplicit false
 noncomputable section

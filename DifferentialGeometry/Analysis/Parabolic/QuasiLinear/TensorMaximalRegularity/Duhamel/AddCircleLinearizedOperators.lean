@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplicationInclusion
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedForcing
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplicationInclusion
 
 noncomputable section
 

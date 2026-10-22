@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeHypothesis
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Homotopy.BasedMap
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 set_option autoImplicit false
 

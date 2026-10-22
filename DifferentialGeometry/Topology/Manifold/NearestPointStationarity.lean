@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.Manifold.LocalExtrema
+import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 
 set_option autoImplicit false
 noncomputable section

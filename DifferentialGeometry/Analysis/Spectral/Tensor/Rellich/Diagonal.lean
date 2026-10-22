@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBoundPerSection
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
 
 open DifferentialGeometry.Geometry.Curvature
 

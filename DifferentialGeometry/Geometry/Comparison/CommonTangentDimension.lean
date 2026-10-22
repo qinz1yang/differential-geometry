@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
 import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
+import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
 import DifferentialGeometry.Geometry.Comparison.TangentDimension
 
 set_option autoImplicit false

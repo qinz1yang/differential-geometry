@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalCoordinates
-import DifferentialGeometry.Analysis.Calculus.ChartContainment
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import DifferentialGeometry.Analysis.Calculus.ChartContainment
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PhysicalCoordinates
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory

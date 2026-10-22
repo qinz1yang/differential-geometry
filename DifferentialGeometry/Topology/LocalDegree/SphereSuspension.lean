@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry
-import DifferentialGeometry.Topology.LocalDegree.SphereDegree
 import DifferentialGeometry.Topology.Homology.Reduced.MayerVietorisNaturality
+import DifferentialGeometry.Topology.LocalDegree.SphereDegree
+import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Metric Set

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.Analysis.Convex.StdSimplex
+import DifferentialGeometry.Topology.Simplex.Coordinates
 
 set_option autoImplicit false
 

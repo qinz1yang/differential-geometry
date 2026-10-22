@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 noncomputable section
 

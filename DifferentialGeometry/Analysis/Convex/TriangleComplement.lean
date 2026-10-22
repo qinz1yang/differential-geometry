@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Convex.AffineBasis
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Convex.AffineBasis
 
 open Set Metric
 

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlanesApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
 
 set_option autoImplicit false
 

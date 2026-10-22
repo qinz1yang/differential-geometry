@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopCollarFamilyFinal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.LoopCollarFamilyFinal
 
 set_option autoImplicit false
 noncomputable section

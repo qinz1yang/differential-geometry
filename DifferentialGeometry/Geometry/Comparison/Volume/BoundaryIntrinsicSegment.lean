@@ -1,9 +1,8 @@
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryConvexSegment
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 

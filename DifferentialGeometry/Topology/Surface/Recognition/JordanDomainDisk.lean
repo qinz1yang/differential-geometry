@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.Manifold.StereographicChart
+import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
 
 noncomputable section
 

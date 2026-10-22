@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 import Mathlib.Topology.Instances.AddCircle.Real
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
 set_option autoImplicit false
 

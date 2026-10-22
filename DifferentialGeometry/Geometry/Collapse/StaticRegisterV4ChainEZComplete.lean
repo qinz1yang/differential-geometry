@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainE
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Complete
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 
 set_option autoImplicit false
 

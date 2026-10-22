@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutShellChartApplications
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutShellCollar
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 
 set_option autoImplicit false
 

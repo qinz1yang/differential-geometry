@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProductBranchInst
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProductBranchInst
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsEmbeddedOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsEmbeddedOBD
 
 set_option autoImplicit false
 

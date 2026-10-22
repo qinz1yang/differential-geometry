@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.UniformSpace.Pi
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Topology.MetricSpace.HolderNorm
 
 noncomputable section
 

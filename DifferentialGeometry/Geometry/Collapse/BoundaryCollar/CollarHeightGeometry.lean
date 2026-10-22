@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
 set_option autoImplicit false
 

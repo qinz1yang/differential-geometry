@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
-import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
 
 set_option autoImplicit false
 

@@ -1,15 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 
 set_option autoImplicit false
 noncomputable section

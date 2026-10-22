@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 
 set_option autoImplicit false
 noncomputable section

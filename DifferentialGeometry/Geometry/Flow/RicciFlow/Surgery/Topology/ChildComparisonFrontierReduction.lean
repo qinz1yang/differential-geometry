@@ -1,8 +1,6 @@
+import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Analysis.Estimates.UniformScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import Mathlib.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderMinimizingLine
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 
 set_option autoImplicit false
 noncomputable section

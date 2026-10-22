@@ -1,5 +1,34 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34DiskFillingTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelRegionTransport
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 
 open Set Topology
 

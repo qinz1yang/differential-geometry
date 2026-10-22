@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 open Set Filter Metric
 open scoped Topology

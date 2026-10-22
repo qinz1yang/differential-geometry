@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.DualStrong
 
 set_option autoImplicit false

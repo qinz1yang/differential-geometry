@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
+import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 
 namespace DifferentialGeometry.Topology.Engulfing
 

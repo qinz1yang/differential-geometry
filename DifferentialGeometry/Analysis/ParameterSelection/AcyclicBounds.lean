@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 
 set_option autoImplicit false
 

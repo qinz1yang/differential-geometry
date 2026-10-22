@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
 
 set_option autoImplicit false
 

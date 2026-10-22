@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Curvature.Line
+import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Metric.Cylinder
 
 noncomputable section

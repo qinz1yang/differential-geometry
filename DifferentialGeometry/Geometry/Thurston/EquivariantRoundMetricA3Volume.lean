@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Flow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FiniteTime
 
 set_option autoImplicit false

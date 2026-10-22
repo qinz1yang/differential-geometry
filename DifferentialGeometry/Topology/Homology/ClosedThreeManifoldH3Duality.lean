@@ -1,12 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassInputReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassMinimalHypotheses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassRealizationCriterion
-import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 
 noncomputable section
 

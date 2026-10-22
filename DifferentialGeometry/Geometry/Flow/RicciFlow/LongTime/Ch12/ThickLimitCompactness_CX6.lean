@@ -1,9 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterfaceProps
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponent
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
-import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterface
 
 set_option autoImplicit false
 

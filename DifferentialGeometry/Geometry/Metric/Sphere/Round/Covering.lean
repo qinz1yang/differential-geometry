@@ -1,6 +1,6 @@
+import Mathlib.Topology.Covering.Basic
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
-import Mathlib.Topology.Covering.Basic
 
 set_option autoImplicit false
 

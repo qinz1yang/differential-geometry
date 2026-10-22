@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 open Bundle Manifold DifferentialGeometry
 open scoped Bundle Manifold ContDiff

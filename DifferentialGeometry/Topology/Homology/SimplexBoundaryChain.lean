@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryGluing
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
 import DifferentialGeometry.Topology.Homology.LiftedSphere
+import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+import DifferentialGeometry.Topology.Simplex.BoundaryGluing
 
 noncomputable section
 

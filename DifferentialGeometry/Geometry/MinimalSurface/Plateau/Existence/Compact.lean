@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CompactMinimizer
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AreaMinimality
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CompactMinimizer
 
 noncomputable section
 

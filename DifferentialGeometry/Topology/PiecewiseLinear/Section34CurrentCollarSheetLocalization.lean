@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollarSheetLocalization
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionSupport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingFaceIsolation
 
 open Set Topology
 

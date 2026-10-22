@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
+import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 
 set_option autoImplicit false
 noncomputable section

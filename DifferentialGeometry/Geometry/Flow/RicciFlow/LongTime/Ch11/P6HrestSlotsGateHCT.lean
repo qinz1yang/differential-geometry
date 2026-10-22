@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestJointPrefixAssembleP6HP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestStageGateHCT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestSlotsGateP6F4
 
 set_option autoImplicit false
 

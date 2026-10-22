@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 set_option autoImplicit false
 

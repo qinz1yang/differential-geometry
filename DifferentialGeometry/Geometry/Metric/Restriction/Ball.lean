@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Restriction
 
 open Set
 open DifferentialGeometry.Geometry.Curvature

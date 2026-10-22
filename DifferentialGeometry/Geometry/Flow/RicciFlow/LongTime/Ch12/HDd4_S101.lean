@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EscapePersistence_S83
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EscapeCore_S83
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDrift_S90
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.Spectral.InverseGram
 import DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.Spectral.InverseGram
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

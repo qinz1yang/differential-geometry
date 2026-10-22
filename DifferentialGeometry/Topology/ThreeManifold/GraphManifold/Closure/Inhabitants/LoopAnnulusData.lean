@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcAnnulus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcSublevel
 
 set_option autoImplicit false
 noncomputable section

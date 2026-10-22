@@ -1,9 +1,7 @@
+import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 import DifferentialGeometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+import DifferentialGeometry.Geometry.Connection.Subbundle
 
 open DifferentialGeometry.Geometry.Connection.Realization
 

@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthMetricFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
 set_option autoImplicit false
 

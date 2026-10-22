@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import Mathlib.Analysis.Complex.Exponential
+import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
 set_option autoImplicit false
 noncomputable section

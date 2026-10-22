@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Homology.LocalGerm
+import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
+import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 
 noncomputable section
 

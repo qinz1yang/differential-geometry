@@ -1,8 +1,7 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 noncomputable section

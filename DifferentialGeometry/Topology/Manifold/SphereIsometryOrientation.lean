@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import DifferentialGeometry.Topology.Manifold.SphereOrientation
 
 set_option autoImplicit false
 

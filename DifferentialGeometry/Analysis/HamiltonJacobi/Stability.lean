@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Compactness.ExtremaConvergence
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import DifferentialGeometry.Topology.Compactness.ExtremaConvergence
 
 set_option autoImplicit false
 

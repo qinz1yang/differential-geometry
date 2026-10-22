@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhdR10
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhdR10
 
 set_option autoImplicit false
 noncomputable section

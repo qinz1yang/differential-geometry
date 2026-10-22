@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
-import DifferentialGeometry.Bundle.Section
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 
 noncomputable section
 

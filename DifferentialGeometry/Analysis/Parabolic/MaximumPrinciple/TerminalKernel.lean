@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
+import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Analysis.Normed.Module.Basic
+import DifferentialGeometry.Topology.Homology.SingularPair
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 open scoped Simplicial

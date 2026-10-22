@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Double.Reflection
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.Double.ClosedCover
 
 set_option autoImplicit false
 noncomputable section

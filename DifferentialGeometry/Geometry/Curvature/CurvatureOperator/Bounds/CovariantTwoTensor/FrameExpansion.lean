@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent

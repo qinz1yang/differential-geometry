@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.Cylinder
 
 noncomputable section
 open Bundle

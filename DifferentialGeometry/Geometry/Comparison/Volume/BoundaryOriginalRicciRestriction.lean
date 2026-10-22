@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
+import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Operator.MetricTracePullback
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
 
 set_option autoImplicit false
 

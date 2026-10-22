@@ -1,7 +1,7 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section
 

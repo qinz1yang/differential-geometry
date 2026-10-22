@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 
 set_option autoImplicit false
 

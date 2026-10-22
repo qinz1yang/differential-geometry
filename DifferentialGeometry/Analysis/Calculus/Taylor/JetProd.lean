@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.CubicJet
 import Mathlib.Analysis.Normed.Operator.Prod
+import DifferentialGeometry.Analysis.Calculus.Taylor.CubicJet
 
 set_option autoImplicit false
 

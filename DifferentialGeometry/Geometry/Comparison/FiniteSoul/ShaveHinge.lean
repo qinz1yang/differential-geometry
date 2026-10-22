@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
 set_option autoImplicit false
 

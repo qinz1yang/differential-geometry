@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
 import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderOppositeBusemann
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
 
 set_option autoImplicit false
 noncomputable section

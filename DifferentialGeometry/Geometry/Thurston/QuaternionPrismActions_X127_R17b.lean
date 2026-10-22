@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
 
 set_option autoImplicit false
 

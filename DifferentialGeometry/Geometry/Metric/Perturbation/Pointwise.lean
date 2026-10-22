@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Analytic.IteratedFDeriv
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 

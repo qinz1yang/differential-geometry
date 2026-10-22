@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnackAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 set_option autoImplicit false
 

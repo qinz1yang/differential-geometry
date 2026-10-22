@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 
 noncomputable section
 open Bundle Manifold Set Filter

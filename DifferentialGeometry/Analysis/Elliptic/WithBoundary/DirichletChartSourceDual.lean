@@ -1,5 +1,5 @@
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
 import DifferentialGeometry.Analysis.Integration.Lp.SpacetimeDual
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set

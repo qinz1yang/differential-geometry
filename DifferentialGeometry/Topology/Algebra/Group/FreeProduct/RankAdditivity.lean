@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
 import Mathlib.GroupTheory.Rank
+import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
 import DifferentialGeometry.Topology.VectorField.BoundarySectionExtension
 import DifferentialGeometry.Topology.VectorField.OutwardPoincareHopf
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
 
 set_option autoImplicit false
 noncomputable section

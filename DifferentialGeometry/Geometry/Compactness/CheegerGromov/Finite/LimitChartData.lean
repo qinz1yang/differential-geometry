@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
 set_option autoImplicit false
 

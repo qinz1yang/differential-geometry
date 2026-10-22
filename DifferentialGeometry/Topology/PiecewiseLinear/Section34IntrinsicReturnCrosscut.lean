@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.FinitePartition
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCircleCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicSeamArcSides
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicCompressionOperations
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicSeamArcSides
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ReturnDiskBoundary
 
 open Set Topology

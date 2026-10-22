@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics_EG
+import DifferentialGeometry.External.DeGiorgi.PositivePart
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredStraighteningR13
 import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.EMetricSpace.BoundedVariation
+import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 
 set_option autoImplicit false
 

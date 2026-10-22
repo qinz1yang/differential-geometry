@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCrosscutR7A
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCrosscutR7A
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricAreaR7A
 
 set_option autoImplicit false

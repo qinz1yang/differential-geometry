@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFinalSubmersion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingRibbonContacts
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCornerCollarModel
 
 open Set

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.FiberwiseHomeomorph
 import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
 
 open Set Metric
 

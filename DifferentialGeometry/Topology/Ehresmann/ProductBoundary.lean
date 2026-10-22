@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.ProductHeight
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
 
 noncomputable section

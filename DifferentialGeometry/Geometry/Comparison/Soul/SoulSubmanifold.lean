@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
 
 set_option autoImplicit false
 

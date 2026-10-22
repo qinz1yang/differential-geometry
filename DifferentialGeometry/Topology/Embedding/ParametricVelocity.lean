@@ -1,6 +1,5 @@
 import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Topology.Embedding.SmoothParametricGraph
-import DifferentialGeometry.Topology.Embedding.Extension
 
 open scoped ContDiff Manifold
 

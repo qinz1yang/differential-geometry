@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
-import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
-import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 
 set_option autoImplicit false
 

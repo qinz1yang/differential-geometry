@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreRestoration
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryPortOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreRestoration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 
 set_option autoImplicit false
 

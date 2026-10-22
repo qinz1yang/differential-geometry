@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 
 noncomputable section
 

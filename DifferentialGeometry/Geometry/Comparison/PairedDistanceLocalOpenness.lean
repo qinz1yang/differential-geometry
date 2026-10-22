@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
 
 set_option autoImplicit false

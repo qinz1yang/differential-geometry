@@ -1,4 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Dynamics.OmegaLimit
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 
 open Set Filter
 

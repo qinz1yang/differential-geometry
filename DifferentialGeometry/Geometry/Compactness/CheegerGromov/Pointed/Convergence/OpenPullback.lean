@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Restriction
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Restriction
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 noncomputable section

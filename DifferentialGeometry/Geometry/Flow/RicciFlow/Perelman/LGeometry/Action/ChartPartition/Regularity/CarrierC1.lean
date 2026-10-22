@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.FiniteManifoldC1Gluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.CarrierVelocityAtNodes
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.CarrierPiecewiseC1
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.FiniteManifoldC1Gluing
 
 set_option autoImplicit false
 

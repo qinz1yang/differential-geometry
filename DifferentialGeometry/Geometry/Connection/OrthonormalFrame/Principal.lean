@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
 import DifferentialGeometry.Geometry.Connection.Principal
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
 
 noncomputable section
 

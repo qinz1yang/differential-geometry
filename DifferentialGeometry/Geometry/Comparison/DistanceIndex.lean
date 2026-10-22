@@ -1,7 +1,4 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
 import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
 
 open DifferentialGeometry.Geometry.Curvature

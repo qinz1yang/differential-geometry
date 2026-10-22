@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonArea
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonHomotopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamilyFrontier
 
 noncomputable section
 

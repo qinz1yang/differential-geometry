@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricModels
-import DifferentialGeometry.Geometry.Neck.OrderReduction
+import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 
 set_option autoImplicit false
 noncomputable section

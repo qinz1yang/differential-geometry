@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import Mathlib.Topology.Order.MonotoneConvergence
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.Ray
 
 set_option autoImplicit false
 

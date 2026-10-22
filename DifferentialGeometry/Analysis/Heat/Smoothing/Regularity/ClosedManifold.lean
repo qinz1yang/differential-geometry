@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
-import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
+import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
+import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
 
 noncomputable section
 

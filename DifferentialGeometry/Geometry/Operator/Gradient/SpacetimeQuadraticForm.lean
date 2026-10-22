@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 
 noncomputable section
 

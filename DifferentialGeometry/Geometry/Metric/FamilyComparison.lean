@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
 noncomputable section
 

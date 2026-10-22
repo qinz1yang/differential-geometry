@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 noncomputable section

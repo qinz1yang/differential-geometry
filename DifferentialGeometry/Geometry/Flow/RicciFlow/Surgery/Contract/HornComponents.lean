@@ -1,6 +1,6 @@
+import Mathlib.Topology.Connected.LocallyConnected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import Mathlib.Topology.Connected.LocallyConnected
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 
 set_option autoImplicit false
 noncomputable section

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
 import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
+import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
 
 open Set

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphBlocks
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 
 set_option autoImplicit false
 

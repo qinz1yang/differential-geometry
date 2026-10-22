@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 
 noncomputable section
 

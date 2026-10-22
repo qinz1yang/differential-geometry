@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.Exterior.Exact
 import DifferentialGeometry.Analysis.Calculus.Potential
+import DifferentialGeometry.Tensor.Exterior.Exact
 
 noncomputable section
 

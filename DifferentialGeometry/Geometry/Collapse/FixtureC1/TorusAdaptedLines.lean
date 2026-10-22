@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleChart
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusGeodesic
 
 set_option autoImplicit false
 

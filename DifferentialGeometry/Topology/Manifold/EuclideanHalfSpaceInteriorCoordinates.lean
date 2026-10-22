@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
+import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
 
 set_option autoImplicit false
 noncomputable section

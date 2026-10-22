@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBASeqBSTD2
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBASeqBSTD2
 
 set_option autoImplicit false
 

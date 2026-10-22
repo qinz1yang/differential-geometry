@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckDiskDistPropsNK
 import DifferentialGeometry.Analysis.ODE.StabilityRadiusIF
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckDiskDistPropsNK
 
 set_option autoImplicit false
 noncomputable section

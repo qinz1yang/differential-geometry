@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Homology.Local.Manifold
 import DifferentialGeometry.Topology.SimplicialComplex.VertexLinkLocalEuler
 
 set_option autoImplicit false

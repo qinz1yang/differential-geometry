@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
-import DifferentialGeometry.Topology.Connected.FinitePartitions
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Topology.Connected.FinitePartitions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 set_option autoImplicit false

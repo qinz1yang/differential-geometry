@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 
 noncomputable section
 

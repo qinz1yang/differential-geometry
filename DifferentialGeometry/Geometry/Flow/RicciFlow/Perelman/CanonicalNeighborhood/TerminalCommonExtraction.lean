@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.CountableTerminalConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AncientGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FixedDomain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 
 set_option autoImplicit false
 noncomputable section

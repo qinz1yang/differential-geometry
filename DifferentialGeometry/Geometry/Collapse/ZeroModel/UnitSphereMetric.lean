@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCoverOrientation
+import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
+import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalSurface
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCoverOrientation
 
 set_option autoImplicit false
 

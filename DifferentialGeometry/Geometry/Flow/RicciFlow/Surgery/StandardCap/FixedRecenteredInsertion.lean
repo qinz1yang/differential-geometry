@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Neck.Recentering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedStaticInsertion
 
 set_option autoImplicit false

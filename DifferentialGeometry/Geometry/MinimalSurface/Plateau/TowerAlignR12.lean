@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngineR12
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4rR12
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSidesR10
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4rR12
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.R11StepAlignR11PL
 
 set_option autoImplicit false

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
 open Set
 open scoped ContDiff

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 import Mathlib.Topology.Connected.Clopen
+import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 
 noncomputable section
 open scoped ContDiff Manifold Topology

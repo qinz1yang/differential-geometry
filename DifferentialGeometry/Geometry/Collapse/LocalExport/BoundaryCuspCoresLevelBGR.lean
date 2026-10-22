@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesChainApplicationsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingLevelOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFnDataBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesChainApplicationsBGR
 
 set_option autoImplicit false
 

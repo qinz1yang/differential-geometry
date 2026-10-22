@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
 import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
+import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
 
 set_option autoImplicit false
 

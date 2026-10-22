@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 noncomputable section
 

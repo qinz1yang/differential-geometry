@@ -1,6 +1,7 @@
+import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 import DifferentialGeometry.Topology.Connected.FiniteEDistance
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
 noncomputable section
 

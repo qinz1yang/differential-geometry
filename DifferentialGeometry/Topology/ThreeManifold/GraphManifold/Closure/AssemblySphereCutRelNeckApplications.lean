@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelNeck
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelNeck
 
 set_option autoImplicit false
 

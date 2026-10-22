@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
+import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 
 noncomputable section
 

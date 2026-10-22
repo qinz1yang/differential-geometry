@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundaryStrips
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeIntervalDiffeomorph
 import DifferentialGeometry.Analysis.Calculus.Interpolation.VerticalInterpolation
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundaryStrips
 
 noncomputable section
 open Set

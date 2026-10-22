@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RescaledPointedSequence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CanonicalPointedMetricControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RescaledPointedSequence
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.Manifold.ULift
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 set_option autoImplicit false
 

@@ -1,5 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Tensor.RSTensor.Field
 import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 
 set_option autoImplicit false

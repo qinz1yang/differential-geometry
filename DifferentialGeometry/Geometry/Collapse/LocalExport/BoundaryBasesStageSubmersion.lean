@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
 
 set_option autoImplicit false
 

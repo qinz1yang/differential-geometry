@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.PointwiseChart
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Neck.PointwiseChart
 
 set_option autoImplicit false
 noncomputable section

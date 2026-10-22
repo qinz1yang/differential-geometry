@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
 import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 
 set_option autoImplicit false
 

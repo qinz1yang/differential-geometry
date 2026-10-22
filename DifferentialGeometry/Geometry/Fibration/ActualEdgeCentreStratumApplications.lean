@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCentreStratum
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementIndexApplications
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
 set_option autoImplicit false
 

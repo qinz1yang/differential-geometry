@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Algebra.Group.Subgroup.Actions
 import Mathlib.GroupTheory.OrderOfElement
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 
 noncomputable section
 

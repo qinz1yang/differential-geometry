@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
 
 set_option autoImplicit false
 

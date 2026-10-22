@@ -1,8 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.JointCostSemicontinuityPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
-import DifferentialGeometry.Geometry.Comparison.DistanceFamily
-import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
+import Mathlib
 import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-import DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 
 set_option autoImplicit false
 noncomputable section

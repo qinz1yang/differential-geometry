@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
 import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
+import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
+import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivative
+import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
 
 set_option autoImplicit false
 

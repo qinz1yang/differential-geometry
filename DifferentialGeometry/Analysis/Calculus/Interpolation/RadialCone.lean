@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialExtension
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 
 noncomputable section
 

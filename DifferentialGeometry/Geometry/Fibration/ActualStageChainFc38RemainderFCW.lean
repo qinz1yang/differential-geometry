@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationFCW
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPiece
 
 set_option autoImplicit false
 

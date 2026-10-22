@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootConductivity
+import Mathlib.Analysis.Matrix.Normed
 import DifferentialGeometry.Analysis.Complex.PowerConjugation
 import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
-import Mathlib.Analysis.Matrix.Normed
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootConductivity
 
 set_option autoImplicit false
 

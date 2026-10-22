@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 

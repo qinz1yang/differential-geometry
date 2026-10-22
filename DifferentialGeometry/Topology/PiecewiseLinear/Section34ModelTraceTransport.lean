@@ -1,4 +1,14 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
 
 open Set Topology
 

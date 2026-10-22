@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTableFinal
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerDPCircleOfPort
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 
 set_option autoImplicit false
 

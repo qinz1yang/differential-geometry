@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
+import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
 import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
+import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
 import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
 
 set_option autoImplicit false
 noncomputable section

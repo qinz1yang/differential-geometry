@@ -1,8 +1,8 @@
+import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
 import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
 import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.Manifold.Components
 
 set_option autoImplicit false
 

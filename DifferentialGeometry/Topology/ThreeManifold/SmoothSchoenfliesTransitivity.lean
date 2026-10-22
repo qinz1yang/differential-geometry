@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
 import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
 

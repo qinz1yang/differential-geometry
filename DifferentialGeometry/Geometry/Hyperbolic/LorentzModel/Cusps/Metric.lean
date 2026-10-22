@@ -1,15 +1,9 @@
+import Mathlib.Geometry.Manifold.Immersion
 import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
+import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates.AffineMetric
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
 
 noncomputable section

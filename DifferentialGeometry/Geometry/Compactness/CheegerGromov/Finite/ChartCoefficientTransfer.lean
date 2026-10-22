@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
 
 set_option autoImplicit false

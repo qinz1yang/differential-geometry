@@ -1,10 +1,19 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+import DifferentialGeometry.Analysis.ODE.Flow.Complete
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
+import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
+import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 open Set Filter
 open scoped Topology Manifold ContDiff

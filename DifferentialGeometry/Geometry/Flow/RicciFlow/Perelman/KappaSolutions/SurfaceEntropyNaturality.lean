@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.VolumeNaturality
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 set_option autoImplicit false
 

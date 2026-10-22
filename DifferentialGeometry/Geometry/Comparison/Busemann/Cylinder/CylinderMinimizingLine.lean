@@ -1,14 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import DifferentialGeometry.Topology.Simplex.VertexFaces
 import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleClassicalDerivative
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleClassicalDerivative
 
 noncomputable section
 open scoped Manifold ContDiff Topology

@@ -3,10 +3,9 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
+import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
 
 set_option autoImplicit false

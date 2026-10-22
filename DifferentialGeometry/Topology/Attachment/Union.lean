@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Basic
 import Mathlib.Topology.Constructions
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.Attachment.Basic
 
 namespace DifferentialGeometry.Topology
 

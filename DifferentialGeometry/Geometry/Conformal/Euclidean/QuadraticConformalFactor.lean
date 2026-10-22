@@ -2,12 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Tactic.Ext
+import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
 
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology

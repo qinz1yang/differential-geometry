@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
 
 open Set Topology
 

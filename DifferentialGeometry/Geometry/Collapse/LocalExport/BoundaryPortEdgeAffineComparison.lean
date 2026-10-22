@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparison
 
 set_option autoImplicit false
 

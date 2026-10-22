@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 set_option autoImplicit false
 

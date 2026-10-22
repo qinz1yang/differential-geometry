@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Quotient
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpression
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalCurvatureEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpression
 
 set_option autoImplicit false
 noncomputable section

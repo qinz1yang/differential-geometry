@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 
 set_option autoImplicit false
 

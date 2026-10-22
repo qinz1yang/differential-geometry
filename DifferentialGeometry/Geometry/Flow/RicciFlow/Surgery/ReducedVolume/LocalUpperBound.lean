@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.TailEstimate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.MetricGaussianTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.EventBase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.CoreEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryScalarFloor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.TailEstimate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.MetricGaussianTail
 
 set_option autoImplicit false
 

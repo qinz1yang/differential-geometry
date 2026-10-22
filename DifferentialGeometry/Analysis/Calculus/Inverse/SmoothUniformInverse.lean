@@ -1,8 +1,8 @@
+import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Analysis.Calculus.Deriv.Prod
 import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 import DifferentialGeometry.Analysis.Calculus.Inverse.UniformInverse
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Analysis.Calculus.Deriv.Prod
 
 noncomputable section
 open Set Filter Topology

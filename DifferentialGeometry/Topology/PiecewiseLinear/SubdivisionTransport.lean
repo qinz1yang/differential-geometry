@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
 import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set
 

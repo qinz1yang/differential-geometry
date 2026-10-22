@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.SegmentLog
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Geometry.Metric.SegmentLog
 
 set_option autoImplicit false
 

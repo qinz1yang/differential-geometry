@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.Alternating.Composition
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+import DifferentialGeometry.Tensor.Alternating.Composition
 
 namespace ContinuousMultilinearMap
 

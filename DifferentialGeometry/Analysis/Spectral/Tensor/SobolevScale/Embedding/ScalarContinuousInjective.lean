@@ -1,7 +1,7 @@
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCoreL2
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 
 open scoped Manifold ContDiff Topology
 

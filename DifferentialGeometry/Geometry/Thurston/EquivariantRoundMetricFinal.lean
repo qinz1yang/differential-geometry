@@ -2,9 +2,6 @@ import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetric
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA2
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricLimit
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricModel
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
 set_option autoImplicit false
 

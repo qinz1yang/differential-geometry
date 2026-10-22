@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneDivergence
 import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
+import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneDivergence
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.DirectionalDrift
 
 noncomputable section

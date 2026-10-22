@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.PuncturedConnected
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import DifferentialGeometry.Topology.PuncturedConnected
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 set_option autoImplicit false
 

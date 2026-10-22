@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ScalarNonnegativeBranch_R2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerTransfer_S21
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BoundaryWiringG2_S16
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerTransfer_S21
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ScalarNonnegativeBranch_R2
 
 set_option autoImplicit false
 

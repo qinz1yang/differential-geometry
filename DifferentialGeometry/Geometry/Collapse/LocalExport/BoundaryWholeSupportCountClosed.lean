@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
 set_option autoImplicit false
 

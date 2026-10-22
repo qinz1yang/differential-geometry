@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 
 set_option autoImplicit false
 

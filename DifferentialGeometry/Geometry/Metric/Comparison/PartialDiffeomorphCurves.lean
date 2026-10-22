@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import Mathlib.Topology.Compactness.LocallyCompact
+import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
 
 set_option autoImplicit false
 

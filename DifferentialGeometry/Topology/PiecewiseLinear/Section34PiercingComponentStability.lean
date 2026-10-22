@@ -3,9 +3,10 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingNonempty
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.Connected.BicollarComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
 
 open Set Topology
 

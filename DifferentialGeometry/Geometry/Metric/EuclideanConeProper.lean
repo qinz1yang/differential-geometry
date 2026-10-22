@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Metric.EuclideanCone
 
 set_option autoImplicit false
 

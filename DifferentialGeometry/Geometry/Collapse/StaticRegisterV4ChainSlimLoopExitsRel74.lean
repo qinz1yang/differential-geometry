@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimLoopExits74
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimLoopCircleZSP35
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimLoopExitsOfDiffeo74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPieceExit74
 
 set_option autoImplicit false
 

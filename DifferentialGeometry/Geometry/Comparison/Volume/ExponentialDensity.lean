@@ -1,7 +1,8 @@
 import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
 import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityJointSmoothness
-import DifferentialGeometry.Geometry.Exponential.Trivialization
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import DifferentialGeometry.Geometry.Exponential.Trivialization
 
 noncomputable section
 

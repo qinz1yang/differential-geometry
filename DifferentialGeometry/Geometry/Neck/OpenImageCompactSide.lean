@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Neck.CompactSide
 import DifferentialGeometry.Geometry.Neck.SpatialRestriction
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
 
 set_option autoImplicit false

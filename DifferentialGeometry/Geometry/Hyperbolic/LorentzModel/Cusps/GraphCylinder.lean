@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 import Mathlib.Topology.Constructions.SumProd
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 
 noncomputable section
 

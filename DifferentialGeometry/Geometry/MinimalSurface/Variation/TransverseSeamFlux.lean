@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.Algebra.Indicator
+import DifferentialGeometry.Bundle.TangentMap
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
 import DifferentialGeometry.Topology.Manifold.CompactCutoff
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Bundle.TangentMap
 
 set_option autoImplicit false
 noncomputable section

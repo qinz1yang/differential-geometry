@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleStageOneApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
 set_option autoImplicit false
 

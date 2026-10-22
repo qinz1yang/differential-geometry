@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEReplacement
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0405
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 
 set_option autoImplicit false
 

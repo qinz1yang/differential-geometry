@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Locality
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
 
 set_option autoImplicit false
 noncomputable section

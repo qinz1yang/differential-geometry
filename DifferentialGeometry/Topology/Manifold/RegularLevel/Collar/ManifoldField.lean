@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
-import DifferentialGeometry.Topology.VectorField.Transport
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+import DifferentialGeometry.Topology.VectorField.Transport
 
 set_option autoImplicit false
 

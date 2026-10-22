@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Compatibility
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Sobolev
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Sobolev
 
 open DifferentialGeometry.Geometry.Curvature
 

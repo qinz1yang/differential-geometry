@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.UniformPairedPacket
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
+import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+import DifferentialGeometry.Geometry.Metric.Approximation.UniformPairedPacket
 
 set_option autoImplicit false
 

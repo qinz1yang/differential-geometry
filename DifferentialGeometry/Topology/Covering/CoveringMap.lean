@@ -5,6 +5,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.Connected.LocallyPathConnected
 import DifferentialGeometry.Topology.Covering.Basic
+import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 
 open Set Function Filter
 open scoped Topology ContDiff

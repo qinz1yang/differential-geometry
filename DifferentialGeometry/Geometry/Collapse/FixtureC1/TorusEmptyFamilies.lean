@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdapted
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 

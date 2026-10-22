@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleProduct
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialCircleProduct
 
 set_option autoImplicit false
 noncomputable section

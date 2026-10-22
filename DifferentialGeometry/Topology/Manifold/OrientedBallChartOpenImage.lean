@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

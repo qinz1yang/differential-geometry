@@ -1,13 +1,11 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.MeasureTheory.Function.Jacobian
+import DifferentialGeometry.Analysis.Calculus.Sard
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+import DifferentialGeometry.Geometry.Curve.Reparametrization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import DifferentialGeometry.Geometry.Submanifold.Gauss
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
-import DifferentialGeometry.Analysis.Calculus.Sard
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
-import Mathlib.MeasureTheory.Function.Jacobian
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory Topology

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.FrozenFrameTrace
+import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.OffDiagonalCurvatureCore
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
 
 open DifferentialGeometry.TensorMetric

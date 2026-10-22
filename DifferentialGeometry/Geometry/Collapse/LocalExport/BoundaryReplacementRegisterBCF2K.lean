@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPiecesBCF2K
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPiecesBCF2K
 
 set_option autoImplicit false
 

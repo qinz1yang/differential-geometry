@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
 noncomputable section
 open scoped ContDiff Manifold Topology

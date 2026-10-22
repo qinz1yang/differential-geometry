@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 
 section
 

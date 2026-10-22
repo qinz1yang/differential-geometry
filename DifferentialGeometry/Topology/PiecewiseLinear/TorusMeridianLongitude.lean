@@ -4,10 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.FundamentalGroup.CyclicProductMap
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
 
 open Set Topology
 open scoped ContinuousMap

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimLoopPiece74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimIntervalFaces74
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimLoopPiece74
 
 set_option autoImplicit false
 

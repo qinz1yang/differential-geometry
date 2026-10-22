@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.LineDeriv
-import DifferentialGeometry.Topology.Algebra.Module.AffineLimit
 import DifferentialGeometry.Geometry.Affine.PlaneRigidity
+import DifferentialGeometry.Topology.Algebra.Module.AffineLimit
 
 open scoped Topology
 

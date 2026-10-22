@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Flow.ForwardInvariant
 import Mathlib.Topology.Order.DenselyOrdered
+import DifferentialGeometry.Topology.Flow.ForwardInvariant
 
 open Set
 

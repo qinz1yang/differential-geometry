@@ -1,12 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TerminalConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FixedDomain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TerminalConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
-import DifferentialGeometry.Geometry.Metric.ModelChange
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
 
 set_option autoImplicit false
 noncomputable section

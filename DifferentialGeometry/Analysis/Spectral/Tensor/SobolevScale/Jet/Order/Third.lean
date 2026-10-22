@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Second
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Second
 
 set_option autoImplicit false
 

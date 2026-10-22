@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
 
 set_option autoImplicit false
 

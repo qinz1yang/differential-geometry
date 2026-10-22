@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Arsinh
+import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 
 set_option autoImplicit false
 noncomputable section

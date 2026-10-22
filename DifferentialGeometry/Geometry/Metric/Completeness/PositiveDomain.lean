@@ -1,9 +1,7 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import DifferentialGeometry.Geometry.Metric.CompactDerivative
 import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 set_option autoImplicit false
 

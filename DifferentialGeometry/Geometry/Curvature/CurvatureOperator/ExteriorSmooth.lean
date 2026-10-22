@@ -1,8 +1,14 @@
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Spacetime
+import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphismRegularity
+import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
 import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Spacetime
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 
 set_option autoImplicit false
 

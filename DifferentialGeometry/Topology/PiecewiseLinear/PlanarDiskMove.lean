@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 
 open Set
 

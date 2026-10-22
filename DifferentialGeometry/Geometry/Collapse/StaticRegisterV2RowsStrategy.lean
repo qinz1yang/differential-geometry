@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2ValidityRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
 
 set_option autoImplicit false

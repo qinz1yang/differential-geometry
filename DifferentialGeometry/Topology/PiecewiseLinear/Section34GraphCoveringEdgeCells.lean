@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34EdgeGraphRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedEdgeCells
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedPiercedCells
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedEdgeCells
 
 open Set Topology
 

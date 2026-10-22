@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GeodesicKernel_S75
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.GeodesicKernel_S75
 
 set_option autoImplicit false
 

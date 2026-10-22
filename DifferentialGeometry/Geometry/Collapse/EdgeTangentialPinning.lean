@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
 import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
 import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 set_option autoImplicit false

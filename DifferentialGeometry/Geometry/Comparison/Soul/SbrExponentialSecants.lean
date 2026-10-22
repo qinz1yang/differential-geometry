@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 
 set_option autoImplicit false
 

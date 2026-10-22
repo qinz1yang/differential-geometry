@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroExit74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ZeroDomainsOfExits74Consumer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 
 set_option autoImplicit false
 

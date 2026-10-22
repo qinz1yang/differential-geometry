@@ -1,10 +1,8 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 set_option autoImplicit false
 noncomputable section

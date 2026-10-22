@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCoverVolume
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
 
 set_option autoImplicit false
 

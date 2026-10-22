@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
 
 set_option autoImplicit false
 noncomputable section

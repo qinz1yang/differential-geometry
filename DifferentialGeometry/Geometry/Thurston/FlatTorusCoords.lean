@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.FibreDiffeo
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+import DifferentialGeometry.Topology.Manifold.FibreDiffeo
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 set_option autoImplicit false

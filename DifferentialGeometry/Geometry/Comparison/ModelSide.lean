@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import Mathlib.Analysis.SpecialFunctions.Arcosh
+import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
 set_option autoImplicit false
 

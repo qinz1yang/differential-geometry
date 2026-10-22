@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Analytic.GaussianMollifierF3B1
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Analytic.GaussianMollifierF3B1
 
 set_option autoImplicit false
 

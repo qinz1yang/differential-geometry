@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.InwardCollarOutwardization
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import DifferentialGeometry.Topology.VectorField.CollarExtension
 
 set_option autoImplicit false
 noncomputable section

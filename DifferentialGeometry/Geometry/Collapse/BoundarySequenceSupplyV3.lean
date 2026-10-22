@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketRestBFR
 import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModelV2
+import DifferentialGeometry.Geometry.Collapse.BoundaryPacketRestBFR
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
 
 set_option autoImplicit false
 

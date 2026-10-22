@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.JetComparison
-import DifferentialGeometry.Geometry.Operator.GradientPerturbation
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Operator.GradientPerturbation
+import DifferentialGeometry.Geometry.Operator.JetComparison
+import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 
 set_option autoImplicit false
 noncomputable section

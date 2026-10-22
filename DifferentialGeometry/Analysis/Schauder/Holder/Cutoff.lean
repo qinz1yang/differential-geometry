@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 
 noncomputable section
 open Set

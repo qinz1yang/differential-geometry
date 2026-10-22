@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroFaceExplicitJN74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 
 set_option autoImplicit false
 

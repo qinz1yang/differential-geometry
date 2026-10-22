@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapGluing
-import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
 import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
+import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
+import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapGluing
 
 noncomputable section
 

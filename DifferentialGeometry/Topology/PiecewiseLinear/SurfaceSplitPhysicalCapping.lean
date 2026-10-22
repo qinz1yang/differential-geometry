@@ -3,12 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+import DifferentialGeometry.Topology.Connected.Separation
 import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskAnnulus
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCapping
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitRealization
-import DifferentialGeometry.Topology.Connected.Separation
 
 open Set Topology
 

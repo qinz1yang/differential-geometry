@@ -1,8 +1,13 @@
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
 import DifferentialGeometry.Bundle.Equiv
 import DifferentialGeometry.Bundle.Hom
 import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
 import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Duality
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Tensor.RSTensor.Defs
 

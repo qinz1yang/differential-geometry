@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Homology.TetrahedronBoundary
 import DifferentialGeometry.Topology.Homology.TriangleRayComplement
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroHomologyMaps
 
 noncomputable section
 

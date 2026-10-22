@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceInessentialFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceDiskCancellation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceDiskTraceDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceInessentialFilling
 
 open Set
 

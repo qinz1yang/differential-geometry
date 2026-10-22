@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleQuadraticFamily
-import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
 import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
+import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
+import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleQuadraticFamily
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace

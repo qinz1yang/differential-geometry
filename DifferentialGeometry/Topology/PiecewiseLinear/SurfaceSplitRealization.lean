@@ -3,7 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCapping
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Data.Fin.SuccPredOrder
+import Mathlib.Topology.Instances.ENat
+import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
 
 open Set
 

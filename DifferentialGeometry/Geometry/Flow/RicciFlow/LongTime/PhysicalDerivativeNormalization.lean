@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
-import DifferentialGeometry.Geometry.Measure.BallComparison
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 
 set_option autoImplicit false
 

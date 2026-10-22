@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameRegularity
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Distance.FiniteDifferential
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameRegularity
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
 
 set_option autoImplicit false
 

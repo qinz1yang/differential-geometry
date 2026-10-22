@@ -1,8 +1,7 @@
+import Mathlib.Topology.Order.LiminfLimsup
 import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.WeakLimit
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Subsets
-import Mathlib.Topology.Order.LiminfLimsup
 
 noncomputable section
 open Set Filter MeasureTheory

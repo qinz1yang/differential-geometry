@@ -1,5 +1,10 @@
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 set_option autoImplicit false
 

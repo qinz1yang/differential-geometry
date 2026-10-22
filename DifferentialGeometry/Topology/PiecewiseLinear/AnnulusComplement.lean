@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
 
 open Set
 

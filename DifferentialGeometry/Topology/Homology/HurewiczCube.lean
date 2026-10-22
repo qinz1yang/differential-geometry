@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.GroupTheory.Perm.Sign
@@ -11,6 +10,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fin.VecNotation
+import DifferentialGeometry.Topology.Homology.IntegralChainMaps
 
 noncomputable section
 

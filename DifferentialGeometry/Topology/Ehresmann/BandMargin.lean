@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.SmoothLift
 import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 set_option autoImplicit false
 

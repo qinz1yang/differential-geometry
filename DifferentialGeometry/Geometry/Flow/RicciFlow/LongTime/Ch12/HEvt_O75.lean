@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkTransfer_O75
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HNewLim_O68
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeamImage_CX4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterface
 
 set_option autoImplicit false
 

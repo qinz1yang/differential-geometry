@@ -2,8 +2,8 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
+import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
 
 open RealInnerProductSpace InnerProductSpace Filter
 open scoped Topology

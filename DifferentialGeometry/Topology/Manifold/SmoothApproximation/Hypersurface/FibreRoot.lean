@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.SliceCorestrict
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.SliceCorestrict
 
 set_option autoImplicit false
 

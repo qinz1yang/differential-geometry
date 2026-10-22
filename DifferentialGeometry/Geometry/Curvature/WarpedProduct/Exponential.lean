@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Connection.WarpedProduct
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
+import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 set_option autoImplicit false
 noncomputable section

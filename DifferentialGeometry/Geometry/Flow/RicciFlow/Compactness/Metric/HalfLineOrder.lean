@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
+import Mathlib
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
 
 noncomputable section
 

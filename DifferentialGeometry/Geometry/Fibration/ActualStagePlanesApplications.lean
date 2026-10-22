@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStageEdgePlanes
 import DifferentialGeometry.Geometry.Fibration.ActualStageSlimPlanes
 

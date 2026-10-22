@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 open Set Manifold Filter
 open scoped Manifold ContDiff Topology

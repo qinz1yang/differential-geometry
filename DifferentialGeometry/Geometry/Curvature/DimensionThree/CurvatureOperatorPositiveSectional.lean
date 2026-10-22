@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 import Mathlib.Analysis.Matrix.Order
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
 
 set_option autoImplicit false
 

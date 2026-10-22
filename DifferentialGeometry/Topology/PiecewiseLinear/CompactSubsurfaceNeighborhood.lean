@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees

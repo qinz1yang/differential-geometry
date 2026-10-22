@@ -1,16 +1,16 @@
-import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopyComposition
-import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
 import Mathlib.Analysis.Calculus.Deriv.Basic
-import DifferentialGeometry.Topology.Diffeomorph.DisjointSupport
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.External.Schoenflies.Plane
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.LinearAlgebra.Pi
+import DifferentialGeometry.Analysis.Calculus.SmoothMax
+import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
+import DifferentialGeometry.External.Schoenflies.Plane
+import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopyComposition
+import DifferentialGeometry.Topology.Diffeomorph.DisjointSupport
+import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
+import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
 
 section
 open scoped ContDiff Manifold

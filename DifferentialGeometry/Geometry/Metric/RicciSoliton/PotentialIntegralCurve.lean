@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.ODE.GradientFlow
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 
 set_option autoImplicit false

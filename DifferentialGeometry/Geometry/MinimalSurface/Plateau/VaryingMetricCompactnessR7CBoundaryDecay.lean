@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CRotation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CDecay
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Rotation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryCap
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CDecay
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CRotation
 
 set_option autoImplicit false
 

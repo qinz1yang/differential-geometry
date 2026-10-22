@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 
 noncomputable section
 

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 
 set_option autoImplicit false
 

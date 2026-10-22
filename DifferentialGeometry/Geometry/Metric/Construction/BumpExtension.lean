@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 open DifferentialGeometry.Geometry.Curvature
 

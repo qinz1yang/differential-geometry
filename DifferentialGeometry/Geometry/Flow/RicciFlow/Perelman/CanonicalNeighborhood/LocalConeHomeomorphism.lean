@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import Mathlib.Topology.Algebra.GroupWithZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceConeEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
+import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
 
 section
 

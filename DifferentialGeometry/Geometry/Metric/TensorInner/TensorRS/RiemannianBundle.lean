@@ -1,14 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import Mathlib.Analysis.LocallyConvex.Bounded
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
@@ -16,6 +5,18 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Riemannian
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 noncomputable section
 

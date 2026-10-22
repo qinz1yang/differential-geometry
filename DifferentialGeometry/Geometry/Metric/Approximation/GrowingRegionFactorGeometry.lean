@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 
 set_option autoImplicit false
 

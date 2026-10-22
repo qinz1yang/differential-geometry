@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHalfspaceCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskStraightening
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHalfspaceCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 open Set Topology
 

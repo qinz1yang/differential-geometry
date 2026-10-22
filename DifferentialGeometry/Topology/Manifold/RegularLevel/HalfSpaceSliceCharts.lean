@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
 
 set_option autoImplicit false
 noncomputable section

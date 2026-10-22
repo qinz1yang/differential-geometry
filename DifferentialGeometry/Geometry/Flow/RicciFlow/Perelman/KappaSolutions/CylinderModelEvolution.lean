@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
 section
 set_option autoImplicit false

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurve
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.Connection.AlongCurve
 
 noncomputable section
 

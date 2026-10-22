@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
 
 set_option autoImplicit false

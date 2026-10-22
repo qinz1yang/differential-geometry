@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFacetComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
 
 open Set
 

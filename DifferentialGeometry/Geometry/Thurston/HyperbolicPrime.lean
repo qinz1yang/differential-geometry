@@ -1,14 +1,6 @@
-import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 import DifferentialGeometry.Geometry.Thurston.FlatPrime
+import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 
 set_option autoImplicit false
 

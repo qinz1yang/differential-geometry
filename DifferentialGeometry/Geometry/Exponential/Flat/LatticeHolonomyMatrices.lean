@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.GroupTheory.OrderOfElement
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
 set_option autoImplicit false
 

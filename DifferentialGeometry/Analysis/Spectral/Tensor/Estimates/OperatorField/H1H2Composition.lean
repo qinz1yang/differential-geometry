@@ -1,10 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H1L6
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H1L6
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise

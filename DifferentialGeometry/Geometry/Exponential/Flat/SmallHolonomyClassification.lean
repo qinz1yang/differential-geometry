@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
-import DifferentialGeometry.Geometry.Exponential.Flat.HolonomyCardinality
 import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import DifferentialGeometry.Geometry.Exponential.Flat.HolonomyCardinality
+import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
 
 set_option autoImplicit false
 

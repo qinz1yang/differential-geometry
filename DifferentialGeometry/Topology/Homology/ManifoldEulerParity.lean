@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Homology.ClosedManifold
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 import DifferentialGeometry.Topology.Morse.Affine
+import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
 
 set_option autoImplicit false
 noncomputable section

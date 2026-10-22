@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarPhysicalArc
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+import DifferentialGeometry.Analysis.Elliptic.Planar.PolarPhysicalArc
 
 set_option autoImplicit false
 

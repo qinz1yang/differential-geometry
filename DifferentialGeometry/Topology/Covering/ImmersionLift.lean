@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Covering.SmoothLift
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Topology.Homotopy.Lifting
 
 noncomputable section
 open Set Filter Topology Manifold

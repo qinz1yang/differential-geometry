@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Punctures.ChartDiskRetract
 import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
 import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
 
 open CategoryTheory Limits Set
 open scoped ContinuousMap

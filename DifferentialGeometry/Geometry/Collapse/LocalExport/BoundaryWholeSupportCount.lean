@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 
 set_option autoImplicit false

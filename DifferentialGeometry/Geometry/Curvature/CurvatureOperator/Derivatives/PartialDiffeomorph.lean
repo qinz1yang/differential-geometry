@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+import Mathlib.Geometry.Manifold.Riemannian.PathELength
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 noncomputable section

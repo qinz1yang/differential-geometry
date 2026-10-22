@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 

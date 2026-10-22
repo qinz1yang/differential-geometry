@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
 import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
-import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 
 set_option autoImplicit false
 

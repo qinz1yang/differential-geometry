@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.HalfCollarOfEmbeddingHCOL
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyHalfCollar
-import DifferentialGeometry.Topology.Manifold.ImmersionBoundaryOpenHCOL
-import DifferentialGeometry.Topology.Manifold.ImmersionPartialDiffeomorphHCOL
 
 set_option autoImplicit false
 noncomputable section

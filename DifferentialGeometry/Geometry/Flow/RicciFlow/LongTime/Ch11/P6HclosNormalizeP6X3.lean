@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeFullP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosGFirstExitP6M4
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Initial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeFullP6X3
 
 set_option autoImplicit false
 

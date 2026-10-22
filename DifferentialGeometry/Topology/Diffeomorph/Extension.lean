@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.Restriction
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Logic.Equiv.Basic
+import DifferentialGeometry.Topology.Diffeomorph.Restriction
 
 open scoped ContDiff Manifold Topology
 

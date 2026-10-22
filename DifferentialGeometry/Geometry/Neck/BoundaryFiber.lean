@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
+import DifferentialGeometry.Geometry.Neck.Chart
 
 noncomputable section
 open Set Topology

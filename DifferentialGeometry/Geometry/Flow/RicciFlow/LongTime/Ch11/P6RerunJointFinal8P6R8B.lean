@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunPrefixDecP6R8
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalPlusP6HF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateHICgFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CloseLateKappaOnlyP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestFinalP6HR
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizeP6X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunPrefixDecP6R8
 
 set_option autoImplicit false
 

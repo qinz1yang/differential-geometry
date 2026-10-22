@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 
 noncomputable section
 

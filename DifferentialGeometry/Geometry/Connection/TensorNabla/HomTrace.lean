@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 import Mathlib.Analysis.InnerProductSpace.Trace
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 
 noncomputable section
 

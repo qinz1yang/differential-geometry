@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 
 noncomputable section
 

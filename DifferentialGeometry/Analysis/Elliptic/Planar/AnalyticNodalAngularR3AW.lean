@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalJetsR3AW
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalJetsR3AW
 
 set_option autoImplicit false
 

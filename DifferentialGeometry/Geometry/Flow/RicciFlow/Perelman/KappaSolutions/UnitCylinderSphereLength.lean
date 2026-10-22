@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderLength
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereAntipodalLength
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderLength
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.RoughDimensionCompactness
 import DifferentialGeometry.Geometry.Comparison.LocalRoughDimension
+import DifferentialGeometry.Topology.MetricSpace.RoughDimensionCompactness
 
 set_option autoImplicit false
 

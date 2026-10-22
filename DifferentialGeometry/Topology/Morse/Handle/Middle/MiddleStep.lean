@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Cancellation
 
 open Set Filter

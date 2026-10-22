@@ -1,8 +1,7 @@
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
 import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 noncomputable section
 

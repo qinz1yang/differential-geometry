@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
 import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
+import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
 import DifferentialGeometry.Topology.Simplex.Cone
 
 noncomputable section

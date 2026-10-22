@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
-import DifferentialGeometry.Topology.Manifold.SigmaOrientation
 import Mathlib.Topology.LocallyConstant.Basic
+import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.Manifold.SigmaOrientation
 
 set_option autoImplicit false
 noncomputable section

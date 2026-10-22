@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.ConformalScalar
 import DifferentialGeometry.Geometry.Operator.ParallelPotential
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_smul_self)

@@ -1,9 +1,7 @@
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundTwoSphere
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveRoundness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
 
 set_option autoImplicit false
 

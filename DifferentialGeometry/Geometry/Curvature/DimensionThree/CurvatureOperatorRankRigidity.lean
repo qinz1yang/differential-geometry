@@ -1,8 +1,7 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.KernelMotion
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 import Mathlib.LinearAlgebra.Matrix.Rank
+import DifferentialGeometry.Bundle.SmoothSubbundle.KernelMotion
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
 
 set_option autoImplicit false
 

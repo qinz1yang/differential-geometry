@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Geometry.Curvature.LeastRicciOverlap
 import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Neck.Chart
 
 noncomputable section
 open Set Bundle

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialPreparedRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
 
 set_option autoImplicit false
 noncomputable section

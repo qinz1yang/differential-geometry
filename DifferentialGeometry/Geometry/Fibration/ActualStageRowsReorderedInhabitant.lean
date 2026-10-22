@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetReordered
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp01Reordered
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReorderedInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetReordered
 
 set_option autoImplicit false
 

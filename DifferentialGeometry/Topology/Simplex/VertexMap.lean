@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.LinearAlgebra.AffineSpace.Independent
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.ContinuousMap.Basic
+import DifferentialGeometry.Topology.Simplex.Coordinates
 
 set_option autoImplicit false
 noncomputable section

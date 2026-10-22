@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCenterDefect_O7
-import DifferentialGeometry.Geometry.Curvature.LocalPullbackRicci
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 
 set_option autoImplicit false
 

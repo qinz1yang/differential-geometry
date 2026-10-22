@@ -1,4 +1,5 @@
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
 import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 

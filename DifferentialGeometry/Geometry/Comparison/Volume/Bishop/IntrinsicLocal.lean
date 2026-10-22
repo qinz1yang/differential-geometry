@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.JacobiLocal
 
 open DifferentialGeometry.Geometry.Curvature
 

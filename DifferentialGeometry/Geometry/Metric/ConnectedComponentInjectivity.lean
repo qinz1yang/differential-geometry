@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

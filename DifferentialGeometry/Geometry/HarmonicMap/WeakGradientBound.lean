@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Coercivity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Retraction
+import DifferentialGeometry.Geometry.Metric.Pullback.Coercivity
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

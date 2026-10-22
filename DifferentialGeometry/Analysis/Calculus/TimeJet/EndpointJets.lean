@@ -1,4 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 
 set_option autoImplicit false

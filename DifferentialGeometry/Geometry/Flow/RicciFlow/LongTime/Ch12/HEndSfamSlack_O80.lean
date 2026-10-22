@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndSfamWired_O74
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndWired_O74
 
 set_option autoImplicit false
 

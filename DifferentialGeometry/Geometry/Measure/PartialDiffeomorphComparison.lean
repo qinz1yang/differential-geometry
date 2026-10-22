@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
 noncomputable section

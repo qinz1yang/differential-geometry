@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import Mathlib.Topology.Separation.Connected
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
 set_option autoImplicit false
 

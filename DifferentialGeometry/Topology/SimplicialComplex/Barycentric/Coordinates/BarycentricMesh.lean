@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
 
 namespace DifferentialGeometry.Topology.Engulfing
 

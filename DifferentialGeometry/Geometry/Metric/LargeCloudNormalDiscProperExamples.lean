@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ActualNormalDiscProper
 import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscExamples
+import DifferentialGeometry.Topology.Manifold.ActualNormalDiscProper
 
 set_option autoImplicit false
 noncomputable section

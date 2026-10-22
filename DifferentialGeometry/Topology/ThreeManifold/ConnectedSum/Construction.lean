@@ -1,10 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 open scoped Manifold ContDiff
 

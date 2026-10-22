@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 noncomputable section
 

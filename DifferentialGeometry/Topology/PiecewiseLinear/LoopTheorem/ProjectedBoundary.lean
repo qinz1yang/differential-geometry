@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCoverProjection
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLocalEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCoverProjection
 
 open Set Topology
 

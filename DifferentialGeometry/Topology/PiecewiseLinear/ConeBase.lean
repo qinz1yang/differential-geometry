@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 
 open Set Topology
 

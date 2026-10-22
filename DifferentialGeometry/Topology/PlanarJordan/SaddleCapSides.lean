@@ -1,9 +1,7 @@
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+import DifferentialGeometry.Topology.Connected.ComponentIn
 import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Connected.Frontier
+import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
 
 open Set Schoenflies
 open scoped ContDiff Manifold

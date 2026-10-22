@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.SmoothExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Profile
 import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
 import DifferentialGeometry.Geometry.Metric.RadialField
 import DifferentialGeometry.Geometry.Metric.RoundNormal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Profile
 
 noncomputable section
 

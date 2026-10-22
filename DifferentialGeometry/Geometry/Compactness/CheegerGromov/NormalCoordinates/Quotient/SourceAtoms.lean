@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Topology.Attachment.ChartMap
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ActiveAtoms
+import DifferentialGeometry.Topology.Attachment.ChartMap
 
 set_option autoImplicit false
 noncomputable section

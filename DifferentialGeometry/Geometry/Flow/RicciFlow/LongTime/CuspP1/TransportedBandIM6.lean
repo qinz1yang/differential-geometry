@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftCriterionIM6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
 
 set_option autoImplicit false
 noncomputable section

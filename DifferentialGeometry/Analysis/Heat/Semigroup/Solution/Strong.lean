@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.MildEquation
-import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
+import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
+import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.MildEquation
 
 noncomputable section
 

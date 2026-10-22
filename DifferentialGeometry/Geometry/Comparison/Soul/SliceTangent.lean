@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
 
 set_option autoImplicit false
 

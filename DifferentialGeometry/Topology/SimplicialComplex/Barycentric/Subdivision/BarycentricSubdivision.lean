@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChainWeights
 import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 import Mathlib.Data.Fintype.Powerset
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChainWeights
 
 namespace DifferentialGeometry.Topology.Engulfing
 

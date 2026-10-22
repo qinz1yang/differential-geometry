@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStagedBSTD1
 import DifferentialGeometry.Geometry.Collapse.BoundaryStaticProductBranchBBS
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentDoubleCuspBSTD1
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
 
 set_option autoImplicit false
 

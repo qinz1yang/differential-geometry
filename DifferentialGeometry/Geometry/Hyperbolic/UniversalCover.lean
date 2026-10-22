@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.HyperbolicSpaceForm
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
 noncomputable section
 

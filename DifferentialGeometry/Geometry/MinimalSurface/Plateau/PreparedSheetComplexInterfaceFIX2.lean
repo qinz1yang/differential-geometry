@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotionFIX2
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCons2FIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotionFIX2
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexSubdivFIX2
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 

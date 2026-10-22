@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickJetsMain_S36
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitExtraction_CX6
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.VolumeInjectivity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ConnectedComponent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickJetsDefect_S36
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickJetsSeed_S36
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitCompactness_CX6
 
 set_option autoImplicit false
 

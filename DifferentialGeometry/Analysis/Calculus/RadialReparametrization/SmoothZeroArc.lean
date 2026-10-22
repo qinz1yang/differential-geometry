@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.RadialReparametrization
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Lean.Elab.Tactic.Omega
+import DifferentialGeometry.Analysis.Calculus.RadialReparametrization
 
 set_option autoImplicit false
 

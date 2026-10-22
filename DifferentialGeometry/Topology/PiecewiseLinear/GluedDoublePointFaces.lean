@@ -3,10 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.Derived
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 
 open Set Topology Metric
 

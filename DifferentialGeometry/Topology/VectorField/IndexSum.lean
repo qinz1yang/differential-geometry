@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
 import Mathlib.Algebra.BigOperators.Finprod
+import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
 
 set_option autoImplicit false
 noncomputable section

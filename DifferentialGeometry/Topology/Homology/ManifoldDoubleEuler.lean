@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Homology.DoubleEuler
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
-import DifferentialGeometry.Topology.Homology.Manifold
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 import DifferentialGeometry.Topology.Double.SeamNeighborhood
+import DifferentialGeometry.Topology.Homology.DoubleEuler
+import DifferentialGeometry.Topology.Homology.Manifold
+import DifferentialGeometry.Topology.Homology.ManifoldBoundary
+import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 
 set_option autoImplicit false
 noncomputable section

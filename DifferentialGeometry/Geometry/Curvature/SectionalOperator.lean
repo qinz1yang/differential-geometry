@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 set_option autoImplicit false
 noncomputable section

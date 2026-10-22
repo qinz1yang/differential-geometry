@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimDomainComponents74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 
 set_option autoImplicit false

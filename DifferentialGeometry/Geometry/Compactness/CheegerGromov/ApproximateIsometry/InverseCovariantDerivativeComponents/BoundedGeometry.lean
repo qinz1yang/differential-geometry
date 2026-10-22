@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseChartConvergence.BoundedGeometry
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.BoundedGeometry
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower

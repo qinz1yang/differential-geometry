@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProjection
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 

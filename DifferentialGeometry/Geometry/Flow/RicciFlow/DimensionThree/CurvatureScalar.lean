@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 
 noncomputable section
 

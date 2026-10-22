@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 set_option autoImplicit false

@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Heather Macbeth
 Coauthors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Alternating.Composition
 import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
@@ -14,6 +13,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Data.Bundle
+import DifferentialGeometry.Tensor.Alternating.Composition
 
 noncomputable section
 

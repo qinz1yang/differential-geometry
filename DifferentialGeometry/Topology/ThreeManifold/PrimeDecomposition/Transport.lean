@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
 
 set_option autoImplicit false
 

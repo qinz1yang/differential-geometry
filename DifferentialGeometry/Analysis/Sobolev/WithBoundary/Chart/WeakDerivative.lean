@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.Normed.Module.Completion
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 
 noncomputable section
 

@@ -3,10 +3,8 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Algebra.Group.TwoElementFreeProduct
 import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
 import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
-import DifferentialGeometry.Topology.VanKampen.HomotopyEquivalentFreeProductCover
 
 set_option autoImplicit false
 

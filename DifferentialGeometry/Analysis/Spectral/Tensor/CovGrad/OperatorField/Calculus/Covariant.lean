@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)

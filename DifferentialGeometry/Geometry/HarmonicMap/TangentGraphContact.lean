@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
 
 set_option autoImplicit false
 

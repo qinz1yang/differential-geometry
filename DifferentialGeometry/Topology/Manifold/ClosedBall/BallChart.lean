@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 set_option autoImplicit false
 noncomputable section

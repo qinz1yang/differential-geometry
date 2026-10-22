@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedLowerSemicontinuity
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
 import Mathlib.Topology.Algebra.InfiniteSum.Real
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 import Mathlib.Geometry.Manifold.Metrizable
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+import DifferentialGeometry.Analysis.Integration.Integral.WeightedLowerSemicontinuity
+import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
 
 section
 

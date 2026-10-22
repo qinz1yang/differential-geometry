@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.MetricSpace.HolderNorm
+import Mathlib.Topology.MetricSpace.Snowflaking
 
 noncomputable section
 

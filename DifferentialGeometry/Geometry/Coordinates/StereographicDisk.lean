@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 
 noncomputable section
 

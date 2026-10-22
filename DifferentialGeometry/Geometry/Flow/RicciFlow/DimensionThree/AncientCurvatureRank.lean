@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRankTrichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRankTrichotomy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
 
 set_option autoImplicit false
 noncomputable section

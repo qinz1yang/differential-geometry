@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeBasepoint
 
 noncomputable section
 

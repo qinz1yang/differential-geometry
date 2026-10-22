@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainConsumersAtDRFCW
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGateFinalJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGateUniverseFCW
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07FibreTypes
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalBases
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07FibreTypes
 
 set_option autoImplicit false
 

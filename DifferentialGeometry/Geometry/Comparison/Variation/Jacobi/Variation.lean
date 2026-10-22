@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 
 open Filter

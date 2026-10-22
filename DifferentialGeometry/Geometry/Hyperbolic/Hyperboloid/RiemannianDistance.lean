@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeodesic
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
 noncomputable section
 

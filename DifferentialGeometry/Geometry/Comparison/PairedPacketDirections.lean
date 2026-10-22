@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 import DifferentialGeometry.Geometry.Comparison.HingeDirections
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
 import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
+import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
 
 set_option autoImplicit false
 

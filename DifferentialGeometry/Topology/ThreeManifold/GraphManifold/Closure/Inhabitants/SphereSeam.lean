@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapping
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapping
 
 set_option autoImplicit false
 

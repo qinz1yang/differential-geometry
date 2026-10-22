@@ -1,6 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegularity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.Calculus.FDeriv.Const
@@ -8,6 +5,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegularity
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 noncomputable section
 

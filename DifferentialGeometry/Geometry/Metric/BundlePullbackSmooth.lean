@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import DifferentialGeometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Metric.BundlePullback
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
 noncomputable section
 

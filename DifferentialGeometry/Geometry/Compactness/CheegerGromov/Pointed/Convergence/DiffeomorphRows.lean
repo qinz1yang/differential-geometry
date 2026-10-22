@@ -1,6 +1,7 @@
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.OpenEmbedding
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 

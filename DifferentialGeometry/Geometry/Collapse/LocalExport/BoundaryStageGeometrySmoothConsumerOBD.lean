@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmoothOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverConsumerOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsConsumerOBD
 
 set_option autoImplicit false
 

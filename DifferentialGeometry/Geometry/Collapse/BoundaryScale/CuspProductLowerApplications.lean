@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
 
 set_option autoImplicit false
 

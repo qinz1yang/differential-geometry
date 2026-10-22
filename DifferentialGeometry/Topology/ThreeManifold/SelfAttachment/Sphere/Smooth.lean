@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Collar
+import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
 
 set_option autoImplicit false
 noncomputable section

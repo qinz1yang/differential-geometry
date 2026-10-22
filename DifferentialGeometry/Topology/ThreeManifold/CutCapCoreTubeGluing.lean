@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCollaredQuotientGluing
+import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepQuotient
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ParabolicScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTerminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ParabolicScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTerminal
 
 set_option autoImplicit false
 noncomputable section

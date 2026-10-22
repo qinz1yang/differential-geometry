@@ -1,9 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
-import DifferentialGeometry.Topology.ProjectiveSpace.AffineThreeBall
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
 
 section
 open private capCore_of_puncturedProjectiveDiffeomorph from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 
 noncomputable section
 open Set Function Filter Bundle

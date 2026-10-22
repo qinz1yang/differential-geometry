@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
 set_option autoImplicit false
 noncomputable section

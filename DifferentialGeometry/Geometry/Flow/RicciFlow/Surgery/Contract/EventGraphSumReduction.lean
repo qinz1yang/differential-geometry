@@ -1,5 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GraphSumGluingReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEvent
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Order.Interval.Set.IsoIoo
+import Mathlib.Topology.Separation.Connected
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
 
 noncomputable section
 

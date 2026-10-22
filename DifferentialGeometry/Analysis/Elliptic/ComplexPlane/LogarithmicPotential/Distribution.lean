@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 noncomputable section
 

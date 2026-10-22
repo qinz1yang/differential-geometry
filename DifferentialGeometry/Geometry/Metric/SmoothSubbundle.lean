@@ -1,7 +1,8 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Hom
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
+import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
 
 set_option autoImplicit false
 

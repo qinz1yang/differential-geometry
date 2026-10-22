@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvature_S41
+import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SectionalFromCurvatureBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterCurvature_S41
 
 set_option autoImplicit false
 noncomputable section

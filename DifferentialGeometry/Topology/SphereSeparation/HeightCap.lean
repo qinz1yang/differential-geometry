@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightExtremum
 import DifferentialGeometry.Topology.Morse.ExtremumIndex
 import DifferentialGeometry.Topology.Morse.QuadraticSublevel
+import DifferentialGeometry.Topology.SphereSeparation.HeightExtremum
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

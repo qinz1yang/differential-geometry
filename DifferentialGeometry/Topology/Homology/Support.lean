@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homology.SingularSubcomplex
 import Mathlib.Algebra.Category.ModuleCat.Products
 import Mathlib.Algebra.Homology.ConcreteCategory
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+import DifferentialGeometry.Topology.Homology.SingularSubcomplex
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 

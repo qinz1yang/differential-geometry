@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
 noncomputable section
 

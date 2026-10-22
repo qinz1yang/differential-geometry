@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Dual
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicReaction
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicReaction
 
 open Set Filter
 open scoped Topology InnerProductSpace ContDiff

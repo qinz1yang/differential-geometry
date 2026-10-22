@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceLocalCGv3_O59
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA2Inputs_O45
-import DifferentialGeometry.Geometry.Measure.BallComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceLocalCGv3_O59
 
 set_option autoImplicit false
 

@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.PuncturedBoundaryAtlas
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
 
 noncomputable section

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileCapJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DerivativeAssembly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DerivativeAssemblyW1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileCapJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleMain
 
 set_option autoImplicit false

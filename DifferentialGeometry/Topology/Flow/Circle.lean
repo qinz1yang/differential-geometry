@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import DifferentialGeometry.Topology.Flow.PeriodicOrbit
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 open Set
 open scoped Manifold ContDiff

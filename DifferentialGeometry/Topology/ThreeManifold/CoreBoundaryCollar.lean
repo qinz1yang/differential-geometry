@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 set_option autoImplicit false
 noncomputable section

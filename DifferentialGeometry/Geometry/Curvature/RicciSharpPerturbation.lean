@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.SharpCovectorPerturbation
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

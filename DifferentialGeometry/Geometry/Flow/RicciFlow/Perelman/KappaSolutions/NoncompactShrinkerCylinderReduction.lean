@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverScaling
+import DifferentialGeometry.Geometry.Metric.PullbackScaling
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Topology.Covering.CylinderQuotientModels
 import DifferentialGeometry.Topology.Covering.CylindricalModel
+import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 
 set_option autoImplicit false

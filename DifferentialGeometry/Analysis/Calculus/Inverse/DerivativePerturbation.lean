@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Normed.Operator.Prod
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
 set_option autoImplicit false
 

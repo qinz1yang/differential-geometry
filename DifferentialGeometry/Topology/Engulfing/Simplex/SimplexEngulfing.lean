@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrismTransport
 import DifferentialGeometry.Topology.Engulfing.Prism.PrismColumns
-import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrismTransport
 
 namespace DifferentialGeometry.Topology.Engulfing
 

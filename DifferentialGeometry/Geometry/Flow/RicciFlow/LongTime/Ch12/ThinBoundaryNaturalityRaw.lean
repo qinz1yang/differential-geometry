@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 
 set_option autoImplicit false
 

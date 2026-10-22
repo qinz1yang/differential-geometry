@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Heat.Kernel.PointwiseForcing
-import DifferentialGeometry.Analysis.Heat.Kernel.DuhamelBound
 import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.Topology.UniformSpace.HeineCantor
+import DifferentialGeometry.Analysis.Heat.Kernel.DuhamelBound
+import DifferentialGeometry.Analysis.Heat.Kernel.PointwiseForcing
 
 noncomputable section
 

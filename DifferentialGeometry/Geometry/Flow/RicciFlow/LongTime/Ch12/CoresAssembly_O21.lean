@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchMono_O15
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TimeSmoothingDomain_CX5
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 set_option autoImplicit false
 

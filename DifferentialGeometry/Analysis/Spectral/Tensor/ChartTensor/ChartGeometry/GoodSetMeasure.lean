@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
 
 open DifferentialGeometry.Geometry.Connection
 

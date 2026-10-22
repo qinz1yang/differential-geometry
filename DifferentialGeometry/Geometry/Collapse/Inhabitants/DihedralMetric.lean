@@ -1,10 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 
 set_option autoImplicit false
 

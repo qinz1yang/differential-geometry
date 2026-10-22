@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

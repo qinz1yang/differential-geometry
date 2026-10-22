@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LipschitzScaleSelectionFinite
+import Mathlib.MeasureTheory.Covering.Vitali
+import Mathlib.Topology.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 

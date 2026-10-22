@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchors
 import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchors
 
 set_option autoImplicit false
 open DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullback
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 set_option autoImplicit false
 

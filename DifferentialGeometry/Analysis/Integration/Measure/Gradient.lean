@@ -1,11 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
 import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
+import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 noncomputable section
 

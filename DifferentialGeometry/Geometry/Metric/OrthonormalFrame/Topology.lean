@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Torsor
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Topology.Algebra.Group.Basic
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Torsor
 
 noncomputable section
 

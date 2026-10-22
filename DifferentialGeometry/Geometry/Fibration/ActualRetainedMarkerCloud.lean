@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivativeApplications
+import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 import DifferentialGeometry.Geometry.Metric.ActualCloudSupportScale
 
 set_option autoImplicit false

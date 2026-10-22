@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
+import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 
 open DifferentialGeometry.Geometry.Curvature

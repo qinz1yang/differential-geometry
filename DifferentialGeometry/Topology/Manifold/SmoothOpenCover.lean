@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
-import DifferentialGeometry.Topology.Manifold.InteriorCoordinates
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InteriorCoordinates
+import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 
 noncomputable section
 open Set Filter Topology Manifold

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Curvature.AmbientNeckChartLeastRicci
 
 noncomputable section

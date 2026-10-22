@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 
 set_option autoImplicit false

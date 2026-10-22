@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.BilinearRegularity
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.H1ComplTendsto
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.MemWkpTwoTwo
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.HigherOrder
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Linearity
 
 open DifferentialGeometry.Geometry.Curvature
 

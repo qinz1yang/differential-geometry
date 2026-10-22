@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 open Set Metric Topology Schoenflies
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelSphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelProfile
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelRadial
 
 set_option autoImplicit false
 

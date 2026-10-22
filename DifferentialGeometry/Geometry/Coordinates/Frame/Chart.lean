@@ -1,12 +1,12 @@
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Tensor.Coordinates.ModelBasis
 
 noncomputable section
 

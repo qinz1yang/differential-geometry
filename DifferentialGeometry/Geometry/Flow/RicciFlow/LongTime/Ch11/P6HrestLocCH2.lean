@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestNoJ10P6JB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalLocP6KT2c
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunEvent8LocP6KT2c
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestLocP6KT2c
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilHnDefsCH2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalLocP6KT2c
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelPropsTruncP6KT2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6RerunEvent8LocP6KT2c
 
 set_option autoImplicit false
 

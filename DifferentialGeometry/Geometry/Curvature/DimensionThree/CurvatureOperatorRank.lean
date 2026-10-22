@@ -1,6 +1,6 @@
+import Mathlib.LinearAlgebra.Matrix.Rank
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import Mathlib.LinearAlgebra.Matrix.Rank
 
 set_option autoImplicit false
 

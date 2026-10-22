@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleAugmentation
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeBarycentricApproximation
 
 namespace DifferentialGeometry.Topology.Engulfing
 

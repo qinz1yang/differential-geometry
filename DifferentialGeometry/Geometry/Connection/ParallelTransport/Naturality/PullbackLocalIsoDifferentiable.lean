@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false

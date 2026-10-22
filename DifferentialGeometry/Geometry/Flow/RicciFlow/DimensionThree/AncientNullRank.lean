@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientNullPlane
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
 
 set_option autoImplicit false
 

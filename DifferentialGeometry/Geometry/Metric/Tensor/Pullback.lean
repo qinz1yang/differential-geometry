@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 set_option autoImplicit false
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalBases
 import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartCircle
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartEdge
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainReplacement
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 
 set_option autoImplicit false
 

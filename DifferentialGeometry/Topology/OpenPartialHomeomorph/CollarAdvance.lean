@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 
 set_option autoImplicit false
 

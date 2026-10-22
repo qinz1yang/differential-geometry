@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 
 set_option autoImplicit false
 

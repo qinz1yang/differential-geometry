@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
 noncomputable section
 

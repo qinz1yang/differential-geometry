@@ -1,5 +1,6 @@
+import Mathlib
 import DifferentialGeometry.Bundle.ProjectiveSpace.Tautological
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 
 set_option autoImplicit false

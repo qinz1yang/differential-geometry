@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OutgoingSurvivor_CX2
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
 set_option autoImplicit false
 

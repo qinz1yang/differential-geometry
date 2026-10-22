@@ -1,6 +1,7 @@
+import Mathlib.Topology.Category.TopCat.EpiMono
+import DifferentialGeometry.Topology.Homology.Algebra.ExactSequenceEuler
 import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
 import DifferentialGeometry.Topology.Homology.EulerCharacteristic
-import Mathlib.Topology.Category.TopCat.EpiMono
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

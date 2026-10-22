@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Topology.DiscreteSubset
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Comparison.BudgetInteriorComparison
-import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
 import DifferentialGeometry.Geometry.Comparison.MetricTransfer
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
+import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
 import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
+import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
 import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Construction.Existence
+import DifferentialGeometry.Tensor.BilinearForm.Coordinates
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

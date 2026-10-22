@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Normalize
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.Derivative.Normalize
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology

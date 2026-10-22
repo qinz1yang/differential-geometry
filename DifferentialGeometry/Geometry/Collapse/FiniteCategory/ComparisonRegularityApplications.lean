@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
 import DifferentialGeometry.Geometry.Metric.Isometry.TransitionSubconvergence
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 import DifferentialGeometry.Geometry.Metric.SplittingCoordinate
+import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 

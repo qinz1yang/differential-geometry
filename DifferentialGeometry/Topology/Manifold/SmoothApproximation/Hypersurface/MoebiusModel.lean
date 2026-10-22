@@ -1,9 +1,21 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSidedConsumers
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
+import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSidedConsumers
 
 set_option autoImplicit false
 

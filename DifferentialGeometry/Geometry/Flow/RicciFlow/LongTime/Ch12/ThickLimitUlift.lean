@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Topology.Manifold.ULift
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import DifferentialGeometry.Topology.Manifold.ULift
 
 set_option autoImplicit false
 noncomputable section

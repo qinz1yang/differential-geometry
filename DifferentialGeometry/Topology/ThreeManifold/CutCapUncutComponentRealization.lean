@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
 
 noncomputable section
 

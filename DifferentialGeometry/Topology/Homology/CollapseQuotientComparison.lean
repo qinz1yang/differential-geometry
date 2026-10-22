@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
-import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
+import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
+import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
 
 noncomputable section
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
 
 noncomputable section

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 import Mathlib.Analysis.Complex.Conformal
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 set_option autoImplicit false
 noncomputable section

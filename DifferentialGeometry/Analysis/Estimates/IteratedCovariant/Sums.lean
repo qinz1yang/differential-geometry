@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Constants
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Constants
 
 set_option autoImplicit false
 

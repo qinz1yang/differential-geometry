@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.PlanarJordan.BandCutRounding
-import DifferentialGeometry.Topology.PlanarJordan.CutPair
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 import DifferentialGeometry.Topology.Manifold.AmbientCornerRoundingComparison
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import DifferentialGeometry.Topology.PlanarJordan.BandCutRounding
+import DifferentialGeometry.Topology.PlanarJordan.BoundaryGermExtension
+import DifferentialGeometry.Topology.PlanarJordan.CutPair
+import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 
 open Set Metric
 open scoped ContDiff Manifold Topology

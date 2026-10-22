@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 import DifferentialGeometry.Bundle.TangentOpenRestriction
+import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
-import DifferentialGeometry.Tensor.RSTensor.Defs
 
 set_option autoImplicit false
 

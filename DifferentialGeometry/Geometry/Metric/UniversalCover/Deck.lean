@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
 import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
+import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
 
 noncomputable section
 open Bundle Manifold

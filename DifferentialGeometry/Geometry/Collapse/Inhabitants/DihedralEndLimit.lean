@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndMaps
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
 set_option autoImplicit false
 noncomputable section

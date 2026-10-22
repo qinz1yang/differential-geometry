@@ -1,10 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
 
 set_option autoImplicit false
 

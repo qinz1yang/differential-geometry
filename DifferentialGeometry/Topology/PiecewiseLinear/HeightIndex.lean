@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import Mathlib.Topology.Instances.ENat
+import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 open Set Topology
 

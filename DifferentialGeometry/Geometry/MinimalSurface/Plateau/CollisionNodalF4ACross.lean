@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 
 set_option autoImplicit false
 

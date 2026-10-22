@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroLocal
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 
 set_option autoImplicit false
 

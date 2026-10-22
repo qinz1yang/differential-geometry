@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Interpolation
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.MetricSpace.IsometricSMul
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Interpolation
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
 
 noncomputable section
 

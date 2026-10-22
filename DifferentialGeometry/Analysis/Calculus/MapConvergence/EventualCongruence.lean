@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
 set_option autoImplicit false
 

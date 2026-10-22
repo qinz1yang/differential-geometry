@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffMetricEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffMetricEquation
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
 
 noncomputable section

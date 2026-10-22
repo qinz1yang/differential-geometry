@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZero
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
+import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
+import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignment
 
 set_option autoImplicit false
 

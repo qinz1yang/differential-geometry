@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.AllScales
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 open DifferentialGeometry.Geometry.Curvature
 

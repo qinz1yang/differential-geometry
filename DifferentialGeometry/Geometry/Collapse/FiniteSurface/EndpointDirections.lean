@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 
 set_option autoImplicit false
 

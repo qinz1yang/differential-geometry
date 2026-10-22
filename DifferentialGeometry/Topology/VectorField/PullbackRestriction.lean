@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

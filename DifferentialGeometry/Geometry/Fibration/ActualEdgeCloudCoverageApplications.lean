@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloudCoverage
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloudApplications
-import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Applications
 import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloudApplications
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloudCoverage
+import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 
 set_option autoImplicit false
 

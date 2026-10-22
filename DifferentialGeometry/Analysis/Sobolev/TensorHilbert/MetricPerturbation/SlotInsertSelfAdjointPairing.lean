@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CometricSlotPairing
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CometricSlotPairing
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PositiveDefinitePerturbation
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
+import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import Mathlib.Analysis.Calculus.FDeriv.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
 set_option autoImplicit false
 

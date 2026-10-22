@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalSharpDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalSharpDistanceSupport
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarDifferential
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarSmooth
+import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

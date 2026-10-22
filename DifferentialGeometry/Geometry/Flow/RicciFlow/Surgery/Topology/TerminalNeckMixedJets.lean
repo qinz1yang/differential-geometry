@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Parameter
-import DifferentialGeometry.Analysis.Calculus.AffineTimeReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckTimeWindow
 import Mathlib.Geometry.Manifold.Metrizable
+import DifferentialGeometry.Analysis.Calculus.AffineTimeReparametrization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckTimeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Parameter
 
 noncomputable section
 open Bundle Set Filter Manifold

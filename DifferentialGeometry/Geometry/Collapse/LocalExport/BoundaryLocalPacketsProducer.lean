@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrict
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrict
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.PolarDisk
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Analysis.Integration.PolarDisk
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Topology.Covering.AddCircle
 import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
-import Mathlib.Topology.Covering.AddCircle
 
 section
 

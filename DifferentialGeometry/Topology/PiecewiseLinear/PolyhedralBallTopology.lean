@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 import Mathlib.Analysis.Convex.PathConnected
+import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 
 open Set Topology
 

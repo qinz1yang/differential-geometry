@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeamFibers
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
 noncomputable section

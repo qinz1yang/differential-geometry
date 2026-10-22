@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarOneEndLowerDistance
+import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductVolume
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarOneEndLowerDistance
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
+import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
 set_option autoImplicit false
 

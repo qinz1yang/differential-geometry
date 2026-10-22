@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.RegularizedDiskComparison
-import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
+import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
+import DifferentialGeometry.Geometry.Curvature.RegularizedDiskComparison
 
 noncomputable section
 

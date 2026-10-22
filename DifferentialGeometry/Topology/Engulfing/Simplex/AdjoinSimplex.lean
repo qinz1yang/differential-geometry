@@ -1,4 +1,17 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Tactic
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.Semicontinuity.Michael
+import Mathlib.Topology.TietzeExtension
 
 namespace DifferentialGeometry.Topology.Engulfing
 

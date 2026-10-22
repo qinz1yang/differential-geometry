@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProofHGI2
+import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
 
 noncomputable section
 

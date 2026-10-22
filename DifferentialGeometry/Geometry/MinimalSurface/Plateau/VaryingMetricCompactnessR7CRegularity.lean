@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 
 set_option autoImplicit false
 

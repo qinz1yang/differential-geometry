@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SegmentThickening
 import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfing
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SegmentThickening
 
 namespace DifferentialGeometry.Topology.Engulfing
 

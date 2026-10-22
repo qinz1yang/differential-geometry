@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 
 noncomputable section
 

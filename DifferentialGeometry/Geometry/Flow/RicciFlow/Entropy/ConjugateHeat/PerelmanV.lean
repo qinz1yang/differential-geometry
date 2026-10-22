@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Laplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
 import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.TensorFormula
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Product
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Laplacian
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
 
 set_option autoImplicit false
 

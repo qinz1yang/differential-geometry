@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
 import Mathlib.Algebra.Homology.HomologySequence
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

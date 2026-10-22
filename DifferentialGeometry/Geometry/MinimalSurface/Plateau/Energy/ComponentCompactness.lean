@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MetricTargetCompactness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLowerSemicontinuity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MetricTargetCompactness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 
 section

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
@@ -9,18 +7,16 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Topology.Order.Compact
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
-import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Topology.Homotopy.Map
 import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
+import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+import DifferentialGeometry.Geometry.Metric.SourceTangent
+import DifferentialGeometry.Topology.Homotopy.Map
+import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
 
 noncomputable section
 

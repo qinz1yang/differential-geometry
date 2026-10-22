@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
 import DifferentialGeometry.Topology.Diffeomorph.SmoothMax
+import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
 
 open Set
 

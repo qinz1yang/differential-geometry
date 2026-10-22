@@ -1,13 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Equiv
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Lipschitz
-import DifferentialGeometry.Analysis.Viscosity.SupConvolution
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Lipschitz
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Equiv
 import DifferentialGeometry.Analysis.Convex.Distribution
-import DifferentialGeometry.Analysis.Viscosity.Differentiability
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+import DifferentialGeometry.Analysis.Viscosity.Differentiability
+import DifferentialGeometry.Analysis.Viscosity.SupConvolution
 
 noncomputable section
 

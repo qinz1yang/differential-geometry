@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreEscapePos_O29
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreEscape_O29
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreRecentre_O31
 
 set_option autoImplicit false

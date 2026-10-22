@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import DifferentialGeometry.Geometry.Collapse.BlockMapDerivative
 
 set_option autoImplicit false
 

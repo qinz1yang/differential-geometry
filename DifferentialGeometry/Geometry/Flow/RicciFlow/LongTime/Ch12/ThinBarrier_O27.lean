@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBarrierTransferB_O27
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CuspThickDistanceMain_S26
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoresAssembly_O21
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CuspThickDistanceVolume_S26
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferRadius_S35
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBarrierTransferB_O27
 
 set_option autoImplicit false
 

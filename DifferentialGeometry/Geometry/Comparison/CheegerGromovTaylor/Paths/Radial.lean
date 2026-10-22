@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.ExponentialLift
 import DifferentialGeometry.Geometry.Exponential.RadialPath
+import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
 
 set_option autoImplicit false
 

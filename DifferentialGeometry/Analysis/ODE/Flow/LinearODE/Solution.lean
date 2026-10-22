@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.InnerProductSpace.Symmetric
 import Mathlib.Analysis.Normed.Group.Quotient
@@ -6,6 +5,8 @@ import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.ODE.ExistUnique
 
 noncomputable section
 

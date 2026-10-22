@@ -1,15 +1,7 @@
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
-import DifferentialGeometry.Geometry.Exponential.LocalDiffeomorphism
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

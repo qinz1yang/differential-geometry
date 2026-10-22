@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientConnectionContinuity
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 
 set_option autoImplicit false
 noncomputable section

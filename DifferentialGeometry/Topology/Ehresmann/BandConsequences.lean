@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.RegularBand
 import Mathlib.Topology.Connected.Basic
+import DifferentialGeometry.Topology.Ehresmann.RegularBand
+import DifferentialGeometry.Topology.Ehresmann.RegularFiber
 
 set_option autoImplicit false
 noncomputable section

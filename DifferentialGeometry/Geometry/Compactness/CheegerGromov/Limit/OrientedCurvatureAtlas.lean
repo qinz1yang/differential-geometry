@@ -1,7 +1,7 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCurvatureSign
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
 import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 
 set_option autoImplicit false
 noncomputable section

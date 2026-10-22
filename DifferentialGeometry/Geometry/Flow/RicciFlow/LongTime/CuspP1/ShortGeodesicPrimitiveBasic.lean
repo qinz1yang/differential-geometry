@@ -1,7 +1,4 @@
-import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
-import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
-import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
-import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
 set_option autoImplicit false

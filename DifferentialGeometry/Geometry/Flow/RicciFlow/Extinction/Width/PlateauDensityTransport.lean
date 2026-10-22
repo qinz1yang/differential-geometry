@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Geometry.Metric.DistancePullback
 
 noncomputable section
 

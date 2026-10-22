@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.IntegralLinearity
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 

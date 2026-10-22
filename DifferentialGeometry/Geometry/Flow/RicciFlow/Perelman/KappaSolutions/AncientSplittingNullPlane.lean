@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RiemannianProduct
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import Mathlib.Geometry.Manifold.Instances.Real
 
 set_option autoImplicit false
 

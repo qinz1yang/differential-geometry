@@ -1,12 +1,4 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalProductIsometry
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 set_option autoImplicit false
 

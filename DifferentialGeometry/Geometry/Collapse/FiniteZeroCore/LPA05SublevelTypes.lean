@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
 import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 set_option autoImplicit false

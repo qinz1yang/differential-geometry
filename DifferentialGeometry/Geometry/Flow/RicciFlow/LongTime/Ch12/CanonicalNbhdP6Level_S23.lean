@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6Seed_S23
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerRicci_S21
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CanonicalNbhdP6Seed_S23
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolumeLimit_O5
 
 set_option autoImplicit false
 noncomputable section

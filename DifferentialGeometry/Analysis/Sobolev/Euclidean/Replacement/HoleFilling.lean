@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Energy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Density
 import DifferentialGeometry.Analysis.Integration.Integral.BallDecomposition
-import DifferentialGeometry.Analysis.Integration.BallBoundary
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Density
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Energy
 
 noncomputable section
 open Set Filter MeasureTheory

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwap
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwap
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Elliptic

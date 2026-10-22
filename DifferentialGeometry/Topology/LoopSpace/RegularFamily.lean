@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.LoopSpace.Family
 import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
-import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 
 noncomputable section
 

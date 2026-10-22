@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
 
 section
 

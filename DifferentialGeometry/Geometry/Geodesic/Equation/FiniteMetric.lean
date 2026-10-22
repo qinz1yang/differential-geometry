@@ -1,10 +1,7 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Bundle.TangentChart
+import Mathlib.Geometry.Manifold.VectorField.Pullback
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricSpray
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import Mathlib.Geometry.Manifold.VectorField.Pullback
 
 set_option autoImplicit false
 

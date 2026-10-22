@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.CylinderAnnulus
-import DifferentialGeometry.Topology.SphereSeparation.PositiveProductFrontier
-import DifferentialGeometry.Topology.Embedding.Factor
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.SphereSeparation.PositiveProductFrontier
 
 set_option autoImplicit false
 noncomputable section

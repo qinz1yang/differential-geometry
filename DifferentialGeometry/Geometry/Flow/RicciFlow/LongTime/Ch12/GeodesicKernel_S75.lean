@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Interpolation_S66
 
 set_option autoImplicit false

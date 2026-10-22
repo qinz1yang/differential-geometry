@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativePasting
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 import DifferentialGeometry.Geometry.Metric.LoopLipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativeArea
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativePasting
 
 noncomputable section
 open Bundle Manifold Set Metric DifferentialGeometry

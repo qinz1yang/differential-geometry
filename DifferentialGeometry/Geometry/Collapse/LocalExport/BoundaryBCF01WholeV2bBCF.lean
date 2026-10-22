@@ -1,9 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusClauseBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChoiceV2bOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bProductionOWF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
 
 set_option autoImplicit false
 

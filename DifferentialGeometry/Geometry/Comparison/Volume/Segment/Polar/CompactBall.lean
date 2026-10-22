@@ -1,9 +1,8 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.CompactBall
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Measure
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Integration
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 
 set_option autoImplicit false
 

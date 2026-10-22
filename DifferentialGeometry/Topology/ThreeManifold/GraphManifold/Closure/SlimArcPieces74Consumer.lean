@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimArcPieces74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereSlim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedSmoothCore74Consumer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimArcPieces74
 
 set_option autoImplicit false
 

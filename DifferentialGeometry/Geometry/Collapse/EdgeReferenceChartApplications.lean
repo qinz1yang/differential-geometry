@@ -1,9 +1,7 @@
+import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
 import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 set_option autoImplicit false
 

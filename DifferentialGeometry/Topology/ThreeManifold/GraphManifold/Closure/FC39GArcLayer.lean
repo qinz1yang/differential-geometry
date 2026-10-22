@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcTraceComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GArcAnnulus
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
 set_option autoImplicit false
 

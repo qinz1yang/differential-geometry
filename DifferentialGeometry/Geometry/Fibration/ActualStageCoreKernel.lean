@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageZeroMarkerTwo
 import DifferentialGeometry.Geometry.Fibration.ActualStagePackageApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmoothApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageTwoThreeStepApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageZeroMarkerTwo
 
 set_option autoImplicit false
 

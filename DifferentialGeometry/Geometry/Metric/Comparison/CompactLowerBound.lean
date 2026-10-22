@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
 set_option autoImplicit false
 

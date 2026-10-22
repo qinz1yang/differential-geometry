@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ClosedInterval
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
 
 section
 

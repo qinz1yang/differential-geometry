@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.PathVariation
 import Mathlib.Topology.MetricSpace.Basic
+import DifferentialGeometry.Topology.MetricSpace.PathVariation
 
 set_option autoImplicit false
 

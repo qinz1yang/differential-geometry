@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVerticalRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturatedRM1
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSourceBC2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestrictionBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVerticalRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongCertificateHeadOBDg
 
 set_option autoImplicit false

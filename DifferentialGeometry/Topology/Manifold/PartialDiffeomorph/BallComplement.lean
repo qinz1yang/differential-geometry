@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 section
 

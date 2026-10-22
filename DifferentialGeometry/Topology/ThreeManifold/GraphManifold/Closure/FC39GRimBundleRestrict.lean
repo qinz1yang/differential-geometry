@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
 
 set_option autoImplicit false
 

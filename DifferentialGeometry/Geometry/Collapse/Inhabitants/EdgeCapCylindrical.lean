@@ -1,8 +1,8 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 
 set_option autoImplicit false
 

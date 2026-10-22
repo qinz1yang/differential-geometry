@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 import Mathlib.Topology.PartialHomeomorph.Basic
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 
 noncomputable section
 

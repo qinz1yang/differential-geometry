@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
-import DifferentialGeometry.Geometry.Measure.Area.Pullback
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.Measure.Area.Pullback
+import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
 set_option autoImplicit false
 

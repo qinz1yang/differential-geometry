@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34BandForbiddenBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingFaceIsolation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnermostCarrierCancellation
 
 open Set Topology
 

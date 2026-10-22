@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.JordanRelativeMatching
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCellUnion
+import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
 
 open Set Topology

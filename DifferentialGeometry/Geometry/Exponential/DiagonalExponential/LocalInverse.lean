@@ -1,11 +1,6 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

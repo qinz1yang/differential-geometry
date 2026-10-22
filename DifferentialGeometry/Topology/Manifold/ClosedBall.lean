@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Handle.Manifold
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import DifferentialGeometry.Topology.Handle.Manifold
 
 set_option autoImplicit false
 

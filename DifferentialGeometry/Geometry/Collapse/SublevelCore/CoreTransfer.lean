@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 
 set_option autoImplicit false
 

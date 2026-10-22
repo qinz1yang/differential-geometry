@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
 
 set_option autoImplicit false

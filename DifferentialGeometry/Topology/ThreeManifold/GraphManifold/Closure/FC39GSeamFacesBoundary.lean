@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormBadModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ModelsApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRP3Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCapProjectiveShell
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitTools
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecPorts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesBase
 
 set_option autoImplicit false
 

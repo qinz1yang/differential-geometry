@@ -3,11 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IntervalOrderExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorAccess
 import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.PlanarJordan.Crosscut
-import DifferentialGeometry.External.Schoenflies.TwoArcs
+import DifferentialGeometry.Topology.PiecewiseLinear.IntervalOrderExtension
 
 open Set Topology Schoenflies unitInterval
 

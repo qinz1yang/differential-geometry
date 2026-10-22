@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.MetricRestriction
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 
 set_option autoImplicit false
 

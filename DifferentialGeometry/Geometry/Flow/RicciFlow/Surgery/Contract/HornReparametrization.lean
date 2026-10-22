@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
 
 set_option autoImplicit false
 noncomputable section

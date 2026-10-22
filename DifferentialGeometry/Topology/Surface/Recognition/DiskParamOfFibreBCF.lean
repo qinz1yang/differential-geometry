@@ -1,5 +1,15 @@
-import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCF
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Topology.Attachment.Defs
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 
 set_option autoImplicit false
 

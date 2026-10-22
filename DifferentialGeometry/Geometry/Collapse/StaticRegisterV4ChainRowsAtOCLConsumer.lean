@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
 
 set_option autoImplicit false
 

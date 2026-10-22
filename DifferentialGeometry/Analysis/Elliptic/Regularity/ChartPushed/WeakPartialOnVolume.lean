@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 
 noncomputable section
 

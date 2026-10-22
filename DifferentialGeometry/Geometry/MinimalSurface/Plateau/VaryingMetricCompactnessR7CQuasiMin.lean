@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CCompletion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyExistenceReduction
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false

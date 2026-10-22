@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
+import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
 
 set_option autoImplicit false
 

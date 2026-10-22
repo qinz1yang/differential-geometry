@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Analysis.Calculus.SmoothMax
+import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+import DifferentialGeometry.Topology.Embedding.Graph
 
 open Set Metric
 open scoped ContDiff Manifold

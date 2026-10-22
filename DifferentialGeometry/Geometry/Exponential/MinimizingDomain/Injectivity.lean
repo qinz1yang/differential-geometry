@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
 import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 
 set_option autoImplicit false
 

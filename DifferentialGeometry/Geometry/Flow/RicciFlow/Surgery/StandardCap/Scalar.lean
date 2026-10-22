@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Curvature
 import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Curvature
 import DifferentialGeometry.Geometry.Metric.RadialFrame
 
 set_option autoImplicit false

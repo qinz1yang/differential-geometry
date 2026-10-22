@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.ChartFrame
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature

@@ -1,11 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
-import DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositiveTestDensity
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
 
 set_option autoImplicit false
 

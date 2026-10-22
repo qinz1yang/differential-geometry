@@ -1,11 +1,9 @@
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.IntrinsicComparison
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 
 section
 open DifferentialGeometry.Geometry.Curvature

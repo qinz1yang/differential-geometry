@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
 
 set_option autoImplicit false

@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Coercivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
-import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierCompactness
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
-import DifferentialGeometry.Topology.UniformConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierCompactness
 
 set_option autoImplicit false
 

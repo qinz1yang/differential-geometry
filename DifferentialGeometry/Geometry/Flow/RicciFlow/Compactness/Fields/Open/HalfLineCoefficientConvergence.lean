@@ -1,9 +1,8 @@
+import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.Topology.MetricSpace.UniformConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.ClosedHalfLineSolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.MetricSpace.UniformConvergence
 
 noncomputable section
 

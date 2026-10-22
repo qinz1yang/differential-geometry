@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
 
 open scoped ENNReal
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Defs
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Defs
@@ -7,6 +6,7 @@ import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Morse.Defs
 
 namespace DifferentialGeometry.Topology
 

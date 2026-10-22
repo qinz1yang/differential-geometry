@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Normed.Group.AddCircle
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.ContinuousMap.Basic
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 noncomputable section
 

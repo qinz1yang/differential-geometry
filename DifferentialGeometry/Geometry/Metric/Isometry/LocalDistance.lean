@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
 
 set_option autoImplicit false
 

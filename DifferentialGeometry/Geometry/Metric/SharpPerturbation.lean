@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 noncomputable section
 open scoped Manifold ContDiff

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
 noncomputable section
 open scoped Manifold ContDiff

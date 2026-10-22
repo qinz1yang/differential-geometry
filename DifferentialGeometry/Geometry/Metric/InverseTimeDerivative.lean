@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 set_option autoImplicit false
 noncomputable section

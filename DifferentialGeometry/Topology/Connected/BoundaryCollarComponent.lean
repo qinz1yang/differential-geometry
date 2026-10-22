@@ -2,8 +2,8 @@ import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Constructions.SumProd
-import DifferentialGeometry.Topology.CylinderBoundarySide
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Topology.CylinderBoundarySide
 
 open Set
 open scoped Topology

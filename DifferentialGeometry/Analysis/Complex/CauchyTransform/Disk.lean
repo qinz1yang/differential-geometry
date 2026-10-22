@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.PolarDisk
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.ContinuousMap.Compact
+import DifferentialGeometry.Analysis.Integration.PolarDisk
 
 set_option autoImplicit false
 noncomputable section

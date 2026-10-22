@@ -1,7 +1,3 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
 import DifferentialGeometry.Geometry.Boundary.SecondFundamentalForm
-import DifferentialGeometry.Geometry.Operator.WithBoundary.BoundaryLaplacian
+import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 
 open DifferentialGeometry.Geometry.Operator
 

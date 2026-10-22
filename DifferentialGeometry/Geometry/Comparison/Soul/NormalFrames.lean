@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
+import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 
 set_option autoImplicit false
 

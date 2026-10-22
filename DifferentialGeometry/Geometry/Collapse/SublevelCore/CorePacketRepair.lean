@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarPacket
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 set_option autoImplicit false
 

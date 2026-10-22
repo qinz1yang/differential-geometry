@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Analysis.TimeInterval
 
 set_option autoImplicit false
 

@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedCheegerGromovLimit
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
+import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 
 set_option autoImplicit false
 

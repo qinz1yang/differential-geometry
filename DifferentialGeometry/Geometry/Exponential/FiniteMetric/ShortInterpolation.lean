@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 
 set_option autoImplicit false
 

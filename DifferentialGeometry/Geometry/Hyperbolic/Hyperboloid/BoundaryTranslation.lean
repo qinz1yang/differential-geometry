@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 
 noncomputable section
 

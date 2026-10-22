@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 
 noncomputable section
 

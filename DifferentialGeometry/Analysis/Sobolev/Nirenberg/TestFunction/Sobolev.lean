@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 
 noncomputable section
 

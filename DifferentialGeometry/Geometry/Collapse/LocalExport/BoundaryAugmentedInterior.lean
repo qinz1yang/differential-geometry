@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 
 set_option autoImplicit false

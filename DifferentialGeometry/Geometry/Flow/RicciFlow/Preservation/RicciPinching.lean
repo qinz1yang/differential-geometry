@@ -1,5 +1,6 @@
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
-import DifferentialGeometry.Geometry.Operator.Heat.Tensor
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

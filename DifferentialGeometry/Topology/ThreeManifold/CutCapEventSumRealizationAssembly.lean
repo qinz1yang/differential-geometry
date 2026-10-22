@@ -1,11 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
 import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 
 set_option autoImplicit false
 

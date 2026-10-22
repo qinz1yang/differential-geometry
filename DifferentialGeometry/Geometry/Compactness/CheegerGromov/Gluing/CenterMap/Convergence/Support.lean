@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Scale
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Support
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

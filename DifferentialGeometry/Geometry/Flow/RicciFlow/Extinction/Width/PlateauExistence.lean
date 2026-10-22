@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
 
 noncomputable section
 

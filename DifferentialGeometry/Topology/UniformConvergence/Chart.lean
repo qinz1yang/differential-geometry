@@ -1,6 +1,6 @@
 import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Topology.UniformConvergence
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.UniformConvergence
 
 set_option autoImplicit false
 

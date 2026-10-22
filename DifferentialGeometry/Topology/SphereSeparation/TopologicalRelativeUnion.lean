@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
 import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
 
 set_option autoImplicit false
 

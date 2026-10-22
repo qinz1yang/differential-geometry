@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.Algebra.Order.Field.Pi
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 open Set Filter
 open scoped Topology Manifold ContDiff

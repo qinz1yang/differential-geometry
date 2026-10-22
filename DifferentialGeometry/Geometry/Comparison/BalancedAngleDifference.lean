@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.AngleReversal
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.CosineInverseEstimate
+import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.FirstExit
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Topology.FirstExit
 
 open Set MeasureTheory
 

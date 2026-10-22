@@ -1,10 +1,8 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesAssembleJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHorizontalDisksJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHprimJN74
 
 set_option autoImplicit false

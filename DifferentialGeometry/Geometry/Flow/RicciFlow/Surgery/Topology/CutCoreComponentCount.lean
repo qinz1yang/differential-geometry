@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.CompactCoverCardinality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+import DifferentialGeometry.Topology.Connected.CompactCoverCardinality
 
 noncomputable section
 

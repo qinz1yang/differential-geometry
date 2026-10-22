@@ -1,12 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
-import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
-import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.DeTurck
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Basic
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.ChartLinearization
+import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
+import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.DeTurck
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

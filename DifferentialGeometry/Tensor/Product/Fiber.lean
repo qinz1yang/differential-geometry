@@ -1,8 +1,8 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Product.HomEquiv
 import Mathlib.Topology.VectorBundle.Basic
+import DifferentialGeometry.Tensor.Product.HomEquiv
 
 open DifferentialGeometry.Tensor.Product
 

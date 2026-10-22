@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Viscosity.Differentiability
-import DifferentialGeometry.Analysis.Calculus.Rademacher
 
 open Set Filter MeasureTheory
 open scoped Topology

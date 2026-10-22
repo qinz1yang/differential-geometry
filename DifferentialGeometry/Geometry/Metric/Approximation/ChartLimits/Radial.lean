@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Bases
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
@@ -8,6 +7,10 @@ import Mathlib.Topology.Algebra.Order.Group
 import Mathlib.Topology.Algebra.Group.ContinuousDiv
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 
 set_option autoImplicit false
 noncomputable section

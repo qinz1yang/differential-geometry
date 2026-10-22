@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 
 set_option autoImplicit false
 

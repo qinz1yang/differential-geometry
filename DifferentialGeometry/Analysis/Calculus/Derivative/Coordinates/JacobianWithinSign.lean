@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 open Set Filter Topology

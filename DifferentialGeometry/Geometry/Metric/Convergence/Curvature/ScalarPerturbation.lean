@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Metric.Quotient
 
 open scoped Manifold ContDiff ENNReal
 

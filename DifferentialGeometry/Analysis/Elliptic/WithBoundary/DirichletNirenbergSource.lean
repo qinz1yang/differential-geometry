@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SourceBounds
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
 
 noncomputable section
 

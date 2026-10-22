@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.PairedHalfDiskCharts
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+import DifferentialGeometry.Topology.Manifold.PairedHalfDiskCharts
 
 set_option autoImplicit false
 noncomputable section

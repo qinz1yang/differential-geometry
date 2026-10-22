@@ -1,13 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Inclusion
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionDistance
-import DifferentialGeometry.Geometry.Hyperbolic.RadialCurves
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import DifferentialGeometry.Topology.Manifold.CurveTransversality
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Height
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.TubeLevel
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightTransversality
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.TubeLevel
+import DifferentialGeometry.Geometry.Hyperbolic.RadialCurves
+import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
+import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionDistance
+import DifferentialGeometry.Topology.Manifold.CurveTransversality
+import DifferentialGeometry.Topology.Manifold.TransverseGraph
 
 noncomputable section
 

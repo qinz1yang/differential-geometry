@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPieceFaces
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBaseDomains
 
 set_option autoImplicit false

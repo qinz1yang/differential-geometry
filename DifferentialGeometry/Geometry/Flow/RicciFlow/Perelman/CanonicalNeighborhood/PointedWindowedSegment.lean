@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.PointedRay
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSegmentNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+import DifferentialGeometry.Geometry.Neck.PointedRay
 
 noncomputable section
 

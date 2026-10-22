@@ -1,6 +1,6 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.Matrix.ScalarInverse
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Tensor.LinearAlgebra.Matrix.ScalarInverse
 
 noncomputable section
 

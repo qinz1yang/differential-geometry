@@ -5,8 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PatchEnumeration
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraCarriers
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
 
 open Set
 

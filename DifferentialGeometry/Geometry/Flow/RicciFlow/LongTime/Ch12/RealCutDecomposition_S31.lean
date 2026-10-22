@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BlockCoreSlice_S28
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 set_option autoImplicit false
 noncomputable section

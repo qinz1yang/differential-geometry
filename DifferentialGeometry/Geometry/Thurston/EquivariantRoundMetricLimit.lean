@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
 
 set_option autoImplicit false
 

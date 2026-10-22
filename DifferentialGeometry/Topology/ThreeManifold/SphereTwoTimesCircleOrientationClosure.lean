@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
 
 set_option autoImplicit false

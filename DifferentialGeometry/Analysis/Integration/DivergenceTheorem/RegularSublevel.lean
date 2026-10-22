@@ -1,9 +1,8 @@
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.SublevelDivergence
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.WeightedStokes
 import DifferentialGeometry.Analysis.Integration.Measure.SublevelSurface
 import DifferentialGeometry.Analysis.Integration.Measure.SublevelVolume
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.SublevelDivergence
 import DifferentialGeometry.Geometry.Boundary.SublevelNormal
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.WeightedStokes
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
 namespace DifferentialGeometry.Topology.Morse
 

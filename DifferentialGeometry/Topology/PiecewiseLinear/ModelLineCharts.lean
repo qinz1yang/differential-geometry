@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
+import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
 
 open Set Topology
 

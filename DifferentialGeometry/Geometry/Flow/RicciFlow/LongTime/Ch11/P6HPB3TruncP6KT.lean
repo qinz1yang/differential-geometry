@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bSwitchCoarseP6HPB3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CoarseChainTruncP6KT2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CwsUniformTruncP6KT2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FinalLocP6KT2c
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointDTruncP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelTruncAlignP6KT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelBodyTruncP6KT
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitLedger
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 
 set_option autoImplicit false
 

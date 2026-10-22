@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83GeometricLimit_CX7
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83Scaling_CX7
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL83Reduce_O6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 
 set_option autoImplicit false
 

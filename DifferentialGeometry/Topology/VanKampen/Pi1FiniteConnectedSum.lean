@@ -1,7 +1,4 @@
 import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 set_option autoImplicit false
 

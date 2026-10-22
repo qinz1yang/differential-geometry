@@ -3,11 +3,11 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.CornerRounding.Domain
-import DifferentialGeometry.Topology.Manifold.CornerRounding.Chart
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.CornerRounding.Chart
+import DifferentialGeometry.Topology.Manifold.CornerRounding.Domain
 
 set_option autoImplicit false
 

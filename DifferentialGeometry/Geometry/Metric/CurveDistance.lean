@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CurveLength
 import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
-import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
 import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
 noncomputable section

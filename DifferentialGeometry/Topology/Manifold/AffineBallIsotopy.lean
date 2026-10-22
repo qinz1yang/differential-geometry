@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.AffineBallTransport
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
+import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
+import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
 
 set_option autoImplicit false
 noncomputable section

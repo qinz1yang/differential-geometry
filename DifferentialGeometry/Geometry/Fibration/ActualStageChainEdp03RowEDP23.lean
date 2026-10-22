@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp03ItemBEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollarApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp03ItemBEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocksApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
 
 set_option autoImplicit false
 

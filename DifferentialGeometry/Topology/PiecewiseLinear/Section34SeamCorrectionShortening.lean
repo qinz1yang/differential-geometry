@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamBicollarExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
 open Set Topology
 

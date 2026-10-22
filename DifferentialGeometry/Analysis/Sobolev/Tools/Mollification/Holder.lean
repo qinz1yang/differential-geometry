@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 import Mathlib.Topology.MetricSpace.Holder
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 
 noncomputable section
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExitOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSharedEndOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimExitOfArcPiecesOBDd
 
 set_option autoImplicit false

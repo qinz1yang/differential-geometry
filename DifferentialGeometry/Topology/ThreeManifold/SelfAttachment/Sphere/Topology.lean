@@ -1,7 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.DoublePunctured
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Data.Nat.Nth
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderMappingTorus
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.DoublePunctured
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

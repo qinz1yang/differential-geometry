@@ -1,7 +1,7 @@
+import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
 import DifferentialGeometry.Topology.Connected.CompactComponentUnion
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import Batteries.Tactic.OpenPrivate
 
 open private SpatialNeck.signedLevelChart SpatialNeck.signedLevelChart_apply
   SpatialNeck.signedLevelChart_source from DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers

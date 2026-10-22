@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 noncomputable section
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InteriorScaleTransfer
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.SlowScaleQuotient
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Geometry.Metric.SlowScaleQuotient
 
 set_option autoImplicit false
 open Set Metric

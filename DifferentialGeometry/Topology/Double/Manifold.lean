@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Double.SmoothAtlas
 import DifferentialGeometry.Topology.Double.SmoothCopies
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveCoordinates
 
 set_option autoImplicit false
 noncomputable section

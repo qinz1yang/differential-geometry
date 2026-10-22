@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 import Mathlib.Order.Interval.Set.Basic
+import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 
 set_option autoImplicit false
 

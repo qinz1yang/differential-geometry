@@ -1,7 +1,8 @@
+import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Neck.BoundaryAtlas
 import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
-import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar
-import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 
 noncomputable section
 open Set Manifold

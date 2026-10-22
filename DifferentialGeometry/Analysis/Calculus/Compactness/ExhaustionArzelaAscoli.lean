@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 
 noncomputable section
 

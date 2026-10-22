@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 
 set_option autoImplicit false
 

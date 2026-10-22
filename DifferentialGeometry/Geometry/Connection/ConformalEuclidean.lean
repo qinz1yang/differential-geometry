@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Conformal
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 import Mathlib.Analysis.Calculus.Gradient.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+import DifferentialGeometry.Geometry.Metric.Conformal
 
 noncomputable section
 

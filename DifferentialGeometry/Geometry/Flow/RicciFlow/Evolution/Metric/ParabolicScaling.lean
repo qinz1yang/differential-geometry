@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 
 set_option autoImplicit false
 noncomputable section

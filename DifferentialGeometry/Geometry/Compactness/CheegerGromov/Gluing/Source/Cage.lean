@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
 
 open DifferentialGeometry.Geometry.Curvature

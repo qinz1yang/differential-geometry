@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
 set_option autoImplicit false
 noncomputable section

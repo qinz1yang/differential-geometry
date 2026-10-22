@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.External.Schoenflies.Concatenate
 import DifferentialGeometry.External.Schoenflies.Polygonal
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 open Set

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
 import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 
 noncomputable section
 

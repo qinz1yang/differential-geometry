@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.RankOnePacket
-import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-import DifferentialGeometry.Geometry.Comparison.PairedPacketReindex
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
 import Mathlib.Data.Nat.Find
+import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
+import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
+import DifferentialGeometry.Geometry.Comparison.PairedPacketReindex
+import DifferentialGeometry.Geometry.Comparison.RankOnePacket
 
 set_option autoImplicit false
 

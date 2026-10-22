@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 
 set_option autoImplicit false
 

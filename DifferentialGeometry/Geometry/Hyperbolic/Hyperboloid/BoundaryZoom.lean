@@ -1,8 +1,7 @@
+import DifferentialGeometry.Analysis.Calculus.LineDeriv
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNormalization
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundarySimilarity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
-import DifferentialGeometry.Analysis.Calculus.LineDeriv
 
 noncomputable section
 

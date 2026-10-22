@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
 
 set_option autoImplicit false
 

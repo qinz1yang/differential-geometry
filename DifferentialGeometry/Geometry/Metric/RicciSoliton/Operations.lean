@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
-import DifferentialGeometry.Geometry.Metric.Product
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Operator.Pullback
 import DifferentialGeometry.Geometry.Operator.Product
+import DifferentialGeometry.Geometry.Operator.Pullback
 
 set_option autoImplicit false
 

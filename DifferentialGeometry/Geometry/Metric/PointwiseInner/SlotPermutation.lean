@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fin.Tuple.Basic
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 
 noncomputable section
 

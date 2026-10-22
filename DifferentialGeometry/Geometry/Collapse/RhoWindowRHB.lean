@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 set_option autoImplicit false
 

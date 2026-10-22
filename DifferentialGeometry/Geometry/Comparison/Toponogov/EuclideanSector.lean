@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import Mathlib.Tactic.Positivity
 
 open Real Set
 open scoped RealInnerProductSpace

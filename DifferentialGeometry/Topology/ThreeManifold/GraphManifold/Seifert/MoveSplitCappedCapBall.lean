@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.RadialTube
 import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
+import DifferentialGeometry.Topology.ThreeManifold.RadialTube
 
 set_option autoImplicit false
 

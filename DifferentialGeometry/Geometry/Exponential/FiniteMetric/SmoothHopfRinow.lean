@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
+import Mathlib.Analysis.Normed.Module.Complemented
+import Mathlib.Topology.UniformSpace.Dini
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 
 set_option autoImplicit false
 

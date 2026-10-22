@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 
 set_option autoImplicit false
 

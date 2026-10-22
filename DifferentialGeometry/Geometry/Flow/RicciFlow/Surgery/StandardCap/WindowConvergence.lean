@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 
 set_option autoImplicit false
 noncomputable section

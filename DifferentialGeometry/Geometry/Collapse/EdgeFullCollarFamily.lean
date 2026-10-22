@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 import DifferentialGeometry.Geometry.Collapse.EdgeSharedLowCollar
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
 set_option autoImplicit false
 

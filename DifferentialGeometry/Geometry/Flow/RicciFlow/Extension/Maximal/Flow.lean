@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Solution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 
 set_option autoImplicit false

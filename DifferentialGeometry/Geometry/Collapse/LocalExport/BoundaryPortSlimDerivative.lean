@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
 
 set_option autoImplicit false

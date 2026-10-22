@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70SubBindersV4_O56
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HtraceU_O56
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70C2Cone_O53
 
 set_option autoImplicit false
 

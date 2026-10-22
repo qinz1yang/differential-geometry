@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervalsBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovedRegionBufferBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEqualityBGR
 
 set_option autoImplicit false
 

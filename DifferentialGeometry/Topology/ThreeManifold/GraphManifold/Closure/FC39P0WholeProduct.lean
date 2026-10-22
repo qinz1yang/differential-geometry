@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0FixProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Metric.AddCircle
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.DimensionOne
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Metric.AddCircle
 
 noncomputable section
 open scoped Manifold ContDiff Topology

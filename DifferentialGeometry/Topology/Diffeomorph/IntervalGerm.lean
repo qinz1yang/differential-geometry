@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.Translation
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import DifferentialGeometry.Topology.Diffeomorph.Translation
 
 noncomputable section
 

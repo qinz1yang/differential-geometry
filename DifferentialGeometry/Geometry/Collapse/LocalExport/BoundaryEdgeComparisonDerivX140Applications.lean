@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDerivX140
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZClosed
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MetricCompare_S107
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedGeom_S117
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedPieces_S107
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HimproveEvent_S107
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakBootstrap_S93
 
 set_option autoImplicit false
 

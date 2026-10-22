@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
 import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
+import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
 set_option autoImplicit false

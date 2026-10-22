@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointCoordinates
 import DifferentialGeometry.Geometry.Comparison.OppositeAngleExcess
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointCoordinates
 
 open Set Filter Metric
 open scoped Topology

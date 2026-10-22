@@ -1,6 +1,3 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Data.List.Sort
@@ -12,6 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic
 import Mathlib.Topology.Order.OrderClosed
+import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
 
 set_option autoImplicit false
 

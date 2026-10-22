@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardScalar
+import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 
 set_option autoImplicit false
 noncomputable section

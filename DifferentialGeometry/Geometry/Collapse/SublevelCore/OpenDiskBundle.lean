@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Dynamics.Flow
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 
 set_option autoImplicit false
 

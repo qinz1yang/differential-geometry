@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedBaseBundleApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInteriorSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedBaseBundleApplications
 
 set_option autoImplicit false
 

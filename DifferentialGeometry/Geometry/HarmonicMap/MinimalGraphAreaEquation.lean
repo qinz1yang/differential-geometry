@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 
 set_option autoImplicit false
 

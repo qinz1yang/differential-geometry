@@ -1,8 +1,8 @@
+import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
 import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Analysis.Complex.Basic
 
 set_option autoImplicit false
 noncomputable section

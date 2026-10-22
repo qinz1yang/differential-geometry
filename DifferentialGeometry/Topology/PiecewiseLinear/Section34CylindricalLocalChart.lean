@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
 open Set

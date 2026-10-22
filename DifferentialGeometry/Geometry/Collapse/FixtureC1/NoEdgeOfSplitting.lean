@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

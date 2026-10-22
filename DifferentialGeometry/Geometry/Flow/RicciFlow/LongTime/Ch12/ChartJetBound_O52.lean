@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartODE_O52
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.JetBootstrap_O52
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartODE_O52
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.JetBootstrap_O52
 
 set_option autoImplicit false
 

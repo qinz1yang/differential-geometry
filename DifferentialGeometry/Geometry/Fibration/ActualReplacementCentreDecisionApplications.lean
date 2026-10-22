@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualReplacementCentreDecision
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCentreStratumApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeCentreStratumApplications
+import DifferentialGeometry.Geometry.Fibration.ActualReplacementCentreDecision
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 
 noncomputable section
 

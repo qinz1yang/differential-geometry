@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics_EG
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 
 set_option autoImplicit false
 

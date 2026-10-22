@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlatComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Compact
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlat
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.RicciFlatComplete
 
 noncomputable section
 

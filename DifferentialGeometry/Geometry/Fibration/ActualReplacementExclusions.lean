@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
-import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
 
 set_option autoImplicit false
 

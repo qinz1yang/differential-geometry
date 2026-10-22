@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution

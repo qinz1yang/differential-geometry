@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrong
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowDihedral
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07RowStrong
 
 set_option autoImplicit false
 

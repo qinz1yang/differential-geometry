@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.A12GapTopV6FwdC11GT6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6OuterCompatCXOU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GoodConstantsP6P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6OuterCompatCXOU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ReserveAccuracyCXOU2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HrestJointPrefixP6HP
 
 set_option autoImplicit false
 

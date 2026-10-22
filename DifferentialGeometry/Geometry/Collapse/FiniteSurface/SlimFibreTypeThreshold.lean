@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacketApplications
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 
 set_option autoImplicit false
 

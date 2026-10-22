@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 
 set_option autoImplicit false
 noncomputable section

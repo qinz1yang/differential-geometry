@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.ParallelLine
 import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+import Mathlib.GroupTheory.Perm.Subgroup
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
 
 set_option autoImplicit false
 

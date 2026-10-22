@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false
 

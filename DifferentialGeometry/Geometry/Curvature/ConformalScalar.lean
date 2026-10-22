@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Conformal
 import DifferentialGeometry.Geometry.Curvature.ScalarSectional
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 
 set_option autoImplicit false
 noncomputable section

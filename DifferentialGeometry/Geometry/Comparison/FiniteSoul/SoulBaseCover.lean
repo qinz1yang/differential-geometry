@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSheet
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import DifferentialGeometry.Topology.FiberBundle.Separation
 
 set_option autoImplicit false
 

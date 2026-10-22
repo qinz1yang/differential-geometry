@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
 set_option autoImplicit false
 

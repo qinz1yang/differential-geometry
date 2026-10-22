@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 
 set_option autoImplicit false

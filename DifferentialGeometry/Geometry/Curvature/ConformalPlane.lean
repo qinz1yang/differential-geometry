@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
+import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 
 noncomputable section
 

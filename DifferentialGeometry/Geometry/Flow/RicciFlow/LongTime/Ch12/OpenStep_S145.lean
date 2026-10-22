@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchSpeed_S145
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FlowlineUnique_S115
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CoverCkErr_S90
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CurveLog_S136
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FlowlineUnique_S115
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LocalCurve_S136
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchSpeed_S145
 
 set_option autoImplicit false
 

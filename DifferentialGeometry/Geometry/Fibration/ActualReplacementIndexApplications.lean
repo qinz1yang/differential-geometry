@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualReplacementIndex
-import DifferentialGeometry.Geometry.Fibration.ActualBorderWitness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityApplications
+import DifferentialGeometry.Geometry.Fibration.ActualBorderWitness
+import DifferentialGeometry.Geometry.Fibration.ActualReplacementIndex
 
 set_option autoImplicit false
 

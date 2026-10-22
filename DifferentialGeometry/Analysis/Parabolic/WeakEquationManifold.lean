@@ -1,14 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.TensorTest
-import DifferentialGeometry.Geometry.Operator.Gradient.PartitionOfUnity
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.Gradient
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+import DifferentialGeometry.Analysis.Integration.Integral.TensorTest
+import DifferentialGeometry.Analysis.Integration.Measure.Gradient
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+import DifferentialGeometry.Geometry.Operator.Gradient.PartitionOfUnity
 
 noncomputable section
 open Bundle Set Filter MeasureTheory

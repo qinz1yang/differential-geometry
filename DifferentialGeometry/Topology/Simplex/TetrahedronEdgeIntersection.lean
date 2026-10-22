@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeletonGluing
 import Mathlib.Order.Fin.Basic
 import DifferentialGeometry.Topology.Simplex.MapInjectivity
+import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeletonGluing
 
 noncomputable section
 open Convexity.StdSimplex

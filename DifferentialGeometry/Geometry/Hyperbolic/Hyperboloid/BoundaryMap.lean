@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
 
 noncomputable section
 

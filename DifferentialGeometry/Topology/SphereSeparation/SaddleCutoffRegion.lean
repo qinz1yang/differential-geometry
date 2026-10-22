@@ -1,17 +1,12 @@
-import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
-import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Embedding.ArcGluing
-import DifferentialGeometry.Topology.Embedding.LevelArcCollar
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
-import DifferentialGeometry.External.Schoenflies.Concatenate
-import DifferentialGeometry.Topology.PlanarJordan.Regions
 import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
+import DifferentialGeometry.Topology.Embedding.LevelArcCollar
+import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
+import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
+import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
 
 open Set Filter Metric Manifold
 open scoped ContDiff Manifold Topology

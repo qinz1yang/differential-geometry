@@ -1,4 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
 
 set_option autoImplicit false

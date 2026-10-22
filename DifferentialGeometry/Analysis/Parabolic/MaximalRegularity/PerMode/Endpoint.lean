@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 
 noncomputable section
 

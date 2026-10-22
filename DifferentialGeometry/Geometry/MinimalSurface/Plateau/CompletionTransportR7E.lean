@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality_GB
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AlignedFillingCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedAnnulusRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalAnnuli
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCancellation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedAnnulusRecognition
 
 open Set
 

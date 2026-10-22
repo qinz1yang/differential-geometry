@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 import Mathlib.Topology.Connected.LocallyConnected
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
 open Set Topology
 

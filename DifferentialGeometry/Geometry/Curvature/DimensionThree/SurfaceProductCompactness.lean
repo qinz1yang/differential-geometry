@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 
 set_option autoImplicit false
 

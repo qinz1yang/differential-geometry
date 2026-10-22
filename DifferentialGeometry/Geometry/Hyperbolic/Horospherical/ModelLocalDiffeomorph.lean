@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ManifoldMetric
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 set_option autoImplicit false
 noncomputable section

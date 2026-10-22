@@ -1,6 +1,6 @@
+import Mathlib.Topology.Instances.Matrix
 import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
 import DifferentialGeometry.Topology.UniformConvergence.Composition
-import Mathlib.Topology.Instances.Matrix
 
 open scoped BigOperators Matrix.Norms.Elementwise
 

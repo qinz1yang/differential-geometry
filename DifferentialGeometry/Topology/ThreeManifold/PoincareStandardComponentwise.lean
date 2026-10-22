@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
 
 set_option autoImplicit false
 noncomputable section

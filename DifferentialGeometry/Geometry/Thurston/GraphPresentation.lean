@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
 
 set_option autoImplicit false

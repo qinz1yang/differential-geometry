@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
 
 set_option autoImplicit false
 

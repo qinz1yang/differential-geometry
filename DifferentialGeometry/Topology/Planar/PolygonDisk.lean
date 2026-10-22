@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Planar.PolygonRounding
-import DifferentialGeometry.Topology.Planar.TriangleRounding
 import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshGeometricFree
+import DifferentialGeometry.Topology.Planar.TriangleRounding
 
 open Set Metric
 open scoped ContDiff Manifold

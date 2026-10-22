@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 
 noncomputable section
 

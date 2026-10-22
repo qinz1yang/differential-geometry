@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlaceBox
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 
 set_option autoImplicit false
 

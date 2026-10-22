@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 
 noncomputable section
 

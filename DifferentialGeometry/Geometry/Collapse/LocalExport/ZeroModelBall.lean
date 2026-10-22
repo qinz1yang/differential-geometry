@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBallsApplications
 import DifferentialGeometry.Geometry.Collapse.RankStrata
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBallsApplications
 
 set_option autoImplicit false
 

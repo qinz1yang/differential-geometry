@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import DifferentialGeometry.Topology.Manifold.CompactCoreEmbedding
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.CompactCoreEmbedding
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
 
 set_option autoImplicit false
 

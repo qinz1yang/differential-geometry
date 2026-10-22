@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
-import DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Integration.LpNorm
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
 
 noncomputable section
 

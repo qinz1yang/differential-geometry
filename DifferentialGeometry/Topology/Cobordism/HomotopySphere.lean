@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
-import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 
 namespace DifferentialGeometry.Topology
 

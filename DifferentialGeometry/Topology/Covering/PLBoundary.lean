@@ -3,7 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLocalEmbedding
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.Contracting
+import DifferentialGeometry.Topology.Covering.EmbeddedProjection
+import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
 open Set Topology
 

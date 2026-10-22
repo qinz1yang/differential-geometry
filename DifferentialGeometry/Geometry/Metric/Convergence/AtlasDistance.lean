@@ -1,10 +1,9 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
+import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
 import DifferentialGeometry.Geometry.Metric.Isometry.LocalDistance
 import DifferentialGeometry.Geometry.Metric.LocalDistanceCompatibility
-import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

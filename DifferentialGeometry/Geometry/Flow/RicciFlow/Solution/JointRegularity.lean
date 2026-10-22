@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
+import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 
 noncomputable section
 

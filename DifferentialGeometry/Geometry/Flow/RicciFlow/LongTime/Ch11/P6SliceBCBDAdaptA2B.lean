@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceBCBDAlignedP6SB3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCCondP6DP3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosGFirstExitP6M4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalUContractP6M5
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalUFinalP6M6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCCondP6DP3
 
 set_option autoImplicit false
 

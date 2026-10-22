@@ -1,6 +1,5 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Euclidean
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 set_option autoImplicit false

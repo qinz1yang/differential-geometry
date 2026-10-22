@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
 import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
 
 set_option autoImplicit false
 

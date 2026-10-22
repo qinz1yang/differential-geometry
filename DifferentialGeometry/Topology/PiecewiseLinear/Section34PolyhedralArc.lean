@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 
 open Set

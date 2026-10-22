@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
 set_option autoImplicit false
 

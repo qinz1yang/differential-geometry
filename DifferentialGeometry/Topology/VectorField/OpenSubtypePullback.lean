@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 

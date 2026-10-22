@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
 
 set_option autoImplicit false
 

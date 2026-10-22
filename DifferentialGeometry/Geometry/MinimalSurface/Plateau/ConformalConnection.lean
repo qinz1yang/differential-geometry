@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 
 noncomputable section
 

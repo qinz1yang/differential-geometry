@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryContinuation
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Interval.Finset.Nat
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MaximalSlab
 
 set_option autoImplicit false
 

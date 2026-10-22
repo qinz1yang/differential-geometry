@@ -1,9 +1,7 @@
+import Mathlib.Algebra.Order.Field.Pi
 import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

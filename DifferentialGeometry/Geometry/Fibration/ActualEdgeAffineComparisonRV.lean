@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeSlimComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueApplications
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeSlimComparison
 
 set_option autoImplicit false
 

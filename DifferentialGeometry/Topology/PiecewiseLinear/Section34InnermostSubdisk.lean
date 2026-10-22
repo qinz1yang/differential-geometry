@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnermostDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnermostDisk
 
 open Set
 

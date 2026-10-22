@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMapFlat
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusLattice
 import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
 import DifferentialGeometry.Geometry.Metric.Path.Composition
-import Mathlib.Geometry.Manifold.Riemannian.Basic
 
 set_option autoImplicit false
 

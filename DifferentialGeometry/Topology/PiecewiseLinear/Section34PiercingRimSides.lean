@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusCircleDichotomy
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialGenerator
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSideConnectivity
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
 set_option autoImplicit false

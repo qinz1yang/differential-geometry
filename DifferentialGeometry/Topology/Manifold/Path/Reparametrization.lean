@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Path.Regularity
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.Manifold.Path.Regularity
 
 noncomputable section
 

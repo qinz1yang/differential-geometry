@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerPullback
-import DifferentialGeometry.Geometry.Connection.PullbackHom
 
 noncomputable section
 

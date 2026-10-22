@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontierBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturatedApplicationsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturatedBGR
 
 set_option autoImplicit false
 

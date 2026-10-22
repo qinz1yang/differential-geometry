@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J10FinalTransFS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HsepBridgeHSX
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DrvJ10HelpJP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.PrefixTransportC11G2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HsepBridgeHSX
 
 set_option autoImplicit false
 

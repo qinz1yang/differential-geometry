@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CoefficientChart
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
 
 set_option autoImplicit false
 

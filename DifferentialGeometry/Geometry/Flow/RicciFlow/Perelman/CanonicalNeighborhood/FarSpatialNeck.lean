@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardSpatialNeck
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangleDistortion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardSpatialNeck
 
 set_option autoImplicit false
 noncomputable section

@@ -1,13 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 import Mathlib.Topology.Piecewise
 import Mathlib.Geometry.Manifold.HasGroupoid
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
-import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
 
 noncomputable section

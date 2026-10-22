@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceStep_S138
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapExclude_S133
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PrefixTrace_S106
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EnhancedProfileHypotheses
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceStep_S138
 
 set_option autoImplicit false
 

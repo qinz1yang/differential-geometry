@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34DiskTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusDiskLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 
 open Set Topology
 

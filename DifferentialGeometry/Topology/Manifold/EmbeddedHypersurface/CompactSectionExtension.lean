@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalAmbientSectionExtension
 import DifferentialGeometry.Topology.Manifold.CompactCutoff
+import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalAmbientSectionExtension
 
 set_option autoImplicit false
 

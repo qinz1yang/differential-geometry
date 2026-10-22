@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
 
 set_option autoImplicit false
 

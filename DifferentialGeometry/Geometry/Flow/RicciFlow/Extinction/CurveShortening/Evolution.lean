@@ -1,8 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
@@ -11,6 +6,33 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Topology.Constructions.SumProd
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
+import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
+import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
+import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
+import DifferentialGeometry.Topology.LocallyLipschitzOperations
 
 noncomputable section
 open Bundle Manifold Set Filter

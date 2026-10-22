@@ -5,6 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Covering.PLBoundary
 import DifferentialGeometry.Topology.Covering.PLMapLift
+import DifferentialGeometry.Topology.Covering.PLTriangulation
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
 
 open Set Topology

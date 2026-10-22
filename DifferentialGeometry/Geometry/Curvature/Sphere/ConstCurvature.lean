@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

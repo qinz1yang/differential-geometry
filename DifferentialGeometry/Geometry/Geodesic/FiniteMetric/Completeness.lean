@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
 set_option autoImplicit false

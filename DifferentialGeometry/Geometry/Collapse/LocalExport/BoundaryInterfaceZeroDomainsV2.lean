@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
 set_option autoImplicit false
 

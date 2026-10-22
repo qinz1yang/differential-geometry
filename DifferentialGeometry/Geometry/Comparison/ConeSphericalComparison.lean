@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
 import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
 import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
 
 set_option autoImplicit false
 

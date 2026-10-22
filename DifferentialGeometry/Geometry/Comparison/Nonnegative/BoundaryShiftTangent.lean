@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
 import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
+import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
+import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 
 set_option autoImplicit false

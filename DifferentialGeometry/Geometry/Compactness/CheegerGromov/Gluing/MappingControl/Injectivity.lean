@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Basic
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
 
 open DifferentialGeometry.Geometry.Curvature
 

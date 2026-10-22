@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentreBCF2K
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEligibility
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Fibration.ActualBorderWitness
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 set_option autoImplicit false
 noncomputable section

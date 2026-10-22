@@ -3,13 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Cell.Coordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Data.List.FinRange
+import DifferentialGeometry.Topology.Cell.Coordinates
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set
 open scoped ContinuousMap

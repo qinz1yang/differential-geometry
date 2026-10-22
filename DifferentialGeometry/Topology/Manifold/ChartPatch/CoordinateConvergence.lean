@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.ChartTransition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
+import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
 
 set_option autoImplicit false
 

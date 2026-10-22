@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 set_option autoImplicit false
 

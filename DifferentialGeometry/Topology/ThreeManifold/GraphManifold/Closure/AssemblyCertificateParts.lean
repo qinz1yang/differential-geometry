@@ -1,12 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.Manifold.CornerRounding.RoundedMin
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 
 set_option autoImplicit false
 

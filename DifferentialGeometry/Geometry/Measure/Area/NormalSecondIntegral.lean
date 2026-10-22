@@ -1,15 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
-import DifferentialGeometry.Geometry.Measure.Area.NormalSecondVariation
-import DifferentialGeometry.Geometry.Measure.Area.NormalJacobiSecondVariation
-import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
-import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
+import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
+import DifferentialGeometry.Geometry.Measure.Area.NormalJacobiSecondVariation
+import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
 
 set_option autoImplicit false
 noncomputable section

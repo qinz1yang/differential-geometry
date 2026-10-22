@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
 import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
+import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
+import DifferentialGeometry.Topology.Morse.RegularZeroCoordinates
 
 set_option autoImplicit false
 noncomputable section

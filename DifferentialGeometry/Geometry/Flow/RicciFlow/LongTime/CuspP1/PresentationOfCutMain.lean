@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PresentationOfCutPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PortAdapterGlue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
 set_option autoImplicit false
 noncomputable section

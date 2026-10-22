@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TetrahedronFill
 import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
+import DifferentialGeometry.Topology.Simplex.TetrahedronFill
 
 noncomputable section
 

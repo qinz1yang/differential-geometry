@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

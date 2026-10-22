@@ -1,7 +1,6 @@
+import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.IntegralConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.VolumeConvergence
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 
 noncomputable section
 

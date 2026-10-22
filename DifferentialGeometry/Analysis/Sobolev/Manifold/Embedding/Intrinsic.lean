@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import DifferentialGeometry.Analysis.Integration.L2.Basic
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
 
 open DifferentialGeometry.Geometry.Operator
 

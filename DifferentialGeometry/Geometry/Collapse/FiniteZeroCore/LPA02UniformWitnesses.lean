@@ -1,9 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02SequenceBinding
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
 set_option autoImplicit false
 

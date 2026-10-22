@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.Frontier
 import Mathlib.Data.Fin.Basic
+import DifferentialGeometry.Topology.Connected.Frontier
 
 open Set
 

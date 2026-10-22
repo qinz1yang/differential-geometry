@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Geometry.Metric.CurveDistance
 import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
+import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
+import DifferentialGeometry.Geometry.Metric.CurveDistance
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualTraces
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSubgraph
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactResidualRecognition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactTriangleBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
 
 open Set
 

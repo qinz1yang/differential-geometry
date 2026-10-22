@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketBundle
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreSmooth
 
 set_option autoImplicit false
 

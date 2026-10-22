@@ -1,8 +1,6 @@
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 
 set_option autoImplicit false

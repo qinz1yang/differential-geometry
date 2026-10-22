@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MetricCompare_S107
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrQuad_S70
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutoffThreshold_CX2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakBootstrap_S93
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MetricCompare_S107
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RicciSurvivor_S93
 
 set_option autoImplicit false
 

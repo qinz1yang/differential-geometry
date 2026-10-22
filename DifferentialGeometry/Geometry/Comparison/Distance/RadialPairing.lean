@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Geometry.Comparison.Distance.Gradient
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
 set_option autoImplicit false
 

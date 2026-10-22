@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHeight
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderLifts
+import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHeight
 import DifferentialGeometry.Geometry.Metric.CoarseClosure
 
 set_option autoImplicit false

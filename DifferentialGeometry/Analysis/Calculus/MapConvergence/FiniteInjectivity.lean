@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false
 

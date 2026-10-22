@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersProducerG6C
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RowBCF
 
 set_option autoImplicit false
 

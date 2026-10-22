@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 
 set_option autoImplicit false
 noncomputable section

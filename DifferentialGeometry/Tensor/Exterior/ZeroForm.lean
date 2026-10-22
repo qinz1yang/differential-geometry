@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.Exterior.Basic
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.ContMDiffMap
 import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Tensor.Exterior.Basic
 
 noncomputable section
 

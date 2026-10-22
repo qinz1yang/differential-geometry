@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Support
 import DifferentialGeometry.Topology.Manifold.Curve
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 
 noncomputable section
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
 set_option autoImplicit false
 

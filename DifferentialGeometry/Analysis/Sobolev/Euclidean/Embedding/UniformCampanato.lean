@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
+import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
 import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
 
 section

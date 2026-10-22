@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Operator.Product
-import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Geometry.Connection.Cylinder
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Geometry.Operator.Restriction
 
 set_option autoImplicit false
 noncomputable section

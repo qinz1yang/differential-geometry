@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankReduction
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactAnisotropy
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
 
 set_option autoImplicit false

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
 import Mathlib.Topology.Compactness.LocallyCompact
+import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallTopology
 
 set_option autoImplicit false
 

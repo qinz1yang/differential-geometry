@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.Homology.SingularSubcomplex
-import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
-import DifferentialGeometry.Topology.Homology.Subdivision.SmallSimplices
-import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
 
 open CategoryTheory Limits HomologicalComplex
 

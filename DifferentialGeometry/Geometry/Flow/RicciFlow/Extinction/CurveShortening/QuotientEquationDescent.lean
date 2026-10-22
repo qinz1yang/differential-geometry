@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientProductRicciBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductWindowSmoothness
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.QuotientProductRicciBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
 
 noncomputable section

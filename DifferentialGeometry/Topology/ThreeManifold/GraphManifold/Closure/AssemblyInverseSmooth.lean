@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
 
 set_option autoImplicit false
 

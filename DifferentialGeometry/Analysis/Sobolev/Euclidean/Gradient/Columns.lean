@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Lp.EuclideanColumns
 import Mathlib.Analysis.Calculus.Rademacher
+import DifferentialGeometry.Analysis.Integration.Lp.EuclideanColumns
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section

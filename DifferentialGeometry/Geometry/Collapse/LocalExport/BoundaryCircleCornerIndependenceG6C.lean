@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
 
 set_option autoImplicit false
 

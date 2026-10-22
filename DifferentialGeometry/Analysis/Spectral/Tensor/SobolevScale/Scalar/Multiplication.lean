@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
 section

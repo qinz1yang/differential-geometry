@@ -2,11 +2,12 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.Alternating.Composition
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Data.Bundle
+import Mathlib.Analysis.Analytic.IteratedFDeriv
+import DifferentialGeometry.Tensor.Multilinear.Composition
 
 noncomputable section
 

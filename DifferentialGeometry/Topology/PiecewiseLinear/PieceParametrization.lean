@@ -3,7 +3,23 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.CategoryTheory.Adhesive.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import Mathlib.Geometry.Manifold.LocalInvariantProperties
+import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 
 open Set Topology
 

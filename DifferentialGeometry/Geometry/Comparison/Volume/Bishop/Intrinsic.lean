@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
-import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
 
 open DifferentialGeometry.Geometry.Curvature
 

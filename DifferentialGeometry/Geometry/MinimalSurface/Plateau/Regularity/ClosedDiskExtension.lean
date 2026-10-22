@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Topology.ContinuousMap.Compact
+import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
 
 noncomputable section
 

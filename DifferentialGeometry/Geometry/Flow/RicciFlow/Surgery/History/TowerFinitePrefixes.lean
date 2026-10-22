@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
 import Mathlib.Order.Interval.Set.Infinite
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set

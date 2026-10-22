@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 noncomputable section
 open Set

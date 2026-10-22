@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRetainedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRetainedSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRetainedInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreSeparatedWidth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRadialSquare
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRetainedBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRetainedInterior
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRetainedSeams
 
 set_option autoImplicit false
 

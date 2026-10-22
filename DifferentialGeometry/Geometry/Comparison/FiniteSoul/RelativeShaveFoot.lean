@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveBall
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 
 set_option autoImplicit false
 

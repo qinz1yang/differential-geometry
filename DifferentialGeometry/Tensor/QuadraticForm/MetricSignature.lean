@@ -1,5 +1,6 @@
-import DifferentialGeometry.Tensor.QuadraticForm.SignatureDeterminant
 import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
 
 set_option autoImplicit false
 noncomputable section

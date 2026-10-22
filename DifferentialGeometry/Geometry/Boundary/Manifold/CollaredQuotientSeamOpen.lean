@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientSeamRegion
+import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
 
 open Set Function Topology
 open scoped Manifold ContDiff

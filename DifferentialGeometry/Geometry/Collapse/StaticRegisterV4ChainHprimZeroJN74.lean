@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimCoreJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroExit74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroFaceExplicitJN74
 
 set_option autoImplicit false

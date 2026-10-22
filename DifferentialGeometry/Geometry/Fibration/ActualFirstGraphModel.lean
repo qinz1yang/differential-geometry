@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
-import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
+import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
 
 set_option autoImplicit false
 

@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+import Mathlib
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

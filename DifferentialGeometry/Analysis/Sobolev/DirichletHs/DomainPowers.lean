@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDomainPowers
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Domain
+import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
 
 noncomputable section
 

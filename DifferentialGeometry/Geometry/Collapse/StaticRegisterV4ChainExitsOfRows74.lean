@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsOfExports74
 
 set_option autoImplicit false

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Distribution
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Distribution
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

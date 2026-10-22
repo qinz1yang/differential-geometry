@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusPairModel
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeBicollar
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators

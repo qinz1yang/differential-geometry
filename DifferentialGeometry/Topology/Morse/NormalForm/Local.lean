@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -20,7 +18,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Basic.Sign.Basic
 import Mathlib.LinearAlgebra.QuadraticForm.Real
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import DifferentialGeometry.Analysis.Calculus.Taylor
+import DifferentialGeometry.Topology.Morse.Defs
 
 open scoped Filter Interval Topology
 

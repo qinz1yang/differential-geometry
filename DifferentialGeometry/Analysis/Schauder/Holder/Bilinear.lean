@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Operator.Bilinear
 import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
-import Mathlib.Analysis.Normed.Operator.Bilinear
 
 noncomputable section
 

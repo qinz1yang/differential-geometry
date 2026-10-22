@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureNullityRank
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.CurvatureNullity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureNullityRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
 
 noncomputable section
 

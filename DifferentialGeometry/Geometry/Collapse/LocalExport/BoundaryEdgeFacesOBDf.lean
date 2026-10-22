@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalOBDe
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
 
 set_option autoImplicit false
 

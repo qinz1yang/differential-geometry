@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroPacketsOriginalBuffer
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightCylinder
 import DifferentialGeometry.Topology.Embedding.Cylinder
+import DifferentialGeometry.Topology.SphereSeparation.HeightCylinder
 
 open Set Metric Manifold TopologicalSpace
 open scoped ContDiff Manifold

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Diffeomorph.Graph
+import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
 open scoped ContDiff Manifold
 

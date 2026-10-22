@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutMetricPullback_S25
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateCutAssembly_S24
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RealCutDecomposition_S31
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutMetricMain_S25
 
 set_option autoImplicit false
 noncomputable section

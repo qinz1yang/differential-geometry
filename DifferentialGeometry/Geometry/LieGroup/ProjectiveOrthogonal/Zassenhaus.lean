@@ -2,13 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.Topology.Algebra.Star.Unitary
-import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
 import DifferentialGeometry.Analysis.NormedRing.CommutatorContraction
+import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
+import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
 
 noncomputable section
 

@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+import DifferentialGeometry.Topology.StandardModel
+import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.BallImage
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionBoundary
 import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Topology.SphereSeparation.SubdivisionBoundary
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutAlongToriCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
 
 set_option autoImplicit false

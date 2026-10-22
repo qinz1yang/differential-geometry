@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.Homotopy.Reindex
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Instances.AddCircle.Real
 
 noncomputable section
 

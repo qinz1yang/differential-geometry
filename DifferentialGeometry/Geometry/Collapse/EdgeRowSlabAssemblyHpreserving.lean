@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssembly
+import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleHpreserving
 
 set_option autoImplicit false

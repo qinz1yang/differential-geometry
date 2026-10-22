@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 

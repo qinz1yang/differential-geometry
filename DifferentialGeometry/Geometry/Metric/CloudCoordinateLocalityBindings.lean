@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
 import Mathlib.Analysis.Normed.Module.Convex
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
 
 set_option autoImplicit false
 noncomputable section

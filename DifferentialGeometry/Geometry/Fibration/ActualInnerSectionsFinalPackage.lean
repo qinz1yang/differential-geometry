@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualInnerSectionsApplications
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Applications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
 import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 

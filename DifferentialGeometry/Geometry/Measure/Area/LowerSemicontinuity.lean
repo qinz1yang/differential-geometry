@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Topology.Order.LiminfLimsup
+import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
 noncomputable section
 

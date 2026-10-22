@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
-import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
+import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
+import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 
 set_option autoImplicit false
 noncomputable section

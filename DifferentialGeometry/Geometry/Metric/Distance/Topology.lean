@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
 noncomputable section
 

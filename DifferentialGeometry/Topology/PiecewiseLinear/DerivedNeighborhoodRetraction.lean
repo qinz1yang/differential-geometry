@@ -6,8 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import DifferentialGeometry.Topology.Homotopy.DeformationRetract
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
 
 open Set Topology
 open unitInterval

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
 set_option autoImplicit false
 

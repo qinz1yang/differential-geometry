@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TraceDiscrepancy
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
 
 open DifferentialGeometry.TensorMetric

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
+import Mathlib.Topology.MetricSpace.HolderNorm
+import Mathlib.Topology.MetricSpace.Snowflaking
 
 noncomputable section
 

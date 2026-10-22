@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.BundlePullback
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+import DifferentialGeometry.Geometry.Metric.BundlePullback
 
 set_option autoImplicit false
 

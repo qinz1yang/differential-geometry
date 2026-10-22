@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopyBGR
 
 set_option autoImplicit false

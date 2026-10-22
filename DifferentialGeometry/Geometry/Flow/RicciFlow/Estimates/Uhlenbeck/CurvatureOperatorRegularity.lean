@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JointRegularity
 import DifferentialGeometry.Tensor.Multilinear.BundleComp
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Diffeomorph.Convex
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Handle.Embedding
 
 open scoped ContDiff Manifold

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRVApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRV
 
 set_option autoImplicit false
 

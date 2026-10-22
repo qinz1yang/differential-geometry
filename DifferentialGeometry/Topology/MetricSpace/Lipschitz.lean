@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz

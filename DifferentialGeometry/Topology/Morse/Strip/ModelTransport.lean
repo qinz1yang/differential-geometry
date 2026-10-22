@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.CriticalPoint
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Morse.CriticalPoint
 
 namespace DifferentialGeometry.Topology
 

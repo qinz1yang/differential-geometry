@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirectionDichotomy
 import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
 import DifferentialGeometry.Geometry.Comparison.TangentDimension
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirectionDichotomy
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
 
 set_option autoImplicit false
 

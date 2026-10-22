@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

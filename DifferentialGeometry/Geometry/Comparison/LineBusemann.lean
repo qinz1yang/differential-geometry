@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ProductBusemann
 import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import DifferentialGeometry.Geometry.Metric.ProductBusemann
 
 open Set Filter
 open scoped Topology

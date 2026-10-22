@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
 import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
 
 namespace DifferentialGeometry.Topology

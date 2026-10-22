@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
-import DifferentialGeometry.Topology.Covering.DeckGroup
 import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 
 set_option autoImplicit false
 

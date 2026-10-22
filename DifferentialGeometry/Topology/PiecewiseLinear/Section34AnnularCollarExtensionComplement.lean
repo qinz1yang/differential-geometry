@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionPrism
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionPrism
 
 open Set Topology
 

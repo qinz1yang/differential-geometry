@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassNormal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigon
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassNormal
 
 set_option autoImplicit false
 

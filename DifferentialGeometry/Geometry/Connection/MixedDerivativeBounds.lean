@@ -1,11 +1,8 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 
 open Bundle Manifold Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature

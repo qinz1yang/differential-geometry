@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib
+import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
 
 noncomputable section
 

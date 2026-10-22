@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalAxisCharts
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalAxisCharts
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCurveLevels
 
 open Set Topology
 

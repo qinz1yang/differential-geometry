@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
-import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Tactic.Choose
+import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
 
 set_option autoImplicit false
 

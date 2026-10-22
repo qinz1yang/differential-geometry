@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
 import DifferentialGeometry.Geometry.Metric.Approximation.ExactLimitApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedFullProductLimits
 import DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatibilityTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
-import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
 
 set_option autoImplicit false
 

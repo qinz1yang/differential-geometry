@@ -1,6 +1,6 @@
+import Mathlib.SetTheory.Cardinal.Finite
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
-import Mathlib.SetTheory.Cardinal.Finite
 
 open Set
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickJetsFinal_S36
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickScaleQ1_S37
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LargeTriggerSeed_S21
 
 set_option autoImplicit false
 

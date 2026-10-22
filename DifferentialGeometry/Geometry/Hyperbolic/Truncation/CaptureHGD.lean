@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTowerGlobalHGD
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
-import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowEnds
 
 set_option autoImplicit false
 

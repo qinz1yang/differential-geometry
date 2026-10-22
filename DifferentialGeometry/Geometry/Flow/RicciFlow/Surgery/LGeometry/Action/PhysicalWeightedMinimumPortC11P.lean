@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.Order.WithTop
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
 
 set_option autoImplicit false
 noncomputable section

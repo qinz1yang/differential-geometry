@@ -1,5 +1,10 @@
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.LinearAlgebra.Orientation
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
 import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 
 set_option autoImplicit false
 

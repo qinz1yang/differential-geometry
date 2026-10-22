@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
 open Set Topology
 

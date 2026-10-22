@@ -1,14 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.Map
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 
 noncomputable section
 

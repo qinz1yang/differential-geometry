@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Local
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Geodesic.Local
 
 noncomputable section
 

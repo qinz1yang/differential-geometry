@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialFundamentalGroup
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
 
 set_option autoImplicit false
 noncomputable section

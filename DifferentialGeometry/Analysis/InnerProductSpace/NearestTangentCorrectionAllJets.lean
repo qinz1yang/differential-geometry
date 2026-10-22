@@ -1,5 +1,6 @@
+import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionJets
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
 set_option autoImplicit false
 noncomputable section

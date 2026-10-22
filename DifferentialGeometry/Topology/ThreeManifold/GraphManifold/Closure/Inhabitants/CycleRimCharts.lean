@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleNecks
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleIncidence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleNecks
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleRim
 
 set_option autoImplicit false
 

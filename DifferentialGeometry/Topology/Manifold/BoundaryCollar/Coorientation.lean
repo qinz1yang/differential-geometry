@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Boundary.Orientation
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Tangent
 
 open Set Function Topology Bundle

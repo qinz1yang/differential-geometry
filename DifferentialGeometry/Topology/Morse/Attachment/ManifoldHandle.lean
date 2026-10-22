@@ -1,19 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
-import DifferentialGeometry.Topology.Handle.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Gluing
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Handle.Retraction
-import DifferentialGeometry.Topology.Homotopy.DeformationRetract
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
-import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Topology.Handle.Gluing
+import DifferentialGeometry.Topology.Handle.Retraction
+import DifferentialGeometry.Topology.Homotopy.EquivUnder
+import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
+import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
 namespace DifferentialGeometry.Topology.Morse
 

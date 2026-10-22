@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.RankExclusionLower
 import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
+import DifferentialGeometry.Geometry.Comparison.RankExclusionLower
 import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
 
 set_option autoImplicit false

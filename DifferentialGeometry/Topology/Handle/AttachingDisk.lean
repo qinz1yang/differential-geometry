@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Handle.SphereNormalization
-import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
 import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
+import DifferentialGeometry.Topology.Handle.SphereNormalization
 import DifferentialGeometry.Topology.Manifold.SphereRadialChart
 import DifferentialGeometry.Topology.Manifold.StereographicHemisphere
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 noncomputable section
 

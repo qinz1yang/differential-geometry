@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularDirections
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
 import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 
 set_option autoImplicit false
 

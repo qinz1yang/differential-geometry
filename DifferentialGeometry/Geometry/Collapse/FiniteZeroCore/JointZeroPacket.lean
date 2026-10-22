@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LFR49InputsApplications
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 
 set_option autoImplicit false
 

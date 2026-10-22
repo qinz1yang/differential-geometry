@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
 import DifferentialGeometry.Topology.Simplex.TetrahedronEdgeIntersection
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeletonGluing
 import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyExtension
 
 noncomputable section

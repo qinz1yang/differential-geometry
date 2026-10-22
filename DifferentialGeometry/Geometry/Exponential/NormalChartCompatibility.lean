@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 
 noncomputable section
 

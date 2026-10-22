@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinSequence
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 

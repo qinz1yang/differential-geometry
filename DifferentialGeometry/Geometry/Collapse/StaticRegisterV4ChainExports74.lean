@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsLink74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCusp74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsLink74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStage74
 
 set_option autoImplicit false

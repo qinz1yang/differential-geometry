@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 
 set_option autoImplicit false
 

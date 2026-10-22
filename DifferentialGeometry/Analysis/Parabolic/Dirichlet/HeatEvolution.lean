@@ -1,10 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
-import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricEvolution
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
-import DifferentialGeometry.Geometry.Operator.Divergence
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricEvolution
+import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 import DifferentialGeometry.Geometry.Operator.DivergenceMetricChange
 
 noncomputable section

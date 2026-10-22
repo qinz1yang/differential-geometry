@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
 import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
+import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 import DifferentialGeometry.Topology.Ends.ProductLineEnds
 
 set_option autoImplicit false

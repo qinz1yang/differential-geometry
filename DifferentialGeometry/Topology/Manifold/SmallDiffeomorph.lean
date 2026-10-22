@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.Small
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import Mathlib.Topology.Instances.Shrink
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.Small
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
 set_option autoImplicit false
 

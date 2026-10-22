@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 
 open DifferentialGeometry.Geometry.Curvature
 

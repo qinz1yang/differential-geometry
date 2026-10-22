@@ -1,5 +1,4 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift

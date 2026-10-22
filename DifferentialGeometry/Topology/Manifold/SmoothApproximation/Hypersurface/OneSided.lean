@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.TwoSided
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.LiftedStructure
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.TwoSided
 
 set_option autoImplicit false
 

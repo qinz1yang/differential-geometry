@@ -4,9 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
 import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 
 open Set

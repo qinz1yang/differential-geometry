@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyInverseSmooth
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
 import Mathlib.Topology.Compactness.SigmaCompact
+import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
 
 noncomputable section
 

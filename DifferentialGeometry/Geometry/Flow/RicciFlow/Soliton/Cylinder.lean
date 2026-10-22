@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Sphere
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ConstantPotential
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Gaussian
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Product
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 

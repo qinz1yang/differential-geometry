@@ -1,21 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import Mathlib.Data.EReal.Basic
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
+import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import Mathlib.Data.EReal.Basic
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyCutoff
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
 
 set_option autoImplicit false
 noncomputable section

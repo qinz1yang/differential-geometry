@@ -1,7 +1,5 @@
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 
 set_option autoImplicit false
 

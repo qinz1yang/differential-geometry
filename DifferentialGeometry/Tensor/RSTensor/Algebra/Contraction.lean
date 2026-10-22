@@ -2,14 +2,11 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
-import DifferentialGeometry.Tensor.Multilinear.PredualBasis
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Tensor.Multilinear.PredualBasis
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

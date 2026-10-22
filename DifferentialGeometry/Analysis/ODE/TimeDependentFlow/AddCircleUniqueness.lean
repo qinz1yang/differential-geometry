@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
+import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
 import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 noncomputable section
 

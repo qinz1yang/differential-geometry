@@ -1,5 +1,5 @@
+import Mathlib.Analysis.Normed.Group.AddCircle
 import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
-import DifferentialGeometry.Topology.MetricSpace.CircleDistance
 
 set_option autoImplicit false
 

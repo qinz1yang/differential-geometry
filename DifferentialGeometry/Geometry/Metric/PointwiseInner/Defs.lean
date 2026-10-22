@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Analysis.Real.Sqrt
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 
 noncomputable section
 

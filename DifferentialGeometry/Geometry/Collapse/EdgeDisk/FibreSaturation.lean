@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Maps.SaturatedFaces
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
 set_option autoImplicit false
 

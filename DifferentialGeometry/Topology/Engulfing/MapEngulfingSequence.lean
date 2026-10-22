@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Tactic
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
 
 namespace DifferentialGeometry.Topology.Engulfing
 

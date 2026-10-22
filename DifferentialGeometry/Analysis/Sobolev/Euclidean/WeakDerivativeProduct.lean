@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Integration.Integral.Prod
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
+import DifferentialGeometry.Analysis.Integration.Integral.Prod
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 

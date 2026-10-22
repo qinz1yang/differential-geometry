@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 
 noncomputable section

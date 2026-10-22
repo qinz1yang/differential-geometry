@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTime
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
 
 set_option autoImplicit false
 

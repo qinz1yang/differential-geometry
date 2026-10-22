@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointAffineSupport
 import DifferentialGeometry.Analysis.Convex.CenteredUpperSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HalfLinePoleEndpointAffineSupport
 
 noncomputable section
 

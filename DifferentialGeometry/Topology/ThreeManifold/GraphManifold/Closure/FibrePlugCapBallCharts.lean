@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideBall
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 set_option autoImplicit false
 

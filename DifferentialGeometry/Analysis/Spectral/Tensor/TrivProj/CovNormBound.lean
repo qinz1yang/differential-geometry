@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+import Mathlib
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerCovDiagonalBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise)

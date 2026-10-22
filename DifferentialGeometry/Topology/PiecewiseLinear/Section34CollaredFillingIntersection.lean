@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamMarkedBandFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredCylinderFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamMarkedBandFilling
 
 open Set
 

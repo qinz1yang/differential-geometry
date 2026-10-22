@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition_X127_R5b
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+import DifferentialGeometry.Geometry.Thurston.QuaternionPrismCircleBundleRaw_X127_R9b
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 
 set_option autoImplicit false

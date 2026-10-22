@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.ExteriorSelfAdjointEvolution
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
 
 set_option autoImplicit false
 

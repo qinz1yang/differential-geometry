@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevel_S98
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.CurvatureDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.CurvatureDerivativeBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevelAux_S98
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 
 set_option autoImplicit false
 

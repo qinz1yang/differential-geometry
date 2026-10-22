@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
 
 noncomputable section
 

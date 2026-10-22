@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientIndex
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientBoundary
-import DifferentialGeometry.Topology.VectorField.IndexSum
 import DifferentialGeometry.Geometry.Metric.Construction.Existence
+import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+import DifferentialGeometry.Topology.VectorField.IndexSum
+import DifferentialGeometry.Topology.VectorField.RiemannianGradientBoundary
+import DifferentialGeometry.Topology.VectorField.RiemannianGradientIndex
 
 set_option autoImplicit false
 noncomputable section

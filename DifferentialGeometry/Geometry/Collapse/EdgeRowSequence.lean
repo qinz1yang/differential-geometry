@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssembly
+import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
+import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
+import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
 import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssembly
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
-import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
-import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
 
 set_option autoImplicit false
 

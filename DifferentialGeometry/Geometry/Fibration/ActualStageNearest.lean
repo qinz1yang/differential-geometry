@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudsApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestFiniteBudget
-import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 
 set_option autoImplicit false
 

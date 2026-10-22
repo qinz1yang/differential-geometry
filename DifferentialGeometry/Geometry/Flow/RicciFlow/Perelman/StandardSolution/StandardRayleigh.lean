@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CurvatureOperator
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.VanKampen.FullGroupoid
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.CategoryTheory.SingleObj
 import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import DifferentialGeometry.Topology.VanKampen.FullGroupoid
 
 noncomputable section
 

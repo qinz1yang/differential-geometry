@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 
 set_option autoImplicit false
 noncomputable section

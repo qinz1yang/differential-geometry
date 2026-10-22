@@ -1,4 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
+import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+import Mathlib.Algebra.Homology.Opposite
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
+import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 
 noncomputable section
 

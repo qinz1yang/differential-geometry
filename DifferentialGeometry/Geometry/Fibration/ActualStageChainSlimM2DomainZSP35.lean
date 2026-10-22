@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimEndFaceZSP35
 import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocalZSP35
 
 set_option autoImplicit false

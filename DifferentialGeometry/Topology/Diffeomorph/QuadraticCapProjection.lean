@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Diffeomorph.HeightReparametrization
 import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
+import DifferentialGeometry.Topology.Diffeomorph.HeightReparametrization
 
 open Set Metric
 open scoped ContDiff Manifold

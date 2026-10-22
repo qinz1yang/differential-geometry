@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.CollarReparametrization
+import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
 
 noncomputable section
 

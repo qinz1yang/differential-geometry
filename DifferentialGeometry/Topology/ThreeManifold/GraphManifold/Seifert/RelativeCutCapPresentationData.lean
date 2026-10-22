@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProducts
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 set_option autoImplicit false
 noncomputable section

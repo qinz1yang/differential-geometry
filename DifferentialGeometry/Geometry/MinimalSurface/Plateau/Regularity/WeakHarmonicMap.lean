@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.FirstVariation
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.CoordinateVariation
-import DifferentialGeometry.Geometry.Metric.Pullback.Chart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
+import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
 import DifferentialGeometry.Geometry.HarmonicMap.WeakEquation
+import DifferentialGeometry.Geometry.Metric.Pullback.Chart
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ContinuousRepresentative
 
 noncomputable section
 

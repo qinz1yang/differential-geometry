@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainWitness
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputs
 
 set_option autoImplicit false
 

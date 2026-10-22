@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NearOneSquareRoot
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.InnerProductSpace.NearOneSquareRoot
 
 set_option autoImplicit false
 

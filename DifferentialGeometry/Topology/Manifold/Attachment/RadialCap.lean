@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Attachment.Union
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import DifferentialGeometry.Topology.Attachment.Union
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import Mathlib.Topology.Compactness.LocallyCompact
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 noncomputable section
 

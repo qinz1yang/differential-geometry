@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 
 set_option autoImplicit false
 

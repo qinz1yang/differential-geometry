@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
-import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
 import DifferentialGeometry.Geometry.Curvature.LeastRicciScaling
+import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
+import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
 import DifferentialGeometry.Geometry.Gradient.ScaledChart
 import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
 

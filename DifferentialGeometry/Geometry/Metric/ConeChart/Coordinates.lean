@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
-import DifferentialGeometry.Geometry.Metric.ConeChart.Curvature
-import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.LocalExtension
 import DifferentialGeometry.Geometry.Connection.LeviCivita.ConcurrentField
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.ConeChart.Curvature
+import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.LocalExtension
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
 
 set_option autoImplicit false
 

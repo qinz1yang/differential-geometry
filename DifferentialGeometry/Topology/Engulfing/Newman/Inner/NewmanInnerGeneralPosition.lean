@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalSubsets
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
 
 namespace DifferentialGeometry.Topology.Engulfing
 

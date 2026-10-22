@@ -3,20 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceEulerChar
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33TubeFrame
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSinglePolygonTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeHandlePieces
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
 import DifferentialGeometry.Topology.PiecewiseLinear.NoHandleLoopTheoremDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.NotLoopTheoremDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.Section33BoundaryMatch
 import DifferentialGeometry.Topology.PiecewiseLinear.Section33Extension
 import DifferentialGeometry.Topology.PiecewiseLinear.Section33FundamentalGroupBijective
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33TubeFrame
 
 open Set Topology
 

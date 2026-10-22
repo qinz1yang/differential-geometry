@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 

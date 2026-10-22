@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
 
 set_option autoImplicit false
 

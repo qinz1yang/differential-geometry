@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducerWitness
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerTypes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 

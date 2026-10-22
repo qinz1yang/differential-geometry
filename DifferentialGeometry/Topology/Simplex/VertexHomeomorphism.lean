@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.VertexMap
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Simplex.VertexMap
 
 set_option autoImplicit false
 noncomputable section

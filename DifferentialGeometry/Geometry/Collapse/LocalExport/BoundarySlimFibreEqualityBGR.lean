@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimIsolationBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1ApplicationsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimIsolationBGR
 
 set_option autoImplicit false
 

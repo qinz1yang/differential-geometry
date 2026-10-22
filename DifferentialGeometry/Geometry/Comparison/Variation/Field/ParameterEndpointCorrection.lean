@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option autoImplicit false
 

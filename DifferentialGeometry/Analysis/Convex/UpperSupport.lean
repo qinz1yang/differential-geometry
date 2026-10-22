@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
 open Set Filter
 open scoped Topology

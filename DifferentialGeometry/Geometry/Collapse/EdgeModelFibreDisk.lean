@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 

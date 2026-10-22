@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
 import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.GroupTheory.QuotientGroup.Basic
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
 
 set_option autoImplicit false
 

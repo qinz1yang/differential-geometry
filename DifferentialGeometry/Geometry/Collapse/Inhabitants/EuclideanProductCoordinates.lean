@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Product
-import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+import DifferentialGeometry.Geometry.Operator.Product
 
 set_option autoImplicit false
 

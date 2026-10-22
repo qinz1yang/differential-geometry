@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 set_option autoImplicit false
 

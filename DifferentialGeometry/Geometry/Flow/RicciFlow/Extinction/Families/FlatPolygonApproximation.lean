@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 
 noncomputable section
 

@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleDerivedNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
 import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
 open Set Topology
 

@@ -1,14 +1,10 @@
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
 import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
+import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
 
 noncomputable section
 

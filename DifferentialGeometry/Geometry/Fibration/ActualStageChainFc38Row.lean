@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainderApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRemainderCircleApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainderApplications
 
 set_option autoImplicit false
 

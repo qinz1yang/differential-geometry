@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
 
 set_option autoImplicit false

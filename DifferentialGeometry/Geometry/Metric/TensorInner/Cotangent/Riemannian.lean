@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.LinearAlgebra.Dual.Basis
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

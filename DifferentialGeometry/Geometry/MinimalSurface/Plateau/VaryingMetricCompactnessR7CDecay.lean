@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CCompletion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CHoleFilling
-import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 
 set_option autoImplicit false
 

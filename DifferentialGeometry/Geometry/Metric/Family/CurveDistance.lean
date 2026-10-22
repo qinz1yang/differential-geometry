@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 
 noncomputable section
 

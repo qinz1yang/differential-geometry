@@ -3,12 +3,12 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
 
 noncomputable section
 open Set Filter MeasureTheory Topology

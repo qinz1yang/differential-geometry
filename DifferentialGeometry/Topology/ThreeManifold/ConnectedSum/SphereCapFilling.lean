@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Existence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 
 set_option autoImplicit false
 

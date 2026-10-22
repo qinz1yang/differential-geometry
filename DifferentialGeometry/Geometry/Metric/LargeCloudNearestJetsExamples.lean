@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 
 set_option autoImplicit false
 

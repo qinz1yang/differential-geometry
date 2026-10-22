@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
 set_option autoImplicit false
 

@@ -1,6 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.ContMDiffMap
@@ -9,6 +6,8 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Normed.Group.Bounded
+import Mathlib.Analysis.InnerProductSpace.Completion
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 

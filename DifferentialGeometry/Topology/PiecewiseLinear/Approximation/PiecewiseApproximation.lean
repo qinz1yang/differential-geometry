@@ -1,6 +1,6 @@
+import Mathlib.Topology.UniformSpace.HeineCantor
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
 import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
-import Mathlib.Topology.UniformSpace.HeineCantor
 
 namespace DifferentialGeometry.Topology.Engulfing
 

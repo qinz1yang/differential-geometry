@@ -2,9 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.Topology.Separation.CompletelyRegular
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.EuclideanCharts
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
-import Mathlib.Topology.Separation.CompletelyRegular
 
 noncomputable section
 

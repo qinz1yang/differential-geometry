@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelField
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallel
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 

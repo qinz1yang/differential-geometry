@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
 
 noncomputable section
 

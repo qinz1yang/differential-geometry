@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCirclePair
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 
 open Set

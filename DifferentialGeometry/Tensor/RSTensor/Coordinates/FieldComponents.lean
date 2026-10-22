@@ -1,14 +1,7 @@
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Multilinear.Composition
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.Alternating.Basic
@@ -18,16 +11,9 @@ import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Data.Bundle
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.Product.Bundle
-import DifferentialGeometry.Tensor.Product.Pretrivialization
-import DifferentialGeometry.Tensor.Product.Defs
-import DifferentialGeometry.Tensor.Product.HomEquiv
 import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
@@ -42,19 +28,11 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Tensor.Alternating.Curry
-import DifferentialGeometry.Tensor.Alternating.Flip
-import DifferentialGeometry.Tensor.Multilinear.Flip
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.Normed.Operator.Mul
-import DifferentialGeometry.Tensor.Alternating.Reindexing.Domain
 import Mathlib.LinearAlgebra.Alternating.Basic
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Decomposition
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Split
 import Mathlib.GroupTheory.Perm.Option
 import Mathlib.LinearAlgebra.Alternating.DomCoprod
 import Mathlib.GroupTheory.Perm.Finite
@@ -64,10 +42,10 @@ import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.Tactic.Cases
 import Mathlib.Topology.FiberBundle.Basic
-import DifferentialGeometry.Tensor.Product.Fiber
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
-import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 
 set_option autoImplicit false
 

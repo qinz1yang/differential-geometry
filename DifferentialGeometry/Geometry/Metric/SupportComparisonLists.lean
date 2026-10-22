@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.SupportScalePacking
-import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
+import DifferentialGeometry.Geometry.Metric.SupportScalePacking
 
 set_option autoImplicit false
 

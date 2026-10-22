@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
 
 open Set Topology
 

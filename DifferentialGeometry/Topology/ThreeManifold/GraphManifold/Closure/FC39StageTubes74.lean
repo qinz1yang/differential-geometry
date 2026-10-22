@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
 
 set_option autoImplicit false
 

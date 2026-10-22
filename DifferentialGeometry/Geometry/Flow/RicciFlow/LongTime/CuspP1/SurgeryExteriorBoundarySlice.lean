@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundaryWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryExteriorBoundaryDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 
 noncomputable section
 

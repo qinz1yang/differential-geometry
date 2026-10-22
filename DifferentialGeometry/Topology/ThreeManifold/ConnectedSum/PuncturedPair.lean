@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Attachment.Restriction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallPair
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
 
 set_option autoImplicit false
 noncomputable section

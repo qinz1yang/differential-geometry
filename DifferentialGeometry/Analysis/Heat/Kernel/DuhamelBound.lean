@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Heat.Kernel.Positivity
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Heat.Kernel.Positivity
 
 noncomputable section
 

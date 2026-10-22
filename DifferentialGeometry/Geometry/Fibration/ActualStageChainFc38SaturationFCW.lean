@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38Row
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainderApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRemainderCircleApplications
 
 set_option autoImplicit false
 

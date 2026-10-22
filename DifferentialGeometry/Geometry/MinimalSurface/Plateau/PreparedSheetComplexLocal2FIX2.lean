@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodalFIX2
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -6,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodalFIX2
 
 set_option autoImplicit false
 noncomputable section

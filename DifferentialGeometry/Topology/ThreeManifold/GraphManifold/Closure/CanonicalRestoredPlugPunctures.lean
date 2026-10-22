@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugMarkedFactorRestoration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCoreCollarTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedCollarGermOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCoreCollarTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugMarkedFactorRestoration
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugOrientedCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugPunctures
 
 set_option autoImplicit false
 

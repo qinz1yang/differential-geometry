@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSequenceHeadFCW
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFc44
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42SequenceBindings
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
 
 set_option autoImplicit false
 

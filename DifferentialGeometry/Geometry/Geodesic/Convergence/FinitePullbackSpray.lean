@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 set_option autoImplicit false

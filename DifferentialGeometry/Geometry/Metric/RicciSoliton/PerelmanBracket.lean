@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 
 set_option autoImplicit false
 

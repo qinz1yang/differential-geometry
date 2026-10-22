@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 

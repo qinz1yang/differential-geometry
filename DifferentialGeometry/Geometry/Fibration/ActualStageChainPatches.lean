@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainPlateau
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainWitness
 import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
 

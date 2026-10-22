@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Integration.Integral.Subsequence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
 import DifferentialGeometry.Analysis.Sobolev.Interval.EnergyCompactness
+import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
 import DifferentialGeometry.Geometry.Metric.CurveEnergy.Composition
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 import DifferentialGeometry.Topology.LoopSpace.CircleParameter
 import DifferentialGeometry.Topology.UniformConvergence
 

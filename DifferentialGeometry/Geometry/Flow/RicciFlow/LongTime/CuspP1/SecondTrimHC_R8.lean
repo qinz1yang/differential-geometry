@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NoTransverseTransportHC_R15T
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollarMR1
 
 set_option autoImplicit false
 noncomputable section

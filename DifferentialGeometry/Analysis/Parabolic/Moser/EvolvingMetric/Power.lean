@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobolev
 import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
+import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobolev
 
 noncomputable section
 

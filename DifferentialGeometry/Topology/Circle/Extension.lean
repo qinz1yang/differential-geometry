@@ -3,14 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
 import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Homeomorph.Ball
+import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.Barrier.CompleteLocalSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RayleighSupport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRayleigh
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 
 set_option autoImplicit false
 noncomputable section

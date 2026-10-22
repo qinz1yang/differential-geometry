@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderCover
 import DifferentialGeometry.Topology.Attachment.TwoEndedCylinder.ClosedCover
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderCover
 
 noncomputable section
 

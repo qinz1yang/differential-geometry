@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorFillingQuadrantRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingNeighborhoodQuadrants
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedCellSides
 
 open Set
 

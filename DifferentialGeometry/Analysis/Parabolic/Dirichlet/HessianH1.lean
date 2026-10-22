@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 
 noncomputable section
 

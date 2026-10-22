@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Morse.ConstantGerm
 import DifferentialGeometry.Topology.Morse.EmbeddingNaturality
 import DifferentialGeometry.Topology.Morse.Naturality
-import DifferentialGeometry.Topology.Morse.ConstantGerm
 
 open Set Filter
 open scoped ContDiff Manifold Topology

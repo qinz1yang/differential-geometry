@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
 noncomputable section
 

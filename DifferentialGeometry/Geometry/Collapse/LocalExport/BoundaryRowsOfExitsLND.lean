@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsLND
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLandingLND
 
 set_option autoImplicit false
 

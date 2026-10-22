@@ -1,8 +1,7 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import DifferentialGeometry.Bundle.TangentChart
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 open DifferentialGeometry.Geometry.Operator
 

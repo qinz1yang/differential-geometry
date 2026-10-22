@@ -3,14 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 
 open Set Topology Metric
 

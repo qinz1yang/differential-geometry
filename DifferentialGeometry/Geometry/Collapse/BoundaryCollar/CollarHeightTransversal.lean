@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 
 set_option autoImplicit false
 

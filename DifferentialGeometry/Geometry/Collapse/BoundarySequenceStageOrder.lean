@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2SequenceSupplyTied
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
 
 set_option autoImplicit false
 

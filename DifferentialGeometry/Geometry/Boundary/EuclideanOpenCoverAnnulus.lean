@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Covering.EmbeddedBoundaryLift
 
 noncomputable section

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
 
 noncomputable section
 

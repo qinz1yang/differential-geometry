@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
 set_option autoImplicit false
 noncomputable section

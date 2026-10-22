@@ -1,7 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HConvS_O32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndParts_O32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothedEmbedding_S72
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepCore_O54
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepThick_O50
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HConvS_O32
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SmoothedEmbedding_S72
 
 set_option autoImplicit false
 

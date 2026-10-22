@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngineR12
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngineR12
 
 set_option autoImplicit false
 noncomputable section

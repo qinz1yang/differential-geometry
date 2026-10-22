@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Topology.MetricSpace.Basic
 import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 set_option autoImplicit false

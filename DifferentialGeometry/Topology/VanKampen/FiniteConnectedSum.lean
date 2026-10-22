@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.VanKampen.ConnectedSum
 
 set_option autoImplicit false

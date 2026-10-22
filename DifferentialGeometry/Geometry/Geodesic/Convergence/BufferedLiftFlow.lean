@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
 set_option autoImplicit false

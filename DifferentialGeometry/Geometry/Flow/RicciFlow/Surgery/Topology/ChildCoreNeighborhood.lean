@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-import DifferentialGeometry.Topology.ClosedCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
 import DifferentialGeometry.Topology.ClosedBall.RadialShell
+import DifferentialGeometry.Topology.ClosedCover
 
 noncomputable section
 

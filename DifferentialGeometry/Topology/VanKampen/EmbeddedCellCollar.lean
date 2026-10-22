@@ -3,9 +3,9 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Handle.Manifold
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.LocalAtTarget
+import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.LocallyPathConnected
 import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
 

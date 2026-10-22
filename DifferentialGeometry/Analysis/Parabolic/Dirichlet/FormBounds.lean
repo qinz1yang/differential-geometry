@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
 
 noncomputable section

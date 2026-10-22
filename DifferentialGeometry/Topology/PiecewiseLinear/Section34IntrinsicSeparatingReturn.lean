@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ModelCurveCrossingDiskInterior
+import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
 import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscutTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicMeridianSystem
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IntrinsicTraceCrossing

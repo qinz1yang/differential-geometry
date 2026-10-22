@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.FiniteNormalChartInputs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.FiniteNormalCharts
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.FiniteNormalChartInputs
 
 set_option autoImplicit false
 noncomputable section

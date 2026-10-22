@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 
 set_option autoImplicit false
 

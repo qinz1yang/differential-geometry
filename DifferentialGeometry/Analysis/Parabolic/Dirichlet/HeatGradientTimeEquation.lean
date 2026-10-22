@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTensorEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
 
 noncomputable section
 

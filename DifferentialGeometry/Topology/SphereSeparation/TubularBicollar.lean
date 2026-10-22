@@ -2,11 +2,11 @@ import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Topology.SphereSeparation.GlobalNormal
-import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
+import Mathlib.Analysis.Normed.Operator.Banach
 import DifferentialGeometry.Topology.Manifold.InverseFunction
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import Mathlib.Analysis.Normed.Operator.Banach
+import DifferentialGeometry.Topology.SphereSeparation.GlobalNormal
+import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
 
 set_option autoImplicit false
 

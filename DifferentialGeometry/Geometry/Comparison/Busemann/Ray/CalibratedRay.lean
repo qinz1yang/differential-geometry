@@ -1,16 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import Mathlib.Topology.Sequences
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 
 set_option autoImplicit false
 

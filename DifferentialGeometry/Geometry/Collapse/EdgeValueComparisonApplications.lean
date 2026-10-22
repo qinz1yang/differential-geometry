@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundleApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversalityApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 
 set_option autoImplicit false
 

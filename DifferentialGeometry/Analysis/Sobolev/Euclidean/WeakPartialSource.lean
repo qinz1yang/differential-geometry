@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
 
 noncomputable section
 

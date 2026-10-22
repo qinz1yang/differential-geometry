@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 noncomputable section
 

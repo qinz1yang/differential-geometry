@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
 
 set_option autoImplicit false
 

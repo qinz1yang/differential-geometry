@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverConnectors
 import Mathlib.Geometry.Manifold.Metrizable
+import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverConnectors
+import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
 
 set_option autoImplicit false
 noncomputable section

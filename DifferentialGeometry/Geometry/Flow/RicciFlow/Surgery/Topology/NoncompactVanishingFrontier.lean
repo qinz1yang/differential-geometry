@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassInputReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassNoncompactDuality
+import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 
 noncomputable section
 

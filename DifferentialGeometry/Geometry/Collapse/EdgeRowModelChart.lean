@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 
 set_option autoImplicit false
 

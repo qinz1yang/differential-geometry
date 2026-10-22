@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
 set_option autoImplicit false
 noncomputable section

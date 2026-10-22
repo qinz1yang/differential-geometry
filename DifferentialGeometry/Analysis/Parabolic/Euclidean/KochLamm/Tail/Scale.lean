@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Scale
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Mass
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Tail
 
 noncomputable section

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerBirth
+import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerCircle
+import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerMove
 
 set_option autoImplicit false
 

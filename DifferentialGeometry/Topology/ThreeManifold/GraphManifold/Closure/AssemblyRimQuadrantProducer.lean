@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
 
 set_option autoImplicit false

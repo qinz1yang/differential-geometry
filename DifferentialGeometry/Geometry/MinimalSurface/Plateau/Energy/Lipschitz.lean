@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
 
 noncomputable section
 

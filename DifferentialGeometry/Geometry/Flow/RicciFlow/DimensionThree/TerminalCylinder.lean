@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRigidity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderModelEvolution
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Topology.Covering.CylindricalModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Topology.Covering.CylindricalModel
 
 noncomputable section
 

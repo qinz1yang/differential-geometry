@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
-import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Tactic.FieldSimp
+import DifferentialGeometry.Analysis.Calculus.CompositionBounds
+import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
+import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
 
 set_option autoImplicit false
 

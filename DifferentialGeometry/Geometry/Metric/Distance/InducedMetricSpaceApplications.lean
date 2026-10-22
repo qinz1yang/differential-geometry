@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Topology.IsLocalHomeomorph
+import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
 
 set_option autoImplicit false
 noncomputable section

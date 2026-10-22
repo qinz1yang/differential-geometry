@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionGerm
 import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionGerm
 
 open Set
 

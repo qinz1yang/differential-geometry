@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 
 set_option autoImplicit false
 

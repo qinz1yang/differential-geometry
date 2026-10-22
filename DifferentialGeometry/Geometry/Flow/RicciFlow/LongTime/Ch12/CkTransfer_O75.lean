@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RightFamily_O75
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBarrierTransferA_O27
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompNaturality_S71
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S57
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompAbstract_S60
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThreeMetric_S76
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PersistTime_S50
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompImmersion_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompNaturality_S71
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PersistTime_S50
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RightFamily_O75
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThreeMetric_S76
 
 set_option autoImplicit false
 

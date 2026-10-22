@@ -3,13 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Combinatorics.SimpleGraph.Paths
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleReflection
 import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereStrip
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.SquareConcat
 import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleReflection
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
-import Mathlib.Combinatorics.SimpleGraph.Paths
 
 open Set
 

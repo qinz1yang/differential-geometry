@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
 noncomputable section
 

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Embedding.Graph
-import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
 import Mathlib.Order.Hom.Set
 import Mathlib.Topology.Order.MonotoneContinuity
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+import DifferentialGeometry.Topology.Embedding.Graph
+import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
 
 open Set
 open scoped ContDiff Manifold

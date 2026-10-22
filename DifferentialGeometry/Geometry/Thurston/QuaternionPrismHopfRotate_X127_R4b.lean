@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions_X127_R17b
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign_X127_R3b
-import DifferentialGeometry.Geometry.Thurston.QuaternionAmbientHopf_X127
 import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign_X127_R3b
+import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf_X127
 
 set_option autoImplicit false
 

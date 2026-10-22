@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateHB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimActualRM1
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateZQ
 
 set_option autoImplicit false
 

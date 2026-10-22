@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Classification
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 
 set_option autoImplicit false
 

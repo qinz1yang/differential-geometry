@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
+import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 
 noncomputable section
 

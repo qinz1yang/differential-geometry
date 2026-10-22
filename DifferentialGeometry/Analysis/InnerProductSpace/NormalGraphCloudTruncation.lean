@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphTruncation
 import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphTruncation
 
 set_option autoImplicit false
 noncomputable section

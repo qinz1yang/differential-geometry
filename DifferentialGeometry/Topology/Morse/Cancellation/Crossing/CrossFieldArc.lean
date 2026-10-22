@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
 import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
 
 set_option autoImplicit false

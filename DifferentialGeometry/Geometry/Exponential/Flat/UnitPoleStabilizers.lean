@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleAction
 import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleAction
 
 set_option autoImplicit false
 

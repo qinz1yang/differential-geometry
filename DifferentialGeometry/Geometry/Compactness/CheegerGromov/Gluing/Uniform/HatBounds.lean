@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.TwoParameterConvergence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.HatWeights
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
 
 open DifferentialGeometry.Geometry.Curvature
 

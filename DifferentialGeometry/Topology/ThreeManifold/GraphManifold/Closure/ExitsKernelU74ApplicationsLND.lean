@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ExitsKernelU74LND
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStage74Applications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel74Applications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSphereInhabitant74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkKernel74Applications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStage74Applications
 
 set_option autoImplicit false
 

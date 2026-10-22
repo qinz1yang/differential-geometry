@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
-import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 
 set_option autoImplicit false
 

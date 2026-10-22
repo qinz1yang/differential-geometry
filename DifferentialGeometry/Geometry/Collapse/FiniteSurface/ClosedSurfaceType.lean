@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
 import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
 import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalSurface
-import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
 import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
+import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
 
 set_option autoImplicit false
 

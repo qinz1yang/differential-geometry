@@ -1,5 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 noncomputable section
 open MeasureTheory Set Filter Metric

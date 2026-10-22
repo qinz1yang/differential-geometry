@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Defs
 import Mathlib.Topology.Defs.Induced
 import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.Attachment.Basic
+import DifferentialGeometry.Topology.Handle.Defs
 
 namespace DifferentialGeometry.Topology.Handle
 

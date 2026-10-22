@@ -1,8 +1,8 @@
+import Mathlib.Topology.DiscreteSubset
 import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
-import DifferentialGeometry.Geometry.Hyperbolic.Quotient
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
-import Mathlib.Topology.DiscreteSubset
+import DifferentialGeometry.Geometry.Hyperbolic.Quotient
 
 noncomputable section
 

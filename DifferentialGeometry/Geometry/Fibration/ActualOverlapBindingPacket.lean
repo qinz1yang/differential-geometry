@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
-import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 
 set_option autoImplicit false
 

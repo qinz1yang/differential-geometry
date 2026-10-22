@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
+import DifferentialGeometry.Geometry.Collapse.CirclePacketFamily
+import DifferentialGeometry.Geometry.Collapse.CirclePacketSupport
 import DifferentialGeometry.Geometry.Collapse.RankStrata
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 
 set_option autoImplicit false
 

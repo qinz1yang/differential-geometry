@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskLimit
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section
 

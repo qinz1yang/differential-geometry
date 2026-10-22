@@ -1,16 +1,11 @@
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Topology.LoopSpace.ThinAnnulus
-import DifferentialGeometry.Topology.MetricSpace.CompactInterpolation
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneBoundary
+import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.RadialEnergy
-import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
+import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
+import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneBoundary
 
 section
 

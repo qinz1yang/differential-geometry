@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
 import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerOpenJN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerOpenJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRank74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageTubes74
 
 set_option autoImplicit false
 

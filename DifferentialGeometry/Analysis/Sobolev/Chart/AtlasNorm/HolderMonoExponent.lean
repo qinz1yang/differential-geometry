@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 
 noncomputable section
 

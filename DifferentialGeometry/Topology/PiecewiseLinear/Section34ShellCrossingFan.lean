@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 open Set

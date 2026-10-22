@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
+import DifferentialGeometry.Topology.Simplex.VertexHomeomorphism
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceBoundary
 
 set_option autoImplicit false

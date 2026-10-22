@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
 
 set_option autoImplicit false
 

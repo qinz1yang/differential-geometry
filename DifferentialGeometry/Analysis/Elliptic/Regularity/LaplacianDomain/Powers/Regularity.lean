@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.ChartHmJump
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpFour
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2Regularity
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.ChartHmJump
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Basic
 
 noncomputable section

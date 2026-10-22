@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+import DifferentialGeometry.Geometry.Metric.ChartLipschitz
+import DifferentialGeometry.Geometry.Metric.CompactSourceLipschitz
 
 set_option autoImplicit false
 noncomputable section

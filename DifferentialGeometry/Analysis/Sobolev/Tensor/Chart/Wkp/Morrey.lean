@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalRoundCylinderComparison
-import DifferentialGeometry.Geometry.Curvature.ConformalOperatorIncrement
 import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.ScaledLowSpectralCluster
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Curvature.ConformalOperatorIncrement
+import DifferentialGeometry.Geometry.Curvature.ConformalRoundCylinderComparison
 
 set_option autoImplicit false
 noncomputable section

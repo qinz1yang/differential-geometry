@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
 set_option autoImplicit false
 

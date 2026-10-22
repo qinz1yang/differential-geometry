@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.OrientationTransport
-import DifferentialGeometry.Bundle.Orientation.Map
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
 set_option autoImplicit false
 noncomputable section

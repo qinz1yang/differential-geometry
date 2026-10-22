@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 
 set_option autoImplicit false
 noncomputable section

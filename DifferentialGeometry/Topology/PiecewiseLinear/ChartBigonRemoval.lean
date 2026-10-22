@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BigonDiskMove
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskCrossings
+import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskMove
 import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
+import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCrossingRemoval
 
 open Set
 

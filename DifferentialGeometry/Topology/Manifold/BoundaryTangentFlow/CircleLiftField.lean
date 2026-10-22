@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
 
 set_option autoImplicit false
 

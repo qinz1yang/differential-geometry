@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
 import DifferentialGeometry.Analysis.Integration.Lp.Compact
+import DifferentialGeometry.Analysis.Integration.Lp.Composition
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 
 noncomputable section
 

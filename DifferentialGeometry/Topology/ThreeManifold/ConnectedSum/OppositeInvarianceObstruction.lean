@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvariance
-import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
 
 set_option autoImplicit false
 noncomputable section

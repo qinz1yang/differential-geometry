@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
-import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoff
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 
 set_option autoImplicit false
 

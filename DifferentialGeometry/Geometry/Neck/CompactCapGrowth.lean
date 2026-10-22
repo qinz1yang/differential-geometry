@@ -1,7 +1,7 @@
+import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
 import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 noncomputable section

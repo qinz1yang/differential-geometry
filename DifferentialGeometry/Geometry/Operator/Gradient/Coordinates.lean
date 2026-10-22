@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 
 set_option autoImplicit false
 noncomputable section

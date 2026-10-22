@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteProductPresentation
 import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoFull
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteProductPresentation
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

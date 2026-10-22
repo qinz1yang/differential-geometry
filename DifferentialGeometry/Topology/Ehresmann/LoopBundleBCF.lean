@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpenBCF
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpenBCF
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
 
 set_option autoImplicit false
 

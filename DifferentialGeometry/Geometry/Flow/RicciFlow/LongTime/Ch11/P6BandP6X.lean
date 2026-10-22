@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BoundaryCasesP6S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateCoreP6X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.S15.WireC11S15
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.S15.SliceBridgeC11S15
 
 set_option autoImplicit false
 

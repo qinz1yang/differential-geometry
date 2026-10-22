@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor

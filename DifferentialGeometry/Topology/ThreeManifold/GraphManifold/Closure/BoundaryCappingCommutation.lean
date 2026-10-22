@@ -1,6 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryPortPairing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCappingCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
 
 set_option autoImplicit false
 

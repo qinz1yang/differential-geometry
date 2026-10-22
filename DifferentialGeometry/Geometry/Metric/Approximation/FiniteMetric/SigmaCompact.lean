@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.CurvatureLevel
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
 
 set_option autoImplicit false
 

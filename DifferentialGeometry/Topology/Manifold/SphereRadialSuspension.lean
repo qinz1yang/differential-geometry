@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
+import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 
 set_option autoImplicit false
 

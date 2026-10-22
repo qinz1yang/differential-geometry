@@ -1,8 +1,8 @@
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 import DifferentialGeometry.Topology.Morse.Strip.Defs
 import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Analysis.Convex.Contractible
 
 namespace DifferentialGeometry.Topology
 

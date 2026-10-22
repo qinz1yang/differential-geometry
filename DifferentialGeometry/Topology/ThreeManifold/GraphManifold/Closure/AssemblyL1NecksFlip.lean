@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBallSign
 import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideBallSign
 
 set_option autoImplicit false
 

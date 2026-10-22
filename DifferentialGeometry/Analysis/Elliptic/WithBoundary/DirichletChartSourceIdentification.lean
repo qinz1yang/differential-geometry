@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
 
 noncomputable section

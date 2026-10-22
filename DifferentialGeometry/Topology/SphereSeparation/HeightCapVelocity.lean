@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapTransport
 import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
+import DifferentialGeometry.Topology.SphereSeparation.HeightCapTransport
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

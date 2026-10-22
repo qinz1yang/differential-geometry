@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleLiftField
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Flow
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleLiftField
 
 set_option autoImplicit false
 

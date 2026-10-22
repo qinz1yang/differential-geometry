@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryCount
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
+import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryCount
+import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
+import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 
 set_option autoImplicit false
 

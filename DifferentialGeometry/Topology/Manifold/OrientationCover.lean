@@ -1,9 +1,9 @@
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import DifferentialGeometry.Bundle.Orientation.Section
 import DifferentialGeometry.Topology.Covering.Separation
 import DifferentialGeometry.Topology.Covering.Sheets
-import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 
 noncomputable section
 open Bundle Manifold

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
 
 noncomputable section
 open Set Metric Filter Topology

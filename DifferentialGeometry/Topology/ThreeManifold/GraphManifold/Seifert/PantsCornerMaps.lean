@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeZero
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeTwo
-import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 
 set_option autoImplicit false
 

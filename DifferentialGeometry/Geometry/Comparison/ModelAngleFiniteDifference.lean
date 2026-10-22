@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
+import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
 set_option autoImplicit false
 

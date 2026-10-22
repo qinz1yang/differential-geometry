@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 import Mathlib.Topology.Covering.Basic
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
 noncomputable section
 

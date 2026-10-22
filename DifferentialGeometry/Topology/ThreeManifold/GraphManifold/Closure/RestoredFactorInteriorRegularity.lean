@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredTorusFactorRegularity
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingCommutation
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredTorusFactorRegularity
 
 set_option autoImplicit false
 

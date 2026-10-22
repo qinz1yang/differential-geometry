@@ -1,7 +1,7 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+import Mathlib.MeasureTheory.Measure.OpenPos
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
-import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section
 open Set Filter MeasureTheory InnerProductSpace

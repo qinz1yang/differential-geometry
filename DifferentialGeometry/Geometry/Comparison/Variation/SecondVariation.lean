@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
 
 noncomputable section

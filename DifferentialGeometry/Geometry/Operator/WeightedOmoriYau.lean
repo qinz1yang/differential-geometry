@@ -1,9 +1,7 @@
+import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
-import Mathlib.Topology.Order.Compact
 
 set_option autoImplicit false
 

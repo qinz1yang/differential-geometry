@@ -1,10 +1,7 @@
-import DifferentialGeometry.Topology.VanKampen.ConnectedSum
-import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
-import DifferentialGeometry.Topology.Collar.Attachment
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Quotient
+import DifferentialGeometry.Topology.Collar.Rescaling
+import DifferentialGeometry.Topology.Order.IntervalPush
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
 
 set_option autoImplicit false
 

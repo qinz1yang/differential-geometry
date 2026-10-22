@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricLowerBound
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Completeness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricLowerBound
 
 open DifferentialGeometry.Geometry.Curvature
 

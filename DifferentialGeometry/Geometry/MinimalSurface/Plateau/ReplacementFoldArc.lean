@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
 
 set_option autoImplicit false
 noncomputable section

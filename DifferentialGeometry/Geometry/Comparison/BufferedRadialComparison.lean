@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
-import DifferentialGeometry.Geometry.Comparison.GermAngle
-import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
 
 set_option autoImplicit false
 

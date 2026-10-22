@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricDerivativeBounds.StageJet
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.BoundedGeometry
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 
 set_option autoImplicit false
 

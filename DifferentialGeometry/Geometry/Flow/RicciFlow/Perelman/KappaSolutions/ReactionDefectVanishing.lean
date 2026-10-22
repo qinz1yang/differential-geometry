@@ -1,8 +1,4 @@
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRicciReactionRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerAsymptoticFrontierReduction
 
 set_option autoImplicit false

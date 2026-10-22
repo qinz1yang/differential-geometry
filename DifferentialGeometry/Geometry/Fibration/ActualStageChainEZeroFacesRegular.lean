@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesStandard
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceModelMatch
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroFacesStandard
 
 set_option autoImplicit false
 

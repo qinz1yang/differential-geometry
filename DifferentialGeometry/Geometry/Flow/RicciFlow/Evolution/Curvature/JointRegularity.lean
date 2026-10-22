@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CoordinateRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 set_option autoImplicit false
 

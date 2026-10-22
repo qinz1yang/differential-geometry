@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
-import DifferentialGeometry.Geometry.Metric.CompactTangentBall
 import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Metric.ParameterDerivative
+import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
 
 noncomputable section
 

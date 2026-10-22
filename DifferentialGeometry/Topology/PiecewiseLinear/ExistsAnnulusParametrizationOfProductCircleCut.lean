@@ -3,12 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 import DifferentialGeometry.Topology.PiecewiseLinear.Product
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 
 open Set Topology
 

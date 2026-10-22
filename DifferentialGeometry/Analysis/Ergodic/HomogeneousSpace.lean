@@ -2,11 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Separation.CompletelyRegular
 import DifferentialGeometry.Analysis.Ergodic.Mautner
 import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Center
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Separation.CompletelyRegular
 
 noncomputable section
 

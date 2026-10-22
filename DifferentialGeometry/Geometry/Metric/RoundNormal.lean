@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 
 noncomputable section
 

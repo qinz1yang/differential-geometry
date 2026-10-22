@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialTorusInterior
-import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+import Mathlib
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 
 set_option autoImplicit false
 

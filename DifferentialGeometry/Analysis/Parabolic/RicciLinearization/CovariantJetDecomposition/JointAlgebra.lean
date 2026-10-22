@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.ParametricSmoothness
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

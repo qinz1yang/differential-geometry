@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZero
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
+import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClauses
 
 set_option autoImplicit false
 

@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairHalfSpaceChart
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 
 open Set
 open scoped Manifold

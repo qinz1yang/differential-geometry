@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
 import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 set_option autoImplicit false
 noncomputable section

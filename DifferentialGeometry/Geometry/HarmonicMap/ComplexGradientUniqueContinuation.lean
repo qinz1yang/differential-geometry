@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientAnalyticGauge
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientAnalyticGauge
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 
 set_option autoImplicit false
 noncomputable section

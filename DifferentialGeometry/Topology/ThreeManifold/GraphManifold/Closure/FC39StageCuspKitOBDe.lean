@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42ClosedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelJN74
 
 set_option autoImplicit false
 

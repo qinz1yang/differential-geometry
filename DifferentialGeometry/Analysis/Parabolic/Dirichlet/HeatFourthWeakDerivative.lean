@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
 noncomputable section
 

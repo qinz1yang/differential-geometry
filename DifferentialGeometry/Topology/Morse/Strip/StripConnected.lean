@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 
 namespace DifferentialGeometry.Topology

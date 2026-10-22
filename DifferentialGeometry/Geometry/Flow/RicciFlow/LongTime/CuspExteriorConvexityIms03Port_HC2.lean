@@ -6,10 +6,6 @@ Authors: Bennett Chow, OpenAI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorCollarsIms03Port_HC2
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Operator.HessianAlgebra
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Operator.JetComparison
 
 set_option autoImplicit false
 noncomputable section

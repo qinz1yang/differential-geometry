@@ -1,5 +1,4 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

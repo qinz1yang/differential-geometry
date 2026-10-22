@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphRegion
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Inward
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphRegion
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionClosure
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumExtrema
 
 noncomputable section
 

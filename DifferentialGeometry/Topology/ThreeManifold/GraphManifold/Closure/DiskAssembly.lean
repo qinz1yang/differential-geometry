@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 set_option autoImplicit false
 

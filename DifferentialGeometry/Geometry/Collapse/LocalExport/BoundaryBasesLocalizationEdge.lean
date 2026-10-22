@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationSlim
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatio
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.Order.Floor.Semiring
+import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 
 set_option autoImplicit false
 

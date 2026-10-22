@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChain
-import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
-import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 
 set_option autoImplicit false
 

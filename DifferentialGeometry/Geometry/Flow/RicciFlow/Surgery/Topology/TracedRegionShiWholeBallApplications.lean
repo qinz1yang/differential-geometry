@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
 
 set_option autoImplicit false
 

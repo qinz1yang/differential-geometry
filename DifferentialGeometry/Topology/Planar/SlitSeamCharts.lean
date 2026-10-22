@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Planar.SlitRegluing
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Complex.RealDeriv
@@ -8,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.Planar.SlitRegluing
 
 noncomputable section
 

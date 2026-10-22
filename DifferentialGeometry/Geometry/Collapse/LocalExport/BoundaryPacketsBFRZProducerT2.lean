@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerV2Idx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportTypesBFZD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongEdgeDensityBFZD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBindingBR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStrongEdgeDensityBFZD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportTypesBFZD
 
 set_option autoImplicit false
 

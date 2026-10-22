@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowNumericsRNUM
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZeroOF1
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalBGR
 
 set_option autoImplicit false
 

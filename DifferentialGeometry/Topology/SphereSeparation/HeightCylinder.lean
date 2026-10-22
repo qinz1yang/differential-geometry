@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightDisk
-import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
+import DifferentialGeometry.Topology.SphereSeparation.CylinderSides
+import DifferentialGeometry.Topology.SphereSeparation.HeightDisk
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

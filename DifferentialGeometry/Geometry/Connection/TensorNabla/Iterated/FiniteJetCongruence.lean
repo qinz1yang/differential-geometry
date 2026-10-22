@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
 
 set_option autoImplicit false
 noncomputable section

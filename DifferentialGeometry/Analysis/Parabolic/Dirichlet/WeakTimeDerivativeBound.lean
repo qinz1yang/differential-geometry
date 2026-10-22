@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeUniqueness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeUniqueness
 
 noncomputable section
 

@@ -6,8 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
 import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 
 open Set Topology
 

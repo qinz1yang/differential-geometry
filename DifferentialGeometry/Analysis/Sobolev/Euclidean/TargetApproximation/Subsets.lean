@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
 
 noncomputable section
 open Set Filter MeasureTheory

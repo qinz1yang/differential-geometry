@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesLabelJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesM2JN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSharedRemovedJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointJN74
 

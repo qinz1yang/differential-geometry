@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
 import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
 import DifferentialGeometry.Geometry.Metric.CurveLength
-import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
 
 noncomputable section
 

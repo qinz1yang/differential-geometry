@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.RayExteriorDistance
 import DifferentialGeometry.Geometry.Comparison.CommonOpposite
+import DifferentialGeometry.Topology.MetricSpace.RayExteriorDistance
 
 set_option autoImplicit false
 

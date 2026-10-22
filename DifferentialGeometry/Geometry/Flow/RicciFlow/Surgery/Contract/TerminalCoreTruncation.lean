@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 import DifferentialGeometry.Topology.Embedding.CompactFrontier
+import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 
 set_option autoImplicit false
 noncomputable section

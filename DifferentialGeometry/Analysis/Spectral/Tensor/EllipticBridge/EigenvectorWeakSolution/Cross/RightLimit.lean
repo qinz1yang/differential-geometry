@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt

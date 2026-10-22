@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
 
 set_option autoImplicit false

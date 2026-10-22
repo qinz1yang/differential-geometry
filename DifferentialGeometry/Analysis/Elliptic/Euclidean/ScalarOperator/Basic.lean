@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
 
 section
 

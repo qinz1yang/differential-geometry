@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KL
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottProductCoordinates
 

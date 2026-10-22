@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+import Mathlib.Analysis.InnerProductSpace.Positive
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import Mathlib.Analysis.InnerProductSpace.Positive
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 
 set_option autoImplicit false
 

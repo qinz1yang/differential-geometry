@@ -1,7 +1,7 @@
+import Mathlib.Algebra.Group.Int.Units
 import DifferentialGeometry.Topology.LocalDegree.Euclidean
 import DifferentialGeometry.Topology.LocalDegree.LinearSphere
 import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
-import Mathlib.Algebra.Group.Int.Units
 
 set_option autoImplicit false
 open Metric Set

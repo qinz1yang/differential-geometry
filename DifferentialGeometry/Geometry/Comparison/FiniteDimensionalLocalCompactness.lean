@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.RoughLocalCompactness
 import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+import DifferentialGeometry.Geometry.Comparison.RoughLocalCompactness
 import DifferentialGeometry.Topology.MetricSpace.CompactNeighborhoods
 
 set_option autoImplicit false

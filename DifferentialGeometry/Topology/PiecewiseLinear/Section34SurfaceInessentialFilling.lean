@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceDiskComplement
 
 open Set
 

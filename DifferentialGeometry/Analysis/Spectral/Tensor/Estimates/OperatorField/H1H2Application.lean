@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H1L6
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev

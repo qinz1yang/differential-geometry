@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeIsometry
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Dual
 
 set_option autoImplicit false

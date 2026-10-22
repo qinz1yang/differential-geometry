@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows5
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSgp5C2
 
 set_option autoImplicit false

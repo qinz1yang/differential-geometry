@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CurvatureProfiles
 import DifferentialGeometry.Geometry.Curvature.RadialPositive
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CurvatureProfiles
 
 set_option autoImplicit false
 

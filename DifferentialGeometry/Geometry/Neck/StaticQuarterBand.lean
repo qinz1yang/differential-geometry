@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
-import DifferentialGeometry.Topology.GraphBand
 import DifferentialGeometry.Topology.Connected.Frontier
+import DifferentialGeometry.Topology.GraphBand
 
 noncomputable section
 open Set Manifold

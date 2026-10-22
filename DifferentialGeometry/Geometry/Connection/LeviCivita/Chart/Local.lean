@@ -1,7 +1,8 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
+import Mathlib.Algebra.Order.Chebyshev
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 
 open DifferentialGeometry.Geometry.Operator

@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 
 set_option autoImplicit false
 

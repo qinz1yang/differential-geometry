@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
 
 open DifferentialGeometry.Geometry.Curvature

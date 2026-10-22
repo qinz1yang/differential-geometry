@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.External.Schoenflies.MatchedArc
 import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology

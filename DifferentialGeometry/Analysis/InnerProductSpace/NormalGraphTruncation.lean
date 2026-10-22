@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 
 set_option autoImplicit false
 noncomputable section

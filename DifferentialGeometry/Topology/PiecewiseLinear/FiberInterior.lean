@@ -5,8 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 
 open Set Topology
 

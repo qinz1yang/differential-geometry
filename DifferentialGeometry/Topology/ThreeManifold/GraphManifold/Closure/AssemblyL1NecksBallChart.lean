@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCellChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCellChart
 
 set_option autoImplicit false
 

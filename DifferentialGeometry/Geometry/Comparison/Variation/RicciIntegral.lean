@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Trapezoid
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 
 set_option autoImplicit false
 

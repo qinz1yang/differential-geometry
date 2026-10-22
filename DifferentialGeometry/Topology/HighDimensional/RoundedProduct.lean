@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Cobordism.Filling.HomotopySpherePuncture
 import DifferentialGeometry.Topology.Cobordism.Filling.RoundedFilling
-import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedCollar
-import DifferentialGeometry.Topology.Double.Rounded.RoundedSimplyConnected
 import DifferentialGeometry.Topology.Double.Rounded.RoundedDisk
+import DifferentialGeometry.Topology.Double.Rounded.RoundedSimplyConnected
+import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedCollar
 import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
 
 namespace DifferentialGeometry.Topology

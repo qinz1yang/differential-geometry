@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.OneSaddleIncidence
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapChart
 import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
 import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+import DifferentialGeometry.Topology.SphereSeparation.HeightCapChart
+import DifferentialGeometry.Topology.SphereSeparation.OneSaddleIncidence
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

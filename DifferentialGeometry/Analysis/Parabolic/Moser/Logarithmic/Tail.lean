@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
 
 noncomputable section
 

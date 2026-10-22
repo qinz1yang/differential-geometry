@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+import DifferentialGeometry.Topology.FundamentalGroup.Circle
 
 set_option autoImplicit false
 

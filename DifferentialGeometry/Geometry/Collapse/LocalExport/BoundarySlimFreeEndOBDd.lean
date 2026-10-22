@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 import DifferentialGeometry.Topology.Ehresmann.ArcEndTubeEndOBDd
 
 set_option autoImplicit false

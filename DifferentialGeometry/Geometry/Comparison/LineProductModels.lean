@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
 import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
 
 set_option autoImplicit false
 

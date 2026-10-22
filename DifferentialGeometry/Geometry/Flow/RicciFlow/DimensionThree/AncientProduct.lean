@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
 
 set_option autoImplicit false
 

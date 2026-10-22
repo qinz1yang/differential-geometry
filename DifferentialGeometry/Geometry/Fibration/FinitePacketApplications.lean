@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.FinitePacketSupport
 import DifferentialGeometry.Geometry.Fibration.FinitePacketCalculus
-import DifferentialGeometry.Geometry.Fibration.FinitePacketRank
 import DifferentialGeometry.Geometry.Fibration.FinitePacketCoverage
 import DifferentialGeometry.Geometry.Fibration.FinitePacketParameters
+import DifferentialGeometry.Geometry.Fibration.FinitePacketRank
 
 set_option autoImplicit false
 

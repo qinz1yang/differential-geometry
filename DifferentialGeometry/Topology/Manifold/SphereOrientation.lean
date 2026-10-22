@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 noncomputable section
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 import Mathlib.Logic.Equiv.Option
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 
 set_option autoImplicit false
 noncomputable section

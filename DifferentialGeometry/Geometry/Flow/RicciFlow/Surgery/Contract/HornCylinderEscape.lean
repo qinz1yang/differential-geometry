@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckContractReduction
-import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
+import Mathlib
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 
 set_option autoImplicit false
 

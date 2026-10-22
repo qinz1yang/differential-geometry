@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Geometry.Manifold.ChartedSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 

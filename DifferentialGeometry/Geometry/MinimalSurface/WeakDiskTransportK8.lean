@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAreaTransportK8
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 set_option autoImplicit false
 noncomputable section

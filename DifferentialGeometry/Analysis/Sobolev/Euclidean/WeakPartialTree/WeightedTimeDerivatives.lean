@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SecondOrderTimeDerivatives
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 
 noncomputable section
 

@@ -1,10 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaBridge
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaHomeomorphism
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology ContinuousMap Function

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryIntrinsicSegment
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryIntrinsicSegment
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 set_option autoImplicit false
 

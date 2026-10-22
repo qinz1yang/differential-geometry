@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
-import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 
 noncomputable section
 open Bundle Manifold Set

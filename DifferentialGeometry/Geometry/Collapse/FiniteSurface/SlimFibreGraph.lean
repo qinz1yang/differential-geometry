@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrame
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
 set_option autoImplicit false

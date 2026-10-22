@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
 
 noncomputable section
 

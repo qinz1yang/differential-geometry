@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Galerkin
-import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
-import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.RicciFlow

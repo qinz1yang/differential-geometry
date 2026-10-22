@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
-import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
-import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
 import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 
 set_option autoImplicit false
 

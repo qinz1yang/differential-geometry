@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 import DifferentialGeometry.Topology.Manifold.BallChartAffine
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 
 set_option autoImplicit false
 noncomputable section

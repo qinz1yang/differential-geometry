@@ -1,9 +1,7 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.RootCompatibility
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ReceivingCoordinates
-import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicDistance
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.RecenterConvergence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.ReceivingCoordinates
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
 
 noncomputable section

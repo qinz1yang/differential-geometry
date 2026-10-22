@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleBlendApplications
+import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
+import DifferentialGeometry.Geometry.Fibration.ActualAdjustedScaleInputs
 import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
-import DifferentialGeometry.Geometry.Fibration.ActualStageMean
 
 set_option autoImplicit false
 

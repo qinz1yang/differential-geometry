@@ -1,11 +1,7 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.InverseManifoldChain
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
+import DifferentialGeometry.Geometry.Exponential.Defs
+import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

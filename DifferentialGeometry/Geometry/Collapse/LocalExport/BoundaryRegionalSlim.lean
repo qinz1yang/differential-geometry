@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 
 set_option autoImplicit false
 

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
 import DifferentialGeometry.Topology.Homology.HurewiczCube
+import DifferentialGeometry.Topology.Homology.HurewiczFrontier
 
 noncomputable section
 

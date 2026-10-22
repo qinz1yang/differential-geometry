@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TimeTracedRegionCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 
 set_option autoImplicit false
 

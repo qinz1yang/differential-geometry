@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Connected.RelativeBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement
 
 open Set Topology
 

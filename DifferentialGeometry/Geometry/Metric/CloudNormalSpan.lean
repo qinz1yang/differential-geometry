@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.AffineScaleCover
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
-import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
 import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
+import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 
 set_option autoImplicit false
 noncomputable section

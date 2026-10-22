@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 
 namespace DifferentialGeometry.Topology
 

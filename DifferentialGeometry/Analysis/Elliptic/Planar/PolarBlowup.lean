@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.TaylorIntegral
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 
 set_option autoImplicit false
 

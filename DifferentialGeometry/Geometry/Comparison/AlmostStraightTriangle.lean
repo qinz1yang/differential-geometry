@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Mul
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
 set_option autoImplicit false
 

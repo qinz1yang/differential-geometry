@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+import Mathlib
+import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 set_option autoImplicit false
 noncomputable section

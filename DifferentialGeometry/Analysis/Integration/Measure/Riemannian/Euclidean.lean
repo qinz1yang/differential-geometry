@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Metric.Euclidean
 
 noncomputable section
 

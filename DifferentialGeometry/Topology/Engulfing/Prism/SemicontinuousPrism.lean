@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Prism.Prism
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.Engulfing.Prism.Prism
 
 namespace DifferentialGeometry.Topology.Engulfing
 

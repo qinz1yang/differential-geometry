@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
-import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 
 set_option autoImplicit false
 

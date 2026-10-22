@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryMotionExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceBigonSlide
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34RawBigonSlide
 
 open Set

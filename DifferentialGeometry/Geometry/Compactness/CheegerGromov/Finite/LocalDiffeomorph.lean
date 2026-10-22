@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 set_option autoImplicit false
 

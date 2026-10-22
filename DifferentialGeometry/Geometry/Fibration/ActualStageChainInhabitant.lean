@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDihedralInhabitant
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsInhabitants
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
 set_option autoImplicit false
 

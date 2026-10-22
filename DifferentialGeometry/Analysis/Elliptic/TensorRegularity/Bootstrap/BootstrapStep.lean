@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.NirenbergH2
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
 
 open DifferentialGeometry.Geometry.Curvature
 

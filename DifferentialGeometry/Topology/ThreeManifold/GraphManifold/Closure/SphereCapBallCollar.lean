@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 import DifferentialGeometry.Topology.Manifold.ClosedCellPunctured
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialEquivalence
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
 import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
 
 open Set

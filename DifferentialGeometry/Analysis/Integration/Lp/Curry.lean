@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import DifferentialGeometry.Analysis.Integration.Lp.Product
 
 noncomputable section
 open Filter Set

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Measure.CoveringBall
 import Mathlib.GroupTheory.OrderOfElement
+import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
+import DifferentialGeometry.Geometry.Metric.Covering.BallImage
 
 noncomputable section
 

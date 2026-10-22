@@ -1,11 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.ProductEnds
-import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+import DifferentialGeometry.Topology.Ehresmann.ProductEnds
+import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 
 set_option autoImplicit false
 noncomputable section

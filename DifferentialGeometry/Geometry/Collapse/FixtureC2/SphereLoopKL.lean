@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import Mathlib.Algebra.Order.ToIntervalMod
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
 
 set_option autoImplicit false
 noncomputable section

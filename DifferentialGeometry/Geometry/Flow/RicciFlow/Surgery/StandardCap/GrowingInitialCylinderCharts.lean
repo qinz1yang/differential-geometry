@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndChart
-import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Polar
+import DifferentialGeometry.Geometry.Neck.PointwiseChart
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
 
 open DifferentialGeometry.Geometry.Curvature
 

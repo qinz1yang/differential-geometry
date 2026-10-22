@@ -1,11 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Geometry.Metric.LoopEmbedding
-import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+import DifferentialGeometry.Geometry.Metric.LoopEmbedding
+import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
 section
 

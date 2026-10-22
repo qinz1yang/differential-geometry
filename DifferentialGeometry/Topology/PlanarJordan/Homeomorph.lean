@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.External.Schoenflies.CrosscutCells
 
 open Set
 

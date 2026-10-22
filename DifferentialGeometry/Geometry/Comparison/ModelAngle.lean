@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 open Filter Set Topology
 

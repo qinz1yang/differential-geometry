@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircleApplications
 
 set_option autoImplicit false
 

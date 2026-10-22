@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Cancellation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Topology.MetricSpace.HolderNorm
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
 
 noncomputable section
 

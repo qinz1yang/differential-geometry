@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPower
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+import DifferentialGeometry.Geometry.Metric.ExteriorPower
 
 noncomputable section
 

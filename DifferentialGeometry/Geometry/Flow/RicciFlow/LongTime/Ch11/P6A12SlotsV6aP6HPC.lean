@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6A12TopCollarP6HPC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HP6bAssemblyCollarP6HPC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HSpineNzeroC11SP
 
 set_option autoImplicit false

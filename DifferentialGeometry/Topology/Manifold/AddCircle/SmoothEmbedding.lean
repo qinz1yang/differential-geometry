@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 open Set
 open scoped Manifold ContDiff

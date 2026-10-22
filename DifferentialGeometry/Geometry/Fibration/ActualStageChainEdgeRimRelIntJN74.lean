@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSublevel
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
 set_option autoImplicit false
 

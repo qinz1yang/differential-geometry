@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.ClopenDecomposition
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 
 set_option autoImplicit false
 noncomputable section

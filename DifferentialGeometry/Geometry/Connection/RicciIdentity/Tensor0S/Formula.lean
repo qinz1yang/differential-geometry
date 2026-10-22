@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Tensor.SlotAlgebra
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

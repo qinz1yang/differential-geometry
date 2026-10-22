@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckDiskDistNK
+import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 
 set_option autoImplicit false
 noncomputable section

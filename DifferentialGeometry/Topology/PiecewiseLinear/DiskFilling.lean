@@ -4,10 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.ConvexPlaneExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.OpenTargetApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.Prism
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 
 open Set
 

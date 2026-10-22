@@ -1,13 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelWitnesses
+import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
 
 set_option autoImplicit false
 

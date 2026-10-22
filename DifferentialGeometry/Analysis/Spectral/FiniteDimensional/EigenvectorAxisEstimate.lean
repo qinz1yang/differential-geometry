@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
 
 noncomputable section
 open Set Metric

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 
 set_option autoImplicit false
 

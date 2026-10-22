@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
-import DifferentialGeometry.Topology.Manifold.StereographicCylinder
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 
 set_option autoImplicit false
 noncomputable section

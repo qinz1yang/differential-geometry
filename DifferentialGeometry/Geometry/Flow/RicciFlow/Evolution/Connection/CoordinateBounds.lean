@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.FrameBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
+import DifferentialGeometry.Geometry.Metric.Coordinates.FrameBounds
 
 set_option autoImplicit false
 

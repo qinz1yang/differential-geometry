@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Scale
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Subsequence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cover
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.Pairwise
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

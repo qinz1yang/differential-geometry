@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 
 set_option autoImplicit false
 

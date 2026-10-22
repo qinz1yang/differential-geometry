@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 
 noncomputable section
 

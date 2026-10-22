@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.BufferedRotation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
+import DifferentialGeometry.Geometry.Neck.BufferedRotation
 import DifferentialGeometry.Geometry.Neck.Recentering
 
 noncomputable section

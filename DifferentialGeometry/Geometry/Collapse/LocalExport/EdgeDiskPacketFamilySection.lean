@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChartsQF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSection
 
 set_option autoImplicit false

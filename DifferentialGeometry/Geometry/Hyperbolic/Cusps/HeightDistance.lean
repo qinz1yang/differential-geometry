@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Distance
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
 noncomputable section

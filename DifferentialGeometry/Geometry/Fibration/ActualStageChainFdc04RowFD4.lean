@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainPiecesFD4
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgePiecesFD4
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainHorizontalDisksFD4
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainPiecesFD4
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.EndpointConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
 
 set_option autoImplicit false
 

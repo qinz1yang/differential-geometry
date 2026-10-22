@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.FixedPoint
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Operator.Mul
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.FixedPoint
+import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 
 set_option autoImplicit false
 noncomputable section

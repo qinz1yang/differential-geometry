@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive_EG
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 set_option autoImplicit false
 

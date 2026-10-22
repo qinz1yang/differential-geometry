@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
@@ -9,6 +7,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
 
 section

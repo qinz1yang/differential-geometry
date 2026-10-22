@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.ComplementSides
 import DifferentialGeometry.Geometry.Neck.SpatialCollar
+import DifferentialGeometry.Topology.Connected.ComplementSides
 
 set_option autoImplicit false
 noncomputable section

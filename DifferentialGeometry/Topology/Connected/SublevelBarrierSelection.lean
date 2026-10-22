@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Connected.CoverBySides
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Topology.Connected.CoverBySides
 
 set_option autoImplicit false
 open Set

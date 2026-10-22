@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReorderedInhabitant
 
 set_option autoImplicit false

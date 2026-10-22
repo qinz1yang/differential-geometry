@@ -1,10 +1,10 @@
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+import DifferentialGeometry.Topology.Manifold.SphereOrientation
 
 set_option autoImplicit false
 noncomputable section

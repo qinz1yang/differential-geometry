@@ -7,10 +7,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskOfDoubleCell
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set
 

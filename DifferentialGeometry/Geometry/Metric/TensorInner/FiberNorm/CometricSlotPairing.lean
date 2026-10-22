@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 open DifferentialGeometry.Analysis.Spectral.MetricRealization

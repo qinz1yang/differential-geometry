@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Chart
-import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Convex.CoordinateBox
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Analysis.Convex.CoordinateBox
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
+import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 
 noncomputable section
 open Set Manifold

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRV
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparison
 
 set_option autoImplicit false

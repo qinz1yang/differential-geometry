@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDirectionalDerivative
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDirectionalDerivative
 import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 import DifferentialGeometry.Geometry.Operator.Divergence
 

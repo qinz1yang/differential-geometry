@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FourPointClosure
-import DifferentialGeometry.Geometry.Metric.TangentConeDensity
 import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+import DifferentialGeometry.Geometry.Metric.TangentConeDensity
 
 set_option autoImplicit false
 

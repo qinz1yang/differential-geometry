@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
 
 open Set Topology

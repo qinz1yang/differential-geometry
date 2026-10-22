@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeIntervalExtension
 import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
-import Mathlib.Geometry.Manifold.Diffeomorph
 
 noncomputable section
 open Set

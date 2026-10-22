@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
 import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
-import Mathlib.Geometry.Manifold.Diffeomorph
 
 noncomputable section
 open Set Filter Topology

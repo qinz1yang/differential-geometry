@@ -1,5 +1,5 @@
+import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

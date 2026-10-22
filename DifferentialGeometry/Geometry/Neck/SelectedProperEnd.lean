@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
 import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
+import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
 
 set_option autoImplicit false
 noncomputable section

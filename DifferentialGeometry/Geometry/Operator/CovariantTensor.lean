@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 noncomputable section
 

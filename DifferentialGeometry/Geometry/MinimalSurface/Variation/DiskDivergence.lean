@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
 noncomputable section
 

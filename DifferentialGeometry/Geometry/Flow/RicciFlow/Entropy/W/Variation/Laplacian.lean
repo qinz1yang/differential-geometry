@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
 import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 noncomputable section
 open Bundle

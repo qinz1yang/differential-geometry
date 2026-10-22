@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.ClosedBall.Retraction
-import DifferentialGeometry.Topology.OpenEmbeddingFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
 
 open Set Topology Metric

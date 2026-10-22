@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Topology.GraphBand
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHandleHomology
 import Mathlib.LinearAlgebra.Matrix.DotProduct
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHandleHomology
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
 
 set_option autoImplicit false
 

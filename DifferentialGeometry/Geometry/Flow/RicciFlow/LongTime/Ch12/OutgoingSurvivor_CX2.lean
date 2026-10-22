@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutoffThreshold_CX2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalar
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 set_option autoImplicit false
 

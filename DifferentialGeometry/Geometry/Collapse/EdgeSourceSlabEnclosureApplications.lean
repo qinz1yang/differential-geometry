@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModelApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.ConvexStratum
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
-import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
 
 set_option autoImplicit false
 

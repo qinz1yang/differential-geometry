@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
 
 set_option autoImplicit false
 noncomputable section

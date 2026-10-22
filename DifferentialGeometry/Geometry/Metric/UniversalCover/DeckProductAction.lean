@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductConjugation
 
 set_option autoImplicit false

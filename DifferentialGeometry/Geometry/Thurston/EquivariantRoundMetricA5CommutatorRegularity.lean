@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRegularity
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
+import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorIdentity
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRegularity
 
 set_option autoImplicit false
 

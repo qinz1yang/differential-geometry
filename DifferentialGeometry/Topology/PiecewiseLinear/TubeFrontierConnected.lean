@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
 
 open Set Topology

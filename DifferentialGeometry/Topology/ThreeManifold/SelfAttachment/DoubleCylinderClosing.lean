@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.SphereCylinderReturnDegree
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderSmoothRealization
 import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
-import DifferentialGeometry.Topology.Manifold.SphereCylinderReturnDegree
 
 noncomputable section
 

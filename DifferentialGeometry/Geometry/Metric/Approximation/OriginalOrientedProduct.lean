@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrthogonalLines
 import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedOrthogonalCoordinates
+import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrthogonalLines
 
 open Set Filter Metric
 open scoped Topology

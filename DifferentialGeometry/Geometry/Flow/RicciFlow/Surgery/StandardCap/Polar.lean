@@ -1,6 +1,9 @@
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Basic.Real.Sign
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
 noncomputable section

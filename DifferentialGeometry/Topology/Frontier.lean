@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
 import Mathlib.Topology.Closure
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Maps.Proper.Basic
+import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
 
 namespace DifferentialGeometry.Topology
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Equation
 
 set_option autoImplicit false
 noncomputable section

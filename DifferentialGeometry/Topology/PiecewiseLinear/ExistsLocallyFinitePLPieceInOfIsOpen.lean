@@ -4,13 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Algebra.Polynomial.BigOperators
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTowerExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 
 open Set Topology Filter
 

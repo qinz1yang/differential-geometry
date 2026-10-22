@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathSphereGM
 import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityMinGE
+import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.MinimizingPathSphereGM
 
 set_option autoImplicit false
 

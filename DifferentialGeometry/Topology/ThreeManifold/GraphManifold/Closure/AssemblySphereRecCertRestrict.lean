@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleBallVertex
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimQuadrantProducer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 

@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Connection.WarpedProduct
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 set_option autoImplicit false
 noncomputable section

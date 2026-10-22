@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
 set_option autoImplicit false
 

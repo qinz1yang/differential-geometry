@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiChartPhase
 import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiMaximumPerturbation
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 

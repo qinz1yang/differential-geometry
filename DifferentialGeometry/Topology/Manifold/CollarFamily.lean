@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Maps.Proper.Basic
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.ThinPlaneKL
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.ThinPlaneKL
+import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

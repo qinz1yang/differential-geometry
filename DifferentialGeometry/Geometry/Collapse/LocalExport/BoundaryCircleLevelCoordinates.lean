@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelDeriv
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelValues
 
 set_option autoImplicit false
 

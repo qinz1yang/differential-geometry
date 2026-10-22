@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
 
 set_option autoImplicit false
 

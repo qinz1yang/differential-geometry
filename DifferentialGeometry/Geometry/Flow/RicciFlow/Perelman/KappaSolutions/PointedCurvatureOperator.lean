@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedSectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 
 set_option autoImplicit false
 

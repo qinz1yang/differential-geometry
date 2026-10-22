@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainPatches
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEReplacement
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeLimit
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 import Mathlib.Geometry.Manifold.Submersion
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 
 set_option autoImplicit false
 

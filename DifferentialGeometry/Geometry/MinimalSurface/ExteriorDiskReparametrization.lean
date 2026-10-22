@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Circle.Extension
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+import DifferentialGeometry.Topology.Circle.Extension
 
 set_option autoImplicit false
 noncomputable section

@@ -1,10 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.CovariantTrace
-import DifferentialGeometry.Geometry.Operator.Divergence
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.CovariantTrace
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
 
 noncomputable section
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.IntrinsicTangentBlowup
 import DifferentialGeometry.Geometry.Comparison.RescaledLocalComparison
 import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
 import DifferentialGeometry.Geometry.Metric.EuclideanConeProper
+import DifferentialGeometry.Geometry.Metric.IntrinsicTangentBlowup
+import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
 
 set_option autoImplicit false
 

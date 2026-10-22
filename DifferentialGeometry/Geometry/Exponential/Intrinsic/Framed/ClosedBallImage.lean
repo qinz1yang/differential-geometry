@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 section
 

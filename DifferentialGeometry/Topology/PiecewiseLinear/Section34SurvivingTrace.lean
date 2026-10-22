@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingNonempty
 
 open Set
 

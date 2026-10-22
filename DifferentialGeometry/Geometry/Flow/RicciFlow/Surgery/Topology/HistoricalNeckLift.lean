@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.NormalizedLift
-import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
+import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
+import DifferentialGeometry.Geometry.Neck.NormalizedLift
 
 noncomputable section
 

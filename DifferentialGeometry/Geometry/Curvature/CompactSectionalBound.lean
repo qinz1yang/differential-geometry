@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
+import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 
 noncomputable section
 

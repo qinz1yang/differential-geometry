@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionZeroCut
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
 set_option autoImplicit false
 

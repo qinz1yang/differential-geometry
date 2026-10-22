@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

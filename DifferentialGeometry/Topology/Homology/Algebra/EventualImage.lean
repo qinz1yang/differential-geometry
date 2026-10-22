@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import DifferentialGeometry.Topology.Homology.Algebra.CokernelHomotopy
 import DifferentialGeometry.Topology.Homology.Algebra.LocallyNilpotent
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

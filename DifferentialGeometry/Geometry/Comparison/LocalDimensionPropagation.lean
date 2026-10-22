@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 
 set_option autoImplicit false
 

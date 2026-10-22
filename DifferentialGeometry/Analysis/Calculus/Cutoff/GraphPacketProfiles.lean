@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
-import Mathlib.Analysis.InnerProductSpace.Calculus
 
 set_option autoImplicit false
 open Set

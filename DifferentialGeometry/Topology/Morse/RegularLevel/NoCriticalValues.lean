@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
+import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
 namespace DifferentialGeometry.Topology.Morse
 

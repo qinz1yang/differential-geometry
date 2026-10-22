@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false

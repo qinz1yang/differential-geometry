@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Lp.Product
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
-import DifferentialGeometry.Analysis.Integration.Lp.Product
 
 noncomputable section
 

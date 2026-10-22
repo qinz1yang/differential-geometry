@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.OrientationParity
-import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
 
 open Finset Set
 

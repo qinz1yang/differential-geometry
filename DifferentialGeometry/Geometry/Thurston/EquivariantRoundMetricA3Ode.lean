@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Flow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 import Mathlib.Topology.Homeomorph.Quotient
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
 set_option autoImplicit false
 

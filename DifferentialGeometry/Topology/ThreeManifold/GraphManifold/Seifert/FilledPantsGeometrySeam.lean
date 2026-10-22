@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 
 set_option autoImplicit false
 

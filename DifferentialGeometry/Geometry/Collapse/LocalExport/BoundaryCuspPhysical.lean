@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 
 set_option autoImplicit false
 

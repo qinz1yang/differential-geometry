@@ -3,11 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexRefinement
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexRefinement
 
 open Set Topology
 

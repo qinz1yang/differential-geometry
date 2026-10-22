@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 
 noncomputable section

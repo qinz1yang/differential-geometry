@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialCurvatureJetContinuity
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

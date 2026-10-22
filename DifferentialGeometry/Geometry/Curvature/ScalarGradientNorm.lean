@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+import Mathlib.Algebra.Order.Chebyshev
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 
 set_option autoImplicit false
 

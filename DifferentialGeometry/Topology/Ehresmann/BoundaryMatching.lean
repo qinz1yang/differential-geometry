@@ -1,4 +1,12 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryEndpointTransport
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
+import DifferentialGeometry.Geometry.Boundary.LevelComponents
 import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
 import DifferentialGeometry.Topology.Homotopy.Cylinder

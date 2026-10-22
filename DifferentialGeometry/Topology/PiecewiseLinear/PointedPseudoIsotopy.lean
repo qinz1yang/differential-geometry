@@ -5,8 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 
 open Set Topology
 

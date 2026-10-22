@@ -1,7 +1,7 @@
+import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
 
 set_option autoImplicit false
 

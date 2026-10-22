@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Measure.ParametricIsometry
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 
 noncomputable section

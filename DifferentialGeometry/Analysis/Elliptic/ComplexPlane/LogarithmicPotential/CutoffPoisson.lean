@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 set_option autoImplicit false
 noncomputable section

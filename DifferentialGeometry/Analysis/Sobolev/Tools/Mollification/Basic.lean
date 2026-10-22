@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
 
 noncomputable section
 

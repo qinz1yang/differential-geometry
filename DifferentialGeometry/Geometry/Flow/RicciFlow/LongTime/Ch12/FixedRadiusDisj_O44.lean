@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickRadiusTransfer_O27
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickRadiusTransfer_O27
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
 set_option autoImplicit false

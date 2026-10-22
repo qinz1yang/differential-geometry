@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries

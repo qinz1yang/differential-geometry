@@ -1,5 +1,7 @@
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.GroupTheory.PushoutI
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandTargetTrace
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingNonempty
 
 open Set
 

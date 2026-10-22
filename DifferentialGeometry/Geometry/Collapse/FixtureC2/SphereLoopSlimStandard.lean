@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopChainRows
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07FibreTypes
 
 set_option autoImplicit false

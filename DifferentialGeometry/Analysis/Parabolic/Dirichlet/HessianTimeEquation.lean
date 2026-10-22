@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianSourceDual
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffTimeEquation
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianSourceDual
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
 
 noncomputable section
 

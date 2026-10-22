@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.SublevelTangentSection
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.CovariantTrace
 import DifferentialGeometry.Geometry.Boundary.SublevelMetric
+import DifferentialGeometry.Topology.Morse.SublevelTangentSection
 
 namespace DifferentialGeometry.Topology.Morse
 

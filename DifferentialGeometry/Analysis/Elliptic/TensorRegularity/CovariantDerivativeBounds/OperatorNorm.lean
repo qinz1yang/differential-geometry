@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.IntrinsicDerivative
+import Mathlib
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.OperatorNorm
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartLeviCivitaParallelCLMOpNorm
+import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.IntrinsicDerivative
 
 noncomputable section
 

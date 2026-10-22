@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeSlimComparison
 import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignmentEdge
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparisonRV
 
 set_option autoImplicit false
 

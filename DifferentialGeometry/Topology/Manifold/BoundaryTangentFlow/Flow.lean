@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.LocalFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.GlobalCurve
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.GlobalCurve
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.LocalFlow
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRoughData
-import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
+import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinatePPCoframe
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRoughData
 
 set_option autoImplicit false
 

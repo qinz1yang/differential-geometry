@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Bundle.RightInverse
 import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 set_option autoImplicit false
 

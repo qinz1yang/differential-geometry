@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 
 set_option autoImplicit false
 

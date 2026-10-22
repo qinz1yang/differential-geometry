@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

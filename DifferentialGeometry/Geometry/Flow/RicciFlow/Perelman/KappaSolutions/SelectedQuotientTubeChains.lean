@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedBackwardNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardDiagonalChain
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedBackwardNecks
 
 section
 set_option autoImplicit false

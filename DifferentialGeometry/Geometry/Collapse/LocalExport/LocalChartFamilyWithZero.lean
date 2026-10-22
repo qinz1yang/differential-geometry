@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyProducer
 
 set_option autoImplicit false
 

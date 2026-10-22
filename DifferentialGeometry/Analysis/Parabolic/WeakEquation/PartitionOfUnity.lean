@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PartitionOfUnity.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import DifferentialGeometry.Topology.PartitionOfUnity.Derivative
 
 open Set MeasureTheory
 open scoped ContDiff Manifold Topology

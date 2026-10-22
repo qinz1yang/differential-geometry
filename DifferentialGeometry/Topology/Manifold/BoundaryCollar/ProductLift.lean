@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
 
 open Set Function Manifold Topology
 open scoped ContDiff

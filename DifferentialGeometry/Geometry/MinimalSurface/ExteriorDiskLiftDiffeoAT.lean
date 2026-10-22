@@ -1,4 +1,36 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.LinearAlgebra.Complex.Determinant
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import Mathlib.RingTheory.Derivation.Lie
+import Mathlib.Tactic
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
+import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.Homeomorph.Ball
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 
 set_option autoImplicit false
 noncomputable section

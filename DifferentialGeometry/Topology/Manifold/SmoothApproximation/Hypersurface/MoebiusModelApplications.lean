@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.MoebiusModel
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSided
 
 set_option autoImplicit false
 

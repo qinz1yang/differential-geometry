@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.Density
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
 set_option autoImplicit false
 

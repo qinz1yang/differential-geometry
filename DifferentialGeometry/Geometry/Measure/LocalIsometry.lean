@@ -1,12 +1,9 @@
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
 noncomputable section
 

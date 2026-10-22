@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BallRadialFunction
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import DifferentialGeometry.Analysis.Calculus.Cutoff.BallRadialFunction
 
 noncomputable section
 open Set Metric Manifold Module

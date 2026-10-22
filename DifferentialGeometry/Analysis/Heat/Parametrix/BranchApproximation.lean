@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
-import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
 import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
+import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
+import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
+import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
 import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
 
 noncomputable section

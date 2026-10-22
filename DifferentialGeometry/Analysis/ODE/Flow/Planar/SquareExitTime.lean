@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowExit
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceExit
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowExit
 
 open Set
 open scoped ContDiff

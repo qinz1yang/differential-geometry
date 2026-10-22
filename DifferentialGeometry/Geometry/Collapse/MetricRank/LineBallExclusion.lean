@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
 import DifferentialGeometry.Geometry.Collapse.MetricRank.KLVertexImages
+import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
+import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 
 set_option autoImplicit false
 

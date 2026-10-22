@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Connected.ComponentIn
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 section
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ModelChange
-import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ModelChange
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
+import DifferentialGeometry.Geometry.Metric.ModelChange.PullbackIdentities
 
 noncomputable section
 

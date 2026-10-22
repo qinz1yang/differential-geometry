@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartTransport
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartTransport
+import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
 
 set_option autoImplicit false
 noncomputable section

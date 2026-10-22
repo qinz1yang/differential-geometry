@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesChartRecord
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreConsumer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentConsumer
 
 set_option autoImplicit false
 

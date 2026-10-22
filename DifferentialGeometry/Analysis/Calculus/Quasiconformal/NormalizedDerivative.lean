@@ -2,9 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DerivativeEccentricity
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DerivativeEccentricity
 
 noncomputable section
 

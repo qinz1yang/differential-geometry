@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductRatio
-import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductRatio
+import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
+import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
 
 set_option autoImplicit false
 

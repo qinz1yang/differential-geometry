@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapSmoothDescent
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 noncomputable section
 open Set Function Manifold

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalHomeomorph.Fiber
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
+import DifferentialGeometry.Topology.LocalHomeomorph.Fiber
 
 section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 
 set_option autoImplicit false
 

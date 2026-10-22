@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DiskGauss
 import DifferentialGeometry.Geometry.Curvature.CompactSectionalBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+import DifferentialGeometry.Geometry.Curvature.DiskGauss
 
 noncomputable section
 

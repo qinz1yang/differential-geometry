@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.TwoParameterConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

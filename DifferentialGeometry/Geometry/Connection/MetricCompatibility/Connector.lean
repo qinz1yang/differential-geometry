@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Connector
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Connection.Connector
 
 noncomputable section
 

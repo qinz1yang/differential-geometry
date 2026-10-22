@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
 open Set
 

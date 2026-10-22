@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.MetricConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
-import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
+import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
 import DifferentialGeometry.Geometry.Measure.BallMetricLocality
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
+import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
+import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 
 set_option autoImplicit false
 noncomputable section

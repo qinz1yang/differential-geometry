@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
 
 noncomputable section
 

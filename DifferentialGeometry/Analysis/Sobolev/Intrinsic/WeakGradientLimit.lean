@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import Mathlib
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
 
 set_option autoImplicit false
 

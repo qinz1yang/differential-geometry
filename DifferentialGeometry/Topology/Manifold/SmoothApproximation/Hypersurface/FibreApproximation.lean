@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.TwoSphereDomain
 import DifferentialGeometry.Geometry.Boundary.NestedBallAnnulus
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+import DifferentialGeometry.Topology.SphereSeparation.TwoSphereDomain
 
 noncomputable section
 open Set Metric Topology Manifold

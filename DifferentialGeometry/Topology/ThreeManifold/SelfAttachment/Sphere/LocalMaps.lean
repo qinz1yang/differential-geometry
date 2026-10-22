@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
 
 set_option autoImplicit false
 noncomputable section

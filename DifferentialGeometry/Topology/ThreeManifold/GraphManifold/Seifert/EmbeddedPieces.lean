@@ -1,17 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.Sigma
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 
 set_option autoImplicit false
 

@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileFullC11F
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 set_option autoImplicit false
 noncomputable section

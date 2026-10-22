@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.LocalContraction
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+import DifferentialGeometry.Topology.Manifold.LocalContraction
 
 noncomputable section
 

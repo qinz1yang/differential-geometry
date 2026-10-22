@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
 import Mathlib.Topology.UniformSpace.UniformConvergence
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleLift
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
 import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
-import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Reparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 
 noncomputable section
 

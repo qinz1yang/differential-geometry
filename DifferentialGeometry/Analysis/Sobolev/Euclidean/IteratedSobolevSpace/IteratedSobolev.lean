@@ -1,6 +1,6 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 
 noncomputable section
 

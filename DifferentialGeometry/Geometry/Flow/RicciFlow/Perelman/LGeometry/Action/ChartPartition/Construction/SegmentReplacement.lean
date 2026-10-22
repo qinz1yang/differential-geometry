@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
 

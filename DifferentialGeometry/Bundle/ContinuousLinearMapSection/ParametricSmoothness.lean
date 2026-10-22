@@ -1,4 +1,7 @@
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Bundle.Frame
 
 noncomputable section
 

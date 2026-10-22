@@ -1,10 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 
 noncomputable section

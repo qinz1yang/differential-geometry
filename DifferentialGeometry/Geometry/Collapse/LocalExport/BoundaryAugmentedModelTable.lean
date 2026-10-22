@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 
 set_option autoImplicit false
 

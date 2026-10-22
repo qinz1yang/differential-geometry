@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcFacts74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEPbrZ
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcCaps74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainNumerics74
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoiceSlimRNUM
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
 set_option autoImplicit false
 

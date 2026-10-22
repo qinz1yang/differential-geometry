@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
 
 open Set
 open scoped ContDiff

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.InsertionInput
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
+import DifferentialGeometry.Geometry.Neck.InsertionInput
 
 set_option autoImplicit false
 noncomputable section

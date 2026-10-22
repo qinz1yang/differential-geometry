@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimCoordinateClauses
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
 set_option autoImplicit false
 

@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.QuadraticForm.Real
+import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
 
 open scoped Topology Manifold
 

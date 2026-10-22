@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphVariableRemainder
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 import Mathlib.Analysis.Calculus.FDeriv.Congr
+import Mathlib.Analysis.Normed.Operator.Prod
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphVariableRemainder
 
 set_option autoImplicit false
 noncomputable section

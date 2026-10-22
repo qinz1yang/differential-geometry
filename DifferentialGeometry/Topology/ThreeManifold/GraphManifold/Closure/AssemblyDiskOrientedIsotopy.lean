@@ -1,10 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskRimApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskBundleTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
-import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Extension
-import DifferentialGeometry.Topology.Circle.Extension
 import Mathlib.Analysis.Complex.OperatorNorm
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskBundleTorus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskRimApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyMonodromyOrientation
 
 set_option autoImplicit false
 

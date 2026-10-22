@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import DifferentialGeometry.Topology.Embedding.ParametricVelocity
 import DifferentialGeometry.Topology.Embedding.IntervalExtension
+import DifferentialGeometry.Topology.Embedding.ParametricVelocity
 
 open scoped ContDiff Manifold
 

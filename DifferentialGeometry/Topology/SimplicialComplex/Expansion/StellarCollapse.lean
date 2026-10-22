@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
 import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.Engulfing
 

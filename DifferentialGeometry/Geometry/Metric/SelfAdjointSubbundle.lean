@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
-import DifferentialGeometry.Bundle.SmoothSubbundle.Defs
-import DifferentialGeometry.Bundle.Hom.Regularity
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Bundle.Hom.Regularity
+import DifferentialGeometry.Bundle.SmoothSubbundle.Defs
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
 
 set_option autoImplicit false
 

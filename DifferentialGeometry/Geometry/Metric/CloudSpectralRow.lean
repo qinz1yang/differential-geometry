@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
+import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 
 set_option autoImplicit false
 

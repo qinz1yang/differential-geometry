@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA2
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA4
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionDecay
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRate
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Tower
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA2
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 set_option autoImplicit false
 

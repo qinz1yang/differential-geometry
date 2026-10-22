@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickScaleQ1_S37
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedCoresEmpty
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ScalarNonnegativeBranch_R2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitBasic_CX6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeamImage_CX4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickScaleQ1_S37
 
 set_option autoImplicit false
 

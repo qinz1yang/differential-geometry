@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Differentiability
 
 open DifferentialGeometry.Geometry.Curvature

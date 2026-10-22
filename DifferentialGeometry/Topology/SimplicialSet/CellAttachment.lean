@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryHomeomorphism
-import DifferentialGeometry.Topology.Simplex.ULift
 import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
+import DifferentialGeometry.Topology.Simplex.ULift
+import DifferentialGeometry.Topology.SimplicialSet.BoundaryHomeomorphism
 
 set_option autoImplicit false
 

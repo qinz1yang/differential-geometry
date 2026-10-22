@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 set_option autoImplicit false
 

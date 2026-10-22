@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 
 noncomputable section
 

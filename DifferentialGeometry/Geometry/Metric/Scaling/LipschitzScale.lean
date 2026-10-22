@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.FieldSimp
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 import Mathlib.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 
 open Set
 open scoped ContDiff Manifold

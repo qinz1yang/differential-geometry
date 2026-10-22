@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
 import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
+import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
 
 noncomputable section
 

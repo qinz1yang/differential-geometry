@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 
 set_option autoImplicit false
 

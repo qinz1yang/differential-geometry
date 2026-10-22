@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
 
 set_option autoImplicit false
 

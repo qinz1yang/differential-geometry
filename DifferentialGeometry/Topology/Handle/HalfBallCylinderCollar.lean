@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Handle.CylinderCorner
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import DifferentialGeometry.Topology.Handle.CylinderCorner
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 open Set Metric
 open scoped ContDiff Manifold

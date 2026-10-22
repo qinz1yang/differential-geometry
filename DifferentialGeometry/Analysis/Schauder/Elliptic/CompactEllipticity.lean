@@ -1,8 +1,8 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
 noncomputable section
 

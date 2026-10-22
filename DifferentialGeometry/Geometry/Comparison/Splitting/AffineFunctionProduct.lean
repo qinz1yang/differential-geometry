@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCharts
 import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
+import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCharts
 
 set_option autoImplicit false
 

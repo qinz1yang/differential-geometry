@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
 set_option autoImplicit false
 

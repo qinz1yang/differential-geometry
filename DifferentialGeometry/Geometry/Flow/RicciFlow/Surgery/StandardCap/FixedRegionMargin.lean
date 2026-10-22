@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Closure
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
 
 set_option autoImplicit false

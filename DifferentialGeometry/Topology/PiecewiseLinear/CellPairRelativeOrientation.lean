@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairComparison
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellMapInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 import DifferentialGeometry.Topology.LocalDegree.ChartComparison
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellMapInterior
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairComparison
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 
 open Set Filter
 open scoped Topology Manifold

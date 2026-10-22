@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.SaddleBand
-import DifferentialGeometry.Topology.PlanarJordan.BandCollar
 import DifferentialGeometry.Topology.Morse.OneSaddleComponents
-import DifferentialGeometry.Topology.Morse.Affine
+import DifferentialGeometry.Topology.PlanarJordan.BandCollar
+import DifferentialGeometry.Topology.SphereSeparation.SaddleBand
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology

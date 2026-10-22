@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Topology.MetricSpace.Cauchy
+import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 
 noncomputable section
 

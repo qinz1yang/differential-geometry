@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
 
 set_option autoImplicit false
 

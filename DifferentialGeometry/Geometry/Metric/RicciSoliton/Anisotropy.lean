@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 
 set_option autoImplicit false
 

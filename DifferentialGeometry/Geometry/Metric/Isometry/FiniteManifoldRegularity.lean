@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
+import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
 
 set_option autoImplicit false
 noncomputable section

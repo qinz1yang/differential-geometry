@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLeviCivitaLimit
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.Index
 import DifferentialGeometry.Topology.LocalDegree.Negation
+import DifferentialGeometry.Topology.VectorField.Index
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

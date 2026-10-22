@@ -1,12 +1,10 @@
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightSecondOrder
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
-import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Bundle.Frame
+import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
 
 set_option autoImplicit false
 

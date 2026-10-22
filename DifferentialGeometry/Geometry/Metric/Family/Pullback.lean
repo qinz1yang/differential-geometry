@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
 noncomputable section
 

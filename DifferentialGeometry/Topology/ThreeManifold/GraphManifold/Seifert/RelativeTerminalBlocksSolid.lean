@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
 
 set_option autoImplicit false
 

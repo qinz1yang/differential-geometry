@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

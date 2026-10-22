@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleNestingRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomainsV2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
 
 set_option autoImplicit false
 

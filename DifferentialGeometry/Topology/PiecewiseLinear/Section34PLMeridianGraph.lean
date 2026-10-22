@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryMeridianClass
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryMeridianClass
 
 open Set DifferentialGeometry.Topology
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGaf02ChainE
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
 
 set_option autoImplicit false
 

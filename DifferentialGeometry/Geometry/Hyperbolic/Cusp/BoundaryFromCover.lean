@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverAssembly
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverAssembly
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
 
 set_option autoImplicit false
 noncomputable section

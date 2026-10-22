@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.TwoCycleRealization
 import DifferentialGeometry.Topology.Homology.SimplexFilling
+import DifferentialGeometry.Topology.Homology.TwoCycleRealization
 
 noncomputable section
 

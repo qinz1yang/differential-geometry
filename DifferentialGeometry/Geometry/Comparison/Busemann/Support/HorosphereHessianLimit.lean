@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
+import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 import Mathlib.Topology.Order.ProjIcc
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
+import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 
 open Set
 

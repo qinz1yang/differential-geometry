@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SolidTorusRowsSTR
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 
 set_option autoImplicit false
 

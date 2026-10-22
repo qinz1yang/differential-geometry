@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Relative.Excision
 import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+import DifferentialGeometry.Topology.Homology.Relative.Excision
 
 set_option autoImplicit false
 noncomputable section

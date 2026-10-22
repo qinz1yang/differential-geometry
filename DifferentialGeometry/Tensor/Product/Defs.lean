@@ -1,9 +1,20 @@
 /-
 Authors: Yuan Liao, Jack McCarthy
 -/
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Tactic.Cases
+import DifferentialGeometry.Tensor.Alternating.Composition
+import DifferentialGeometry.Tensor.Alternating.Curry
+import DifferentialGeometry.Tensor.Alternating.Flip
 import DifferentialGeometry.Tensor.Product.HomEquiv
 import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.Alternating.Curry
 
 open scoped Topology TensorProduct
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceTruncUVCP6SD
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SliceFinalCenterP6SD
 
 set_option autoImplicit false
 

@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainPlateau
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainWitness
-import DifferentialGeometry.Geometry.Fibration.ActualStageNearMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputsApplications
-import DifferentialGeometry.Geometry.Metric.ActualCloudStagePreservation
 
 set_option autoImplicit false
 

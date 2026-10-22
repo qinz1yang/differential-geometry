@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Shi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
 set_option autoImplicit false
 

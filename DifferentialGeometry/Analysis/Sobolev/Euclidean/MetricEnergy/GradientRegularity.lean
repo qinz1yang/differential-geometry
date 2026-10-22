@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HarmonicComparison
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
-import DifferentialGeometry.Analysis.Convex.CoordinateBox
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
 
 section
 

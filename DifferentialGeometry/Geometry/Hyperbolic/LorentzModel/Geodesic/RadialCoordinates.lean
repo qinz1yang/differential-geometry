@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AxialProduct
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
 

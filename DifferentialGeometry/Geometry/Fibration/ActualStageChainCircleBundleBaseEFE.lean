@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleTrivEFE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Trivial
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSmoothBases
+import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivializationEFE
 import DifferentialGeometry.Topology.Manifold.LinearChartAtlasEFE
 
 set_option autoImplicit false

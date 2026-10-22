@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import Mathlib
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 
 set_option autoImplicit false
 noncomputable section

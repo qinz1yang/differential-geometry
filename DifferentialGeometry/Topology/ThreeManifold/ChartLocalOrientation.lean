@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Homology.PositiveAffineNormalization
 import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
 import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-import DifferentialGeometry.Topology.Homology.PositiveAffineNormalization
 
 noncomputable section
 

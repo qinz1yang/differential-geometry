@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescale
-import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
+import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
+import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
 set_option autoImplicit false
 open Set Metric Manifold

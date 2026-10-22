@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 set_option autoImplicit false
 

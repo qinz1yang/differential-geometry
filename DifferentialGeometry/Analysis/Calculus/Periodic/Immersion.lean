@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Topology.Instances.AddCircle.Real
+import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
 set_option autoImplicit false
 

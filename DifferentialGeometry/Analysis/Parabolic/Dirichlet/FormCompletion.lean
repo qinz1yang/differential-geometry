@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
+import DifferentialGeometry.Analysis.DenseExtension
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormBounds
 
 noncomputable section

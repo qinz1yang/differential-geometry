@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSectionRM1
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInteriorRM1
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersVerticalConfigG6C
 
 set_option autoImplicit false
 

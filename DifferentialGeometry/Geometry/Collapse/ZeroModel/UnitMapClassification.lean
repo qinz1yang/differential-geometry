@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolution
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
 
 set_option autoImplicit false
 

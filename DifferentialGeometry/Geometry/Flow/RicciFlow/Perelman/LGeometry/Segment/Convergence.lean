@@ -1,7 +1,7 @@
+import Mathlib.Topology.Order.WithTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Convergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Value
-import Mathlib.Topology.Order.WithTop
 
 noncomputable section
 

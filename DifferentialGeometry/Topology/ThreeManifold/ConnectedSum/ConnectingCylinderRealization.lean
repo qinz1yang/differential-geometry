@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderQuotient
 import DifferentialGeometry.Topology.Manifold.BallChartRadialCollar
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.DoubleSlabMatching
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderQuotient
 
 set_option autoImplicit false
 noncomputable section

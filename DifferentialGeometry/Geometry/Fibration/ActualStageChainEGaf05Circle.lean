@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0405
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartCircleApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainChartCircle
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf05
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainLater
 
 set_option autoImplicit false

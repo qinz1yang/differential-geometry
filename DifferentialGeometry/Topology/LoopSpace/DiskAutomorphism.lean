@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
 noncomputable section
 

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Bundle.TangentOpenRestriction
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Bundle.TangentOpenRestriction
 
 set_option autoImplicit false
 

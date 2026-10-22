@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 
 set_option autoImplicit false
 

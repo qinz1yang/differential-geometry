@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainHderBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZFaceStandardOCX
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainHderBGR
 import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
 set_option autoImplicit false
 

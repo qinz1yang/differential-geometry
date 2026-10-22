@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
 
 set_option autoImplicit false
 

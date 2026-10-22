@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33ExtensionLabels
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.GroupTheory.PushoutI
+import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
+import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
 
 open Set Topology
 

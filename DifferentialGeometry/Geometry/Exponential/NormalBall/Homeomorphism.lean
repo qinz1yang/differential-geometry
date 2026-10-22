@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 
 set_option autoImplicit false
 

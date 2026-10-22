@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Integral.AverageDifference
-import DifferentialGeometry.Analysis.Integration.Measure.BallIntersection
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import DifferentialGeometry.Analysis.Integration.Integral.AverageDifference
+import DifferentialGeometry.Analysis.Integration.Measure.BallIntersection
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Convex
 
 noncomputable section

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleApproximation
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleAugmentation
 import DifferentialGeometry.Topology.SimplicialComplex.Refinement.InverseSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing

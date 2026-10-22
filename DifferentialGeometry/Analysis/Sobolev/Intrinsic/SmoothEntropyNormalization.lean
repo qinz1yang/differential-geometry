@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEntropyApprox
+import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEmbedding
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEntropyApprox
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 open DifferentialGeometry.SmoothRiemannianMetric

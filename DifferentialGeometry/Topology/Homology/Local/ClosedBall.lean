@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Local.Translation
 import DifferentialGeometry.Topology.Homeomorph.SphereAffine
+import DifferentialGeometry.Topology.Homology.Local.Translation
 import DifferentialGeometry.Topology.Homotopy.SphereRadial
 
 set_option autoImplicit false

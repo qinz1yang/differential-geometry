@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
-import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Trace
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
+import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
 
 noncomputable section
 

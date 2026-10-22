@@ -1,14 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.Tensor0SBundleLocalityIdentities
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.TensorRSBundleTransition
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.Riemannian
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.Tensor0SBundleLocalityIdentities
 
 noncomputable section
 

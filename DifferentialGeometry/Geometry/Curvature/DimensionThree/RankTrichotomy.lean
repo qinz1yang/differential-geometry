@@ -1,7 +1,6 @@
+import Mathlib.Analysis.Matrix.Order
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
-import Mathlib.Analysis.Matrix.Order
 
 set_option autoImplicit false
 

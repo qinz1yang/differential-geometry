@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart

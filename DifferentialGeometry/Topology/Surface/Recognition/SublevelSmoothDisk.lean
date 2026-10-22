@@ -1,15 +1,10 @@
-import DifferentialGeometry.Topology.Surface.Recognition.SublevelCollarDisk
-import DifferentialGeometry.Topology.Surface.Recognition.SphereModelChange
-import DifferentialGeometry.Topology.Surface.Recognition.RoundedHeight
-import DifferentialGeometry.Topology.Surface.Recognition.DiskSide
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
 import DifferentialGeometry.Topology.Handle.SphereDisk
+import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Surface.Recognition.DiskAnnulusSphere
+import DifferentialGeometry.Topology.Surface.Recognition.DiskSide
+import DifferentialGeometry.Topology.Surface.Recognition.RoundedHeight
+import DifferentialGeometry.Topology.Surface.Recognition.SphereModelChange
+import DifferentialGeometry.Topology.Surface.Recognition.SublevelCollarDisk
 
 set_option autoImplicit false
 

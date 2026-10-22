@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Sphere
 import DifferentialGeometry.Topology.Diffeomorph.SphereExtension
 import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Sphere
 
 section
 

@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false

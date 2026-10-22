@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Deriv
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGramExternal
-import DifferentialGeometry.Geometry.Fibration.ActualConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualOriginalSlabs
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Deriv
 import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
 
 set_option autoImplicit false

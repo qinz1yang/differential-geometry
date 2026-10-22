@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Smoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityInverse
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceChart
-import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityInverse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Smoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowHeatEquation
+import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
 
 noncomputable section
 open Set Filter MeasureTheory

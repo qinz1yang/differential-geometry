@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScale
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 
 set_option autoImplicit false

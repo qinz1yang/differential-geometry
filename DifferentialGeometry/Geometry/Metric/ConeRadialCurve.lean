@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.ConeRadius
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 section
 

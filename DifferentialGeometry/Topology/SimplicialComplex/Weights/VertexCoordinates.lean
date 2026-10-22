@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveSimplex
 import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+import DifferentialGeometry.Topology.SimplicialComplex.Weights.ProjectiveSimplex
 
 namespace DifferentialGeometry.Topology.Engulfing
 

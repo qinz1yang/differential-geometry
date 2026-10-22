@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaAT
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaAT
 
 set_option autoImplicit false
 noncomputable section

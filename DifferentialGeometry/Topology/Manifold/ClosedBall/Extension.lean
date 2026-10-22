@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
 import DifferentialGeometry.Topology.Manifold.ClosedBall.Collar
-import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 
 noncomputable section
 

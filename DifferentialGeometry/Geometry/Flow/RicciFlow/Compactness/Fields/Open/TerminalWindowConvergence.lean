@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.TerminalWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.TerminalTimeLipschitz
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowExtensions
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.EventualBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
 
 noncomputable section
 

@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 
 section
 

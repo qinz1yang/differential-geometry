@@ -3,8 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphTetrahedronBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphEdgeArcs
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphCellSeparation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34RefinedResidualBalls
 
 open Set Topology
 

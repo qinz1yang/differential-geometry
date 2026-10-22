@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Normed.Group.Bounded
+import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 
 noncomputable section
 

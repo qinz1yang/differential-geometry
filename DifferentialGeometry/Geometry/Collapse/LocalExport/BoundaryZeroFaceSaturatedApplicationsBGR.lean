@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturatedBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturatedBGR
 
 set_option autoImplicit false
 

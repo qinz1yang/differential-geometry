@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 
 set_option autoImplicit false

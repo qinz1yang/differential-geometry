@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PartialJetBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonJetDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PartialJetBound
 
 set_option autoImplicit false
 noncomputable section

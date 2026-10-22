@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckOrientation
 import DifferentialGeometry.Geometry.Exponential.Flat.FlatDeckLattice
 import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckOrientation
 
 set_option autoImplicit false
 

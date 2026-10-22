@@ -1,6 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.IntervalReaction
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -9,6 +6,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.IntervalReaction
 
 open Filter
 open scoped Topology InnerProductSpace ContDiff

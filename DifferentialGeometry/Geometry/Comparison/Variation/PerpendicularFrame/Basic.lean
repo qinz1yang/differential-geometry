@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Algebra.Order.Field.Pi
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

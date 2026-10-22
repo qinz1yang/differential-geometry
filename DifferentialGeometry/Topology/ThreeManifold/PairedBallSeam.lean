@@ -1,8 +1,26 @@
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
+import DifferentialGeometry.Topology.Collar.Attachment
+import DifferentialGeometry.Topology.Covering.SmoothLift
+import DifferentialGeometry.Topology.Manifold.AffineBallTransport
+import DifferentialGeometry.Topology.Manifold.BallChartModelIsotopy
+import DifferentialGeometry.Topology.Manifold.BallChartStraightening
+import DifferentialGeometry.Topology.Manifold.CollarFamily
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Cover
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
+import DifferentialGeometry.Topology.Manifold.RelativeCollar
+import DifferentialGeometry.Topology.Manifold.Sigma
+import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallPairTransport
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallPuncturedAtlas
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DirectSmooth
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
-import DifferentialGeometry.Topology.Manifold.Sigma
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Cover
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
+import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 
 set_option autoImplicit false
 noncomputable section

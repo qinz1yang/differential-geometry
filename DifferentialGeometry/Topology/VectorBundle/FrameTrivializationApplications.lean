@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 set_option autoImplicit false
 

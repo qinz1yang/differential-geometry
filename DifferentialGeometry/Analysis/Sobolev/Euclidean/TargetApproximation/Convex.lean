@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Convolution.ConvexRange
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Integration.Convolution.ConvexRange
+import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+import DifferentialGeometry.Analysis.Integration.Lp.Compact
 import DifferentialGeometry.Analysis.Integration.PlaneScaling
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 
 section
 

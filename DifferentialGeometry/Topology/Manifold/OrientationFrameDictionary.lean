@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 
 section
 

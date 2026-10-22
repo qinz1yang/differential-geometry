@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
-import DifferentialGeometry.Topology.VectorField.CollarExtension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
+import DifferentialGeometry.Topology.VectorField.CollarExtension
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
+import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 
 set_option autoImplicit false
 

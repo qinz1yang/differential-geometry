@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCFApplications
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
 
 set_option autoImplicit false
 

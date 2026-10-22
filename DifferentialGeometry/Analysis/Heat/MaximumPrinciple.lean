@@ -1,14 +1,12 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.Order.Compact
+import Mathlib
+import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 
 open DifferentialGeometry.Geometry.Operator
 

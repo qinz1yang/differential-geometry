@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
 
 set_option autoImplicit false
 

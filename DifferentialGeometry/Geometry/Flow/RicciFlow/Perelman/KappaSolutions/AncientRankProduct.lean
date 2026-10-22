@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientProductExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientProduct
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientProductExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceShrinkerReduction
 
 set_option autoImplicit false

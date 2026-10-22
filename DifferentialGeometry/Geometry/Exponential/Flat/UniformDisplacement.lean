@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Order.Compact
 

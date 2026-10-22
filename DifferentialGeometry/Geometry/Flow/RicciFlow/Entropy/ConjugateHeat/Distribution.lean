@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Integral.DivergenceForm
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 
 noncomputable section
 

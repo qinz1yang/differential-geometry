@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainTransport74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutChoice
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSublevel
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransport74
 
 set_option autoImplicit false
 

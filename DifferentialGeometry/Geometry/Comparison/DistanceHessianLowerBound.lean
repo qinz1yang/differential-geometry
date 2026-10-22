@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
+import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
 open DifferentialGeometry.Geometry.Curvature

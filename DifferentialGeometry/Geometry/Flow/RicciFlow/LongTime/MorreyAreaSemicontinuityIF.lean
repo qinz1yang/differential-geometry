@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
+import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 
 set_option autoImplicit false
 noncomputable section

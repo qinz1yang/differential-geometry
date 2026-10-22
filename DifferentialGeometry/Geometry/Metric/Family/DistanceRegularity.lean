@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
 noncomputable section
 

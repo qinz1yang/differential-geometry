@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 import Mathlib.Topology.CompactOpen
+import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 
 noncomputable section
 

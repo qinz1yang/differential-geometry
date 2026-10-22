@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.LocalSubmersionSlices
-import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
+import DifferentialGeometry.Topology.Manifold.LocalSubmersionSlices
 
 set_option autoImplicit false
 noncomputable section

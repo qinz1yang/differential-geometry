@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ControlledGraphCore
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SourceRimTori
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterTorusCarriers
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SourceRimTori
 
 open Set Topology
 

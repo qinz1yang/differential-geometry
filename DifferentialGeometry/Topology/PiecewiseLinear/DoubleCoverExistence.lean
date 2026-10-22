@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
+import DifferentialGeometry.Topology.PiecewiseLinear.HandleCount
 import DifferentialGeometry.Topology.PiecewiseLinear.HomologyCocycle
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
 noncomputable section
 

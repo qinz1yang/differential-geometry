@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.Convex.GaugeRescale
@@ -7,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.TietzeExtension
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

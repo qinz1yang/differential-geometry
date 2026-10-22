@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

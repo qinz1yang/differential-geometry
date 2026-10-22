@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.UniformCollar
 import DifferentialGeometry.Geometry.Boundary.EndpointStrips
 import DifferentialGeometry.Geometry.Boundary.LevelComponents
+import DifferentialGeometry.Geometry.Boundary.UniformCollar
 
 noncomputable section
 open Set Filter Function Topology Manifold

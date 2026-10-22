@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.LineCoordinate
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Comparison.LineCoordinate
 
 set_option autoImplicit false
 

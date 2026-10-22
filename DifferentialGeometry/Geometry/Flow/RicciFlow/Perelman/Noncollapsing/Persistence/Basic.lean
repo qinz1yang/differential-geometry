@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
-import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 open scoped ContDiff Manifold

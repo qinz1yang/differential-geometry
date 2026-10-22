@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ExpansionTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
 
 namespace DifferentialGeometry.Topology.Engulfing
 

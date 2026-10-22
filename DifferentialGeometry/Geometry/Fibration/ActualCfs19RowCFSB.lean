@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualCfs2223RowCFSB
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudInputs
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
-import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
 import Mathlib.Topology.UrysohnsLemma
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
+import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
 
 set_option autoImplicit false
 

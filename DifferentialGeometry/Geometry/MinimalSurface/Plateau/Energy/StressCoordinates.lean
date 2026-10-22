@@ -1,14 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.RadialVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
+import DifferentialGeometry.Analysis.Complex.RadialVariation
+import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
+import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
+import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 
 set_option autoImplicit false
 

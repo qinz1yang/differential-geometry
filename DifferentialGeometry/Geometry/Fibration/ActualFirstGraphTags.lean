@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphBlocks
-import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
 
 set_option autoImplicit false
 

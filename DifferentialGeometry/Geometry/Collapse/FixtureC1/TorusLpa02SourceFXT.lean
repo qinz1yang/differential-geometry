@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusLpa02RegisterFXT
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterChain
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroExit74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSmoothBases
 
 set_option autoImplicit false
 

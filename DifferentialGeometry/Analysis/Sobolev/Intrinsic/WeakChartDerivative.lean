@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
 
 set_option autoImplicit false

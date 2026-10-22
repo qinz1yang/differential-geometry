@@ -1,11 +1,9 @@
 import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
-import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
-import DifferentialGeometry.Geometry.Curvature.StabilityConformalWS2
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalWS2
+import DifferentialGeometry.Geometry.Operator.Restriction
 
 set_option autoImplicit false
 noncomputable section

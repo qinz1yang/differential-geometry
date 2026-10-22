@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
+import DifferentialGeometry.Bundle.Orientation.CompatibleSection
 import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
 import DifferentialGeometry.Topology.Covering.SectionSplit
 import DifferentialGeometry.Topology.FiberBundle.FiniteClosed
-import DifferentialGeometry.Bundle.Orientation.CompatibleSection
+import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
 
 noncomputable section
 open Bundle Manifold Set

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutNeckPath
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapClassification
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentClassification
 import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UncutDiscardedClassification
+import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapClassification
 
 noncomputable section
 

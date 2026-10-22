@@ -1,6 +1,7 @@
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Derivative
+import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTimePolynomialEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.UniformCutoff
-import DifferentialGeometry.Geometry.Operator.Gradient.ProductEstimate
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
+import DifferentialGeometry.Geometry.Operator.Gradient.ProductEstimate
 
 noncomputable section
 

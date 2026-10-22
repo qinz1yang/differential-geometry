@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
 
 set_option autoImplicit false

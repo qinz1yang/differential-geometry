@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapSmoothFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBoundary
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapSmoothFold
 
 set_option autoImplicit false
 

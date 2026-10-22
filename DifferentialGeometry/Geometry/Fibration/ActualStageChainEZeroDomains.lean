@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopy
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroBlock
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroFaces
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroBlock
+import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopy
 
 set_option autoImplicit false
 

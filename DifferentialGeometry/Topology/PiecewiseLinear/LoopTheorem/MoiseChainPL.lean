@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SourceNormalSystem
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SourceNormalSystem
+import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 
 open Set Topology
 

@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphEdgeArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualFaceRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 
 open Set
 

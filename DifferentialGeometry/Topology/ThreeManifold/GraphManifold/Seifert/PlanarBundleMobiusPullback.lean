@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 import DifferentialGeometry.Topology.Manifold.CoveringAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
 
 set_option autoImplicit false
 

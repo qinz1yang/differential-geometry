@@ -1,9 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
 set_option autoImplicit false
 

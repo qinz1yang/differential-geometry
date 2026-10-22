@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
 
 set_option autoImplicit false

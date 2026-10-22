@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.RayCone
 import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
 import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
+import DifferentialGeometry.Geometry.Metric.RayCone
 
 set_option autoImplicit false
 

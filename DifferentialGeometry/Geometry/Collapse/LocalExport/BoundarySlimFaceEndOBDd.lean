@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcsOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFunBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFreeEndOBDd
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 
 set_option autoImplicit false
 

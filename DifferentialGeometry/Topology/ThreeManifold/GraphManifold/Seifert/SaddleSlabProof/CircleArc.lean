@@ -4,12 +4,12 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
 import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 set_option autoImplicit false
 

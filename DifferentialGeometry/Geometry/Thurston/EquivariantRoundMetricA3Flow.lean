@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
-import DifferentialGeometry.Geometry.Metric.Family.Comparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
 
 set_option autoImplicit false
 

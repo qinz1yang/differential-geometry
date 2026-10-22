@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 

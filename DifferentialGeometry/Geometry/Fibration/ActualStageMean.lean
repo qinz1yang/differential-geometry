@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearest
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
 
 set_option autoImplicit false
 

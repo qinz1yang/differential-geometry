@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
 import Mathlib.Analysis.Calculus.Taylor
+import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
 
 set_option autoImplicit false
 

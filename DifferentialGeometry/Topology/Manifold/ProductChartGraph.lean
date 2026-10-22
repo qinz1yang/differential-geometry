@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartSection
 import DifferentialGeometry.Topology.Manifold.ProductChartCollar
+import DifferentialGeometry.Topology.Manifold.ProductChartSection
 import DifferentialGeometry.Topology.Manifold.TransverseGraph
 
 noncomputable section

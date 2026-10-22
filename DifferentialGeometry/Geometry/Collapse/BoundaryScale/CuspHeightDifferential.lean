@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 

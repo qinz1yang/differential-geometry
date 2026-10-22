@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Topology.FiberBundle.Separation
 
 set_option autoImplicit false

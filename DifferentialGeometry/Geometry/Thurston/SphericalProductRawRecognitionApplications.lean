@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CircleFibrationUniverseLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawConnectedSumConsumers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
 
 set_option autoImplicit false
 

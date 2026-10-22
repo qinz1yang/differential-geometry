@@ -1,8 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import DifferentialGeometry.Geometry.Metric.SourcePartialCoordinates
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 noncomputable section
 

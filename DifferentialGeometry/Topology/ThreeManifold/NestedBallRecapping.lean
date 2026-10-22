@@ -1,9 +1,7 @@
+import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
 import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
-import Batteries.Tactic.OpenPrivate
 
 noncomputable section
 open Set Metric Manifold

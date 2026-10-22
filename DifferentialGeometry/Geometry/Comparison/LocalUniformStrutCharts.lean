@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
-import DifferentialGeometry.Geometry.Comparison.IntrinsicAngularObstruction
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
-import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
+import DifferentialGeometry.Geometry.Comparison.IntrinsicAngularObstruction
 
 set_option autoImplicit false
 

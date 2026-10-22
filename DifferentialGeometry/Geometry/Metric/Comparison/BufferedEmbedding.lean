@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
 set_option autoImplicit false
 

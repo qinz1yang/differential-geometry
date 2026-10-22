@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
 namespace DifferentialGeometry
 

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Measure.Product
 
 noncomputable section
 

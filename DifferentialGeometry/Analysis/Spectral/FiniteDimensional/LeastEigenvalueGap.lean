@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
 import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.TransverseSpectralGap
 
 noncomputable section

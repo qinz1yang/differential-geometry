@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
+import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 
 set_option autoImplicit false
 

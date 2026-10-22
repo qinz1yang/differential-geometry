@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
 import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 

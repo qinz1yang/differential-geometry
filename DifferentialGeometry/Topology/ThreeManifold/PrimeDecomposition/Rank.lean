@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.RankAdditivity
+import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
+import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 
 set_option autoImplicit false
 noncomputable section

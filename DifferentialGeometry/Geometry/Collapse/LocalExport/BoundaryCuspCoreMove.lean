@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 
 set_option autoImplicit false
 

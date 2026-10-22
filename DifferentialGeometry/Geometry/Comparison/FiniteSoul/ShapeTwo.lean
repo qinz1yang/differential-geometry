@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 
 set_option autoImplicit false
 

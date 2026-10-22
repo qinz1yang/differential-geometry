@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 open scoped Manifold ContDiff Topology
 

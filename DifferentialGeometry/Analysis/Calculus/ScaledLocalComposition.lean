@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
 
 set_option autoImplicit false
 noncomputable section

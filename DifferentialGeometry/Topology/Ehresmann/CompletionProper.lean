@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Compactness.SigmaCompact
+import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 
 noncomputable section
 open Set Topology

@@ -1,12 +1,23 @@
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.Contracting
 import DifferentialGeometry.Geometry.Affine.PlaneIsometry
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Horosphere
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereAction
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDistance
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphericalCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
 
 noncomputable section

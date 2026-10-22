@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.FieldSimp
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
+import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 open Filter Set InnerProductSpace
 open scoped Topology

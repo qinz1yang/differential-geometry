@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDStayWinGateHCTD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDBootstrapBallHCTD
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistLargeWinDLW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BCDStayWinGateHCTD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistLAWireDLW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6PreparedRecordsV3C12R
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
-import DifferentialGeometry.Bundle.Section
 
 set_option autoImplicit false
 

@@ -1,8 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenWithBoundary
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
+import DifferentialGeometry.Analysis.Integration.L2.Basic
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTransport
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleClauses
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModelFacts
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
 
 set_option autoImplicit false

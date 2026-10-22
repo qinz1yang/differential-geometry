@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
+import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
 set_option autoImplicit false
 

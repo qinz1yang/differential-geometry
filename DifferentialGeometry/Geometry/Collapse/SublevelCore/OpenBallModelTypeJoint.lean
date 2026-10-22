@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
 
 set_option autoImplicit false
 

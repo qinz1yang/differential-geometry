@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.ClosedCollarNormalization
 import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+import DifferentialGeometry.Topology.VectorField.CollarNormalization
+import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
 set_option autoImplicit false
 noncomputable section

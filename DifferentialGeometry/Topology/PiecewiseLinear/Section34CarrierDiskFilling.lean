@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusCarrierRims
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProtectedDiskFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorDiskRemoval
 
 open Set Topology

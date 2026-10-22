@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
 
 set_option autoImplicit false
 

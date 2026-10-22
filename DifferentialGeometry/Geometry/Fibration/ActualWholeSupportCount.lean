@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
-import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
+import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 
 set_option autoImplicit false
 

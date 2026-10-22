@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
 import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
 import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 

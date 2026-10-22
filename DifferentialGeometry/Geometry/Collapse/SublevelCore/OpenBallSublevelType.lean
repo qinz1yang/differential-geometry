@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 

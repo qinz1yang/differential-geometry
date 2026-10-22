@@ -1,6 +1,6 @@
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 import DifferentialGeometry.Topology.Simplex.BallCoordinates
 import DifferentialGeometry.Topology.Simplex.RelativeHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 
 noncomputable section
 

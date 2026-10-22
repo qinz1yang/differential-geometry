@@ -4,9 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereBallInclusion
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 
 open Set
 

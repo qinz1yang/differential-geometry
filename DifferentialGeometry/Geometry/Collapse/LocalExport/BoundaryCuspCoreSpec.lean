@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturationBC7C
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
-import DifferentialGeometry.Topology.Ehresmann.Interval
 
 set_option autoImplicit false
 

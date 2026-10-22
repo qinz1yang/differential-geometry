@@ -1,9 +1,8 @@
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
-import Mathlib.Analysis.Calculus.Deriv.Comp
 
 set_option autoImplicit false
 

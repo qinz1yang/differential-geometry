@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSequenceHeadFCW
 
 set_option autoImplicit false
 

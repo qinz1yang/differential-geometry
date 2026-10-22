@@ -3,12 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 
 open Set Topology
 

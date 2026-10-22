@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierLinear
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSpacePresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
 
 set_option autoImplicit false
 

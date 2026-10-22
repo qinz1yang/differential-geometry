@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipalR3AW
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolarR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPointR3AW
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRootR3AW
+import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolarR3AW
 import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 
 set_option autoImplicit false

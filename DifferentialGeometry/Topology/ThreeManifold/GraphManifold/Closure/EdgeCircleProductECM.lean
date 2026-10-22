@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleBinderECM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeCircleProductKernelECM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
 
 set_option autoImplicit false
 

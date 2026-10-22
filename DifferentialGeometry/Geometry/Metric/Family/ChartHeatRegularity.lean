@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Operator.TimeLaplacian
 
 noncomputable section
 

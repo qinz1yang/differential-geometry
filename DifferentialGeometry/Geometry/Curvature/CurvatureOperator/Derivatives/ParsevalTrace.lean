@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 
 open DifferentialGeometry.Geometry.Curvature
 

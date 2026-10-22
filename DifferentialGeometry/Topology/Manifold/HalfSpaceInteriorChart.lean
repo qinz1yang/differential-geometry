@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option autoImplicit false
 noncomputable section

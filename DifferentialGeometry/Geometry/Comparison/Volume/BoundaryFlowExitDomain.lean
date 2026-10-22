@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchContinuation
+import Mathlib.Analysis.Normed.Module.Normalize
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 
 set_option autoImplicit false
 

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
 
 noncomputable section
 

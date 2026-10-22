@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
+import Mathlib
 
 set_option autoImplicit false
 

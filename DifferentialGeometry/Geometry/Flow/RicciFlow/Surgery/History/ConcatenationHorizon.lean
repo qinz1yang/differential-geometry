@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteConcatenation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
 
 set_option autoImplicit false
 noncomputable section

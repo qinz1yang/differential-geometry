@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
-import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Topology.Diffeomorph.Restriction
 import Mathlib.Analysis.Calculus.FDeriv.Norm
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
 
 set_option autoImplicit false
 noncomputable section

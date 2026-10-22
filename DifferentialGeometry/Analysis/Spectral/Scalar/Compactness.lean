@@ -1,11 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
-import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
+import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
 
 open DifferentialGeometry.Geometry.Operator
 

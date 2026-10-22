@@ -1,20 +1,21 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.WeakPartialLimit
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
+import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
+import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.WeakPartialLimit
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
+import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
 open DifferentialGeometry.Geometry.Operator
 

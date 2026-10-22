@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Defs
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
@@ -7,6 +6,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Topology.DiscreteSubset
+import DifferentialGeometry.Topology.Morse.Defs
 
 open scoped Topology Manifold ContDiff
 

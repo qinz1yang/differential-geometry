@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
 
 noncomputable section
 

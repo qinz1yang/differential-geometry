@@ -1,8 +1,8 @@
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Topology.LocallyConstant.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
-import Mathlib.Geometry.Manifold.Metrizable
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import Mathlib.Topology.LocallyConstant.Basic
 
 noncomputable section
 

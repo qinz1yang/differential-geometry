@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Operator.Extend
 import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.DualNorm
-import Mathlib.Analysis.Normed.Operator.Extend
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

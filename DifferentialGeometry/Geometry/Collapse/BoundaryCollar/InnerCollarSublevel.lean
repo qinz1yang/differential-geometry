@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 
 set_option autoImplicit false
 

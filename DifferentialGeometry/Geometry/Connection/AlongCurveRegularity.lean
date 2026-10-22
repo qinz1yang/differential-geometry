@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurve
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
+import DifferentialGeometry.Geometry.Connection.AlongCurve
 
 noncomputable section
 

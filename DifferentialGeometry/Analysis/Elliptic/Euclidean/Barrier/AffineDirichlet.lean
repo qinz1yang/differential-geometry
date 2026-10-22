@@ -1,8 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
-import DifferentialGeometry.External.DeGiorgi.Localization
 
 section
 

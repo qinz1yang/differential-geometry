@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set
 

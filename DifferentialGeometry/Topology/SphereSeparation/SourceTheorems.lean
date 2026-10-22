@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.SphereSeparation.BicollarSeparationAssembly
 import DifferentialGeometry.Topology.SphereSeparation.GlobalBicollarAssembly
 import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
 import DifferentialGeometry.Topology.SphereSeparation.SphereH1

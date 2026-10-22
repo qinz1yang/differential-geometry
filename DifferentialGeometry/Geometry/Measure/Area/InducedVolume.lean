@@ -1,12 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import DifferentialGeometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 
 set_option autoImplicit false
 noncomputable section

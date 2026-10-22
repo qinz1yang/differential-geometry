@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.LocalSides
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
+import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 
 open Set Metric TopologicalSpace
 

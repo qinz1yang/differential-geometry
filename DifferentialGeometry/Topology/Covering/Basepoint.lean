@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Covering.Smooth.Manifold
 
 set_option autoImplicit false
 noncomputable section

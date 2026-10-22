@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
 
 set_option autoImplicit false
 

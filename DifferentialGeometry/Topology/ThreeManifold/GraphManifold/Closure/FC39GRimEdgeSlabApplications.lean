@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEdgeSlab
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimAxialCoordinateApplications
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimAxialCoordinateApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEdgeSlab
 
 set_option autoImplicit false
 

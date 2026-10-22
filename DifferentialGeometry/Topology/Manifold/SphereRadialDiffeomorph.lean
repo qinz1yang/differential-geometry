@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 
 noncomputable section
 open Set Metric Manifold Module

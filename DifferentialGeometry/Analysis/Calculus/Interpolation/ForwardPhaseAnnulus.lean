@@ -1,6 +1,3 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -10,6 +7,9 @@ import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.MonotoneContinuity
 import Mathlib.Order.Hom.Set
+import DifferentialGeometry.Topology.LoopSpace.AffineLift
+import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonPush
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonPush
 
 set_option autoImplicit false
 

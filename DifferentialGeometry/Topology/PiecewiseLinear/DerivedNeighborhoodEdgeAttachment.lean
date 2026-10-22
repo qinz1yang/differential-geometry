@@ -3,9 +3,9 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodEdge
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellBoundary
 import DifferentialGeometry.Topology.Attachment.Union
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodEdge
 
 open Set Topology
 

@@ -1,10 +1,11 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
-import DifferentialGeometry.Bundle.HomNorm
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
 import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+import DifferentialGeometry.Bundle.HomNorm
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
+import DifferentialGeometry.Geometry.Metric.BundleContinuity
 
 set_option autoImplicit false
 

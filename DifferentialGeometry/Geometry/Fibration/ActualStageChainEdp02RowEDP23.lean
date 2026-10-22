@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSublevel
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBase
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalSubmersion
 
 set_option autoImplicit false

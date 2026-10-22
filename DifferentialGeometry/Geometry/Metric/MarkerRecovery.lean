@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.L2Product
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.Normed.Lp.ProdLp
+import Mathlib.Tactic.Positivity
 
 set_option autoImplicit false
 

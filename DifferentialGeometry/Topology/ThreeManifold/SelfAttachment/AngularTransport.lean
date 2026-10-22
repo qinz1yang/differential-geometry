@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 
 set_option autoImplicit false
 noncomputable section

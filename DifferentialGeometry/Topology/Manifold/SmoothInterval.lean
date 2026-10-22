@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 
 noncomputable section
 open Set Filter Manifold

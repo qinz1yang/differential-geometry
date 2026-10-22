@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsSmoothOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsSmoothOBD
 
 set_option autoImplicit false
 

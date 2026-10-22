@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Convex.Segment
+import DifferentialGeometry.Analysis.Calculus.Taylor
 
 section
 

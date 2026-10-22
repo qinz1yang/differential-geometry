@@ -1,5 +1,26 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SquareShellArcs
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Homology.Augment
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredFillingCylinderSquare
 
 open Set
 

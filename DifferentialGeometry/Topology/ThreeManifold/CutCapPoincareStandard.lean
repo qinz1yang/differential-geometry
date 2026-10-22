@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 import DifferentialGeometry.Topology.ThreeManifold.CappedPoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardUnion
+import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentTransport
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardUnion
 
 noncomputable section
 open scoped Manifold ContDiff

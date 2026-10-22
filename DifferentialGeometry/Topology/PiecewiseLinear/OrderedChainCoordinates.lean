@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.SimplicialSet.EulerCharacteristic
 import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Simplicial Opposite

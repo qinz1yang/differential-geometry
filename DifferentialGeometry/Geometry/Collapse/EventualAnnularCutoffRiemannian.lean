@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoff
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 
 set_option autoImplicit false

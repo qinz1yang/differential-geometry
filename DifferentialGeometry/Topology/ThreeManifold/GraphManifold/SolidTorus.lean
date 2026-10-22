@@ -1,8 +1,9 @@
+import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.ULift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 
 set_option autoImplicit false
 noncomputable section

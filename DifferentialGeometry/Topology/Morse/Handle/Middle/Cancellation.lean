@@ -1,7 +1,9 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleSlide
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Isotopy
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.PairRemoval
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

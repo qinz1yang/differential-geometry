@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentLocOBDe
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceModelOBDe
 
 set_option autoImplicit false
 

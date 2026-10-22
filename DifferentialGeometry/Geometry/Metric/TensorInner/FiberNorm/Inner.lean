@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 
 noncomputable section
 

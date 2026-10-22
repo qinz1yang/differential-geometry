@@ -1,11 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.Existence
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.Phase
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
 
 open DifferentialGeometry.Geometry.Curvature
 

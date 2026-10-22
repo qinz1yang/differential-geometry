@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
 import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
 
 section

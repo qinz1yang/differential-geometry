@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
 
 set_option autoImplicit false
 

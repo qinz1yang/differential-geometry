@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
 import DifferentialGeometry.Topology.Maps.CollisionPairs
+import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
 
 set_option autoImplicit false
 

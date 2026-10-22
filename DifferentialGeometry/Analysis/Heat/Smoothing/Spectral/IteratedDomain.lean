@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
 import Mathlib.Data.Nat.Choose.Sum
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
+import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 
 noncomputable section
 

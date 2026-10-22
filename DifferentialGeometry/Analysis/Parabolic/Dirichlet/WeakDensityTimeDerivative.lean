@@ -1,9 +1,10 @@
+import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
-import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 
 noncomputable section
 

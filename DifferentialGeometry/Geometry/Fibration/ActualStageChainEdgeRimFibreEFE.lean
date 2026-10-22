@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFibreDiskEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFibreDiskEFE
 
 set_option autoImplicit false
 

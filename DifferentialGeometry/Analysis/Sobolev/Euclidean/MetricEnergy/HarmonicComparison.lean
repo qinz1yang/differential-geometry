@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 import DifferentialGeometry.Analysis.Convex.CoordinateBox
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 
 section
 

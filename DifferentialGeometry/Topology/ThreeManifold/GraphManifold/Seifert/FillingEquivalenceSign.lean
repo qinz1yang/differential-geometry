@@ -1,7 +1,6 @@
+import Mathlib.LinearAlgebra.Basis.Fin
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import Mathlib.LinearAlgebra.Basis.Fin
 
 set_option autoImplicit false
 noncomputable section

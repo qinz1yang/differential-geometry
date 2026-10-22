@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import Mathlib.LinearAlgebra.Matrix.Rank
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 
 set_option autoImplicit false
 

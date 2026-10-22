@@ -1,5 +1,6 @@
+import Mathlib
 import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

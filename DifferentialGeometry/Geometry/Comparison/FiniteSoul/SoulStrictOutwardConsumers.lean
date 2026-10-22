@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 
 set_option autoImplicit false
 

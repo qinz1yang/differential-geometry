@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
 namespace DifferentialGeometry.Topology.Morse
 

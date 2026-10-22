@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
 set_option autoImplicit false
 

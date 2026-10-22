@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PlanarJordan.Regions
 import DifferentialGeometry.Topology.Flow.PeriodicOrbit
+import DifferentialGeometry.Topology.PlanarJordan.Regions
 
 open Set
 

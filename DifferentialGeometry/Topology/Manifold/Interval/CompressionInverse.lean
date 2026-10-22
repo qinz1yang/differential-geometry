@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.CompactTranslation
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.Diffeomorph.CompactTranslation
 
 open Set Function Manifold
 open scoped ContDiff

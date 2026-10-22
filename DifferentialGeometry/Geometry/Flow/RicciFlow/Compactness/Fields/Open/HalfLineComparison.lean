@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.ClosedHalfLineSolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.MetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.ParabolicRescaling
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
 section
 set_option autoImplicit false

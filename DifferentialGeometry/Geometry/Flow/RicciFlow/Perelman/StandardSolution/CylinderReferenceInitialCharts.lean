@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.GrowingInitialCylinderCharts
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
+import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
 import DifferentialGeometry.Topology.Exhaustion
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 
 set_option autoImplicit false
 noncomputable section

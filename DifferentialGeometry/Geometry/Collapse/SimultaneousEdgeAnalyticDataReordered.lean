@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 
 set_option autoImplicit false
 

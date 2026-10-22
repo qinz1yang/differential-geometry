@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
 
 noncomputable section
 

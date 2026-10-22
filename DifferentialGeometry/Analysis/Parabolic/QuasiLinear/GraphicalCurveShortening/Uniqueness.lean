@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
 
 noncomputable section
 open Set Filter

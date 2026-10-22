@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 
 set_option autoImplicit false
 

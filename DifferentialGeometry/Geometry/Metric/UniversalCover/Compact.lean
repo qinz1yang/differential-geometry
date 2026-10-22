@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 

@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeFreeFace
 import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
 
 open Set
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervalsBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervalsBCF
 
 set_option autoImplicit false
 

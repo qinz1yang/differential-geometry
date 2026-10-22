@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
-import DifferentialGeometry.Topology.Morse.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import DifferentialGeometry.Topology.Morse.Defs
+import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
 
 open DifferentialGeometry.Geometry.Curvature
 

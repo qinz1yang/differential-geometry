@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
+import Mathlib
 import DifferentialGeometry.Analysis.Integration.CompactExhaustionIntegral
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
 
 set_option autoImplicit false
 

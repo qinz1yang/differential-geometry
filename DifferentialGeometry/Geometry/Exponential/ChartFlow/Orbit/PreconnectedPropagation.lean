@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
+import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
 
 open DifferentialGeometry.Geometry.Curvature

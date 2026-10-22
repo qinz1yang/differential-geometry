@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValueBEC
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
 
 set_option autoImplicit false

@@ -3,9 +3,8 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
 import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+import DifferentialGeometry.Topology.Manifold.BoundaryVectorField
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 
 open Set Function

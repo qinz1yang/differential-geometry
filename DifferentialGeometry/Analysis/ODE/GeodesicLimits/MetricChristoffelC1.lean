@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 
 set_option autoImplicit false

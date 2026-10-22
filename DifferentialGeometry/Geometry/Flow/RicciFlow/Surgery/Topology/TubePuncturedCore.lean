@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutChainProducer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutChainProducer
 import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
 
 noncomputable section

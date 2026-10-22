@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 import Mathlib.LinearAlgebra.Basis.Prod
+import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 
 set_option autoImplicit false
 

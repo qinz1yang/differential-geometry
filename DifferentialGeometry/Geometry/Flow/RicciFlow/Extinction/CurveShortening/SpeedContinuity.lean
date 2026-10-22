@@ -1,6 +1,5 @@
 import DifferentialGeometry.Bundle.VelocityLift.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature

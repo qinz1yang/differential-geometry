@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneR5
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuationConsumer
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseSeamChartConsumer
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.OrientedForwardPhaseDiskConsumer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryArcADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollarMR1
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 
 set_option autoImplicit false
 noncomputable section

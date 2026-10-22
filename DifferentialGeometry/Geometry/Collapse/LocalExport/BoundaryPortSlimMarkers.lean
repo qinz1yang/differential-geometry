@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
 
 set_option autoImplicit false
 

@@ -1,4 +1,11 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Smooth
+import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
+import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 
 noncomputable section
 

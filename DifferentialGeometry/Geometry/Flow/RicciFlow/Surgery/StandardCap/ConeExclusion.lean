@@ -1,16 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PositiveCurvature
-import DifferentialGeometry.Geometry.Metric.ConeChart.Coordinates
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PositiveCurvature
 import DifferentialGeometry.Geometry.Metric.ConeChart.Construction
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
+import DifferentialGeometry.Geometry.Metric.ConeChart.Coordinates
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.InverseComposition
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 

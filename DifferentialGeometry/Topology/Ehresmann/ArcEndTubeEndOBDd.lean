@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDescentEFE
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
 set_option autoImplicit false
 

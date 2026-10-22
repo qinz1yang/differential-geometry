@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 
 set_option autoImplicit false
 

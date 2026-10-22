@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDerivativeSource
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSecondDerivativeSource
-import DifferentialGeometry.Analysis.Integration.Lp.PiLp
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+import DifferentialGeometry.Analysis.Integration.Lp.PiLp
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDerivativeSource
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSecondDerivativeSource
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
 import DifferentialGeometry.Topology.Order.LiminfSum
 
 noncomputable section

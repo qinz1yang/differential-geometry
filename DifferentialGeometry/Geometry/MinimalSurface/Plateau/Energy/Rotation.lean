@@ -1,7 +1,21 @@
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Analysis.Calculus.Manifold.LinearEquiv
-import DifferentialGeometry.Analysis.Integration.PlaneRotation
 import DifferentialGeometry.Analysis.Complex.BoundaryLens.Rotation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 noncomputable section
 

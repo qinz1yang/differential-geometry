@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 
 set_option autoImplicit false
 noncomputable section

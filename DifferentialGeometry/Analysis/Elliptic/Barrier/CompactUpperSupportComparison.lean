@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
 set_option autoImplicit false
 noncomputable section

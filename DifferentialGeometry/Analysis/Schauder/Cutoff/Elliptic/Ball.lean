@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 set_option autoImplicit false
 

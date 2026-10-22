@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeIsometry
 import Mathlib.Analysis.Convex.Exposed
+import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeIsometry
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftCriterionIM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgerySepWindowSG2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Ims05HC2ReadyIM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.TransportedNonnegIM6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConfinedOfIms05IM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskDistScaleIM6
 
 set_option autoImplicit false

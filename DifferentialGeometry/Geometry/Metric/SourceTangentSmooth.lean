@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.SourceTangent
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 noncomputable section
 

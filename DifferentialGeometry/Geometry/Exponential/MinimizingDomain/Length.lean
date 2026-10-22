@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 
 noncomputable section
 open Bundle Manifold Set

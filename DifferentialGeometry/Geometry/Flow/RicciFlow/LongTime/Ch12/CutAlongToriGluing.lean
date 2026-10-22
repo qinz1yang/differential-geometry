@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutAlongToriCarrier
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 
 set_option autoImplicit false
 noncomputable section

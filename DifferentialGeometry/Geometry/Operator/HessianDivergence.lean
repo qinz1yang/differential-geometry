@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.ScalarBochner
 
 noncomputable section
 

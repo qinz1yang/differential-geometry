@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.GroupAction.OrbitSection
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Group.Action
 import Mathlib.Tactic.Group
+import DifferentialGeometry.Topology.GroupAction.OrbitSection
 
 noncomputable section
 

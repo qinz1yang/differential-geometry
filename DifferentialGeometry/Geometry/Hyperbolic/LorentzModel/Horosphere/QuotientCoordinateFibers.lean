@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
 
 noncomputable section
 

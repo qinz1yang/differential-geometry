@@ -1,5 +1,5 @@
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import DifferentialGeometry.Geometry.Exponential.Flat.SmallRotations
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 
 set_option autoImplicit false
 

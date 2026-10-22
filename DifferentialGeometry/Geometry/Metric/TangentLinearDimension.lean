@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.TangentCone
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Basic.ENNReal.Basic
+import DifferentialGeometry.Geometry.Metric.TangentCone
 
 set_option autoImplicit false
 

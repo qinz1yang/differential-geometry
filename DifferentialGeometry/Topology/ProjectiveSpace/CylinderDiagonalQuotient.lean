@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 
 set_option autoImplicit false

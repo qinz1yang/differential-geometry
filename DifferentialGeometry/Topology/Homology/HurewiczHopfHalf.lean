@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Homology.HurewiczNullhomotopyCriterion
 import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 import DifferentialGeometry.Topology.Homology.LiftedSphereFunctional
 

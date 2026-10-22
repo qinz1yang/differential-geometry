@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Neck.BoundaryAtlas
 import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 import DifferentialGeometry.Topology.Connected.ComponentCollar
-import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 
 set_option autoImplicit false
 noncomputable section

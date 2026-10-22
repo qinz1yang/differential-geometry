@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Group.Bounded
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Analysis.Normed.Group.Bounded
 
 section
 

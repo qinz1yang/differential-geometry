@@ -1,8 +1,8 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Composition
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.GroupLieAlgebra
 import Mathlib.RepresentationTheory.Continuous.Basic
+import DifferentialGeometry.Bundle.PartialMfderiv.Composition
 
 noncomputable section
 

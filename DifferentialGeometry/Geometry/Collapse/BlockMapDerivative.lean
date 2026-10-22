@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialGraph
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 
 noncomputable section
 

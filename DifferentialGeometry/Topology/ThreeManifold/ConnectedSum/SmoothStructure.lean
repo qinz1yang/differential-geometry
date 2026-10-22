@@ -1,9 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Basic.Real.Sign
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
 
 set_option autoImplicit false
 noncomputable section

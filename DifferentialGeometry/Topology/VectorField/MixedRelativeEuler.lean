@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.Homology.Manifold
+import DifferentialGeometry.Topology.Homology.ManifoldBoundary
 import DifferentialGeometry.Topology.VectorField.MixedPoincareHopf
-import DifferentialGeometry.Topology.Homology.RelativeBoundaryDuality
 
 set_option autoImplicit false
 noncomputable section

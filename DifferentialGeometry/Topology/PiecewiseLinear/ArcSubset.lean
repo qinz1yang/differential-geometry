@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set Topology
 

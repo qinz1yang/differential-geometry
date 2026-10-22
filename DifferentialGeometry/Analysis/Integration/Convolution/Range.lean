@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Integral.MeanNeighborhood
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import DifferentialGeometry.Analysis.Integration.Integral.MeanNeighborhood
 
 noncomputable section
 

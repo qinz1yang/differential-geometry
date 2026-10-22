@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
+import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
 set_option autoImplicit false
 

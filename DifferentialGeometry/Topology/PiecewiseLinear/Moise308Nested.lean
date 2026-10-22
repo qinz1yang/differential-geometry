@@ -3,14 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise308NestedShell
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Piecewise
+import DifferentialGeometry.Topology.FundamentalGroup.Circle
+import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+import DifferentialGeometry.Topology.PiecewiseLinear.Moise308NestedShell
 
 open Set
 open scoped ContinuousMap

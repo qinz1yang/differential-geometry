@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B1Ray_O47
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B2Sec_O47
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70SubBinders_O38
 
 set_option autoImplicit false
 

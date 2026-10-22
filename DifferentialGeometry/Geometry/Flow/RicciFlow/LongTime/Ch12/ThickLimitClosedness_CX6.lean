@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitComposition_CX6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitDiagonal_CX6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitExtraction_CX6
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 
 set_option autoImplicit false
 

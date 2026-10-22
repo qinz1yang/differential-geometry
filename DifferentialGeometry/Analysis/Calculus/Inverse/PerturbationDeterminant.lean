@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.Determinant
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
 import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 set_option autoImplicit false

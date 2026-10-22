@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RiemannianEDistIsometry_O26
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Final_S86
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepPieces_O40
 
 set_option autoImplicit false
 

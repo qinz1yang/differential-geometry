@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 

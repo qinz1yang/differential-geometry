@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 
 noncomputable section
 open Set Manifold

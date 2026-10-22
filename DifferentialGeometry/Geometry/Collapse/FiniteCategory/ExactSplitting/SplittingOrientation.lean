@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FactorCurvature
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
 import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
 import DifferentialGeometry.Topology.Manifold.LinearModelChange
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 
 set_option autoImplicit false
 

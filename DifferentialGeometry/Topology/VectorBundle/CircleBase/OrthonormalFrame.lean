@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.ZeroSectionOrientation
+import Mathlib.Geometry.Manifold.Instances.Quotient
 import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.ZeroSectionOrientation
 
 set_option autoImplicit false
 

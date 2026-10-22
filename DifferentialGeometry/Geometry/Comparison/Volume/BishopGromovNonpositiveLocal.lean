@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 

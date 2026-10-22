@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
 import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
 
 noncomputable section
 

@@ -1,6 +1,8 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleTrivOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacesAssembleOBDf
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesGlobConsumerOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingAssembleOBDe
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesGlobConsumerOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbeddedOBD
 
 set_option autoImplicit false
 

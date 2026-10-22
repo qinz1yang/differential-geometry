@@ -1,13 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
-import DifferentialGeometry.Topology.VectorField.Transport
-import DifferentialGeometry.Topology.VectorField.Pushforward
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+import DifferentialGeometry.Topology.VectorField.Pushforward
 
 set_option autoImplicit false
 

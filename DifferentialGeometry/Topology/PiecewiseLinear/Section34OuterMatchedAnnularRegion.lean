@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterAnnularFilling
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CarrierAnnulusContact
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterAnnularFilling
 
 open Set
 

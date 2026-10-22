@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 open scoped Manifold ContDiff

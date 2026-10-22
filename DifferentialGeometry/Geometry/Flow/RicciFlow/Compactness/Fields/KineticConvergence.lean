@@ -1,9 +1,7 @@
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackCurve
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
 noncomputable section
 

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityMorreyWS
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityMorreyWS
 
 set_option autoImplicit false
 noncomputable section

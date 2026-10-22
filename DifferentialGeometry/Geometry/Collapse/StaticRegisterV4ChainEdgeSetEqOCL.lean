@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeFactsAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGoodCutOCL
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPieceFaces
 
 set_option autoImplicit false
 

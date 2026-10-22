@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleAgmon
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.Holder
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleAgmon
 
 noncomputable section
 

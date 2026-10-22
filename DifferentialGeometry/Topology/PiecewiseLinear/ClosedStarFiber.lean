@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeFiber
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
 
 open Set
 

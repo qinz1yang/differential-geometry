@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
 
 set_option autoImplicit false
 noncomputable section

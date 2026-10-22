@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeFam_O81
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BGModel_O81
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HConvS_O32
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NewLimCore_O68
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeFam_O81
 
 set_option autoImplicit false
 

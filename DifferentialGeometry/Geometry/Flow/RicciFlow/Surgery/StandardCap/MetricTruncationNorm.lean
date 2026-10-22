@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MetricTruncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndTranslations
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Metric.InterpolationNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MetricTruncation
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+import DifferentialGeometry.Geometry.Metric.InterpolationNorm
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 noncomputable section

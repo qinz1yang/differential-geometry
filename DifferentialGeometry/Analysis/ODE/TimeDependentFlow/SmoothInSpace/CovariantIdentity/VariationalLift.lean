@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.VariationalFlow
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
 open DifferentialGeometry.Geometry.Connection

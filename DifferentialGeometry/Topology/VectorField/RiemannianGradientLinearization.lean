@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 import DifferentialGeometry.Topology.Manifold.InteriorChart
+import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 
 set_option autoImplicit false
 noncomputable section

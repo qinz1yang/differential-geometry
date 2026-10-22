@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ModelSideStability
 import DifferentialGeometry.Geometry.Comparison.CradleSequence
+import DifferentialGeometry.Geometry.Comparison.ModelSideStability
 
 set_option autoImplicit false
 

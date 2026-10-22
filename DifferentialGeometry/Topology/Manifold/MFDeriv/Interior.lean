@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 set_option autoImplicit false
 noncomputable section

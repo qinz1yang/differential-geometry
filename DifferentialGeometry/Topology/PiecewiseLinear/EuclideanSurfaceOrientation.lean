@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSurfaceComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 
 open Set Topology

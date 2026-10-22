@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 
 noncomputable section
 

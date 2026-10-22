@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionVolume
+import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingRibbonAnnuli
 
 open Set
 

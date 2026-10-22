@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
+import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.Homology.ManifoldCapDuality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
 
 noncomputable section
 

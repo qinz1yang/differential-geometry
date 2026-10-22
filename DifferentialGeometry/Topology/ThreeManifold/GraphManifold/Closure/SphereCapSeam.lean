@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBallCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapOffBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapQuotient
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 set_option autoImplicit false
 

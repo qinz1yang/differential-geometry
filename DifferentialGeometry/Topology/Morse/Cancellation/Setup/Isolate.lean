@@ -1,7 +1,6 @@
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
 import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
-import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 open Set Filter
 

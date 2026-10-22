@@ -1,7 +1,7 @@
+import Mathlib.Topology.Homotopy.Product
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import Mathlib.Topology.Homotopy.Product
 
 set_option autoImplicit false
 

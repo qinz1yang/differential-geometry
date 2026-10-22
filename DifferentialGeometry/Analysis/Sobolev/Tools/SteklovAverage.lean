@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

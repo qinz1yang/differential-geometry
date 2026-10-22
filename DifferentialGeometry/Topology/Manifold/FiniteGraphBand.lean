@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Order.DisjointGraphs
 import DifferentialGeometry.Topology.Manifold.GraphBand
 
 set_option autoImplicit false

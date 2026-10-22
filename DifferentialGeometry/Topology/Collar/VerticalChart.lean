@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
 
 set_option autoImplicit false
 

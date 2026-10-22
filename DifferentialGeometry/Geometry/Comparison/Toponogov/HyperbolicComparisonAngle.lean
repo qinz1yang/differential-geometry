@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.Calculus.DSlope
@@ -7,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 section
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

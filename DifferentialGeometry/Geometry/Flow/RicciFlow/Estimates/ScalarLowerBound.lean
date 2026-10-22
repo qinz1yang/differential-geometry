@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Localized
+import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
+import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LocalCutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LocalRicciBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
 noncomputable section

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ActualSeamCorrection
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingCollarRibbonTraces
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.GroupTheory.PushoutI
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredFillingCylinderSquare
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCornerCollarExteriorModel
 
 open Set
 

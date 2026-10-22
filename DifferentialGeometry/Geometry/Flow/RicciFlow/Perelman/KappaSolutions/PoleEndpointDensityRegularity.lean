@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ChartCoefficients
-import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
+import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitz
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
 
 noncomputable section
 

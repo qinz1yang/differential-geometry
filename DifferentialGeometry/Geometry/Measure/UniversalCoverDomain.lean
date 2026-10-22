@@ -1,5 +1,8 @@
+import Mathlib.Geometry.Manifold.Instances.Quotient
 import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Measure.UniversalCover
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+import DifferentialGeometry.Topology.Covering.DeckAction
+import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
 noncomputable section
 

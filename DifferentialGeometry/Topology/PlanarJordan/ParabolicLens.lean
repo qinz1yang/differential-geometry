@@ -1,10 +1,6 @@
-import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

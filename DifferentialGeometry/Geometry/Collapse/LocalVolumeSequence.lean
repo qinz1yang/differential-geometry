@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.CutMetricBalls
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Collapse.CutMetricBalls
 
 set_option autoImplicit false
 

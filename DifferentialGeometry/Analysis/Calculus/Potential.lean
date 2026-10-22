@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 
 noncomputable section
 

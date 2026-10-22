@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4WholeSupportCount
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Rows
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4WholeSupportCount
 
 set_option autoImplicit false
 

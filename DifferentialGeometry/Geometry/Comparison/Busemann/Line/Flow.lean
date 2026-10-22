@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
 import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Parallel
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.ParallelField
-import DifferentialGeometry.Geometry.Metric.ParallelFlow
 import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Speed
+import DifferentialGeometry.Geometry.Metric.ParallelFlow
 
 set_option autoImplicit false
 

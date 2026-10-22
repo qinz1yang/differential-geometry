@@ -2,7 +2,6 @@ import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingGene
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingTorus
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34EmptyAnnularRegion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34RegularCircleCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 
 open Set
 

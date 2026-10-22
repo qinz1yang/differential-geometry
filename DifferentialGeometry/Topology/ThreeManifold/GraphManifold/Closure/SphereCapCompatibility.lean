@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapPatches
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapTransitions
-import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
 import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
 set_option autoImplicit false

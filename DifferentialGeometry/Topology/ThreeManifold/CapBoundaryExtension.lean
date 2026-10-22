@@ -1,6 +1,9 @@
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
+import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
 import DifferentialGeometry.Topology.ThreeManifold.RadialTube
-import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 
 noncomputable section
 

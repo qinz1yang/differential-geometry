@@ -3,11 +3,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import Batteries.Data.BitVec.Lemmas
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.SpecialFunctions.Arcosh
 import Mathlib.Tactic.Ext
+import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.Topology.Algebra.Star.Real
+import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

@@ -1,5 +1,9 @@
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedBall
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.Covering.SmoothLift
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 
 noncomputable section
 

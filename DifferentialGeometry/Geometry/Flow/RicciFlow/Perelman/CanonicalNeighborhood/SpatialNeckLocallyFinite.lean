@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
+import Mathlib.Topology.Semicontinuity.Basic
 import DifferentialGeometry.Geometry.Neck.SpatialChart
 import DifferentialGeometry.Topology.LocallyFinite.Superlevel
-import Mathlib.Topology.Semicontinuity.Basic
 
 set_option autoImplicit false
 noncomputable section

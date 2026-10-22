@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp02
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp02
 
 set_option autoImplicit false
 

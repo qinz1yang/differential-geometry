@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
 import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
 
 namespace DifferentialGeometry.Hyperboloid
 

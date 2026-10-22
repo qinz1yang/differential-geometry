@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactInnermostReturn
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactTraceLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactTraceCrossing
 
 open Set Topology
 

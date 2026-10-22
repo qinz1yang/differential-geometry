@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Distance
 import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Distance
 
 set_option autoImplicit false
 

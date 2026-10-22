@@ -1,10 +1,10 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
 import DifferentialGeometry.Analysis.Integration.Measure.Conformal
 import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
-import DifferentialGeometry.Geometry.Metric.Conformal.LieDerivative
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Metric.Conformal.Laplacian
+import DifferentialGeometry.Geometry.Metric.Conformal.LieDerivative
 import DifferentialGeometry.Geometry.Metric.Conformal.VectorFieldCurvature
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false
 noncomputable section

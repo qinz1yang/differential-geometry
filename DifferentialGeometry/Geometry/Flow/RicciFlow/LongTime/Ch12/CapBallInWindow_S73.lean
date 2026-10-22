@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarJet0_S64
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapBallNorm_S64
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import Mathlib
 import DifferentialGeometry.Geometry.Comparison.BallCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapBallNorm_S64
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarJet0_S64
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 set_option autoImplicit false
 

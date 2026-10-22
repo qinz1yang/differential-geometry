@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Embedding.Sphere
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.Handle.Manifold
 
 open scoped Manifold ContDiff Topology
 

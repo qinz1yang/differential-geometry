@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSpatialNeckTransfer
 import DifferentialGeometry.Geometry.Neck.ScalarSeparation
 import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 
 set_option autoImplicit false
 noncomputable section

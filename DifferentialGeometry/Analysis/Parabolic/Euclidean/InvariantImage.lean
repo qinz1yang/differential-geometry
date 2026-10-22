@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Composition
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.RetractionResidual
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 
 open Set
 open scoped ContDiff

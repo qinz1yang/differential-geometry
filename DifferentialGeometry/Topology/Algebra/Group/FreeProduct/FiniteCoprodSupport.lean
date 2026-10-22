@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 import Mathlib.GroupTheory.OrderOfElement
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

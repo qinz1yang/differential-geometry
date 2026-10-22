@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeData
 import Mathlib.Topology.MetricSpace.Basic
+import DifferentialGeometry.Geometry.Metric.RadialConeData
 
 set_option autoImplicit false
 

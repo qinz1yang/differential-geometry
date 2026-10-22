@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWGlueWA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ObstructionOfIncompressible_RB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RouteWGlueWA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyBarrierHbDegDV
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataST
 
 set_option autoImplicit false
 noncomputable section

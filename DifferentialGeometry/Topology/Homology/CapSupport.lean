@@ -1,6 +1,5 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
 
 noncomputable section
 

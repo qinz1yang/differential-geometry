@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
+import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section
 open Set

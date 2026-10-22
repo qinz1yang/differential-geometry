@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulTubeBundleData
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 
 set_option autoImplicit false

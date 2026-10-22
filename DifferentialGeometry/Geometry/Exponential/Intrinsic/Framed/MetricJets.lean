@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import DifferentialGeometry.Tensor.Multilinear.Polarization
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
 
 set_option autoImplicit false
 

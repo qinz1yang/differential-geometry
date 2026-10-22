@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCoefficientBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ScalarCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 
 set_option autoImplicit false
 noncomputable section

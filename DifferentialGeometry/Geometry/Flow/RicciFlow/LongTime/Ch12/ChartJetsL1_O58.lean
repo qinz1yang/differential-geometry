@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJetBound_O52
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartCovNorm_O43
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HModel_S112
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrDef_O19
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ErrModel_O43
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HChart_O43
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HadamardJets_S112
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.InterpolationIter_O26
 
 set_option autoImplicit false

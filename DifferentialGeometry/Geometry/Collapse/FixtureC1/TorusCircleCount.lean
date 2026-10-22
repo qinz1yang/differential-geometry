@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
 
 set_option autoImplicit false
 

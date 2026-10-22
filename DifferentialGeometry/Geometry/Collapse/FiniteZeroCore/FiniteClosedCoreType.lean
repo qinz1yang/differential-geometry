@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LFR49InputsApplications
 
 set_option autoImplicit false
 

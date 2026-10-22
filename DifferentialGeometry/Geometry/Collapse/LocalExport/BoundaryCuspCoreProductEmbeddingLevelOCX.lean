@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbeddingOCX
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEBGR
 
 set_option autoImplicit false
 

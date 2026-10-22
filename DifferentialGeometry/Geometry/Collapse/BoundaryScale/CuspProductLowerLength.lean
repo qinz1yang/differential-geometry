@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
 
 set_option autoImplicit false
 

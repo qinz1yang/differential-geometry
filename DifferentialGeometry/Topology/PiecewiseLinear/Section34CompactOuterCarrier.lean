@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodResidualRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualSplitSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualVertexBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualOuterSeparation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualVertexBoundary
 
 open Set Topology
 

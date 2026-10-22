@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicDeepLevel
-import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 noncomputable section

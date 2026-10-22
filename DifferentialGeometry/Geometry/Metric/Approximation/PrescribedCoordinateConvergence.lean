@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 namespace DifferentialGeometry.MetricGeometry
 

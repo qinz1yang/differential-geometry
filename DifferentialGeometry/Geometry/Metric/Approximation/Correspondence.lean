@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompactComparison
+import Mathlib.Topology.MetricSpace.GromovHausdorff
 
 open Set Metric
 

@@ -1,10 +1,30 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
+import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
+import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
+import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
+import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Completeness
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
+import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
+import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.ChartSobolevDensity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
+import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
+import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
 
 noncomputable section
 

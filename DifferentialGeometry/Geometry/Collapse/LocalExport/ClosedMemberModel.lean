@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SmallGeometry
+import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+import DifferentialGeometry.Topology.Manifold.SmallTransport
 
 set_option autoImplicit false
 

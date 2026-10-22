@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34OrderedBandAlternation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularSideParity
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34OrderedBandAlternation
 
 open Set
 

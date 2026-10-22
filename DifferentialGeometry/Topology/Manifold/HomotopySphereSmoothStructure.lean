@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
-import DifferentialGeometry.Topology.Manifold.SmoothStructureTransport
 
 namespace DifferentialGeometry.Topology
 

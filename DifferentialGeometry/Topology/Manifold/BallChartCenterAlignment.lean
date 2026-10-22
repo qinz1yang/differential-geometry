@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.BallChartStraighteningTube
 import DifferentialGeometry.Topology.Manifold.OrientedBallChartTransitionDet
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeTransitionTube
 
 set_option autoImplicit false

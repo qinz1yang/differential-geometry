@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

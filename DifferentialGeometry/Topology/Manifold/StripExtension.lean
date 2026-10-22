@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 
 noncomputable section
 open Set Filter Topology

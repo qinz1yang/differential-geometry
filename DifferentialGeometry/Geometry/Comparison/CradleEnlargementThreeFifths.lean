@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.GeometricCradleStepThreeFifths
 import DifferentialGeometry.Geometry.Comparison.CradleIterationThreeFifths
+import DifferentialGeometry.Geometry.Comparison.GeometricCradleStepThreeFifths
 
 set_option autoImplicit false
 

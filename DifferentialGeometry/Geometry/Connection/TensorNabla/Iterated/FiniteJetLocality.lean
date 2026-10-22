@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
 
 set_option autoImplicit false
 

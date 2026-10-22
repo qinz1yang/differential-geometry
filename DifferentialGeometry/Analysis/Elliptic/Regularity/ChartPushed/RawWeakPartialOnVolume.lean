@@ -1,8 +1,33 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Analysis.Elliptic.Operator.DirichletForm
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
+import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
+import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
+import DifferentialGeometry.Analysis.Integration.L2.Basic
+import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
+import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
+import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartIdentity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Tensor.Product.Basis
+import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import DifferentialGeometry.Tensor.RSTensor.Field
+import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
 
 noncomputable section
 

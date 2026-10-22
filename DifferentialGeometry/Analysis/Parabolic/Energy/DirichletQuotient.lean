@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
@@ -6,6 +5,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 
 noncomputable section
 open scoped InnerProductSpace

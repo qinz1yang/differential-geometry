@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.LieDerivative.Tensor
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import DifferentialGeometry.Geometry.LieDerivative.Tensor
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

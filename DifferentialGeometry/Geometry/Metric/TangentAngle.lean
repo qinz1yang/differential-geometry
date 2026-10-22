@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

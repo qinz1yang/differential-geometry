@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledPackets
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollaries
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
+import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledPackets
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdgeB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 
 set_option autoImplicit false
 

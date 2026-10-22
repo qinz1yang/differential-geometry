@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
-import DifferentialGeometry.Topology.Double.Basic
-import DifferentialGeometry.Topology.Double.SeamPatch
 import Mathlib.Logic.Relation
+import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+import DifferentialGeometry.Topology.Double.SeamPatch
 
 open Set Function Topology Relation
 open scoped Manifold ContDiff

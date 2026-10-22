@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.SecondDerivative
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.FirstDerivativeLipschitz
 
 open DifferentialGeometry.Geometry.Curvature

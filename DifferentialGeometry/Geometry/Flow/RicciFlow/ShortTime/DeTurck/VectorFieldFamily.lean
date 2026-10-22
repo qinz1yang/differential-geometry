@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
-import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
-import DifferentialGeometry.Geometry.Metric.DeTurck.Smoothness
+import Mathlib
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.MetricContinuity
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
 

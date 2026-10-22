@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.UniformComparison_S76
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 set_option autoImplicit false
 noncomputable section

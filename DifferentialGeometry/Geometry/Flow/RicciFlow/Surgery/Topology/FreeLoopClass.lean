@@ -1,11 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopClass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BasedTransport
-import DifferentialGeometry.Topology.Homotopy.CubeInterior
-import DifferentialGeometry.Topology.Homotopy.TransportComposition
-import DifferentialGeometry.Topology.Homotopy.TransportContinuity
-import DifferentialGeometry.Topology.LoopSpace.CircleCurry
-import DifferentialGeometry.Topology.LoopSpace.FiberInclusion
-import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
 import DifferentialGeometry.Topology.LoopSpace.AdjunctionTransport
 
 noncomputable section

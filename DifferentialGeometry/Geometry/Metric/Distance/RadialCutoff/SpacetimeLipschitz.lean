@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
+import DifferentialGeometry.Topology.LocallyLipschitzOperations
 
 noncomputable section
 

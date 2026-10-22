@@ -1,16 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
 import DifferentialGeometry.Geometry.Exponential.RadialFlat
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
 
 set_option autoImplicit false
 

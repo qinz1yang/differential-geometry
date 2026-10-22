@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeClauses
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
 
 set_option autoImplicit false

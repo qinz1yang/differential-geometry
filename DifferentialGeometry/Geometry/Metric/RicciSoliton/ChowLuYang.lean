@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 set_option autoImplicit false
 

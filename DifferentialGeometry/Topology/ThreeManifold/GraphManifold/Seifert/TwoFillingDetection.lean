@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 
 set_option autoImplicit false
 

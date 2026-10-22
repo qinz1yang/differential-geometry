@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 import Mathlib.Analysis.Normed.Module.Normalize
+import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 
 section
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
 
 set_option autoImplicit false
 

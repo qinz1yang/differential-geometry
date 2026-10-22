@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
 set_option autoImplicit false
 

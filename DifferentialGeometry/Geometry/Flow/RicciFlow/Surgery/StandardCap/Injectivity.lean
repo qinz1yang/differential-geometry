@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.CompactInjectivity
-import DifferentialGeometry.Geometry.Metric.LocalExponential
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndTranslations
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Metric.CompactInjectivity
+import DifferentialGeometry.Geometry.Metric.LocalExponential
 
 set_option autoImplicit false
 

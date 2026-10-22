@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 noncomputable section
 open Set Manifold

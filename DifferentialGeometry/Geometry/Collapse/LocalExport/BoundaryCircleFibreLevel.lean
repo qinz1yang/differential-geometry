@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
 
 set_option autoImplicit false
 

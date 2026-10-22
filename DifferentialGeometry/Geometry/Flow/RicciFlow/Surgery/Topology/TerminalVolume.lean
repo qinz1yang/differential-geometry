@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
+import DifferentialGeometry.Geometry.Comparison.BallCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
 import DifferentialGeometry.Geometry.Measure.BallComparison
+import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 noncomputable section
 

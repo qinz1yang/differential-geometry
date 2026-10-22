@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 
 set_option autoImplicit false

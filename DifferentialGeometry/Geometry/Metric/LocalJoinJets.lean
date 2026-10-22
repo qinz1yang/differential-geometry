@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.JoinJets
-import DifferentialGeometry.Bundle.Section
 
 set_option autoImplicit false
 noncomputable section

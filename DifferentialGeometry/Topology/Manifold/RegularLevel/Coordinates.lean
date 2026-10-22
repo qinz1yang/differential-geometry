@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

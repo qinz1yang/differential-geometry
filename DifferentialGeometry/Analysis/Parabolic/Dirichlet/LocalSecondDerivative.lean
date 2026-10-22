@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergInteriorTime
 
 noncomputable section

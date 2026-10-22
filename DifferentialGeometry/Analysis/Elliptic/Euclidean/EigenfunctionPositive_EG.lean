@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer_EG
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEL_EG
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenStrongMin_EG
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs_EG
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEL_EG
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab_EG
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 
 set_option autoImplicit false
 

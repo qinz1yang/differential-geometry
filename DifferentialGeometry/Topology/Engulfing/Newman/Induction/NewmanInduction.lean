@@ -1,5 +1,16 @@
-import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Radon
+import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Tactic
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.MetricSpace.PartitionOfUnity
+import Mathlib.Topology.Semicontinuity.Michael
+import Mathlib.Topology.TietzeExtension
 
 namespace DifferentialGeometry.Topology.Engulfing
 

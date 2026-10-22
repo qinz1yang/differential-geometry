@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Step866R_O79
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUR_O79
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HG2cV4_O69
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HSeed_S139
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862HUR_O79
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Step866R_O79
 
 set_option autoImplicit false
 

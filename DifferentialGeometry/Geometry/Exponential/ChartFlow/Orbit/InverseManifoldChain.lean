@@ -1,7 +1,5 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
 
 open DifferentialGeometry.Geometry.Curvature
 

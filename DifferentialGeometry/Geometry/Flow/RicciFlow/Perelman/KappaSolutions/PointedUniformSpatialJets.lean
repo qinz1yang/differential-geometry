@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.UniformCoordinateJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedChartJetBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformMetricTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.UniformCoordinateJets
 
 set_option autoImplicit false
 

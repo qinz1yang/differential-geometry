@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleModelExplicit_S72
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HpiEndS_O32
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HliftBridgeV2_S97
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleModelExplicit_S72
 
 set_option autoImplicit false
 

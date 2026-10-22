@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 
 namespace DifferentialGeometry.Topology
 

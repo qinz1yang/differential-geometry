@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.SpatialClosedNeckTube
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
+import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 
 set_option autoImplicit false
 noncomputable section

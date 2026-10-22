@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedPair
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.PuncturedBall
 import DifferentialGeometry.Topology.Attachment.Commutation
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedPair
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePuncturedCollar
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.PuncturedBall
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivity
 import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivity
 
 set_option autoImplicit false
 

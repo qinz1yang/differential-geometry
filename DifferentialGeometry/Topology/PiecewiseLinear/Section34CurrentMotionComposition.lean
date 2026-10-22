@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 
 open Set Topology
 

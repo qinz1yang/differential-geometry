@@ -1,6 +1,10 @@
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.CategoryTheory.Abelian.CommSq
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
 
 set_option autoImplicit false
 

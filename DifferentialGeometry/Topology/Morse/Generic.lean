@@ -3,9 +3,12 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Morse.Generic
-import DifferentialGeometry.Topology.Morse.CriticalSet
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Morse.Generic
+import DifferentialGeometry.Topology.Morse.Defs
 
 open scoped Topology Manifold ContDiff
 

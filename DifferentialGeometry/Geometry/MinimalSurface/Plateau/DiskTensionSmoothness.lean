@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
 noncomputable section
 

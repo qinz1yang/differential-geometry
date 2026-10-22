@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
-import DifferentialGeometry.Geometry.Metric.Path.Composition
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductRegularity
 
 set_option autoImplicit false
 

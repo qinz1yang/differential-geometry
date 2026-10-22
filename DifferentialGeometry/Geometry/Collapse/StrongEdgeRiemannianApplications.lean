@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
+import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
-import DifferentialGeometry.Geometry.Metric.Approximation.EveryBorderLift
 
 set_option autoImplicit false
 

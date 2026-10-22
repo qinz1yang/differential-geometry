@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1DV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDV
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1DV
 
 set_option autoImplicit false
 noncomputable section

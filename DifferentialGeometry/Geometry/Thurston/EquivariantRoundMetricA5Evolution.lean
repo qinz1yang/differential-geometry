@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5GaugeFlow
 
 set_option autoImplicit false
 

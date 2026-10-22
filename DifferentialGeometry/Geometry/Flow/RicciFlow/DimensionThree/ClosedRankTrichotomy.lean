@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TerminalSections
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TerminalSections
 
 set_option autoImplicit false
 noncomputable section

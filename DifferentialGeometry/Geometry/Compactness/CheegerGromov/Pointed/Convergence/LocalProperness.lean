@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 
 set_option autoImplicit false

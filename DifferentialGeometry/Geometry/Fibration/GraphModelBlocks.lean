@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
 import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
-import DifferentialGeometry.Analysis.Calculus.CompositionBounds
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
+import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
 
 set_option autoImplicit false
 

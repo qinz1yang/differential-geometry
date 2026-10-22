@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
 import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
+import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
 
 noncomputable section
 

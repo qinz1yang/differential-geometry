@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeNzeroFlowC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongCeilingStarC11SC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GuardConeEndC11SP
 
 set_option autoImplicit false
 

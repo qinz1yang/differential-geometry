@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitMain
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitMain
 
 set_option autoImplicit false
 

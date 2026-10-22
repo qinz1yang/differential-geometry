@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 set_option autoImplicit false
 noncomputable section

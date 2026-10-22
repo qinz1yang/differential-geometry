@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
 
 set_option autoImplicit false

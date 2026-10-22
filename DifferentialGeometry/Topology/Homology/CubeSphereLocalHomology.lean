@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereLocalHomeomorph
 import DifferentialGeometry.Topology.Homology.LocalGerm
+import DifferentialGeometry.Topology.Homotopy.CubeSphereLocalHomeomorph
 
 noncomputable section
 

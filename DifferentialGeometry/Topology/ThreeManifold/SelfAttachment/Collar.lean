@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
 
 set_option autoImplicit false
 noncomputable section

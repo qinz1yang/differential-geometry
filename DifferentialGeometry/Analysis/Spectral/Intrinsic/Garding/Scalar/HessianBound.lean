@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.ScalarHessGraph
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

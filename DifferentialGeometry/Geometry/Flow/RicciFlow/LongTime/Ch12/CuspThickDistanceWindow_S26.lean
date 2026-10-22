@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 set_option autoImplicit false
 

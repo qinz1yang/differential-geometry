@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Forward
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Reciprocal
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Crossover
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Reciprocal
+import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Reciprocal
+import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
 
 set_option autoImplicit false
 

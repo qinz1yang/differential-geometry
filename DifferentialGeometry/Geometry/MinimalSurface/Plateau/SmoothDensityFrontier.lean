@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
+import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
 
 noncomputable section
 

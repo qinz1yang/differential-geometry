@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialChart
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import DifferentialGeometry.Geometry.Neck.SpatialChart
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Isometry
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.ODE.ExistUnique
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 
 set_option autoImplicit false
 

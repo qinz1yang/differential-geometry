@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
 
 set_option autoImplicit false
 

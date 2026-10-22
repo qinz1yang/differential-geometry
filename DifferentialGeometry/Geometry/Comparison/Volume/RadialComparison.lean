@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 import DifferentialGeometry.Geometry.Comparison.Volume.ModelRiccati
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.IntrinsicLocal
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
 
 open DifferentialGeometry.Geometry.Curvature

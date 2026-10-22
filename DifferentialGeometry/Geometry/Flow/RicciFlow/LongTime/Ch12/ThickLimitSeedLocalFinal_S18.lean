@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitSeedLocalCore_S18
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolumeLimit_O5
 
 set_option autoImplicit false
 noncomputable section

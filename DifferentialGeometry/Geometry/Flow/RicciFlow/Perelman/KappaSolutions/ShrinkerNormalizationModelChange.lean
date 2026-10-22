@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
 import DifferentialGeometry.Geometry.Curvature.ModelChange
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
 import DifferentialGeometry.Geometry.Operator.ModelChange
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 noncomputable section
 

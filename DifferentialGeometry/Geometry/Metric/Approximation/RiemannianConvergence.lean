@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 set_option autoImplicit false
 

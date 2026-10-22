@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
 set_option autoImplicit false
 

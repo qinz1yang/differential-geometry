@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
 import DifferentialGeometry.Topology.Manifold.Submersion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 set_option autoImplicit false
 noncomputable section

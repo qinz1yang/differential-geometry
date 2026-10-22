@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarCone
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarCone
 
 set_option autoImplicit false
 

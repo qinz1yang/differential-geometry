@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 
 section
 

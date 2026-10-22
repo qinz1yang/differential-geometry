@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmallTransport
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+import DifferentialGeometry.Topology.Manifold.SmallTransport
 
 set_option autoImplicit false
 

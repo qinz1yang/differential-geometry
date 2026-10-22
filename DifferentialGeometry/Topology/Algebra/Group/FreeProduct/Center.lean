@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 
 set_option autoImplicit false
 

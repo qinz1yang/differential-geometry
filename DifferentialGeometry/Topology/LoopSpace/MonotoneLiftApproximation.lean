@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApproximation
 import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+import DifferentialGeometry.Topology.LoopSpace.AffineLift
 
 noncomputable section
 

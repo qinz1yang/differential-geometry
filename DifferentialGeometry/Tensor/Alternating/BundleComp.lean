@@ -1,8 +1,8 @@
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology

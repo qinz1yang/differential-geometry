@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Orientation
+import Mathlib.Topology.LocallyConstant.Basic
 
 section
 

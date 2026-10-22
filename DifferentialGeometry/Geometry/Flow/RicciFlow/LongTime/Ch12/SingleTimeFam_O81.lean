@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeHLow_O81
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SingleTimeHLow_O81
 
 set_option autoImplicit false
 

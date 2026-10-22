@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.SublevelBarrierSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrierFamily
+import DifferentialGeometry.Topology.Connected.SublevelBarrierSelection
 
 noncomputable section
 

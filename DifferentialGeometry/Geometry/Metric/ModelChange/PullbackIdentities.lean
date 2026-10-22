@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.ModelChange
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 

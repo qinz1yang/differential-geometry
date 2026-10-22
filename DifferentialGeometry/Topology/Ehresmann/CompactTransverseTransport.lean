@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.FiberType
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.Ehresmann.FiberType
 
 set_option autoImplicit false
 

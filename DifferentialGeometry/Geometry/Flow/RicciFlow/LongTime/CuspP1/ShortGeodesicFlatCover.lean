@@ -1,8 +1,14 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusTypeApplications
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 
 set_option autoImplicit false
 noncomputable section

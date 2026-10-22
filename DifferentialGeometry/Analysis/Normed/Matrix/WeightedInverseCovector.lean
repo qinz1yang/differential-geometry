@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
-import DifferentialGeometry.Topology.UniformConvergence.Composition
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
+import DifferentialGeometry.Topology.UniformConvergence.Composition
 
 open scoped BigOperators Matrix.Norms.Elementwise
 

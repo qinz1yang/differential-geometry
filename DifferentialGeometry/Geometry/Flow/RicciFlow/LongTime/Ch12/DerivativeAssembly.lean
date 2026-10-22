@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
 
 set_option autoImplicit false
 

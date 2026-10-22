@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
 
 set_option autoImplicit false
 

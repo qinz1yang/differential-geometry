@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
 
 set_option autoImplicit false
 

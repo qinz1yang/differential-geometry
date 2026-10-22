@@ -5,7 +5,7 @@ Authors: Bennett Chow, OpenAI
 -/
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
 import Mathlib.GroupTheory.Coprod.Basic
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+import Mathlib.GroupTheory.CoprodI
 
 set_option autoImplicit false
 

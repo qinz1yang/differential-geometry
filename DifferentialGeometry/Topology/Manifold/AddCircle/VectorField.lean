@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 
 noncomputable section

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 import DifferentialGeometry.Geometry.Metric.SourceTangent
+import DifferentialGeometry.Topology.LoopSpace.Regular
 
 noncomputable section
 

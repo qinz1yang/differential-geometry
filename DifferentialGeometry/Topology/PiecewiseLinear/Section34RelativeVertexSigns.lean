@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CarrierOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexIncidentEdge
 
 open Set Topology
 open scoped Manifold

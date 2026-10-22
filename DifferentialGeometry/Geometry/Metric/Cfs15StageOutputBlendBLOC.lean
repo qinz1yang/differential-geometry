@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOC
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentLocalityBLOC
+import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputLocalityBLOC
 
 set_option autoImplicit false
 

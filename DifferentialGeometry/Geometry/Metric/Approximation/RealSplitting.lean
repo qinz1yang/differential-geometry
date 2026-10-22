@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 
 set_option autoImplicit false
 namespace DifferentialGeometry.MetricGeometry

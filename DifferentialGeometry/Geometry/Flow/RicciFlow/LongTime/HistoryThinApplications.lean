@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixKappaEnvelope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 
 set_option autoImplicit false
 

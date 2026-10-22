@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
 
 namespace DifferentialGeometry.Topology.Engulfing
 

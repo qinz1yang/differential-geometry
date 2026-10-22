@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaFreshP6F4
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FootSecondP6F2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DistortionLargeP6DL2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FootSecondP6F2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FreshRescaleP6JA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KappaFreshP6F4
 
 set_option autoImplicit false
 

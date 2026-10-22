@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
 
 open DifferentialGeometry.Geometry.Curvature
 

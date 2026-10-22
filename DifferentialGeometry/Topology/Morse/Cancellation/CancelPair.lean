@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Strip.Substrip
 import DifferentialGeometry.Topology.Morse.Cancellation.CancelIndexZero
 
 open Set Filter

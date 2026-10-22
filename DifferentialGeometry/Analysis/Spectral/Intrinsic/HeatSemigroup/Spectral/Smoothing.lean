@@ -1,6 +1,13 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.FiberNormGradientDecomp
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicCovAtomL2Fiber
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicSlotOpNormRiem
+import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
+import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
 import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
 
 set_option autoImplicit false
 

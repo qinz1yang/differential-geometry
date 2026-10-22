@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 set_option autoImplicit false
 

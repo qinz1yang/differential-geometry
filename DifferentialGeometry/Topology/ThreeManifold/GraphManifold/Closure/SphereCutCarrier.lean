@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapHalfFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 
 set_option autoImplicit false
 

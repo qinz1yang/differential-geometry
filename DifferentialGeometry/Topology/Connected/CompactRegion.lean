@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Connected.FrontierCover
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Topology.Connected.FrontierCover
 
 open Set
 

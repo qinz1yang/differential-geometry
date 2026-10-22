@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Connected.Frontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 
 set_option autoImplicit false
 noncomputable section

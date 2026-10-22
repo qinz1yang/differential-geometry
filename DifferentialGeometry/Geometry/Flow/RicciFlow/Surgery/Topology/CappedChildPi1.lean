@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierStarCover
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import Mathlib.Order.Interval.Set.IsoIoo
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 
 set_option autoImplicit false
 

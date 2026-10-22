@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerLimit
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrLocalStep
-import Mathlib.Algebra.Order.Floor.Semiring
 
 set_option autoImplicit false
 

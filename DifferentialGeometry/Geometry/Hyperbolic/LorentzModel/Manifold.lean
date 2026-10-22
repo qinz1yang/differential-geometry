@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
+import Mathlib.Geometry.Manifold.Algebra.SMul
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
-import Mathlib.Geometry.Manifold.Algebra.SMul
 
 noncomputable section
 

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
 import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false
 

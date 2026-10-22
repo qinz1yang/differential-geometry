@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopy
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
 
 set_option autoImplicit false
 

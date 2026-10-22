@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDd4_S101
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HdistSeam_S128
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HDdFinal_S101
 
 set_option autoImplicit false
 

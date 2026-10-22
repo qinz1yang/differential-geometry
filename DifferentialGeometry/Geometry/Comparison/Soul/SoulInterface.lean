@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbedding
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicPreservation
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbedding
 
 set_option autoImplicit false
 

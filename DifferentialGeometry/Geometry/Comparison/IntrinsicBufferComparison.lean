@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+import DifferentialGeometry.Geometry.Comparison.InteriorBallComparison
+import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
 import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
-import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
+import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
 
 set_option autoImplicit false
 

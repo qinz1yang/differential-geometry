@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.BallChartSupportedTransport
-import DifferentialGeometry.Topology.Manifold.BallChartAffine
 
 set_option autoImplicit false
 noncomputable section

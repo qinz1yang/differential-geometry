@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction_X127S
 import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRaw
+import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction_X127S
 
 set_option autoImplicit false
 

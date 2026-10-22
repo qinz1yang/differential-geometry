@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 
 noncomputable section
 open Set Filter

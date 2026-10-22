@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.CompactComparison
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 
 open Set Filter
 open scoped Topology

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
 section

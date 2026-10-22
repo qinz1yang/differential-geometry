@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalIntersection
 import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
+import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalIntersection
 import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
 
 namespace DifferentialGeometry.Topology.Engulfing

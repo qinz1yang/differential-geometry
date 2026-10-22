@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 
 set_option autoImplicit false
 

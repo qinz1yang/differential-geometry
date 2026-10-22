@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainApplicationsEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp05FCW
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeComponentsFCW
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc37RowEdp02
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Attachment.Restriction
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedBall
 

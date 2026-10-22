@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Order.Interval.Finset.Fin
+import DifferentialGeometry.Topology.Simplex.Coordinates
 
 set_option autoImplicit false
 

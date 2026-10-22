@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndAngle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Topology.MetricSpace.Completion
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
 
 set_option autoImplicit false
 

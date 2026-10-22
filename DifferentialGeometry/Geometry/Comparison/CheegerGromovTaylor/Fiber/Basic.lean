@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Fiber
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Fiber
 
 set_option autoImplicit false
 

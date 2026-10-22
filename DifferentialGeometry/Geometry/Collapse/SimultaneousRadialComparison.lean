@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularStrainers
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
+import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularStrainers
 
 set_option autoImplicit false
 

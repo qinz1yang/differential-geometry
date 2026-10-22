@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
+import Mathlib.Analysis.Normed.Module.WeakDual
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundedProbes
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyPower
 
 section

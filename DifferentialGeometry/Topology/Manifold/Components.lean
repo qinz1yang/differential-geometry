@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 noncomputable section
 

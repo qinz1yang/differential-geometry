@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Compactness.UniformBounds
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Topology.Compactness.UniformBounds
 
 noncomputable section
 open Set Filter Topology

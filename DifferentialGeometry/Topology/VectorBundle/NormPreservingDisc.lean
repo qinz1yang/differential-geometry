@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
+import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 
 set_option autoImplicit false
 

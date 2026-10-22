@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkThreshold_S61
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DiagonalAlpha_S61
 
 set_option autoImplicit false
 

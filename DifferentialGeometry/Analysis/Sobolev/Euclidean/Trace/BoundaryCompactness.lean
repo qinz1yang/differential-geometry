@@ -1,13 +1,12 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Complex.CircleRotation
 import Mathlib.Topology.MetricSpace.Equicontinuity
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Complex.CircleRotation
+import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
 
 noncomputable section
 

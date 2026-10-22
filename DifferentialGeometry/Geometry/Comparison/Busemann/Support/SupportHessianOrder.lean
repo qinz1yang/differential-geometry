@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 
 set_option autoImplicit false
 

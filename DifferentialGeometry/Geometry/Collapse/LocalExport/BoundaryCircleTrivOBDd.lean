@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCoverOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.StageCircleChartTrivOBDd
 
 set_option autoImplicit false

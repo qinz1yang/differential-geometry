@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 set_option autoImplicit false
 

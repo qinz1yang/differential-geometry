@@ -1,7 +1,4 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
 import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
-import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 noncomputable section

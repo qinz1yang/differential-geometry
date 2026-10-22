@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformInverse
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.SprayConvergence
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.SprayEstimates
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformInverse
 
 set_option autoImplicit false
 

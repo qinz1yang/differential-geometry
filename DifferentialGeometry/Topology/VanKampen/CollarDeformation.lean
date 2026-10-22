@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
 
 set_option autoImplicit false
 

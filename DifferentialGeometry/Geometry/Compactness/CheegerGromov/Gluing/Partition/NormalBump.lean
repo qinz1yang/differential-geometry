@@ -1,3 +1,6 @@
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
 

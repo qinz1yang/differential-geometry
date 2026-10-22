@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 
 open Filter InnerProductSpace
 open scoped Topology ContDiff InnerProductSpace

@@ -1,7 +1,8 @@
+import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateSides
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimQuadrantProducer
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimRounding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPieces
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
 set_option autoImplicit false
 noncomputable section

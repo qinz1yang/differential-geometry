@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
+import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
 
 set_option autoImplicit false

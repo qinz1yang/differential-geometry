@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThresholdHpreserving
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 
 set_option autoImplicit false
 

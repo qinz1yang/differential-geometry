@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 
 noncomputable section
 open Set Filter Topology

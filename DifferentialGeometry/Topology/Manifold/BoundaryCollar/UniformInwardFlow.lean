@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
 
 open Set Function Filter Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

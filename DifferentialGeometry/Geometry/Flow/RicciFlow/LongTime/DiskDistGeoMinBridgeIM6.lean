@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskConformalLengthIM6
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
 set_option autoImplicit false
 noncomputable section

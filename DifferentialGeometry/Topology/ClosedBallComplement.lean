@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
 
 set_option autoImplicit false
 noncomputable section

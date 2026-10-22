@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
-import DifferentialGeometry.Geometry.Exponential.NormalBall.TangentCoordinates
 import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
 
 noncomputable section

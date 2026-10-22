@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 import DifferentialGeometry.Analysis.Convex.CoordinateBox
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

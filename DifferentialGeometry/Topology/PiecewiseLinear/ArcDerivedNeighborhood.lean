@@ -5,7 +5,6 @@ Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallChain
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodAttachments
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
 
 open Set
 

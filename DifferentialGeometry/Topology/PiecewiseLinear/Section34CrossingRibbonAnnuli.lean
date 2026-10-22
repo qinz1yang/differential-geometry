@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalAnnuli
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedCellSides
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
 
 open Set
 

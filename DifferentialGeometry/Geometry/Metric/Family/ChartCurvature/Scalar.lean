@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 noncomputable section
 

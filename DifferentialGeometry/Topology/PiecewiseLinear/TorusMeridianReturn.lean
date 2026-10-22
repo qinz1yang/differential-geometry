@@ -3,13 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+import Mathlib.Topology.DiscreteSubset
 import DifferentialGeometry.Topology.Connected.MarkedExcursion
+import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
 import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleLiftArc
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingLiftExtrema
-import Mathlib.Topology.DiscreteSubset
 
 open Set Topology
 open scoped ContinuousMap

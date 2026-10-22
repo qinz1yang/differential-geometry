@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 
 set_option autoImplicit false

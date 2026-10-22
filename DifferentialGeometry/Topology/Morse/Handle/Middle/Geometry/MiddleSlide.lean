@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
 import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

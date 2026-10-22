@@ -1,6 +1,6 @@
+import Mathlib.Data.Finset.Lattice.Fold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerSemicontinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedVolumeLimit
-import Mathlib.Data.Finset.Lattice.Fold
 
 set_option autoImplicit false
 

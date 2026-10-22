@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
 import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Recurrence
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

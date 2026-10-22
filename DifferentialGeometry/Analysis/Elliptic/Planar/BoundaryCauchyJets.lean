@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
 import Mathlib.Analysis.Complex.ReImTopology
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
+import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 set_option autoImplicit false
 noncomputable section

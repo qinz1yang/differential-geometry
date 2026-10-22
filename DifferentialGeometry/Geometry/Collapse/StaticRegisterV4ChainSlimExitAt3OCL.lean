@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate4OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitRel3OCL
 
 set_option autoImplicit false

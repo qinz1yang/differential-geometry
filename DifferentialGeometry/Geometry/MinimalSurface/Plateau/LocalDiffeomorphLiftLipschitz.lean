@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 set_option autoImplicit false
 

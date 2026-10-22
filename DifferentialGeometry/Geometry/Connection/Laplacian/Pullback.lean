@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Pullback
 import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+import DifferentialGeometry.Geometry.Connection.Pullback
 
 set_option autoImplicit false
 

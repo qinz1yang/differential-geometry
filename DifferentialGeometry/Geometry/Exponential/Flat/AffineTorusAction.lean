@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
 import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.Topology.Connected.TotallyDisconnected
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
 
 set_option autoImplicit false
 

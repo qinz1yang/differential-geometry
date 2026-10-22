@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Order.LiminfSum
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Topology.PartitionOfUnity
+import DifferentialGeometry.Topology.Order.LiminfSum
 import DifferentialGeometry.Topology.PartitionOfUnity.FiniteSum
 
 section

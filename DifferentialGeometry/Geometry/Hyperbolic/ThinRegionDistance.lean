@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionMetric
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 
 noncomputable section
 

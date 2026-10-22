@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Symmetry
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
+import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 
 noncomputable section
 

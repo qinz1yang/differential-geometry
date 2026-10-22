@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Bundle.LocalFrameOpenRestriction
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenCover
 
 set_option autoImplicit false

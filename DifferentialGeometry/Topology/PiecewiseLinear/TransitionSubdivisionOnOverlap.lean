@@ -4,9 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antigravity
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 
 open Set Topology
 

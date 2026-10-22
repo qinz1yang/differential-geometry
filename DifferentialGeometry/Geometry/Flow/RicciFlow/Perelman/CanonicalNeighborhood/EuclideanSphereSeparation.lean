@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingSeparation
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 
 set_option autoImplicit false
 noncomputable section

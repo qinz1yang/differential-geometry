@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
 open Set Manifold Filter Metric

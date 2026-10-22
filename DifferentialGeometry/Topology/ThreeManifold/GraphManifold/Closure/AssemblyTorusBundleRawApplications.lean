@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleRaw
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereBundleApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleRaw
 
 set_option autoImplicit false
 

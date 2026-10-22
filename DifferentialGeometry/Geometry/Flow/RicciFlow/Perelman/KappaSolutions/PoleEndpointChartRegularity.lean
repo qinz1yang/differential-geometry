@@ -1,7 +1,7 @@
+import Mathlib.Analysis.InnerProductSpace.LinearMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartSemiconcavity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointLipschitz
 import DifferentialGeometry.Topology.LipschitzSwap
-import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 noncomputable section
 

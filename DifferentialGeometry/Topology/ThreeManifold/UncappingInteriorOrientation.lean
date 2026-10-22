@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorLocallyConstant
 import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientation
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
 
 noncomputable section
 

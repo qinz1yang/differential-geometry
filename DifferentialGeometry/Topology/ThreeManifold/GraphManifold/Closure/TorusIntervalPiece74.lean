@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesParams
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
 set_option autoImplicit false
 

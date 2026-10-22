@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 
 set_option autoImplicit false
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.EvaluationLeibniz
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
 
 open DifferentialGeometry.Analysis.Spectral

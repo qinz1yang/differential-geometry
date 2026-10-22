@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickPreimage_O76
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Final_S86
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Comparison_O46
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LocalFlowPkg_S110
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.IdGerm_O40
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrNaturality_O19
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HPS02CkIsometry_O19
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Comparison_O46
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.IdGerm_O40
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LocalFlowPkg_S110
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickPreimage_O76
 
 set_option autoImplicit false
 

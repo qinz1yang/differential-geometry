@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactTriangleBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactTriangleTraces
 
 open Set
 

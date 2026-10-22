@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.CutPieceBallsApplications
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Geometry.Collapse.CutPieceBallsApplications
 
 set_option autoImplicit false
 

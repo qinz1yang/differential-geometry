@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothInclusion
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Inclusion
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothInclusion
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 
 noncomputable section
 

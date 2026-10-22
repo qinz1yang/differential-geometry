@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
 import Mathlib.Order.Filter.AtTopBot.Basic
+import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
 
 open Set Manifold Filter
 open scoped Manifold ContDiff

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Composition
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Composition
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
 import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
 
 noncomputable section

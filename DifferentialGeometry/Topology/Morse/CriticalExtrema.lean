@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import Mathlib.Topology.Order.Compact
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.Manifold.LocalExtrema
+import DifferentialGeometry.Topology.Morse.Defs
 
 open Set
 open scoped Manifold Topology

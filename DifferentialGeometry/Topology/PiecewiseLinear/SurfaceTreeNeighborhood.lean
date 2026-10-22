@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 
 open Set

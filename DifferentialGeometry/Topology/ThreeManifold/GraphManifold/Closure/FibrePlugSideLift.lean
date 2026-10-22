@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSideBall
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSolidModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSphere
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SeparatingChainGeometry
 import DifferentialGeometry.Geometry.Neck.RecordedCollarGraph
+import DifferentialGeometry.Geometry.Neck.SeparatingChainGeometry
 
 noncomputable section
 open Set Topology

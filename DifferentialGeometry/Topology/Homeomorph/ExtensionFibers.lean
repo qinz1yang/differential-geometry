@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Compactness.ConnectedIntersection
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Compactness.ConnectedIntersection
 
 section
 

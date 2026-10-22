@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
 import Mathlib.Topology.Separation.Basic
+import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
 section
 

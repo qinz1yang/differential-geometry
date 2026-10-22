@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 
 noncomputable section
 

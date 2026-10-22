@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.ConnectionDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
 
 set_option autoImplicit false
 noncomputable section

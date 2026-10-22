@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.OffDiagonalCurvatureCore
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 
 open DifferentialGeometry.Geometry.Curvature
 

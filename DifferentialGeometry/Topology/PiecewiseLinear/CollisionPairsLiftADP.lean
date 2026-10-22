@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
 set_option autoImplicit false
 noncomputable section

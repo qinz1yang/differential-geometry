@@ -1,6 +1,6 @@
+import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
 import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 
 set_option autoImplicit false
 noncomputable section

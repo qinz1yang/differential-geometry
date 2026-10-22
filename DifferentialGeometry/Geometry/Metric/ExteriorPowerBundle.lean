@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
 
 noncomputable section
 

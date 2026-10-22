@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
+import DifferentialGeometry.Topology.Manifold.SmoothExtension
 
 noncomputable section
 

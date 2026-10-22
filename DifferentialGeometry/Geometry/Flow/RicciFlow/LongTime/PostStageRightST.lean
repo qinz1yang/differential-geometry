@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmoothST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneralST
 
 set_option autoImplicit false
 noncomputable section

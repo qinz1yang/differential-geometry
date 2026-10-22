@@ -1,6 +1,6 @@
+import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
 import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 
 set_option autoImplicit false
 noncomputable section

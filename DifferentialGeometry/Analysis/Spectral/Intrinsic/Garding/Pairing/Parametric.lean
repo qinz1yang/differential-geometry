@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral

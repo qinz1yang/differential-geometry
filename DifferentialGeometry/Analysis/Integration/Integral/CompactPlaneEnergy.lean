@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 
 noncomputable section
 

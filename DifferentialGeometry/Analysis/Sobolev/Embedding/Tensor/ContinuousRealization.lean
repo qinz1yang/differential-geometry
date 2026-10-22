@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Density
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.Normed.Module.Completion
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
 
 open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev

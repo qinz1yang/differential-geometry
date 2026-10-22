@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 
 set_option autoImplicit false
 

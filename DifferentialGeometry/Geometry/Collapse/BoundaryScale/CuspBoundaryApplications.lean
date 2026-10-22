@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 
 set_option autoImplicit false
 

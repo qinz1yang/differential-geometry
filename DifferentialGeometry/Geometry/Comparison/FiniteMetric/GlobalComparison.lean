@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
 import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
 
 set_option autoImplicit false
 

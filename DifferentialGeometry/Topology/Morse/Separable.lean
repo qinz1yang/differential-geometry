@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-import DifferentialGeometry.Topology.Morse.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+import DifferentialGeometry.Topology.Morse.Defs
 
 open scoped ContDiff Topology Manifold
 

@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfSpaceNormalForm
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTube
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
-import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneNormalForm
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
 
 open Set Topology Metric Filter
 

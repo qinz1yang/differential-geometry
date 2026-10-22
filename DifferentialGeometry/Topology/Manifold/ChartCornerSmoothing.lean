@@ -3,8 +3,8 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.FramedCornerSmoothing
 import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+import DifferentialGeometry.Topology.Manifold.FramedCornerSmoothing
 
 open Set Metric
 open scoped ContDiff Manifold

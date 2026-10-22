@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 
 open Set
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

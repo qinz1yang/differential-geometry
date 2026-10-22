@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 
 noncomputable section
 

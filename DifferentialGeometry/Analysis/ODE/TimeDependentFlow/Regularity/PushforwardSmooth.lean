@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
-import DifferentialGeometry.Bundle.VectorField.Pushforward
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import DifferentialGeometry.Bundle.VectorField.Pushforward
 
 namespace DifferentialGeometry.Analysis.ODE
 

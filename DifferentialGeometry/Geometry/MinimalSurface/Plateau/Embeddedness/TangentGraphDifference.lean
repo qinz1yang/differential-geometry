@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 
 set_option autoImplicit false
 

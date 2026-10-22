@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Engulfing.Prism.Prism
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.Piecewise
+import DifferentialGeometry.Topology.Engulfing.Prism.Prism
 
 namespace DifferentialGeometry.Topology.Engulfing
 

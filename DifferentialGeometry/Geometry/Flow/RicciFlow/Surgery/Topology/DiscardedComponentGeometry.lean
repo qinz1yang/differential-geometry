@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology

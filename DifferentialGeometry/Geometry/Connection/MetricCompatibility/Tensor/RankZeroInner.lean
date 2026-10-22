@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
-import DifferentialGeometry.Tensor.RSTensor.RankZero
 
 open DifferentialGeometry.Geometry.Curvature
 

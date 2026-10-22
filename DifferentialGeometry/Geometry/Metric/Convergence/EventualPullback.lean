@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CoefficientBridge
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 section
 

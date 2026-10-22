@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Separation.Regular
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
+import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import Mathlib.Topology.UniformSpace.UniformEmbedding
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.IteratedSobolevBanach
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Topology.UniformSpace.UniformEmbedding
 
 noncomputable section
 

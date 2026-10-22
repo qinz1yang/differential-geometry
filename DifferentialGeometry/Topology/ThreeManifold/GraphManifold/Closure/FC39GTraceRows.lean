@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceTop
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceTop
 
 set_option autoImplicit false
 

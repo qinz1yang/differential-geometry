@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularHomotopyClasses
 import DifferentialGeometry.Topology.Homotopy.Map
+import DifferentialGeometry.Topology.LoopSpace.RegularHomotopyClasses
+import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
 
 noncomputable section
 

@@ -1,7 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 

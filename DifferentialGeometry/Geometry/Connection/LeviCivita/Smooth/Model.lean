@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

@@ -1,9 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Reparametrization
-import DifferentialGeometry.Analysis.Calculus.Arctan
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+import DifferentialGeometry.Analysis.Calculus.Arctan
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Smooth
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Reparametrization
+import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CalculusBackground
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
+import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import DifferentialGeometry.Topology.LoopSpace.RegularBounds
+import DifferentialGeometry.Topology.LoopSpace.RegularTopology
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.Manifold.ProductOrientation
 
 section
 

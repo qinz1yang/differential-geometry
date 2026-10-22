@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 import Mathlib.Topology.Order.ProjIcc
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 
 noncomputable section
 

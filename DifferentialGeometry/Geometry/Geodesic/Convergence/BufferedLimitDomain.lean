@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 set_option autoImplicit false
 

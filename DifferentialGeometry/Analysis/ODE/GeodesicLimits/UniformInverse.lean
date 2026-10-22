@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 
 set_option autoImplicit false
 

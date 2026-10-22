@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutFoldMap
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientSign
 
 set_option autoImplicit false
 

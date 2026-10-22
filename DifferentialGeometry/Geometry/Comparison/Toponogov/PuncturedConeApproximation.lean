@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialConeApproximation
 import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialConeApproximation
 
 set_option autoImplicit false
 noncomputable section

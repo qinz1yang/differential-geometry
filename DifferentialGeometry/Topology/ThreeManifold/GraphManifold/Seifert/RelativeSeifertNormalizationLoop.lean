@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
 
 set_option autoImplicit false
 

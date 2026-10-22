@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 
 set_option autoImplicit false
 

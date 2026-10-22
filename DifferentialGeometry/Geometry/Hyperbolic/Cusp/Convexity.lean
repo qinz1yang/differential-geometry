@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Operator.GradientPullback
+import DifferentialGeometry.Geometry.Operator.Hessian.Collar
 import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
 import DifferentialGeometry.Geometry.Operator.Hessian.WarpedProduct
-import DifferentialGeometry.Geometry.Operator.Hessian.Collar
 import DifferentialGeometry.Geometry.Operator.Pullback
 import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
 import DifferentialGeometry.Topology.Manifold.HalfLine

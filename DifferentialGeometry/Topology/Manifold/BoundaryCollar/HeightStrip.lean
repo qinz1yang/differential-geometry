@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.StripNeighborhood
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.StripNeighborhood
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff

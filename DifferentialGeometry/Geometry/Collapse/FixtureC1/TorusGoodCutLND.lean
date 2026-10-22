@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterChain
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGoodCutOCL
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGoodCutOCL
 
 set_option autoImplicit false
 

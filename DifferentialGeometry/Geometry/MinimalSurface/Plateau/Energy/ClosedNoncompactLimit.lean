@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.NoncompactLimit
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactHarmonicMap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactClosedDiskExtension
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.NoncompactLimit
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactClosedDiskExtension
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactHarmonicMap
+import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 
 noncomputable section
 

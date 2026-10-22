@@ -1,7 +1,8 @@
-import DifferentialGeometry.Tensor.Exterior.Poincare
 import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.Sheaves.LocalPredicate
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Tensor.Exterior.Poincare
 
 set_option autoImplicit false
 

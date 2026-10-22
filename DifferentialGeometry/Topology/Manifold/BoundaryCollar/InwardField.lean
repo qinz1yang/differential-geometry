@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Coorientation
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Coorientation
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff

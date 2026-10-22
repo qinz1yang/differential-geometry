@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.Logic.Equiv.Prod
+import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 
 set_option autoImplicit false
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
 
 namespace DifferentialGeometry

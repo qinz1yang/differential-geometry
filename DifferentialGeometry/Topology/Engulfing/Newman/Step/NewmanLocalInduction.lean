@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanLocalStep
 import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanLocalStep
 
 namespace DifferentialGeometry.Topology.Engulfing
 

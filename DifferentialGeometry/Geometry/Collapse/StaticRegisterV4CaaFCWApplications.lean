@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4CaaFCW
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 
 set_option autoImplicit false
 

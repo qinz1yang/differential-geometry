@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimPiecesOBDd
 
 set_option autoImplicit false
 

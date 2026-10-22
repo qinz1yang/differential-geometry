@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannPerturbation
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Algebra.Field.Periodic
+import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannPerturbation
 
 noncomputable section
 

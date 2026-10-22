@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
 
 set_option autoImplicit false
 

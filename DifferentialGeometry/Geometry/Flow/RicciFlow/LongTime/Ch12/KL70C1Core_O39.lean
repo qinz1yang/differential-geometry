@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StrongNeckV2_O31
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84Pinch_O16
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StrongNeckTrace_O31
 
 set_option autoImplicit false
 

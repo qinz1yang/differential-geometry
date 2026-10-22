@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FamilyContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Measurable
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
 
 set_option autoImplicit false

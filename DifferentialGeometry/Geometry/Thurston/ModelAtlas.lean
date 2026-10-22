@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry

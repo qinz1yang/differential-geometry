@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.Homology.ConeTriangleNaturality
-import DifferentialGeometry.Topology.Simplex.SkeletonSupportFaceGluing
-import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
-import DifferentialGeometry.Topology.Simplex.OrderedSupportFace
-import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
-import DifferentialGeometry.Topology.Simplex.SupportFace
-import DifferentialGeometry.Topology.Simplex.Reindex
 import Mathlib.Data.Finset.Sort
+import DifferentialGeometry.Topology.Homology.ConeTriangleNaturality
+import DifferentialGeometry.Topology.Simplex.OrderedSupportFace
+import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
+import DifferentialGeometry.Topology.Simplex.SkeletonSupportFaceGluing
 
 noncomputable section
 namespace DifferentialGeometry.Topology

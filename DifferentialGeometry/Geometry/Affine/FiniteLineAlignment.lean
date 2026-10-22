@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Affine.LineAlignment
 import Mathlib.Algebra.Module.Defs
+import DifferentialGeometry.Geometry.Affine.LineAlignment
 
 namespace DifferentialGeometry.Geometry.Affine
 

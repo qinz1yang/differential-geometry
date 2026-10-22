@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 
 noncomputable section
 

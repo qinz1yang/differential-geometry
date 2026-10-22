@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
 import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 set_option autoImplicit false
 

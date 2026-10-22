@@ -1,10 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
-import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 set_option autoImplicit false
 

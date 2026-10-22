@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageSharedRemovedJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
 
 set_option autoImplicit false
 

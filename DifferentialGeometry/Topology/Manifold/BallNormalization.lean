@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
 
 open scoped ContDiff Manifold
 

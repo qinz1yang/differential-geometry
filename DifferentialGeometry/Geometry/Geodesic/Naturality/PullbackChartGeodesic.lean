@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
 set_option autoImplicit false
 

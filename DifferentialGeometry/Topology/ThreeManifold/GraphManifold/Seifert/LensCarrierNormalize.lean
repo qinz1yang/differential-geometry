@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierArithmetic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierSphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierComparison
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierSphere
 
 set_option autoImplicit false
 

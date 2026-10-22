@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
 import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 set_option autoImplicit false
 

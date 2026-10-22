@@ -1,11 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 
 noncomputable section
 open Set Filter MeasureTheory

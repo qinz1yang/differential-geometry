@@ -1,11 +1,28 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
-import DifferentialGeometry.Topology.Morse.CriticalPoint
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiskCoreFlow
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+import DifferentialGeometry.Topology.LocallyLipschitzOperations
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
+import DifferentialGeometry.Topology.Morse.CriticalPoint
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
 noncomputable section
 

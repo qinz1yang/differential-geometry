@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Topology.FirstExit
-import Mathlib.Geometry.Manifold.Riemannian.Basic
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
 
 noncomputable section

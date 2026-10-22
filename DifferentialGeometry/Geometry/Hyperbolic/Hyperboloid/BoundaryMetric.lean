@@ -1,6 +1,6 @@
+import Mathlib.Topology.MetricSpace.Lipschitz
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import Mathlib.Topology.MetricSpace.Lipschitz
 
 namespace DifferentialGeometry.Hyperboloid
 

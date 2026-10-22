@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBufferCompleteness
-import DifferentialGeometry.Geometry.Comparison.MetricTransfer
 import DifferentialGeometry.Geometry.Comparison.InteriorBallComparison
+import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+import DifferentialGeometry.Topology.MetricSpace.LipschitzBufferCompleteness
 
 set_option autoImplicit false
 

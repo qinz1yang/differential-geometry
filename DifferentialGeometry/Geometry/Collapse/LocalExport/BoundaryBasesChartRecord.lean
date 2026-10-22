@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentConsumer
-import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
 
 set_option autoImplicit false
 

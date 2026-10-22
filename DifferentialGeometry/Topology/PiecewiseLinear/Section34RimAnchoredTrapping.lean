@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingRimSides
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorRegionTrapping
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingRimSides
 
 open Set Topology
 

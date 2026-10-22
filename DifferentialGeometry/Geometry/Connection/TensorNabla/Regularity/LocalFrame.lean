@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 

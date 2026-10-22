@@ -1,14 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -18,6 +7,9 @@ import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.Basic.Finite.Defs
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

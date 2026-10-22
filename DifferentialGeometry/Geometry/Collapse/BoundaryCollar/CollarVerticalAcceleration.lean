@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 
 set_option autoImplicit false
 

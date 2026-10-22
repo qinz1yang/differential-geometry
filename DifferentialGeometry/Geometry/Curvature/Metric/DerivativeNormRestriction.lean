@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
 import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
 set_option autoImplicit false

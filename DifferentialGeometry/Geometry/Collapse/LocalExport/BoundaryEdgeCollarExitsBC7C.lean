@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarBF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarBFR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
 set_option autoImplicit false

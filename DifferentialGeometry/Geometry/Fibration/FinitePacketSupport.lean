@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
-import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
-import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
-import DifferentialGeometry.Geometry.Metric.SupportScalePacking
-import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
-import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
+import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
+import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
+import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
+import DifferentialGeometry.Geometry.Metric.SupportScalePacking
+import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
 
 set_option autoImplicit false
 

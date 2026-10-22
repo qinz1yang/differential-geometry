@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainNumbers
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4StageOutput
-import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
 noncomputable section
 

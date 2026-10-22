@@ -1,6 +1,6 @@
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 set_option autoImplicit false
 

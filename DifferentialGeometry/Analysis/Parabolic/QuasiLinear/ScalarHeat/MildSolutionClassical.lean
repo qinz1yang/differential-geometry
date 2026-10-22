@@ -1,10 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
-import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
 import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
-import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Basic
-import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Extension
-import DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
-import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Continuity
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
 
 noncomputable section
 

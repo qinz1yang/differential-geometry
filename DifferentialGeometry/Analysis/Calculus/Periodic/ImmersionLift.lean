@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Ring.Periodic
+import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
 section
 

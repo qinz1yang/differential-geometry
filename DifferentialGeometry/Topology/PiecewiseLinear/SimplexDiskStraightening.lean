@@ -5,8 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskSubdivision
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDiskDeletion
 
 open Set
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.VectorField.Pushforward
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import DifferentialGeometry.Bundle.VectorField.Pushforward
 
 namespace DifferentialGeometry
 

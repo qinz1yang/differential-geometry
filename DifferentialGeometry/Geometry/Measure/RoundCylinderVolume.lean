@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Product
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+import DifferentialGeometry.Geometry.Measure.Product
+import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 
 noncomputable section
 

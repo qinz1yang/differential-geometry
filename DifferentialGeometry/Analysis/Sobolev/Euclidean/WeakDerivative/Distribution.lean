@@ -1,5 +1,5 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 import Mathlib.Analysis.Distribution.Distribution
+import Mathlib
 
 noncomputable section
 

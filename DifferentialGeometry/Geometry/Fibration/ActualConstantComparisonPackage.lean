@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
-import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentFullPackage
+import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualSlimStrictComparisonPackage
+import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
 
 set_option autoImplicit false
 

@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Optimization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.AncientLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Optimization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
 
 set_option autoImplicit false
 

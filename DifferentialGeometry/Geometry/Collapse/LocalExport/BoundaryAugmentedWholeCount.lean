@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
 set_option autoImplicit false
 

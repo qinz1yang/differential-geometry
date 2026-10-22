@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCaps
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlots
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
+import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTestPP
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstScale
+import DifferentialGeometry.Geometry.Fibration.ActualStageNearApplications
 
 set_option autoImplicit false
 

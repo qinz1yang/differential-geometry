@@ -1,7 +1,6 @@
+import Mathlib.Analysis.Normed.Group.Bounded
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostLocalBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
 
 set_option autoImplicit false
 

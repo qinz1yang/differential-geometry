@@ -1,8 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
 
 set_option autoImplicit false
 noncomputable section

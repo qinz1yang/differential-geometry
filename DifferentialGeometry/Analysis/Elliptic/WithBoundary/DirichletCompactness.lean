@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.EquivalenceReverse
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.EquivalenceReverse
+import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 
 noncomputable section
 

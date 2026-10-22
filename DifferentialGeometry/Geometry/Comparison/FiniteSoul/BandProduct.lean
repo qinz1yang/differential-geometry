@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BoundedFlow
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 
 set_option autoImplicit false
 

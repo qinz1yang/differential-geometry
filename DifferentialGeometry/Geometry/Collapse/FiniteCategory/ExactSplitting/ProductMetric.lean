@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductMap
-import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.Distance.FiniteProductDifferential
 
 set_option autoImplicit false

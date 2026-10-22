@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 
 set_option autoImplicit false
 

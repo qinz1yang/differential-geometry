@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.Defs
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import DifferentialGeometry.Geometry.Comparison.Soul.Defs
+import DifferentialGeometry.Geometry.Curvature.Nonnegative
 
 set_option autoImplicit false
 

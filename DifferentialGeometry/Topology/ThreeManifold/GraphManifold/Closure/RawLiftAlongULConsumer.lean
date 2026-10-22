@@ -1,5 +1,5 @@
+import Mathlib
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawLiftAlongUL
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 
 set_option autoImplicit false
 

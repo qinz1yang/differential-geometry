@@ -1,8 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 import DifferentialGeometry.Geometry.Metric.LoopEmbedding
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 
 noncomputable section
 

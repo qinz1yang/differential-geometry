@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverseBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Topology.Ehresmann.ArcPointDatumBG4
 
 set_option autoImplicit false

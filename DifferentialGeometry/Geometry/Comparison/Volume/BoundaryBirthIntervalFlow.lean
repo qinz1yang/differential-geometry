@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 
 set_option autoImplicit false
 

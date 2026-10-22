@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.UniformFiniteGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricConclusions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.UniformFiniteGluing
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OrientedFiniteCutCapGeometry
 
 set_option autoImplicit false

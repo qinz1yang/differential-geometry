@@ -1,6 +1,28 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleCore
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.CategoryTheory.Adhesive.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.Topology.Connected.ClosedCover
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
 open Set Topology
 

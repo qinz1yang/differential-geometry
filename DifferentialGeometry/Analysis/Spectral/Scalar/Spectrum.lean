@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
 
 noncomputable section
 

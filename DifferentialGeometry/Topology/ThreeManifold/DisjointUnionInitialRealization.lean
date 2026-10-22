@@ -1,7 +1,18 @@
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
+import DifferentialGeometry.Topology.Collar.Attachment
+import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.Manifold.DisjointUnion
-import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
+import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
+import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepAssembly
 
 noncomputable section
 

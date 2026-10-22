@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.ScalarControl
-import DifferentialGeometry.Geometry.Neck.RecenteringMetric
 import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import DifferentialGeometry.Geometry.Neck.RecenteringMetric
+import DifferentialGeometry.Geometry.Neck.ScalarControl
 
 set_option autoImplicit false
 noncomputable section

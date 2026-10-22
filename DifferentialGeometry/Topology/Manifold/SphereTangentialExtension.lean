@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
 import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 
 set_option autoImplicit false

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
 import DifferentialGeometry.Tensor.Mixed.Field
 import DifferentialGeometry.Tensor.Multilinear.Bundle.ModelProduct
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.Tensor0SBundleLocalityIdentities
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

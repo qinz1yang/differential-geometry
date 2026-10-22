@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLocalCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanVolumeLeaf_O14
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Curvature.LocalPullbackRicci
 
 set_option autoImplicit false
 

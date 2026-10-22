@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
-import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
 import DifferentialGeometry.Compat.Ch567.Tensor.LinearAlgebra.ComplexDeterminant
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTriangle
 
 set_option autoImplicit false
 

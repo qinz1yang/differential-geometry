@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Support
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
 
 open DifferentialGeometry.Geometry.Curvature
 

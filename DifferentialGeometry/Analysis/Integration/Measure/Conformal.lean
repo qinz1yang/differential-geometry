@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Operators
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Metric.Conformal.Operators
 
 set_option autoImplicit false
 

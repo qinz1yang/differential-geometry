@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
 
 set_option autoImplicit false

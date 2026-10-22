@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
 import DifferentialGeometry.Geometry.Metric.CoveringPullback
+import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
 
 noncomputable section
 open Bundle Manifold

@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
 import DifferentialGeometry.Geometry.Metric.AffineScaleCover
-import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Geometry.Metric.LargeCloudCover
 
 set_option autoImplicit false

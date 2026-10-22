@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceFlux
 import DifferentialGeometry.Geometry.Operator.HessianExtrema
 import DifferentialGeometry.Topology.Morse.CriticalPoints

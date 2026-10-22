@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Pi
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
 import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
-import Mathlib.Analysis.Calculus.FDeriv.Pi
 
 set_option autoImplicit false
 

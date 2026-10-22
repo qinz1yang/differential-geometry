@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
+import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
 
 set_option autoImplicit false
 

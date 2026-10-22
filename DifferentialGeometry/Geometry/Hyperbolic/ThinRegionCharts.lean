@@ -1,9 +1,8 @@
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 noncomputable section
 

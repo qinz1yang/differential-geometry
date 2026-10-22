@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.EndpointRicci
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 
 set_option autoImplicit false
 noncomputable section

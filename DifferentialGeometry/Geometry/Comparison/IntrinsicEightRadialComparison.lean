@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightInterpolation
 import DifferentialGeometry.Geometry.Comparison.HyperbolicInterpolation
+import DifferentialGeometry.Geometry.Comparison.IntrinsicEightInterpolation
 
 set_option autoImplicit false
 

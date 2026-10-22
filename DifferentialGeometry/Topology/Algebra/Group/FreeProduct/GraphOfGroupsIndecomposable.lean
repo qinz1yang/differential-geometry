@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
 import Mathlib.GroupTheory.PushoutI
 import Mathlib.GroupTheory.HNNExtension
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
 
 set_option autoImplicit false
 

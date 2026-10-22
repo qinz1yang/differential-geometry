@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Sign
-import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 import Mathlib.Analysis.ODE.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.LevelPreservation
+import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Sign
 
 namespace IsIntegralCurve
 

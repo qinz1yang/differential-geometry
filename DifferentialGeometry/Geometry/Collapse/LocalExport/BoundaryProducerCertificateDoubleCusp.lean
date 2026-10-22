@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtDoubleCuspBSTD2
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerCertificateOfPort
 
 set_option autoImplicit false

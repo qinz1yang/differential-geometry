@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 set_option autoImplicit false
 noncomputable section

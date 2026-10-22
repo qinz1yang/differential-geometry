@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LongRankTwoAnchors
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LongRankTwoAnchors
+import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 
 set_option autoImplicit false
 

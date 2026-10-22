@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellFundamentalGroup
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
+import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellCompression
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

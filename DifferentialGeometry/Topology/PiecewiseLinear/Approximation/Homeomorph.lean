@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.Homeomorph.SmallPerturbation
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OpenEmbedding
 
 open Set Topology
 

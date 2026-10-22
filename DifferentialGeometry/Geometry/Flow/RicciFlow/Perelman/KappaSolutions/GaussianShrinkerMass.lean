@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianHamiltonNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianHamiltonNormalization
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 
 noncomputable section
 

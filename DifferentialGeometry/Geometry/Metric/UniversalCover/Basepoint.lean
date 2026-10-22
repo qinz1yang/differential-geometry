@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Covering.Basepoint
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+import DifferentialGeometry.Topology.Covering.Basepoint
 
 set_option autoImplicit false
 noncomputable section

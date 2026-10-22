@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawUniverseLift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
+import DifferentialGeometry.Geometry.Collapse.RankStrataBallLocality
 
 set_option autoImplicit false
 

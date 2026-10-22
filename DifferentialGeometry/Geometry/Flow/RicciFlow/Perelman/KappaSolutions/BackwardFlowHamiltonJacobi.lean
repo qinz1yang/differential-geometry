@@ -1,14 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowSequence
 import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Topology.LocallyUniformConvergence
-import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
-import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
+import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowSequence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobiPullback
+import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
+import DifferentialGeometry.Topology.LocallyUniformConvergence
 
 set_option autoImplicit false
 noncomputable section

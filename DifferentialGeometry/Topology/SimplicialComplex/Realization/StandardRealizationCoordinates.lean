@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 import Mathlib.Analysis.Convex.Combination
+import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 
 namespace DifferentialGeometry.Topology.Engulfing
 

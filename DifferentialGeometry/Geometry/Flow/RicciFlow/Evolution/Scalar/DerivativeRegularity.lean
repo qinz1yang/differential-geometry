@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 import Mathlib.Topology.Order.Lattice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
 
 noncomputable section
 

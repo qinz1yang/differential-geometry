@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRZSeqBSTD1
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
 
 set_option autoImplicit false

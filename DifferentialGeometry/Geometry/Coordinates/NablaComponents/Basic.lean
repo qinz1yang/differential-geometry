@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Bundle.TangentSpace
 
 set_option autoImplicit false
 

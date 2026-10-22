@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import DifferentialGeometry.Geometry.Measure.Area.Pullback
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Topology.Diffeomorph.Flow
-import Mathlib.Analysis.Calculus.Deriv.Mul
 
 set_option autoImplicit false
 noncomputable section

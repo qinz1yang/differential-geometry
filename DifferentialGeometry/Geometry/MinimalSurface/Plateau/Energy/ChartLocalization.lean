@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 
 section
 

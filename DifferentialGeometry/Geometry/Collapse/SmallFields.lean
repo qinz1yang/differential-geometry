@@ -1,8 +1,26 @@
-import DifferentialGeometry.Geometry.Collapse.SmallGeometry
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import Mathlib.Topology.Subpath
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
+import DifferentialGeometry.Geometry.Operator.Pullback
+import DifferentialGeometry.Topology.Manifold.SmallTransport
 
 set_option autoImplicit false
 

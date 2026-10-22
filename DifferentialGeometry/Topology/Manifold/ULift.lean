@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
 import Mathlib.Topology.Connected.Basic
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 noncomputable section
 

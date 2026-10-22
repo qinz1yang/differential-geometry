@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
 import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinder
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 set_option autoImplicit false
 

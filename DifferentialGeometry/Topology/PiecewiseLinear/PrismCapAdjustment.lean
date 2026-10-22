@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension
+import DifferentialGeometry.External.Schoenflies.MatchedArc
+import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
 
 open Set Topology
 

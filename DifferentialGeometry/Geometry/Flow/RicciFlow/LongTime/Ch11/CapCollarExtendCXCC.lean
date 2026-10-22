@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.CapCollarPushCXCC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.CapNeckLevelsCXCC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 
 set_option autoImplicit false
 

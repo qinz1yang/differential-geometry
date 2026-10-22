@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
 
 namespace DifferentialGeometry.Topology.Engulfing
 

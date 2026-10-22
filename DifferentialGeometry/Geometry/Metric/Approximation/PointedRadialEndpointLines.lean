@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RadialEndpointLines
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Metric.Approximation.RadialEndpointLines
 
 open Set Filter Metric
 open scoped Topology

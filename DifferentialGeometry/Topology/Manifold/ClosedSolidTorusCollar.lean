@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellPunctured
 import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
+import DifferentialGeometry.Topology.Manifold.ClosedCellPunctured
 import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusBoundary
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans

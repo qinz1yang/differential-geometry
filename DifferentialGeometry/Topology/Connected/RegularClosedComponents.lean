@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Frontier
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Topology.Connected.ComponentIn
+import DifferentialGeometry.Topology.Frontier
 
 open Set
 

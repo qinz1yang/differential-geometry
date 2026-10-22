@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 noncomputable section
 open Bundle Set Filter Manifold

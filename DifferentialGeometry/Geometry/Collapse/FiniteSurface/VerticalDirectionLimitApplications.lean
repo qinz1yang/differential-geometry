@@ -1,5 +1,18 @@
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Arcosh
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import Mathlib.Basic.Real.Sign
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitBinding
 
 set_option autoImplicit false
 

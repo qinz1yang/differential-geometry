@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 noncomputable section
 

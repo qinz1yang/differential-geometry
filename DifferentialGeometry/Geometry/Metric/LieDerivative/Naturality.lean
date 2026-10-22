@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Bundle.VectorField.LieBracket
-import DifferentialGeometry.Bundle.VectorField.Pushforward
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 
 open DifferentialGeometry.Geometry.Curvature
 

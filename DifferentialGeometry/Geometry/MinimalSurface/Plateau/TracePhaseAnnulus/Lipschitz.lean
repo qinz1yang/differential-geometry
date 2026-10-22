@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 import Mathlib.Analysis.Calculus.Rademacher
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 
 section
 

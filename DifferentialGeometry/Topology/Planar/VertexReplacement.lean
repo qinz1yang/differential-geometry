@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Planar.CornerRounding
-import DifferentialGeometry.Topology.Planar.CornerReanchoring
 import DifferentialGeometry.Topology.Compactness.FiniteReplacement
+import DifferentialGeometry.Topology.Planar.CornerReanchoring
+import DifferentialGeometry.Topology.Planar.CornerRounding
 
 open Set Metric
 

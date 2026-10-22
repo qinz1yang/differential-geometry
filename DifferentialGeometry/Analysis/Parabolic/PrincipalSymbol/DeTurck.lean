@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
 import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Basic
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.Operator
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
 
 noncomputable section
 

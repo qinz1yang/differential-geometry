@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Applications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4NbCw
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
 
 set_option autoImplicit false
 

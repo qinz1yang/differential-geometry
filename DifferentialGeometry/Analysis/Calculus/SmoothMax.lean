@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
 open scoped ContDiff
 

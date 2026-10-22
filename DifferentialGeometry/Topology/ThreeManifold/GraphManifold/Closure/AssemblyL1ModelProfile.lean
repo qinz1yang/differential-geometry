@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
 set_option autoImplicit false
 

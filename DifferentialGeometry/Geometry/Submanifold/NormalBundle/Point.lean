@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
 import DifferentialGeometry.Bundle.Point
+import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SurfaceCommonExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositiveApplications
+import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 
 set_option autoImplicit false
 

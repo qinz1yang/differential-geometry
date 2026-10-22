@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
 open Set
 

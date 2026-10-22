@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphCylinder
-import DifferentialGeometry.Topology.Ends.CylindricalExtension
 import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ThinRegionCover
 import Mathlib.SetTheory.Cardinal.Finite
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphCylinder
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ThinRegionCover
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
 import DifferentialGeometry.Topology.Connected.GraphExterior
+import DifferentialGeometry.Topology.Ends.CylindricalExtension
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 noncomputable section

@@ -1,10 +1,8 @@
-import DifferentialGeometry.Topology.Order.Semicontinuity
 import Mathlib.Topology.Order.LeftRight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+import DifferentialGeometry.Topology.Order.Semicontinuity
 
 noncomputable section
 

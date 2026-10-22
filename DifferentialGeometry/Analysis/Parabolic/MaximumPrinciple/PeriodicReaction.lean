@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
 
 open Set Filter
 open scoped Topology

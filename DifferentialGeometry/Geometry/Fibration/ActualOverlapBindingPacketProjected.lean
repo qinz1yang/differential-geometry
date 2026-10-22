@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeChartTests
 import DifferentialGeometry.Geometry.Fibration.ActualOverlapBindingPacket
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeAffineComparison
-import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
 import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
+import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
 
 set_option autoImplicit false
 

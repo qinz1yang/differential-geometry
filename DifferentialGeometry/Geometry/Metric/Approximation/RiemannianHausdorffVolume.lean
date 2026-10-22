@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import Mathlib.Analysis.Matrix.Order
 import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import Mathlib.Analysis.Matrix.Order
+import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
 
 set_option autoImplicit false
 

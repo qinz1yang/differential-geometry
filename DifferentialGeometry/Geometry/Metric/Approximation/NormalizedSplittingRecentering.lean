@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.Positivity
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRecentering
-import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

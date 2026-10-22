@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
 
 open Set
 open scoped ContDiff Manifold

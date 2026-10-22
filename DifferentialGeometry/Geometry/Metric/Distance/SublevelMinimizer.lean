@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Metric.Comparison.Finiteness
-import DifferentialGeometry.Topology.FirstExit
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+import DifferentialGeometry.Topology.FirstExit
 
 noncomputable section
 open Set Filter Bundle Manifold

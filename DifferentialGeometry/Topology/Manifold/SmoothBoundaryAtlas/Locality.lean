@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
 
 section
 

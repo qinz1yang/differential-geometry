@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
 
 set_option autoImplicit false

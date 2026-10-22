@@ -1,4 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.Convex.Radon
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Tactic
+import Mathlib.Topology.UrysohnsLemma
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
 
 namespace DifferentialGeometry.Topology.Engulfing
 

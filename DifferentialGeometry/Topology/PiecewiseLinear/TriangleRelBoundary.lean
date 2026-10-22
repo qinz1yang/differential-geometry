@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskRelBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
 open Set
 

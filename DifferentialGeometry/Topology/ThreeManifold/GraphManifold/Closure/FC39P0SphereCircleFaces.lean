@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereCircleBase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereEdgeBase
 
 set_option autoImplicit false
 

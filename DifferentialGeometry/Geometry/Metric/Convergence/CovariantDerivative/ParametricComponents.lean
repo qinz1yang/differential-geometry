@@ -1,4 +1,3 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 
 noncomputable section

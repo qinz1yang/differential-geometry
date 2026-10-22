@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
-import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
 
 open Set
 open scoped ContDiff

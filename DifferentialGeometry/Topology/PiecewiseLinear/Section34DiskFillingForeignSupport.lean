@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34DiskContactControl
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerSheetSupport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingNonempty
 
 open Set Topology
 

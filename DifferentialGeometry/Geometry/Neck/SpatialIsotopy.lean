@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Neck.FiniteSelection
 import Mathlib.Topology.Homotopy.Basic
+import DifferentialGeometry.Geometry.Neck.FiniteSelection
 
 set_option autoImplicit false
 noncomputable section

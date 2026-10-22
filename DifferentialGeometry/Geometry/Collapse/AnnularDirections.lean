@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 
 set_option autoImplicit false
 

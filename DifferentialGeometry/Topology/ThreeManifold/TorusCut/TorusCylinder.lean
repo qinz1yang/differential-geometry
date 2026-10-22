@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
 import Mathlib.Tactic.Continuity
+import DifferentialGeometry.Topology.FundamentalGroup.Circle
+import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology

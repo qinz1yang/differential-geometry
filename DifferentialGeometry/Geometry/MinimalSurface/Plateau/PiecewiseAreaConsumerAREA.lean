@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
+import Mathlib.Analysis.Convex.Measure
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAffineCellsAREA
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseLipschitzAREA
-import Mathlib.Analysis.Convex.Measure
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
 
 set_option autoImplicit false
 noncomputable section

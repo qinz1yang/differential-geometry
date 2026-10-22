@@ -1,4 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
 import DifferentialGeometry.Topology.UniformConvergence
 

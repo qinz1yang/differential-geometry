@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
-import DifferentialGeometry.Topology.Homeomorph.Sigma
 import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
+import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 
 set_option autoImplicit false
 noncomputable section

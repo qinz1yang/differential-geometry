@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCornersBC2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSectionRM1
 
 set_option autoImplicit false

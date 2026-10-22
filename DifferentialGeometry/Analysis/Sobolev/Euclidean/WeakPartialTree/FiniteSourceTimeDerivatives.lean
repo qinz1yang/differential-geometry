@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SmoothFiniteSource
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
 
 noncomputable section
 

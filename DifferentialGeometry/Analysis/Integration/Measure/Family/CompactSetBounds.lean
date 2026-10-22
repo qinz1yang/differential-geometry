@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
 
 noncomputable section
 open Set Filter MeasureTheory Bundle

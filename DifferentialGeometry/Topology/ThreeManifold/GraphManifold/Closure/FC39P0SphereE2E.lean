@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereJointCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.ApproximationSequence
-import DifferentialGeometry.Geometry.Metric.Convergence.NormalChartRealization
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
 
 set_option autoImplicit false

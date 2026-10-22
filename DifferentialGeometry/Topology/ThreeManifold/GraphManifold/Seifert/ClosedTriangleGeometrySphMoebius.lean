@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDescent
+import DifferentialGeometry.Geometry.Thurston.SphericalScrew
 
 set_option autoImplicit false
 

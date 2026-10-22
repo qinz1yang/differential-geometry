@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Topology.Manifold.OpenSubsetImage
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentEnds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutoffScale
-import DifferentialGeometry.Geometry.Neck.NormalizedOpen
-import DifferentialGeometry.Geometry.Neck.SpatialRestriction
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentEnds
+import DifferentialGeometry.Geometry.Neck.NormalizedOpen
+import DifferentialGeometry.Topology.Manifold.OpenSubsetImage
+import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 
 set_option autoImplicit false
 noncomputable section

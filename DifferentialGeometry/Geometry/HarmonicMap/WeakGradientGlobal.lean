@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
 import Mathlib.Topology.Compactness.Lindelof
+import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
 
 noncomputable section
 

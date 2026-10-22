@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Morse.Affine
+import DifferentialGeometry.Topology.Morse.ExtremumIndex
 
 open scoped Manifold Topology ContDiff
 

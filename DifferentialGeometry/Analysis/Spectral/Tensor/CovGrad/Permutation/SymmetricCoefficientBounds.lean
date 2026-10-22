@@ -1,5 +1,4 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
 
 open DifferentialGeometry.TensorMetric (fiberNormSqComponent fiberNormSqSummand
   fiberNormSqSummand_eq_component_sq riemannianFiberNormSq

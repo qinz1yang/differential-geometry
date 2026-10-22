@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
 
 noncomputable section

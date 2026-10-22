@@ -1,9 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 
 set_option autoImplicit false

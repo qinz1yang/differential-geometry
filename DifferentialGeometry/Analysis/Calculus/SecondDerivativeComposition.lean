@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 import Mathlib.Analysis.Calculus.FDeriv.Comp
+import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 
 set_option autoImplicit false
 

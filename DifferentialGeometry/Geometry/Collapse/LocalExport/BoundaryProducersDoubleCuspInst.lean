@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
 
 set_option autoImplicit false
 

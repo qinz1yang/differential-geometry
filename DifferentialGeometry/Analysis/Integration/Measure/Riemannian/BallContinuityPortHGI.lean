@@ -1,10 +1,8 @@
+import Mathlib.Topology.Connected.TotallyDisconnected
 import DifferentialGeometry.Analysis.Integration.Measure.BallContinuity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityHGI
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import Mathlib.Topology.Connected.TotallyDisconnected
 
 set_option autoImplicit false
 

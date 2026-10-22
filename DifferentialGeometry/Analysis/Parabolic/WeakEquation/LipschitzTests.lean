@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
-import DifferentialGeometry.Topology.LipschitzSupport
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
+import DifferentialGeometry.Topology.LipschitzSupport
 
 noncomputable section
 

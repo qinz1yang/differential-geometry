@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
+import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
 
 noncomputable section

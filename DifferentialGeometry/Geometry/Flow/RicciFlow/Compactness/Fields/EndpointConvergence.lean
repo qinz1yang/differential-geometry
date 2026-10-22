@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointUniformLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalBounds
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 
 set_option autoImplicit false
 

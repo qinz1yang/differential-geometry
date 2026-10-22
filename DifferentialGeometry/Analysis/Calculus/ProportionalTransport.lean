@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.ByContra
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 open scoped ContDiff Manifold Topology
 

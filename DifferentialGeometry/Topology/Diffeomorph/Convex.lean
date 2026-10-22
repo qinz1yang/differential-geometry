@@ -10,8 +10,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Topology.Diffeomorph.Radial
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import DifferentialGeometry.Topology.Diffeomorph.Radial
 
 open Set
 open scoped Topology ContDiff Manifold

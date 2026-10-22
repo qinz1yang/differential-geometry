@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 
 set_option autoImplicit false
 

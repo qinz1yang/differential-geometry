@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicWindow_O20
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrDef_O19
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicWindow_O20
 
 set_option autoImplicit false
 

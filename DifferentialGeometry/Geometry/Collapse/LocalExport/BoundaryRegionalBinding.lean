@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
 
 set_option autoImplicit false
 

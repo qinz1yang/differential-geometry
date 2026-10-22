@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option autoImplicit false
 

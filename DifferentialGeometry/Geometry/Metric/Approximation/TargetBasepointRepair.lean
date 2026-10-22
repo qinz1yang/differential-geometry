@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 
 set_option autoImplicit false
 

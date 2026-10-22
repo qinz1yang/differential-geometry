@@ -1,7 +1,6 @@
+import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.SurgeryKernelThin
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
-import Mathlib.Analysis.Convex.Contractible
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import DifferentialGeometry.Bundle.Associated.VectorBundle
 import DifferentialGeometry.Bundle.Principal.Smooth
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 noncomputable section
 

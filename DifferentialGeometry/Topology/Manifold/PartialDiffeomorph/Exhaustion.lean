@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Sequences.EventualDiagonal
-import DifferentialGeometry.Topology.Exhaustion
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Exhaustion
+import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 set_option autoImplicit false
 

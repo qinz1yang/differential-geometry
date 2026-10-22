@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryEventual
-import DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
-import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 import Mathlib.Analysis.Normed.Module.Normalize
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CBoundaryEventual
 
 set_option autoImplicit false
 

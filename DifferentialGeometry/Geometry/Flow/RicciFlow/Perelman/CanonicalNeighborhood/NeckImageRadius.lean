@@ -1,10 +1,6 @@
+import Mathlib.Topology.MetricSpace.Bounded
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import Mathlib.Topology.MetricSpace.Bounded
 
 set_option autoImplicit false
 noncomputable section

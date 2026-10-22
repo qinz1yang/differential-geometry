@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
-import DifferentialGeometry.Topology.Simplex.OpenCell
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.Simplex.OpenCell
+import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
 
 set_option autoImplicit false
 noncomputable section

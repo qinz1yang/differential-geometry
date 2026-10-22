@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import DifferentialGeometry.Topology.Homology.SingularPair
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 

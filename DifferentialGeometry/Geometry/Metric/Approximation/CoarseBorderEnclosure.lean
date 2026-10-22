@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 set_option autoImplicit false
 

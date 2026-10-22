@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactVocabulary
 import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellNestedShell
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
 open Set Topology Metric
 

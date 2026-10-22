@@ -1,10 +1,8 @@
+import Mathlib.Topology.UniformSpace.UniformEmbedding
+import Mathlib.Topology.EMetricSpace.Paracompact
 import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Topology.Connected.FiniteEDistance
-import Mathlib.Topology.UniformSpace.UniformEmbedding
 import DifferentialGeometry.Topology.Compactness.Connected
-import Mathlib.Topology.EMetricSpace.Paracompact
 
 section
 

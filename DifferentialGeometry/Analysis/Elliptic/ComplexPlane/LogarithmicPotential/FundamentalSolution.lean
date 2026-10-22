@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 
 noncomputable section
 

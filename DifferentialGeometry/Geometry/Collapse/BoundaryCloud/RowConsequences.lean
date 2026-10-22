@@ -1,11 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolation
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ModelBlock
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportLists
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeight
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RetainedFaces
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ModelBlock
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportLists
+import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
 
 set_option autoImplicit false
 open Set Metric

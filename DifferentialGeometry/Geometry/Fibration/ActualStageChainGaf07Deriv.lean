@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJA
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07
 
 set_option autoImplicit false
 

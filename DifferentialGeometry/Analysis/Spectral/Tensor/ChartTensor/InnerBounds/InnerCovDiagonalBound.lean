@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 import Mathlib.Topology.Order.MonotoneConvergence
+import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 
 set_option autoImplicit false
 

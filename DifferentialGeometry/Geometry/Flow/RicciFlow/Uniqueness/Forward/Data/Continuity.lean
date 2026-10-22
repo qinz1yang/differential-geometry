@@ -1,9 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
-import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.DifferenceFields
-import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
+import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 
 noncomputable section
 open Bundle Filter Set

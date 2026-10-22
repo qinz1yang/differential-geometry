@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 
 set_option autoImplicit false
 

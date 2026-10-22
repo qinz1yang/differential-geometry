@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNeighbourFrontierOBDe
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalConsumerOBDe
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalOBDe
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageNewEndOBDe
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ProductCollarStep
-import DifferentialGeometry.Topology.Manifold.OrderedStepPartitionSupport
 import Mathlib.Data.Fin.Tuple.Basic
+import DifferentialGeometry.Topology.Manifold.OrderedStepPartitionSupport
+import DifferentialGeometry.Topology.Manifold.ProductCollarStep
 
 noncomputable section
 open Set Filter Topology

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.CosineInverseEstimate
-import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
 import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
+import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
 
 set_option autoImplicit false
 noncomputable section

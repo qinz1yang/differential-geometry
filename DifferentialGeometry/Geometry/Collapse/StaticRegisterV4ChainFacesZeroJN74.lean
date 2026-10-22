@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimKeyJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFaceRemovalJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
 
 set_option autoImplicit false
 

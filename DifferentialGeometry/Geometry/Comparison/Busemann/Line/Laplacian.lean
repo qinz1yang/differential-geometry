@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Laplacian
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Basic
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
 
 set_option autoImplicit false
 

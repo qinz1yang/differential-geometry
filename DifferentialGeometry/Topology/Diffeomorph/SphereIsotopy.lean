@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Diffeomorph.Radial
 import Mathlib.Logic.Equiv.Prod
+import DifferentialGeometry.Topology.Diffeomorph.Radial
 
 section
 

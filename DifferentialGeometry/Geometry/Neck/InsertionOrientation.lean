@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.Orientation
 import DifferentialGeometry.Geometry.Neck.InsertionChart
+import DifferentialGeometry.Geometry.Neck.Orientation
 import DifferentialGeometry.Geometry.Neck.Scaling
-import DifferentialGeometry.Geometry.Neck.Naturality
 
 set_option autoImplicit false
 noncomputable section

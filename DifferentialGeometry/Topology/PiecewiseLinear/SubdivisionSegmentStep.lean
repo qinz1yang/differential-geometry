@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
 import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
 
 open Set Topology

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Recovery
 import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
+import DifferentialGeometry.Analysis.Integration.Integral.Recovery
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
 
 section

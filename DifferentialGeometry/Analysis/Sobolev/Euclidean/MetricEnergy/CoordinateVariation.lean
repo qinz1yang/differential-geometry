@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
 
 noncomputable section
 

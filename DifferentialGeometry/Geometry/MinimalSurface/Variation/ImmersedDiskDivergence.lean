@@ -2,21 +2,21 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Topology.Piecewise
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskDivergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 
 set_option autoImplicit false
 

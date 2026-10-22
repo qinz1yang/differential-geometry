@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchEvolution
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchApproximation
 import DifferentialGeometry.Analysis.Heat.Kernel.Representation
+import DifferentialGeometry.Analysis.Heat.Parametrix.BranchApproximation
+import DifferentialGeometry.Analysis.Heat.Parametrix.BranchEvolution
 import DifferentialGeometry.Analysis.Heat.Parametrix.BranchResidualBound
 import DifferentialGeometry.Analysis.Integration.Measure.UniformPairing
 

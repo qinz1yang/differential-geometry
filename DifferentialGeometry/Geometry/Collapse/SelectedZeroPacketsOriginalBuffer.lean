@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
 import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
+import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialExport
 
 set_option autoImplicit false

@@ -1,11 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
 import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
 
 set_option autoImplicit false
 

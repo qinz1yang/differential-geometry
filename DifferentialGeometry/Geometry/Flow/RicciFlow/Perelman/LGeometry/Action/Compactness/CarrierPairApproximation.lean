@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 
 set_option autoImplicit false
 

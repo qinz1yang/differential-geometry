@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+import DifferentialGeometry.Geometry.Metric.Conformal.VectorField
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 set_option autoImplicit false
 

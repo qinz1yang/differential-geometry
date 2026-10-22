@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 import Batteries.Tactic.OpenPrivate
+import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
+import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
 noncomputable section
 

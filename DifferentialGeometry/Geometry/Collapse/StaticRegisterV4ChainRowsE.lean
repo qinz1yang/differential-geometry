@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEComplete
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroBlock
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRows
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
 
 set_option autoImplicit false

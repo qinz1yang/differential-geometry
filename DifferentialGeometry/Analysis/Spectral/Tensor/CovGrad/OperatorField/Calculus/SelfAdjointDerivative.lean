@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
 noncomputable section
 

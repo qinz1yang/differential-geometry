@@ -1,9 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereSlim
-import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundarySurfaceEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
-import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 
 set_option autoImplicit false
 

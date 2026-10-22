@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.OpenThreeSpace
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
+import DifferentialGeometry.Topology.SphereSeparation.OpenThreeSpace
 
 set_option autoImplicit false
 

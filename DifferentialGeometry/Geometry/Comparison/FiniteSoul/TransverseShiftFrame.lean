@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
 set_option autoImplicit false
 

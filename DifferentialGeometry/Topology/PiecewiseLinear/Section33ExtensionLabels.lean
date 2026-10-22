@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33ExtensionBalls
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
+import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
+import DifferentialGeometry.Topology.PiecewiseLinear.Section33ExtensionBalls
 
 open Set Topology
 

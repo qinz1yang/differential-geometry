@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Components
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

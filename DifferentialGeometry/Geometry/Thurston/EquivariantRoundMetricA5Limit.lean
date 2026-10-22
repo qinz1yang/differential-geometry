@@ -1,22 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5GaugeFlow
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRate
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceShrinker
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Analysis.Elliptic.Poisson
 import DifferentialGeometry.Analysis.Elliptic.PoissonStability
-import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropySquares
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
-import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Geometry.Operator.Pullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceShrinker
+import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionRate
 
 set_option autoImplicit false
 

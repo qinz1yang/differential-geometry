@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 import DifferentialGeometry.Topology.Algebra.Group.FiniteTorsionFree
+import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 
 noncomputable section
 

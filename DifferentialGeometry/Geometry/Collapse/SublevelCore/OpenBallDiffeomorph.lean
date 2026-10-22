@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceCrossing
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 set_option autoImplicit false
 

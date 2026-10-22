@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
 
 set_option autoImplicit false
 noncomputable section

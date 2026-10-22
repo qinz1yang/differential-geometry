@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
 
 open Set Schoenflies
 open DifferentialGeometry.Topology.PiecewiseLinear DifferentialGeometry.Topology.PlanarJordan

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
 import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
 import Mathlib.Algebra.Category.ModuleCat.Products
 import Mathlib.Algebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
 
 set_option autoImplicit false
 

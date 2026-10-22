@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Topology.FirstExit
 
 open Bundle Manifold Set

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 
 section
 

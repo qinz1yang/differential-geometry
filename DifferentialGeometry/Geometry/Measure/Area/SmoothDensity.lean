@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.Convergence
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Geometry.Measure.Area.Convergence
 import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
 section
 

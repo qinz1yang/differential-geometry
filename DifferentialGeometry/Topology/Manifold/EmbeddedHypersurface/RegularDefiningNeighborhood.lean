@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

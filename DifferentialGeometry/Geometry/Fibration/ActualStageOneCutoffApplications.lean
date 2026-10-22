@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 
 set_option autoImplicit false
 

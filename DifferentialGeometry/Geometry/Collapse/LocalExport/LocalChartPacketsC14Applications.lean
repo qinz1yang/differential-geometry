@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
 set_option autoImplicit false
 

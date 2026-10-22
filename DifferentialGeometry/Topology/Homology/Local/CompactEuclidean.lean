@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Homology.Local.LocalGoodUnion
-import DifferentialGeometry.Topology.Homology.Support
 
 open CategoryTheory Limits Metric
 

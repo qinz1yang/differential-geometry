@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.HarmonicComparison
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.HarmonicComparison
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

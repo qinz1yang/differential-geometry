@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Topology.LoopSpace.CircleDegree
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerStep
+import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
+import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
 
 namespace DifferentialGeometry.Topology.Engulfing
 

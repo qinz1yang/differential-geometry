@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredReplacementR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredJordanDiskR13
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredReplacementR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 set_option autoImplicit false

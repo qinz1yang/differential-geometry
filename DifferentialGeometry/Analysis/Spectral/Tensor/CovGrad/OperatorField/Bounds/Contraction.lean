@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply covariantTensorInnerPointwise
   exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent fiberNormSqSummand

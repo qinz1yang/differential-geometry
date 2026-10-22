@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSchoenfliesR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredNotTransverseR13
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSchoenfliesR13
 
 set_option autoImplicit false
 noncomputable section

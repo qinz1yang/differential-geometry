@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.RegionDistance
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.RegionDistance
 
 set_option autoImplicit false
 

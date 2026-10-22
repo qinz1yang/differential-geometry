@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
-import DifferentialGeometry.Geometry.Metric.LargeSupportPacking
 import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+import DifferentialGeometry.Geometry.Metric.LargeSupportPacking
+import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
 set_option autoImplicit false
 noncomputable section

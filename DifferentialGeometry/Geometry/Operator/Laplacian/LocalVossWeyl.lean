@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Bundle.SmoothScalarGerm
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 noncomputable section
 

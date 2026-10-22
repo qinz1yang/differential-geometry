@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
 import DifferentialGeometry.Geometry.Metric.Approximation.SlimChartCutoffSupport
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeChartCutoffSupport
 import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 
 set_option autoImplicit false

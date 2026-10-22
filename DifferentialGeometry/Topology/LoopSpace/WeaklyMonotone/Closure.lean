@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.UniformSpace.CompactConvergence
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Topology.Covering.AddCircle
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 noncomputable section
 

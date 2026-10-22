@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
 import DifferentialGeometry.Analysis.Schauder.Holder.Operator
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 set_option autoImplicit false
 

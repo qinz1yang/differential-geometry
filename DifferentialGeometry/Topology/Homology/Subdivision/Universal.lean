@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
 import DifferentialGeometry.Topology.Homology.Subdivision.Restriction
 import DifferentialGeometry.Topology.Simplex.Coordinates
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 
 set_option autoImplicit false
 noncomputable section

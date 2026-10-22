@@ -1,11 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ModelBridge
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Formula
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.RankOneTwo
 import DifferentialGeometry.Tensor.Contraction.ProductRules
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 
 set_option autoImplicit false
 

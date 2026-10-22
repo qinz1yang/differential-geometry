@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 
 set_option autoImplicit false
 noncomputable section

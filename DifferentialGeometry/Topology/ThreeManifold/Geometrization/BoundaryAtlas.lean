@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 noncomputable section

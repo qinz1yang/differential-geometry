@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+import DifferentialGeometry.Geometry.Neck.Chart
 
 noncomputable section
 open Set DifferentialGeometry

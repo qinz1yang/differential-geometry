@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
 import DifferentialGeometry.Analysis.Integration.Measure.GradientPairingFamily
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
 
 noncomputable section
 

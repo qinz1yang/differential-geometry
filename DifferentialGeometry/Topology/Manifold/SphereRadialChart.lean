@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SphereDirection
 
 noncomputable section
 open Set Metric Manifold Module

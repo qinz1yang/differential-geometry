@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityTimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityTimeDerivative
 
 noncomputable section
 

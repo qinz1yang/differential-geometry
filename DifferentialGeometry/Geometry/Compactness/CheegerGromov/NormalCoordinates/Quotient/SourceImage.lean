@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
 
 set_option autoImplicit false
 noncomputable section

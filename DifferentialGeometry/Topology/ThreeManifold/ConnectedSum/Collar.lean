@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Quotient
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Quotient
 
 open scoped Manifold ContDiff
 

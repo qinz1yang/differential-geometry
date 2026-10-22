@@ -1,6 +1,6 @@
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapOpenChart
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 set_option autoImplicit false
 noncomputable section

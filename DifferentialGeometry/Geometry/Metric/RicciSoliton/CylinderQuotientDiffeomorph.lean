@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
+import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
 
 set_option autoImplicit false
 noncomputable section

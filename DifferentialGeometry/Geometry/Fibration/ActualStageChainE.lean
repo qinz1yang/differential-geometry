@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRoughData
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
 

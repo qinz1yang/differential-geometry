@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 
 set_option autoImplicit false

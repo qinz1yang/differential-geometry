@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndCoordOCL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerDescentJN74
 
 set_option autoImplicit false
 

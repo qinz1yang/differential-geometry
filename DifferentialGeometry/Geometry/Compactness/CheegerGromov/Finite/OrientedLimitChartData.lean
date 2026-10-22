@@ -1,11 +1,10 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChartOrientation
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
 import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OrientedContDiffAtlas
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChartOrientation
 
 set_option autoImplicit false
 

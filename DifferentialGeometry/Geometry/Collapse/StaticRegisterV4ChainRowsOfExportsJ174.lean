@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsOfExports74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsOfRows74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
 

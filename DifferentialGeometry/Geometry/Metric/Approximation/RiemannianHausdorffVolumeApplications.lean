@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
 set_option autoImplicit false
 

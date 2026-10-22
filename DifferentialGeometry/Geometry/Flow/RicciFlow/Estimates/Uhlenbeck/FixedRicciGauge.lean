@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
-import DifferentialGeometry.Bundle.Equiv
 import DifferentialGeometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
 

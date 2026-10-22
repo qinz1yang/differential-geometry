@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesAssemble3JN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate6dJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesHoriz3JN74
 
 set_option autoImplicit false
 

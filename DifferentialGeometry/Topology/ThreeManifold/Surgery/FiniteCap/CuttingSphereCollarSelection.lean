@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
 
 set_option autoImplicit false
 noncomputable section

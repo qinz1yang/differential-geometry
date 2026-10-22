@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 noncomputable section
 

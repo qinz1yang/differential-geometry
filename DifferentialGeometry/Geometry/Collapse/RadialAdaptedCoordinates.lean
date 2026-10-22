@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
 import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 
 set_option autoImplicit false
 

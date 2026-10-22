@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 noncomputable section
 

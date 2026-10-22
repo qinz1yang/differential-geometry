@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import DifferentialGeometry.Topology.Diffeomorph.Product
 
 set_option autoImplicit false

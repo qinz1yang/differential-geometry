@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
 
 set_option autoImplicit false

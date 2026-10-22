@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
+import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 
 set_option autoImplicit false
 

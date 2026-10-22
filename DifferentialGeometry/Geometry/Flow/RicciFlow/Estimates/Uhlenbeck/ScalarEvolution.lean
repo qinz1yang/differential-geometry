@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorEvolution
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTraceLaplacian
 import DifferentialGeometry.Analysis.Calculus.Trace
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTraceLaplacian
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorEvolution
 
 noncomputable section
 open Bundle

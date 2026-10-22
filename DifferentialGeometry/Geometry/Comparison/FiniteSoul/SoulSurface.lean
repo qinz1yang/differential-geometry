@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 
 set_option autoImplicit false
 

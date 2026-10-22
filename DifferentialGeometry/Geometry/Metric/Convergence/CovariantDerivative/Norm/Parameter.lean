@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
 
 noncomputable section
 open Bundle Filter Set

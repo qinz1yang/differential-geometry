@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 section
 

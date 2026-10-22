@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 
 set_option autoImplicit false
 

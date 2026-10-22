@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 
 noncomputable section
 

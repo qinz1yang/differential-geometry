@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredFillingIntersection
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamMarkedBandFilling
 
 open Set
 

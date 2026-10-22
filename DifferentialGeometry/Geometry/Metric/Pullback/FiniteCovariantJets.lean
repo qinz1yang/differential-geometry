@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CoordinateJets
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteInnerRegularity
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 set_option autoImplicit false

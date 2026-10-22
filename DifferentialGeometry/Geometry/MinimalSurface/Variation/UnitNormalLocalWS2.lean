@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.LinearAlgebra.CrossProduct
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

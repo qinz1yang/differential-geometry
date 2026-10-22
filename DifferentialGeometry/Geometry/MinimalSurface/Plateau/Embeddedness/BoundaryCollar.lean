@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.Topology.SeparatedMap
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreBinding
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.LFR04
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreBinding
 
 set_option autoImplicit false
 

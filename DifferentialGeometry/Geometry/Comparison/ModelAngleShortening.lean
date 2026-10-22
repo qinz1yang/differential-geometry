@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicLogShift
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicShiftRatio
+import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

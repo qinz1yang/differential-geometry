@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Embedding.CylinderCap
 import DifferentialGeometry.Topology.Embedding.Lift
+import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold

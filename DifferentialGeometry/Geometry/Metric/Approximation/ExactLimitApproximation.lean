@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+import Mathlib.Analysis.Normed.Lp.ProdLp
+import Mathlib.Tactic.Positivity
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 set_option autoImplicit false
 

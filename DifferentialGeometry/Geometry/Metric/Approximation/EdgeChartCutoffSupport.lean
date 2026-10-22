@@ -1,6 +1,6 @@
+import Mathlib.Topology.MetricSpace.Lipschitz
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
 import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
-import Mathlib.Topology.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.RightInverse
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Bundle.RightInverse
 
 set_option autoImplicit false
 

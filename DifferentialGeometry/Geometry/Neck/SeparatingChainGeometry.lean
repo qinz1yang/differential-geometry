@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 import DifferentialGeometry.Geometry.Neck.SeparatingChain
+import DifferentialGeometry.Topology.Connected.FiniteCollarOrder
 
 noncomputable section
 open Set Topology

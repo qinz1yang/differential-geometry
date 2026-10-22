@@ -6,9 +6,8 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
-import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
 
 open Set Topology

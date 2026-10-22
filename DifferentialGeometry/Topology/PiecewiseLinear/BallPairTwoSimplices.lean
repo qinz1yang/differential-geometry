@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairSimplex
+import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 
 open Set
 

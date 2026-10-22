@@ -1,7 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.CycleHandles
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 
 set_option autoImplicit false
 

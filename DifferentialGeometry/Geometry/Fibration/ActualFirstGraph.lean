@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphCentre
 import DifferentialGeometry.Geometry.Fibration.ActualSlimConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Connector
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Smooth
 import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Smooth
 
 noncomputable section
 

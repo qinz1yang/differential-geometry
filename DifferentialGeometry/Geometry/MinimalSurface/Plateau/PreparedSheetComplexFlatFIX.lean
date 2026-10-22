@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangleFIX
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexBipyramidFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
-import DifferentialGeometry.Topology.Manifold.FibreDiffeo
 
 set_option autoImplicit false
 

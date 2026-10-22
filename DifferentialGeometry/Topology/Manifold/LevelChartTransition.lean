@@ -3,10 +3,10 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.FiberPreservingGerm
 import DifferentialGeometry.Topology.Manifold.FiberAffineInterpolation
-import DifferentialGeometry.Topology.Manifold.RegularSurfaceChart
+import DifferentialGeometry.Topology.Manifold.FiberPreservingGerm
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+import DifferentialGeometry.Topology.Manifold.RegularSurfaceChart
 
 noncomputable section
 open Set Filter Topology

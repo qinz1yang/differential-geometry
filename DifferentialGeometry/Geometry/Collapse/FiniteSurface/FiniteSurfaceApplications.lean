@@ -1,9 +1,9 @@
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TorusFlatness
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 
 set_option autoImplicit false
 

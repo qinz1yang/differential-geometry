@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import Mathlib.Data.Set.Lattice.Indexed
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -8,6 +6,8 @@ import Mathlib.Topology.MetricSpace.Antilipschitz
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Topology.Separation.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 set_option autoImplicit false
 noncomputable section

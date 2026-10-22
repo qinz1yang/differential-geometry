@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 
 set_option autoImplicit false
 

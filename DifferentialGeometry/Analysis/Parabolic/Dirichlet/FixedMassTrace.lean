@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import Mathlib.Topology.MetricSpace.Cauchy
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
 
 noncomputable section
 

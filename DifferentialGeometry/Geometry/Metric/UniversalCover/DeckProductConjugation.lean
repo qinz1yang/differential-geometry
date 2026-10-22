@@ -1,5 +1,6 @@
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Geometry.Metric.ProductIsometry
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
 
 set_option autoImplicit false
 

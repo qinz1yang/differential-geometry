@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 set_option autoImplicit false
 

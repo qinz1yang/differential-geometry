@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowNumericsApplicationsRNUM
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalApplicationsBGR
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowNumericsRNUM
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalApplicationsBGR
 
 set_option autoImplicit false
 

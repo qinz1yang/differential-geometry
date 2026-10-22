@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelRegionTransport
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set Topology
 

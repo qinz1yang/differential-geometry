@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapBarrierDV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapBarrierDV
 
 set_option autoImplicit false
 noncomputable section

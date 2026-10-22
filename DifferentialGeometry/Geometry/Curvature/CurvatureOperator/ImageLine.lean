@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
 import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.EndomorphismNaturality
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Topology
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Analysis.Normed.Module.Ball.Action
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.ConstMulAction
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.ProjectiveSpace.Topology
 
 set_option autoImplicit false
 

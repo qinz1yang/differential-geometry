@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DiagonalAlpha_S61
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Comp_S71
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DiagonalAlpha_S61
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.IsotopyBall_S49
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 
 set_option autoImplicit false
 

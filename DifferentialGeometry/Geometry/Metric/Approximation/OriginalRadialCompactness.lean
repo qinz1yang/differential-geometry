@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
-import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
 import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCalibration
+import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
 
 set_option autoImplicit false
 

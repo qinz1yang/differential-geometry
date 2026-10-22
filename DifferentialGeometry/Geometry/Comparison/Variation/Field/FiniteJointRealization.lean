@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 import DifferentialGeometry.Geometry.Comparison.Variation.Field.LocalJointRealization
 import DifferentialGeometry.Geometry.Comparison.Variation.Field.ParameterEndpointCorrection
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 
 set_option autoImplicit false
 

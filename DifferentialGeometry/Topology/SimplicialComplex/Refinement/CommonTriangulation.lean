@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
 
 namespace DifferentialGeometry.Topology.Engulfing
 

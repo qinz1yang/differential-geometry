@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.Real
 import DifferentialGeometry.Topology.LocalDegree.IsometricCoordinate
+import DifferentialGeometry.Topology.LocalDegree.Real
 
 set_option autoImplicit false
 open CategoryTheory Metric Set

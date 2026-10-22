@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.Homotopy.HomotopyGroup
 import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Homotopy.CubeCompactification
 import DifferentialGeometry.Topology.Simplex.CubeParametrization
 
 noncomputable section

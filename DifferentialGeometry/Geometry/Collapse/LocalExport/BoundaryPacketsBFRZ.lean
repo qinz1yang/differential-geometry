@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
 
 set_option autoImplicit false
 

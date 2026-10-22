@@ -1,9 +1,7 @@
+import Mathlib.Topology.MetricSpace.Completion
 import DifferentialGeometry.Geometry.Curvature.ConformalScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelWitnesses
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 import DifferentialGeometry.Geometry.Operator.Cylinder
-import Mathlib.Topology.MetricSpace.Completion
 
 set_option autoImplicit false
 noncomputable section

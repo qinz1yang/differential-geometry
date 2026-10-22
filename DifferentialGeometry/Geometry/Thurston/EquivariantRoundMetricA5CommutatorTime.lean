@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
-import DifferentialGeometry.Bundle.PartialMfderiv.Interior
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 set_option autoImplicit false
 

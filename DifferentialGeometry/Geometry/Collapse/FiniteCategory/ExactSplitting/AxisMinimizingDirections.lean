@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
 set_option autoImplicit false
 

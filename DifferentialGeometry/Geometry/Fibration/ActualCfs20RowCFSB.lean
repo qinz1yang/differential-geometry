@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStagePerturbedRows
 import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoiceApplications
-import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
+import DifferentialGeometry.Geometry.Fibration.ActualStagePerturbedRows
 
 set_option autoImplicit false
 

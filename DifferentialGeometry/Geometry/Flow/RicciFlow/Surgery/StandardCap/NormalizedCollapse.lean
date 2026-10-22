@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.InsertionChart
-import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
+import DifferentialGeometry.Geometry.Metric.DistancePullback
+import DifferentialGeometry.Geometry.Neck.InsertionChart
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.PathLifting
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Exponential.PathLifting
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+import DifferentialGeometry.Geometry.Exponential.RadialPath
+import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
 noncomputable section
 

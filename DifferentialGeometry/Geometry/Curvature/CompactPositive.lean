@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Topology.FiberBundle.Constructions
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
 set_option autoImplicit false
 

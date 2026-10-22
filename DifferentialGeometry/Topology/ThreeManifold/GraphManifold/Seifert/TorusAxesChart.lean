@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
-import DifferentialGeometry.Topology.Manifold.ChartSupportedIsotopy
 
 set_option autoImplicit false
 

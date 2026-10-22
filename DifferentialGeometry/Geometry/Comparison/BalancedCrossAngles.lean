@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.CrossAngleArithmetic
+import DifferentialGeometry.Geometry.Comparison.AngleReversal
 import DifferentialGeometry.Geometry.Comparison.BalancedAngleDifference
+import DifferentialGeometry.Geometry.Comparison.CrossAngleArithmetic
 
 set_option autoImplicit false
 

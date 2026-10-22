@@ -1,5 +1,9 @@
+import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
+import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTowerHGD
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.NonemptyHG03
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OrientationHG03
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLatticeHG03
 
 set_option autoImplicit false
 

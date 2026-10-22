@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
 
 set_option autoImplicit false

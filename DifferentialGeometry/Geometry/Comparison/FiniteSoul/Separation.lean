@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
 
 set_option autoImplicit false
 

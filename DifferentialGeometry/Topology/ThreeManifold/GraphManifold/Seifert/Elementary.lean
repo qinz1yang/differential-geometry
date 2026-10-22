@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Flatten
 
 set_option autoImplicit false
 

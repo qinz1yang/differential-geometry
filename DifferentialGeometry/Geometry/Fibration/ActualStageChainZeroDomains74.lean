@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroRatio
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ZeroDomainsOfExits74
 
 set_option autoImplicit false

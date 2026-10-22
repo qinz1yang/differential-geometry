@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 
 set_option autoImplicit false
 noncomputable section

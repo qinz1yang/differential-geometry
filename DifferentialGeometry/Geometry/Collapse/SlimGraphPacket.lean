@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
+import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
 set_option autoImplicit false
 open Metric

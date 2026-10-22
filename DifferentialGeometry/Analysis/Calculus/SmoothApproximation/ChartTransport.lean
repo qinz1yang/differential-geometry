@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 
 set_option autoImplicit false
 noncomputable section

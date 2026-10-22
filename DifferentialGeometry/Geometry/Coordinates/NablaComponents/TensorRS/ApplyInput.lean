@@ -1,4 +1,8 @@
+import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
+import DifferentialGeometry.Tensor.RSTensor.Field
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Operator

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 set_option autoImplicit false
 noncomputable section

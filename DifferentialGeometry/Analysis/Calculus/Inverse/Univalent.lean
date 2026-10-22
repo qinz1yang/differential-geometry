@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.LocalHomeomorph.Univalent
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import DifferentialGeometry.Topology.LocalHomeomorph.Univalent
 
 section
 

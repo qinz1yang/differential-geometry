@@ -1,10 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 
 set_option autoImplicit false
 

@@ -1,9 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
-import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 set_option autoImplicit false
 

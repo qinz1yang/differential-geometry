@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSourceEmbedding
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
 
 set_option autoImplicit false
 

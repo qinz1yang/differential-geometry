@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Semicontinuity.Basic
+import DifferentialGeometry.Analysis.Calculus.Rademacher
+import DifferentialGeometry.Analysis.Calculus.Taylor
 
 noncomputable section
 

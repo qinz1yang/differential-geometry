@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 
 set_option autoImplicit false
 noncomputable section

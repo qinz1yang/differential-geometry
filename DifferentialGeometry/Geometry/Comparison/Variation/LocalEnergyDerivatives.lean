@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
+import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
+import DifferentialGeometry.Topology.Manifold.SmoothInterval
 
 noncomputable section
 open Set Filter Manifold MeasureTheory

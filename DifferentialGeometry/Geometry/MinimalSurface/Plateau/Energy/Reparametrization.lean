@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
+import DifferentialGeometry.Analysis.Integration.Measure.ComplexSlitPlane
 import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
 
 noncomputable section

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.Diffeomorph.Convex
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Calculus.SmoothMax
+import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+import DifferentialGeometry.Topology.Diffeomorph.Convex
 
 open Set Metric
 open scoped ContDiff Manifold

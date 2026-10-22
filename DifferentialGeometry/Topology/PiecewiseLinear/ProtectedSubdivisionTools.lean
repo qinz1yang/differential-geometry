@@ -3,14 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 open Set Topology Metric
 open scoped Manifold

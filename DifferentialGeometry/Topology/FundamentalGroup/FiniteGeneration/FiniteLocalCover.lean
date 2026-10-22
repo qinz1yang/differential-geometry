@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.VanKampen.CoveredPath
 import Mathlib.Topology.Homotopy.LocallyContractible
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Topology.Subpath
 
 set_option autoImplicit false
 noncomputable section

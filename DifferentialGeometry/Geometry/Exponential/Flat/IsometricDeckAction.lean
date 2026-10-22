@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Covering.DeckGroup
 
 set_option autoImplicit false
 

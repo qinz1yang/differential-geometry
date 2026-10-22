@@ -1,16 +1,6 @@
-import DifferentialGeometry.Topology.Planar.VertexReplacement
 import Mathlib.LinearAlgebra.Ray
-import DifferentialGeometry.Analysis.Calculus.RegularRegion
-import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
-import DifferentialGeometry.Topology.Compactness.FiniteReplacement
-import DifferentialGeometry.Topology.Planar.CornerRounding
-import DifferentialGeometry.Topology.Planar.PolygonIsotopy
 import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
 import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.External.Schoenflies.Plane
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
@@ -18,11 +8,12 @@ import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.NhdsWithin
 import Mathlib.Tactic.Linarith
-import DifferentialGeometry.External.Schoenflies.PrePolygonSep
-import DifferentialGeometry.External.Schoenflies.PrePolygonArc
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+import DifferentialGeometry.Analysis.Calculus.RegularRegion
+import DifferentialGeometry.Topology.Planar.PolygonIsotopy
+import DifferentialGeometry.Topology.Planar.VertexReplacement
+import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
 
 section
 open Set Metric

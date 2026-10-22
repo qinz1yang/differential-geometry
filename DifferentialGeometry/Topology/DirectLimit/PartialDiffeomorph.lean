@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.DirectLimit.Manifold
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 noncomputable section
 

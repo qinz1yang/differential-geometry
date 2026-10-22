@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+import DifferentialGeometry.Topology.Morse.Defs
 
 set_option autoImplicit false
 

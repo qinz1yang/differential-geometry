@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Lp.PiLp
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Integration.Lp.PiLp
 
 noncomputable section
 

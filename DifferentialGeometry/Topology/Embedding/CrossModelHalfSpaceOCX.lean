@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Embedding.CrossModelLinearOCX
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Topology.Embedding.CrossModelLinearOCX
 
 set_option autoImplicit false
 

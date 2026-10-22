@@ -1,7 +1,7 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 import DifferentialGeometry.Analysis.InnerProductSpace.EllipsoidNeighborhood
 import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
 import DifferentialGeometry.Topology.Manifold.NormalChartOrientation
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 
 open Set Metric
 open scoped ContDiff Manifold Topology

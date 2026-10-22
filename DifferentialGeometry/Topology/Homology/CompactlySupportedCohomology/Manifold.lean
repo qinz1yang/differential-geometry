@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ChartBasis
 import DifferentialGeometry.Topology.Homology.CompactHomologyFamily
 import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.EuclideanOpen
+import DifferentialGeometry.Topology.Manifold.ChartBasis
 
 noncomputable section
 

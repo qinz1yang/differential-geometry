@@ -2,8 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NormalizedDerivative
 import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.MeasurableDescent
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.NormalizedDerivative
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
 
 noncomputable section
 

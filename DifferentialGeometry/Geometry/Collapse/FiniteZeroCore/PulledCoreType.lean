@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
 
 set_option autoImplicit false
 

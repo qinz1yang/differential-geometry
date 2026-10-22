@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
+import DifferentialGeometry.Geometry.HarmonicMap.RegularLeadingPlane
 import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphCauchy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseConormalCancellationConsumer
-import DifferentialGeometry.Geometry.HarmonicMap.RegularLeadingPlane
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 
 noncomputable section
 

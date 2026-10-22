@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompLocalDiffeo_S71
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MetricWindow_S49
 import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage

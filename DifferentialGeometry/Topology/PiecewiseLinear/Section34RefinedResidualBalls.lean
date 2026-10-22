@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallFamilyComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphBoundaryDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphEdgeArcs
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphResidualCover
 
 open Set
 

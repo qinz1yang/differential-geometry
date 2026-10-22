@@ -1,8 +1,6 @@
+import Mathlib.Basic.Real.Pointwise
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 import DifferentialGeometry.Geometry.Operator.HessianAlgebra
-import DifferentialGeometry.Geometry.Operator.Scaling
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import Mathlib.Basic.Real.Pointwise
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

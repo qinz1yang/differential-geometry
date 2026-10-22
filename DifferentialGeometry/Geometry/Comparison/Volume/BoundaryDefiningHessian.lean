@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+import Mathlib.Analysis.ODE.ExistUnique
+import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianCorrection
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 
 set_option autoImplicit false
 

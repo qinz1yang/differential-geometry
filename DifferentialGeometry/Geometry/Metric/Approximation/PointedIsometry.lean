@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 set_option autoImplicit false
 

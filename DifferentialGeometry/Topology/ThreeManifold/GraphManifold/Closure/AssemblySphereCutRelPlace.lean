@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlaceBox
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutBallRelocation
-import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
-import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlaceBox
 
 set_option autoImplicit false
 

@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
 
 open Set
 

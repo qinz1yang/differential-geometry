@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
+import Mathlib.Topology.MetricSpace.Equicontinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalDistanceBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthSpatialDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeModulus
-import Mathlib.Topology.MetricSpace.Equicontinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
 
 noncomputable section
 

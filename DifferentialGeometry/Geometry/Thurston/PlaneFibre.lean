@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.FlatTorusRaw
-import DifferentialGeometry.Geometry.Thurston.PlaneLattice
+import Mathlib
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 
 set_option autoImplicit false
 

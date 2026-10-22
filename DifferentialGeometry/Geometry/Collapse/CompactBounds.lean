@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 set_option autoImplicit false
 noncomputable section

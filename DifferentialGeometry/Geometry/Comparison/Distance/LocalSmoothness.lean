@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import Mathlib.Topology.VectorBundle.Riemannian
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 
 noncomputable section
 open Bundle Filter Manifold Set

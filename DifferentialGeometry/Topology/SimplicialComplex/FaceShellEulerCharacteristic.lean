@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceShell
-import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 import Mathlib.Data.Nat.Choose.Sum
+import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
+import DifferentialGeometry.Topology.SimplicialComplex.FaceShell
 
 set_option autoImplicit false
 noncomputable section

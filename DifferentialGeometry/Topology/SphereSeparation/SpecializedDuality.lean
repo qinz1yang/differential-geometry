@@ -5,8 +5,8 @@ import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Homology.ShortComplex.Abelian
 import Mathlib.Topology.Category.TopCat.EpiMono
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
 import DifferentialGeometry.Topology.Simplex.Coordinates
+import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
 
 set_option autoImplicit false
 

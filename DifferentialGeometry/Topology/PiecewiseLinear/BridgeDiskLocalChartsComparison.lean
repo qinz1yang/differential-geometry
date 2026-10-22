@@ -5,8 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChartsInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChartsOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.ConicalHalfArcPair
 import DifferentialGeometry.Topology.PiecewiseLinear.ConicalCrosscutPair
+import DifferentialGeometry.Topology.PiecewiseLinear.ConicalHalfArcPair
 
 open Set Topology
 

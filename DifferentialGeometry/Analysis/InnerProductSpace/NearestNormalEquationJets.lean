@@ -1,5 +1,5 @@
+import Mathlib.Analysis.Normed.Operator.Prod
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphAffineRemainderJets
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 
 set_option autoImplicit false
 noncomputable section

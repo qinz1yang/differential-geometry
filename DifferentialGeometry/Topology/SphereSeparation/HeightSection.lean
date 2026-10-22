@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
-import DifferentialGeometry.Topology.PlanarJordan.CutPair
 import DifferentialGeometry.Topology.Connected.FiniteClosedCover
-import DifferentialGeometry.Topology.PlanarJordan.Innermost
 import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+import DifferentialGeometry.Topology.PlanarJordan.CutPair
+import DifferentialGeometry.Topology.PlanarJordan.Innermost
+import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
 
 open Set Manifold
 open scoped ContDiff Manifold

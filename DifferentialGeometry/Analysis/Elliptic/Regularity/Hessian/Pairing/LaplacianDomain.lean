@@ -1,10 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

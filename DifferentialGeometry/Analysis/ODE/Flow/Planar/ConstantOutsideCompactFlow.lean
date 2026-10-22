@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.Algebra.Support

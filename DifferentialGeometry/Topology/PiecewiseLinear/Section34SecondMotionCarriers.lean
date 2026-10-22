@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SecondVertexMotion
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SupportedVertexModification
 
 open Set Topology
 

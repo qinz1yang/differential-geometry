@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.CubeInterior
-import DifferentialGeometry.Topology.Homotopy.CollapseMaps
-import DifferentialGeometry.Topology.Homotopy.BasedMappingSpace
 import Mathlib.Topology.Compactification.OnePoint.Sphere
+import DifferentialGeometry.Topology.Homotopy.BasedMappingSpace
+import DifferentialGeometry.Topology.Homotopy.CollapseMaps
+import DifferentialGeometry.Topology.Homotopy.CubeInterior
+import DifferentialGeometry.Topology.Homotopy.LoopTopology
 
 noncomputable section
 

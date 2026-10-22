@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateGoodCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreP6TC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedGoodWindowCXSP
 
 set_option autoImplicit false

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 
 set_option autoImplicit false
 

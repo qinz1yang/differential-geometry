@@ -1,7 +1,7 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.L2Product
 import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 

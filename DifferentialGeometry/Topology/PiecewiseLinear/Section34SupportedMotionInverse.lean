@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
 
 open Set Topology
 

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 import DifferentialGeometry.Geometry.Connection.SelfAdjointConjugate
-import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointRestriction
 
 noncomputable section
 

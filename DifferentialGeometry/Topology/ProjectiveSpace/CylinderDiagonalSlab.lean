@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 
 section
 noncomputable section

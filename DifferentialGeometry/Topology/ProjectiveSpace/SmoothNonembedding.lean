@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import DifferentialGeometry.Topology.Manifold.AmbientNormalOrientation
 import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 import DifferentialGeometry.Topology.Manifold.TransverseFlow
 import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
 set_option autoImplicit false
 

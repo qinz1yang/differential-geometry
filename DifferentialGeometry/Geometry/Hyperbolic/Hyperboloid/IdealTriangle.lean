@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 
 noncomputable section
 

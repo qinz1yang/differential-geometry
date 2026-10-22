@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.LipschitzCutoff
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.LipschitzCutoff
 
 section
 

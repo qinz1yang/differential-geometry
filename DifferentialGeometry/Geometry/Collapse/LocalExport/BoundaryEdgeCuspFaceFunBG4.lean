@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunctionBG4
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverseBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 
 set_option autoImplicit false
 

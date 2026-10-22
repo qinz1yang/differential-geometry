@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Bases
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Stage
 
 set_option autoImplicit false
 

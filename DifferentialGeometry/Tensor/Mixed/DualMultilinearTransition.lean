@@ -1,9 +1,22 @@
 
-import DifferentialGeometry.Tensor.Mixed.Field
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Tactic.Cases
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 import DifferentialGeometry.Tensor.Mixed.DualFiber
+import DifferentialGeometry.Tensor.Mixed.Field
 import DifferentialGeometry.Tensor.Mixed.Naturality
-import DifferentialGeometry.Tensor.Product.Section
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Dual
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Tensor.Product.HomEquiv
+import DifferentialGeometry.Tensor.Product.Section
 
 namespace DifferentialGeometry.Tensor.Mixed
 

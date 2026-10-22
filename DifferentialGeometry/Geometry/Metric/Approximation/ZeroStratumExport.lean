@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
+import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 
 set_option autoImplicit false
 

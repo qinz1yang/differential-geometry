@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.Homology.Local.Neighborhood
 
 set_option autoImplicit false
 noncomputable section

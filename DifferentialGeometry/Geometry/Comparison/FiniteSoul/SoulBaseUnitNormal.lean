@@ -1,5 +1,5 @@
+import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 
 set_option autoImplicit false
 

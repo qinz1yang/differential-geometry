@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 
 noncomputable section
 open Set Topology

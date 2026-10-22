@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 noncomputable section
 

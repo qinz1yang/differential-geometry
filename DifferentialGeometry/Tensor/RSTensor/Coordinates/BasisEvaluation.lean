@@ -1,5 +1,3 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -9,6 +7,8 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import DifferentialGeometry.Tensor.Coordinates.ModelBasis
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 open DifferentialGeometry.Tensor.Multilinear
 

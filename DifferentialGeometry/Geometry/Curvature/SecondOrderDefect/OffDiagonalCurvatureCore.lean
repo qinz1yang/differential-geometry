@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

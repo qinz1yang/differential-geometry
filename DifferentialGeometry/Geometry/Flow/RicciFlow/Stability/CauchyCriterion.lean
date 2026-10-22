@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Examples
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingOrderedBands
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InternalBandTrapping
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingOrderedBands
 
 open Set Topology
 

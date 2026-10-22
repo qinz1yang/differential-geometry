@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
 import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
 
 noncomputable section
 

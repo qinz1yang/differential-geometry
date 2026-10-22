@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
 set_option autoImplicit false
 

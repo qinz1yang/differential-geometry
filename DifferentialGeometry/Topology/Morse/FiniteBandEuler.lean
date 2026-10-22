@@ -1,7 +1,7 @@
+import Mathlib.Data.Finset.Max
+import DifferentialGeometry.Topology.Cell.AttachmentEuler
 import DifferentialGeometry.Topology.Morse.InteriorCellAttachment
 import DifferentialGeometry.Topology.Morse.InteriorSublevelDeformation
-import DifferentialGeometry.Topology.Cell.AttachmentEuler
-import Mathlib.Data.Finset.Max
 
 set_option autoImplicit false
 noncomputable section

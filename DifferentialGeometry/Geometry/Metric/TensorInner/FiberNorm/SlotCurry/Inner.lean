@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TangentCone
 import DifferentialGeometry.Geometry.Metric.EuclideanConeProper
+import DifferentialGeometry.Geometry.Metric.TangentCone
 
 set_option autoImplicit false
 

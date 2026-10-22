@@ -1,6 +1,6 @@
+import Mathlib.Topology.Homeomorph.Quotient
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
-import Mathlib.Topology.Homeomorph.Quotient
 
 noncomputable section
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryBallVolume
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
 
 set_option autoImplicit false
 

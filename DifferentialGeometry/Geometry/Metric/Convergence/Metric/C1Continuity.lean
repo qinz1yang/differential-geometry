@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
-import Mathlib.Topology.Instances.Matrix
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

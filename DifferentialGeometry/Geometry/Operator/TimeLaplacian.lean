@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 noncomputable section

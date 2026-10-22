@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
-import DifferentialGeometry.Topology.Ends.CylindricalCore
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
+import DifferentialGeometry.Topology.Ends.CylindricalCore
 
 noncomputable section
 

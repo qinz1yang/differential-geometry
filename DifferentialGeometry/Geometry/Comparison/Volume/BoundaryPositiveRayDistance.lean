@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
 
 set_option autoImplicit false
 

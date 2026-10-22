@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowP
+import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
 
 open Set Filter
 

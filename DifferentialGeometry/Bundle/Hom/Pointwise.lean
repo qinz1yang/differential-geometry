@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.Section
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Bundle.Section
 
 noncomputable section
 

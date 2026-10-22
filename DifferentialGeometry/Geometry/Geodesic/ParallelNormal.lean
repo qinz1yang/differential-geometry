@@ -1,5 +1,5 @@
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 
 noncomputable section
 open Bundle Manifold Set

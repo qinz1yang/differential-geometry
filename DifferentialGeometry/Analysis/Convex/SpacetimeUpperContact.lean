@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Convex.SpacetimeWeightedDistribution
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+import DifferentialGeometry.Analysis.Convex.SpacetimeWeightedDistribution
 
 noncomputable section
 

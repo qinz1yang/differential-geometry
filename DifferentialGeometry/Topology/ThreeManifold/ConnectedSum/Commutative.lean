@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingSmooth
 
 set_option autoImplicit false

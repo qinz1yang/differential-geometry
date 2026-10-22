@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import Mathlib.GroupTheory.Coprod.Basic
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+import Mathlib.Algebra.Group.ULift
+import Mathlib.GroupTheory.CoprodI
 
 set_option autoImplicit false
 

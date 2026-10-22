@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.LpNorm
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.WeakSolution
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.IntegralBound
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
-import DifferentialGeometry.Analysis.Integration.LpNorm
 
 noncomputable section
 

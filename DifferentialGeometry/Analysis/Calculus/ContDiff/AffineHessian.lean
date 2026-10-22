@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineDerivative
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineDerivative
 
 namespace DifferentialGeometry.Analysis.Calculus
 

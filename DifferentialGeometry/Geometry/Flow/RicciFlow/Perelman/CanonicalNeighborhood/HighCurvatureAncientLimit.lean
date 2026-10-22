@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureBackwardLimits
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AncientGluing
 
 set_option autoImplicit false
 noncomputable section

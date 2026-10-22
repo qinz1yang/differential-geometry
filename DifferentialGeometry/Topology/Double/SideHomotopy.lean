@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Double.ClosedCover
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Topology.Piecewise
+import DifferentialGeometry.Topology.Double.ClosedCover
 
 set_option autoImplicit false
 noncomputable section

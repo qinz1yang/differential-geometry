@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
+import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
+import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 
 set_option autoImplicit false
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 
 set_option autoImplicit false
 

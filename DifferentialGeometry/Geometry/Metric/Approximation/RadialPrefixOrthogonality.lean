@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
 import DifferentialGeometry.Geometry.Comparison.BufferedAngleShortening
 import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
-import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
 import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCrossComparison
 
 open Set Filter Metric

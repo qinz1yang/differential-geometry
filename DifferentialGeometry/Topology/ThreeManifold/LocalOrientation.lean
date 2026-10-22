@@ -1,14 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
-import DifferentialGeometry.Topology.Homology.LiftedSphere
-import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
-import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.Algebra.Module.ULift
@@ -17,6 +8,11 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Group.Bounded
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
+import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
+import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+import DifferentialGeometry.Topology.Homology.LiftedSphere
 
 noncomputable section
 

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 import Mathlib.Topology.Covering.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
 set_option autoImplicit false
 noncomputable section

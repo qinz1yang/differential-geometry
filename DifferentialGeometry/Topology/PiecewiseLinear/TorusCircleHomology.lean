@@ -4,10 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
 import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
 
 open Set Topology

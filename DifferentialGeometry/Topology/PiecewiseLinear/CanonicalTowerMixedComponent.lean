@@ -4,10 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedAnnulus
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusAnnulusNullCircleComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerCollaredTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingComponentInvariants
-import DifferentialGeometry.Topology.Connected.Frontier
+import DifferentialGeometry.Topology.PiecewiseLinear.TorusAnnulusNullCircleComplement
 
 open Set Topology
 

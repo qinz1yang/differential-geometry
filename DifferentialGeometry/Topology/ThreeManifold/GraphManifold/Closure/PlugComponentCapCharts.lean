@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapBallCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCutComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 

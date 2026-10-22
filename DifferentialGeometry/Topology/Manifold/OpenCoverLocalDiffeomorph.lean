@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
 
 noncomputable section
 

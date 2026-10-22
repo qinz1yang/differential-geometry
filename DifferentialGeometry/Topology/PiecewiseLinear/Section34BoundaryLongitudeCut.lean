@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianSeam
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianSlideInvariants
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProperLongitudeArc
 
 open Set

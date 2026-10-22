@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 
 set_option autoImplicit false

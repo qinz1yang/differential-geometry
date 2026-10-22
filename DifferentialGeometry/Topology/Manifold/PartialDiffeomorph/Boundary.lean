@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 section
 

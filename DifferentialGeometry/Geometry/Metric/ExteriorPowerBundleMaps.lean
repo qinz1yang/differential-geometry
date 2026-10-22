@@ -1,5 +1,5 @@
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
-import DifferentialGeometry.Bundle.Equiv
 
 noncomputable section
 

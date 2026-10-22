@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.TubeLevel
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.TubeLevel
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialQuotient
 
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 
 noncomputable section
 

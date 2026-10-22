@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Covering.FundamentalGroup.CoveringSquareInjective
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
 set_option autoImplicit false
 

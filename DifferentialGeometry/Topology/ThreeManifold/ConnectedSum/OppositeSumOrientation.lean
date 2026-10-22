@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
 
 set_option autoImplicit false
 noncomputable section

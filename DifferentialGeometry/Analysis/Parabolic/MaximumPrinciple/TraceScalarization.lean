@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+import DifferentialGeometry.Analysis.Parabolic.Operator
 import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
 
 noncomputable section

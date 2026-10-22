@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicMeanValue
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicMeanValue
 
 noncomputable section
 open Set Filter MeasureTheory InnerProductSpace

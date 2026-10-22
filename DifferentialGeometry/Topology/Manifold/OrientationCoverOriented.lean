@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.OrientationCoverCanonical
 import DifferentialGeometry.Topology.Manifold.CoveringTangentAtlas
+import DifferentialGeometry.Topology.Manifold.OrientationCoverCanonical
 
 noncomputable section
 open Bundle Manifold Set Filter

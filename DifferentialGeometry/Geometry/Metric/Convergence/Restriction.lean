@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Operator.CovariantTensor
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
 noncomputable section
 

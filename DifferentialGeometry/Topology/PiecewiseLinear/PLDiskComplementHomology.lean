@@ -6,8 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.Homology.CompactChainSupport
 import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
 import DifferentialGeometry.Topology.Homology.ConvexComplementFirstHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedBallSurvivalP6E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HscalSameSlabP6M2
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6TracedBallSurvivalP6E
 
 set_option autoImplicit false
 

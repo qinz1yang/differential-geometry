@@ -1,7 +1,7 @@
-import DifferentialGeometry.Bundle.Orientation.Classes
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Basic.Real.Sign
+import DifferentialGeometry.Bundle.Orientation.Classes
 
 noncomputable section
 open scoped Topology

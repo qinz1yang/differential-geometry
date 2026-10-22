@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise352Producer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Topology.Manifold.Orientation
+import DifferentialGeometry.Topology.PiecewiseLinear.Moise352Producer
 
 set_option autoImplicit false
 

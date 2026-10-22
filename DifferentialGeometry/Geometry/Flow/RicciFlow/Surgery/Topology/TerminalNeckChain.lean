@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrier
-import DifferentialGeometry.Geometry.Neck.FiniteSelection
-import DifferentialGeometry.Topology.Order.IntermediateValue
 
 noncomputable section
 

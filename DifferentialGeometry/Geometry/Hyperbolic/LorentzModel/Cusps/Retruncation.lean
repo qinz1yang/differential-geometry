@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
+import DifferentialGeometry.Topology.Ends.CylindricalCore
 
 noncomputable section
 

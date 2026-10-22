@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRestBC2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 
 set_option autoImplicit false

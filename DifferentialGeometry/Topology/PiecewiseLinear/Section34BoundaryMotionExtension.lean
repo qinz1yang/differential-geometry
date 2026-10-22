@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34DiskRelativePseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34DiskRelativePseudoIsotopy
 
 open Set Topology
 

@@ -1,5 +1,4 @@
 import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Analysis.Convex.Differentiability
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -11,6 +10,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FunProp
+import DifferentialGeometry.Analysis.Convex.Differentiability
 
 noncomputable section
 

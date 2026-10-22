@@ -1,12 +1,13 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import DifferentialGeometry.Analysis.Elliptic.WeightedTensorMinimum
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Sublevel
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialIntegralCurve
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 set_option autoImplicit false
 

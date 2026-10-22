@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.Flow
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 set_option autoImplicit false
 

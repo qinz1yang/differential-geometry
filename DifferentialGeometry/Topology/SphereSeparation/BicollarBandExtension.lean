@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactBand
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactBand
 
 set_option autoImplicit false
 

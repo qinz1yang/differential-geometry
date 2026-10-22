@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseCoordinates
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseCoordinates
 
 noncomputable section
 open Set Filter Topology

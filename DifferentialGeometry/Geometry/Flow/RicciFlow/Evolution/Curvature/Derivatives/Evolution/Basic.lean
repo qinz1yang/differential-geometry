@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
 
 open DifferentialGeometry.Geometry.Curvature
 

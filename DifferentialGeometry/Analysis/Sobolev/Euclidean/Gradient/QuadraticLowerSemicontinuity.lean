@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
 import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
 import DifferentialGeometry.Topology.Order.LiminfSum
 
 noncomputable section

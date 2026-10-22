@@ -1,13 +1,9 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Integral.Average
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 
 noncomputable section
 open Set MeasureTheory Filter

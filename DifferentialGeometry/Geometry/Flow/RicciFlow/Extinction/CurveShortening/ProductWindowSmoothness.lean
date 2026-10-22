@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
 import DifferentialGeometry.Geometry.Metric.Family.Descent
 import DifferentialGeometry.Geometry.Metric.Family.DescentTensor
 import DifferentialGeometry.Geometry.Metric.Family.Product
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
 
 noncomputable section
 

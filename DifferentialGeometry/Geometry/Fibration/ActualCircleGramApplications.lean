@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
-import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonListApplications
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.StereographicChart
-import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 open Set
 open scoped ContDiff Manifold

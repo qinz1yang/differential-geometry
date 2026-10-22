@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
 set_option autoImplicit false
 

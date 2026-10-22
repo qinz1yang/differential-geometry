@@ -5,8 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphBoundaryDisks
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphEdgeDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 
 open Set Topology
 

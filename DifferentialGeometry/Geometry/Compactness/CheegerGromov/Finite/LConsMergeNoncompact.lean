@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 

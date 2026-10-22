@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 set_option autoImplicit false
 open Filter

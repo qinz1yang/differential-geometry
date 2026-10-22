@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbationSymmetry
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeHeightDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
+import DifferentialGeometry.Topology.PiecewiseLinear.RelativeHeightDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparisonSymmetry
 
 open Set Topology

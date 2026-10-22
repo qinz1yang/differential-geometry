@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associative
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associative
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanAssignedCharts
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
 
 namespace DifferentialGeometry.Topology.Engulfing
 

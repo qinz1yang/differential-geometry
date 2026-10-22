@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimZeroFaces
 
 set_option autoImplicit false
 

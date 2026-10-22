@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.Manifold.ULift
-import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
 

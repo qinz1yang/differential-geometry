@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.LengthPerturbation
 
 noncomputable section
 open scoped Manifold ContDiff

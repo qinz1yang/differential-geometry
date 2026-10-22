@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.OperatorScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorPinching
-import DifferentialGeometry.Geometry.Curvature.OperatorScaling
 
 set_option autoImplicit false
 noncomputable section

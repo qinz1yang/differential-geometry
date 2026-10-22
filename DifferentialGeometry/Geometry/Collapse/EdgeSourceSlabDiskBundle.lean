@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
+import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 
 set_option autoImplicit false
 

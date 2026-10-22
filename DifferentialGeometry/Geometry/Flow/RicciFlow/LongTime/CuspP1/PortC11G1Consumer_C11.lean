@@ -1,11 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.ForwardPhaseScalarContinuationConsumer
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.EqualAreaFoldArc
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphCauchy
-import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
-import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
 
 set_option autoImplicit false
 noncomputable section

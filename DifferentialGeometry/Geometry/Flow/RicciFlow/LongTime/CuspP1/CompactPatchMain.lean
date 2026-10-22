@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchKernel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchPatch
 
 set_option autoImplicit false
 

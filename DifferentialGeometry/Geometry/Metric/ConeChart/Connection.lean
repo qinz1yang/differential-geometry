@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 
 set_option autoImplicit false
 

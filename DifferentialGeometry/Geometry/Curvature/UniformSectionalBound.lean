@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
+import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import DifferentialGeometry.Geometry.Metric.UnitTangentPair
 
 noncomputable section

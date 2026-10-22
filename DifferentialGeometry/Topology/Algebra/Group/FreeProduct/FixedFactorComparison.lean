@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -1,5 +1,18 @@
-import DifferentialGeometry.Geometry.Measure.Product
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ProductModel
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+import DifferentialGeometry.Geometry.Measure.Product
+import DifferentialGeometry.Geometry.Metric.Product
 
 set_option autoImplicit false
 noncomputable section

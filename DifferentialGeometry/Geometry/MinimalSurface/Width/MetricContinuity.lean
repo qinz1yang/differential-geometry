@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
 import DifferentialGeometry.Geometry.Metric.FamilyComparison
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
 
 noncomputable section
 

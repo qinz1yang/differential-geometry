@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 
 set_option autoImplicit false
 

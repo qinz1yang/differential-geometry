@@ -1,6 +1,6 @@
 import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Maps.CompactModification
 import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.Maps.CompactModification
 
 open Set Function Topology Filter
 set_option autoImplicit false

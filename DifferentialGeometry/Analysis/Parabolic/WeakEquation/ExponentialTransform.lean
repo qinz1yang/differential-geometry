@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Prod
 import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
 import DifferentialGeometry.Analysis.Integration.Integral.WeightedTimeDerivative
-import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 noncomputable section
 

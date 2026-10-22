@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+import DifferentialGeometry.Topology.LoopSpace.Regular
 
 noncomputable section
 

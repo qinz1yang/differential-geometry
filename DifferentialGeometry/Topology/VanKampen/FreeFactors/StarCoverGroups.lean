@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import DifferentialGeometry.Topology.VanKampen.FundamentalGroupUnion
 import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 
 set_option autoImplicit false
 noncomputable section

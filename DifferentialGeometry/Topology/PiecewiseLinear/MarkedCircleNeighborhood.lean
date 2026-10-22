@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CyclicCellMarkedPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismChain
 import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCylinderUntwisting
+import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismChain
 
 open Set Fin.NatCast
 

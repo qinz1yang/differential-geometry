@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitMapClassification
-import DifferentialGeometry.Topology.VectorBundle.LineOrientedSurfaceRows
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
+import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 
 set_option autoImplicit false
 

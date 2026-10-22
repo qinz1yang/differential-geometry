@@ -1,10 +1,8 @@
+import Mathlib.MeasureTheory.Measure.Continuity
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzImagePortC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffCollapseBands
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LipschitzImagePortC11X
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Completeness
-import Mathlib.MeasureTheory.Measure.Continuity
 
 set_option autoImplicit false
 

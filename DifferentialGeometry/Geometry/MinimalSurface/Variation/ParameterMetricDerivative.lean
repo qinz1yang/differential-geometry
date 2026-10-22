@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
 import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
 import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
+import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
 noncomputable section
 

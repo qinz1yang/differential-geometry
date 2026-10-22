@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Connection.OpenTarget
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

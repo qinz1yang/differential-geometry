@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM2OBDe
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHprimLabelsOBDe
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalOBDe
 
 set_option autoImplicit false

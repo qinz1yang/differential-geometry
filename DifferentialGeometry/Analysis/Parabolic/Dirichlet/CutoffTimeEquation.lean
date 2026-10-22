@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+import DifferentialGeometry.Analysis.Integration.Lp.Curry
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 
 noncomputable section
 

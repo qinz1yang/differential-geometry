@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.BallComparison
 import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolumeApplications
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SectionalFromCurvatureBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 
 set_option autoImplicit false
 

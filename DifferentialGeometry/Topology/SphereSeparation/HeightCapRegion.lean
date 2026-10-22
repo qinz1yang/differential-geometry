@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
 import Mathlib.Analysis.Normed.Group.BallSphere
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.FiberwiseHomeomorph
 
 open Set Metric
 

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Analysis.ODE.IndexForm.Positivity
 
 open Set Manifold
 open scoped Manifold ContDiff RealInnerProductSpace

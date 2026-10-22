@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions_X127_R17b
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign_X127_R3b
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfRotate_X127_R4b
+import Mathlib.Topology.Bases
+import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvariance_X127_R3b
 import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction_X127_R2b
 import DifferentialGeometry.Geometry.Thurston.QuaternionQ8CircleBundleRaw_X127
-import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivializationEFE
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawUniverseLift
-import Mathlib.Topology.Bases
-import Mathlib.Tactic
 
 set_option autoImplicit false
 

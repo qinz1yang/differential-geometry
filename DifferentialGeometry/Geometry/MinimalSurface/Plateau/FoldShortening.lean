@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVariation
-import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVariation
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientSign
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
-import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutOrientCharts
 
 set_option autoImplicit false
 

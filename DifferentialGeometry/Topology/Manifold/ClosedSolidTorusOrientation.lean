@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
+import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 set_option autoImplicit false

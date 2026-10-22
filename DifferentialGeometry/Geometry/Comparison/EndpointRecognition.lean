@@ -1,7 +1,8 @@
+import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
 import DifferentialGeometry.Topology.MetricSpace.EndpointCoordinate
 import DifferentialGeometry.Topology.MetricSpace.EndpointModel
 import DifferentialGeometry.Topology.MetricSpace.HalfIntervalEndpoint
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
+import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 

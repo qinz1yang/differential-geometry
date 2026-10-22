@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Bundle.Orientation.FrameTransport
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphQuantitativeProjection
+import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
 
 set_option autoImplicit false
 noncomputable section

@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityFlux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityHeatDistribution
-import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Lipschitz
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Support
+import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
+import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityFlux
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityHeatDistribution
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

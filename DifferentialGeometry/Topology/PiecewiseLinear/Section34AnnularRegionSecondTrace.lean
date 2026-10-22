@@ -1,5 +1,6 @@
+import Mathlib.Algebra.Homology.Augment
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandTargetTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandUniqueness
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeRims
 
 open Set
 

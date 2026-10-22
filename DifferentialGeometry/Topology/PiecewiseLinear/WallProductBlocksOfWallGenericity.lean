@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCrossingBlock
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCrossingBlock
+import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCrossingBlock
 import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 
 open Set Topology Metric
 

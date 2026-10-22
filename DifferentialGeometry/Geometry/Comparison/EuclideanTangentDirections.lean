@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TangentCone
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import DifferentialGeometry.Geometry.Metric.TangentCone
 
 set_option autoImplicit false
 

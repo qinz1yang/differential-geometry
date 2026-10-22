@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BufferedEmbedding
 
 set_option autoImplicit false
 

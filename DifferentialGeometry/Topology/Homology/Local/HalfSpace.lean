@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.Homology.Local.Euclidean
 import Mathlib.Geometry.Manifold.Instances.Real
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Homology.Relative
 
 set_option autoImplicit false
 noncomputable section

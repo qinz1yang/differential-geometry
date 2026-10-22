@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskLiftDiffeoAT
+import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 set_option autoImplicit false
 noncomputable section

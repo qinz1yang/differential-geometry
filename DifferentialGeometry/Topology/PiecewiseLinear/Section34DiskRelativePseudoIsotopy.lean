@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
 open Set

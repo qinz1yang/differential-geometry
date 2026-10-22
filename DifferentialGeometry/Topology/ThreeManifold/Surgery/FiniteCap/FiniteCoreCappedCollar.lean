@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.ImmersionLiftSource
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
 import DifferentialGeometry.Topology.Manifold.ImmersionEqualDimension
+import DifferentialGeometry.Topology.Manifold.ImmersionLiftSource
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeighborhoodSmooth
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
 
 set_option autoImplicit false
 noncomputable section

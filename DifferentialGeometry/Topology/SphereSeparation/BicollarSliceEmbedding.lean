@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceSeparation
 
 set_option autoImplicit false

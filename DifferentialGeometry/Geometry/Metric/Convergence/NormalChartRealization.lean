@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeMarkers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 
 set_option autoImplicit false
 

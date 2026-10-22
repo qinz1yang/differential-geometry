@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparison
+import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamily
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
 
 set_option autoImplicit false
 

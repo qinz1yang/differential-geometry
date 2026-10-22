@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 import DifferentialGeometry.Geometry.Thurston.Models
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 set_option autoImplicit false
 noncomputable section

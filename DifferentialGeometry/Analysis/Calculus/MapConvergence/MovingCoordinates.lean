@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
 section
 

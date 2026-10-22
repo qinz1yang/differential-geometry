@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
-import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCappingSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
-import DifferentialGeometry.Topology.Manifold.OrientationTransport
-import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
+import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.Manifold.BallChartAffine
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
+import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
 
 section

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRampCurvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 
 noncomputable section
 

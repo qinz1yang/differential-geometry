@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SquareCrosscutCancellation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SecondTraceTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SquareCrosscutCancellation
 
 open Set Topology
 

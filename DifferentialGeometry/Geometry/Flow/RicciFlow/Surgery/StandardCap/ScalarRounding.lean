@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalEstimates
+import DifferentialGeometry.Geometry.Connection.Cylinder
 import DifferentialGeometry.Geometry.Curvature.ConformalScalarImprovement
 import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Geometry.Operator.Cylinder
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalEstimates
 import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Geometry.Operator.Restriction
 
 set_option autoImplicit false
 noncomputable section

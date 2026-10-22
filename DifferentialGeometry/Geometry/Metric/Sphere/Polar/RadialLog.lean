@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
 open DifferentialGeometry.Geometry.Curvature
 

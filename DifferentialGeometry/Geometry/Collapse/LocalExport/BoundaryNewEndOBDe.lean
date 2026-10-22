@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerFactsOBDe
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSatBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstOBDe
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHprimLabelsOBDe
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCoreOBD
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimsOfPrimOBDe
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
 import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
 
 set_option autoImplicit false

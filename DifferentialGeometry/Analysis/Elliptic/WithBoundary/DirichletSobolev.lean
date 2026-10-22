@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.WeakDerivative
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Completeness
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.WeakDerivative
 
 noncomputable section
 

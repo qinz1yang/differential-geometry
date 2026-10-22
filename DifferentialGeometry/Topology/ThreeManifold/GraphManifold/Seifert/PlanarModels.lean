@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
 
 set_option autoImplicit false
 

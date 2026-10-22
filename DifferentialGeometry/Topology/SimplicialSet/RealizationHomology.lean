@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.ExtraDegeneracy
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Topology.Algebra.Module.LocallyConvex
 import DifferentialGeometry.Topology.Simplex.Coordinates
 
 set_option autoImplicit false

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Operator.Laplacian.LocalPullback
 import DifferentialGeometry.Geometry.Operator.Laplacian.LocalRestriction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 noncomputable section
 

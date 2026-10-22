@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrection
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrectionComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34RegularCircleCylinder
 
 open Set Topology
 

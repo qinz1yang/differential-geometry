@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 import DifferentialGeometry.Topology.MetricSpace.ModelTypeUniqueness
-import DifferentialGeometry.Topology.MetricSpace.ModelParameterRigidity
 
 set_option autoImplicit false
 

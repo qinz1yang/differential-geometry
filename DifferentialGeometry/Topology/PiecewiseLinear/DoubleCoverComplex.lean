@@ -3,12 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Convex.PathConnected
 import DifferentialGeometry.Topology.Covering.BoolCocycle
 import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
 import DifferentialGeometry.Topology.Covering.SectionSplit
 import DifferentialGeometry.Topology.FiberBundle.FiniteClosed
 import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import Mathlib.Analysis.Convex.PathConnected
 
 noncomputable section
 

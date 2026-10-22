@@ -1,6 +1,6 @@
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import DifferentialGeometry.Geometry.Measure.ChartVolume
 import DifferentialGeometry.Geometry.Metric.EuclideanChart
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 set_option autoImplicit false
 noncomputable section

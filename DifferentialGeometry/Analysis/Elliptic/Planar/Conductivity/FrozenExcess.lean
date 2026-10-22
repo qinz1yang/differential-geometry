@@ -1,5 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
 
 noncomputable section
 

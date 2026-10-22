@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.DihedralThreeTorsion
 import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
 
 set_option autoImplicit false
 

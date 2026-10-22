@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.CollarSide
-import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
 import Mathlib.Topology.Connected.Clopen
+import DifferentialGeometry.Topology.SphereSeparation.CollarSide
 
 noncomputable section
 open Set Topology

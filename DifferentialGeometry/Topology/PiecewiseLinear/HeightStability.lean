@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
+import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
 
 open Set Topology

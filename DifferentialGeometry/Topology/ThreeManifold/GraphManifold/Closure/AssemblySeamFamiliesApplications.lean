@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamFamilies
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedCutSystem
 
 set_option autoImplicit false
 

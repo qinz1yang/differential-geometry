@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
 import Mathlib.LinearAlgebra.Matrix.Symmetric
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 set_option autoImplicit false
 noncomputable section

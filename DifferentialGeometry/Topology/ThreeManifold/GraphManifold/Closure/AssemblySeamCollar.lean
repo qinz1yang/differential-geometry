@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+import Mathlib.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldFlow
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 
 set_option autoImplicit false
 

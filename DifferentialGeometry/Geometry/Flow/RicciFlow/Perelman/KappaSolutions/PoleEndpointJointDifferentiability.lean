@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 
 noncomputable section
 

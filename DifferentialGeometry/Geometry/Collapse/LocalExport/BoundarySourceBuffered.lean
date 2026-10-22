@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
 
 set_option autoImplicit false
 

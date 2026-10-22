@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimZeroJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimSlimJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate7JN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimSlimJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimZeroJN74
 
 set_option autoImplicit false
 

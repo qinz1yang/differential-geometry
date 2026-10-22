@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportCenter
 import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportCenter
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
 
 set_option autoImplicit false
 noncomputable section

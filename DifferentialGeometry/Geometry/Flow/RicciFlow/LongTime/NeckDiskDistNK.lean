@@ -1,7 +1,12 @@
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.MeasureTheory.Function.UniformIntegrable
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckBandLengthNK
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 set_option autoImplicit false
 noncomputable section

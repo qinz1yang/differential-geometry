@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
 
 set_option autoImplicit false
 

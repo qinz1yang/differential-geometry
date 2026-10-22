@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Identity
 
 open DifferentialGeometry.Geometry.Curvature

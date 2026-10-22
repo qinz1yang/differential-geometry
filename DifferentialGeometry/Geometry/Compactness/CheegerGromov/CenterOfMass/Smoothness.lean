@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
 import Mathlib.Analysis.Calculus.Implicit
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
+import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 
 open DifferentialGeometry.Geometry.Curvature
 

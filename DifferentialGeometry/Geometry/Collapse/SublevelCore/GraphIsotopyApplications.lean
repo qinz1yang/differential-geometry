@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
 
 set_option autoImplicit false
 

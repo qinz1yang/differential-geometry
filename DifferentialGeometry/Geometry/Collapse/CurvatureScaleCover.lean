@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
 set_option autoImplicit false
 noncomputable section

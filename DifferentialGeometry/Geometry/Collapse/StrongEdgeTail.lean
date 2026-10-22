@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedLowDimensionalModel
+import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
 set_option autoImplicit false
 

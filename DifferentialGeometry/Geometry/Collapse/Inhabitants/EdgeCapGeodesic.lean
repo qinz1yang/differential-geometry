@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
 
 set_option autoImplicit false
 noncomputable section

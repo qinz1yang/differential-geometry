@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ModelTransport
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.ModelTransport
 
 set_option autoImplicit false
 

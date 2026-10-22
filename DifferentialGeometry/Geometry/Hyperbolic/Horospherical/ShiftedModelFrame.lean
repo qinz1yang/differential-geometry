@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModel
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 set_option autoImplicit false
 noncomputable section

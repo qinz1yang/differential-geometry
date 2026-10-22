@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
 import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtensionBounds
 
 set_option autoImplicit false
 

@@ -3,11 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceNeighborhood
 
 open Set Topology
 

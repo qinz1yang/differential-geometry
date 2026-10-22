@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Measure.CoveringCollapse
-import DifferentialGeometry.Geometry.Measure.UniversalCover
 import DifferentialGeometry.Geometry.Measure.Isometry
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
+import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
 noncomputable section
 

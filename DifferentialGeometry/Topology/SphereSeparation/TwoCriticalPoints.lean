@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightDiskFamily
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCaps
 import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapCollar
+import DifferentialGeometry.Topology.Diffeomorph.QuadraticCaps
 import DifferentialGeometry.Topology.Handle.QuadraticCapsule
 import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
+import DifferentialGeometry.Topology.SphereSeparation.HeightDiskFamily
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology

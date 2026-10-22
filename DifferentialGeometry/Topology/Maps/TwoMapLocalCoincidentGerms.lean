@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
+import Mathlib.Data.Set.Card
+import Mathlib.Data.Sym.Sym2
+import Mathlib.GroupTheory.Perm.Basic
+import Mathlib.Topology.Covering.Quotient
 
 set_option autoImplicit false
 

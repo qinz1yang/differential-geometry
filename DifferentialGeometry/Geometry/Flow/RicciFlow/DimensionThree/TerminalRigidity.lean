@@ -1,17 +1,12 @@
+import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRankOne
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
 import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 
 set_option autoImplicit false
 

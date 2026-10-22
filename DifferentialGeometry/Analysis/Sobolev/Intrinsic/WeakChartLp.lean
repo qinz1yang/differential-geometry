@@ -1,4 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
+import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 
 set_option autoImplicit false
 

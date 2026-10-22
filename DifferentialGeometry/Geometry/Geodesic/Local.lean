@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 
 noncomputable section
 

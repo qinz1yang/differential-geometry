@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Quotient
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Topology.Manifold.ClosedOriented
 import DifferentialGeometry.Topology.Manifold.SphereOrientation
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 
 open scoped Manifold ContDiff
 

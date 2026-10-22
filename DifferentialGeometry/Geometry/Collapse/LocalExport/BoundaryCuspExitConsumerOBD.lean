@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
 set_option autoImplicit false
 

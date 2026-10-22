@@ -1,13 +1,8 @@
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Topology.VectorBundle.Basic
+import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold

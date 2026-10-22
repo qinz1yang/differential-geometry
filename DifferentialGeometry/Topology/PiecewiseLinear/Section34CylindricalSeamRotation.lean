@@ -1,5 +1,7 @@
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 
 open Set
 

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
 
 set_option autoImplicit false

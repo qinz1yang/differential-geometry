@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 open scoped Manifold ContDiff

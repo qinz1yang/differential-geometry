@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
 import Mathlib.Algebra.Homology.Homotopy
 import Mathlib.Tactic.Abel
+import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
 
 set_option autoImplicit false
 

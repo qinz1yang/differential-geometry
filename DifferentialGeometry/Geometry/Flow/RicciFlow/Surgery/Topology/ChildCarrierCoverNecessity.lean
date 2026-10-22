@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
 noncomputable section
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.SupportScalePacking
-import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
+import DifferentialGeometry.Geometry.Metric.SupportScalePacking
+import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedDivergence
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise_eq_inner0S
   tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)

@@ -1,6 +1,7 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskPair
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProtectedDiskFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProtectedCellMotion
 
 open Set Topology
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartVelocityBound
-import DifferentialGeometry.Geometry.Geodesic.ChartInitialVelocity
-import DifferentialGeometry.Geometry.Geodesic.AffineUpperSupport
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.UnitDirections
+import DifferentialGeometry.Geometry.Geodesic.AffineUpperSupport
+import DifferentialGeometry.Geometry.Geodesic.ChartInitialVelocity
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartVelocityBound
 
 noncomputable section
 

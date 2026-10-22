@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseInitial
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthRadialPairing
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseWronskian
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthWronskianFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 
 set_option autoImplicit false
 

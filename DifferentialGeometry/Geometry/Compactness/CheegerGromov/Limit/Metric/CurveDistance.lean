@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Compactness.SegmentTail
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Hs.Defs
-import DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
 
 noncomputable section
 

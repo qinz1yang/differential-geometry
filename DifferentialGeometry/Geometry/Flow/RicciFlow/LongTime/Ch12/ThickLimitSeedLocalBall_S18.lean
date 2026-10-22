@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitVolumeLimit_O5
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import Mathlib
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 set_option autoImplicit false
 noncomputable section

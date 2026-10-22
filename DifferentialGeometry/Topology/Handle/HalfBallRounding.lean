@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Calculus.SmoothMax
+import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
+import DifferentialGeometry.Topology.Manifold.SphereDirection
 
 open Set Metric
 open scoped ContDiff Manifold

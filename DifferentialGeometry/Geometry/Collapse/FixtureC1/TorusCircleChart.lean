@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusRank
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
+import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 
 set_option autoImplicit false
 

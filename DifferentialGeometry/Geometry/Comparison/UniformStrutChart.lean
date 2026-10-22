@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
 import DifferentialGeometry.Geometry.Comparison.AngularDistanceEmbedding
+import DifferentialGeometry.Geometry.Comparison.SimplexStrutShortening
+import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 
 set_option autoImplicit false
 

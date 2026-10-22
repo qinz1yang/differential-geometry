@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSignSides
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugSignSides
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFilling
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapRadialDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
-import DifferentialGeometry.Topology.Manifold.BallChartTransport
 
 set_option autoImplicit false
 noncomputable section

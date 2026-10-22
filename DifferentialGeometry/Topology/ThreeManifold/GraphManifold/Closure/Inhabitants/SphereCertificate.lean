@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SphereBalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SphereBalls
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryPortPairing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCutFactorMaps
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 

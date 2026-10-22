@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.RoundSphere
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+import DifferentialGeometry.Geometry.Curvature.Line
+import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
 set_option autoImplicit false
 noncomputable section

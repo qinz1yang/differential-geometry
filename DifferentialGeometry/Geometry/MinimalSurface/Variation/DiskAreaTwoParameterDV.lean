@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 
 set_option autoImplicit false
 noncomputable section

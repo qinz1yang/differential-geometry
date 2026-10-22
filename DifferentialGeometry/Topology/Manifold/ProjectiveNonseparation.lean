@@ -1,7 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.SeparatingCollarBoundary
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
+import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coordinate
+import DifferentialGeometry.Tensor.RSTensor.Field
 import DifferentialGeometry.Topology.Manifold.Boundary.MorseProjectiveObstruction
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalTriviality
+import DifferentialGeometry.Topology.Manifold.SeparatingCollarBoundary
+import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 import DifferentialGeometry.Topology.ProjectiveSpace.Connected
+import DifferentialGeometry.Topology.VectorField.ClosedCollarNormalization
+import DifferentialGeometry.Topology.VectorField.Linearization
 
 set_option autoImplicit false
 noncomputable section

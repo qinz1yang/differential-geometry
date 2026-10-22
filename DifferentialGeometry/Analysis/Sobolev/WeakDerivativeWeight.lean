@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -6,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
 noncomputable section
 

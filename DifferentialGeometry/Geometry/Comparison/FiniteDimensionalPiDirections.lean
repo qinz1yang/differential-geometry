@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ConeGeodesicDirections
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
+import DifferentialGeometry.Geometry.Metric.ConeGeodesicDirections
 
 set_option autoImplicit false
 

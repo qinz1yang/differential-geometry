@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.VectorField.Product
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Geometry.Connection.ConnectionForm
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+import DifferentialGeometry.Geometry.Metric.Evaluation
+import DifferentialGeometry.Geometry.Metric.Product
+import DifferentialGeometry.Geometry.VectorField.Product
 
 noncomputable section
 open Bundle

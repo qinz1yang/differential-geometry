@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ForwardWindowDef_S45
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LTF03Wiring_S32
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.EmptyCoresPost_S37
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HLTF04Assembly_S65
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakAssemble_S132
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.IooBridge_S132
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HScaleExact_S119
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.IooBridge_S132
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchWiringTail_S118
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakAssemble_S132
 
 set_option autoImplicit false
 

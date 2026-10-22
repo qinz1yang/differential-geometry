@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.SigmaCompactOpen
+import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Geometry.Thurston.Transport
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.Orientation
-import Mathlib.Geometry.Manifold.Instances.Real
 
 set_option autoImplicit false
 noncomputable section

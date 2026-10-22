@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
-import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
 import DifferentialGeometry.Geometry.Neck.SpatialBarrierCollar
+import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
 
 set_option autoImplicit false
 noncomputable section

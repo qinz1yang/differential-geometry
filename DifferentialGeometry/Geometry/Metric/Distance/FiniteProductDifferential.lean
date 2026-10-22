@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.FiniteDifferential
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
+import DifferentialGeometry.Geometry.Metric.Distance.FiniteDifferential
 
 set_option autoImplicit false
 noncomputable section

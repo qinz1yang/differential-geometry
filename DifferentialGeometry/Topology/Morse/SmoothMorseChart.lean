@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.SmoothNormalForm
 import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+import DifferentialGeometry.Topology.Morse.SmoothNormalForm
 
 set_option autoImplicit false
 noncomputable section

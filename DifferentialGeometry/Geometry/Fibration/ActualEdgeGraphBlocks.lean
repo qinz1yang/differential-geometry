@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphKernel
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModelApplications
 
 set_option autoImplicit false
 

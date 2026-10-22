@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.Local.FiniteSet
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Data.Fintype.Order
+import DifferentialGeometry.Topology.Homology.Local.FiniteSet
 
 set_option autoImplicit false
 noncomputable section

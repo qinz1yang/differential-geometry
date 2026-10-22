@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarJet0_S64
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapBallInWindow_S73
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapInitScalar_S53
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapRecordsCompat_S58
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapScalarJet0_S64
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CapWindowZC_S58
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LapRJet_S52
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateLinkedWitness_S48
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PreparedCapWindowUniform_S54
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceKernelInputs_S53
 
 set_option autoImplicit false
 

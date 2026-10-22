@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ProducerHG03
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
 import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ProducerHG03
 
 set_option autoImplicit false
 

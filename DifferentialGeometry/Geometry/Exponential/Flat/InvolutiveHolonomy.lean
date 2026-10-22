@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.GroupTheory.SpecificGroups.KleinFour
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 
 set_option autoImplicit false
 

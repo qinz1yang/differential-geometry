@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
+import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+import DifferentialGeometry.Geometry.Measure.Area.Euclidean
 
 noncomputable section
 

@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SharpEvent_S117
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StageGlue_S110
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ScalarNegDefect_S56
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WeakBootstrap_S93
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
 
 set_option autoImplicit false
 

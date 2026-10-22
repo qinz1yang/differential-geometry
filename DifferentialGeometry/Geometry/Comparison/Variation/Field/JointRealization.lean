@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.CompactExponential
 import DifferentialGeometry.Bundle.Hom.Pointwise
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.CompactExponential
+import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
 
 set_option autoImplicit false
 

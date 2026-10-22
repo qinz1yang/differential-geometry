@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.TopFormCollar
+import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 
 open Set Bundle DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology

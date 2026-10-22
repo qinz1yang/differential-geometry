@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
+import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
 import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
 
 set_option autoImplicit false

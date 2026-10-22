@@ -1,10 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreSurvivorLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationNaturality
 import DifferentialGeometry.Topology.Homology.SingletonFiber
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationNaturality
 
 section
 

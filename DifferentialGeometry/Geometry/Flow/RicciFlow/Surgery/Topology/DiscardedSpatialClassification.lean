@@ -1,6 +1,11 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactComponentSpatialClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentClassification
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutNeckPath
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
+import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
+import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapClassification
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 
 noncomputable section
 open Set Filter Topology

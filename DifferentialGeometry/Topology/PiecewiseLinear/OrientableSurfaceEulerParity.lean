@@ -3,12 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
 import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 

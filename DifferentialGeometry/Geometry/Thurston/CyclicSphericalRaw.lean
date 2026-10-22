@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
 set_option autoImplicit false
 

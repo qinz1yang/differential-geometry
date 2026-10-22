@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroBaseDomains
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoice
 
 set_option autoImplicit false

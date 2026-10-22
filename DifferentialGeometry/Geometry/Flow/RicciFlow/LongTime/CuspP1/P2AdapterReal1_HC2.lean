@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedDefs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
-import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 set_option autoImplicit false

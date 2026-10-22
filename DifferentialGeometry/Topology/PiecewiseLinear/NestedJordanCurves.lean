@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import DifferentialGeometry.Topology.Connected.BallComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
 import DifferentialGeometry.Topology.PlanarJordan.Innermost
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 open Set Topology
 

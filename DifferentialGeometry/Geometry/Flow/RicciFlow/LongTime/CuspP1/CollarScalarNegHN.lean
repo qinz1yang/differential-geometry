@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.ConnectionErrorBall
 import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
-import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.ConnectionErrorBall
 import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 set_option autoImplicit false

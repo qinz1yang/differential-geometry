@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
 import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
 import DifferentialGeometry.Geometry.Comparison.PairedPacket
+import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
 
 set_option autoImplicit false
 

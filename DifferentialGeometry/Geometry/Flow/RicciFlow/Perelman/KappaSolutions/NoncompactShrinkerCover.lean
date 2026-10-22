@@ -1,19 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverGaussian
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
-import DifferentialGeometry.Topology.Covering.CylindricalModel
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
+import DifferentialGeometry.Topology.Covering.CylindricalModel
+import DifferentialGeometry.Topology.Covering.SmoothLift
+import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Embedding
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature

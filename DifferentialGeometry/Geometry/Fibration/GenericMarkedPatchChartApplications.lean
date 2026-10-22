@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
 import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
+import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
 
 set_option autoImplicit false
 

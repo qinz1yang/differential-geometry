@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -11,6 +10,7 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 
 namespace DifferentialGeometry

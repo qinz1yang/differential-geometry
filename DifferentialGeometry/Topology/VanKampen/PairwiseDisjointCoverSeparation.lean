@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
 import Mathlib.Data.Fintype.Pi
+import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
 set_option autoImplicit false
 

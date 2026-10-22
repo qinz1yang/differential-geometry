@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationSlim
 
 set_option autoImplicit false
 

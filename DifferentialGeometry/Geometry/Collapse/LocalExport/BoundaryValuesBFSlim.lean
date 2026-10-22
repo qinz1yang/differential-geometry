@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValuesBF
 
 set_option autoImplicit false
 

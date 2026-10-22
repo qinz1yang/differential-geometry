@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Neck.SpatialBandReturn
-import DifferentialGeometry.Geometry.Neck.SpatialChart
 
 noncomputable section
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
 
 set_option autoImplicit false
 

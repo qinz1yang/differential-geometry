@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskComponents
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSeparator
 
 open Set Topology

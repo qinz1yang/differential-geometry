@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PlanarJordan.BandCut
 import DifferentialGeometry.Topology.PlanarJordan.BandCollar
+import DifferentialGeometry.Topology.PlanarJordan.BandCut
 import DifferentialGeometry.Topology.PlanarJordan.Regions
 
 open Set

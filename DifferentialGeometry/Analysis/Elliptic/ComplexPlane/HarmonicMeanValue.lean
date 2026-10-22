@@ -2,9 +2,9 @@ import Mathlib.Analysis.Complex.Harmonic.MeanValue
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import DifferentialGeometry.External.DeGiorgi.Poincare
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 noncomputable section
 open Set Filter MeasureTheory InnerProductSpace Real

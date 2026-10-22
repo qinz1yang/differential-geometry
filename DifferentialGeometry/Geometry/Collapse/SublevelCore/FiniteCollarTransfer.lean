@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollar
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 
 set_option autoImplicit false
 

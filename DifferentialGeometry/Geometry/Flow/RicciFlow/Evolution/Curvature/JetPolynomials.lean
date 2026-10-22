@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import Mathlib.Topology.Algebra.MvPolynomial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 
 set_option autoImplicit false
 

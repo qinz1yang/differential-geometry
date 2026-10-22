@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.ODE.Gronwall
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 open DifferentialGeometry.Geometry.Operator
 

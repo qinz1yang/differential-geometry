@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPiece
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1
 
 set_option autoImplicit false
 

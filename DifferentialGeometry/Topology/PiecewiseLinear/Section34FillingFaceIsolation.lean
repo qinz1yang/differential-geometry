@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceAlignedBandFilling
 import Mathlib.Topology.Separation.Regular
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceAlignedBandFilling
 
 open Set Topology
 

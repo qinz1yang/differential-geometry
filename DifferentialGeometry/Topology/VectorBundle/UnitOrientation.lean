@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Bundle.Orientation.Transport
-import DifferentialGeometry.Bundle.Orientation.BasisContinuity
 import Mathlib.Topology.Homeomorph.Defs
+import DifferentialGeometry.Bundle.Orientation.Transport
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false
 

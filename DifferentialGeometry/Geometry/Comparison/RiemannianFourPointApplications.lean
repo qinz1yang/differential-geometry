@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
 set_option autoImplicit false
 

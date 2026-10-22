@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusAdaptedTest
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusRank
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.ThinPlaneKL
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 
 set_option autoImplicit false
 

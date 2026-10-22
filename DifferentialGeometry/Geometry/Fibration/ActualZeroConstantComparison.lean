@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeConstantComparison
 import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignmentApplications
+import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 
 set_option autoImplicit false
 

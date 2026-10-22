@@ -6,11 +6,10 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.Covering.EmbeddedProjection
 import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
-import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchInjection
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostCleanDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 
 open Set Topology
 

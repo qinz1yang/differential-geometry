@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeRegionJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimSmoothJN74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFrontierRelIntJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalDisksJN74

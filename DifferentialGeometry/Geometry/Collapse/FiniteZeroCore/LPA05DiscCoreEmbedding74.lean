@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceStandardParam
+import Mathlib
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 set_option autoImplicit false
 

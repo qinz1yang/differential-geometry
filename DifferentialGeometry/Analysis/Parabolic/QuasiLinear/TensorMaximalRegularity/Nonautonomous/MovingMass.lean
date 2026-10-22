@@ -1,6 +1,6 @@
+import Mathlib.Topology.MetricSpace.Contracting
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import Mathlib.Topology.MetricSpace.Contracting
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

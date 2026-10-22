@@ -1,6 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
-import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

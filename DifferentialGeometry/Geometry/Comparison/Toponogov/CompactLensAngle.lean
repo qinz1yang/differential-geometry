@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensAngle
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensAngle
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
 set_option autoImplicit false
 open Filter Set

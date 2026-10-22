@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortTopologyXPI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortSlimXPI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.ExtPortTopologyXPI
 
 set_option autoImplicit false
 

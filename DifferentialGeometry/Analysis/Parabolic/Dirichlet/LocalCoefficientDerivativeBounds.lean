@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientBounds
+import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
 
 noncomputable section
 

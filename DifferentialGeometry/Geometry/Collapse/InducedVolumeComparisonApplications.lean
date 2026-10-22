@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
 set_option autoImplicit false

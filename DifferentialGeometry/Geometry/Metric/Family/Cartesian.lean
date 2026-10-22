@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.WideAtC11V4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.PresentedStaticCapRestrictionC11RB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.HICompareC11V3
 
 set_option autoImplicit false
 

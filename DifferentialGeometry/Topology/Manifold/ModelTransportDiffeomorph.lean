@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
 set_option autoImplicit false
 noncomputable section

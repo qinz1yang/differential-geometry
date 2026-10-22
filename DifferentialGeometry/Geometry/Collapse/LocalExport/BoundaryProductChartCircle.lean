@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartRecord
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 set_option autoImplicit false
 

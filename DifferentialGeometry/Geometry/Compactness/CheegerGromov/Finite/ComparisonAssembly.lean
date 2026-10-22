@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.StageComparison
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Exhaustion
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 
 set_option autoImplicit false
 

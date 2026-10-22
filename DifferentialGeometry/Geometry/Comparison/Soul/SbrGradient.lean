@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 set_option autoImplicit false
 

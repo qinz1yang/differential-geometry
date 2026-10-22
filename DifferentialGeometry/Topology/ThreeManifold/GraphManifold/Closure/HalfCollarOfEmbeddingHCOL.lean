@@ -1,10 +1,6 @@
+import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.Manifold.ImmersionBoundaryOpenHCOL
 import DifferentialGeometry.Topology.Manifold.ImmersionPartialDiffeomorphHCOL
-import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
 
 set_option autoImplicit false

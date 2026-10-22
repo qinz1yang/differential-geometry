@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
 
 set_option autoImplicit false
 noncomputable section

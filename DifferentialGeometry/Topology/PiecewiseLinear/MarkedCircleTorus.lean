@@ -3,12 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSpine
 import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleSolidTorus
 import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexRefinement
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 
 open Set Topology
 

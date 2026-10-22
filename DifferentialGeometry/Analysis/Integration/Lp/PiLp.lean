@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.Analysis.Normed.Lp.PiLp
+import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
 
 noncomputable section
 open scoped ENNReal BigOperators

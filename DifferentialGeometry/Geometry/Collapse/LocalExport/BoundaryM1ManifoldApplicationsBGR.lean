@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryM1ManifoldBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningApplicationsBGR
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
+import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
+import DifferentialGeometry.Topology.Homology.SimplexBoundarySphereGenerator
 import DifferentialGeometry.Topology.Homology.TetrahedronSphereChain
 import DifferentialGeometry.Topology.Homology.TetrahedronSphereHomologyInverse
-import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoopRepresentation
 import DifferentialGeometry.Topology.Homology.TetrahedronSphereIdentification
-import DifferentialGeometry.Topology.Homology.SimplexBoundarySphereGenerator
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
+import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoopRepresentation
 
 noncomputable section
 

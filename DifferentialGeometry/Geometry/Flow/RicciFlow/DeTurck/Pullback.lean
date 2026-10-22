@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.VariationalFlow
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Naturality
-import DifferentialGeometry.Geometry.Metric.DeTurck.PullbackEvaluation
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.VariationalFlow
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
-import Mathlib.Analysis.Calculus.Deriv.Basic
 
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature

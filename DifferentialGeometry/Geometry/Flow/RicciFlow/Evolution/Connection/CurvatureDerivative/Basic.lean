@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.MetricCovariantDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

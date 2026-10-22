@@ -1,9 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutAlongTori
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

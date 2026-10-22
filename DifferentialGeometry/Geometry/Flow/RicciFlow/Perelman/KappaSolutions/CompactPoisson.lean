@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Analysis.Elliptic.Poisson
 
 set_option autoImplicit false

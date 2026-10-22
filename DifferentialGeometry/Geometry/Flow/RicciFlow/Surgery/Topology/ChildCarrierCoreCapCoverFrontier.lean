@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreComponentRetraction
-import DifferentialGeometry.Topology.Manifold.InteriorImage
 
 set_option autoImplicit false
 

@@ -1,17 +1,16 @@
-import DifferentialGeometry.Bundle.Equiv
-import DifferentialGeometry.Bundle.Hom.Trace
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Bundle.Zero
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Bundle.Frame
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Bundle.Frame
+import DifferentialGeometry.Bundle.Hom.Trace
 
 set_option autoImplicit false
 

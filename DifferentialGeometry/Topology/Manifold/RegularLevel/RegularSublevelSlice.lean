@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
 
 set_option autoImplicit false

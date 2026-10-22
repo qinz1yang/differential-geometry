@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.CriticalPointPerturbation
-import DifferentialGeometry.Topology.Morse.Hessian
-import DifferentialGeometry.Topology.Morse.Separable
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Analysis.Calculus.CriticalPointPerturbation
+import DifferentialGeometry.Topology.Morse.Hessian
+import DifferentialGeometry.Topology.Morse.Separable
 
 open scoped ContDiff Topology Manifold
 

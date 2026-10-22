@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbation
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Topology.Morse.RelativePerturbation
 
 set_option autoImplicit false
 noncomputable section

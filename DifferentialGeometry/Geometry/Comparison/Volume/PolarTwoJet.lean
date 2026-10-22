@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Data.Finset.Interval
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
+import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
 
 set_option autoImplicit false
 

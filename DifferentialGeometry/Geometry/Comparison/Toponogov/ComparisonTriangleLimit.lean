@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Topology.Order.Basic
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

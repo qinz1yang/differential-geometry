@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdWeakDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdWeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 
 noncomputable section
 

@@ -1,6 +1,9 @@
+import DifferentialGeometry.Topology.Manifold.CountableAtlas
+import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+import DifferentialGeometry.Topology.Manifold.SphereOrientation
 import DifferentialGeometry.Topology.ThreeManifold.CutCap
 import DifferentialGeometry.Topology.ThreeManifold.TubeFrameSign
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
 
 noncomputable section
 

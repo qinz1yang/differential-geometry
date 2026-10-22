@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesSeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesDisjoint
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesSeams
 
 set_option autoImplicit false
 

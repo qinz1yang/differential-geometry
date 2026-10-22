@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverGaussian
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
 
 set_option autoImplicit false
 

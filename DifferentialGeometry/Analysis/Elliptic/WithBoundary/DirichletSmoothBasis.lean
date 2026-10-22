@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Order.Filter.AtTopBot.Finset
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
 
 noncomputable section
 

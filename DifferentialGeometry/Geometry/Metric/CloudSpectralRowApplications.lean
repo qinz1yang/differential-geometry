@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.CloudSpectralRow
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+import Mathlib.Geometry.Euclidean.Projection
+import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+import Mathlib.MeasureTheory.Covering.Vitali
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 
 set_option autoImplicit false
 

@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Flow.TransverseReturns
 import Mathlib.Topology.Order.Compact
+import Mathlib.Dynamics.Flow
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 open Set
 

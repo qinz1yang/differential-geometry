@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphScale
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPruning
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
 
 set_option autoImplicit false
 

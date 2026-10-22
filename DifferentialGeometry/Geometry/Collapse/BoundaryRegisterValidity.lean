@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 
 set_option autoImplicit false
 

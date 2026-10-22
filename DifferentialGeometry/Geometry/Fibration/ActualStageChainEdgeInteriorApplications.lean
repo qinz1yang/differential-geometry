@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInterior
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeMarkerConvention
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
+import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopy
 
 set_option autoImplicit false
 

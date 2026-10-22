@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
 
 set_option autoImplicit false

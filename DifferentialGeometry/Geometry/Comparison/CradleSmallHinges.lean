@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 import DifferentialGeometry.Geometry.Comparison.CradleComparison
+import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 
 set_option autoImplicit false
 

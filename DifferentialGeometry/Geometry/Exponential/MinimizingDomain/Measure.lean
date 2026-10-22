@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Topology
 import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
+import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Topology
 
 set_option autoImplicit false
 

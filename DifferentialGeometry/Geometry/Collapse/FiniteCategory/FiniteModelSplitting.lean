@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 
 set_option autoImplicit false
 

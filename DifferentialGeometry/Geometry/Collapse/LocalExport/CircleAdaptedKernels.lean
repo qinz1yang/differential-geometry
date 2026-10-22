@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Collapse.CirclePacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
+import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 
 set_option autoImplicit false
 

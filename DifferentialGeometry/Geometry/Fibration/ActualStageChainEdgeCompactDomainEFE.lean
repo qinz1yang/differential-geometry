@@ -1,7 +1,10 @@
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FacePointEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSlimDescentEFE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSublevel
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeZeroFaceDescentEFE
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FacePointEFE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
 
 set_option autoImplicit false
 

@@ -3,18 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
-import DifferentialGeometry.Topology.SimplicialComplex.Incidence
-import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
 import Mathlib.Data.Fin.SuccPredOrder
 import Mathlib.Data.Prod.Lex
 import Mathlib.Data.Sum.Order
+import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
 
 open Set
 

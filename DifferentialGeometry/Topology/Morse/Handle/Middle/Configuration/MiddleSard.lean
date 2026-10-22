@@ -1,16 +1,15 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingField
-import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
-import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
-import DifferentialGeometry.Topology.Homology.Naturality
-import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
-import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
-import DifferentialGeometry.Topology.Homology.Local.LocalHomology
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
 import Mathlib.Topology.Instances.Matrix
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.CategoryTheory.Abelian.CommSq
+import Mathlib.Dynamics.OmegaLimit
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

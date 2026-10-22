@@ -3,12 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
+import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 
 open Set

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 
 section
 

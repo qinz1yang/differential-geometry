@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallModel
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceCellImage
 import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SourceTetraBuffer
 

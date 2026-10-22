@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.LeastRicciField
 import Mathlib.Topology.Connected.Basic
+import DifferentialGeometry.Geometry.Neck.Chart
 
 noncomputable section
 

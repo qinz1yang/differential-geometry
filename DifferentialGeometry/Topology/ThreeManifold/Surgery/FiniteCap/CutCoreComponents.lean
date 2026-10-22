@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Connected.LocallyConnected
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
 
 set_option autoImplicit false
 noncomputable section

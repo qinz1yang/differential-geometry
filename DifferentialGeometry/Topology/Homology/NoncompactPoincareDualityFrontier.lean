@@ -1,10 +1,11 @@
 import Mathlib.Topology.Compactification.OnePoint.Basic
-import DifferentialGeometry.Topology.Homology.CohomologyHomeomorphInvariance
-import DifferentialGeometry.Topology.Homology.HomologyTwoFrontier
-import DifferentialGeometry.Topology.Homology.SpherePuncture
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Topology.Homology.CohomologyHomeomorphInvariance
 
 noncomputable section
 

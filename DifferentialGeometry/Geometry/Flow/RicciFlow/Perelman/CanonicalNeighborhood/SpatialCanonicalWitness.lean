@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
+import DifferentialGeometry.Geometry.Neck.Spatial
 
 set_option autoImplicit false
 noncomputable section

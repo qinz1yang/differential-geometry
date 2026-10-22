@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.VariationalStrip
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 set_option autoImplicit false
 

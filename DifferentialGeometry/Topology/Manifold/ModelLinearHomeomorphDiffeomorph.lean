@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.ModelImmersion
 
 set_option autoImplicit false
 noncomputable section

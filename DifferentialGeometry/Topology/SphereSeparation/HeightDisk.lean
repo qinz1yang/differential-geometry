@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightSection
-import DifferentialGeometry.Topology.PlanarJordan.InnermostSmoothDisk
-import DifferentialGeometry.Topology.Handle.Embedding
 import DifferentialGeometry.Topology.Embedding.Graph
+import DifferentialGeometry.Topology.Handle.Embedding
+import DifferentialGeometry.Topology.PlanarJordan.InnermostSmoothDisk
+import DifferentialGeometry.Topology.SphereSeparation.HeightSection
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

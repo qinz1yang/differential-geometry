@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 import Mathlib.Analysis.Normed.Operator.Prod
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 
 set_option autoImplicit false
 

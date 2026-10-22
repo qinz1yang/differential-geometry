@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 import DifferentialGeometry.Geometry.Curvature.ScalarTrace

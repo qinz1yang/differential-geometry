@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SolutionInterfaces
 
 section
 

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 

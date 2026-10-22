@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -7,6 +6,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 
 set_option autoImplicit false
 

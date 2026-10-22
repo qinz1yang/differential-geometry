@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeDiskCoverageApplications
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollarApplications
-import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSmoothEFE
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
+import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 
 set_option autoImplicit false
 

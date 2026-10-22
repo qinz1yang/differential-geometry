@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Collapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionDomination
 import DifferentialGeometry.Geometry.Measure.ProductLevel
 import DifferentialGeometry.Geometry.Metric.WeakLength
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 noncomputable section

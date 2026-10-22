@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
+import Mathlib
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.ClosedBall
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 
 set_option autoImplicit false
 

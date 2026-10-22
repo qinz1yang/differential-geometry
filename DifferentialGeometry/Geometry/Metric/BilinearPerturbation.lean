@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 
 set_option autoImplicit false
 noncomputable section

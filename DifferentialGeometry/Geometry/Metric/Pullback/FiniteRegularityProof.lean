@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 
 set_option autoImplicit false
 noncomputable section

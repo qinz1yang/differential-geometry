@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverQuotient
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.Metric.Sphere.DeckGroup
 import DifferentialGeometry.Topology.Covering.FiniteDeckGroup
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverQuotient
 
 set_option autoImplicit false
 noncomputable section

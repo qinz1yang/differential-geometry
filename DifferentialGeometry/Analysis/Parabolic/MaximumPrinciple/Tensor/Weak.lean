@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Certification
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Continuation
-import DifferentialGeometry.Geometry.Operator.Heat.Tensor
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

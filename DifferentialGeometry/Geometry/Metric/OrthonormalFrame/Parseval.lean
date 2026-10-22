@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Tactic.Ring
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 

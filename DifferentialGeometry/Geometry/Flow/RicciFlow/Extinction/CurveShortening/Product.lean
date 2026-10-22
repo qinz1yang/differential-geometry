@@ -1,17 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Covering.AddCircleLift
-import DifferentialGeometry.Geometry.Connection.ProductAlongCurveInterior
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
+import DifferentialGeometry.Geometry.Connection.ProductAlongCurveInterior
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
+import DifferentialGeometry.Geometry.Metric.Quotient
+import DifferentialGeometry.Topology.Covering.AddCircleLift
+import DifferentialGeometry.Topology.Manifold.AddCircle
+import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 noncomputable section
 

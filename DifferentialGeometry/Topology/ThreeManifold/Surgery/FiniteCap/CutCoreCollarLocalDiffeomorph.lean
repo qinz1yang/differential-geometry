@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.LiftedChartLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreIntrinsicBoundary
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
 
 set_option autoImplicit false
 noncomputable section

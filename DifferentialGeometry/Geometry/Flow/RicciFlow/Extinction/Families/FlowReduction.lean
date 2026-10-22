@@ -1,8 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampLengthEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
 
 noncomputable section

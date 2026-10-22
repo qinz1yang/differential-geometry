@@ -1,10 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Group.Bounded
@@ -12,6 +9,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 
 open scoped ContDiff Manifold NNReal
 

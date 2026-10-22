@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.MetricDifference
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.HolderNorm
+import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+import DifferentialGeometry.Analysis.Sobolev.Tensor.MetricDifference
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

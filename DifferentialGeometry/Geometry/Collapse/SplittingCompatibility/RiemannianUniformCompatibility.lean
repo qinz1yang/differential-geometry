@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.UniformSplittingCompatibility
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
-import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+import DifferentialGeometry.Geometry.Metric.Approximation.UniformSplittingCompatibility
 
 set_option autoImplicit false
 

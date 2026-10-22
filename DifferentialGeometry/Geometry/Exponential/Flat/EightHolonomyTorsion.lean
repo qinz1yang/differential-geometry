@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EightDihedralRelations
 import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourTorsion
+import DifferentialGeometry.Geometry.Exponential.Flat.EightDihedralRelations
 import DifferentialGeometry.Geometry.Exponential.Flat.LargeHolonomyReduction
 
 set_option autoImplicit false

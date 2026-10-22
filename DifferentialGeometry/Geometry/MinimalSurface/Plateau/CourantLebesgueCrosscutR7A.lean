@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Complex.Isometry
+import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 set_option autoImplicit false
 noncomputable section

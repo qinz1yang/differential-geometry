@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
 set_option autoImplicit false
 

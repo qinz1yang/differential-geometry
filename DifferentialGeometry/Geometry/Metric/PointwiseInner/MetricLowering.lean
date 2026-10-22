@@ -1,8 +1,3 @@
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
@@ -12,6 +7,8 @@ import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 
 noncomputable section
 

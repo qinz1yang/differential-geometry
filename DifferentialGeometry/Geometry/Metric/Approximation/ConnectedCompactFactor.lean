@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
-import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

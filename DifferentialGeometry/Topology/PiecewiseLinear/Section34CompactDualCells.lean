@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualCover
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactGraphApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 
 open Set Topology
 

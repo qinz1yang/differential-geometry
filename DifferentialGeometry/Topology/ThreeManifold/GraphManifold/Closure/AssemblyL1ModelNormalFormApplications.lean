@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelNormalForm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1GluingSmoothApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelNormalForm
 
 set_option autoImplicit false
 

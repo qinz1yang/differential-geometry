@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.Ehresmann.BoundaryEndpointTransport
+import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
 import DifferentialGeometry.Topology.Ehresmann.SphereProductData
-import DifferentialGeometry.Topology.Ehresmann.SphereTube
 
 noncomputable section
 open Set Topology Manifold

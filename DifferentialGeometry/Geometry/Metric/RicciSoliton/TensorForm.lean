@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 
 set_option autoImplicit false
 

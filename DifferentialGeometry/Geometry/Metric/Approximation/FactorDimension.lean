@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
 import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.GraphManifold
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdUL
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdUL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdUL
 
 set_option autoImplicit false
 

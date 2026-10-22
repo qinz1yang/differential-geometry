@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskSublevelOED
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskSublevelOED
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTrivialization
 import DifferentialGeometry.Topology.Embedding.CrossModelLinearOCX
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 
 set_option autoImplicit false
 

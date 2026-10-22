@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SquareArc
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 
 set_option autoImplicit false
 

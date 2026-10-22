@@ -3,13 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetComponents
+import DifferentialGeometry.Topology.PiecewiseLinear.LevelSetOneManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskVocabulary
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.StdChart
 
 open Set Topology
 

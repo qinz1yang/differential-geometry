@@ -8,8 +8,8 @@ import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Instances.ZMultiples
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
 
 namespace DifferentialGeometry.Topology
 

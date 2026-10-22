@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
 
 noncomputable section
 

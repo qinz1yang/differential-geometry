@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
 import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
 
 namespace DifferentialGeometry.Topology.Engulfing

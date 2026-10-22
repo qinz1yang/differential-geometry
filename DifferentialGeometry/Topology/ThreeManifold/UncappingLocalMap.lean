@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
-import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
 import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
-import DifferentialGeometry.Topology.ThreeManifold.TubeReparametrization
-import DifferentialGeometry.Topology.ThreeManifold.UncappingSeam
 import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusGluing
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
+import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
+import DifferentialGeometry.Topology.ThreeManifold.UncappingSeam
 
 noncomputable section
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Homology.ContractibleCoverSignFunctional
-import DifferentialGeometry.Topology.Homology.TriangleRayComplement
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
+import DifferentialGeometry.Topology.Homology.ContractibleCoverSignFunctional
 import DifferentialGeometry.Topology.Homology.TriangleBoundary
 
 noncomputable section

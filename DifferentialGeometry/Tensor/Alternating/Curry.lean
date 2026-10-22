@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Alternating.Flip
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Alternating.Reindexing.Domain
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Decomposition
 import Mathlib.Analysis.Normed.Module.Alternating.Curry
 import Mathlib.LinearAlgebra.Alternating.DomCoprod
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.Tactic.Cases
+import DifferentialGeometry.Tensor.Alternating.Composition
+import DifferentialGeometry.Tensor.Alternating.Flip
+import DifferentialGeometry.Tensor.Alternating.Reindexing.Domain
+import DifferentialGeometry.Tensor.Alternating.Shuffle.Decomposition
 
 namespace ContinuousAlternatingMap
 

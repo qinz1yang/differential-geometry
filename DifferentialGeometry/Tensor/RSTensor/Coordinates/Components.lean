@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
 
 noncomputable section
 

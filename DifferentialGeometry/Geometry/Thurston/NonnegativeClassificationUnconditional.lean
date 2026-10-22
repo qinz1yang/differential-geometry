@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Closure
 
 set_option autoImplicit false
 

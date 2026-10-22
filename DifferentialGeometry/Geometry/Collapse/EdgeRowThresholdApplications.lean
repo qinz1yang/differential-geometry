@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
 
 set_option autoImplicit false

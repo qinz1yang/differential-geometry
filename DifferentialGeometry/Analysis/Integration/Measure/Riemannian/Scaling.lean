@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Metric.Scaling
 
 open DifferentialGeometry.Geometry.Curvature
 

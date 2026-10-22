@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+import DifferentialGeometry.Geometry.Metric.Euclidean
 
 set_option autoImplicit false
 

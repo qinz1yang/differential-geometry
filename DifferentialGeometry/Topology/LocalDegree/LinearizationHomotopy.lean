@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
 import Mathlib.Analysis.Calculus.FDeriv.Basic
+import DifferentialGeometry.Topology.LocalDegree.SphereMap
 
 set_option autoImplicit false
 

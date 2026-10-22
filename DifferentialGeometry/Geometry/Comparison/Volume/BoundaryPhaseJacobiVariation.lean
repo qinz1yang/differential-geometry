@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
 
 set_option autoImplicit false

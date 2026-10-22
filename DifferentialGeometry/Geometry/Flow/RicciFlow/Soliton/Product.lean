@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Operator.Product
+import DifferentialGeometry.Geometry.Metric.Pullback.Product
 
 set_option autoImplicit false
 noncomputable section

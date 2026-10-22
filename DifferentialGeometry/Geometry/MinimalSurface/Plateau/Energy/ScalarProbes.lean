@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
+import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 
 section

@@ -1,7 +1,6 @@
+import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
 
 noncomputable section
 

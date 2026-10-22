@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 
 set_option autoImplicit false
 noncomputable section

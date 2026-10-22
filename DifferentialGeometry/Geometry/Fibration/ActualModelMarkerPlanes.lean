@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
 import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
+import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
 
 set_option autoImplicit false
 

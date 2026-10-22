@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Homology.Relative.Excision
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import DifferentialGeometry.Topology.Homology.Relative.Excision
+import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 
 set_option autoImplicit false
 

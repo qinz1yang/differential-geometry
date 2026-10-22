@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 import Mathlib.Topology.Separation.Regular
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 
 set_option autoImplicit false
 

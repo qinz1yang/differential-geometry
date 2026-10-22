@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
 
 noncomputable section

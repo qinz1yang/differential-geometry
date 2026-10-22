@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideCapChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NeckBox
 import DifferentialGeometry.Topology.Manifold.CollarStretch
-import DifferentialGeometry.Topology.Handle.BallTwoDiskExtensionApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1NeckBox
 
 set_option autoImplicit false
 

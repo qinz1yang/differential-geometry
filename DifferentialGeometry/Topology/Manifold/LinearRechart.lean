@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Morse.Defs
 
 namespace DifferentialGeometry.Topology
 

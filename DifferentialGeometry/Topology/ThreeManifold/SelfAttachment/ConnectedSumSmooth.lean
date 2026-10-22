@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumOrientation
+import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumOrientation
 
 set_option autoImplicit false
 noncomputable section

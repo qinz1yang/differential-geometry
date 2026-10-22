@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
 
 noncomputable section
 

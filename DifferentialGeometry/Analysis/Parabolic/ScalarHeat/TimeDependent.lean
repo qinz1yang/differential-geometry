@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

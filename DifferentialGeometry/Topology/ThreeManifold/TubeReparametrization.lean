@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
 import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 set_option autoImplicit false
 noncomputable section

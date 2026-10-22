@@ -1,8 +1,8 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 noncomputable section
 

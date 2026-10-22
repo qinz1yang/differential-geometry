@@ -1,11 +1,10 @@
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+import DifferentialGeometry.Analysis.Calculus.Periodic.Convergence
 import DifferentialGeometry.Analysis.ODE.Flow.VariationalBounds
 import DifferentialGeometry.Analysis.ODE.Stability.Tube
-import DifferentialGeometry.Analysis.Calculus.Periodic.Convergence
 
 namespace DifferentialGeometry.Analysis.ODE.Flow
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
+import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 
 set_option autoImplicit false
 

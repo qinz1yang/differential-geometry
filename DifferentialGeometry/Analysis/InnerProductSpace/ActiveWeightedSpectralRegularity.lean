@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Normed.ActiveWeightedBounds
 import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
+import DifferentialGeometry.Analysis.Normed.ActiveWeightedBounds
 
 set_option autoImplicit false
 noncomputable section

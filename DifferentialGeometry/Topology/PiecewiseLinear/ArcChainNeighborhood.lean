@@ -3,10 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 
 open Set Filter

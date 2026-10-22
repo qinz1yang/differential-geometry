@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Conformal.Connection
+import DifferentialGeometry.Geometry.Metric.Conformal.Operators
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 set_option autoImplicit false

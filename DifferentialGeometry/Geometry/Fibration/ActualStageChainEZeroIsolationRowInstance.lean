@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroIsolationRow
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJAInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroIsolationRow
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Geometry.Connection.ModelNorm
+import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
 noncomputable section
 

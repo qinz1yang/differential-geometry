@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Bundle.Section
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersNear
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmoothV2
 
 set_option autoImplicit false
 

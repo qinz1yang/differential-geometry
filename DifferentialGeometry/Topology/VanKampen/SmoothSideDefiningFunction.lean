@@ -3,10 +3,9 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Handle.Manifold
 import Mathlib.Geometry.Manifold.Submersion
+import DifferentialGeometry.Topology.Handle.Manifold
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.RegularSublevelBoundary
 import DifferentialGeometry.Topology.Manifold.SmoothSignedClamp
 import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge

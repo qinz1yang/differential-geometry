@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 
 set_option autoImplicit false
 

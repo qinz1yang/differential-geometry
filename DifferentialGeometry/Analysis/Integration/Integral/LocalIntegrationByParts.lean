@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 
 noncomputable section
 

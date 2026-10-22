@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.UniformExponential
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 noncomputable section
 

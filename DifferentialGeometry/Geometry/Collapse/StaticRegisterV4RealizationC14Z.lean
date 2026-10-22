@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Realization
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Realization
 
 set_option autoImplicit false
 

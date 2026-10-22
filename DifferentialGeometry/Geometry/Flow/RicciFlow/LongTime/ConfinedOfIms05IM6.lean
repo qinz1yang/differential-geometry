@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorConfinementIM6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckMiddleSphereNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HtLeftCriterionIM6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskDistScaleIM6
 

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
 
 set_option autoImplicit false
 

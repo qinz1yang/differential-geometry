@@ -1,16 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-import DifferentialGeometry.Topology.Morse.InteriorRestriction
-import DifferentialGeometry.Topology.Morse.ExtremumChart
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Morse.BoundaryExcellent
-import DifferentialGeometry.Topology.Morse.Existence
-import DifferentialGeometry.Topology.Morse.CriticalFinite
-import DifferentialGeometry.Topology.Morse.Naturality
-import DifferentialGeometry.Topology.Manifold.Small
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Topology.Instances.Shrink
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
+import DifferentialGeometry.Topology.Morse.BoundaryExcellent
+import DifferentialGeometry.Topology.Morse.Existence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 
 set_option autoImplicit false
 

@@ -1,10 +1,27 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.DoubleEmbedding
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
+import DifferentialGeometry.Analysis.Integration.L2.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
+import DifferentialGeometry.Geometry.Boundary.InteriorCollar
+import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
 import DifferentialGeometry.Topology.Ehresmann.Interval
+import DifferentialGeometry.Topology.Ehresmann.RegularFiber
+import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
+import DifferentialGeometry.Topology.Manifold.OneManifold.DoubleEmbedding
+import DifferentialGeometry.Topology.Manifold.OneManifold.DoubleManifold
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 set_option autoImplicit false
 

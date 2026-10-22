@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChainBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreZeroFixBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 
 set_option autoImplicit false
 

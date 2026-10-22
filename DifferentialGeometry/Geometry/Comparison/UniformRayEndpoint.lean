@@ -1,10 +1,9 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
+import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
 import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
 import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
-import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
-import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
-import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
-import DifferentialGeometry.Analysis.Convex.HyperbolicSine
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 set_option autoImplicit false
 

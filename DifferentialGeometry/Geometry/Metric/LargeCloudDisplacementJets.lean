@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
+import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
 
 set_option autoImplicit false
 noncomputable section

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set Topology
 open scoped Manifold

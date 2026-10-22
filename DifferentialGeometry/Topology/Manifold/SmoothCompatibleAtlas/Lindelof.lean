@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.Compactness.Lindelof
+import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
 
 set_option autoImplicit false
 

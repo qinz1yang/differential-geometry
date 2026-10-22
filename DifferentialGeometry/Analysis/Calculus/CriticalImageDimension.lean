@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.CriticalHolder
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Analysis.Calculus.CriticalHolder
 import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc33
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainBasesKernel
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc33
 
 set_option autoImplicit false
 

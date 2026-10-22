@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
 
 open Set

@@ -1,4 +1,13 @@
-import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
+import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import DifferentialGeometry.Analysis.Calculus.SmoothMax
+import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
+import DifferentialGeometry.External.Schoenflies.Plane
 
 namespace Schoenflies
 

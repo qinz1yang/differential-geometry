@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmooth
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearMarkers
+import DifferentialGeometry.Geometry.Fibration.ActualStageSmooth
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgamePrime
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgameUnconditional
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 
 open DifferentialGeometry.Geometry.Curvature
 

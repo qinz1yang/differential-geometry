@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TerminalProfile
 import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatExponentialIntegral
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.TerminalProfile
 
 set_option autoImplicit false
 

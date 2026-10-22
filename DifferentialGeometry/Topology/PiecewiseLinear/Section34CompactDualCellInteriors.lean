@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactResidualRecognition
-import DifferentialGeometry.Topology.RegularClosed
 
 open Set Topology
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.TriangleEquality
 
 namespace DifferentialGeometry.Geometry.Riemannian
 

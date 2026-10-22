@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKyFan
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanSupport
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKyFan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanSupport
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Geometry.Connection.ModelNorm
+import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
 noncomputable section
 

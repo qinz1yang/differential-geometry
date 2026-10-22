@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Bundle.Hom
 import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 noncomputable section
 open Bundle Set Filter

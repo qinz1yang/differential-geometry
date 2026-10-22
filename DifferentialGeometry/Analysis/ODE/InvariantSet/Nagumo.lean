@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.ODE.Gronwall
+import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
 
 open Filter Set
 open scoped Topology NNReal RealInnerProductSpace

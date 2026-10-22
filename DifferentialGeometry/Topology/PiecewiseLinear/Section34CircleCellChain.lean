@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeDerivedCells
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
 
 open Set
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivatives
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 set_option autoImplicit false
 

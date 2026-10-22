@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.TangentCone
-import DifferentialGeometry.Geometry.Metric.OpenDirections
 import DifferentialGeometry.Geometry.Metric.EuclideanConeIsometry
+import DifferentialGeometry.Geometry.Metric.OpenDirections
+import DifferentialGeometry.Geometry.Metric.TangentCone
 
 set_option autoImplicit false
 

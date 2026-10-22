@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitProjective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSphereCutInterval
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormSplitProjective
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 
 set_option autoImplicit false
 

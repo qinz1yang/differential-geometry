@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 set_option autoImplicit false
 

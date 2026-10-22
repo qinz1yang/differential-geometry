@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
@@ -9,6 +7,9 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+import DifferentialGeometry.Topology.Morse.Defs
 
 namespace DifferentialGeometry.Topology
 

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
 import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConjugate
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
 
 set_option autoImplicit false
 

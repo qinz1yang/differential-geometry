@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SphereDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
 open Set Topology
 

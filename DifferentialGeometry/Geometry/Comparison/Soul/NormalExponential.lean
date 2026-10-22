@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
 
 set_option autoImplicit false

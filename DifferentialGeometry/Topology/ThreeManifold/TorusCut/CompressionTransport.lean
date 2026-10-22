@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 
 set_option autoImplicit false
 

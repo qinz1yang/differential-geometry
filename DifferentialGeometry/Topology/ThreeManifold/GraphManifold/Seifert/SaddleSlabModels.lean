@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Morse.Hessian
 import DifferentialGeometry.Topology.Manifold.Orientation.SurfaceFrame
+import DifferentialGeometry.Topology.Morse.Hessian
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 
 set_option autoImplicit false
 

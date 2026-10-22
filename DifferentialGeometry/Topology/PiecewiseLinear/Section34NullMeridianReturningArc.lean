@@ -1,4 +1,13 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34NullMeridianReturningDisk
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalSeamRotation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianBigonArc
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianBigonLift
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianBigonStrip
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianLocalHeightSides
 
 open Set Topology
 

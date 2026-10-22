@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
 
 set_option autoImplicit false
 

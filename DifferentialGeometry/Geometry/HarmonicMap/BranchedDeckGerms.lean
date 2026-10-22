@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import Mathlib.Topology.Algebra.GroupWithZero
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 set_option autoImplicit false
 noncomputable section

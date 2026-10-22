@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvatureApplications
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 
 set_option autoImplicit false
 

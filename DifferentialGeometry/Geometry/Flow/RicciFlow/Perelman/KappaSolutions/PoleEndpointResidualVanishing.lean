@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalIntegrability
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GradientIntegralLinearity
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.CompactBounds
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.SpacetimeLipschitz
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
-import DifferentialGeometry.Geometry.Measure.ManifoldRademacher
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GradientIntegralLinearity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalIntegrability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalLipschitz
+import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.CompactBounds
+import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.SpacetimeLipschitz
+import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
 
 set_option autoImplicit false
 

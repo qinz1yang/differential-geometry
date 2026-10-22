@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Topology.Sequences.NestedSubsequence
 
 set_option autoImplicit false
 

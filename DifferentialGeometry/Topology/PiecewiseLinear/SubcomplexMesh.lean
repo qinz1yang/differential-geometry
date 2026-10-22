@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
 import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set Metric

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Attachment.Basic
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.Attachment.Basic
 
 set_option autoImplicit false
 noncomputable section

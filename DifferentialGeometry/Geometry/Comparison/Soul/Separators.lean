@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.ShavingChain
 import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
+import DifferentialGeometry.Geometry.Comparison.Soul.ShavingChain
 
 set_option autoImplicit false
 noncomputable section

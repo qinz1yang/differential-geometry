@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Planar.SlitSeamCharts
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.Planar.SlitSeamCharts
 
 noncomputable section
 set_option autoImplicit false

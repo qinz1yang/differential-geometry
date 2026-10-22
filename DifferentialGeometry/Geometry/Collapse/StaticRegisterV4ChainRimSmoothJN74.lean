@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimSmoothGenJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCircleTrivAtOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRimBaseJN74
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimSmoothGenJN74
 
 set_option autoImplicit false
 

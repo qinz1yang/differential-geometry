@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
 
 noncomputable section
 open MeasureTheory Set Filter

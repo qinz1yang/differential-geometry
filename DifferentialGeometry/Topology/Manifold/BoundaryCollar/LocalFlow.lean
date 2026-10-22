@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlow
+import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff

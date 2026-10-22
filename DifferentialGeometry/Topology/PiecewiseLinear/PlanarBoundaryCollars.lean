@@ -3,10 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Topology.Compactness.Compact
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import Mathlib.Topology.Compactness.Compact
 
 open Set Topology
 

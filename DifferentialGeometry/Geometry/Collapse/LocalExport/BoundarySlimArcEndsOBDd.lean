@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSharedEndOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFreeEndOBDd
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPieceExit74
 
 set_option autoImplicit false

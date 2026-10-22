@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
 
 noncomputable section
 

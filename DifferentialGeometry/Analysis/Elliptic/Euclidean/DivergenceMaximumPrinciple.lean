@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
 import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
 import DifferentialGeometry.Topology.MetricSpace.ClosedBallRelativeDomain
-import DifferentialGeometry.External.DeGiorgi.Localization
 
 section
 

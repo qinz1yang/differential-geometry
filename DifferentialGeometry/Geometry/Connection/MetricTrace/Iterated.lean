@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 
 set_option autoImplicit false
 

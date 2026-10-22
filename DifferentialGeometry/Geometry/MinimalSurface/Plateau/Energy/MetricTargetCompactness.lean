@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
-import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
 import Mathlib.Topology.MetricSpace.ProperSpace
+import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
+import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
 
 section
 

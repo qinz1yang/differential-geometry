@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
 
 set_option autoImplicit false
 

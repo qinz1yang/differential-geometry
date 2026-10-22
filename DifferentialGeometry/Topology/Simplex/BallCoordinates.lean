@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 
 set_option autoImplicit false
 

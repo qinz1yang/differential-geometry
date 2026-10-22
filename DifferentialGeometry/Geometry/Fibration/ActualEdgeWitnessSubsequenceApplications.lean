@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeWitnessSubsequence
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphBlocks
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeWitnessSubsequence
 
 set_option autoImplicit false
 

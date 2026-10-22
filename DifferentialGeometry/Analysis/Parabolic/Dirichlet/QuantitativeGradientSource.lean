@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSourceBound
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSourceBound
 
 noncomputable section
 

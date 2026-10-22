@@ -3,12 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCap
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainLocalPolyhedral
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCap
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCoordinates
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCylinder
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTails
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
 
 open Set Topology
 

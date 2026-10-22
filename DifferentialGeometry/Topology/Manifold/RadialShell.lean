@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.SphereDirection
 
 noncomputable section
 open Set Metric Manifold Module

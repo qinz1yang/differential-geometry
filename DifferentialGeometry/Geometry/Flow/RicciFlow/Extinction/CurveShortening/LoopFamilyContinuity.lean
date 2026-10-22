@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
 
 noncomputable section
 

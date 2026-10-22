@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise352Producer
 
 open Set Topology

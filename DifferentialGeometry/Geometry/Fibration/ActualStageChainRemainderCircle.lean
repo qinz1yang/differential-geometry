@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimExclusionM2
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleCover
-import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
-import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusions
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1
 
 set_option autoImplicit false
 

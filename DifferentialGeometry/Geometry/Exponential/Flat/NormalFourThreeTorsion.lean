@@ -1,5 +1,5 @@
+import Mathlib.GroupTheory.IndexNormal
 import DifferentialGeometry.Geometry.Exponential.Flat.NormalKleinThreeTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
 
 set_option autoImplicit false
 

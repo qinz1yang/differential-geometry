@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.FirstExit
 import DifferentialGeometry.Topology.Compactness.ConvergentFamily
 import DifferentialGeometry.Topology.Embedding.Frontier
+import DifferentialGeometry.Topology.FirstExit
 
 set_option autoImplicit false
 open Set Filter

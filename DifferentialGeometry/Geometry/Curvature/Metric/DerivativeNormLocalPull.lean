@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false

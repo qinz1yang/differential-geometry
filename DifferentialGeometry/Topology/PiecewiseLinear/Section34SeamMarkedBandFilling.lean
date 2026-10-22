@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedFillingSeamNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ActualCollaredFillingCylinder
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ActualSeamCorrection
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedFillingSeamNeighborhood
 
 open Set Topology
 

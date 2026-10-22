@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedArmCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedArmCapture
 
 section
 noncomputable section

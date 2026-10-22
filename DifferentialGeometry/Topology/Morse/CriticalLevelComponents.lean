@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Connected.ComponentIn
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Components
 import DifferentialGeometry.Topology.Morse.CriticalExtrema
-import DifferentialGeometry.Topology.Connected.ComponentIn
 import DifferentialGeometry.Topology.Order.LocalExtrema
 
 open Set

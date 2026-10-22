@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Extension
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Extension
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
 
 set_option autoImplicit false
 

@@ -1,6 +1,16 @@
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Piecewise
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
 
 noncomputable section
 

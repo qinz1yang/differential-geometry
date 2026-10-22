@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Exponential.LocalDiffeomorphism
 import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 
 open DifferentialGeometry.Geometry.Curvature

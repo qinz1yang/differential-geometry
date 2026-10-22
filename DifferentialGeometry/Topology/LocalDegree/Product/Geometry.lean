@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+import DifferentialGeometry.Topology.LocalDegree.SphereMap
 import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry
 
 set_option autoImplicit false

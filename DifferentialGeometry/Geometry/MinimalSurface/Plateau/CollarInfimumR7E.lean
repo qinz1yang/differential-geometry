@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyR7E
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyR7E
 
 set_option autoImplicit false
 noncomputable section

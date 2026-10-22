@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ExteriorCollarCrossings
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredFillingCylinderSquare
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ExteriorCollarCrossings
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PlanarDiskBoundary
 
 open Set

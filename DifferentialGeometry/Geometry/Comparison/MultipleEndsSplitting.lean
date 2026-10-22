@@ -1,7 +1,7 @@
+import Mathlib.Topology.Connected.PathConnected
 import DifferentialGeometry.Geometry.Comparison.LineSplitting
 import DifferentialGeometry.Topology.MetricSpace.GeodesicLine
 import DifferentialGeometry.Topology.MetricSpace.LpProductEnds
-import Mathlib.Topology.Connected.PathConnected
 
 set_option autoImplicit false
 

@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
-import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
+import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
-import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
+import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.LocalAtTarget
+import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 
 set_option autoImplicit false
 

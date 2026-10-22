@@ -3,13 +3,10 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereCut
-import DifferentialGeometry.Topology.PiecewiseLinear.RegionCellPush
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 import DifferentialGeometry.Topology.ClosedBallImage
+import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 import DifferentialGeometry.Topology.Simplex.NormedBall
 
 open Set Topology

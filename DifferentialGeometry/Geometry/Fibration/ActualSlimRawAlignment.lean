@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSupportRows
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 import DifferentialGeometry.Geometry.Collapse.SlimGraphPacket
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+import DifferentialGeometry.Geometry.Fibration.ActualSupportRows
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
-import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false

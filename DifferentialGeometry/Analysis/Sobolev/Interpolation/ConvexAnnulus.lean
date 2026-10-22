@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
 
 section
 

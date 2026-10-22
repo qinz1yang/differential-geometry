@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
 
 noncomputable section

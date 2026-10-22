@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
+import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 
 set_option autoImplicit false
 open Set Metric Filter

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Homology.CubeBoundaryFaceChain
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 
 noncomputable section

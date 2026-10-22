@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Attachment.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Attachment.Basic
 
 set_option autoImplicit false
 

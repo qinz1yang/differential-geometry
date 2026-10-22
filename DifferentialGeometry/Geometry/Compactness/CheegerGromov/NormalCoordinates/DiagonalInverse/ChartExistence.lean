@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.MetricBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.ChartEndpoint
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.SymmetricFlow
+import DifferentialGeometry.Geometry.Exponential.NormalBall.MetricBounds
+import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
 noncomputable section
 open Set Bundle Manifold

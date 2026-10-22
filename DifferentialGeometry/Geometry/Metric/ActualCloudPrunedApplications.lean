@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.ActualCloudSupportScale
-import DifferentialGeometry.Geometry.Metric.ActualCloudPrunedPlanes
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.ActualCloudPrunedPlanes
+import DifferentialGeometry.Geometry.Metric.ActualCloudSupportScale
 
 set_option autoImplicit false
 noncomputable section

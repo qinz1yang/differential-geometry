@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.InterpolationBounds
+import DifferentialGeometry.Geometry.Metric.CompactDerivative
 import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+import DifferentialGeometry.Geometry.Metric.InterpolationBounds
 
 noncomputable section
 

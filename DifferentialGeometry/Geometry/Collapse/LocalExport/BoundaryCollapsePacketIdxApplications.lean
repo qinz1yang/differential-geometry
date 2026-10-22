@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 set_option autoImplicit false
 

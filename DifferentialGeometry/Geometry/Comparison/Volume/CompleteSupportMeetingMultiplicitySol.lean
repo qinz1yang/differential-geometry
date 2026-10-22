@@ -1,8 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
 import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 
 set_option autoImplicit false
 

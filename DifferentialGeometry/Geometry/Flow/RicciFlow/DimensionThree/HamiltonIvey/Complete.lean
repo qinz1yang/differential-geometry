@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
-import DifferentialGeometry.Analysis.Spectral.CurvatureOperatorSpectrum
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTracePullback
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Geometry.Connection.ModelNorm
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HamiltonIvey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
-import DifferentialGeometry.Bundle.Hom.Trace
 import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorTracePullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
+import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set

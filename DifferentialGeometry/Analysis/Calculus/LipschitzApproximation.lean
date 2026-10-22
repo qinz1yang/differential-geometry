@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 import Mathlib.Topology.MetricSpace.Lipschitz
+import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 
 open scoped ContDiff NNReal
 

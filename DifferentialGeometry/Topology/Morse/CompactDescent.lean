@@ -3,11 +3,20 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.ConnectingOrbit
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Diffeomorph.Flow
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.Topology.Homotopy.Equiv
+import DifferentialGeometry.Topology.Diffeomorph.Flow
+import DifferentialGeometry.Topology.Morse.ConnectingOrbit
+import DifferentialGeometry.Topology.Morse.Defs
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

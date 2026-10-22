@@ -3,20 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.Connected.SeparatorLocation
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.Closure
 import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise308NestedShell
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Closure
 
 open Set Topology
 open scoped ContinuousMap

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRankTwoKernelsORK
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCbaseDomainOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRankTwoKernelsORK
 
 set_option autoImplicit false
 

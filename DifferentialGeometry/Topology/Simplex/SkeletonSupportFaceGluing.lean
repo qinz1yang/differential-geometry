@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Skeleton
-import DifferentialGeometry.Topology.ClosedCover
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.ClosedCover
+import DifferentialGeometry.Topology.Simplex.Skeleton
 
 noncomputable section
 

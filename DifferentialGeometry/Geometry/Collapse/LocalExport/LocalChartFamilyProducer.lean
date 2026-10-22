@@ -1,5 +1,8 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 
 set_option autoImplicit false
 

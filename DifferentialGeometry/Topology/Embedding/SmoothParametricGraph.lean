@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
-import DifferentialGeometry.Topology.Embedding.ParametricGraph
-import DifferentialGeometry.Topology.Embedding.Retraction
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+import DifferentialGeometry.Topology.Embedding.Extension
+import DifferentialGeometry.Topology.Embedding.FiniteDimension
+import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import DifferentialGeometry.Topology.Embedding.ParametricGraph
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 open scoped ContDiff Manifold Topology
 

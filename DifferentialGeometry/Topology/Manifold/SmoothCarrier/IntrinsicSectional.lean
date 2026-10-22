@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalMetric
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalMetric
 
 set_option autoImplicit false
 

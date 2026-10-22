@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameMetricInverse
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import Mathlib.Algebra.MvPolynomial.Derivation
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.MvPolynomial.Rename
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameMetricInverse
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
+import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
 
 set_option autoImplicit false
 

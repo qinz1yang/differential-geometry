@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.CylindricalChain
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+import DifferentialGeometry.Topology.VanKampen.CylindricalChain
 
 noncomputable section
 

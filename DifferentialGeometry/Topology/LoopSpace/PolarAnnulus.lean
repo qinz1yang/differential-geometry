@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 import DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
+import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 
 noncomputable section
 

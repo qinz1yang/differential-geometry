@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
 
 noncomputable section
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.GroupAction.Quotient
-import DifferentialGeometry.Topology.Manifold.Quotient
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 noncomputable section
 

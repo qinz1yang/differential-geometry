@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
+import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRank
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualSlimRank
 
 set_option autoImplicit false
 

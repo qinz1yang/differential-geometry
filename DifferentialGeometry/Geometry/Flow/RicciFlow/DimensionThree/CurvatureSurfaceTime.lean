@@ -1,14 +1,10 @@
 import Mathlib.Analysis.Convex.Topology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLineFamily
-import DifferentialGeometry.Geometry.Curvature.LocalProduct
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ParallelLineSplitting
 
 noncomputable section
 

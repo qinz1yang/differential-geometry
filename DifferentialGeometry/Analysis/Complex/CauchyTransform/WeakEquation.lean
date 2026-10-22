@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.FundamentalSolution
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.FundamentalSolution
 
 set_option autoImplicit false
 

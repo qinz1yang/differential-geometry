@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFaceStability
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 
 open Set Topology
 

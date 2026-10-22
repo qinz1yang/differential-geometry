@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 
 noncomputable section
 

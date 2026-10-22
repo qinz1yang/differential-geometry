@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorFillingQuadrantRegions
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskComponents
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
 
 open Set Topology

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
+import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
 set_option autoImplicit false
 noncomputable section

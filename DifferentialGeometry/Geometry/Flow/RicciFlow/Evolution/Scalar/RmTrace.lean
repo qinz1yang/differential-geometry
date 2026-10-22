@@ -1,3 +1,5 @@
+import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
 
 open DifferentialGeometry.RicciFlow

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLinkValues74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutChoice
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSmoothBases
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSmoothBasesEuclid
 

@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.Perturbation
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.Perturbation
+import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.JinvContinuity
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

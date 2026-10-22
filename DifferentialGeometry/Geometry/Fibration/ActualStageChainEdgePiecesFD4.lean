@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimFullRowZSP35
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
 
 set_option autoImplicit false

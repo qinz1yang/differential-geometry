@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartHessianBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCoefficientConvergence
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCoefficientConvergence
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartHessianBounds
 
 noncomputable section
 

@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCompatibleBackwardFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalNonnegativeCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 
 set_option autoImplicit false
 noncomputable section

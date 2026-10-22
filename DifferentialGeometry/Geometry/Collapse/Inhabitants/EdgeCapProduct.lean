@@ -1,17 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSurface
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Topology.Manifold.LinearRechart
-import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+import DifferentialGeometry.Topology.Manifold.LinearRechart
 
 set_option autoImplicit false
 

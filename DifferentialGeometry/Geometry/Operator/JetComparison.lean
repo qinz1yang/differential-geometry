@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.MetricComparison
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+import DifferentialGeometry.Geometry.Operator.MetricComparison
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness

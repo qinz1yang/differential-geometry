@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalRicciHessian
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
 import DifferentialGeometry.Tensor.Coordinates.Field
 
 set_option autoImplicit false

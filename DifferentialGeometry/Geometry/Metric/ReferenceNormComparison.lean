@@ -1,9 +1,9 @@
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 set_option autoImplicit false
 noncomputable section

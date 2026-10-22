@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Connected.BallComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set Metric
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcsR3AW
+import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipalR3AW
 
 set_option autoImplicit false
 

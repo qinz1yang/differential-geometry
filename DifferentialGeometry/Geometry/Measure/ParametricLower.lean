@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 
 set_option autoImplicit false
 

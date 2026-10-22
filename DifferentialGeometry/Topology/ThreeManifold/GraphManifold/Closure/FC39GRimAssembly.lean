@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChartBindingApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimCircleRegionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRoundApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEdgeCircleApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChartBindingApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0AdaptedV2
 
 set_option autoImplicit false
 

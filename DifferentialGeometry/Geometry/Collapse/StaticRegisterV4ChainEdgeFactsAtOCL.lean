@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierCrossKind74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsOfRows74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
+import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
 
 set_option autoImplicit false
 

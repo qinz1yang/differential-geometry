@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
 import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 
 noncomputable section

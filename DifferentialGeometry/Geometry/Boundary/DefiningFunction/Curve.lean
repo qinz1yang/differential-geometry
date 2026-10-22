@@ -1,8 +1,21 @@
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.Metrizable
+import Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import Mathlib.RingTheory.Derivation.Lie
+import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
 
 set_option autoImplicit false
 

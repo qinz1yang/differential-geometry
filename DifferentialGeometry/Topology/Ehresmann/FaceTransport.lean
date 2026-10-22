@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.BandMargin
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
+import DifferentialGeometry.Topology.Ehresmann.SmoothLift
 
 set_option autoImplicit false
 

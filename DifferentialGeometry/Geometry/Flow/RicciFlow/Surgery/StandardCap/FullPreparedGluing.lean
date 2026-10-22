@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteFullWitnessMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteCapFullMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FiniteGluedMetric
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteFullWitnessMap
 
 set_option autoImplicit false
 noncomputable section

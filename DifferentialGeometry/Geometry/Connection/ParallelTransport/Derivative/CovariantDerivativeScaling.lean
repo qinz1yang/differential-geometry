@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 set_option autoImplicit false
 

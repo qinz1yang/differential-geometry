@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
 import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
 import DifferentialGeometry.Geometry.Operator.CutoffSupport
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 noncomputable section
 

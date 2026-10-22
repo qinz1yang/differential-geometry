@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Convex
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
 
 section
 

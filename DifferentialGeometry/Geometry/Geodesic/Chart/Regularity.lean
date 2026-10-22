@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.Regularity.SecondOrderBootstrap
 import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

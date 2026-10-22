@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialExtension
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
+import DifferentialGeometry.Topology.LoopSpace.RadialExtension
 
 noncomputable section
 

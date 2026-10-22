@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Handle.SphereNormalization
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
 
 set_option autoImplicit false

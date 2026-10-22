@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import DifferentialGeometry.Geometry.Boundary.Model.Basic
 
 noncomputable section
 open Set Function Topology

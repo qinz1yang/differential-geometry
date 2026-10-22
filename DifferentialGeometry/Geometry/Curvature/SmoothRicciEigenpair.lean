@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Eigenpair
 import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+import DifferentialGeometry.Geometry.Metric.Eigenpair
 
 noncomputable section
 open Set Bundle

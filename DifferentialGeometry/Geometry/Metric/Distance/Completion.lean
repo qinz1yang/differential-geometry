@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Metric.Distance.PathLength
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.MetricSpace.Completion
+import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+import DifferentialGeometry.Geometry.Metric.Distance.PathLength
+import DifferentialGeometry.Geometry.Metric.Segment
+import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 
 set_option autoImplicit false
 noncomputable section

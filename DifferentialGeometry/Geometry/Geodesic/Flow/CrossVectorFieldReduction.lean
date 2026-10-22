@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.VectorField
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 
 open DifferentialGeometry.Geometry.Curvature
 

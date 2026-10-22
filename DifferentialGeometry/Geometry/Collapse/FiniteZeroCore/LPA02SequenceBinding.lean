@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 
 set_option autoImplicit false
 

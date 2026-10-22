@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
-import DifferentialGeometry.Analysis.Complex.Beltrami.AnalyticCoordinates
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 
 section

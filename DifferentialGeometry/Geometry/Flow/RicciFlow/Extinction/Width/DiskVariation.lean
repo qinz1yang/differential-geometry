@@ -1,16 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.DiskBoundary
-import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
-import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
+import DifferentialGeometry.Geometry.Curvature.DiskBoundary
+import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
+import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 
 noncomputable section
 

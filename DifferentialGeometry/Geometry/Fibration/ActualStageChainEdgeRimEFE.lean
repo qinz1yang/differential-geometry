@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornersEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainCircleBundleBaseEFE
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
 
 set_option autoImplicit false
 

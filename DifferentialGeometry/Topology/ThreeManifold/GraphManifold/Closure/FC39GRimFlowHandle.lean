@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
-import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 

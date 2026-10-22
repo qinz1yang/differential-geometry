@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TangentScaling
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+import DifferentialGeometry.Geometry.Metric.TangentScaling
 
 noncomputable section
 

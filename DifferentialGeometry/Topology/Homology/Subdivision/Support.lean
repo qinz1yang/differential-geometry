@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Homotopy
 import DifferentialGeometry.Topology.Homology.SmallChains
+import DifferentialGeometry.Topology.Homology.Subdivision.Homotopy
 
 set_option autoImplicit false
 

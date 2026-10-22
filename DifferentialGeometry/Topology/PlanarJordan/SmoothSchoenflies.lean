@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Planar.PolygonDisk
 import DifferentialGeometry.Topology.Planar.CanonicalRounding
+import DifferentialGeometry.Topology.Planar.PolygonDisk
 import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 
 open Set Metric

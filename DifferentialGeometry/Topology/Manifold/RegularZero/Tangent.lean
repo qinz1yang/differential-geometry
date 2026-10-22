@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
 
 set_option autoImplicit false
 noncomputable section

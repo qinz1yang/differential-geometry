@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Comparison.LineDistance
 import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.BumpPartitionDerivative
 import DifferentialGeometry.Topology.Combinatorics.LineMultiplicity
+import DifferentialGeometry.Topology.Manifold.BumpPartitionDerivative
 
 noncomputable section
 open Set Filter Topology

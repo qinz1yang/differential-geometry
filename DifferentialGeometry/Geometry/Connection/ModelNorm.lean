@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.HomModelNorm
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Metric.HomModelNorm
 
 noncomputable section
 

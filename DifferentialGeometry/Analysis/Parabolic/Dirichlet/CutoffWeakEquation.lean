@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
 
 noncomputable section

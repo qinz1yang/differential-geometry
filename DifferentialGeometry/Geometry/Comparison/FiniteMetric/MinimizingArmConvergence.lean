@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerUniqueness
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
+import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 
 set_option autoImplicit false
 

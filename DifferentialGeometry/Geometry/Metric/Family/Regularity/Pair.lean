@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 
 open DifferentialGeometry.Geometry.Curvature
 

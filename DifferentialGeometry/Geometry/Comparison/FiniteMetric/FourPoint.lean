@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 set_option autoImplicit false
 

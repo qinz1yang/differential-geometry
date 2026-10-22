@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate6bJN74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimM2DomainZSP35
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeSetEqOCL
 
 set_option autoImplicit false
 

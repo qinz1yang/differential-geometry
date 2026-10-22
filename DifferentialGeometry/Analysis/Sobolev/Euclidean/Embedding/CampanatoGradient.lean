@@ -1,10 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
-import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
-import DifferentialGeometry.External.DeGiorgi.Poincare
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
 import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
-import Mathlib.MeasureTheory.Measure.OpenPos
 
 noncomputable section
 

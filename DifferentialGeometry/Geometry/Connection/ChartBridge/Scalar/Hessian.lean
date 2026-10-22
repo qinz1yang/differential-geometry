@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Bundle.SmoothScalarGerm
 import Mathlib.Analysis.Calculus.FDeriv.Congr
+import DifferentialGeometry.Bundle.SmoothScalarGerm
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

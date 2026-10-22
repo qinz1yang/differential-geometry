@@ -1,4 +1,3 @@
-import DifferentialGeometry.External.DeGiorgi.Localization
 import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
 
 set_option autoImplicit false

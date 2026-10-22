@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.Innermost
 import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+import DifferentialGeometry.Topology.SphereSeparation.Innermost
 import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 
 section
 

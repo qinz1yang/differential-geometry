@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothQuotient
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 import DifferentialGeometry.Topology.Morse.CriticalPoint
 
 noncomputable section

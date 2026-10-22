@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
 import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
 import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 namespace DifferentialGeometry.MetricGeometry

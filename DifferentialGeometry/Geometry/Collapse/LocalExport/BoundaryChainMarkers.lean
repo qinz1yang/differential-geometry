@@ -1,7 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmoothV2
-import DifferentialGeometry.Geometry.Metric.ActualStageMarkersUnrolled
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmallMarkers
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.Eigenspace.FixedSubspace
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalProjectionSpan
+import DifferentialGeometry.Tensor.LinearAlgebra.Eigenspace.FixedSubspace
 
 set_option autoImplicit false
 

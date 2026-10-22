@@ -1,5 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
 import DifferentialGeometry.Topology.Manifold.BallChartAffine
-import DifferentialGeometry.Topology.Manifold.BallChartModelIsotopy
+import DifferentialGeometry.Topology.Manifold.BallChartScale
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionOrientation
 
 set_option autoImplicit false

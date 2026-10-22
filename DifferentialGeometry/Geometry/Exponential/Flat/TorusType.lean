@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.Quotient
 
 set_option autoImplicit false
 

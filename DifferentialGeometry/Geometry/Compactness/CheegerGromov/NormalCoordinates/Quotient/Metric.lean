@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Smooth
-import DifferentialGeometry.Topology.Manifold.OpenTransitionDerivative
-import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
 import DifferentialGeometry.Geometry.Metric.ChartGluing
+import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
+import DifferentialGeometry.Topology.Manifold.OpenTransitionDerivative
 
 section
 

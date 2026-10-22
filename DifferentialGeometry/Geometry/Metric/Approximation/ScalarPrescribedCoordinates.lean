@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedCoordinateConvergence
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedCoordinateConvergence
 
 set_option autoImplicit false
 

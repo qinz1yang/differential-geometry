@@ -1,7 +1,6 @@
+import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+import DifferentialGeometry.Topology.Ehresmann.SmoothLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 set_option autoImplicit false
 

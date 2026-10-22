@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 
 set_option autoImplicit false
 

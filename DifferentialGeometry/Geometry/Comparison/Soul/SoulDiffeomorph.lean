@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
+import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 
 set_option autoImplicit false
 noncomputable section

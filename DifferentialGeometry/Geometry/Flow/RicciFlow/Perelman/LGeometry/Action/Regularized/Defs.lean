@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 
 set_option autoImplicit false
 

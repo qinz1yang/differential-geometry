@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions_X127_R17b
 import DifferentialGeometry.Geometry.Thurston.QuaternionPrismFaithful_X127_R7b
 
 set_option autoImplicit false

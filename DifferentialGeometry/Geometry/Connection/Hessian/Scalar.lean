@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
 
 noncomputable section
 

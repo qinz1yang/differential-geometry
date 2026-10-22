@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+import Mathlib.Analysis.Convex.Cone.InnerDual
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.IntrinsicComparison
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 set_option autoImplicit false
 

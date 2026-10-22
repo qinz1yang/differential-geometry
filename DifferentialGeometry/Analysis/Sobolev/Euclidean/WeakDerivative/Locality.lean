@@ -1,4 +1,3 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import DifferentialGeometry.External.DeGiorgi.PositivePart
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryPreimage
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryPreimage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicScale
 
 set_option autoImplicit false

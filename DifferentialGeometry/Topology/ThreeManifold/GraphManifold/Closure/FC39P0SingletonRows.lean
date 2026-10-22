@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0ClosedZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SlimCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonLayers
 
 set_option autoImplicit false

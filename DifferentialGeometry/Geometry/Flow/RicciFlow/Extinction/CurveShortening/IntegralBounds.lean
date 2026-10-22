@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
-import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

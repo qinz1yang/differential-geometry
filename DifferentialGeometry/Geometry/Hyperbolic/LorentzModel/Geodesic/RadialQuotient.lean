@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialFlow
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
-import DifferentialGeometry.Topology.Manifold.Quotient
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 noncomputable section
 

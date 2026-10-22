@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 noncomputable section

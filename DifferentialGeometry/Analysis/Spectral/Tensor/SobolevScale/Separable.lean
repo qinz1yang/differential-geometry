@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 open scoped Manifold ContDiff
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimSlabEndDisk
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowHandleApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimAxialCoordinateApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowHandleApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimSlabEndDisk
 
 set_option autoImplicit false
 

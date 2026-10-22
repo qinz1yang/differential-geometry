@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.OpenPatch
 import DifferentialGeometry.Topology.VectorField.Pushforward
 

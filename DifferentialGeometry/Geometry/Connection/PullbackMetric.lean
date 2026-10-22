@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Pullback
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Connection.Pullback
 
 set_option autoImplicit false
 

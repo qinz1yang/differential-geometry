@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubWindow_S94
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RegularInterchange_S74
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84TopScalar_S87
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubConsts_S94
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubWindow_S94
 
 set_option autoImplicit false
 

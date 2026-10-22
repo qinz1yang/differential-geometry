@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryNaturalityRaw
+import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
 import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapCylinder
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
+import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
 
 noncomputable section
 

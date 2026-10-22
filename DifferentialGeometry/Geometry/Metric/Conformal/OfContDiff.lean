@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Geometry.Metric.Scaling
+import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 set_option autoImplicit false
 

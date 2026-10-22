@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Analysis.InnerProductSpace.Dual
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section

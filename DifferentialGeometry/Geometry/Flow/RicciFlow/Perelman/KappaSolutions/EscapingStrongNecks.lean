@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedNeckLimit
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckCoreSize
 
 set_option autoImplicit false
 

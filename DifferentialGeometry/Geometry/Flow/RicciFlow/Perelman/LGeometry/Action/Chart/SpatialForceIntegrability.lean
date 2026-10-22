@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Double.InteriorPatches
 import DifferentialGeometry.Topology.Double.SeamPatch
 import DifferentialGeometry.Topology.Manifold.ContMDiff.DomainOpenSubtype
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveCoordinates
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBundleEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainCutChoice
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCutChoice
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBundleEFE
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimArcPieces74
 
 set_option autoImplicit false

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+import Mathlib.Analysis.Convex.GaugeRescale
 import DifferentialGeometry.Topology.Connected.FinitePartition
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set
 

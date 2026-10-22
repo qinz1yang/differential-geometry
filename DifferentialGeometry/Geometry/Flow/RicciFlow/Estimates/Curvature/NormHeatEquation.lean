@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 open DifferentialGeometry.Geometry.Curvature
 

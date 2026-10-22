@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
+import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 
 set_option autoImplicit false
 

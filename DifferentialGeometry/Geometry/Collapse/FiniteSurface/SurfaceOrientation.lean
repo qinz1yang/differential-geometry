@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameRegularity
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 set_option autoImplicit false
 noncomputable section

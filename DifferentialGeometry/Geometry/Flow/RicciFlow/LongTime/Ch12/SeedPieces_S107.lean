@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MetricCompare_S107
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RicciNormDefect_S70
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterface
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RicciNormDefect_S70
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StageContinuity_S85
 
 set_option autoImplicit false
 

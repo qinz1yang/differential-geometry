@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Connection
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+import DifferentialGeometry.Geometry.Metric.Conformal.Connection
 
 set_option autoImplicit false
 

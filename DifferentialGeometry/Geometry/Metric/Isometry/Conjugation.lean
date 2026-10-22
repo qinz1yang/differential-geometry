@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Tactic.Group
+import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 
 namespace IsometryEquiv
 

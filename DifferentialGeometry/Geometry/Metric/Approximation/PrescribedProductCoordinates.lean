@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
 import DifferentialGeometry.Geometry.Metric.L2Product
 
 open Set Metric

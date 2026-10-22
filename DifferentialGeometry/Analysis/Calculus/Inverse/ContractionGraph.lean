@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmallNormalGraphDerivative
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
+import DifferentialGeometry.Analysis.Calculus.Inverse.SmallNormalGraphDerivative
+import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
 
 set_option autoImplicit false
 

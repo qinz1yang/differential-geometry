@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightBinding
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBProducerT3
 
 set_option autoImplicit false
 

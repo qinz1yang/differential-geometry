@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.EMetricSpace.UniformImageCover
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.ClosedBallImage
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.IntrinsicLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalInjectivityRadiusDecay
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.ClosedBallImage
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalInjectivityRadiusDecay
+import DifferentialGeometry.Topology.EMetricSpace.UniformImageCover
 
 section
 

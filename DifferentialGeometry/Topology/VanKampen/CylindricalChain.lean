@@ -1,7 +1,7 @@
+import Mathlib.Topology.Connected.LocallyPathConnected
 import DifferentialGeometry.Topology.Compactness.ProductChartThickening
 import DifferentialGeometry.Topology.Connected.FiniteChain
 import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
-import Mathlib.Topology.Connected.LocallyPathConnected
 
 noncomputable section
 

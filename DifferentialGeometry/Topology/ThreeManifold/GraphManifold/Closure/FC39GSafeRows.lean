@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeTopology
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeCircleTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeTopology
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
 
 set_option autoImplicit false
 

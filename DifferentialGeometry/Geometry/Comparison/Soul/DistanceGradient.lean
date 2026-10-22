@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 
 set_option autoImplicit false
 noncomputable section

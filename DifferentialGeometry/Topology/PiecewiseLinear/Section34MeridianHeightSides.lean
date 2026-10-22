@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianBigonLift
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurveHeightSides
 
 open Set Topology

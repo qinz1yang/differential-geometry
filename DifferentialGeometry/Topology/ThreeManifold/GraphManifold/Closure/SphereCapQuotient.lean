@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RelativeCaps
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
 
 set_option autoImplicit false
 

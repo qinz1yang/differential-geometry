@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
+import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
 
 set_option autoImplicit false
 

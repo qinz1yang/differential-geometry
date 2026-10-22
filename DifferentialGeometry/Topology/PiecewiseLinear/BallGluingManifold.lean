@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
+import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 

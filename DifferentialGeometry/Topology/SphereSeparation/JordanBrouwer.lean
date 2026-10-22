@@ -1,8 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
 import DifferentialGeometry.Topology.SphereSeparation.EuclideanComponents
-import DifferentialGeometry.Topology.SphereSeparation.Incidence
 import DifferentialGeometry.Topology.SphereSeparation.LocalTwoSided
 import DifferentialGeometry.Topology.SphereSeparation.ReducedH0
 import DifferentialGeometry.Topology.SphereSeparation.Sides

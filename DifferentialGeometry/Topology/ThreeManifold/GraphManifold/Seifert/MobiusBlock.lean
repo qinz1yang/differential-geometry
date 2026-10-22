@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 

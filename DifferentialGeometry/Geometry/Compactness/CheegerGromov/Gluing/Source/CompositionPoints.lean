@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompactPoints
 
 open DifferentialGeometry.Geometry.Curvature

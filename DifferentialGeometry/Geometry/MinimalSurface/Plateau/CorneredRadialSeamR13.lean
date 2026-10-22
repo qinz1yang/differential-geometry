@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadialR13
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadialR13
 
 set_option autoImplicit false
 noncomputable section

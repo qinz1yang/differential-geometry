@@ -1,7 +1,7 @@
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-import Mathlib.Analysis.InnerProductSpace.Calculus
 
 open Set
 open scoped ContDiff Manifold NNReal

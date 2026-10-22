@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStaticST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 set_option autoImplicit false
 noncomputable section

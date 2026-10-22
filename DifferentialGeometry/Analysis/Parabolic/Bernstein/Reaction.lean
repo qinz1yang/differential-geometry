@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.TimeInterval
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.TimeInterval
 
 set_option autoImplicit false
 

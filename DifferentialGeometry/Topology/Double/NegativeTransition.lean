@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Double.PositiveTransition
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Double.PositiveTransition
 
 set_option autoImplicit false
 noncomputable section

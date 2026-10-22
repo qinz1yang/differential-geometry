@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07
-import DifferentialGeometry.Geometry.Fibration.ActualSlimSlabs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
+import DifferentialGeometry.Geometry.Fibration.ActualSlimSlabs
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07
 
 set_option autoImplicit false
 

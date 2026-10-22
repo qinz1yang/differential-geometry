@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Product
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+import DifferentialGeometry.Geometry.Connection.Product
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
 set_option autoImplicit false

@@ -1,6 +1,26 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskPair
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeBicollar
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
 
 open Set Topology
 

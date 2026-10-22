@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+import DifferentialGeometry.Topology.UniformConvergence
 
 set_option autoImplicit false
 

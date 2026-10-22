@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
 import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
 import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalEngulfing
 
 namespace DifferentialGeometry.Topology.Engulfing

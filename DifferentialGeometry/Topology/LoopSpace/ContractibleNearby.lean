@@ -1,7 +1,7 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Geometry.Metric.ShortGeodesic
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
+import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 
 noncomputable section
 

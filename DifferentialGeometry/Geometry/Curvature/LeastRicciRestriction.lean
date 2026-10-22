@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
 noncomputable section
 open scoped Manifold ContDiff

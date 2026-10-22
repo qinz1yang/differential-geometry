@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CanonicalRestoredPlugData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryCappingCapAvoidance
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MarkedRestorationOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugCoreCollarTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RestoredPlugPunctures
 
 set_option autoImplicit false
 

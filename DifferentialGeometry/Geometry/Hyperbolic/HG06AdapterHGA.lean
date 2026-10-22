@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
+import DifferentialGeometry.Geometry.Hyperbolic.Stability
 
 set_option autoImplicit false
 

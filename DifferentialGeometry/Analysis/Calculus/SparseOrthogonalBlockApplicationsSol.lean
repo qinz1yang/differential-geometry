@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 set_option autoImplicit false
 

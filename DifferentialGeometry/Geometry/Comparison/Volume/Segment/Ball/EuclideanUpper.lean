@@ -1,11 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 
 set_option autoImplicit false
 

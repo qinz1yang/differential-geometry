@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 import DifferentialGeometry.Topology.Connected.InvolutionSeparation
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 
 noncomputable section
 

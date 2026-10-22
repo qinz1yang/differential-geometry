@@ -1,6 +1,6 @@
+import Mathlib.Topology.Algebra.ConstMulAction
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 import DifferentialGeometry.Topology.GroupAction.Quotient
-import Mathlib.Topology.Algebra.ConstMulAction
 
 noncomputable section
 

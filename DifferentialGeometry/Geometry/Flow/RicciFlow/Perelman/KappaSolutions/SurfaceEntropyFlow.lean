@@ -1,9 +1,8 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactPoisson
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropySquares
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactPoisson
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 set_option autoImplicit false
 

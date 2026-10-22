@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
 set_option autoImplicit false
 

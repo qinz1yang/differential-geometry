@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
 set_option autoImplicit false
 noncomputable section

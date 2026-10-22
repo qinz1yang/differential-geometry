@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Topology.Manifold.ProductChartSubmersion
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 noncomputable section
 open Set

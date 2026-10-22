@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.PositivePlanarGerm
+import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
 
 noncomputable section
 open Set Metric Filter Topology Manifold

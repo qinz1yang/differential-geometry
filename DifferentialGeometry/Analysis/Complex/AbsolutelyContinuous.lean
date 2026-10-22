@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.DiskPacking
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexImageStrip
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Floor.Ring
+import DifferentialGeometry.Analysis.Complex.DiskPacking
+import DifferentialGeometry.Analysis.Integration.Measure.ComplexImageStrip
 
 namespace Homeomorph
 

@@ -1,10 +1,10 @@
 import Mathlib.Analysis.Normed.Group.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import Mathlib.Topology.MetricSpace.Antilipschitz
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
 
 open Filter Set Metric Topology
 open scoped NNReal

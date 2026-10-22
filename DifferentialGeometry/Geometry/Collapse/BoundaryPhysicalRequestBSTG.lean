@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryStagedRequestsBSTG
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 
 set_option autoImplicit false
 

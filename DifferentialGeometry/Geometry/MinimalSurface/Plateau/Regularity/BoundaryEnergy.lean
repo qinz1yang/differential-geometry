@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryCap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
 import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryCap
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
 
 noncomputable section
 

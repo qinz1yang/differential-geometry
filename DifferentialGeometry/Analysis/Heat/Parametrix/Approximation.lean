@@ -1,10 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
 import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
-import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
 
 noncomputable section
 

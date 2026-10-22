@@ -1,16 +1,15 @@
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
 import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedWeakEquation
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
 import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
 
 set_option autoImplicit false
 noncomputable section

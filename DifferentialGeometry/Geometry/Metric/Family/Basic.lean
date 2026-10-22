@@ -1,16 +1,11 @@
 import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import DifferentialGeometry.Analysis.TimeInterval
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 
 open DifferentialGeometry.Geometry.Curvature
 

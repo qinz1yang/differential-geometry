@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsC14Z
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleAdapted
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamilyExamples
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsC14Z
 
 set_option autoImplicit false
 

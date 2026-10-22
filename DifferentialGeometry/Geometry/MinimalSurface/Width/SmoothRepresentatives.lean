@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
+import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
+import DifferentialGeometry.Topology.LoopSpace.RegularBounds
 
 noncomputable section
 

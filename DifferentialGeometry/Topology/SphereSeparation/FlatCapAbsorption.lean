@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Handle.HalfBallAbsorption
 import DifferentialGeometry.Topology.SphereSeparation.FlatCapAttachment
 import DifferentialGeometry.Topology.SphereSeparation.FlatCapBall
-import DifferentialGeometry.Topology.Handle.HalfBallAbsorption
 
 open Set Metric
 open scoped ContDiff Manifold

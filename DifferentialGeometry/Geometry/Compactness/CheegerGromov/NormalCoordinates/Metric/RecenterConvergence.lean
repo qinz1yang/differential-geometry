@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 
 noncomputable section
 open Set Filter

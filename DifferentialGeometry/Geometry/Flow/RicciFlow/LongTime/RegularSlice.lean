@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ClassifiedHistory
-import DifferentialGeometry.Geometry.Metric.CompactExistence
 import Mathlib.Order.Filter.AtTopBot.Finite
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ClassifiedHistory
 
 set_option autoImplicit false
 noncomputable section

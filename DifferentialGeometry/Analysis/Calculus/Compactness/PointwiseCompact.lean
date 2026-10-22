@@ -1,5 +1,3 @@
-import DifferentialGeometry.Topology.Equicontinuity
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
@@ -13,6 +11,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.CompactConvergence
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 import Mathlib.Topology.UniformSpace.Real
+import Mathlib.Topology.Instances.Real.Lemmas
 
 set_option autoImplicit false
 

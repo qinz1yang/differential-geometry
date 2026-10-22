@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalBases
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainStageSubmersion
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionSlim
 

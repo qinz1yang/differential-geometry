@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
 import DifferentialGeometry.Geometry.Operator.HessianComposition
 import DifferentialGeometry.Geometry.Operator.ParallelPotential
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 
 set_option autoImplicit false
 noncomputable section

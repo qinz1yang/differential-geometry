@@ -1,6 +1,6 @@
+import Mathlib.Topology.Sequences
 import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import Mathlib.Topology.Sequences
 
 noncomputable section
 

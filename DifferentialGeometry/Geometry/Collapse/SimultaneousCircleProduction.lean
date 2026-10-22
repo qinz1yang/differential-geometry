@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.CirclePacketApplications
-import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
+import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
+import DifferentialGeometry.Geometry.Collapse.CirclePacket
+import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
+import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 
 set_option autoImplicit false
 

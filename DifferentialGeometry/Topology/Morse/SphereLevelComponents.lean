@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.ExtremumChart
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
-import DifferentialGeometry.Topology.Morse.QuadraticSublevel
 import DifferentialGeometry.Topology.Handle.SphereComplement
+import DifferentialGeometry.Topology.Morse.ExtremumChart
+import DifferentialGeometry.Topology.Morse.QuadraticSublevel
+import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
 import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.UpperSupport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
+import DifferentialGeometry.Geometry.Metric.Family.MovingEndpoints
 
 set_option autoImplicit false
 

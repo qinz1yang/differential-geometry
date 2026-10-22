@@ -2,10 +2,10 @@ import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
 
 set_option autoImplicit false
 

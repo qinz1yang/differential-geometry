@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedSubdiskReplacement
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadialR13
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 set_option autoImplicit false
 noncomputable section

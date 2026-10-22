@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
-import DifferentialGeometry.Topology.Ehresmann.SmoothLift
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+import DifferentialGeometry.Topology.Ehresmann.SmoothLift
 
 set_option autoImplicit false
 

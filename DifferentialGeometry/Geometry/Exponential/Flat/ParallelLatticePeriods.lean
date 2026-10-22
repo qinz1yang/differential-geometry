@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.LatticeHolonomyMatrices
 import Mathlib.Data.Int.GCD
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Trace
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TangentGeometry
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
+import DifferentialGeometry.Geometry.Metric.TangentGeometry
 
 set_option autoImplicit false
 

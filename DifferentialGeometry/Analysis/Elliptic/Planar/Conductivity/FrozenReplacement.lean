@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 import DifferentialGeometry.Analysis.Elliptic.Coefficients
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 
 noncomputable section
 

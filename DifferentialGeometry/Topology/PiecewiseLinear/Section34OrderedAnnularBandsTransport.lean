@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34OrderedAnnularBands
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleOrderTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleOrderTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34OrderedAnnularBands
 
 open Set
 

@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseCover
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSheet
 
 set_option autoImplicit false
 

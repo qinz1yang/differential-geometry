@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
+import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.ChartedSpace
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 set_option autoImplicit false
 

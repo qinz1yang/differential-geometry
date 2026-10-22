@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 
 set_option autoImplicit false
 

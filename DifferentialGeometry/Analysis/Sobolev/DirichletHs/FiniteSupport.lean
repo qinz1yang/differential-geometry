@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
+import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Defs
 
 noncomputable section
 

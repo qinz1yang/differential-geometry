@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.InwardCurve
 import DifferentialGeometry.Geometry.Neck.BoundaryFiber
+import DifferentialGeometry.Geometry.Neck.InwardCurve
 import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 

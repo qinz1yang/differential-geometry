@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
 import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Homology.PathCones
+import DifferentialGeometry.Topology.Homology.SphereHurewicz
 
 noncomputable section
 

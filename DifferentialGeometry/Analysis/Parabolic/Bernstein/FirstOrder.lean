@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 noncomputable section
 

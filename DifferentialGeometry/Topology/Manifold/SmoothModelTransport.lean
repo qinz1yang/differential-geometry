@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ModelTransport
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import DifferentialGeometry.Topology.Manifold.ModelTransport
 
 set_option autoImplicit false
 noncomputable section

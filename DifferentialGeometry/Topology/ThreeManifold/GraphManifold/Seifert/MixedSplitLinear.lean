@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 
 set_option autoImplicit false
 

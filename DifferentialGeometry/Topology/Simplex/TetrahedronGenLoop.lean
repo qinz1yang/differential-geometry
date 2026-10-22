@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import DifferentialGeometry.Topology.Simplex.TetrahedronConeHomotopy
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.Topology.Compactification.OnePoint.Sphere
 import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
+import DifferentialGeometry.Topology.Simplex.TetrahedronConeHomotopy
 
 noncomputable section
 open ContinuousMap

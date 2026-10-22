@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueApplications
 import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
 set_option autoImplicit false
 

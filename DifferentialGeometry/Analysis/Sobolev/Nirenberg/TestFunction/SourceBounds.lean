@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
 noncomputable section
 

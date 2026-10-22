@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.FiniteBandEuler
 import DifferentialGeometry.Topology.Morse.BoundaryExcellentHomeomorph
+import DifferentialGeometry.Topology.Morse.FiniteBandEuler
 
 set_option autoImplicit false
 noncomputable section

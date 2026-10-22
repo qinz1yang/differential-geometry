@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTubePrism
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimGenerators
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimPrism
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTransfer
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTails
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTransfer
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimTubePrism
 import DifferentialGeometry.Topology.PiecewiseLinear.IsTopologicalSphereImageSplitRim
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 

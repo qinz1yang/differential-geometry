@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
+import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 
 noncomputable section
 

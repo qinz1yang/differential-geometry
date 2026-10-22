@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacianNorm
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianNorm
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 
 noncomputable section
 open scoped Manifold ContDiff

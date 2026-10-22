@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
 open Set Topology
 

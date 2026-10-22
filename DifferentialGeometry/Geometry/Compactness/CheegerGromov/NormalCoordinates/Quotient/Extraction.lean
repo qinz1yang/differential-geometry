@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.TransitionCompatibility
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Smooth
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceDiffeomorphs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceImage
 

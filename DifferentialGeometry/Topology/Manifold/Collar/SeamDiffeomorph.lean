@@ -1,7 +1,9 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Collar.AttachmentSeam
 import DifferentialGeometry.Topology.Manifold.Collar.AttachmentSeam
+import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
 import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff

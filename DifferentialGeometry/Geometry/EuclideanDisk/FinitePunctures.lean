@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
 open Set Metric DifferentialGeometry.Topology
 open scoped InnerProductSpace

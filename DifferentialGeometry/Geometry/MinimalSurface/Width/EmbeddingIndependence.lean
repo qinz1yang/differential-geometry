@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
+import DifferentialGeometry.Topology.LoopSpace.RegularTopology
 
 noncomputable section
 

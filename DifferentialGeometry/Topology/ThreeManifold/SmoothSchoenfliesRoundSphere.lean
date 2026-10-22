@@ -1,8 +1,10 @@
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Diffeomorph.Radial
 
 open scoped ContDiff Manifold
 open Set Metric

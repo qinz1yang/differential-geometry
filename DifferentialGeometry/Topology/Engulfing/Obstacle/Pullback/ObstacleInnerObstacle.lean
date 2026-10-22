@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFiniteGPModel
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSharedFaces
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleRawComplex
 import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartCorrection
+import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
+import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSharedFaces
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleFiniteGPModel
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleRawComplex
+import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
+import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
+import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
 
 namespace DifferentialGeometry.Topology.Engulfing
 

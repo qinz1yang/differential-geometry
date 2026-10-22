@@ -1,7 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Analysis.Normed.Group.AddCircle
@@ -10,7 +6,7 @@ import Mathlib.Topology.UniformSpace.CompactConvergence
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryCompactness
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
 
 noncomputable section
 

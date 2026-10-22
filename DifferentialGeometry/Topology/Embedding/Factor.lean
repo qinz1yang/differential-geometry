@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.Interval.Immersion
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.ImmersionRange
+import DifferentialGeometry.Topology.Manifold.Interval.Immersion
 
 open scoped ContDiff Manifold
 

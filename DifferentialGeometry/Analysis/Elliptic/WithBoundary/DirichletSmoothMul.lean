@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 import Mathlib.Analysis.Normed.Operator.Extend
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 
 open DifferentialGeometry.Geometry.Operator
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
 
 noncomputable section
 

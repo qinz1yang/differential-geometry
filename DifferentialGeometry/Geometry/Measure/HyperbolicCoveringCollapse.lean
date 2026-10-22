@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
 import DifferentialGeometry.Geometry.Measure.UniversalCoverCollapse
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
 
 noncomputable section
 

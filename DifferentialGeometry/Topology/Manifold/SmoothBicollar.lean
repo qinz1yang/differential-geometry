@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
-import DifferentialGeometry.Topology.Manifold.TransverseFlow
 import DifferentialGeometry.Topology.Manifold.CompactBicollar
+import DifferentialGeometry.Topology.Manifold.TransverseFlow
 
 set_option autoImplicit false
 

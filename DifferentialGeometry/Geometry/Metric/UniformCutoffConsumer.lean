@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
 import DifferentialGeometry.Analysis.Calculus.ContDiff.ClosedSupportNeighborhood
+import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
+import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Projection
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.HigherOrderBounds
 
 open DifferentialGeometry.Geometry.Curvature
 

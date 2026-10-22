@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-import DifferentialGeometry.Topology.Manifold.Quotient
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.ApplyFun
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 
 set_option autoImplicit false
 

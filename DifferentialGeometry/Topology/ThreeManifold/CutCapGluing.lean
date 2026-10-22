@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 
 noncomputable section
 

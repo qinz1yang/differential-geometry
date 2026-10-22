@@ -1,10 +1,4 @@
-import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
 import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
 
 noncomputable section
 

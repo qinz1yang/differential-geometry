@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
-import DifferentialGeometry.Topology.Manifold.RelativeCollarUniqueness
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Topology.Manifold.ProductBoundaryExtension
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
 import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import DifferentialGeometry.Topology.Manifold.ProductBoundaryExtension
+import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
+import DifferentialGeometry.Topology.Manifold.RelativeCollarUniqueness
+import DifferentialGeometry.Topology.Manifold.SmoothExtension
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 set_option autoImplicit false
 

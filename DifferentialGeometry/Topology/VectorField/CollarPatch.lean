@@ -1,5 +1,8 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.VectorField.DiffeomorphPatch
-import DifferentialGeometry.Topology.VectorField.InwardCollarZeros
 
 set_option autoImplicit false
 noncomputable section

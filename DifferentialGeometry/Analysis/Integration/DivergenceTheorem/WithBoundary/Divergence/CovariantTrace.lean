@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Operator.DivergenceNaturality
-import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
+import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+import DifferentialGeometry.Geometry.Operator.Divergence
+import DifferentialGeometry.Geometry.Operator.DivergenceNaturality
 
 namespace DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 

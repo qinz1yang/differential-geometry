@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 
 set_option autoImplicit false
 

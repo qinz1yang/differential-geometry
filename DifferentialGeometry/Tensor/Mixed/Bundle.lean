@@ -1,8 +1,9 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Mixed.Fiber
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import DifferentialGeometry.Tensor.Mixed.Fiber
+import DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
 
 noncomputable section
 

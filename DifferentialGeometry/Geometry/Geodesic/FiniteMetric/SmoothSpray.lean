@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
 set_option autoImplicit false
 noncomputable section

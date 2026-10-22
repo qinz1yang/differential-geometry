@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 
 noncomputable section
 

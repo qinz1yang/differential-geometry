@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc33Row
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSmoothBases
 
 set_option autoImplicit false
 

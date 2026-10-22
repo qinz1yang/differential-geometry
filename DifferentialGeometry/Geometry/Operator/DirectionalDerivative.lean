@@ -1,8 +1,3 @@
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
-import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
@@ -13,6 +8,11 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
+import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
 
 noncomputable section
 

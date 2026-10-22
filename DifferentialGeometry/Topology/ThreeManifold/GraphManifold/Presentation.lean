@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.CompactModel
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
 
 set_option autoImplicit false
 noncomputable section

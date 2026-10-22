@@ -1,8 +1,8 @@
+import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
+import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.ThinOverlapGroups
 import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
-import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
-import Mathlib.Analysis.Convex.Contractible
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

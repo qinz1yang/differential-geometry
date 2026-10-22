@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.FieldSimp
+import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
 
 set_option autoImplicit false
 open Set Metric

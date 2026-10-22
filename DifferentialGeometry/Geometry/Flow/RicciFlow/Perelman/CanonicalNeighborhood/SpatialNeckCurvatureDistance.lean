@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 import Mathlib.Topology.MetricSpace.Completion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+import DifferentialGeometry.Geometry.Neck.SpatialChart
+import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 
 set_option autoImplicit false
 noncomputable section

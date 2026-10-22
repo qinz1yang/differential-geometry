@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalDoubling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EntropyBounds
 
 set_option autoImplicit false
 noncomputable section

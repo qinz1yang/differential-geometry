@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
-import DifferentialGeometry.Topology.Morse.SublevelComponents
 import DifferentialGeometry.Topology.Morse.ExtremumComponents
+import DifferentialGeometry.Topology.Morse.SublevelComponents
+import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
 
 open Set Metric
 open scoped Manifold ContDiff

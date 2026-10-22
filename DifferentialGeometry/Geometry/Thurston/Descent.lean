@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Algebra.Group.MinimalAxioms
+import DifferentialGeometry.Geometry.Metric.Quotient
+import DifferentialGeometry.Geometry.Thurston.Atlas
 
 set_option autoImplicit false
 noncomputable section

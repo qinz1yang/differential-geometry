@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Double.ClosedCover
 import Mathlib.Topology.Order.ProjIcc
+import DifferentialGeometry.Topology.Double.Basic
 
 set_option autoImplicit false
 noncomputable section

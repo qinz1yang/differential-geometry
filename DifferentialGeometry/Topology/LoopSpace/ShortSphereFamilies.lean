@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.ShortFamilies
-import DifferentialGeometry.Topology.LoopSpace.RegularFamily
 import DifferentialGeometry.Topology.Homotopy.SphereVanishing
+import DifferentialGeometry.Topology.LoopSpace.RegularFamily
+import DifferentialGeometry.Topology.LoopSpace.ShortFamilies
 
 noncomputable section
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.VectorField.Pullback
 import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field

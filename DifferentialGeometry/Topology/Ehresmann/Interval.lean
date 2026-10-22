@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.Ehresmann.RegularFiber
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.RadialIntegral
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Analysis.Integration.RadialIntegral
 
 universe u v
 

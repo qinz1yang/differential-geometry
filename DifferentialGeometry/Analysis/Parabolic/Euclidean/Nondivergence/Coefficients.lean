@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 import DifferentialGeometry.Analysis.Estimates.Absorption
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
 import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 noncomputable section

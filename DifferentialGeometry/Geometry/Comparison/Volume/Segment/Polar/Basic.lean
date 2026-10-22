@@ -1,18 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
 import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
 
 open DifferentialGeometry.Geometry.Curvature
 

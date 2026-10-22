@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallPairTransport
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 
 set_option autoImplicit false
 noncomputable section

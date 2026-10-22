@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerPi1
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerPi1
+import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
 
 set_option autoImplicit false
 

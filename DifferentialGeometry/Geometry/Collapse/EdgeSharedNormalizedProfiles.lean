@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
 import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 
 set_option autoImplicit false

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrata
 import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequence
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 set_option autoImplicit false
 

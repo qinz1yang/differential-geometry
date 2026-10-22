@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalReparametrization
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowReparametrization
 
 noncomputable section

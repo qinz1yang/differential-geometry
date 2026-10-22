@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HShiftReduce_S131
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferLowCurv_S77
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceKernelInputs_S53
 
 set_option autoImplicit false

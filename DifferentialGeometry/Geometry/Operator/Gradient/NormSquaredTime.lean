@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 
 open DifferentialGeometry.Geometry.Curvature

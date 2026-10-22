@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffMetricEquation
 
 noncomputable section
 

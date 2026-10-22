@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 set_option autoImplicit false
 

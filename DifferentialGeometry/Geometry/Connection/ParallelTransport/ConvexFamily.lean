@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
 import Mathlib.Analysis.Convex.Basic
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
 
 open Bundle Set
 open scoped Manifold ContDiff

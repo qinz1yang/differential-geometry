@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapComponents
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCappingCore
 

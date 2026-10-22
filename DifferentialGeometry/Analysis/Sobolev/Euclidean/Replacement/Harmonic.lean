@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 
 noncomputable section
 open Set Filter MeasureTheory

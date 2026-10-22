@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.Homology.Reduced
+import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 import DifferentialGeometry.Topology.Homology.Reduced.Comparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.LocalDegree.SphereDegree
 import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
 
 noncomputable section
 

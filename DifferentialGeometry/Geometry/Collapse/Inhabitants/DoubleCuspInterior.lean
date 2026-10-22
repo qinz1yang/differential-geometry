@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 set_option autoImplicit false
 

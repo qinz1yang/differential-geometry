@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeStage74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcExits2OCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitAtOCL
 
 set_option autoImplicit false
 

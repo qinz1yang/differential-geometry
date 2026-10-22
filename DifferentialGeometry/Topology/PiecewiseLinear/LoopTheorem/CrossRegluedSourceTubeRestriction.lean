@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
 
 open Set

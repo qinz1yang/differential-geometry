@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FreshRescaleP6JA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11HgapJ11S
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11InteriorStayJ11S
 
 set_option autoImplicit false
 

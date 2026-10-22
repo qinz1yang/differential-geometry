@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HdistSeam_S128
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OldReduce_S128
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HEndInitial_O32
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.NewSideEnd_S123
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OldReduce_S128
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PathDrift_S101
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
 
 noncomputable section
 

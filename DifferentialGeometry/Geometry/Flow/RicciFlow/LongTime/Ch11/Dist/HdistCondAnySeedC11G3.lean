@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.HdistCondC11G3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.EarlierSeedC11G3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6WitnessConditionalP6M2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Dist.HdistCondC11G3
 
 set_option autoImplicit false
 

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCompactDomainEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRowFacesEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 

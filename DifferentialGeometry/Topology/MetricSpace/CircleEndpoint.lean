@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
-import DifferentialGeometry.Topology.MetricSpace.CircleDistance
 import Mathlib.Topology.MetricSpace.IsometricSMul
+import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
 
 set_option autoImplicit false
 

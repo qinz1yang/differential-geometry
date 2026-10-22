@@ -1,4 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
+import Mathlib.Algebra.Homology.Opposite
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.LinearAlgebra.Orientation
+import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
 
 noncomputable section
 

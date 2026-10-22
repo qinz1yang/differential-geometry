@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
 
 set_option autoImplicit false
 noncomputable section

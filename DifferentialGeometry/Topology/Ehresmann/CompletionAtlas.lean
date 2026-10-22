@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Boundary.EndpointCollars
 import DifferentialGeometry.Topology.Ehresmann.SmoothCompletionCharts
 import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
-import DifferentialGeometry.Geometry.Boundary.EndpointCollars
 
 noncomputable section
 open Set Filter Topology Manifold

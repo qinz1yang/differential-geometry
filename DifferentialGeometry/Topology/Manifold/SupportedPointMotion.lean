@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
 import Mathlib.Topology.Connected.Clopen
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
 
 set_option autoImplicit false
 noncomputable section

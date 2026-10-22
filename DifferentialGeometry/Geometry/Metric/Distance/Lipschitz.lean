@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
 set_option autoImplicit false
 open DifferentialGeometry

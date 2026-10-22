@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionTraceLift
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 
 noncomputable section

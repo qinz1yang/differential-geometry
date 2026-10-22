@@ -1,7 +1,7 @@
 import DifferentialGeometry.Bundle.Equiv.Continuity
+import DifferentialGeometry.Bundle.Principal.Defs
 import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
 import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
-import DifferentialGeometry.Bundle.Principal.Topology
 
 noncomputable section
 

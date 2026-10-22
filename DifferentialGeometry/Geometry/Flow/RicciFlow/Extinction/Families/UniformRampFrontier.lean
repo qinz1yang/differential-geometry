@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampLengthEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
 
 set_option autoImplicit false
 

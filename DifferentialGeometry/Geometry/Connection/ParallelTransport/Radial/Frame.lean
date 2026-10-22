@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 open Set
 open scoped Manifold ContDiff

@@ -1,13 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
-import DifferentialGeometry.Geometry.Exponential.HyperbolicComparisonFirstJet
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
+import Mathlib
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+import DifferentialGeometry.Geometry.Exponential.HyperbolicComparisonFirstJet
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
+import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 

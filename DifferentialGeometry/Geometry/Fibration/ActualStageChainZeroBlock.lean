@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
-import DifferentialGeometry.Geometry.Fibration.ActualZeroBlockIsolationApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
+import DifferentialGeometry.Geometry.Fibration.ActualZeroBlockIsolationApplications
 
 set_option autoImplicit false
 

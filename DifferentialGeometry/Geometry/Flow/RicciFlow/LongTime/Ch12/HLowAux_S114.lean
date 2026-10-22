@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickRadiusTransfer_O27
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BallCompact_S98
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferRadius_S35
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ImageVolumeLower_S100
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 
 set_option autoImplicit false
 

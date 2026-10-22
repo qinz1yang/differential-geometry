@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
-import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
 import DifferentialGeometry.Geometry.Collapse.EdgeSharedProfiles
 
 set_option autoImplicit false

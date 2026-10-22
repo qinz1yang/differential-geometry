@@ -1,12 +1,10 @@
 import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
-import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
 import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
+import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 

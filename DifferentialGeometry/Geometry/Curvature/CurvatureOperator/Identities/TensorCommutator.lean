@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
 open DifferentialGeometry.Geometry.Curvature
 

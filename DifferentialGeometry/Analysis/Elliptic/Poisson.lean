@@ -1,11 +1,11 @@
 import DifferentialGeometry.Analysis.Elliptic.HarmonicRigidity
-import DifferentialGeometry.Analysis.Spectral.Scalar.SpectralGap
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
+import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
+import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
 import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
 import DifferentialGeometry.Analysis.Spectral.Scalar.PoissonSolvability
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
-import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
-import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
+import DifferentialGeometry.Analysis.Spectral.Scalar.SpectralGap
 
 set_option autoImplicit false
 

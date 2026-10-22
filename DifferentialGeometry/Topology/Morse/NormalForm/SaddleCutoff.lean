@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
+import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

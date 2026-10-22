@@ -5,7 +5,6 @@ Authors: Bennett Chow, OpenAI
 -/
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
 import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
 
 set_option autoImplicit false
 

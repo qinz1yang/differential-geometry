@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.L2Product
 import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Analysis.InnerProductSpace.Convex
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

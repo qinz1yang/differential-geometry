@@ -1,8 +1,10 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutMetricPullback_S25
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryAssemble
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryBoundary_S39
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryLiftProps_S34
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryMetricTransfer_S34
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryAssemble
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutMetricPullback_S25
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryPieceLift_S34
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryRightLift_S34
 
 set_option autoImplicit false
 

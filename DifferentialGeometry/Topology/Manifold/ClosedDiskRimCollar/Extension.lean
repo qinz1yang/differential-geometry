@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
 import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
+import DifferentialGeometry.Topology.Manifold.ClosedBall
 
 set_option autoImplicit false
 

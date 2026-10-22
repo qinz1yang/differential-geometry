@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
 
 set_option autoImplicit false
 

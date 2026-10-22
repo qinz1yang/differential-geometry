@@ -1,7 +1,6 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
 
 noncomputable section
 

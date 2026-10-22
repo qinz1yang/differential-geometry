@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83StrainerKE_O8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83AlmostOrthonormal_O8
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83OpenMin_O8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83BallMeasure_O8
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83OpenMin_O8
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL83StrainerKE_O8
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 
 set_option autoImplicit false
 

@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.BicollarNeighborhood
 import DifferentialGeometry.Topology.OpenEmbeddingFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSurfaceComplement

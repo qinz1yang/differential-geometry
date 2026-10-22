@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.AreaEnergy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
 
 section
 

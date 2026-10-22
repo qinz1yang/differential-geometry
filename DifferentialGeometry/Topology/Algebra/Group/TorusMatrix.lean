@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Algebra.Module.PrimitiveSlope
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Algebra.Module.PrimitiveSlope
 
 set_option autoImplicit false
 noncomputable section

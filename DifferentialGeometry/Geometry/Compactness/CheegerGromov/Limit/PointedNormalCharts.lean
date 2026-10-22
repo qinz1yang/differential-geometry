@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedNormalChartMetricLaws
+import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Radial
 
 set_option autoImplicit false

@@ -1,7 +1,4 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalUniformBounds
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
 

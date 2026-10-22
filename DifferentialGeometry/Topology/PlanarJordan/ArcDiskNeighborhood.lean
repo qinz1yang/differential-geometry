@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.Schoenflies.ArcSquareChain
-import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
 
 open Set Topology
 

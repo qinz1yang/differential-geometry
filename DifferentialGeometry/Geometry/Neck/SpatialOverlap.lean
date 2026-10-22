@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Order.DisjointGraphs
-import DifferentialGeometry.Geometry.Neck.SpatialOscillation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
 import DifferentialGeometry.Geometry.Neck.OverlapBand
 import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Neck.SpatialOscillation
+import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 
 noncomputable section
 

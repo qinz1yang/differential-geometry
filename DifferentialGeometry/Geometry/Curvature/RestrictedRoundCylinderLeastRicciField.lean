@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.SmoothRestrictedRoundCylinderLeastRicci
 import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
+import DifferentialGeometry.Geometry.Curvature.SmoothRestrictedRoundCylinderLeastRicci
 import DifferentialGeometry.Geometry.Gradient.CylinderPerturbation
 
 noncomputable section

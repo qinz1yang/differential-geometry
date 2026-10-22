@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitInterfaceProps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeUnconditional_S10
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
 
 set_option autoImplicit false
 

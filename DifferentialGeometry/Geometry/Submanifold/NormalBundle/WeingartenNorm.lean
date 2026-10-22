@@ -1,7 +1,7 @@
-import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
 

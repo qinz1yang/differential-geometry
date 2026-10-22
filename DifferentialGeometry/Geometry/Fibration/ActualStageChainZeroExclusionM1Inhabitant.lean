@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowsInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEJARow
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowReorderedInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1
 
 set_option autoImplicit false
 

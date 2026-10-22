@@ -1,7 +1,5 @@
+import DifferentialGeometry.Bundle.OrthonormalFrame
 import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Topology.Manifold.CoveringAtlas
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 
 set_option autoImplicit false
 

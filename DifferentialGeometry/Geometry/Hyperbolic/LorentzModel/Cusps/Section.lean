@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
+import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
 
 noncomputable section
 

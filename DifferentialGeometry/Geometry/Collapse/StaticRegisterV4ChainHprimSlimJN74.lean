@@ -1,6 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesLabelJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainHprimCoreJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndFreeOCL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesCoreJN74
 
 set_option autoImplicit false
 

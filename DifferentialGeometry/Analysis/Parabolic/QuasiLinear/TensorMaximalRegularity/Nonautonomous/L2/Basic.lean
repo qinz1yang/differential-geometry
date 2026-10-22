@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.ZeroCrossTerm
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
 
 noncomputable section

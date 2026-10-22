@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
+import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 import DifferentialGeometry.Geometry.Metric.Euclidean
 
 set_option autoImplicit false

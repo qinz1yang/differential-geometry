@@ -1,9 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
 import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
 
 noncomputable section
 

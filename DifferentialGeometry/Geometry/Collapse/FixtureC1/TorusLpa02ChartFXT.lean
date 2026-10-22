@@ -1,8 +1,8 @@
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import Mathlib.Analysis.InnerProductSpace.Calculus
 
 set_option autoImplicit false
 

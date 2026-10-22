@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimCircleApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroExclusionM1Applications
 
 set_option autoImplicit false

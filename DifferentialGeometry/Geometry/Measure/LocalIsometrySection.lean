@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
 import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.MeasureTheory.Group.FundamentalDomain
+import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
 
 noncomputable section
 

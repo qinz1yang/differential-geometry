@@ -2,8 +2,8 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.Product.Pretrivialization
 import DifferentialGeometry.Tensor.Product.Fiber
+import DifferentialGeometry.Tensor.Product.Pretrivialization
 
 open DifferentialGeometry.Tensor.Product
 

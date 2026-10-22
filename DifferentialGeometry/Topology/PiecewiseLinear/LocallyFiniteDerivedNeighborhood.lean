@@ -3,8 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphDualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CutExhaustion
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.Topology.LocalAtTarget
+import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
 
 open Set Topology

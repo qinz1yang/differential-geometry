@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateA01B
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryH2InstanceHB
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainEReadyRNUM
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryH2InstanceHB
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateA01B
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42SequenceBindings
 
 set_option autoImplicit false

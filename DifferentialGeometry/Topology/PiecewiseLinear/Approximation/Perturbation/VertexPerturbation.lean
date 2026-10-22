@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+import Mathlib.Topology.Piecewise
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.PiecewiseAffineLipschitz
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.SmallPerturbation
-import Mathlib.Topology.Piecewise
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.Engulfing
 

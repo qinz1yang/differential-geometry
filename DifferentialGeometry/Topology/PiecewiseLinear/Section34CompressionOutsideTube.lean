@@ -5,10 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionOutside
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ThroughTube
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ExteriorComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.BicollaredComplement
 
 open Set Topology Metric
 

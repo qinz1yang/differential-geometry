@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
 
 set_option autoImplicit false
 

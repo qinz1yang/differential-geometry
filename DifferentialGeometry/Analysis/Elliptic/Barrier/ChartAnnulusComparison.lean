@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.CompactUpperSupportComparison
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Analysis.Elliptic.Barrier.CompactUpperSupportComparison
+import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false
 noncomputable section

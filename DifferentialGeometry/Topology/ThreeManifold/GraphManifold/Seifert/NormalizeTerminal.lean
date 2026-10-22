@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalProof
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalPresentation
 
 set_option autoImplicit false
 

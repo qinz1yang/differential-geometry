@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
-import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

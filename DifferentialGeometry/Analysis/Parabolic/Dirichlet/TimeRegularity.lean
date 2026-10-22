@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
 
 noncomputable section
 

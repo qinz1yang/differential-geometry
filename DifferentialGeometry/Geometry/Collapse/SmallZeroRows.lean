@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.SmallRadial
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02UniformWitnesses
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
+import DifferentialGeometry.Geometry.Collapse.SmallGeometry
+import DifferentialGeometry.Geometry.Collapse.SmallRadial
 
 set_option autoImplicit false
 noncomputable section

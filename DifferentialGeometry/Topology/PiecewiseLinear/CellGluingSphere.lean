@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.Homeomorph.SphereExtension
-import DifferentialGeometry.Topology.Simplex.NormedBall
 import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Simplex.NormedBall
 
 open Set Topology
 

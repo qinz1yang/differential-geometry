@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Covering.ImmersionLift
+import DifferentialGeometry.Topology.Covering.SmoothLift
 
 noncomputable section
 open Set Topology Manifold

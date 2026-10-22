@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphPartialDerivativeBounds
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 
 set_option autoImplicit false
 noncomputable section

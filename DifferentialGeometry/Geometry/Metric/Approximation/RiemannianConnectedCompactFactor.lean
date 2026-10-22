@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.ConnectedCompactFactor
 import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
-import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
 set_option autoImplicit false
 

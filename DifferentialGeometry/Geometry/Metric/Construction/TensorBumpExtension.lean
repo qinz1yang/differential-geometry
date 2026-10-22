@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
+import Mathlib.Topology.MetricSpace.ProperSpace
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 set_option autoImplicit false
 

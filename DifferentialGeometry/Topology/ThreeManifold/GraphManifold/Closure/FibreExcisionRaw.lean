@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRestriction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreBaseExcision
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcision
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreSaturatedTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreRestriction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.OnePiece
-import DifferentialGeometry.Topology.Embedding.Lift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreSaturatedTube
 
 set_option autoImplicit false
 

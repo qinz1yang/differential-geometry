@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicDeepChart
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicDeepChart
+import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 set_option autoImplicit false
 noncomputable section

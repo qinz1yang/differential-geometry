@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRemainderCircle
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimExclusionM2
 
 set_option autoImplicit false
 

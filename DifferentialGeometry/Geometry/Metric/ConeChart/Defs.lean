@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 noncomputable section

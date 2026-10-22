@@ -1,9 +1,8 @@
+import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryNondegeneracy
 import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false

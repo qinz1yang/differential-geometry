@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 
 set_option autoImplicit false
 noncomputable section

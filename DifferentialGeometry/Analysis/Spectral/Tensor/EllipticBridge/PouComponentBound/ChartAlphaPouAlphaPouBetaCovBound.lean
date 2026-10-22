@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.ChartAlphaReprL2BoundOnPouTsupport
 import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 
 open DifferentialGeometry.Geometry.Curvature
 

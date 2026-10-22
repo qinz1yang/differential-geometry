@@ -1,4 +1,7 @@
+import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
 import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
+import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 
 set_option autoImplicit false
 

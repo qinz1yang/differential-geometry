@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzDistortion
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Integration.Measure.LipschitzDistortion
 
 noncomputable section
 

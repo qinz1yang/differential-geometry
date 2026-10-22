@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.NonnegativeApproximation
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.NonnegativeApproximation
 
 noncomputable section
 

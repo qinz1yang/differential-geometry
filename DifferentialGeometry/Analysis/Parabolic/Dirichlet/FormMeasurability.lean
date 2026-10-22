@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormCompletion
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 

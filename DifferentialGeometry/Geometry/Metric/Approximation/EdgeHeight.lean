@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
 import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
-import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
 
 set_option autoImplicit false
 open Set Metric

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 import DifferentialGeometry.Geometry.Curvature.MetricPairing
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 
 set_option autoImplicit false
 

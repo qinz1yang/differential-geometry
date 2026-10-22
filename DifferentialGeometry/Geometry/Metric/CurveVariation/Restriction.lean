@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 import DifferentialGeometry.Topology.LocalLipschitzVariation
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Topology.Manifold.Quotient
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
+import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
+import DifferentialGeometry.Geometry.Metric.Path.Composition
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 set_option autoImplicit false
 

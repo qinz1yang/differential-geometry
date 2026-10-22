@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.Simplex.CubeParametrization
 
 noncomputable section
 

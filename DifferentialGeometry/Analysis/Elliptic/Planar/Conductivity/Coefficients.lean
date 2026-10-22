@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
 import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib
 
 section
 

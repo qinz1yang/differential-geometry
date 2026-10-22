@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
+import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
 
 noncomputable section
 

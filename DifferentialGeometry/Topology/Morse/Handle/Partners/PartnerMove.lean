@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+import Mathlib.Dynamics.OmegaLimit
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
+import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
 
 set_option autoImplicit false
 

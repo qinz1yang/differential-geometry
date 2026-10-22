@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
-import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductOCX
+import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.Embedding.CrossModelInstancesOCX
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Ehresmann.Interval
+import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductOCX
 
 set_option autoImplicit false
 

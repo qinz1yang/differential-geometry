@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
-import DifferentialGeometry.Topology.ClosedBallComplement
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
 import DifferentialGeometry.Compat.Ch567.Topology.ClosedBallComplement
+import DifferentialGeometry.Topology.Covering.TrivialFundamentalGroup
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 
 set_option autoImplicit false
 

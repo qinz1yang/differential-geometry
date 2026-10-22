@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcExits74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds2OCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcEnds74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimDomainComponents74
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeSlimDescentEFE
 
 set_option autoImplicit false

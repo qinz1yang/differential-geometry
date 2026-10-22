@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 

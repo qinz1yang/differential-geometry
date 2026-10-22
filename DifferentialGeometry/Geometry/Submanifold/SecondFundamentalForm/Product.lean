@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
-import DifferentialGeometry.Bundle.VelocityLift
 
 noncomputable section
 

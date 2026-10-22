@@ -1,7 +1,6 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 
 open DifferentialGeometry.Tensor.Multilinear

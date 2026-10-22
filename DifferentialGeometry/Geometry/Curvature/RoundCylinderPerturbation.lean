@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Curvature.RicciSharpPerturbation
 import DifferentialGeometry.Geometry.Curvature.RicciJetEstimate
+import DifferentialGeometry.Geometry.Curvature.RicciSharpPerturbation
 import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 
 noncomputable section
 open scoped Manifold ContDiff

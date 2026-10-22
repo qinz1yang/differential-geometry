@@ -1,8 +1,9 @@
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
-import DifferentialGeometry.Geometry.Curvature.LocalIsometry
 import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
 
 set_option autoImplicit false
 noncomputable section

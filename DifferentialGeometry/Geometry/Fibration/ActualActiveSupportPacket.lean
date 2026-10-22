@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonListApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyCounts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
 
 set_option autoImplicit false
 

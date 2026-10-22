@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDefs
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingFlow
 import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldBand
+import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingFlow
 
 open Set Filter
 

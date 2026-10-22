@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 
 set_option autoImplicit false
 noncomputable section

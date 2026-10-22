@@ -1,12 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
 
 set_option autoImplicit false
 

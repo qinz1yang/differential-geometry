@@ -1,7 +1,7 @@
+import Mathlib.Analysis.Normed.Lp.PiLp
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGramProjector
 import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 import DifferentialGeometry.Topology.Manifold.SmoothMapDifferentialCoordinates
-import Mathlib.Analysis.Normed.Lp.PiLp
 
 set_option autoImplicit false
 noncomputable section

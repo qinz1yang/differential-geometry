@@ -1,10 +1,6 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
+import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

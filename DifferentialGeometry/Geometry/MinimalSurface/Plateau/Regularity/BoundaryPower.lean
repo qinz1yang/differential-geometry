@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
-import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import DifferentialGeometry.Analysis.Integration.Integral.TruncatedBallPower
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
 import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientGlobal
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
 
 noncomputable section

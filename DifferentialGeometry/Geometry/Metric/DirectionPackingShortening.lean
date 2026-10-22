@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
 import DifferentialGeometry.Geometry.Metric.TangentCone
 
 set_option autoImplicit false

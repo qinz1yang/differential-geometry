@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import Mathlib.Analysis.Convex.Function
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 
 set_option autoImplicit false
 

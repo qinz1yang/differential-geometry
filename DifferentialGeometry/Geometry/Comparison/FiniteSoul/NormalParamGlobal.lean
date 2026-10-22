@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
 
 set_option autoImplicit false
 

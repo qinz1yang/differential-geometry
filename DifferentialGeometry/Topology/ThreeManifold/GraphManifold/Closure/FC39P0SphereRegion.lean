@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereRegionRounding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Corners
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereRegionRounding
 
 set_option autoImplicit false
 

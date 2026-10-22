@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Linear
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingRibbonAnnuli
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 
 open Set
 

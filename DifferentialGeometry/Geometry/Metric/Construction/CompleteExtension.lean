@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Euclidean
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
+import DifferentialGeometry.Geometry.Metric.Euclidean
 
 noncomputable section
 

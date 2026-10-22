@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RadialConeLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+import DifferentialGeometry.Geometry.Metric.Approximation.RadialConeLimit
 
 set_option autoImplicit false
 

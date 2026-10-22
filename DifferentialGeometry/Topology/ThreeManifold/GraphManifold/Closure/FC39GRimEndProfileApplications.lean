@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndProfile
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndProfile
 
 set_option autoImplicit false
 

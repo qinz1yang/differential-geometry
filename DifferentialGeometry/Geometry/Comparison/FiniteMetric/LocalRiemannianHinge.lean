@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.LocalHingeApproximants
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingArmConvergence
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ApproximatingHingeComparison
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.HingeInnerLimit
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.LocalHingeApproximants
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingArmConvergence
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
-import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
 
 set_option autoImplicit false
 

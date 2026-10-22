@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
+import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain
 
 set_option autoImplicit false
 

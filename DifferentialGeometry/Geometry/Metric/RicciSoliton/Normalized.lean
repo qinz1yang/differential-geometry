@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Operations
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.Operations
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
 import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
-import DifferentialGeometry.Geometry.Operator.Product
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.VanKampen.ConnectedSumAbelianization
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 
 set_option autoImplicit false
 

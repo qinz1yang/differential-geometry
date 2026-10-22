@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
 
 open DifferentialGeometry.RicciFlow

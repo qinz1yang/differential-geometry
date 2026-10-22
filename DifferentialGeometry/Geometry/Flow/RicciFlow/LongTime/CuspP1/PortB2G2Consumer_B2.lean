@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.GraphAreaStationarity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+import Mathlib
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
 import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
-import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
 
 set_option autoImplicit false
 noncomputable section

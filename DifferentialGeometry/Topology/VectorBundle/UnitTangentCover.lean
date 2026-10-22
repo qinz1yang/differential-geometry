@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
-import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
-import DifferentialGeometry.Topology.VectorBundle.LineSection
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
 import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
+import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
 
 set_option autoImplicit false
 

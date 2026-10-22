@@ -1,5 +1,4 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
+import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
 
 noncomputable section
 

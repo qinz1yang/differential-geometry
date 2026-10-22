@@ -1,12 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Topology.Diffeomorph.Translation
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
 import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+import DifferentialGeometry.Topology.Diffeomorph.Translation
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 open Set
 open scoped ContDiff Manifold

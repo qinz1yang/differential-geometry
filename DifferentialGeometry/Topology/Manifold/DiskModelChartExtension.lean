@@ -1,10 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.DiskPolarCollarTwoSided
 import DifferentialGeometry.Topology.Manifold.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Topology.Handle.Embedding
 
 set_option autoImplicit false
 

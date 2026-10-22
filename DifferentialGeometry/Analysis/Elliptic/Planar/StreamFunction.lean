@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
 
 section
 

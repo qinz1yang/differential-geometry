@@ -1,14 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Fatou
-import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Tactic.Module
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import DifferentialGeometry.Analysis.Convex.Convolution
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import DifferentialGeometry.Analysis.Integration.Integral.Convergence
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Analysis.Convex.Convolution
+import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
+import DifferentialGeometry.Analysis.Integration.Fatou
+import DifferentialGeometry.Analysis.Integration.Integral.Convergence
 
 section
 

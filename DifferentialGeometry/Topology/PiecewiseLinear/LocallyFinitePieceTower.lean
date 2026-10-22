@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifold
+import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
 
 open Set Topology

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductPiece
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.AntipodalQuotient
+import DifferentialGeometry.Geometry.Thurston.SphericalProductPiece
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedPresentation
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology

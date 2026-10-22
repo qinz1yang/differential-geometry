@@ -1,6 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import Mathlib.Algebra.Homology.Opposite
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.CategoryTheory.Linear.Yoneda
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Compactification.OnePoint.Sphere
+import Mathlib.Topology.Homotopy.HomotopyGroup
 import DifferentialGeometry.Analysis.Estimates.UniformScaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
 
 set_option autoImplicit false
 

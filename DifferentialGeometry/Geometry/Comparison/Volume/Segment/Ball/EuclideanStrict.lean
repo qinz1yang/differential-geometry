@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigidity
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigidity
 
 open DifferentialGeometry.Geometry.Curvature
 

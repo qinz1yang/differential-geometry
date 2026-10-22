@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
 set_option autoImplicit false
 noncomputable section

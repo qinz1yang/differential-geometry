@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.ShortHingeEstimate
 import DifferentialGeometry.Geometry.Comparison.AngularObstruction
+import DifferentialGeometry.Geometry.Comparison.ShortHingeEstimate
 import DifferentialGeometry.Topology.MetricSpace.EndpointReversalCoordinates
 
 set_option autoImplicit false

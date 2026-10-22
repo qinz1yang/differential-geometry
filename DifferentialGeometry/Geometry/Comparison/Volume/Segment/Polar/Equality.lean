@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

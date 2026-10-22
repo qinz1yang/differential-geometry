@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 noncomputable section
 

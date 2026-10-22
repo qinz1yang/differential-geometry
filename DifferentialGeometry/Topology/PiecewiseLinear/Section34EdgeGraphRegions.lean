@@ -3,9 +3,9 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
+import Mathlib.Topology.Compactness.LocallyCompact
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphCores
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34IncidentEdges
-import Mathlib.Topology.Compactness.LocallyCompact
 
 open Set Topology
 

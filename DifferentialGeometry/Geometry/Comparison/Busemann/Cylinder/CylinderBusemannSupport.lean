@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.LocalLaplacian
-import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemann
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import Mathlib.Topology.Neighborhoods
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemann
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
+import DifferentialGeometry.Geometry.Operator.LocalLaplacian
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
+import DifferentialGeometry.Geometry.Connection.Realization.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
+import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+import DifferentialGeometry.Tensor.Alternating.Composition
+import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
+import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

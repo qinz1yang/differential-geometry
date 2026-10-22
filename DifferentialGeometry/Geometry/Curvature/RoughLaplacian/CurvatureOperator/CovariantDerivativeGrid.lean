@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.OperatorField
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

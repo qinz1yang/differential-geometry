@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrierMetric
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02WithCarrier
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02WithCarrierMetric
 
 set_option autoImplicit false
 

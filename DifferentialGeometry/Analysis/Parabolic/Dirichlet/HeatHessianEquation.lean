@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientSourceRegularity
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 
 noncomputable section
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
 import Mathlib.Topology.Sets.Opens
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Connected.Basic
+import DifferentialGeometry.Topology.Embedding.CompactFrontier
 
 namespace DifferentialGeometry.Topology.Embedding
 

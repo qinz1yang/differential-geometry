@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceCutDescent
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34DiskMotionPullback
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SurfaceCutDescent
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34TorusInessentialDisk
 
 open Set

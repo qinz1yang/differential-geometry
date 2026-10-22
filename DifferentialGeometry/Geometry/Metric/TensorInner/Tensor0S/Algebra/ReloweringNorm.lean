@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
 noncomputable section
 

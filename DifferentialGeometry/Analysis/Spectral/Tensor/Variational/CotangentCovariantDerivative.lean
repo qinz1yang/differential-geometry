@@ -1,9 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
 
 open DifferentialGeometry.Geometry.Curvature
 

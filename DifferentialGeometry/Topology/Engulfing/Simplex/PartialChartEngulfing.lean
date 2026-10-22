@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ExceptionalEngulfing
 import Mathlib.Topology.PartialHomeomorph.Basic
+import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
 import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
 
 namespace DifferentialGeometry.Topology.Engulfing

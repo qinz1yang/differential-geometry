@@ -1,4 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S113
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceG3b_CX2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedFromSeeds_S43
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedLocalSeeds_S88
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 set_option autoImplicit false
 

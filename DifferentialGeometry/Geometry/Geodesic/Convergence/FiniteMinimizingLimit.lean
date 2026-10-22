@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteCurveFlow
 import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 

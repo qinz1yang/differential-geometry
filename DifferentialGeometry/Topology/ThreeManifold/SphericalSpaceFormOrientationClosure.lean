@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
-import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
-import DifferentialGeometry.Topology.Manifold.Quotient
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSphericalSpaceFormReduction
 
 set_option autoImplicit false

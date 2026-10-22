@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
-import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
-import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
+import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
+import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
 
 noncomputable section
 

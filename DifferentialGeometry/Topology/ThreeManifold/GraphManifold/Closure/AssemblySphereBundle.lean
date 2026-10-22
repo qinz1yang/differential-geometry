@@ -1,12 +1,8 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyClosedModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 
 set_option autoImplicit false
 

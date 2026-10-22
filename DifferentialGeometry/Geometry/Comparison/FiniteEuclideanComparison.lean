@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.NonnegativeSegmentLog
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
+import DifferentialGeometry.Geometry.Comparison.NonnegativeSegmentLog
 
 set_option autoImplicit false
 

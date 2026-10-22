@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
+import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
 
 set_option autoImplicit false
 noncomputable section

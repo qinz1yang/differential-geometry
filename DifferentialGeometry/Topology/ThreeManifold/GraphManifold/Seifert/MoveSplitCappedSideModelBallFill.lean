@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
-import DifferentialGeometry.Topology.Connected.BallComplement
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 
 set_option autoImplicit false
 

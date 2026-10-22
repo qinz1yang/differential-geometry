@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGauge
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
 
 set_option autoImplicit false
 noncomputable section

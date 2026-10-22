@@ -1,8 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 
 set_option autoImplicit false
 

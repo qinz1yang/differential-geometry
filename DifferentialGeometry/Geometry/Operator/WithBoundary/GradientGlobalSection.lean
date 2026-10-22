@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
 
 noncomputable section
 

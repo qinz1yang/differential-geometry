@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import DifferentialGeometry.Topology.Morse.CriticalPoint
+import DifferentialGeometry.Topology.Morse.CriticalPoints
+import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
 namespace DifferentialGeometry.Topology.Morse
 

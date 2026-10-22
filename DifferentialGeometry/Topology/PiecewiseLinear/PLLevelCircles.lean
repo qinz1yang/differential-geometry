@@ -6,10 +6,8 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
 import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set Topology Metric
 

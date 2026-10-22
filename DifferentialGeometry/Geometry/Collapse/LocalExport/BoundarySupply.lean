@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZForget
 
 set_option autoImplicit false
 

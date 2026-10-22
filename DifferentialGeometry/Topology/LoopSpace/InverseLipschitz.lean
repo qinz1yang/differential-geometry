@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 import Mathlib.Topology.MetricSpace.Antilipschitz
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
 noncomputable section
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
+import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
 import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
+import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
 
 noncomputable section
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingInTubeModel
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FilledPiercingConfiguration
 
 open Set

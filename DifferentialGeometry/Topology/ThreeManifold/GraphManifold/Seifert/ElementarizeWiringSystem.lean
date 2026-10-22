@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSeam
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSeam
 
 set_option autoImplicit false
 

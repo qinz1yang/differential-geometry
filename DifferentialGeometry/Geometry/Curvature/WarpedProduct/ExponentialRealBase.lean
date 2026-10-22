@@ -1,10 +1,7 @@
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.Product
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct
 import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Curvature.Product
 
 set_option autoImplicit false
 noncomputable section

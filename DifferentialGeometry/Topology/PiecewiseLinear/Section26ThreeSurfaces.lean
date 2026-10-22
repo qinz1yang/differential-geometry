@@ -3,14 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundedSurfaceComponent
+import DifferentialGeometry.Topology.PiecewiseLinear.ExistsTriodChartAtCommonBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
 import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierContact
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.TriodFrontierWitnesses
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsTriodChartAtCommonBoundary
 
 open Set Topology
 

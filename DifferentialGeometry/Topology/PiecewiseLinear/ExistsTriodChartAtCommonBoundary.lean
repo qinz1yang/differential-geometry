@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFaces
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
+import DifferentialGeometry.Topology.PiecewiseLinear.FoldCrossing
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
 open Set Topology

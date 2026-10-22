@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
-import DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib
+import DifferentialGeometry.Analysis.Integration.LpNorm
+import DifferentialGeometry.Analysis.Integration.Measure.Affine
 
 section
 

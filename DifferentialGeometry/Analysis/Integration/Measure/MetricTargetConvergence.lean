@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.DistanceConvergence
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+import DifferentialGeometry.Topology.MetricSpace.DistanceConvergence
 
 section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
 
 noncomputable section
 

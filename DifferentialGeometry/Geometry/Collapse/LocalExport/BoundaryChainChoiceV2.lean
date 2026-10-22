@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRoughData
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
 
 set_option autoImplicit false
 

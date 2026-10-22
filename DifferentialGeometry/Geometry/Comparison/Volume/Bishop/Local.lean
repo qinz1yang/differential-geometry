@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 
 open DifferentialGeometry.Geometry.Curvature
 

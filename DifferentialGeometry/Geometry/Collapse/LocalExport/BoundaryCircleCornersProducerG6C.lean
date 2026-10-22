@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersSlimCornerG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF01WholeV2bBCFApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersCornerCuspG6CApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersSlimCornerG6C
 
 set_option autoImplicit false
 

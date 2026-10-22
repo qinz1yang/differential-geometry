@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 import Mathlib.Analysis.Convex.Radon
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Normed.Affine.AddTorsor
+import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
+import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 
 namespace DifferentialGeometry.Topology.Engulfing
 

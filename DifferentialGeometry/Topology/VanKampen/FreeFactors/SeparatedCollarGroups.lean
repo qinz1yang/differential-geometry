@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.OpenCoverFreeFactors
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.CollarFreeFactor
+import DifferentialGeometry.Topology.VanKampen.FreeFactors.OpenCoverFreeFactors
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

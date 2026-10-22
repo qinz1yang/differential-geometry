@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
 import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
 import DifferentialGeometry.Topology.Simplex.TetrahedronJoinBoundary
+import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
 
 noncomputable section
 open ContinuousMap

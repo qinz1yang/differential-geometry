@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
 
 set_option autoImplicit false
 

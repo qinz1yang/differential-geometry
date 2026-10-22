@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
 
 set_option autoImplicit false
 

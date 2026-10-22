@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphModel
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
+import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
 
 set_option autoImplicit false
 

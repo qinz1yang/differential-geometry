@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.FiniteCollarFreeFactors
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGroups
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreSimplyConnected
+import DifferentialGeometry.Topology.VanKampen.FreeFactors.FiniteCollarFreeFactors
 
 set_option autoImplicit false
 noncomputable section

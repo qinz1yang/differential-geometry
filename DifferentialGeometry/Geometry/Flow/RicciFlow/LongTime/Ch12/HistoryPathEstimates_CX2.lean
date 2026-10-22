@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TerminalPath_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HistoryPathAlgebra_CX2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TerminalPath_CX2
 
 set_option autoImplicit false
 

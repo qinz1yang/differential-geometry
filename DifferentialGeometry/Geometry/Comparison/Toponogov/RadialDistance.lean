@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
 
 set_option autoImplicit false
 noncomputable section

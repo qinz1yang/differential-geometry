@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+import DifferentialGeometry.Topology.ThreeManifold.RelativeBallReplacement
 
 noncomputable section
 

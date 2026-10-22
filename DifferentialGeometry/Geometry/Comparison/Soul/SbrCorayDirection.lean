@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
 
 set_option autoImplicit false

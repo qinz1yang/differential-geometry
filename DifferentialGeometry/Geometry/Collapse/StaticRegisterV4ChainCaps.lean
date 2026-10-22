@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlots
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
 
 set_option autoImplicit false
 

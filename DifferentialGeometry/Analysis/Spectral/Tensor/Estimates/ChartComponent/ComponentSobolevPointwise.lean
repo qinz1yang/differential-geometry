@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
+import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
 
 open DifferentialGeometry.Geometry.Connection
 

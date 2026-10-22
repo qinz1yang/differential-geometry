@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedSumBounds
 import Mathlib.Analysis.Normed.Module.Convex
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedSumBounds
 import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionBounds
 import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionRegularity
 

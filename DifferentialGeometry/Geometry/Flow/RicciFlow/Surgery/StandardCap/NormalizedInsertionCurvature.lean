@@ -1,10 +1,8 @@
+import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
+import DifferentialGeometry.Geometry.Curvature.PositiveStability
+import DifferentialGeometry.Geometry.Curvature.SectionalOperator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PositiveCurvature
-import DifferentialGeometry.Geometry.Curvature.PositiveStability
-import DifferentialGeometry.Geometry.Curvature.ScalarSectional
-import DifferentialGeometry.Geometry.Curvature.SectionalOperator
-import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 
 set_option autoImplicit false
 noncomputable section

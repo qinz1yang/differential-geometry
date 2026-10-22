@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPartitionBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusNoDiskBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPartitionBCF
 
 set_option autoImplicit false
 

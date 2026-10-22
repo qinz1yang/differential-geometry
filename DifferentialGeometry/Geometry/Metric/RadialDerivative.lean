@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.RadialField
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Add
+import DifferentialGeometry.Geometry.Metric.RadialField
 
 noncomputable section
 

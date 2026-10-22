@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedWitness
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeKernel
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
 
 set_option autoImplicit false
 

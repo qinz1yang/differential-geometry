@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExitsBC7C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 
 set_option autoImplicit false

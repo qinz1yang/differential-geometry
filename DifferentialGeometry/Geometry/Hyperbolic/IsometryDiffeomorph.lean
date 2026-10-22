@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Hyperbolic.Isometry
-import DifferentialGeometry.Geometry.Metric.Distance.Differential
 
 noncomputable section
 open scoped Manifold ContDiff Topology

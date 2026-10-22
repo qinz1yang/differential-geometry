@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Topology
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Topology
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Path.Regularity
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
+import DifferentialGeometry.Topology.Manifold.Path.Regularity
 
 noncomputable section
 

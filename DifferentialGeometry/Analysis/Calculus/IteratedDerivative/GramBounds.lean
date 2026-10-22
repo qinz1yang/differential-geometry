@@ -1,5 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option autoImplicit false
 

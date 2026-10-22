@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.LocalSecondCovariantDerivativeProjection
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SmoothExtensionExpansion
+import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
+import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

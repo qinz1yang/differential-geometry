@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.EmbeddedBallShell
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.Manifold.SphereAnnulusBoundaryMatching
 import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 
 noncomputable section
 

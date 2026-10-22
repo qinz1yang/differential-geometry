@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.MetricSmoothing
-import DifferentialGeometry.Topology.LoopSpace.SmoothingCoherence
+import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
 import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
+import DifferentialGeometry.Topology.LoopSpace.SmoothingCoherence
+import DifferentialGeometry.Topology.LoopSpace.SmoothingLipschitz
 
 noncomputable section
 

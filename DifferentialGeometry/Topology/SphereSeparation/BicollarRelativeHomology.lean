@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 import DifferentialGeometry.Topology.SphereSeparation.BicollarOrientation
-import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
 import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
 
 set_option autoImplicit false

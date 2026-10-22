@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
 
 noncomputable section
 

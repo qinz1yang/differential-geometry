@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
 
 noncomputable section
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.Homology.Local.Euclidean
 import DifferentialGeometry.Topology.Homology.Local.HalfSpace
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 

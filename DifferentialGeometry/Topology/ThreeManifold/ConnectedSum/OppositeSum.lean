@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+import DifferentialGeometry.Topology.Manifold.BallChartAffine
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.UniformConvergence
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.ContinuousMap.Compact
+import DifferentialGeometry.Topology.UniformConvergence
 
 open Set Metric
 

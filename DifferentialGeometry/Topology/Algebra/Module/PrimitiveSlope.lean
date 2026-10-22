@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Module.UnimodularPair
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import DifferentialGeometry.Topology.Algebra.Module.UnimodularPair
 
 set_option autoImplicit false
 

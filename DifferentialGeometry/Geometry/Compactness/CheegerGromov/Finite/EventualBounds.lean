@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedCheegerGromovLimit
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
 
 set_option autoImplicit false
 

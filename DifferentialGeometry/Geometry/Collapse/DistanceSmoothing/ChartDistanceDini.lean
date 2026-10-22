@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
+import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 
 set_option autoImplicit false
 

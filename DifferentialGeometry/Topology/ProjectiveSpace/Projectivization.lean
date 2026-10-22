@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
 import Mathlib.LinearAlgebra.Projectivization.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import DifferentialGeometry.Topology.ProjectiveSpace.Real
 
 set_option autoImplicit false
 noncomputable section

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.Brouwer
-import DifferentialGeometry.Topology.FixedPoint.NoRetraction
 import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+import DifferentialGeometry.Topology.FixedPoint.NoRetraction
 
 namespace DifferentialGeometry.Topology.FixedPoint
 

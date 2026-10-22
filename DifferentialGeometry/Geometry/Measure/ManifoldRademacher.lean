@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.ChartNull
 import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
+import DifferentialGeometry.Geometry.Measure.ChartNull
 
 set_option autoImplicit false
 

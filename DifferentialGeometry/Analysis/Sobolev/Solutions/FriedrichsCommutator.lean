@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
 
 noncomputable section
 

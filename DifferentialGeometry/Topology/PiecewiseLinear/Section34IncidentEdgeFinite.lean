@@ -3,8 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryDiskFamilies
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

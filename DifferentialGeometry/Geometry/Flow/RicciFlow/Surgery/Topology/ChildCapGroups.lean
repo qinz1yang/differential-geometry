@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
 import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
+import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
 
 set_option autoImplicit false
 noncomputable section

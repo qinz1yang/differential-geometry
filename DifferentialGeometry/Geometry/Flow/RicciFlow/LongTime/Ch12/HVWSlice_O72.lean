@@ -1,13 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA1Seq_O45
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcanCentreVolume_O14
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B1SlicePt_O51
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B1SlicePt_O51
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KcoreA1Seq_O45
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
 
 set_option autoImplicit false
 

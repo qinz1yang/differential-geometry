@@ -1,4 +1,10 @@
-import DifferentialGeometry.Tensor.Alternating.Wedge
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import Mathlib.GroupTheory.Perm.Subgroup
+import Mathlib.Order.Hom.PowersetCard
+import Mathlib.Tactic
+import DifferentialGeometry.Tensor.Alternating.Curry
 
 set_option autoImplicit false
 

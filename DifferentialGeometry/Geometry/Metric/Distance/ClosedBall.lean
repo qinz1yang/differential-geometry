@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 noncomputable section
 open Bundle Set

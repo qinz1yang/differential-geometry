@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTorusClauseBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsInlineBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimAtlasBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervalsBCF
 
 set_option autoImplicit false
 

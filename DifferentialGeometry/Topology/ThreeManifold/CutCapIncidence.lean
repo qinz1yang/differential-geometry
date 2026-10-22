@@ -1,6 +1,6 @@
+import Mathlib.Topology.Connected.LocallyConnected
 import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
 import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
-import Mathlib.Topology.Connected.LocallyConnected
 
 noncomputable section
 

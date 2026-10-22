@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Sobolev
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Sobolev
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.PositivePlanarLinearMap
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactComplexMultiplication
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactTriangularGerm
+import DifferentialGeometry.Tensor.LinearAlgebra.PositivePlanarLinearMap
 
 noncomputable section
 open Set Metric Filter Topology

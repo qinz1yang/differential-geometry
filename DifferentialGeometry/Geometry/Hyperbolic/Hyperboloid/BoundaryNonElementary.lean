@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDisplacement
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HoroballBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.DisplacementBoundary
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
 import Mathlib.Topology.Order.Compact
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.DisplacementBoundary
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HoroballBoundary
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDisplacement
+import DifferentialGeometry.Topology.GroupAction.CompactLifting
 
 open scoped Topology
 

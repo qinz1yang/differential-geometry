@@ -1,9 +1,8 @@
-import DifferentialGeometry.Bundle.Equiv
+import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.LieGroup.Orthogonal
 import DifferentialGeometry.Geometry.Metric.BundleContinuity
 import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
-import DifferentialGeometry.Geometry.LieGroup.Orthogonal
 import DifferentialGeometry.Topology.Manifold.Atlas
-import Mathlib.Geometry.Manifold.Diffeomorph
 
 noncomputable section
 

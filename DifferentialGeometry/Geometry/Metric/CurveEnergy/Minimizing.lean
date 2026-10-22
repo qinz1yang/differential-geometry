@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 import Mathlib.Topology.LocallyConstant.Basic
+import DifferentialGeometry.Bundle.FiberBundleHausdorff
+import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+import DifferentialGeometry.Geometry.Metric.CurveEnergy
+import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
 noncomputable section
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
 import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
 
 noncomputable section

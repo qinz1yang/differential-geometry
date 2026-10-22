@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChoiceV2bOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChoiceV2bOBD
 import DifferentialGeometry.Topology.Ehresmann.GraphCoordSubmersionOBDd
+import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
 set_option autoImplicit false
 

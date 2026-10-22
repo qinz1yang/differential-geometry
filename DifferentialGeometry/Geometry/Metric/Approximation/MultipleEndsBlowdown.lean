@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
 
 set_option autoImplicit false
 

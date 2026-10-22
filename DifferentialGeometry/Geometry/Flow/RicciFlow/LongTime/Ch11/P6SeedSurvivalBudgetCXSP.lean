@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SeedWindowScaleCXSP
 import Mathlib.Basic.ENNReal.Real
+import Mathlib.Tactic
 
 set_option autoImplicit false
 

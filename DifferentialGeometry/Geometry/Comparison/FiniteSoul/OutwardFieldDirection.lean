@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 
 set_option autoImplicit false
 

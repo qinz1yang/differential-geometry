@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 
 open DifferentialGeometry.Geometry.Curvature
 

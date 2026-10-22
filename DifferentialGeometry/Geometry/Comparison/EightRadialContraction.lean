@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
+import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
 import DifferentialGeometry.Topology.MetricSpace.RadialBall
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcLayer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Strong
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopRimProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopArcLayer
 
 set_option autoImplicit false
 noncomputable section

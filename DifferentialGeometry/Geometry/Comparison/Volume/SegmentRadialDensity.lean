@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

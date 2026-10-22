@@ -3,12 +3,12 @@ Copyright (c) 2026 Jack McCarthy. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Split
 import Mathlib.GroupTheory.Perm.Finite
 import Mathlib.GroupTheory.Perm.Option
 import Mathlib.LinearAlgebra.Alternating.DomCoprod
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Group
+import DifferentialGeometry.Tensor.Alternating.Shuffle.Split
 
 open DifferentialGeometry
 

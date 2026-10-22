@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 
 set_option autoImplicit false
 noncomputable section

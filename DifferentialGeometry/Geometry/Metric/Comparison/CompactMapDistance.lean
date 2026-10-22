@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PathLength
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Topology.EMetricSpace.Convergence
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.Compactness.LocallyCompact
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Path.Composition
+import DifferentialGeometry.Topology.EMetricSpace.Convergence
 
 set_option autoImplicit false
 

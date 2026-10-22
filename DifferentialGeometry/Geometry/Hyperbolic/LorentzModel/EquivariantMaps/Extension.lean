@@ -2,10 +2,10 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.TimelikeAveraging
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UniformSpace.Uniformizable
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.TimelikeAveraging
 
 noncomputable section
 

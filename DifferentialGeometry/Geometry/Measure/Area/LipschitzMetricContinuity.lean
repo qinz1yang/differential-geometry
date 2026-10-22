@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
-import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 noncomputable section
 

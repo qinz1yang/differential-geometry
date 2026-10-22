@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 
 set_option autoImplicit false
 

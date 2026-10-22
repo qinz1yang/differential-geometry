@@ -1,8 +1,7 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Comparison.Soul.Defs
-import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 import Mathlib.Data.Set.Subsingleton
+import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
+import DifferentialGeometry.Geometry.Comparison.Soul.Defs
 
 set_option autoImplicit false
 

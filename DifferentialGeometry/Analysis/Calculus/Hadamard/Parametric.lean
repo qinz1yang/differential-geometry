@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Taylor
 import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
 
 noncomputable section

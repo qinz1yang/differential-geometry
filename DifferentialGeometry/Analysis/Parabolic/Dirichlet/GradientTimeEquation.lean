@@ -1,8 +1,7 @@
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
 
 noncomputable section
 

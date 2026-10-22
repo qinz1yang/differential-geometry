@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
 import DifferentialGeometry.Geometry.Comparison.BairePairedPacket
 import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
+import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
 
 set_option autoImplicit false
 

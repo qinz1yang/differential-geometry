@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
+import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
+import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
 
 set_option autoImplicit false
 

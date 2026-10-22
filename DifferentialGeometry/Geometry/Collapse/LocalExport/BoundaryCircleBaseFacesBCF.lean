@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpenBCF
-import DifferentialGeometry.Topology.Ehresmann.CircleBaseCurveHalfChartBCF
 
 set_option autoImplicit false
 

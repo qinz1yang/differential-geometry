@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 
 set_option autoImplicit false
 noncomputable section

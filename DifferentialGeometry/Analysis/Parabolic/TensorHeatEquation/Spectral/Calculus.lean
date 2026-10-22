@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral.Bounds
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib
+import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 

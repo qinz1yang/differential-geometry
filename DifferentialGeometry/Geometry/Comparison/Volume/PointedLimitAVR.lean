@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
 import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
 import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 

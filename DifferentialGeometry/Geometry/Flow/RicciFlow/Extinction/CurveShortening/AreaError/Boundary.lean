@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaErrorBridge
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
 
 section

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.GraphBand
 import Mathlib.Geometry.Manifold.Algebra.Structures
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Order.DenselyOrdered
+import DifferentialGeometry.Topology.GraphBand
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 noncomputable section
 

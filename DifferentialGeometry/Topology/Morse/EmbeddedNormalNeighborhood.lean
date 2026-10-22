@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
-import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
+import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

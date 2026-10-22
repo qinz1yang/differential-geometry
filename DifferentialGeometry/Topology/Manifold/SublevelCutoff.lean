@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 import Mathlib.Geometry.Manifold.ContMDiffMap
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 
 noncomputable section
 

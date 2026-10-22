@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.DoubleManifold
+import DifferentialGeometry.Topology.Manifold.OneManifold.Double
 
 set_option autoImplicit false
 

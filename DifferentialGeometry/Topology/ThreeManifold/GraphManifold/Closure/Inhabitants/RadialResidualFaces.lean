@@ -1,3 +1,9 @@
+import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Faces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopCoreFace
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.LoopVertical
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialEdgeLink
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.RadialHeightLayout
 
 set_option autoImplicit false

@@ -2,10 +2,10 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.Analysis.Complex.ExponentialBounds
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.MorseStability
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.ProjectionContraction
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
-import Mathlib.Analysis.Complex.ExponentialBounds
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient
 
 set_option autoImplicit false
 noncomputable section

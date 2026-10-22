@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.Smoothing
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.Smoothing
 
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature

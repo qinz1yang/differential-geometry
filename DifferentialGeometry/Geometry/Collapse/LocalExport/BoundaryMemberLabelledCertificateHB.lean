@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductBridgeHB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32ProducerOBD
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowReadyRNUM
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32ProducerOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductBridgeHB
 
 set_option autoImplicit false
 

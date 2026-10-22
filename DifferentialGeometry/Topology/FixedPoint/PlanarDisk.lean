@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Circle.Logarithm
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Algebra.Module.LocallyConvex
+import DifferentialGeometry.Topology.Circle.Logarithm
 
 noncomputable section
 open Set Metric

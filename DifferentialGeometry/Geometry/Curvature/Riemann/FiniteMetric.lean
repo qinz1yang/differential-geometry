@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Bundle.Hom
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 set_option autoImplicit false
 

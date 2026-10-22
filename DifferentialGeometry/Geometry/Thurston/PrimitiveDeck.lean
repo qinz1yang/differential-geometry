@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
 set_option autoImplicit false
 

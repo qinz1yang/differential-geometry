@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Prod
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
 open Set Filter
 open scoped ContDiff Manifold Topology

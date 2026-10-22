@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
 
 set_option autoImplicit false
 

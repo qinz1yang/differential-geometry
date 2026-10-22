@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.LieBracketNaturality
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Topology.Manifold.LieBracketNaturality
 
 noncomputable section
 open Bundle

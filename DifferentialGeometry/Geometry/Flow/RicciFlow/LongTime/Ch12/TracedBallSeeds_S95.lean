@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedRestrictionBounds_CX2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBallPath_S88
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedLocalSeeds_S88
 
 set_option autoImplicit false
 

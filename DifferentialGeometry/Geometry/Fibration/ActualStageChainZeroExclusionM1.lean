@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusionsApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 set_option autoImplicit false

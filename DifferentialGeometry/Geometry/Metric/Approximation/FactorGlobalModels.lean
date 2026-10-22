@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFactorGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
+import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 
 set_option autoImplicit false
 

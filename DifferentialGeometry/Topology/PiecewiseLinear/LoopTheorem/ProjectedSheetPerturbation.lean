@@ -5,9 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpaceGeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
-import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
+import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 
 open Set Topology Metric
 

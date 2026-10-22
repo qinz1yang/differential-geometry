@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 
 set_option autoImplicit false
 

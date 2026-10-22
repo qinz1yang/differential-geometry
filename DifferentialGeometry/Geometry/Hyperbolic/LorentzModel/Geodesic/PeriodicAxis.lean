@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
 
 noncomputable section
 

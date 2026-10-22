@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 
 set_option autoImplicit false
 

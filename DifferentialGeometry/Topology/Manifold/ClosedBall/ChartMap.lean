@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
 import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Calculus.FDeriv.Affine
+import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
 
 noncomputable section
 

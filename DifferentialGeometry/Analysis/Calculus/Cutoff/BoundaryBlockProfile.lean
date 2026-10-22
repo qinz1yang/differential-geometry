@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 set_option autoImplicit false
 open Set Filter

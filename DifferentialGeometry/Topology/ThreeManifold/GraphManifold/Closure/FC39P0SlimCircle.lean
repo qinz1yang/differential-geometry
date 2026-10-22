@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonBase
 
 set_option autoImplicit false
 

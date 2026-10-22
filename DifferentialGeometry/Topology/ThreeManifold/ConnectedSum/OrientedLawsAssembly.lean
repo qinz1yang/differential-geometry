@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
 
 set_option autoImplicit false
 noncomputable section

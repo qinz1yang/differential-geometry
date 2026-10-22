@@ -1,6 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
 noncomputable section
 

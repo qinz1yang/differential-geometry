@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSeams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSystem
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedAssembly
 
 set_option autoImplicit false

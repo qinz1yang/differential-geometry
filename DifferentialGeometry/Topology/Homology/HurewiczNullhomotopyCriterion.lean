@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
 import Mathlib.Analysis.Normed.Module.Connected
+import DifferentialGeometry.Topology.Homology.SphereGenerator
+import DifferentialGeometry.Topology.Homology.SphereHurewicz
 
 noncomputable section
 

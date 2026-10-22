@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 
 set_option autoImplicit false
 

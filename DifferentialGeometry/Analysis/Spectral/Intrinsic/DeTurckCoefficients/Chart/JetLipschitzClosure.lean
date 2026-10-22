@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.IteratedJetLipschitz
 
 open DifferentialGeometry.Analysis.Calculus

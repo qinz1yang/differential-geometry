@@ -1,7 +1,7 @@
+import Mathlib.Topology.UniformSpace.HeineCantor
+import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import Mathlib.Topology.UniformSpace.HeineCantor
 
 noncomputable section
 

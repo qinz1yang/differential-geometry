@@ -1,13 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Handle.Defs
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.ExponentialBounds
-import DifferentialGeometry.Analysis.Calculus.Taylor
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Topology.Attachment.Union
+import DifferentialGeometry.Topology.Handle.Defs
+import DifferentialGeometry.Topology.Morse.NormalForm.Local
 
 namespace DifferentialGeometry.Topology.Morse
 

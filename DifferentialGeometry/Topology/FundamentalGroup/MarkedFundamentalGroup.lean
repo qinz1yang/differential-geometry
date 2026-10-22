@@ -1,5 +1,5 @@
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology CategoryTheory

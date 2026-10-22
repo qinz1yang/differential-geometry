@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.QuasiIsometry_S109
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SpeedBound_S109
 
 set_option autoImplicit false

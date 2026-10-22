@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRaw
-import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
-import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
+import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 
 set_option autoImplicit false
 

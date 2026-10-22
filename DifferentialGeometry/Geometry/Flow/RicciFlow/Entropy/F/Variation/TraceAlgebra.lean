@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Formula
+import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Terms
+import DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatio
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
 
 set_option autoImplicit false
 

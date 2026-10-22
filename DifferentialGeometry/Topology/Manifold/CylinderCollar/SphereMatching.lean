@@ -1,9 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoorientedExtension
-import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
 
 set_option autoImplicit false
 noncomputable section

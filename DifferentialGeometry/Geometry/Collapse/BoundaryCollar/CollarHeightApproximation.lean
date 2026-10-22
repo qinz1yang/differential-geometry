@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 import DifferentialGeometry.Geometry.Connection.Hessian.SmoothApproximation
 
 set_option autoImplicit false

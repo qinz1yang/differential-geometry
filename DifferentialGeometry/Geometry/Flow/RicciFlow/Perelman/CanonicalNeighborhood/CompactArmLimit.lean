@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 import Mathlib.Topology.Order.LiminfLimsup
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.MetricSpace.UniformConvergence
 
 set_option autoImplicit false
 noncomputable section

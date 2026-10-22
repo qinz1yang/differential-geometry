@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceEikonal
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceEikonal
 
 set_option autoImplicit false
 

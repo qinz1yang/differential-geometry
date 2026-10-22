@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
-import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 set_option autoImplicit false
 noncomputable section

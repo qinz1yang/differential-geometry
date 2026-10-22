@@ -1,10 +1,4 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
-import DifferentialGeometry.Geometry.Curvature.RicciPullback
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.RoundSphere
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckProductForm
 
 set_option autoImplicit false
 

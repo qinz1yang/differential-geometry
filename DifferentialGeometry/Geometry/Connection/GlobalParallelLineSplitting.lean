@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
-import DifferentialGeometry.Tensor.Exterior.GlobalPoincare
-import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Metric.ProductSlice
 import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
+import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
+import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
+import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+import DifferentialGeometry.Geometry.Metric.ProductSlice
+import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+import DifferentialGeometry.Tensor.Exterior.GlobalPoincare
+import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
 set_option autoImplicit false
 

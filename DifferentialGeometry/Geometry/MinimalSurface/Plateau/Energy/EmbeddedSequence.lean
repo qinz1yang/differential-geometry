@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import Mathlib.Topology.Order.LiminfLimsup
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
-import Mathlib.Topology.Order.LiminfLimsup
 
 noncomputable section
 

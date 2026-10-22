@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
 noncomputable section
 

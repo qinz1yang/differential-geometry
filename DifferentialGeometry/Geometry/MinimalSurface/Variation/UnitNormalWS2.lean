@@ -1,7 +1,7 @@
+import DifferentialGeometry.Bundle.Orientation.FrameTransport
+import DifferentialGeometry.Geometry.Curvature.StabilityConformalWS2
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLinearWS2
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLocalWS2
-import DifferentialGeometry.Geometry.Curvature.StabilityConformalWS2
-import DifferentialGeometry.Bundle.Orientation.FrameTransport
 import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false

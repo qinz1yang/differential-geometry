@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
 open Filter
 open scoped Topology NNReal

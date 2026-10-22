@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphHessian
-import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphHessian
+import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.Category.ModuleCat.Products
 import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
-import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
 
 set_option autoImplicit false
 

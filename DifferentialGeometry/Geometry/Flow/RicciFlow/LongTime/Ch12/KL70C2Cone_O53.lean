@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B12Slice_O47
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B1Ray_O47
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B2Sec_O47
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.KL70B3Cone_O39
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueTracedLocal
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutFactsOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryOBD
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.MapPerturbation
-import DifferentialGeometry.Topology.Manifold.Coincidences
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Topology.Compactness.FiniteRefinement
-import DifferentialGeometry.Analysis.Calculus.CurvePerturbation
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import DifferentialGeometry.Analysis.Calculus.CurvePerturbation
+import DifferentialGeometry.Topology.Compactness.FiniteRefinement
+import DifferentialGeometry.Topology.Manifold.Coincidences
+import DifferentialGeometry.Topology.Manifold.MapPerturbation
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 noncomputable section
 

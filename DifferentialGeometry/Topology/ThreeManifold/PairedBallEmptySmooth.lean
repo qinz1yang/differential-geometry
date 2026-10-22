@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
 import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmpty
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CompositionPoints
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
 
 open DifferentialGeometry.Geometry.Curvature
 

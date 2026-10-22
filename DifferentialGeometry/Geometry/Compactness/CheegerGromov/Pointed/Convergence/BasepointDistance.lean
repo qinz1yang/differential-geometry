@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
 set_option autoImplicit false
 

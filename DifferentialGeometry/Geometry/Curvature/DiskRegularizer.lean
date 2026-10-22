@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerLaplacian
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
-import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerLaplacian
 import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+import DifferentialGeometry.Geometry.Curvature.ConformalPlane
 
 noncomputable section
 

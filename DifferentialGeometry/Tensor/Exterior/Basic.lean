@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Exterior.Defs
-import DifferentialGeometry.Bundle.TangentCoordChange
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Bundle.TangentCoordChange
+import DifferentialGeometry.Tensor.Exterior.Defs
 
 noncomputable section
 

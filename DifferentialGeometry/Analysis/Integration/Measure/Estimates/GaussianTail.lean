@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Estimates.GaussianSeries
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import DifferentialGeometry.Analysis.Estimates.GaussianSeries
 
 section
 

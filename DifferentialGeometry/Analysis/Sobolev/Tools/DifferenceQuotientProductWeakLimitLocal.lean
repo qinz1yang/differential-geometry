@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimit
 import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductCutoff
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimit
 
 noncomputable section
 

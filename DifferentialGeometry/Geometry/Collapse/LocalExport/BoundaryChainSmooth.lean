@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlot
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 import DifferentialGeometry.Geometry.Fibration.ActualStageStepPoint
-import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
 import Mathlib.Tactic.FunProp
+import DifferentialGeometry.Geometry.Thurston.Atlas
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 
 noncomputable section
 

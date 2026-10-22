@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphBlocks
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparison
 import DifferentialGeometry.Geometry.Fibration.ActualSlimRankTiers
 
 set_option autoImplicit false

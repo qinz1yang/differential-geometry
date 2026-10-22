@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import DifferentialGeometry.Analysis.Calculus.RegularValue
 import DifferentialGeometry.Topology.Compactness.Nonvanishing
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 set_option autoImplicit false
 noncomputable section

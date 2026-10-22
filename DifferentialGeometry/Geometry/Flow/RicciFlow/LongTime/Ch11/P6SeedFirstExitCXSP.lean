@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFirstExit_P6L4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6EndpointWindowCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6FirstExitWindowCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HclosFirstExit_P6L4
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 
 set_option autoImplicit false
 

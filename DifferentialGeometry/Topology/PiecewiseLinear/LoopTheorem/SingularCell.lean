@@ -7,9 +7,6 @@ import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
 import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexTriangulation
 
 open Set Topology

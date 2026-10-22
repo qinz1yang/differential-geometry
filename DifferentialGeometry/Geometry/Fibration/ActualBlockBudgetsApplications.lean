@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
+import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivativeApplications
 
 set_option autoImplicit false
 

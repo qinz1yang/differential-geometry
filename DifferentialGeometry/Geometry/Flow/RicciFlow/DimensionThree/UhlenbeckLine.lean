@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorTimeInvariance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Nullity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNullity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureNullity
 
 noncomputable section
 

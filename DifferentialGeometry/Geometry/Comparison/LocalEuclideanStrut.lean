@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 import DifferentialGeometry.Geometry.Comparison.EuclideanTangentStrut
-import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
+import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 
 set_option autoImplicit false
 

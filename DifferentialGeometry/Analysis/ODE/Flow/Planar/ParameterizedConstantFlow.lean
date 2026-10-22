@@ -1,7 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
 
 noncomputable section
 open Set Filter Topology Metric

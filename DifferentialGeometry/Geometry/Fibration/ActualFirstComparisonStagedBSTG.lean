@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 import DifferentialGeometry.Geometry.Collapse.ShortBufferSupplierBSTG
+import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
 
 set_option autoImplicit false
 

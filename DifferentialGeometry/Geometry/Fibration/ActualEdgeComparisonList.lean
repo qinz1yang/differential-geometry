@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
 set_option autoImplicit false
 

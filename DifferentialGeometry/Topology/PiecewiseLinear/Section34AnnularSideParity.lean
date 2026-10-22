@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AlternatingPathMatchings
 import Mathlib.Data.Bool.Basic
 import Mathlib.Data.Set.Lattice.Bounded
 import Mathlib.Data.Set.Lattice.Disjoint
 import Mathlib.Data.Set.Lattice.Image
 import Mathlib.Data.Set.Lattice.Indexed
 import Mathlib.Data.Set.Lattice.Order
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AlternatingPathMatchings
 
 namespace Bool
 

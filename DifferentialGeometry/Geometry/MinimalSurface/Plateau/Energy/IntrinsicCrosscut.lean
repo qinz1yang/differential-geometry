@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
-import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import DifferentialGeometry.Analysis.Complex.CircleArc
+import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
+import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 
 section
 

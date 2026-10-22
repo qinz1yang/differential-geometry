@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
 set_option autoImplicit false
 

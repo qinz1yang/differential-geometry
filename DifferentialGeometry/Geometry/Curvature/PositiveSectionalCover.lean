@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Covering.Basic
+import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
 
 noncomputable section
 open Manifold Topology

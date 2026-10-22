@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
-import DifferentialGeometry.Topology.VectorField.GradientLinearization
 import DifferentialGeometry.Tensor.QuadraticForm.MetricSignature
+import DifferentialGeometry.Topology.VectorField.GradientLinearization
 import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
+import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
 
 set_option autoImplicit false
 noncomputable section

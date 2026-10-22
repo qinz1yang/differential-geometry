@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
 open Set
 

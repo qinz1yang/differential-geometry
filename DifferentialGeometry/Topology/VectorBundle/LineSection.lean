@@ -1,8 +1,9 @@
-import DifferentialGeometry.Bundle.OrthonormalFrame
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
-import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
-import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 import Mathlib.Topology.Connected.Clopen
+import Mathlib.Basic.Real.Sign
+import DifferentialGeometry.Bundle.OrthonormalFrame
+import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false
 

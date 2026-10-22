@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardCylinderCover
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SphereChartReparametrization
-import DifferentialGeometry.Topology.Manifold.BallChartOrientation
-import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SphereChartReparametrization
+import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardCylinderCover
 
 noncomputable section
 

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FourDiskPocket
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ClawHoles
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34TetraFaceRuns
 
 open Set

@@ -1,9 +1,8 @@
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import Mathlib.Analysis.InnerProductSpace.Calculus
 
 set_option autoImplicit false
 

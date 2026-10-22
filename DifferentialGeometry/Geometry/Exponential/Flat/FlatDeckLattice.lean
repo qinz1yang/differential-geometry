@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeckCover
 import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
-import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 
 set_option autoImplicit false
 

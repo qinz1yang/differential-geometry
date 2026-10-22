@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homotopy.CubeBoundaryRelation
-import DifferentialGeometry.Topology.Homotopy.Adjunction
-import DifferentialGeometry.Topology.Homotopy.Reindex
 import Mathlib.Logic.Equiv.Fin.Basic
+import DifferentialGeometry.Topology.Homotopy.Adjunction
+import DifferentialGeometry.Topology.Homotopy.CubeBoundaryRelation
+import DifferentialGeometry.Topology.Homotopy.Reindex
 
 noncomputable section
 

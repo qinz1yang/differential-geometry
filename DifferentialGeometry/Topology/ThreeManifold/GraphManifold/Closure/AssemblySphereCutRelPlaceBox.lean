@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 import Mathlib.LinearAlgebra.Complex.Determinant
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
 
 set_option autoImplicit false
 

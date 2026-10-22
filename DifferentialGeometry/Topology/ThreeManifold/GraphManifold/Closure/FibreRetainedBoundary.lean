@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePairingTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreTube
 
 set_option autoImplicit false
 

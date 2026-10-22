@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDini
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+import DifferentialGeometry.Geometry.Comparison.Soul.SbrDini
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
 
 set_option autoImplicit false

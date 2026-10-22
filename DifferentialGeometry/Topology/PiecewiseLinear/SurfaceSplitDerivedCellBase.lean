@@ -5,6 +5,7 @@ Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 
 open Set

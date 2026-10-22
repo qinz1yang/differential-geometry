@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplier
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplier
 
 open scoped Manifold ContDiff
 

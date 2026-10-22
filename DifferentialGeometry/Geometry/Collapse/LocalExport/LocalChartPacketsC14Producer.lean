@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCapped
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilySectionResidualProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilySectionResidualProducer
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCapped
 
 set_option autoImplicit false
 

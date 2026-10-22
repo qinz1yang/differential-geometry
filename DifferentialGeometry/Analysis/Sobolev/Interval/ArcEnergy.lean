@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
 import Mathlib.Analysis.Calculus.Deriv.CompMul
-import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
-import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
+import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
 
 noncomputable section
 

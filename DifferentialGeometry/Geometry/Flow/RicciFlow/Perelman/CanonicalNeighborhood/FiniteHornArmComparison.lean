@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornCompactCompletion
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalComparisonAngle
 
 set_option autoImplicit false

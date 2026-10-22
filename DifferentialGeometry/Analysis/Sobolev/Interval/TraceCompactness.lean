@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.UniformLimit
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Real.Sqrt
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 import Mathlib.Topology.ContinuousMap.Ordered
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+import DifferentialGeometry.Analysis.Integration.Measure.UniformLimit
 
 noncomputable section
 

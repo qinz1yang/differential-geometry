@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Quotient
-import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
 import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
+import DifferentialGeometry.Geometry.Hyperbolic.Quotient
+import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Geometry.Metric.GroupAction.Displacement
 

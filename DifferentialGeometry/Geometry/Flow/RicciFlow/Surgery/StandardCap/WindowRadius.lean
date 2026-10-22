@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+import Mathlib
 import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 
 set_option autoImplicit false
 noncomputable section

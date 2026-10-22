@@ -1,12 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
 
 noncomputable section
 

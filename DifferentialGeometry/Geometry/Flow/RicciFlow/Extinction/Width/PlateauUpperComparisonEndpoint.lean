@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonVariation
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
 
 noncomputable section
 

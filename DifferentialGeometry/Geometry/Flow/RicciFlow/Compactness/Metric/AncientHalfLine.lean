@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
+import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
 import DifferentialGeometry.Geometry.Comparison.CradleIteration
+import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
 
 set_option autoImplicit false
 

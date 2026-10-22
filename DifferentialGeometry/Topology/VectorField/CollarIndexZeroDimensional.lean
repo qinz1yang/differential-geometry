@@ -1,7 +1,8 @@
 import DifferentialGeometry.Topology.Manifold.ZeroDimensionalProduct
 import DifferentialGeometry.Topology.VectorField.CollarIndexReal
 import DifferentialGeometry.Topology.VectorField.CollarIndexZeros
-import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
+import DifferentialGeometry.Topology.VectorField.IndexTransport
+import DifferentialGeometry.Topology.VectorField.InteriorIndex
 import DifferentialGeometry.Topology.VectorField.Pushforward
 
 set_option autoImplicit false

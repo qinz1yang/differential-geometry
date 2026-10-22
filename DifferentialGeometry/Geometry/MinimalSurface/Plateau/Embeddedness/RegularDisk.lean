@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
 import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Maps.CoincidentGerms
+import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Maps.CoincidentGerms
 
 set_option autoImplicit false
 

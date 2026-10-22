@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.LeftRightNhds
+import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 
 set_option autoImplicit false
 

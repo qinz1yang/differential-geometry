@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 noncomputable section
 

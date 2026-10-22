@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickScaleHI_S37
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickScaleLowerBound_S37
 
 set_option autoImplicit false

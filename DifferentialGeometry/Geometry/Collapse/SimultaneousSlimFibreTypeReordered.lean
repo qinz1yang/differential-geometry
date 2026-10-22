@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
 
 set_option autoImplicit false
 

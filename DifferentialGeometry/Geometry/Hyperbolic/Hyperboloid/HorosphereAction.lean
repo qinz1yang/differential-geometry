@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
+import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
 
 namespace DifferentialGeometry.Hyperboloid
 

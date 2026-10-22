@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Handle.Embedding
 import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
+import DifferentialGeometry.Topology.Handle.Embedding
 
 open scoped ContDiff Manifold Topology
 

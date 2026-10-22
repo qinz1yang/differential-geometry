@@ -2,7 +2,6 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
 
 open DifferentialGeometry.Tensor.Multilinear

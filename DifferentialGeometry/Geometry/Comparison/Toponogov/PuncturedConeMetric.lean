@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
 import DifferentialGeometry.Geometry.Metric.ConeAnnulus
+import DifferentialGeometry.Topology.MetricSpace.ContinuousDistance
 
 set_option autoImplicit false
 noncomputable section

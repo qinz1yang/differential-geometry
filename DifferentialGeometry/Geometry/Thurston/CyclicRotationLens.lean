@@ -1,6 +1,6 @@
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import DifferentialGeometry.Geometry.Thurston.OrthogonalCyclicPlane
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 set_option autoImplicit false
 

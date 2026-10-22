@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-import DifferentialGeometry.Topology.Manifold.GraphBand
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 import Batteries.Tactic.OpenPrivate
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Powerset
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+import DifferentialGeometry.Topology.Connected.CoverBySides
 
 open private exists_compactDomain_of_cylinder_slab from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains

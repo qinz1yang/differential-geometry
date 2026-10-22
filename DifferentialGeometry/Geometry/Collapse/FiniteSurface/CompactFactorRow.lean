@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 
 set_option autoImplicit false
 

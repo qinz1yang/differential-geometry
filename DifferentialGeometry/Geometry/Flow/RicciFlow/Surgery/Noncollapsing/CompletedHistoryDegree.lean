@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.DegreeGeometricHorizon
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
 
 set_option autoImplicit false
 noncomputable section

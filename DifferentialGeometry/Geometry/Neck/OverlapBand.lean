@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
 import DifferentialGeometry.Geometry.Affine.Interval
+import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 import DifferentialGeometry.Topology.OrderedCollar
 
 noncomputable section

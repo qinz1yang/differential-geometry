@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
 
 noncomputable section
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Analytic.GaussianCinftyF3B1
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.MetricSpace.ProperSpace
+import DifferentialGeometry.Analysis.Analytic.GaussianCinftyF3B1
 
 set_option autoImplicit false
 

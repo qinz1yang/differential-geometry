@@ -1,11 +1,8 @@
+import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
 import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
 
 noncomputable section
 

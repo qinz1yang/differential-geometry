@@ -1,4 +1,5 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircleScaling
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
+import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircleScaling
 
 noncomputable section
 open scoped Manifold ContDiff

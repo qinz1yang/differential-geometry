@@ -1,7 +1,8 @@
+import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
 import DifferentialGeometry.Topology.ThreeManifold.ChartLocalOrientation
 import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldFundamentalClass
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Set ContinuousMap

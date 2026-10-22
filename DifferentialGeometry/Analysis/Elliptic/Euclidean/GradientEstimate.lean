@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Laplacian
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Topology.ContinuousMap.CompactlySupported
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Laplacian
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
 
 open MeasureTheory Set
 open scoped NNReal

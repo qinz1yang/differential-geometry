@@ -1,9 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
 
 set_option autoImplicit false
 noncomputable section

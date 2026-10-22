@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
 import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
 
 set_option autoImplicit false

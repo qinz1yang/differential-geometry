@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.PartitionDerivative
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Topology.Manifold.PartitionDerivative
 
 noncomputable section
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Morse.Strip.Existence
-import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 import DifferentialGeometry.Topology.Morse.Handle.LowHandles
 import DifferentialGeometry.Topology.Morse.Handle.MiddleHandles
+import DifferentialGeometry.Topology.Morse.Strip.Existence
 
 namespace DifferentialGeometry.Topology
 

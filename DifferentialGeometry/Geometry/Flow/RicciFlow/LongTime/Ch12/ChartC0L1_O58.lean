@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJetsL1_O58
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJetsL1_O58
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ChartJets_S80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompAbstract_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HModel_S112
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
 set_option autoImplicit false
 

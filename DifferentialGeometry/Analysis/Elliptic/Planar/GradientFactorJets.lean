@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
+import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 
 set_option autoImplicit false
 noncomputable section

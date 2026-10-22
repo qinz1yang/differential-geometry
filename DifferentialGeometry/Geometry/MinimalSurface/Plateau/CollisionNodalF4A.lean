@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AModel
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ABallify
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ACross
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodalFIX2
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AModel
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDiskR3B
 
 set_option autoImplicit false

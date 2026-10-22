@@ -1,7 +1,12 @@
-import DifferentialGeometry.Tensor.Alternating.Curry
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.Tactic
+import Mathlib.Analysis.Analytic.IteratedFDeriv
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 
 noncomputable section
 

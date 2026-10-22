@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.CapCollar
 import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
-import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
-import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
 import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
+import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
 
 open Set Filter
 

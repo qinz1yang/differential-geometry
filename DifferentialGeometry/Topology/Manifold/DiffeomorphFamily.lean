@@ -3,9 +3,9 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Data.List.Nodup
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Pi
-import DifferentialGeometry.Topology.Manifold.InverseFunction
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 noncomputable section
 open scoped ContDiff Manifold

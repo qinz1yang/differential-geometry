@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
 
 set_option autoImplicit false
 noncomputable section

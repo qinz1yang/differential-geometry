@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 
 noncomputable section
 

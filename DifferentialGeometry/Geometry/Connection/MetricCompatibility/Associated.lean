@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Geometry.Connection.Associated
 import DifferentialGeometry.Geometry.Metric.Associated
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 
 noncomputable section
 

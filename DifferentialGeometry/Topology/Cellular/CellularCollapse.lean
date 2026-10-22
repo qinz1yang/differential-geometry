@@ -1,7 +1,7 @@
+import Mathlib.Analysis.SpecificLimits.Basic
 import DifferentialGeometry.Topology.Cellular.CellCompression
 import DifferentialGeometry.Topology.Cellular.CellularShrinking
 import DifferentialGeometry.Topology.Quotient.SameFibers
-import Mathlib.Analysis.SpecificLimits.Basic
 
 namespace DifferentialGeometry.Topology
 

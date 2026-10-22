@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
 import DifferentialGeometry.Geometry.Connection.Laplacian.Congruence
 import DifferentialGeometry.Geometry.Connection.Laplacian.Scaling
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
 
 noncomputable section
 

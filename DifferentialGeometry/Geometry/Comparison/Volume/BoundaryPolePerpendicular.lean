@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 
 set_option autoImplicit false
 

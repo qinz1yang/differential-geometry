@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+import Mathlib.Topology.MetricSpace.Lipschitz
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import Mathlib.Topology.MetricSpace.Lipschitz
 
 noncomputable section
 

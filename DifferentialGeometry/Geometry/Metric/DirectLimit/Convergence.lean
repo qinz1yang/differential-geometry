@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 set_option autoImplicit false
 

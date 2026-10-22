@@ -1,9 +1,6 @@
 import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
 
 set_option autoImplicit false
 

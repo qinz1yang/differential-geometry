@@ -1,7 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorLocalized
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
 
 noncomputable section
 open Bundle CovariantDerivative Filter Set

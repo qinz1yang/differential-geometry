@@ -1,3 +1,15 @@
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
+import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
+import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHomology
 
 set_option autoImplicit false

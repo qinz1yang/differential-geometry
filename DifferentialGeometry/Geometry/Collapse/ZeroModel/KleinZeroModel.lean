@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 
 set_option autoImplicit false
 

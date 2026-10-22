@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.F4.BlockedThickeningF4C0
 import Mathlib.Analysis.Complex.Convex
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.F4.BlockedThickeningF4C0
 
 set_option autoImplicit false
 noncomputable section

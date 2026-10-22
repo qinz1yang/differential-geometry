@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.BallChartScale
 import DifferentialGeometry.Topology.Manifold.StereographicDoubleCap
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
-import DifferentialGeometry.Topology.Manifold.BallChartScale
 
 set_option autoImplicit false
 noncomputable section

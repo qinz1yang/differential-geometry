@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.CompactBaseIsometry
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.MetricSpace.CompactBaseIsometry
+import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
 set_option autoImplicit false
 

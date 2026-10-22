@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateSupplyAntiP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SepNeckP6CD
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P5LNominalSupplyP6NI
 
 set_option autoImplicit false
 

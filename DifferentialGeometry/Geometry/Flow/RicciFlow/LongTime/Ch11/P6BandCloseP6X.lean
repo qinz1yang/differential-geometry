@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedCloseP6X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6BandP6X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedCloseP6X
 
 set_option autoImplicit false
 

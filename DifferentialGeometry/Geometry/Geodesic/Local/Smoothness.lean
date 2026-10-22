@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 noncomputable section
 

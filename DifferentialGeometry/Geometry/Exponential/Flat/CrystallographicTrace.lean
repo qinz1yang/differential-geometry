@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.LatticeHolonomyMatrices
-import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 import Mathlib.Analysis.InnerProductSpace.Trace
+import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+import DifferentialGeometry.Geometry.Exponential.Flat.LatticeHolonomyMatrices
 
 set_option autoImplicit false
 

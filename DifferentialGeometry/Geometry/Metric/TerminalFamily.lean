@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Completeness
 import Mathlib.Topology.Order.IsLUB
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
 set_option autoImplicit false
 noncomputable section

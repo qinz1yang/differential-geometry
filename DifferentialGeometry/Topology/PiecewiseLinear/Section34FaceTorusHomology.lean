@@ -6,9 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CellTraceFirstHomology
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodOpenRetraction
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 
 open Set Topology
 

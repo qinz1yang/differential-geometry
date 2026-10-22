@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
+import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 import DifferentialGeometry.Geometry.Metric.SourceTangent
 
 set_option autoImplicit false

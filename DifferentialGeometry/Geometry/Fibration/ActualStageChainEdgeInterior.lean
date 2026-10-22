@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRatio
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRemainder
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpHeight
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 set_option autoImplicit false

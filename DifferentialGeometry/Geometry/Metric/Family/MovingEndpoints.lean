@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
 open Filter Manifold Set
 open scoped Manifold ContDiff Topology ENNReal

@@ -1,7 +1,6 @@
+import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CylinderReset
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Cylindrical
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
-import Mathlib.Algebra.Order.Floor.Semiring
 
 set_option autoImplicit false
 noncomputable section

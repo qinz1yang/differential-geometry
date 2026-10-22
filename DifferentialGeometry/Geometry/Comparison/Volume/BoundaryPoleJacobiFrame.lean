@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiDerivative
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 
 set_option autoImplicit false
 

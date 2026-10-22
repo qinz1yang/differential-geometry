@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeWeights
 import Mathlib.Analysis.Convex.Join
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
+import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
 
 namespace DifferentialGeometry.Topology.Engulfing
 

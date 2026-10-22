@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
 import Mathlib.Analysis.InnerProductSpace.Basic
+import DifferentialGeometry.Geometry.Metric.EuclideanCone
 
 set_option autoImplicit false
 

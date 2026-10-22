@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

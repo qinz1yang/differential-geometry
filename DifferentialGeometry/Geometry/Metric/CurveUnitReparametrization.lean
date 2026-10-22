@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
+import DifferentialGeometry.Geometry.Metric.SourceTangent
 
 noncomputable section
 

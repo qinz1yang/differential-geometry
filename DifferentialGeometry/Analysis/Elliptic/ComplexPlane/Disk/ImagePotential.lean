@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
+import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
 
 noncomputable section
 

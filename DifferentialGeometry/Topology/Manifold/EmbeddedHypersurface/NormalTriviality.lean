@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalBundle
 import DifferentialGeometry.Bundle.PositiveSection
 import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Collar
+import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalBundle
 
 set_option autoImplicit false
 noncomputable section

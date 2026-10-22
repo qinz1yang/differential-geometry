@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.LinearModelChange
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 import DifferentialGeometry.Topology.Manifold.ModelTransportDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransportTarget
 
 set_option autoImplicit false
 noncomputable section

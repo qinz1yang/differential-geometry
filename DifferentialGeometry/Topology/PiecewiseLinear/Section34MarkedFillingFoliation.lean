@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedMeridianDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34LongitudeFoliation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedMeridianDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianSeam
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ProductFiberCarriers
 
 open Set

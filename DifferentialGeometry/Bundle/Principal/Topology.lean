@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.Principal.Defs
 import Mathlib.Topology.Algebra.Monoid
+import DifferentialGeometry.Bundle.Principal.Defs
 
 open Bundle Filter
 open scoped Topology

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
+import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 
 set_option autoImplicit false
 open Set Function

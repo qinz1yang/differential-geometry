@@ -1,7 +1,8 @@
+import Mathlib.Topology.Sets.Compacts
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
 import DifferentialGeometry.Topology.Homology.LocalOrientation
-import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
-import Mathlib.Topology.Sets.Compacts
 
 noncomputable section
 

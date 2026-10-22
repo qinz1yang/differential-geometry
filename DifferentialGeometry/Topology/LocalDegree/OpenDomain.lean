@@ -3,8 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Analysis.Complex.Tietze
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import DifferentialGeometry.Topology.Homology.Local.OpenGenerator
-import DifferentialGeometry.Topology.LocalDegree.InjectiveUnit
+import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
+import DifferentialGeometry.Topology.LocalDegree.Relative
 
 open CategoryTheory CategoryTheory.Limits Set Metric Filter
 open scoped Topology

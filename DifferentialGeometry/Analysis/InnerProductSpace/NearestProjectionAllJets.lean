@@ -1,5 +1,5 @@
+import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestTangentCorrectionAllJets
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
 
 set_option autoImplicit false
 noncomputable section

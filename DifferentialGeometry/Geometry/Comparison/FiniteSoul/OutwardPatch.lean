@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
 set_option autoImplicit false
 

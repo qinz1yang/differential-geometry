@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleCut
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutRawApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleCut
 
 set_option autoImplicit false
 

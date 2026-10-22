@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34RelativeSphereSurgery
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 
 open Set
 

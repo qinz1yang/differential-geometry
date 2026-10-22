@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolumeGrowth
-import DifferentialGeometry.Analysis.Estimates.ExponentialSums
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 import Mathlib.Data.Finset.Lattice.Fold
+import DifferentialGeometry.Analysis.Estimates.ExponentialSums
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolumeGrowth
 
 set_option autoImplicit false
 noncomputable section

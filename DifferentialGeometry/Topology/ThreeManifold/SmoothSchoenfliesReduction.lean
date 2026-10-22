@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
+import Mathlib.Analysis.Calculus.ImplicitContDiff
 import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
 import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesCore
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
 import DifferentialGeometry.Topology.ThreeManifold.schoenflies
 
 open scoped ContDiff Manifold

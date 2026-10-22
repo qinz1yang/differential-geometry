@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Order.CommonProfile
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Analysis.Order.CommonProfile
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BallEmbeddingFamilyStraightening
-import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
 
 set_option autoImplicit false
 

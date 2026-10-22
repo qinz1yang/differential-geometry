@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 
 set_option autoImplicit false
 

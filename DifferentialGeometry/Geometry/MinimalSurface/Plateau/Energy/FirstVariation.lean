@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
 import DifferentialGeometry.Geometry.HarmonicMap.Variation
 import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ContinuousRepresentative

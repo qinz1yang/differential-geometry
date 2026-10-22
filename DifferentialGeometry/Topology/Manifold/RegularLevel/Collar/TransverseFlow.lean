@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 
 set_option autoImplicit false
 

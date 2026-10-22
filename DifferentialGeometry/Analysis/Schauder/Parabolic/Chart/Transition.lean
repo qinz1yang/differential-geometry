@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Composition
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.HolderSpace
+import DifferentialGeometry.Analysis.Schauder.Parabolic.Composition
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 
 noncomputable section

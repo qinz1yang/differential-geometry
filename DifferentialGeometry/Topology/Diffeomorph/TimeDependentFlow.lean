@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 noncomputable section
 

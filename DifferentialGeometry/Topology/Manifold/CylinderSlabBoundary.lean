@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
 set_option autoImplicit false
 noncomputable section

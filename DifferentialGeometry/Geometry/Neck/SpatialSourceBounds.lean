@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 import DifferentialGeometry.Geometry.Neck.ScaleComparison
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
+import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 
 set_option autoImplicit false
 

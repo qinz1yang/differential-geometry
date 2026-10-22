@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ClosedNoncompactLimit
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ClosedNoncompactLimit
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Component
 
 noncomputable section

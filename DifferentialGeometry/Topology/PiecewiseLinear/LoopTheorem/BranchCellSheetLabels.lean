@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Covering.CyclicSheetLabels
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchSourceSections
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneSource
 
 open Set
 

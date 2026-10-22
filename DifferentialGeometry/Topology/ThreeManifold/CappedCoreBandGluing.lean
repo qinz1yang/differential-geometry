@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.CoreBandGluing
 import DifferentialGeometry.Topology.Attachment.Reparametrization
-import DifferentialGeometry.Bundle.Orientation.Map
+import DifferentialGeometry.Topology.ThreeManifold.CoreBandGluing
 
 set_option autoImplicit false
 

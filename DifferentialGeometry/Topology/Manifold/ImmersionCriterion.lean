@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 
 open Set Manifold
 open scoped ContDiff Manifold

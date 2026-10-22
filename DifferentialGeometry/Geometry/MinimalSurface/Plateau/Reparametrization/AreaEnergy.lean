@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.Interior
 import DifferentialGeometry.Analysis.Complex.RiemannMapping.InverseBoundary
-import DifferentialGeometry.Topology.LoopSpace.DiskBoundaryHomeomorphism
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanHomeomorphism
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.Interior
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanHomeomorphism
+import DifferentialGeometry.Topology.LoopSpace.DiskBoundaryHomeomorphism
 
 section
 

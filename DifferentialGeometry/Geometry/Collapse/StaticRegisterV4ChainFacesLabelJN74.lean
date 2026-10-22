@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesCoreJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesEndJN74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroLabelJN74
 

@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
 
 open Set Topology
 

@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphCellSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphResidualIncidence
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.Tactic
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphCutFamily
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualFaceRestriction
 
 open Set
 

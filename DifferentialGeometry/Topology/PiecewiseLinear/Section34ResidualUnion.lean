@@ -3,8 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualPatchCells
 import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartGluing
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ResidualPatchCells
 
 open Set Topology
 

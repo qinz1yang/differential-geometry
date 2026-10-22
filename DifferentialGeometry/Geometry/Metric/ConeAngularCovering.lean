@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
-import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
 import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
+import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
+import DifferentialGeometry.Geometry.Metric.EuclideanCone
 import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
 

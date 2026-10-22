@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereBallInclusion
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
+import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
 
 open Set
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
 import DifferentialGeometry.Geometry.Geodesic.Local
 
 set_option autoImplicit false

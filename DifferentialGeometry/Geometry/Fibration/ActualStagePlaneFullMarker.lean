@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
-import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 
 set_option autoImplicit false
 

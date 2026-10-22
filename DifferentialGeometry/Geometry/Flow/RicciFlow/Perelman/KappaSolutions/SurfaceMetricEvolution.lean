@@ -1,7 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRicciAlgebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.Scaling
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 set_option autoImplicit false
 

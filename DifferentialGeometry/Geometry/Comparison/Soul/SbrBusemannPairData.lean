@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
 set_option autoImplicit false
 

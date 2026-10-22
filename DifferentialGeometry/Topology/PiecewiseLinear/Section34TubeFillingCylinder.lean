@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TubeSurfaceDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressedFillingCylinder
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelRegionTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34TubeSurfaceDisk
 
 open Set
 

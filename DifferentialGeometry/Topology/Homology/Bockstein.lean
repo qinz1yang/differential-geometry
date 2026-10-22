@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Data.ZMod.Basic
+import DifferentialGeometry.Topology.Homology.SingularPair
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex
 open scoped Simplicial

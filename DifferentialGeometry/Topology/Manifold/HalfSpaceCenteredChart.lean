@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.ModelImmersion
+import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
 
 set_option autoImplicit false
 noncomputable section

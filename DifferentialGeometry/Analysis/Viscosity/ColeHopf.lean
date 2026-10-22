@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Logarithm
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Field
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Logarithm
 
 set_option autoImplicit false
 noncomputable section

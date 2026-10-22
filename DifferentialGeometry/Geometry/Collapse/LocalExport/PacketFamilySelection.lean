@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleMaximalSelection
+import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplications
 import DifferentialGeometry.Geometry.Comparison.Volume.RicciScalePacketFamily
 
 set_option autoImplicit false

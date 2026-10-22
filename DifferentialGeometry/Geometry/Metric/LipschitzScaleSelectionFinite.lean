@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 import Mathlib.Data.Set.Card
 import Mathlib.Order.Zorn
+import Mathlib.MeasureTheory.Covering.Vitali
+import Mathlib.Topology.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 

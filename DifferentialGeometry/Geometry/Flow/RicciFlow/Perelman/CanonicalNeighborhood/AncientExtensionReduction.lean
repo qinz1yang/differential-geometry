@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
-import DifferentialGeometry.Topology.Exhaustion
 
 set_option autoImplicit false
 noncomputable section

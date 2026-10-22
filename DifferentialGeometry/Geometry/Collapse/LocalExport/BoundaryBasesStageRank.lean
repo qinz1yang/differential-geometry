@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFinalSubmersion
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFinalSubmersion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSubmersionInputs
 
 set_option autoImplicit false
 

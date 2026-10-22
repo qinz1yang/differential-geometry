@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySourceBuffered
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySourceBuffered
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoordinateTangentVariation
-import DifferentialGeometry.Analysis.Calculus.Displacement
-import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRule
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Linear
+import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRule
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoordinateTangentVariation
 
 noncomputable section
 open Bundle Manifold Set Filter

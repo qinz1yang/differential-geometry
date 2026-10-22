@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SpherePlanarChart
 import DifferentialGeometry.Topology.Manifold.ChartSupportedIsotopy
+import DifferentialGeometry.Topology.Manifold.SpherePlanarChart
 
 noncomputable section
 open Set Metric Filter Topology Manifold

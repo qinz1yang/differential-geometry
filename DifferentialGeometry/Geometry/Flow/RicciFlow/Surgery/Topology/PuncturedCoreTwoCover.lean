@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
+import Mathlib.Topology.Connected.Clopen
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding
 import DifferentialGeometry.Topology.VanKampen.TwoCoverChain
-import Mathlib.Topology.Connected.Clopen
 
 set_option autoImplicit false
 

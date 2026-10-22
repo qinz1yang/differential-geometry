@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginalBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentreBCF2K
 
 set_option autoImplicit false
 

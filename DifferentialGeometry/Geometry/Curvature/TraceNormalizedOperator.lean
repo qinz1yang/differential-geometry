@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 import DifferentialGeometry.Geometry.Curvature.ScalarSectional
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
 
 set_option autoImplicit false
 noncomputable section

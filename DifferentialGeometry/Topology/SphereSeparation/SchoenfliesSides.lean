@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
 import DifferentialGeometry.Topology.SphereSeparation.Schoenflies
 import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 import DifferentialGeometry.Topology.SphereSeparation.Transport
-import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
 
 noncomputable section
 open Set Metric Manifold

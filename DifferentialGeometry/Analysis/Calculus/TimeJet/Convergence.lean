@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.ProdWithin
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Analysis.Calculus.ProdWithin
 
 noncomputable section
 

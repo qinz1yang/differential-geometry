@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedNormalHessian
 import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedNormalHessian
 
 set_option autoImplicit false
 

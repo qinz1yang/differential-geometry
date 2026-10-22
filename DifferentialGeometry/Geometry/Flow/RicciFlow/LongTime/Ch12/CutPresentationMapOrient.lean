@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationMap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CutPresentationOrient
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
+import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 
 set_option autoImplicit false
 

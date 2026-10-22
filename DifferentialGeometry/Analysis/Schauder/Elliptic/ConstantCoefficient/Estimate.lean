@@ -1,6 +1,3 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Operator
 import DifferentialGeometry.Analysis.Schauder.Holder.Scaling

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeFibreDiskEFE
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainRowsInhabitant
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsEZ
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphSimplexCofaces
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactSourceIncidence
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactVocabulary
 
 open Set
 

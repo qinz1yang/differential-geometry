@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
-import DifferentialGeometry.Topology.Engulfing.Simplex.AdjoinSimplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Topology.Engulfing.Simplex.AdjoinSimplex
+import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 
 namespace DifferentialGeometry.Topology.Engulfing
 

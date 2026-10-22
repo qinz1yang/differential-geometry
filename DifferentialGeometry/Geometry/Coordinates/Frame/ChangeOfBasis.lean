@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 noncomputable section
 

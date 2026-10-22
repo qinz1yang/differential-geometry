@@ -1,10 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+import DifferentialGeometry.External.Schoenflies.JordanClosed
 import DifferentialGeometry.Topology.Manifold.CircleComponents
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
 import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
 open Set Filter Manifold Schoenflies
 open scoped ContDiff Topology

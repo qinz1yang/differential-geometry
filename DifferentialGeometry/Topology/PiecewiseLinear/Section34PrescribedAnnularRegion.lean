@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MatchedAnnularRegion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularBandUniqueness
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MatchedAnnularRegion
 
 open Set
 

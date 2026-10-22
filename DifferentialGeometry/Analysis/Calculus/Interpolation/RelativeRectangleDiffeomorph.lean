@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleExtension
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleExtension
 
 noncomputable section
 open Set

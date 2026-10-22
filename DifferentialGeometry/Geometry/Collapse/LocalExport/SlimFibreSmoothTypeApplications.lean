@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesInhabitant
+import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
 
 set_option autoImplicit false
 

@@ -1,7 +1,8 @@
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
 import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 
 set_option autoImplicit false
 

@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ConeComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.StarIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 
 open Set
 

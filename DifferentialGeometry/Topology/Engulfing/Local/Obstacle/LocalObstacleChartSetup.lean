@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePreparation
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleComparison
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartPreimageStability
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartPreimageStability
+import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartSourceNeighborhood
+import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleComparison
+import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePreparation
 
 namespace DifferentialGeometry.Topology.Engulfing
 

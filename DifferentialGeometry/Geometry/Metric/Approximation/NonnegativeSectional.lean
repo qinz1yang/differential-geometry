@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.PositiveTimeNoncollapsing
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.PositiveTimeSlice
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectionalApplications
+import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Matrix.Normed
+import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 
 noncomputable section
 

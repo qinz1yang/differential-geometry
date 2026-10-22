@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
-import DifferentialGeometry.Topology.SphereSeparation.Schoenflies
-import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
 import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
+import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 
 set_option autoImplicit false
 

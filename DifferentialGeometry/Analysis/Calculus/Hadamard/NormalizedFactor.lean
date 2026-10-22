@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Hadamard.Parametric
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Analysis.Calculus.Hadamard.Parametric
 
 set_option autoImplicit false
 noncomputable section

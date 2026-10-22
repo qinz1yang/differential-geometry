@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PresentationUniverseLift
 import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PresentationUniverseLift
 
 set_option autoImplicit false
 

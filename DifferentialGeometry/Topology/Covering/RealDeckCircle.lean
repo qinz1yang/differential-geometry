@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Covering.DeckGroup
 
 set_option autoImplicit false
 

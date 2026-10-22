@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketPerturbation
 import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Comparison.PairedPacketPerturbation
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
 
 set_option autoImplicit false

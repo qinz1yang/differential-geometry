@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
-import DifferentialGeometry.Topology.Simplex.Face
 import Mathlib.Topology.LocallyFinite
+import DifferentialGeometry.Topology.Simplex.Face
+import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
 
 set_option autoImplicit false
 

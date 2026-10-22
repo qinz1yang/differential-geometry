@@ -1,6 +1,6 @@
+import Mathlib.Combinatorics.SimpleGraph.Maps
 import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
-import Mathlib.Combinatorics.SimpleGraph.Maps
 
 open Set
 

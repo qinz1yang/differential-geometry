@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold

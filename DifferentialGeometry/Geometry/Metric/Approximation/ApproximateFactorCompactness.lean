@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.FactorNetTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 
 set_option autoImplicit false
 

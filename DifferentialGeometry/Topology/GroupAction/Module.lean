@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.GroupAction.Hom
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Algebra.MulAction
+import DifferentialGeometry.Topology.GroupAction.Hom
 
 namespace MulActionHom
 

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInputs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 
 set_option autoImplicit false

@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveJordanHomotopy
 import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
+import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PrimitiveCurveJordanHomotopy
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 set_option autoImplicit false
 noncomputable section

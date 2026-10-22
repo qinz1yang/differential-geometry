@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
 
 noncomputable section
 

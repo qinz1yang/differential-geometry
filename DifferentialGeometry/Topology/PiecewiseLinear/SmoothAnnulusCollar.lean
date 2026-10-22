@@ -3,15 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
-import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
 import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Topology.Manifold.SphereDirection
 import DifferentialGeometry.Topology.PiecewiseLinear.TwoHandleModelAttachment
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.UniversalGeometry
-import DifferentialGeometry.Topology.Homology.Subdivision.Mesh
 import Mathlib.CategoryTheory.Endomorphism
 import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Topology.Homology.Subdivision.Mesh
+import DifferentialGeometry.Topology.Homology.Subdivision.UniversalGeometry
 
 set_option autoImplicit false
 

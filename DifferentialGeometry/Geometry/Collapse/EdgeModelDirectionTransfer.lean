@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
+import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartFlux
 
 noncomputable section
 

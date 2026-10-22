@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
 import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
 import DifferentialGeometry.Topology.ThreeManifold.UncappingProjectionInterior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 noncomputable section
 

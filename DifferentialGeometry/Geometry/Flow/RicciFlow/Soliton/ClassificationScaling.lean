@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRankModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneModelCover
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverScaling
 
 set_option autoImplicit false

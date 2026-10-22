@@ -1,4 +1,7 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
+import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
+import DifferentialGeometry.External.DeGiorgi.Poincare
+import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
 
 set_option autoImplicit false
 

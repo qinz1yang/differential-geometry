@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
+import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
 set_option autoImplicit false
 

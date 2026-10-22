@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
-import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
+import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusion
 import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarBallExclusion
+import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 
 set_option autoImplicit false
 

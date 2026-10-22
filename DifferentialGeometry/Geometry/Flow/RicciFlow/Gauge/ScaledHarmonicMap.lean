@@ -1,7 +1,6 @@
 import DifferentialGeometry.Bundle.VectorField.Basic
-import DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
-import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
+import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 
 open DifferentialGeometry.Geometry.Curvature
 

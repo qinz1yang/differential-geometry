@@ -1,9 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
 
 set_option autoImplicit false
 

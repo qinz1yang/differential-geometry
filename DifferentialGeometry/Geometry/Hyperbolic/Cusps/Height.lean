@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
 noncomputable section

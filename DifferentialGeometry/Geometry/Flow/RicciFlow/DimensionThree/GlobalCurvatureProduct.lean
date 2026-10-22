@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.LocalProduct
 import DifferentialGeometry.Geometry.Connection.GlobalParallelLineFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureLine
 

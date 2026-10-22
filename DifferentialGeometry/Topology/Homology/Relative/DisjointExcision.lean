@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.OpenCover.Disjoint
 import DifferentialGeometry.Topology.Homology.Relative.Coproduct
 import DifferentialGeometry.Topology.Homology.Relative.Excision
+import DifferentialGeometry.Topology.OpenCover.Disjoint
 
 set_option autoImplicit false
 noncomputable section

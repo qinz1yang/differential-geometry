@@ -1,8 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section
 

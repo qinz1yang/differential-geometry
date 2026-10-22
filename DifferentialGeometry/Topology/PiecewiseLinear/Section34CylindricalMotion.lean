@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
 
 open Set
 

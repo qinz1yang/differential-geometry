@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
 
 set_option autoImplicit false
 

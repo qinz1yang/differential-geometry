@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRank
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModelApplications
-import DifferentialGeometry.Geometry.Fibration.ActualCloudPlaneCoherence
+import DifferentialGeometry.Geometry.Fibration.ActualSlimRank
 
 set_option autoImplicit false
 

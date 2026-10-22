@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 
 noncomputable section
 open Set

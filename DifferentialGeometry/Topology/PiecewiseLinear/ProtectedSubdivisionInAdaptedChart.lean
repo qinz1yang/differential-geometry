@@ -3,7 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
 import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionBlocks
+import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionStarInj
 import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingDoubleCrossing
 
 open Set Topology Metric

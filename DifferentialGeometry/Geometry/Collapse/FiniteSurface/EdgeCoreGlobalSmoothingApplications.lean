@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
 
 set_option autoImplicit false
 

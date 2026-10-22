@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
 import DifferentialGeometry.Analysis.Integration.LpNorm
+import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
 
 set_option autoImplicit false
 

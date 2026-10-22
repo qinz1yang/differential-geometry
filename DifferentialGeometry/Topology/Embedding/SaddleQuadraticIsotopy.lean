@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
+import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
+import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

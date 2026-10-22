@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
 
 noncomputable section
 

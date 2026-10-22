@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 
 open scoped ContDiff
 

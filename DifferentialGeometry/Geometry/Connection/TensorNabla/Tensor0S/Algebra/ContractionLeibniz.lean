@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
+import DifferentialGeometry.Tensor.RSTensor.Field
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
 section
 

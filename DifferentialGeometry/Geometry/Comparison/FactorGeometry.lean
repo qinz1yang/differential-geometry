@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Geometry.Comparison.FourPoint
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Metric.L2Product
 
 set_option autoImplicit false
 

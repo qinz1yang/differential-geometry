@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Handle.HalfBallRounding
-import DifferentialGeometry.Topology.Diffeomorph.Graph
 
 open Set Metric
 open scoped ContDiff Manifold

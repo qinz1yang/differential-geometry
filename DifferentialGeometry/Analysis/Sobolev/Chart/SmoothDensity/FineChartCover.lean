@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.PouStrictCutoff
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.PouStrictCutoff
 
 noncomputable section
 

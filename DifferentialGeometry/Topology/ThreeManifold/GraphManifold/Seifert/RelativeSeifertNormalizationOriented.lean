@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 import DifferentialGeometry.Topology.Manifold.OpenTarget
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
 
 set_option autoImplicit false
 

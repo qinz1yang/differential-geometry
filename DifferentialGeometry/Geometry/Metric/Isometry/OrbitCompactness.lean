@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Topology.Sequences
+import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 
 namespace ContinuousMap
 

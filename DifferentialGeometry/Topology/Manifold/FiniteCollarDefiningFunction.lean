@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.ExponentialProfile
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import DifferentialGeometry.Topology.Manifold.CollarStep
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import DifferentialGeometry.Analysis.Calculus.Cutoff.ExponentialProfile
+import DifferentialGeometry.Topology.Manifold.CollarStep
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
 
 set_option autoImplicit false
 

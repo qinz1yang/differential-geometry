@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalSubmersion
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainE
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalSubmersion
 
 set_option autoImplicit false
 

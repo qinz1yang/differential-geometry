@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeWholeDiskOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFinalSubmersion
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeWholeDiskOWF
 
 set_option autoImplicit false
 

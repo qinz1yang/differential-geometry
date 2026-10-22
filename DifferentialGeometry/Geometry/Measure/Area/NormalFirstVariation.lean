@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
 import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
+import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
 
 set_option autoImplicit false
 noncomputable section

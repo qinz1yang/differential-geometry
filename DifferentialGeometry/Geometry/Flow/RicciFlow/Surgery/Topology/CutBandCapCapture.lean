@@ -1,9 +1,8 @@
+import Mathlib.Topology.Order.ProjIcc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import Mathlib.Topology.Order.ProjIcc
 
 set_option autoImplicit false
 noncomputable section

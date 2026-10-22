@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
 
 set_option autoImplicit false
 

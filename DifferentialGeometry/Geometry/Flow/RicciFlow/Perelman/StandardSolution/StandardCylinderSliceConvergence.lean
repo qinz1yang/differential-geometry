@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Time
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Time
 
 set_option autoImplicit false
 noncomputable section

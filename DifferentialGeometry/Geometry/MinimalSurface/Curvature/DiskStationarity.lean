@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
 
 noncomputable section

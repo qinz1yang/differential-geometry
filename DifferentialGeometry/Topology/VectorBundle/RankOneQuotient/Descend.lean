@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
 set_option autoImplicit false
 

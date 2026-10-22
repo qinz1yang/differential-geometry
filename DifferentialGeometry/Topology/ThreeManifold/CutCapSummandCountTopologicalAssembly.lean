@@ -1,10 +1,6 @@
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
 
 set_option autoImplicit false
 

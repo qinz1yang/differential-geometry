@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02UniformWitnesses
 import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 set_option autoImplicit false

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelConnected
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelCoordinates
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
 
 set_option autoImplicit false
 

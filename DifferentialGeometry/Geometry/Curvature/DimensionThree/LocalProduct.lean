@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
-import DifferentialGeometry.Geometry.Curvature.LocalProduct
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
+import DifferentialGeometry.Geometry.Curvature.LocalProduct
 
 noncomputable section
 

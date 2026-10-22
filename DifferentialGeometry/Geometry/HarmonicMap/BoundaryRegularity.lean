@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalBoundaryRegu
 import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
 import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
 import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 noncomputable section
 open Set Filter Metric Manifold

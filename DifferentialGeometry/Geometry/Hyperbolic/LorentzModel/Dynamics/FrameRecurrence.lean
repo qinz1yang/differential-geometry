@@ -2,9 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.Dynamics.Ergodic.Conservative
 import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
-import Mathlib.Dynamics.Ergodic.Conservative
 
 noncomputable section
 

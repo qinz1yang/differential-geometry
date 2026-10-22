@@ -3,13 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceArcNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceArcNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetCells
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BigonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceTorusCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallUpdate
 
 open Set Topology
 

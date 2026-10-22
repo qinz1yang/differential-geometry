@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.VaryingKleinerLottConvergence
 import DifferentialGeometry.Geometry.Comparison.TwoConeSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeConeCompactness
 import DifferentialGeometry.Geometry.Metric.Approximation.ExactLimitApproximation
 import DifferentialGeometry.Geometry.Metric.Approximation.MovingPointedLimit
+import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeConeCompactness
+import DifferentialGeometry.Geometry.Metric.Approximation.VaryingKleinerLottConvergence
 
 set_option autoImplicit false
 

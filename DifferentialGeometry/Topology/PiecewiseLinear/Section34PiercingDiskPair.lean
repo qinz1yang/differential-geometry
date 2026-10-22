@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialEquivalence
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 
 open Set Topology
 

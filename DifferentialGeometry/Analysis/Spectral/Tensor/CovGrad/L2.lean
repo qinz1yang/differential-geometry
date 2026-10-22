@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 import Mathlib.Topology.UniformSpace.Completion
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.Normed.Operator.Extend
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 

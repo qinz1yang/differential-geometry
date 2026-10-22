@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
-import DifferentialGeometry.Analysis.Calculus.Potential
-import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
+import DifferentialGeometry.Analysis.Calculus.Potential
+import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationFixedMass
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
 
 noncomputable section
 

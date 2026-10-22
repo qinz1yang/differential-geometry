@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Compactness.SublevelComponents
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
 import DifferentialGeometry.Topology.Morse.CriticalExtrema
+import DifferentialGeometry.Topology.Morse.ExtremumIndex
 
 open Set
 open scoped Manifold ContDiff

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypesApplications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51Applications
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52Applications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypesApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 
 set_option autoImplicit false
 

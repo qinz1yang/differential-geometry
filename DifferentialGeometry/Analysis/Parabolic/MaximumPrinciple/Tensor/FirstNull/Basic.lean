@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
+import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Tensor.RSTensor.PositiveSemidefinite
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow

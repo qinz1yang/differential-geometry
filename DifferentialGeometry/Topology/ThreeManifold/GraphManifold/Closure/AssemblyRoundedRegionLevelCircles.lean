@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionPortShrink
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 set_option autoImplicit false
 

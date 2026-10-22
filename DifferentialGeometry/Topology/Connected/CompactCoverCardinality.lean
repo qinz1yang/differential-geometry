@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Quotient.Cardinality
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Data.Set.Card
+import DifferentialGeometry.Topology.Quotient.Cardinality
 
 noncomputable section
 

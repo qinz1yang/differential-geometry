@@ -1,12 +1,10 @@
+import DifferentialGeometry.Analysis.Calculus.Compactness.LocalArzelaAscoli
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Lipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTailEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowCompactness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Analysis.Calculus.Compactness.LocalArzelaAscoli
+import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 import DifferentialGeometry.Topology.FiniteSubdivision
 
 set_option autoImplicit false

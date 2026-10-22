@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
 import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleDiffeomorph
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
 
 noncomputable section

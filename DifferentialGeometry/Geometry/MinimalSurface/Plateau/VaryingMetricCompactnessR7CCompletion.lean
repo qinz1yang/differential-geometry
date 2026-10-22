@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 set_option autoImplicit false
 

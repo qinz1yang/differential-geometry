@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartMetricFlow
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
 import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
 
 set_option autoImplicit false
 

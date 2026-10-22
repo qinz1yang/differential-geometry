@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.BicollarLocalSide
 import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 
 open Set Topology

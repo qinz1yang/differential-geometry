@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspMetric
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LocalInequality
 import Mathlib.Order.Filter.Finite
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Topology.PartitionOfUnity
 
 noncomputable section
 

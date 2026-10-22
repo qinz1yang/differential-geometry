@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 
 noncomputable section

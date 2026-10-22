@@ -1,9 +1,10 @@
+import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
+import DifferentialGeometry.Topology.Manifold.OrientedChartInOpen
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallPairTransport
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumCommutation
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveModel
-import DifferentialGeometry.Topology.Manifold.OrientedChartInOpen
-import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
 
 set_option autoImplicit false
 noncomputable section

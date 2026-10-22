@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayFromSegment
-import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Algebra.Order.Field
+import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayFromSegment
 
 open Filter Set
 open scoped Topology

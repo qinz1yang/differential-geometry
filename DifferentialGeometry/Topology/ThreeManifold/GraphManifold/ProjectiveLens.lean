@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 
 set_option autoImplicit false

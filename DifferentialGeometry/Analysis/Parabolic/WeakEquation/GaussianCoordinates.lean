@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 
 noncomputable section
 

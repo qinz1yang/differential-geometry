@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassRegularity
 import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
+import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassRegularity
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow

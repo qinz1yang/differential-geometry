@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
-import DifferentialGeometry.Topology.Handle.BallIsotopy
 
 set_option autoImplicit false
 

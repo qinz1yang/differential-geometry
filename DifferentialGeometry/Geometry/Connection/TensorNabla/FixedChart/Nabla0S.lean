@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

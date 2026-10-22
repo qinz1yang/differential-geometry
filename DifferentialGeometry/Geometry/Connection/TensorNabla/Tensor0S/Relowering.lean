@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 
 noncomputable section
 

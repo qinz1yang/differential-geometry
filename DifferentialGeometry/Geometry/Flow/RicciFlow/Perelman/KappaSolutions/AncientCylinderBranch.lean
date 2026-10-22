@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderFixedModels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCurvatureDichotomy
-import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
-import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderFixedModels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderNullPlane
+import DifferentialGeometry.Topology.Covering.TwoPointDeckHomeomorphs
+import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
 
 set_option autoImplicit false
 

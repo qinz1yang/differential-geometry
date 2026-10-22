@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
-import DifferentialGeometry.Geometry.Metric.MarkerRecovery
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Calculus.FDeriv.Linear
+import DifferentialGeometry.Geometry.Metric.MarkerRecovery
+import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
 
 set_option autoImplicit false
 open Metric Filter Topology

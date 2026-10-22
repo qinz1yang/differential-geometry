@@ -1,9 +1,9 @@
+import Mathlib
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Jet
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformParameter
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
+import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 
 set_option autoImplicit false
 noncomputable section

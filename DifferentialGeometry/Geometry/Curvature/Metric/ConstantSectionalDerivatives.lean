@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 
 set_option autoImplicit false
 noncomputable section

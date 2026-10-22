@@ -1,10 +1,9 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
 import Mathlib.Analysis.Complex.Conformal
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
 
 section
 

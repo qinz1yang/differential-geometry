@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 import Mathlib.Data.Finset.Sum
+import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 
 namespace DifferentialGeometry.Topology.Engulfing
 

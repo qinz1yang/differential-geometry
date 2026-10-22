@@ -1,10 +1,10 @@
+import Mathlib.Topology.UniformSpace.UniformConvergence
+import Mathlib.Topology.Order.ProjIcc
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 import DifferentialGeometry.Topology.FirstExit
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 import DifferentialGeometry.Topology.Manifold.OpenTarget
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.Order.ProjIcc
 
 noncomputable section
 open Set Manifold TopologicalSpace

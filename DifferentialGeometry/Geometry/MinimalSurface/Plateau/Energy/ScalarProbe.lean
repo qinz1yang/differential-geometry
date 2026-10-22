@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
 import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 section
 

@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 noncomputable section
 

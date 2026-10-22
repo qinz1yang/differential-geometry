@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Distribution
 import DifferentialGeometry.Analysis.Viscosity.Parabolic
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Distribution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 
 noncomputable section

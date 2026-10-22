@@ -1,5 +1,7 @@
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirectionsApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.CarrierRescale
+import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

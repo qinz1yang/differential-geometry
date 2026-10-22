@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
 
 set_option autoImplicit false
 noncomputable section

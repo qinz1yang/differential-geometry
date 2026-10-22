@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLengthPartition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampLength
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveLengthPartition
 
 noncomputable section
 

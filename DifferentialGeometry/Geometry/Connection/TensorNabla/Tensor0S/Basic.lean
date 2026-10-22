@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
 
 open DifferentialGeometry.Geometry.Connection.Realization

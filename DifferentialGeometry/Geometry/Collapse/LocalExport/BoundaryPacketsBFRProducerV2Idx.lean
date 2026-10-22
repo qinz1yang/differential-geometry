@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBindingBR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBindingBR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
 
 set_option autoImplicit false
 

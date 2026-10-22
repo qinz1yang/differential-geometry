@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.MetricComparison
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+import DifferentialGeometry.Geometry.Operator.MetricComparison
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.VectorField.Product
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 noncomputable section
 open Bundle Manifold Set

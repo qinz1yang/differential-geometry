@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffelApplications
+import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
 
 set_option autoImplicit false
 

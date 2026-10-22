@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricAreaR7A
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricAreaR7A
 
 set_option autoImplicit false
 noncomputable section

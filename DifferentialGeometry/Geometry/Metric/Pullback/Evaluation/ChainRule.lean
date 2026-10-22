@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
+import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
 
 noncomputable section
 

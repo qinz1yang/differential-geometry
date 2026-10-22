@@ -1,5 +1,5 @@
-import DifferentialGeometry.Bundle.Orientation.TopForm
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import DifferentialGeometry.Bundle.Orientation.TopForm
 
 open Set Bundle Module DifferentialGeometry.ContinuousAlternatingMap
 open scoped Manifold ContDiff Topology

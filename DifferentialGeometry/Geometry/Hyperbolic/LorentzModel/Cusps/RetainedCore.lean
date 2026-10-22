@@ -1,15 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
-import DifferentialGeometry.Topology.Diffeomorph.Product
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
+import DifferentialGeometry.Topology.Diffeomorph.Product
+import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
+import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryAtlas
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 
 noncomputable section
 

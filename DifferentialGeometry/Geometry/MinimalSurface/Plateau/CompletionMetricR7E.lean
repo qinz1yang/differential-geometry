@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarTopologyR7E
 import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjectionR7E
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarTopologyR7E
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
-import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+import DifferentialGeometry.Geometry.Operator.Restriction
 
 set_option autoImplicit false
 noncomputable section

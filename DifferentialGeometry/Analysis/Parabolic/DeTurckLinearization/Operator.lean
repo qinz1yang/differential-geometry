@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
-import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
+import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

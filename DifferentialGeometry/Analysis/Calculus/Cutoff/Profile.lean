@@ -1,10 +1,10 @@
 import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 

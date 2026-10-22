@@ -1,6 +1,12 @@
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Normed.Operator.Prod
+import Mathlib.Geometry.Euclidean.Projection
+import Mathlib.MeasureTheory.Covering.Vitali
+import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Calculus.FibrationCalculusRows
 import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
-import DifferentialGeometry.Geometry.Metric.CloudRows
 
 set_option autoImplicit false
 

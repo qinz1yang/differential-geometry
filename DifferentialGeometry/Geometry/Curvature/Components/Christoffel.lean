@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+import DifferentialGeometry.Geometry.Curvature.Components.Basic
+import DifferentialGeometry.Geometry.Curvature.Sections.Connection
 
 open DifferentialGeometry.Geometry.Curvature
 

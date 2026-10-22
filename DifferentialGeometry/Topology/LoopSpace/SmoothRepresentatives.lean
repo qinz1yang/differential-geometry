@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 
 noncomputable section
 

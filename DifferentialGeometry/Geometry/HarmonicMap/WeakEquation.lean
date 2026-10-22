@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 import DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 noncomputable section
 

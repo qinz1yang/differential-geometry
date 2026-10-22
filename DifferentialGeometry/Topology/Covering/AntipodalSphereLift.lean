@@ -1,4 +1,7 @@
-import DifferentialGeometry.Topology.Covering.SphereLifts
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import DifferentialGeometry.Topology.Covering.ImmersionLift
+import DifferentialGeometry.Topology.Covering.SmoothLift
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 
 noncomputable section

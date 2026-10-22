@@ -1,4 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.OppositePrefixes
+import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.UnitInterval
 
 open Set
 

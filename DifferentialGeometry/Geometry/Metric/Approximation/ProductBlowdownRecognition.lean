@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBlowdown
 import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
+import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBlowdown
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
 

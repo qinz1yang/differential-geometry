@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 
 set_option autoImplicit false
 noncomputable section

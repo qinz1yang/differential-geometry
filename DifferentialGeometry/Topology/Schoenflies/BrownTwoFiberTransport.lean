@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
 import DifferentialGeometry.Topology.Cellular.CellularLocalization
+import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
 
 namespace DifferentialGeometry.Topology
 

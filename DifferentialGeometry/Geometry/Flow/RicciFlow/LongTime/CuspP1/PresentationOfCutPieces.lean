@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.PresentationOfCutRegions
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
 set_option autoImplicit false
 noncomputable section

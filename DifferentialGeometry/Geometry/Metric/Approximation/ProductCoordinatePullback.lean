@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.CoordinatePullback
+import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
 
 set_option autoImplicit false
 

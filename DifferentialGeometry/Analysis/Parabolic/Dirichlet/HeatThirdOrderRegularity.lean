@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderTimeNorm
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 
 noncomputable section
 

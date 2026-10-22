@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusAdaptedTest
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusGeodesic
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 
 set_option autoImplicit false
 

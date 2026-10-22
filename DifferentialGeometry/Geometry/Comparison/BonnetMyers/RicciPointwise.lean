@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 open DifferentialGeometry.Geometry.Curvature
 

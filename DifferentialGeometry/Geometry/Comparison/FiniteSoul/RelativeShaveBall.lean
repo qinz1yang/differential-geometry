@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorSpec
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 
 set_option autoImplicit false
 

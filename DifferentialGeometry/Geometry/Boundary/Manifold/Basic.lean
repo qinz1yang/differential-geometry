@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.Topology.Algebra.Support
+import DifferentialGeometry.Geometry.Boundary.Model.Basic
 
 noncomputable section
 

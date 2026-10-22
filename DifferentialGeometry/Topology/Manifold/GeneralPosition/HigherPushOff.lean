@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
 
 namespace DifferentialGeometry.Topology
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
-import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
+import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
 
 noncomputable section
 

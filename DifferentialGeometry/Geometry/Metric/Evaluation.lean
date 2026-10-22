@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 open Bundle

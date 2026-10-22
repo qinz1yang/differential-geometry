@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.CubeInterior
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+import DifferentialGeometry.Topology.Homotopy.CubeInterior
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 import Mathlib.Topology.MetricSpace.Sequences
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 
 set_option autoImplicit false
 

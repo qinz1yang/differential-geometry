@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
 
 set_option autoImplicit false
 noncomputable section

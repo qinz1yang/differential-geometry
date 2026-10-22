@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageSmooth
+import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutput
 
 set_option autoImplicit false

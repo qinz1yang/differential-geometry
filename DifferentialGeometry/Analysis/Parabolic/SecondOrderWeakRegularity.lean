@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
 
 noncomputable section

@@ -1,4 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Dynamics.OmegaLimit
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+import DifferentialGeometry.Topology.Homology.Local.LocalHomology
+import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
+import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
+import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

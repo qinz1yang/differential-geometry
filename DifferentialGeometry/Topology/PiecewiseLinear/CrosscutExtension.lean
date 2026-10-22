@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 open Set
 

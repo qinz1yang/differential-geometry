@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import DifferentialGeometry.Topology.Attachment.Defs
 import DifferentialGeometry.Topology.Simplex.NormedBall
-import DifferentialGeometry.Topology.Attachment.Basic
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
+import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
 
 set_option autoImplicit false
 

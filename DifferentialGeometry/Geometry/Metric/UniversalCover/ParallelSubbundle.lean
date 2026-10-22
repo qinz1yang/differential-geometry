@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
-import DifferentialGeometry.Bundle.SmoothSubbundle.Basic
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
 
 open Set Filter Bundle
 open scoped Topology ContDiff Manifold

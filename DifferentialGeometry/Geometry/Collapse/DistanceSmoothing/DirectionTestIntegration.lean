@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.RankOneSmoothingDerivative
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.MeasureTheory.Function.L2Space
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
-import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
 
 set_option autoImplicit false
 

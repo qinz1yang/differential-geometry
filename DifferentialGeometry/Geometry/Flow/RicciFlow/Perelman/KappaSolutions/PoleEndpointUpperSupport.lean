@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceReferenceMetricBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIndexCoefficientBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupportBounds
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
 import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIndexCoefficientBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceReferenceMetricBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupportBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
 
 noncomputable section
 

@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+import DifferentialGeometry.Topology.Handle.SphereDisk
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Components
 import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
-import DifferentialGeometry.Topology.Handle.SphereDisk
 import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
 
 open Set
 

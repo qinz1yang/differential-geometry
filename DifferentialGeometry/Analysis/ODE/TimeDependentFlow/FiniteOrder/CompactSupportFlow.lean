@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
+import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
 
 set_option autoImplicit false
 

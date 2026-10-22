@@ -1,6 +1,6 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Geodesic.Ray
 import Mathlib.Topology.Connected.Basic
+import DifferentialGeometry.Geometry.Geodesic.Ray
 
 noncomputable section
 

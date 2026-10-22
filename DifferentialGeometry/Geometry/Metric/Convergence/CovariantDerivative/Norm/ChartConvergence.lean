@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 set_option autoImplicit false
 noncomputable section

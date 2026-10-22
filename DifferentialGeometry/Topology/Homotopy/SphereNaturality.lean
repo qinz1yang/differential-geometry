@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.SphereClasses
 import DifferentialGeometry.Topology.Homotopy.BasedMap
+import DifferentialGeometry.Topology.Homotopy.SphereClasses
 
 noncomputable section
 

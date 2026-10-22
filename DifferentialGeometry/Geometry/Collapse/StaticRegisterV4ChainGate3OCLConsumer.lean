@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate3OCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCbaseDomainOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate2OCL
 
 set_option autoImplicit false
 

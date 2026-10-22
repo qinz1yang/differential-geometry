@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
 
 set_option autoImplicit false
 noncomputable section

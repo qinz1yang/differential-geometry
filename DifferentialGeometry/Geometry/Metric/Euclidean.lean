@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Completeness
 
 set_option autoImplicit false
 

@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualConstantComparison
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignmentApplications
 
 set_option autoImplicit false

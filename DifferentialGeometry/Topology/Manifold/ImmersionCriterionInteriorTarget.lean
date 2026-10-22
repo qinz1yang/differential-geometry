@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.InteriorChart
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 set_option autoImplicit false
 

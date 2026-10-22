@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedCoordinateConvergence
+import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
 import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
+import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedCoordinateConvergence
 
 set_option autoImplicit false
 open Set Filter Metric

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.ActualSlimDerivativeComparison
-import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 
 set_option autoImplicit false
 

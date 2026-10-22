@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Core
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Orientation
 import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Core
+import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 set_option autoImplicit false
 noncomputable section

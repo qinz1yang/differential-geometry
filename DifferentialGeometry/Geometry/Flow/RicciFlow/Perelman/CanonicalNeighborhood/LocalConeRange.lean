@@ -1,8 +1,8 @@
+import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AnnularRepresentatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalMarkedInverse
-import DifferentialGeometry.Topology.Compactness.MapLimits
 import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
 import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
+import DifferentialGeometry.Topology.Compactness.MapLimits
 
 section
 

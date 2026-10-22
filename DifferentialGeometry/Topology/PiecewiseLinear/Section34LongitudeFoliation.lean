@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianProjection
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryLongitudeCut
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianProjection
 
 open Set
 

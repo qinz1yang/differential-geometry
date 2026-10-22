@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCompact
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
+import DifferentialGeometry.Topology.VectorField.Transport
 
 set_option autoImplicit false
 

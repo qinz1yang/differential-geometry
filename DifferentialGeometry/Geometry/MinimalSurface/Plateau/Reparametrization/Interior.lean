@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.EnergyTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.ConductivityStream
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
+import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.EnergyTransport
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 section
 

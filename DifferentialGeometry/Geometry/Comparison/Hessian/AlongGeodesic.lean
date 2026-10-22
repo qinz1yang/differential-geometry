@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Algebra.Order.Field.Pi
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import Mathlib.Analysis.Convex.Deriv
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

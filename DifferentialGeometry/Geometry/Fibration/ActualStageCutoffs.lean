@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 
 set_option autoImplicit false
 

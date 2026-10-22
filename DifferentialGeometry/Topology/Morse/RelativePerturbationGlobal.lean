@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
 import DifferentialGeometry.Topology.Morse.CriticalFinite
 
 set_option autoImplicit false

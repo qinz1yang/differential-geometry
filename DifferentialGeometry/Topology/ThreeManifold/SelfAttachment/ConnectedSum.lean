@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumTopology
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveSmoothModel
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumSmooth
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothTransport
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumTopology
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothTransport
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveSmoothModel
 
 set_option autoImplicit false
 noncomputable section

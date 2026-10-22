@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
 import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
 import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization

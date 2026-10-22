@@ -1,11 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
-import DifferentialGeometry.Bundle.Section
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.LinearAlgebra.Alternating.DomCoprod
+import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.RingTheory.TensorProduct.Finite
+import Mathlib.Tactic.Cases
 
 namespace CovariantDerivative
 

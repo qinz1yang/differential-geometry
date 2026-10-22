@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.BoundaryFromCover
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverAssembly
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
 
 set_option autoImplicit false
 noncomputable section

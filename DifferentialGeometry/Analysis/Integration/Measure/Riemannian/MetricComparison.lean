@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 set_option autoImplicit false
 

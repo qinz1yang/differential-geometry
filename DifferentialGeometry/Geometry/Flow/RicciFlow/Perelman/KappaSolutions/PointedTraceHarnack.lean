@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntegratedHarnack
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
 set_option autoImplicit false
 

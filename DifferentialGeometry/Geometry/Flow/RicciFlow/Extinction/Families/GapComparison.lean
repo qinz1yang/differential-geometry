@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter intervalIntegral

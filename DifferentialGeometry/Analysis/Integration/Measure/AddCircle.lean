@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
+import DifferentialGeometry.Topology.Manifold.AddCircle
 
 noncomputable section
 

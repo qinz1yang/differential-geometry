@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Bases
 
 set_option autoImplicit false
 

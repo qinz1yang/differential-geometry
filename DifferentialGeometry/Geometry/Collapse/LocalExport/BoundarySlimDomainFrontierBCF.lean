@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CircleCellChain
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleMarkedCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 
 open Set
 

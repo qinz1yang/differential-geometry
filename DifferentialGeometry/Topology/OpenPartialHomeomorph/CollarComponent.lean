@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 open Set
 

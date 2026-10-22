@@ -1,16 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.GradientHolder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.WeakHarmonicMap
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian.HolderRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
+import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
 import DifferentialGeometry.Geometry.HarmonicMap.ChartSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.GradientHolder
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.WeakHarmonicMap
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

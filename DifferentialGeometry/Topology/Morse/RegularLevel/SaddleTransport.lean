@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.LocalTransport
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleField
 import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+import DifferentialGeometry.Topology.Morse.NormalForm.SaddleField
+import DifferentialGeometry.Topology.Morse.RegularLevel.LocalTransport
 
 open Set Manifold
 open scoped ContDiff

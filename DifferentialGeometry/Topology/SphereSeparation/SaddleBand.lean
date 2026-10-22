@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightSection
-import DifferentialGeometry.Topology.SphereSeparation.LevelSet
+import DifferentialGeometry.Topology.Diffeomorph.CompactFiberwiseReparametrization
 import DifferentialGeometry.Topology.Morse.CriticalFinite
 import DifferentialGeometry.Topology.Morse.ModelTransport
 import DifferentialGeometry.Topology.Morse.SaddleResolution
 import DifferentialGeometry.Topology.PlanarJordan.Band
-import DifferentialGeometry.Topology.Diffeomorph.CompactFiberwiseReparametrization
+import DifferentialGeometry.Topology.SphereSeparation.HeightSection
+import DifferentialGeometry.Topology.SphereSeparation.LevelSet
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology

@@ -1,9 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceTypes
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SublevelEmbedding
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Handle.Embedding
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
 set_option autoImplicit false

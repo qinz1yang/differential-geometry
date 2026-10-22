@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Reaction.Hamilton
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

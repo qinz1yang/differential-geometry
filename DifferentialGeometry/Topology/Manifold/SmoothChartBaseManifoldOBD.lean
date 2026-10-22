@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothChartEmbeddingPieceOBD
+import DifferentialGeometry.Topology.Manifold.SmoothChartSubmanifoldOBD
 
 set_option autoImplicit false
 

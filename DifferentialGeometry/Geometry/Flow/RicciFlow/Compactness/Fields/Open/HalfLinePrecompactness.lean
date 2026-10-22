@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.EventualBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.BumpFamilyChange
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.Window.EventualBounds
 
 section
 

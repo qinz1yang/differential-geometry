@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexityIms03Port_HC2
 
 set_option autoImplicit false

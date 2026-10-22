@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Tangent
 
 set_option autoImplicit false
 noncomputable section

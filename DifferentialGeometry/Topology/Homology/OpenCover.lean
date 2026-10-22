@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.FiniteType
 import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+import DifferentialGeometry.Topology.Homology.SmallChains.FiniteType
+import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

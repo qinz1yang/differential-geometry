@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Product
-import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+import DifferentialGeometry.Geometry.Metric.Product
 
 set_option autoImplicit false
 

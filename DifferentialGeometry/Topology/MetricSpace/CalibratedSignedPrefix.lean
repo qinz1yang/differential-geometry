@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.MetricSpace.OppositePrefixes
 import DifferentialGeometry.Topology.MetricSpace.SignedPrefix
 
 open Set

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.Trivial
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Connection.Trivial
 
 open Bundle
 open scoped Manifold ContDiff

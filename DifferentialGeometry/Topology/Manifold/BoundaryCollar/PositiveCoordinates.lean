@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.Interval.Interior
 import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+import DifferentialGeometry.Topology.Manifold.Interval.Interior
 
 set_option autoImplicit false
 noncomputable section

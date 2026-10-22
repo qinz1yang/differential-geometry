@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
 import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 set_option autoImplicit false
 

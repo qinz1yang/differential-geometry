@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
 
 noncomputable section
 

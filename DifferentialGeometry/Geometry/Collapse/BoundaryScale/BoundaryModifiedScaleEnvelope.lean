@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarComparison
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
 set_option autoImplicit false
 

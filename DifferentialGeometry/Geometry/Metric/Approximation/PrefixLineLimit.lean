@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Group.Continuity
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
 
 open Set Filter Metric
 open scoped Topology

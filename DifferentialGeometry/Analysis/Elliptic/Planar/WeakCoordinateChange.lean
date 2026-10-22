@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.InnerProductSpace.Laplacian
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
 set_option autoImplicit false
 

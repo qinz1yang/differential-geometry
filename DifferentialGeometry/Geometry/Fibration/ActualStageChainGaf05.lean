@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf04
-import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
 
 set_option autoImplicit false
 

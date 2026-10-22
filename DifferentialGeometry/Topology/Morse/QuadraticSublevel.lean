@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
 
 open Set Metric
 

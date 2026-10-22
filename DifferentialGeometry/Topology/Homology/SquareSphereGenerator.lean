@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Homology.CubeSphereLocalHomology
-import DifferentialGeometry.Topology.Homology.TriangleLocalDegree
 import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
+import DifferentialGeometry.Topology.Homology.TriangleLocalDegree
 
 noncomputable section
 

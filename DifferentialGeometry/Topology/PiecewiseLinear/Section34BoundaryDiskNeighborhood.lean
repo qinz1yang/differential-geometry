@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SphereDiskNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SphereDiskNeighborhood
 
 open Set Topology
 

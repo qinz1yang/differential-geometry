@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 import DifferentialGeometry.Geometry.Collapse.BoundaryZeroScale
+import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 
 set_option autoImplicit false
 noncomputable section

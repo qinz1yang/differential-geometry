@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeSphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceAtlas
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityRegularWS
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.Metric.BilinearTrace
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityRegularWS
 
 set_option autoImplicit false
 noncomputable section

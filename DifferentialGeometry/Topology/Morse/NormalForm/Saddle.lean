@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
+import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 open Set Metric
 open scoped ContDiff Manifold Topology

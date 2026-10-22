@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.Engulfing
 

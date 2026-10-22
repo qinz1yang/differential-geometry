@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Rigidity
 import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalConstancy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Rigidity
 
 set_option autoImplicit false
 

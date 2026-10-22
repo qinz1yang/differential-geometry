@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.CurveScaling
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.SegmentScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRay
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalRay
+import DifferentialGeometry.Geometry.Metric.CurveScaling
 
 set_option autoImplicit false
 noncomputable section

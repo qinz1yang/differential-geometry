@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedSeamCorrection
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingCornerBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingFaceAnnuli
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedSeamCorrection
 
 open Set Topology
 

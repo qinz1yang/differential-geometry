@@ -1,10 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellChart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 
 set_option autoImplicit false
 

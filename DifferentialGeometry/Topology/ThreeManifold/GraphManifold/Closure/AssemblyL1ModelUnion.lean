@@ -1,5 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelCycleSets
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1GluingApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1GluingSmooth
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelCycleSets
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
 set_option autoImplicit false

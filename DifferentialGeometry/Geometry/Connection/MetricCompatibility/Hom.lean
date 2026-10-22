@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.BundleHom
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+import DifferentialGeometry.Geometry.Connection.HomBundle.General
+import DifferentialGeometry.Geometry.Metric.BundleHom
 
 noncomputable section
 

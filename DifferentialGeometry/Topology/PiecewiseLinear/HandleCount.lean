@@ -4,10 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

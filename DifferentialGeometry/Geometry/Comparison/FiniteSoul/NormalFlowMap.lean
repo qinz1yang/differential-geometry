@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowInverse
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowInverse
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
 
 set_option autoImplicit false
 

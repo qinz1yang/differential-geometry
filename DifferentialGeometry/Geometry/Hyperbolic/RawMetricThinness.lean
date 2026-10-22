@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationThinness
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusPullback
+import DifferentialGeometry.Geometry.Hyperbolic.TruncationThinness
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 
 set_option autoImplicit false

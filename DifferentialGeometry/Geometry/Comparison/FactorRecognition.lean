@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 
 set_option autoImplicit false
 

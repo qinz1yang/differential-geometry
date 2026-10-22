@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.GramDeterminant
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import DifferentialGeometry.Geometry.Measure.Area.Manifold
+import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import DifferentialGeometry.Geometry.Metric.Pullback.Regularization
 
 section

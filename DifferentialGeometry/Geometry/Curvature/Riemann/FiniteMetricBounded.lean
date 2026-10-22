@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
 set_option autoImplicit false

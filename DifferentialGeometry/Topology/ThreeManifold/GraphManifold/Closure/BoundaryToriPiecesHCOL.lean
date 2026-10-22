@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryToriHCOL
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 
 set_option autoImplicit false
 

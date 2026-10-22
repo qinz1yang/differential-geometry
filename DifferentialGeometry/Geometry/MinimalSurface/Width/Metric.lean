@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Composition
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+import DifferentialGeometry.Geometry.MinimalSurface.Width.Composition
 
 noncomputable section
 

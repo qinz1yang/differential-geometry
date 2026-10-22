@@ -1,8 +1,14 @@
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
+import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
 import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 
 set_option autoImplicit false
 

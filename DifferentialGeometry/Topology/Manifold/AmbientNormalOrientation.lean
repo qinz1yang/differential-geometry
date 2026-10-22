@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.NormalOrientationCover
 import DifferentialGeometry.Topology.Covering.BoolCocyclePullback
+import DifferentialGeometry.Topology.Manifold.NormalOrientationCover
 import DifferentialGeometry.Topology.Manifold.NormalSideParity
 
 set_option autoImplicit false

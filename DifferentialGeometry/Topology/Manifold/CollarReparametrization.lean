@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Topology.Diffeomorph.Translation
 import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+import DifferentialGeometry.Topology.Diffeomorph.Translation
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
 
 set_option autoImplicit false
 noncomputable section

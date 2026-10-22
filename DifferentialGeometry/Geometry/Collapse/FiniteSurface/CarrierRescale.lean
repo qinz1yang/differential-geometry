@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteScaledMinimizingDirections
+import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 
 set_option autoImplicit false
 

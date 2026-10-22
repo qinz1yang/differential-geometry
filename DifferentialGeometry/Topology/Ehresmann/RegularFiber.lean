@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import Mathlib.Geometry.Manifold.Diffeomorph
 
 set_option autoImplicit false
 

@@ -1,13 +1,13 @@
-import DifferentialGeometry.Topology.LoopSpace.ThinAnnulus
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.CircleIntegral
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import DifferentialGeometry.Analysis.Integration.BallBoundary
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Integration.BallBoundary
+import DifferentialGeometry.Analysis.Integration.PlaneScaling
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
+import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
+import DifferentialGeometry.Topology.LoopSpace.ThinAnnulus
 
 noncomputable section
 

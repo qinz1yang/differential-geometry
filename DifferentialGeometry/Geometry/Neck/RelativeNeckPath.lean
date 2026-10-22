@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
 import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
+import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
 
 noncomputable section

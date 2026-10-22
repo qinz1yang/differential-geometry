@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedCylinderUntwisting
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FourSpokePseudoIsotopySquare
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MarkedCylinderUntwisting
 
 open Set
 

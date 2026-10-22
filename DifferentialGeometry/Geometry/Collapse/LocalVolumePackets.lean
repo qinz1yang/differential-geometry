@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+import DifferentialGeometry.Geometry.Comparison.FullRankPacket
+import DifferentialGeometry.Geometry.Comparison.PairedPacketAnchors
+import DifferentialGeometry.Geometry.Comparison.UniformImageCube
+import DifferentialGeometry.Geometry.Comparison.UniformLiftedPacket
 
 set_option autoImplicit false
 

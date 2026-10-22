@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
 import DifferentialGeometry.Topology.Homology.Relative.Map
 import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
 import DifferentialGeometry.Topology.Homology.SmallChains.Union
-import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

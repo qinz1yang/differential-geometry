@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
 
 set_option autoImplicit false
 

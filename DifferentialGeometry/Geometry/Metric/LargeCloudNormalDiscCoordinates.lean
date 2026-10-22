@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
-import DifferentialGeometry.Topology.Manifold.NearestNormalGraphConverse
 import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
+import DifferentialGeometry.Topology.Manifold.NearestNormalGraphConverse
 
 set_option autoImplicit false
 noncomputable section

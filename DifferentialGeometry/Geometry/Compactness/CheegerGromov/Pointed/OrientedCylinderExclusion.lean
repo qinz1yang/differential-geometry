@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
 
 set_option autoImplicit false
 

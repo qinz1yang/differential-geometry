@@ -1,9 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeScale
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
 
 set_option autoImplicit false
 

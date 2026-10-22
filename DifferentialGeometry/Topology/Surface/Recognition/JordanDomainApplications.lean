@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import DifferentialGeometry.Topology.Connected.DiskFaceDegree
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleApplications
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalApplications
+import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
 
 set_option autoImplicit false
 

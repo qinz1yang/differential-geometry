@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
 import DifferentialGeometry.Tensor.Coordinates.ModelBasis
 
 set_option autoImplicit false

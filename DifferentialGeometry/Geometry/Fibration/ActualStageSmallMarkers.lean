@@ -1,10 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
-import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModel
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeComparisonList
 import DifferentialGeometry.Geometry.Fibration.ActualSegmentLocalization
-import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
 
 set_option autoImplicit false
 

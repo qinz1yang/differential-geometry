@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
 set_option autoImplicit false
 

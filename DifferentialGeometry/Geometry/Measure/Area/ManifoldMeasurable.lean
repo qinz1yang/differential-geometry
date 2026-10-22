@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 
 noncomputable section
 

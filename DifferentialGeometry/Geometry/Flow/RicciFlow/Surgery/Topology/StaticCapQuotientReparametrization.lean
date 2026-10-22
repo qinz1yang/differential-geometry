@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessProducer
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Homeomorph.Quotient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessProducer
 
 set_option autoImplicit false
 noncomputable section

@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
-import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
+import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
+import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
 
 noncomputable section
 open Set

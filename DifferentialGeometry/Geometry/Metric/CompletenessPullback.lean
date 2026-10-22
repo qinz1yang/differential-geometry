@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Completeness
 import Mathlib.Topology.MetricSpace.Isometry
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.DistancePullback
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Handle.SphereNormalization
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
 import DifferentialGeometry.Topology.Manifold.StereographicChart
 import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
 

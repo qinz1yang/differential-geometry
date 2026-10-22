@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

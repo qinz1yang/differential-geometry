@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Comparison.CalibratedLine
 import DifferentialGeometry.Geometry.Comparison.ParallelLines
 
 set_option autoImplicit false

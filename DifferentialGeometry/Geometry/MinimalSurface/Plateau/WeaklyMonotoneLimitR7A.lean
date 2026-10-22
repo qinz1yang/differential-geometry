@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 set_option autoImplicit false
 noncomputable section

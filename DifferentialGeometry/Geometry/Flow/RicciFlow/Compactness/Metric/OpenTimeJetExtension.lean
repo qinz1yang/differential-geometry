@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.IntrinsicTimeJetConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+import DifferentialGeometry.Topology.SigmaCompactOpen
 
 set_option autoImplicit false
 noncomputable section

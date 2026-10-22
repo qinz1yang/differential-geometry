@@ -1,10 +1,11 @@
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
+import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
+import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 section
 

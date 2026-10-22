@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
 import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
+import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
+import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
 
 set_option autoImplicit false
 

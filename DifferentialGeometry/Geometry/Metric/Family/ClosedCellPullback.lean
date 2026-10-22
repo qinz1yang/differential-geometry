@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Metric.Family.Pullback
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+import DifferentialGeometry.Topology.Manifold.ClosedCellChart
 
 noncomputable section
 

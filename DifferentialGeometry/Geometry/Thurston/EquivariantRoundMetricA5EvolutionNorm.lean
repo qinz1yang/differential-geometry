@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Evolution
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
+import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Evolution
 
 set_option autoImplicit false
 

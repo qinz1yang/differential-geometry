@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 
 open Set
 

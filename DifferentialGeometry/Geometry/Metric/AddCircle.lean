@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import DifferentialGeometry.Geometry.Metric.CompactExistence
 import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.Product
+import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 
 section
 

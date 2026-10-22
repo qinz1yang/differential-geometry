@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
 import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
 
 open DifferentialGeometry.Geometry.Curvature
 

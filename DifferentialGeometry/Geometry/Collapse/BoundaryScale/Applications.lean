@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
 set_option autoImplicit false
 

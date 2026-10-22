@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 

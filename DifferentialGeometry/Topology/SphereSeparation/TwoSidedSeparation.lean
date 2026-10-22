@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SphereSeparation.Defs
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 import DifferentialGeometry.Topology.Embedding.Sphere
+import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 
 set_option autoImplicit false
 

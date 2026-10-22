@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdpE
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEZComplete
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsE
 
 set_option autoImplicit false
 

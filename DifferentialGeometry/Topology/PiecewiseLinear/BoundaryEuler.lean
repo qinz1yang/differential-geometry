@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

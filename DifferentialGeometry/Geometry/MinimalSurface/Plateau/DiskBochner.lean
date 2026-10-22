@@ -1,5 +1,7 @@
+import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCommutation
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
 
 noncomputable section
 

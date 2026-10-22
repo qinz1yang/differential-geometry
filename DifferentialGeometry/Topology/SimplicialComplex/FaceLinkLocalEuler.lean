@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceStarContractible
-import DifferentialGeometry.Topology.SimplicialComplex.FaceShellEulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
-import DifferentialGeometry.Topology.Homology.Local.Manifold
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Homology.Local.Neighborhood
 import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+import DifferentialGeometry.Topology.SimplicialComplex.FaceShellEulerCharacteristic
+import DifferentialGeometry.Topology.SimplicialComplex.FaceStarContractible
+import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
 
 set_option autoImplicit false
 noncomputable section

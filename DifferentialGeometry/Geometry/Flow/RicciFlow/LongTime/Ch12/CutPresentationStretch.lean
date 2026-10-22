@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.CollarStretch
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Geometry.Manifold.Instances.Real
 
 set_option autoImplicit false
 noncomputable section

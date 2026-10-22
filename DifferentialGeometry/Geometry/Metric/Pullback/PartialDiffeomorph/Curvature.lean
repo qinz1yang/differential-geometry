@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

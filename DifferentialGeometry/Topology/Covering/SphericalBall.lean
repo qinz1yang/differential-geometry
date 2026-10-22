@@ -1,9 +1,7 @@
+import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+import DifferentialGeometry.Topology.Covering.RegionDescent
 import DifferentialGeometry.Topology.Covering.SphereLifts
 import DifferentialGeometry.Topology.SphereSeparation.InnermostBall
-import DifferentialGeometry.Topology.Covering.RegionDescent
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Embedding.Frontier
 
 section
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
 import DifferentialGeometry.Topology.SimplicialComplex.VertexFunction
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricCompactness
 
 set_option autoImplicit false
 noncomputable section

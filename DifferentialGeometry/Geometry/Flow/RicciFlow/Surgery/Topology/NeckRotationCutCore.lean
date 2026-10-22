@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-import DifferentialGeometry.Geometry.Neck.BufferedRotation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatum
+import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
 
 noncomputable section
 open Set Function TopologicalSpace Manifold

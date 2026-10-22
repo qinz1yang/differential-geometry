@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 
 set_option autoImplicit false
 

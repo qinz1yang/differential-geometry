@@ -1,6 +1,7 @@
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 
 set_option autoImplicit false
 

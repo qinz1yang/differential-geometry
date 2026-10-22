@@ -1,12 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalWeakForm
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDivergence
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+import DifferentialGeometry.Analysis.Integration.Lp.Pairing
 import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 
 noncomputable section
 

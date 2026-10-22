@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
 import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidualCurvature
 
 set_option autoImplicit false

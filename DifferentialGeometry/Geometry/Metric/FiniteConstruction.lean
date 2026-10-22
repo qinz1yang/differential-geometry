@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.CompactExistence
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Geometry.Metric.Construction.Existence
 
 noncomputable section
 open Bundle Manifold Set Function Metric ContinuousLinearMap

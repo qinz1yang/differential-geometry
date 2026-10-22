@@ -1,8 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.RingTheory.Derivation.Lie
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Geometry.Manifold.DerivationBundle
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+import Mathlib.LinearAlgebra.Trace
+import DifferentialGeometry.Bundle.Section
+import DifferentialGeometry.Bundle.TangentSpace
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

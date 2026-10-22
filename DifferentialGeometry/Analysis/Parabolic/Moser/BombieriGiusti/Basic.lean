@@ -1,8 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Holder.Weighted
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
 import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 noncomputable section
 

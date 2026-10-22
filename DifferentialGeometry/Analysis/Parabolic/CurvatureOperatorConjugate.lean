@@ -1,10 +1,9 @@
 import DifferentialGeometry.Analysis.Parabolic.CurvatureReactionConjugate
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorPowerSelfAdjointPullback
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
 
 noncomputable section
 

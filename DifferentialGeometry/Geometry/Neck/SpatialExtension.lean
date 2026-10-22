@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
-import DifferentialGeometry.Topology.Manifold.GraphBand
 
 set_option autoImplicit false
 noncomputable section

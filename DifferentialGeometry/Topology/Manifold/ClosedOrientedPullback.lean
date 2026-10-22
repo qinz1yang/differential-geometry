@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 set_option autoImplicit false

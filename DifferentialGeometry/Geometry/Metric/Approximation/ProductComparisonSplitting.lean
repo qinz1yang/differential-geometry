@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
 

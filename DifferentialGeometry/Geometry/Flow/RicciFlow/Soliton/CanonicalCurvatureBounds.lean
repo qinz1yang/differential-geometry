@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 noncomputable section
 

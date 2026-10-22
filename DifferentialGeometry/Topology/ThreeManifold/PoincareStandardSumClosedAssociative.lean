@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosed
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosed
 
 set_option autoImplicit false
 noncomputable section

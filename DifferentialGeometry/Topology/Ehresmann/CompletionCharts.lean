@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Ehresmann.SignedCollar
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionInterior
 
 noncomputable section
 open Set Topology

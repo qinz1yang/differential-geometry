@@ -1,10 +1,9 @@
-import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
-import DifferentialGeometry.Topology.Morse.CriticalPoint
-import DifferentialGeometry.Topology.Manifold.FunctionExtension
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.Calculus.TangentCone.Pi
 import Mathlib.Analysis.Calculus.TangentCone.Real
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.Topology.Manifold.FunctionExtension
+import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
 
 open scoped ContDiff Manifold Topology
 

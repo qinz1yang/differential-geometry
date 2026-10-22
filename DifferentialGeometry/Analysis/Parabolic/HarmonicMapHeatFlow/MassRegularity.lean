@@ -1,6 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.StateMass
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.StateMass
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow

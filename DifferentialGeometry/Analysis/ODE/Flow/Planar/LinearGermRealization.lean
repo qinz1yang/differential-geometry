@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
 import Mathlib.LinearAlgebra.Matrix.Transvection
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
 
 noncomputable section
 open Set Metric Filter Topology

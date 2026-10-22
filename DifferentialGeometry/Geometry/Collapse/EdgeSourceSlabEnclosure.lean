@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderEnclosure
 
 set_option autoImplicit false

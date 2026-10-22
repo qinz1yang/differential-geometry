@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonRows
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Adapted
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SingletonRows
 
 set_option autoImplicit false
 

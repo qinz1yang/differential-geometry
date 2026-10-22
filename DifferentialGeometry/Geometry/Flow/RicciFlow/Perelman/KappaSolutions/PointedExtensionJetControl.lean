@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
 set_option autoImplicit false
 

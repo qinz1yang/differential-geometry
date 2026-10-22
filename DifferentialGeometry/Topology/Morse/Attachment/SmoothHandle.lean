@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
 namespace DifferentialGeometry.Topology.Morse
 

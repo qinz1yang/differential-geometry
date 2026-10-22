@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightCap
-import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
 import DifferentialGeometry.Topology.Diffeomorph.Translation
 import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticFamily
+import DifferentialGeometry.Topology.SphereSeparation.HeightCap
+import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

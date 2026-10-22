@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupplyOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollar
 
 set_option autoImplicit false
 

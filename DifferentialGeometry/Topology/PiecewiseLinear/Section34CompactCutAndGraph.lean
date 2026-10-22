@@ -3,13 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactGraphNeighborhoods
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactGraphRecognition
+import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSolidTorusSandwich
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactDualCutFrame
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactExteriorNeighborhoods
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactGraphNeighborhoods
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactGraphRecognition
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactRimNeighborhoods
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactFaceTorusCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSolidTorusSandwich
 
 open Set Topology
 

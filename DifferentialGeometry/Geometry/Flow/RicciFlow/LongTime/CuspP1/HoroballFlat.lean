@@ -1,8 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
-import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 set_option autoImplicit false

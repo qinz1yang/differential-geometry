@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
 
 noncomputable section
 

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
 import DifferentialGeometry.Geometry.Metric.CompactDirections
 import DifferentialGeometry.Geometry.Metric.EuclideanConeProper
-import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
-import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 

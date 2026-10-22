@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.MeasureTheory.Measure.Restrict
 import Mathlib.Topology.Compactness.Lindelof
+import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 
 set_option autoImplicit false
 

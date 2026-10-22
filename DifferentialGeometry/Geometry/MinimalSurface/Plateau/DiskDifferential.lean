@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
 noncomputable section
 

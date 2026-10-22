@@ -1,7 +1,7 @@
+import Mathlib.Topology.Algebra.OpenSubgroup
+import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
 import DifferentialGeometry.Topology.Covering.Quotient
 import DifferentialGeometry.Topology.GroupAction.Displacement
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
-import Mathlib.Topology.Algebra.OpenSubgroup
 
 namespace IsometryEquiv
 

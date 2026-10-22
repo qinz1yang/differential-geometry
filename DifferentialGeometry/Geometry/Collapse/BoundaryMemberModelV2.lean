@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 
 set_option autoImplicit false
 

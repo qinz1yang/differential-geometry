@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LinkGraphConnectivity
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34IncidentEdges
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexLink
 
 open Set

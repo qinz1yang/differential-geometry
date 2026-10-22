@@ -2,9 +2,10 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
 import Mathlib.Order.CompletePartialOrder
 import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.ThickPartCompactness
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
 
 noncomputable section
 

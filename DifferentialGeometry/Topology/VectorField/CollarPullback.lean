@@ -1,7 +1,8 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.VectorField.FiniteZeros
 import DifferentialGeometry.Topology.Compactness.Strip
+import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
+import DifferentialGeometry.Topology.VectorField.FiniteZeros
+import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace

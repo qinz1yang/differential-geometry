@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCover
-import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCover
+import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
 
 set_option autoImplicit false
 

@@ -1,13 +1,13 @@
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
+import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section

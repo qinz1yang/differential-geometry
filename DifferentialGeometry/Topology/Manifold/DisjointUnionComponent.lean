@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SigmaComponent
+import DifferentialGeometry.Topology.Manifold.Components
 import DifferentialGeometry.Topology.Manifold.DisjointUnion
+import DifferentialGeometry.Topology.Manifold.SigmaComponent
 
 set_option autoImplicit false
 noncomputable section

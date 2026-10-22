@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EuclideanProductScale
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.Approximation.EuclideanProductScale
 
 set_option autoImplicit false
 

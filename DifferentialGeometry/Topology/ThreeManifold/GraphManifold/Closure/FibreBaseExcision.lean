@@ -1,11 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RegularFibreTube
-import DifferentialGeometry.Topology.Manifold.PuncturedBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
-import DifferentialGeometry.Topology.PuncturedConnected
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 set_option autoImplicit false
 

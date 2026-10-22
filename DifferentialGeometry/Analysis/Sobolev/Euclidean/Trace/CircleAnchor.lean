@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 
 section
 

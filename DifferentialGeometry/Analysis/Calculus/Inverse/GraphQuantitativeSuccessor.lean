@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphPartialDerivativeBounds
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphImplicitSuccessor
 import Mathlib.Tactic
+import DifferentialGeometry.Analysis.Calculus.Inverse.GraphImplicitSuccessor
+import DifferentialGeometry.Analysis.Calculus.Inverse.GraphPartialDerivativeBounds
 
 set_option autoImplicit false
 noncomputable section

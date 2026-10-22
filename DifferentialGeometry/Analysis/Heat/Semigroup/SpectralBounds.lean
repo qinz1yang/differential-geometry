@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 
 noncomputable section
 

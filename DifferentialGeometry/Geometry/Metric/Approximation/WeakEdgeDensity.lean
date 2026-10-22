@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
 import DifferentialGeometry.Geometry.Metric.Approximation.MarkedModelHeight
+import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
 
 set_option autoImplicit false
 open Set Metric

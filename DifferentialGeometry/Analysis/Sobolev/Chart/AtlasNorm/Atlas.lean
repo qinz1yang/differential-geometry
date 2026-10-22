@@ -1,5 +1,5 @@
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
 
 noncomputable section
 

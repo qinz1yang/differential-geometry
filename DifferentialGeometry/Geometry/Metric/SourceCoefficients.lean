@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
+import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold

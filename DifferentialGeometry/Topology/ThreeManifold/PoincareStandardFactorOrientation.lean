@@ -1,6 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 set_option autoImplicit false
 noncomputable section

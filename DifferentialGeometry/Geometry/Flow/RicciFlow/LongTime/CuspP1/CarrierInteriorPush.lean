@@ -1,4 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Data.Finite.Sigma
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.GroupTheory.HNNExtension
+import Mathlib.GroupTheory.PushoutI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 

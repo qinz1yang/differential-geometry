@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Handle.Attachment.Basic
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import DifferentialGeometry.Topology.Handle.Attachment.Basic
 
 open scoped unitInterval
 

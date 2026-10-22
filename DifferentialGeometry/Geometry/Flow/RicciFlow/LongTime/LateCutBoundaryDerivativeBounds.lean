@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
-import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option autoImplicit false
 

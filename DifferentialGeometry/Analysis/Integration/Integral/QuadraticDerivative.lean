@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 
 noncomputable section
 

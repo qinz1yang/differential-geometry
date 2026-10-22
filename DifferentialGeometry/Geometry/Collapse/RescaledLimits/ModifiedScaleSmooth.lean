@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 
 set_option autoImplicit false
 

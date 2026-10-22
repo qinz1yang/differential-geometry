@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
-import DifferentialGeometry.Geometry.Metric.Pullback.Regularization
-import DifferentialGeometry.Geometry.Measure.Area.Regularization
-import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
-import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
 import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
+import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
+import DifferentialGeometry.Geometry.Measure.Area.Regularization
 
 section
 

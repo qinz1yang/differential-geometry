@@ -1,9 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.DiskAutomorphism
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ConformalReparametrization
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Composition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Orientation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ConformalReparametrization
+import DifferentialGeometry.Topology.LoopSpace.DiskAutomorphism
+import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
+import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Composition
 
 noncomputable section
 

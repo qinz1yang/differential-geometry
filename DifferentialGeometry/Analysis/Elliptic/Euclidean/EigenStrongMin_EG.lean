@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+import DifferentialGeometry.External.DeGiorgi.StrongMinimum
 
 set_option autoImplicit false
 

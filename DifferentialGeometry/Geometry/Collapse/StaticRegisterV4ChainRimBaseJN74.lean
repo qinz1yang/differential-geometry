@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeRegionJN74
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimFibreEFE
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEdgeSetEqOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainStagesCutOCL
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRimRelIntJN74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
 
 set_option autoImplicit false

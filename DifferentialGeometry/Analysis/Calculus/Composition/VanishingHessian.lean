@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 
 set_option autoImplicit false
 

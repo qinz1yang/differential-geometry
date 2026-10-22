@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LoopSpace.Family
 import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+import DifferentialGeometry.Topology.LoopSpace.Family
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
 import DifferentialGeometry.Analysis.Heat.Kernel.Representation
+import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
 import DifferentialGeometry.Analysis.Heat.Parametrix.ResidualBound
 import DifferentialGeometry.Analysis.Integration.Measure.UniformPairing
 

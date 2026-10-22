@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
 
 set_option autoImplicit false
 

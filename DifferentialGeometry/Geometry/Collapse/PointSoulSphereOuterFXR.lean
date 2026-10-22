@@ -1,6 +1,3 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedCoreOfSublevel74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedSmoothCore74Consumer
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowPoint
 import DifferentialGeometry.Geometry.Collapse.ZeroLinkBranchesFXR
 
 set_option autoImplicit false

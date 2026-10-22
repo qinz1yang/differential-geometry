@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 
 set_option autoImplicit false
 

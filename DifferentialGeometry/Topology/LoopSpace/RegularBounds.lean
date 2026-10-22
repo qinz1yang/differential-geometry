@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
+import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+import DifferentialGeometry.Topology.LoopSpace.Regular
 
 noncomputable section
 

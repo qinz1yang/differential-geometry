@@ -1,6 +1,3 @@
-import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
-import DifferentialGeometry.Topology.LocalDegree.Determinant
-import DifferentialGeometry.Topology.LocalDegree.BallPerturbation
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -11,6 +8,9 @@ import Mathlib.Topology.Algebra.Module.Determinant
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.RingTheory.Complex
 import Mathlib.RingTheory.Norm.Transitivity
+import DifferentialGeometry.Topology.LocalDegree.BallPerturbation
+import DifferentialGeometry.Topology.LocalDegree.Determinant
+import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
 
 set_option autoImplicit false
 

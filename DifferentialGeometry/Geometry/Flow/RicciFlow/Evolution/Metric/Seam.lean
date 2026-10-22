@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 noncomputable section
 

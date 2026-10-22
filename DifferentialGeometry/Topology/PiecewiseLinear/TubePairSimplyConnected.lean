@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInteriorContractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.PiecewiseLinear.BallInteriorContractible
+import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 
 open Set Topology
 

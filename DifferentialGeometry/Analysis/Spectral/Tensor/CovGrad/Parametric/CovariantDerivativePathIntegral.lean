@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 
 open DifferentialGeometry.Analysis.Elliptic

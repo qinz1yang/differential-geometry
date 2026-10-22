@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationHalfFCW
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeCornerExitFCW
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInteriorApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRemainderCircleApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainFc38SaturationFCW
 
 set_option autoImplicit false
 

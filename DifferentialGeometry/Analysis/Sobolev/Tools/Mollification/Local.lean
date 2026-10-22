@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 

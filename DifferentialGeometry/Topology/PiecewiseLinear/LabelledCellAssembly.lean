@@ -3,11 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLPastingManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLPastingManifold
 
 open Set Topology
 

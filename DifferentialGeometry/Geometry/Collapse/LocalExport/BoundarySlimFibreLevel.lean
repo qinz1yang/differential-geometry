@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelAdjusted
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelAdjusted
 
 set_option autoImplicit false
 

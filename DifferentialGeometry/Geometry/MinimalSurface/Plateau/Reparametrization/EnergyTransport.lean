@@ -1,9 +1,18 @@
-import DifferentialGeometry.Geometry.Measure.Area.Regularization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
 import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Coordinates.Isothermal.Disk
+import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 section
 

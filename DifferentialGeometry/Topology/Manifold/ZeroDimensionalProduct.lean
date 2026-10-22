@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Topology.LocalDegree.EuclideanReal
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import DifferentialGeometry.Analysis.Integration.Lp.Product
+import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 open Filter MeasureTheory Set

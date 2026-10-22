@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Planar.CornerNormalization
 import DifferentialGeometry.Analysis.Convex.SegmentGerm
+import DifferentialGeometry.Topology.Planar.CornerNormalization
 import DifferentialGeometry.Topology.Planar.PolygonCorners
 
 open Set

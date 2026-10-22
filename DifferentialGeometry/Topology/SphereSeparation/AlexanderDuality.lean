@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.Tactic.FinCases
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
 set_option autoImplicit false
 

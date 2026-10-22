@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
 
 set_option autoImplicit false
 

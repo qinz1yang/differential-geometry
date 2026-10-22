@@ -1,13 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.LocalPullback
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 
 set_option autoImplicit false
 

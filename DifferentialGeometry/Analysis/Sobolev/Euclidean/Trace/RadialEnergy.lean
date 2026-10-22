@@ -1,15 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Integral.Average
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
+import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 
 noncomputable section
 

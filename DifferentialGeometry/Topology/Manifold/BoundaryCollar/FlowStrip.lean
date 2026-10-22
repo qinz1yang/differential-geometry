@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformFlow
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff

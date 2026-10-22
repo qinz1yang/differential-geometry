@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedStep
 import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RestorationBuffers
+import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedStep
 
 namespace DifferentialGeometry.Topology.Engulfing
 

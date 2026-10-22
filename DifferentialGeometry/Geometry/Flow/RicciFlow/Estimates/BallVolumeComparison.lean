@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Measure.BallComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+import DifferentialGeometry.Geometry.Measure.BallComparison
 
 set_option autoImplicit false
 noncomputable section

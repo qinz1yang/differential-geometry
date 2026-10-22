@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AChart
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ACross
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4ATang
 
 set_option autoImplicit false

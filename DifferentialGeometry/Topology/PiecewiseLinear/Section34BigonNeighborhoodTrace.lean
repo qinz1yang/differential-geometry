@@ -1,9 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
 
 open Set Topology
 

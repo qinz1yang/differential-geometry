@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 
 set_option autoImplicit false
 noncomputable section

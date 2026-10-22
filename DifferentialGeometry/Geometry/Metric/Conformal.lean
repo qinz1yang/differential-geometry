@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
 import Mathlib.Geometry.Manifold.Riemannian.Basic
+import DifferentialGeometry.Geometry.Metric.Scaling
 
 noncomputable section
 

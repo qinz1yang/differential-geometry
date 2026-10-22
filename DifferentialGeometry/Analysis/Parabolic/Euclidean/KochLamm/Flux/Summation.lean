@@ -1,7 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Series
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Summation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
 
 noncomputable section
 

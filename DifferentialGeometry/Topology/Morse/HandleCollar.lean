@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Handle.Collar
 import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import DifferentialGeometry.Topology.Handle.Collar
+import DifferentialGeometry.Topology.Handle.Embedding
+import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 open scoped ContDiff Manifold Topology
 

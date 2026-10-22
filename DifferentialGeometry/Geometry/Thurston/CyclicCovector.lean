@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
 
 set_option autoImplicit false

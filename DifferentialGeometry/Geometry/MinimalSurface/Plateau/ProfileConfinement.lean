@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
+import DifferentialGeometry.Geometry.HarmonicMap.StrictConvexBarrier
 import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexBarrier
-import DifferentialGeometry.Geometry.HarmonicMap.StrictConvexBarrier
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
 
 set_option autoImplicit false
 noncomputable section

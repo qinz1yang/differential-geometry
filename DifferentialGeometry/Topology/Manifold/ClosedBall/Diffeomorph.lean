@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.ClosedBall
 
 set_option autoImplicit false
 

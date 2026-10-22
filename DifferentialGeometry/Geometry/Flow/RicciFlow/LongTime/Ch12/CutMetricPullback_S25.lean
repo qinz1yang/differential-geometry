@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 
 set_option autoImplicit false
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Connected.CompactFiniteComponentsFCP
 import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponentsFCP
 
 set_option autoImplicit false

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 
 set_option autoImplicit false
 noncomputable section

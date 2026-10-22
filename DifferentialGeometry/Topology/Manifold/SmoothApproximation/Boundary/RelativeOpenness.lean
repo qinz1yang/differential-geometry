@@ -1,9 +1,7 @@
+import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeManifoldValued
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import Mathlib.Topology.Connected.Clopen
 
 set_option autoImplicit false
 

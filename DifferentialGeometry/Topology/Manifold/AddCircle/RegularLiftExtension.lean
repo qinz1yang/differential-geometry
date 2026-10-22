@@ -1,12 +1,9 @@
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
 import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.Homeomorph.Ball
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 
 set_option autoImplicit false
 noncomputable section

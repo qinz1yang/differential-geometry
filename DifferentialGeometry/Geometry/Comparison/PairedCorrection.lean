@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
 import DifferentialGeometry.Geometry.Comparison.AlmostRadialPoint
 import DifferentialGeometry.Geometry.Comparison.FourPoint
+import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 
 set_option autoImplicit false
 

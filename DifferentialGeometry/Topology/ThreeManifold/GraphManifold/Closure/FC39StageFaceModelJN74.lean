@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceStructJN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
 import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSafeRows
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerPatchJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceStructJN74
 
 set_option autoImplicit false
 

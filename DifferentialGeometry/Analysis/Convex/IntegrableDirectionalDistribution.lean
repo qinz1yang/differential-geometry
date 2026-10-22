@@ -1,4 +1,17 @@
-import DifferentialGeometry.Analysis.Convex.Distribution
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Calculus.TaylorIntegral
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
+import DifferentialGeometry.Analysis.Integration.Fatou
 import DifferentialGeometry.Analysis.Integration.Integral.OneSidedFatou
 
 noncomputable section

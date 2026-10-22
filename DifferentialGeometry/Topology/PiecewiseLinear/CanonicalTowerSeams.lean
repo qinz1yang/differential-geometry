@@ -3,8 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+import DifferentialGeometry.External.Schoenflies.MatchedArc
+import DifferentialGeometry.Topology.Connected.TwoComponentPartition
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
+import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 
 open Set Topology
 

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 import DifferentialGeometry.Geometry.Metric.Quotient
+import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
+import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 
 set_option autoImplicit false
 

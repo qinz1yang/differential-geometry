@@ -1,11 +1,10 @@
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteInjectivity
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficientConvergence
 import DifferentialGeometry.Topology.Manifold.ChartPatch.FiniteCover
-import DifferentialGeometry.Topology.UniformConvergence.Chart
 import DifferentialGeometry.Topology.Manifold.CompactCoreEmbedding
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficientConvergence
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteInjectivity
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LocalDiffeomorph
 
 set_option autoImplicit false
 

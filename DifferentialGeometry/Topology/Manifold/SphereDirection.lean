@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
+import Mathlib.Geometry.Manifold.Instances.Sphere
 
 noncomputable section
 open Set Metric Manifold Module

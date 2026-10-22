@@ -1,3 +1,5 @@
+import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Derivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EndpointContinuity
 
 set_option autoImplicit false

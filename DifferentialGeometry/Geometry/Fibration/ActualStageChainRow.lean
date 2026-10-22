@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChain
-import DifferentialGeometry.Geometry.Fibration.ActualStageMeanSharedRowApplications
 import DifferentialGeometry.Geometry.Fibration.ActualCfs15StageOutputMean
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstScale
+import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTestPP
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstScale
+import DifferentialGeometry.Geometry.Fibration.ActualStageMeanSharedRowApplications
 import DifferentialGeometry.Geometry.Fibration.ActualStageNearApplications
-import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphApprox
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraph
 
 set_option autoImplicit false
 

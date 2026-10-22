@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
 import DifferentialGeometry.Topology.Homology.Algebra.Biproduct
+import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+import DifferentialGeometry.Topology.Homology.SmallChains.Union
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

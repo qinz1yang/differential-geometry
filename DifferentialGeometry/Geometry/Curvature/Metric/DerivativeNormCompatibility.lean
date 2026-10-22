@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 
 set_option autoImplicit false

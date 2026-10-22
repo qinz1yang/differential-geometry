@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
+import DifferentialGeometry.Geometry.Metric.Approximation.NoTwoSplittingEndpoint
 import DifferentialGeometry.Geometry.Metric.Approximation.PhysicalStrongEdgeDensity
 import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
-import DifferentialGeometry.Geometry.Metric.Approximation.NoTwoSplittingEndpoint
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
 
 set_option autoImplicit false
 

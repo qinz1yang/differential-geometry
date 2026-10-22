@@ -1,6 +1,6 @@
+import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import DifferentialGeometry.Topology.Homology.CoveringTransferExact
 import DifferentialGeometry.Topology.Homology.CoveringTransferNaturality
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
 
 open CategoryTheory
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+import DifferentialGeometry.Geometry.Metric.EuclideanChart
 
 set_option autoImplicit false
 

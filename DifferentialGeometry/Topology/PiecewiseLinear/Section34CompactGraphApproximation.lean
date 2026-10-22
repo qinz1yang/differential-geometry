@@ -3,11 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
 import DifferentialGeometry.Topology.PiecewiseLinear.Section33TubeApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
-import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
 
 open Set Topology
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
 import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 
 set_option autoImplicit false
 

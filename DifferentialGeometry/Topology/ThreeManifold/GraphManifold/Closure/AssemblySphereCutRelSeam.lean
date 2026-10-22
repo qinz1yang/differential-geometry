@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeams
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreExcision
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystem
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
 set_option autoImplicit false

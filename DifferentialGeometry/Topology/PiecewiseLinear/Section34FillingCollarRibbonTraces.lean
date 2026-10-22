@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCornerCollarExterior
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionSupport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCornerCollarExteriorModel
 
 open Set Topology
 

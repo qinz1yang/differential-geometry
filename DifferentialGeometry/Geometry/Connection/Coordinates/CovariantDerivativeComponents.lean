@@ -1,6 +1,6 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import DifferentialGeometry.Bundle.PartialMfderiv.Basic
 
 set_option autoImplicit false
 

@@ -3,9 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.FirstHomologyAdditiveMap
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+import DifferentialGeometry.Topology.Homology.FirstHomologyAdditiveMap
+import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalTorusSlope
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
 

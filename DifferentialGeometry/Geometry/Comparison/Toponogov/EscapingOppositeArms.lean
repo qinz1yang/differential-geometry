@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 import DifferentialGeometry.Geometry.Comparison.Toponogov.AsymptoticOppositeArms
+import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 
 set_option autoImplicit false
 

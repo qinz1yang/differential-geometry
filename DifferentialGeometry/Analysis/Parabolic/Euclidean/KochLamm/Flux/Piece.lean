@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Bounds
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Near
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.TailScale
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Piece
 

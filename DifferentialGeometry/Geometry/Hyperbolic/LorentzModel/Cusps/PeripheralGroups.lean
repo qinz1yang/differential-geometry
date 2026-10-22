@@ -2,8 +2,8 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.AxialGroups
 import Mathlib.Algebra.Module.ZLattice.Basic
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.AxialGroups
 
 noncomputable section
 

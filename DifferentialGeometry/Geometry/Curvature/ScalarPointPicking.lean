@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.PointPickingSequence
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.PointPickingSequence
 import DifferentialGeometry.Topology.Manifold.LocalCompactness
 
 noncomputable section

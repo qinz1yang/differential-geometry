@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Compactness.Cocompact
+import Mathlib.Topology.Separation.Hausdorff
 
 open Set Filter
 

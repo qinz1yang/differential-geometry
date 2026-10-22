@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0BoundaryRowsAt
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketRestBFR
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Realization
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
 set_option autoImplicit false
 

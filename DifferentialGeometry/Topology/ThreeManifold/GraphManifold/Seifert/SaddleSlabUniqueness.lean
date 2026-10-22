@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlab
 import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
 import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
 import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlab
 
 set_option autoImplicit false
 

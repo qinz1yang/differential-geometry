@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.ArzelaAscoli
+import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
 
 noncomputable section
 

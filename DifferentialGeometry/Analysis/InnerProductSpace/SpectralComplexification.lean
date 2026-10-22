@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.Spectrum
 import DifferentialGeometry.Analysis.InnerProductSpace.Complexification
 import DifferentialGeometry.LinearAlgebra.TensorProduct.BaseChange
-import Mathlib.Analysis.InnerProductSpace.Spectrum
 
 set_option autoImplicit false
 

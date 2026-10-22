@@ -1,9 +1,4 @@
-import DifferentialGeometry.Topology.Homology.Support
-import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
-import DifferentialGeometry.Topology.Homology.Local.ChartTransport
-import DifferentialGeometry.Topology.Homology.Local.PointRestriction
 import DifferentialGeometry.Topology.Homology.Local.Injectivity
-import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
 
 open CategoryTheory Limits
 open scoped ContinuousMap

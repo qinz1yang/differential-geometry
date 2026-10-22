@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 
 set_option autoImplicit false
 noncomputable section

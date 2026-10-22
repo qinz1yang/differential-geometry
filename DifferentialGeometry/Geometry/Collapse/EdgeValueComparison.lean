@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
+import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
 
 set_option autoImplicit false
 

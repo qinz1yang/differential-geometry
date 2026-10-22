@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratumReordered
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
 set_option autoImplicit false
 

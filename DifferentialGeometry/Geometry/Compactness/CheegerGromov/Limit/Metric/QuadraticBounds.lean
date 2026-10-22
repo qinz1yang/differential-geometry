@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Convergence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
+import DifferentialGeometry.Geometry.Metric.DirectLimit.Convergence
 
 set_option autoImplicit false
 

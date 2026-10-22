@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homotopy.SphereNaturality
 import DifferentialGeometry.Topology.Homotopy.CubePrecomposition
+import DifferentialGeometry.Topology.Homotopy.SphereClasses
 
 noncomputable section
 

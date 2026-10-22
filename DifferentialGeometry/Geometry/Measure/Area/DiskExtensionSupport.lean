@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Analysis.Normed.Group.Uniform
+import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
 section
 

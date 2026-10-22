@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
 import DifferentialGeometry.Analysis.Calculus.CircleResolvent
+import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjection
 
 set_option autoImplicit false
 

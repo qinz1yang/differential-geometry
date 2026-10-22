@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartMinimality
 import DifferentialGeometry.Geometry.HarmonicMap.ChartRegularity
 import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartMinimality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoncompactContinuousRepresentative
+import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
 section
 

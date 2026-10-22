@@ -1,7 +1,7 @@
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.LinearAlgebra.Eigenspace.Basic
 import DifferentialGeometry.Analysis.Calculus.GraphCoverage
 import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
-import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
-import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 set_option autoImplicit false
 open Set Metric

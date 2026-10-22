@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Ehresmann.BandMargin
 import Mathlib.Topology.Compactness.LocallyCompact
+import DifferentialGeometry.Topology.Ehresmann.BandMargin
 
 set_option autoImplicit false
 

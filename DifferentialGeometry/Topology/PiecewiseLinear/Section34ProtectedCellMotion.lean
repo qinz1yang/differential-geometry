@@ -1,5 +1,17 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskComponents
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Subpath
 import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 
 open Set

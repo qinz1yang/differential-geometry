@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
 import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Geometry.Measure.Area.Manifold
 
 set_option autoImplicit false
 

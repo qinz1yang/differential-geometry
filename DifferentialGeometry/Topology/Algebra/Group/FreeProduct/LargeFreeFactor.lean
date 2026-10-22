@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 import Mathlib.Algebra.Group.Subgroup.Ker
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

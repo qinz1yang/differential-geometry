@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreRoot
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreApproximation
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreRoot
 
 set_option autoImplicit false
 

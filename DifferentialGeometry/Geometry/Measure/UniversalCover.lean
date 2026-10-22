@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Measure.CoveringBall
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
 import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
 open scoped Manifold ContDiff ENNReal

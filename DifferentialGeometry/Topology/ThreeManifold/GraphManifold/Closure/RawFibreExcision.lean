@@ -1,4 +1,7 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibreSeparatedWidth
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreAmbient
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawFibreComponents
 
 set_option autoImplicit false
 

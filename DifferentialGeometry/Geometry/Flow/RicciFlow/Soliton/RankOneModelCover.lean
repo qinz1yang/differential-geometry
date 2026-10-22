@@ -1,8 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneSplitting
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
-import DifferentialGeometry.Geometry.Curvature.ModelChange
 import DifferentialGeometry.Geometry.Operator.ModelChange
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 set_option autoImplicit false
 

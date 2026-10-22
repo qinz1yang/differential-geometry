@@ -1,10 +1,8 @@
+import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Models
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCellChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Models
-import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
-import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import Mathlib.Geometry.Manifold.Instances.Icc
 
 set_option autoImplicit false
 

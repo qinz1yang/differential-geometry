@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GapComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAreaEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
 
 noncomputable section
 

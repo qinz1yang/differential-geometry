@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.Sard
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
 import Mathlib.Geometry.Manifold.BumpFunction
+import DifferentialGeometry.Topology.Manifold.LocalExtrema
+import DifferentialGeometry.Topology.Manifold.Sard
 
 noncomputable section
 

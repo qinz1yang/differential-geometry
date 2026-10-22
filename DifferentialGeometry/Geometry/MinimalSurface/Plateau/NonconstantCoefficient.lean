@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.ZeroDerivative
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Metric.ZeroDerivative
 
 noncomputable section
 

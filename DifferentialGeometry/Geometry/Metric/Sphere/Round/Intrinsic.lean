@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 
 open DifferentialGeometry.Geometry.Curvature
 

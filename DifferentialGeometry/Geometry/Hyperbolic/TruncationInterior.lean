@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
+import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 import DifferentialGeometry.Topology.Manifold.Embedding.Interior
 

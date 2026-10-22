@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
 noncomputable section
 

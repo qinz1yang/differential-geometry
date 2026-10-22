@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Heat.Parametrix.KernelComparison
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
 
 noncomputable section
 

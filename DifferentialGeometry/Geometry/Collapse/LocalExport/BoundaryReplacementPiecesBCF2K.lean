@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementInterfaceBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginalBCF2K
 
 set_option autoImplicit false
 

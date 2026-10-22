@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 import DifferentialGeometry.Geometry.Comparison.HingeModel
 import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
-import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 
 set_option autoImplicit false
 

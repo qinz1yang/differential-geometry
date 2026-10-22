@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryHomeomorphism
 import DifferentialGeometry.Topology.SimplicialComplex.Simplex
+import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
+import Mathlib.SetTheory.Cardinal.Order
 import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
 import DifferentialGeometry.Topology.SimplicialComplex.OrderedRealizationEuler
-import Mathlib.SetTheory.Cardinal.Order
 
 set_option autoImplicit false
 noncomputable section

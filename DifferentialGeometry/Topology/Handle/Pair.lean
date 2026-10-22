@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.Handle.Defs
-import DifferentialGeometry.Topology.Handle.Basic
-import DifferentialGeometry.Topology.Handle.Duality
-import DifferentialGeometry.Topology.Handle.Retraction
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Homotopy.Basic
+import DifferentialGeometry.Topology.Handle.Basic
+import DifferentialGeometry.Topology.Handle.Retraction
 
 namespace DifferentialGeometry.Topology.Handle
 

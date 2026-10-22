@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
 
 noncomputable section
 

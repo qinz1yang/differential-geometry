@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ReferenceNormComparison
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
 
 set_option autoImplicit false
 noncomputable section

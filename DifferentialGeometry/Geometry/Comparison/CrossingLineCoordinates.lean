@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.LineDistance
 import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+import DifferentialGeometry.Geometry.Comparison.LineDistance
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 
 set_option autoImplicit false
 

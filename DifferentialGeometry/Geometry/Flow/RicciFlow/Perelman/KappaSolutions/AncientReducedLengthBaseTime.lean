@@ -1,6 +1,6 @@
+import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostBaseTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 set_option autoImplicit false
 

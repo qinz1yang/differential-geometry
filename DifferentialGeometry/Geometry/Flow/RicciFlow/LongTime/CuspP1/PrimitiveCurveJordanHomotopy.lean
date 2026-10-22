@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Convex.Contractible
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
 set_option autoImplicit false
 noncomputable section

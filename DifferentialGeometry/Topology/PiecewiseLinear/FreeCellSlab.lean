@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabFaceTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismArcPatch
 import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+import DifferentialGeometry.Topology.PiecewiseLinear.SlabFaceTransport
 
 open Set
 

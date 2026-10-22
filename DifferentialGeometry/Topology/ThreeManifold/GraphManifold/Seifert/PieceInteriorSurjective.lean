@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 
 set_option autoImplicit false
 

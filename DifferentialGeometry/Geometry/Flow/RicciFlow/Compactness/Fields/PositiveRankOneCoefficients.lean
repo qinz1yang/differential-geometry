@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointMetricExtensionRegularity
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import DifferentialGeometry.Analysis.Matrix.PositiveRankOneField
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointMetricExtensionRegularity
 
 noncomputable section
 

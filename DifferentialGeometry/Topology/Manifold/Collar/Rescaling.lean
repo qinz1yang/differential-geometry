@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Collar.Rescaling
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Topology.Collar.Rescaling
 
 open Set Function Filter Manifold Topology TopologicalSpace
 open scoped ContDiff

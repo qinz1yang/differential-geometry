@@ -2,11 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import Mathlib.GroupTheory.Schreier
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Accumulation
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.Margulis
 import DifferentialGeometry.Topology.Algebra.Group.NilpotentCenter
-import Mathlib.GroupTheory.Schreier
 
 noncomputable section
 

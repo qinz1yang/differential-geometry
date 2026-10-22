@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContinuationFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionCorrespondence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalEndpoint
 
 noncomputable section
 

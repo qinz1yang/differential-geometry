@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycle
 import DifferentialGeometry.Topology.Handle.SphereCapComplementIsotopy
-import DifferentialGeometry.Topology.Manifold.SphereDirection
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRimRounding
 
 set_option autoImplicit false
 

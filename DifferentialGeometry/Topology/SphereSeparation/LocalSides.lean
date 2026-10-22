@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.SphereSeparation.Sides
+import DifferentialGeometry.Topology.SphereSeparation.Defs
 
 set_option autoImplicit false
 

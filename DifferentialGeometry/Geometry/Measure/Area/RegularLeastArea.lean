@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
-import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 import DifferentialGeometry.Topology.LoopSpace.RegularContractible
+import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
 noncomputable section
 

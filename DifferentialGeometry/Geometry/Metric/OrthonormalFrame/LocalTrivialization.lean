@@ -1,6 +1,6 @@
-import DifferentialGeometry.Bundle.OrthonormalFrame
-import DifferentialGeometry.Bundle.Hom.Pointwise
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import DifferentialGeometry.Bundle.Hom.Pointwise
+import DifferentialGeometry.Bundle.OrthonormalFrame
 
 noncomputable section
 

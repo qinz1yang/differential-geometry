@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFunBG4
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleBaseFacesBCF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCoverBG4
 
 set_option autoImplicit false
 

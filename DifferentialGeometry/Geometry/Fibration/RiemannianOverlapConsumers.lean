@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
-import DifferentialGeometry.Geometry.Metric.Approximation.CommonEndpointTests
 import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
+import DifferentialGeometry.Geometry.Fibration.RiemannianSegmentComparison
+import DifferentialGeometry.Geometry.Metric.Approximation.CommonEndpointTests
 
 set_option autoImplicit false
 noncomputable section

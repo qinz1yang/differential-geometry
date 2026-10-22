@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCrossingChart
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
 open Set Topology
 

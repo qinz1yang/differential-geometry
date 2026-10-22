@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 
 set_option autoImplicit false
 

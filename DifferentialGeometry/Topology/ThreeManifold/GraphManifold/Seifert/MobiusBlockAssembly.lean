@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
 
 set_option autoImplicit false

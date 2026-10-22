@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Hyperbolic.IsometrySmooth
 import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Measure.Isometry
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
 
 noncomputable section
 

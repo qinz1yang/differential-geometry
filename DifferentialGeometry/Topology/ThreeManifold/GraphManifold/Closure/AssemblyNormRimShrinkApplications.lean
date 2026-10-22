@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRimShrink
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSidesApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyNormRimShrink
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.Inhabitants.SphereCertificate
 
 set_option autoImplicit false

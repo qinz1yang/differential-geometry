@@ -1,7 +1,17 @@
-import DifferentialGeometry.Topology.Category.TopCat.SingularCoproduct
-import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.Algebra.Category.ModuleCat.Colimits
+import Mathlib.Algebra.Category.ModuleCat.Products
+import Mathlib.Algebra.Homology.EulerCharacteristic
+import Mathlib.Algebra.Homology.HomologicalComplexLimits
+import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Topology.Homotopy.Contractible
+import DifferentialGeometry.Topology.Category.TopCat.SingularCoproduct
+import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
 
 set_option autoImplicit false
 noncomputable section

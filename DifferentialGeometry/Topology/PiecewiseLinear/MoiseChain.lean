@@ -3,18 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
 import DifferentialGeometry.Topology.Connected.Separation
 import DifferentialGeometry.Topology.Connected.TwoSided
+import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
+import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
-import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+import DifferentialGeometry.Topology.PiecewiseLinear.Transition361
 
 open Set
 

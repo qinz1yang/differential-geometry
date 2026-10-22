@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
 
 set_option autoImplicit false
 noncomputable section

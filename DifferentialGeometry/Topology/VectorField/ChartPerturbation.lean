@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.VectorField.ChartPatchIndex
 import DifferentialGeometry.Analysis.Calculus.BumpPerturbation
 import DifferentialGeometry.Topology.LocalDegree.FiniteZeros
+import DifferentialGeometry.Topology.VectorField.ChartPatchIndex
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldDirection
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 set_option autoImplicit false
 

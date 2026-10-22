@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Contract
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 
 set_option autoImplicit false
 

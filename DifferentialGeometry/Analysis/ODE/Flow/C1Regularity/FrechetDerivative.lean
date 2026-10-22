@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
+import DifferentialGeometry.Analysis.ODE.Flow.Defs
 
 noncomputable section
 

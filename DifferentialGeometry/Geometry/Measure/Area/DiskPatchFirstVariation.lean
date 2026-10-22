@@ -1,8 +1,7 @@
+import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 import DifferentialGeometry.Geometry.Measure.Area.CompactDomainMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import DifferentialGeometry.Geometry.Metric.Family.Stationary
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
 
 set_option autoImplicit false
 

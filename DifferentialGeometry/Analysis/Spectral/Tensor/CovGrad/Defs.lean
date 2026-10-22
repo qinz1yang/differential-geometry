@@ -1,5 +1,4 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
 import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
 
 open DifferentialGeometry.Geometry.Curvature

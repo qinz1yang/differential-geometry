@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.LocalCollapse
-import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
+import DifferentialGeometry.Geometry.Metric.LocalCollapse
 
 noncomputable section
 

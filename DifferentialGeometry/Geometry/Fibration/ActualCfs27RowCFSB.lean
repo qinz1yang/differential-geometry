@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualCfs28RowCFSB
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPruning
 
 set_option autoImplicit false
 

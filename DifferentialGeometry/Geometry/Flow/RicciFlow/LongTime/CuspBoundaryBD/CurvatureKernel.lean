@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.Curve
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.NormComparison
+import DifferentialGeometry.Geometry.Curvature.Curve
+import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 set_option autoImplicit false
 noncomputable section

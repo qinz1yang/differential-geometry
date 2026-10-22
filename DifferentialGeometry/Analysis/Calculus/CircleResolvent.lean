@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Circle
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
 import Mathlib.Topology.ContinuousMap.Units
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
+import DifferentialGeometry.Analysis.Integration.Integral.Circle
 
 set_option autoImplicit false
 

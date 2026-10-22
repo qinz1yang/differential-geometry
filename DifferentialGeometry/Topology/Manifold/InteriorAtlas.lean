@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 set_option autoImplicit false
 open Set

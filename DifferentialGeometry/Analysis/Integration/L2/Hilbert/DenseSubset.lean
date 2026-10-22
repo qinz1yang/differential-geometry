@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 import Mathlib.Topology.UniformSpace.Completion
 import Mathlib.Topology.Algebra.GroupCompletion
 import Mathlib.Analysis.Normed.Group.Completion
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Analysis.InnerProductSpace.Completion
+import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_eq_zero_iff
   tensorInnerPointwise_nonneg)

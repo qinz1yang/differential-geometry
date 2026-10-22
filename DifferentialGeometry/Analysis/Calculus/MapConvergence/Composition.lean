@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 
 set_option autoImplicit false
 

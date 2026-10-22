@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredSheetAnnuliModel
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingRibbonContacts
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingNeighborhoodQuadrants
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalCancellation
 
 open Set
 

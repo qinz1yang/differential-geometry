@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralSteps
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 
 set_option autoImplicit false
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFc43RowOfChainBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
 
 set_option autoImplicit false

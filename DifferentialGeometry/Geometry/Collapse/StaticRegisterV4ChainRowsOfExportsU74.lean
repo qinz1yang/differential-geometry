@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExportsU74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsOfRows74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExportsU74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsLinkU74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
 
 set_option autoImplicit false
 

@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.RankStrata
 import DifferentialGeometry.Geometry.Metric.Approximation.NonslimEndpointRecognition
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 

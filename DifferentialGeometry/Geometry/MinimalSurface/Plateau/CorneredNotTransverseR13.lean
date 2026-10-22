@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredExchangeR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChartR13
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeamR4C
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 
 set_option autoImplicit false
 noncomputable section

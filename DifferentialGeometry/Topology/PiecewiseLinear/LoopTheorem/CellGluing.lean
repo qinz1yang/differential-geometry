@@ -3,13 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
 import DifferentialGeometry.External.Schoenflies.MatchedArc
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
 
 open Set Topology
 

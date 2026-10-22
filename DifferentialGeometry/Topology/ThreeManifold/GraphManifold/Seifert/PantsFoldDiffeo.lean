@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationJets
-import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
+import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationJets
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
 
 set_option autoImplicit false
 noncomputable section

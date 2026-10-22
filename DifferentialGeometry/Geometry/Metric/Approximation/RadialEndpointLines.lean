@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.MetricSpace.SignedPrefix
 import DifferentialGeometry.Geometry.Metric.Approximation.PrefixLineLimit
+import DifferentialGeometry.Topology.MetricSpace.OppositePrefixes
+import DifferentialGeometry.Topology.MetricSpace.SignedPrefix
 
 set_option autoImplicit false
 

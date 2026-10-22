@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 noncomputable section
 

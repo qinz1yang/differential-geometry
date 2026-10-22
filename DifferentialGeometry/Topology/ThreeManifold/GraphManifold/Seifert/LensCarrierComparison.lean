@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierCut
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalencePieces
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierCut
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
 
 set_option autoImplicit false
 

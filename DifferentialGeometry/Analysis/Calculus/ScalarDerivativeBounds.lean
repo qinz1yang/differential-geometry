@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Tactic.GCongr
+import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 
 set_option autoImplicit false
 

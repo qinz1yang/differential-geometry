@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudZeroSetManifold
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphFamily
+import DifferentialGeometry.Geometry.Metric.LargeCloudZeroSetManifold
 import DifferentialGeometry.Geometry.Metric.ZeroSetCloudProximity
 
 set_option autoImplicit false

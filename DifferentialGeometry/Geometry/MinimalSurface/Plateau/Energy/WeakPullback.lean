@@ -1,15 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.Topology.Metrizable.Urysohn
 import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
+import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
+import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import Mathlib.Topology.Metrizable.Urysohn
 
 noncomputable section
 open Set Filter MeasureTheory Manifold

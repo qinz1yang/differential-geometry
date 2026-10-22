@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 import Mathlib.Data.Nat.Choose.Sum
+import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignment
 import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
+import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClausesApplications
+import DifferentialGeometry.Geometry.Fibration.ActualZeroRawAlignment
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
 
 set_option autoImplicit false

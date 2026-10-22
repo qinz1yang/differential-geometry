@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 import Mathlib.Analysis.Normed.Operator.Basic
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 
 noncomputable section
 

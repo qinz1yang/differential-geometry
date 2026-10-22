@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitRel2OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimArcExits3OCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitRel2OCL
 
 set_option autoImplicit false
 

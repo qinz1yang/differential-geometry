@@ -1,5 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 
 set_option autoImplicit false
 

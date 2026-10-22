@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Comp
 import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
 import DifferentialGeometry.Geometry.Metric.TruncatedRange
-import Mathlib.Analysis.Calculus.FDeriv.Comp
 
 set_option autoImplicit false
 

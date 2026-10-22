@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.EndpointScalarComparison
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.EndpointScalarComparison
 
 set_option autoImplicit false
 noncomputable section

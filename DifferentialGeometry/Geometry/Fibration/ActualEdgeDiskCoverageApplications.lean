@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeDiskCoverage
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeBufferCollarApplications
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeDiskCoverage
 
 set_option autoImplicit false
 

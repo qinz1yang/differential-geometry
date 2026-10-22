@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import DifferentialGeometry.Geometry.Thurston.Transport
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 

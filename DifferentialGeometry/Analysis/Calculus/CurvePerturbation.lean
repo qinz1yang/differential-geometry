@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Sard
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Topology.MetricSpace.Thickening
+import DifferentialGeometry.Analysis.Calculus.Sard
 
 noncomputable section
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.PlaneFrames
-import DifferentialGeometry.Topology.Manifold.AddCircle
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.Manifold.AddCircle
+import DifferentialGeometry.Topology.VectorBundle.CircleBase.PlaneFrames
+import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
 set_option autoImplicit false
 

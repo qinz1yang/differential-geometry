@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
 set_option autoImplicit false
 

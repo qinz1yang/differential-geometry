@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDifference
-import DifferentialGeometry.Analysis.Integration.Convolution.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import DifferentialGeometry.Analysis.Calculus.SecondDifference
+import DifferentialGeometry.Analysis.Integration.Convolution.Derivative
 
 set_option autoImplicit false
 

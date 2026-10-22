@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.CoordinateChange
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+import DifferentialGeometry.Geometry.Geodesic.Naturality.CoordinateChange
 
 set_option autoImplicit false
 

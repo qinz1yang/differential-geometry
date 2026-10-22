@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainEstimates
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.ActualFreezeScale
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
+import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainEstimates
+import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
 import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
 
 set_option autoImplicit false

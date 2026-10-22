@@ -1,15 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
-import DifferentialGeometry.Geometry.Metric.Family.Retraction
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersistence
 import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ChartEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Retraction
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+import DifferentialGeometry.Geometry.Metric.Family.Retraction
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
 
 noncomputable section
 open Set Manifold Filter

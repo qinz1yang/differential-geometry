@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 open DifferentialGeometry.Geometry.Connection
 

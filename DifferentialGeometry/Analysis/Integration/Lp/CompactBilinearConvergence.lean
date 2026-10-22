@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Analysis.Normed.Group.Bounded
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
 
 noncomputable section
 

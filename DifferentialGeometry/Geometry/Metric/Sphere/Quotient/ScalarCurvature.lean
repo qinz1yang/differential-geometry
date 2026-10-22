@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 
 noncomputable section
 open scoped Manifold ContDiff

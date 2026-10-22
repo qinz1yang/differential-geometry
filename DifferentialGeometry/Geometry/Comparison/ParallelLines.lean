@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.CalibratedLine
+import DifferentialGeometry.Geometry.Comparison.LineCoordinate
 
 set_option autoImplicit false
 

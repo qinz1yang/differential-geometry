@@ -1,7 +1,9 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
+import DifferentialGeometry.Topology.Compactness.ProductChartBand
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
 
 noncomputable section
 

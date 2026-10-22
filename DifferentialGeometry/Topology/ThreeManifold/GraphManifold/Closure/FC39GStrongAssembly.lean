@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GCoverVerticalProtection
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0FixOwner
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Strong
 
 set_option autoImplicit false

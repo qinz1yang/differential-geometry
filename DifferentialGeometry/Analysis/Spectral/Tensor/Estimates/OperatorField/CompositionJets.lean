@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 

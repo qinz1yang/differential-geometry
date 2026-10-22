@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Transport
 
 set_option autoImplicit false
 noncomputable section

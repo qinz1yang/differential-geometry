@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import Mathlib.Topology.Compactness.LocallyFinite
-import DifferentialGeometry.Geometry.Curvature.MetricDifference
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.Compactification.OnePoint.Basic
+import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+import DifferentialGeometry.Geometry.Curvature.MetricDifference
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
 
 noncomputable section
 

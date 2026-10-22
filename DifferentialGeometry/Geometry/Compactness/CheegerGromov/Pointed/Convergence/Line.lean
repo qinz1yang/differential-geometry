@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
 
 set_option autoImplicit false
 

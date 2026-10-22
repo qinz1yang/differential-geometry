@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 
 noncomputable section
 

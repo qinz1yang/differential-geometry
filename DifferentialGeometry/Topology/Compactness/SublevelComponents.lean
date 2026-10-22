@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Connected.ComponentIn
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Connected.LocallyPathConnected
+import DifferentialGeometry.Topology.Connected.ComponentIn
 
 open Set
 

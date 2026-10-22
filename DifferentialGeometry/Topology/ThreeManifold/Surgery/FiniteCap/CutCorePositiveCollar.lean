@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarSmooth
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 set_option autoImplicit false
 noncomputable section

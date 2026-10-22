@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopPackets
-import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
 import DifferentialGeometry.Geometry.Fibration.ActualStageChain
 
 set_option autoImplicit false

@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.Connected.Clopen
+import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
+import DifferentialGeometry.Topology.Embedding.Diffeomorph
+import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.Segments
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
 set_option autoImplicit false

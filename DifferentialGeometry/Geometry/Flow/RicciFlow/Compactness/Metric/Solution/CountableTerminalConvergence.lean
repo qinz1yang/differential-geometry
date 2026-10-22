@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalTerminalConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 
 set_option autoImplicit false
 noncomputable section

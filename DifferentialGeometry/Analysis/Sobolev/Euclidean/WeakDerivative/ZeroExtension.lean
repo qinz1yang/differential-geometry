@@ -1,9 +1,7 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 
 noncomputable section
 

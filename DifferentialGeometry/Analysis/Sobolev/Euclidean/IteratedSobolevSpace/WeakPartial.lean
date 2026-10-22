@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Integration.Lp.Product
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
-import DifferentialGeometry.Analysis.Integration.Lp.Product
 
 noncomputable section
 

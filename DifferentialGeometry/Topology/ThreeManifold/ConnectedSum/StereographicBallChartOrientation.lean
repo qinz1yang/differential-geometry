@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.DoublePunctured
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
 import DifferentialGeometry.Topology.Manifold.BallChartAffine
 import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.DoublePunctured
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothCorner
-import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.ZMod.Basic
+import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
+import DifferentialGeometry.Analysis.Calculus.SmoothCorner
 
 open Set Filter
 open scoped ContDiff Topology NNReal

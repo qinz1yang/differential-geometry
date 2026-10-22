@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFold
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ConnectedSumFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 
 set_option autoImplicit false

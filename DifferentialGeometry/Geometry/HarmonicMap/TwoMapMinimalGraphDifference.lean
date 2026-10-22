@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
-import DifferentialGeometry.Analysis.Calculus.Hadamard.Within
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
 
 set_option autoImplicit false
 

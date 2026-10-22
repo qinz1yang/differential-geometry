@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
 import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
-import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
+import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
+import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
+import DifferentialGeometry.Geometry.Comparison.RayRecognition
+import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
+import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
 import DifferentialGeometry.Topology.MetricSpace.ModelTypeUniqueness
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
 
 set_option autoImplicit false
 

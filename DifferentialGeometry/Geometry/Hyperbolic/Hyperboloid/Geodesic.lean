@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
 import Mathlib.Topology.MetricSpace.Isometry
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
 
 noncomputable section
 

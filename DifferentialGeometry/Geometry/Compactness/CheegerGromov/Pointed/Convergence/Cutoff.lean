@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.UrysohnsLemma
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
 
 set_option autoImplicit false
 

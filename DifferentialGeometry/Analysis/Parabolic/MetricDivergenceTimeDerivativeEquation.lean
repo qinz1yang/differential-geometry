@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
 noncomputable section
 

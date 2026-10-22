@@ -3,11 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import Mathlib.Analysis.InnerProductSpace.Calculus
 
 open Set Metric Topology Manifold
 open scoped Manifold ContDiff

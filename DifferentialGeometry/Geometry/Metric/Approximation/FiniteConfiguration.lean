@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 
 namespace DifferentialGeometry.MetricGeometry
 

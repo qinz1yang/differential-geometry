@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Staged
-import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
+import DifferentialGeometry.Geometry.Fibration.ActualCircleGramExternalApplications
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeZeroComparisonApplications
 import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
-import DifferentialGeometry.Geometry.Fibration.ActualCircleGramExternalApplications
 
 set_option autoImplicit false
 

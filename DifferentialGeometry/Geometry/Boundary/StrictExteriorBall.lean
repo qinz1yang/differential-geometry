@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -7,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
 
 section
 

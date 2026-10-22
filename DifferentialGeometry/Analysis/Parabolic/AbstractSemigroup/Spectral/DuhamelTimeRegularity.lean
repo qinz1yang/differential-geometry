@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
-import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
 
 noncomputable section
 

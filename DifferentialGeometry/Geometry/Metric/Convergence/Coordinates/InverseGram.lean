@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 noncomputable section
 

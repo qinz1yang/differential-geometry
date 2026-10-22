@@ -1,8 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterOwnLoop
-import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
-import DifferentialGeometry.Geometry.Metric.LoopLipschitz
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 
 set_option autoImplicit false
 noncomputable section

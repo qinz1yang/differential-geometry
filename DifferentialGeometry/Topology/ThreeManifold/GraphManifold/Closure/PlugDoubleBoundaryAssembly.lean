@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryReversalFoldTransport
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawBoundaryAssembly
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawClosedBoundaryGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryReversalFoldTransport
 
 set_option autoImplicit false
 noncomputable section

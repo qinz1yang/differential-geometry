@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
 
 set_option autoImplicit false
 

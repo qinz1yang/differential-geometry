@@ -1,12 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarPinching
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleSmoothApplications
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 
 set_option autoImplicit false
 

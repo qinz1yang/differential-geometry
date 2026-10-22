@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCapping
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOwnership
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
 set_option autoImplicit false
 

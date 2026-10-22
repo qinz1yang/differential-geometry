@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreNeighborhood
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
 set_option autoImplicit false
 

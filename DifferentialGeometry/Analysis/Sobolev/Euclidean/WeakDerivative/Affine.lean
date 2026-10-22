@@ -1,12 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.AffineComposition
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Analysis.Calculus.AffineComposition
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+import DifferentialGeometry.External.DeGiorgi.PositivePart
 
 section
 

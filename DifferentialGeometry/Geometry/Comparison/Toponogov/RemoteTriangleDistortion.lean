@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangle
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangle
 
 set_option autoImplicit false
 noncomputable section

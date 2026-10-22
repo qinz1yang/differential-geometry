@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VectorField.RegularChartIndexSum
 import DifferentialGeometry.Topology.Manifold.FiniteInteriorCharts
+import DifferentialGeometry.Topology.VectorField.RegularChartIndexSum
 
 set_option autoImplicit false
 noncomputable section

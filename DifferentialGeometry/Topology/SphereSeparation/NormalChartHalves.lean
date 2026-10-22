@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 set_option autoImplicit false
 

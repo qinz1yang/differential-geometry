@@ -1,4 +1,7 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 
 noncomputable section
 

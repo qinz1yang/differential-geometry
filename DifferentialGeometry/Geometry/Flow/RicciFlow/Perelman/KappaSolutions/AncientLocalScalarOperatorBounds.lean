@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCoefficientBounds
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
 set_option autoImplicit false
 noncomputable section

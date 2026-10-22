@@ -2,9 +2,9 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Tensor.Product.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Topology.FiberBundle.Basic
+import DifferentialGeometry.Tensor.Product.Defs
 
 open scoped Topology
 open scoped TensorProduct

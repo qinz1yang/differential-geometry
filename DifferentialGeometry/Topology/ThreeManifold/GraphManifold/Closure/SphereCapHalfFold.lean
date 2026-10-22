@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
 
 set_option autoImplicit false
 

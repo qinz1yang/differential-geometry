@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubTrace_S87
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84B4Point_S87
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubArith_S87
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84B4Static_S87
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SeedsKL84EventHev_S94
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubArith_S87
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Metric.Cylinder
 
 noncomputable section
 

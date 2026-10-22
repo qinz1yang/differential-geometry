@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimAtlas
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroSaturation
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroSaturation
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimAtlas
 
 set_option autoImplicit false
 

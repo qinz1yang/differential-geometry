@@ -3,6 +3,8 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionOutsideUpdate
 
 open Set Topology

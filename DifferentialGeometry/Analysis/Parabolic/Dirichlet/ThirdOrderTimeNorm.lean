@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSobolevTimeNorm
 

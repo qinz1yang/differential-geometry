@@ -1,7 +1,6 @@
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 set_option autoImplicit false
 

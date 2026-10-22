@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 
 noncomputable section
 open Set MeasureTheory Filter

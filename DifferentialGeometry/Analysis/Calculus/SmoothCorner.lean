@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import DifferentialGeometry.Analysis.Calculus.SmoothMax
 
 open Set
 open scoped ContDiff

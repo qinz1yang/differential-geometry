@@ -1,7 +1,7 @@
+import Mathlib.Tactic.FieldSimp
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
 import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 open Set Metric

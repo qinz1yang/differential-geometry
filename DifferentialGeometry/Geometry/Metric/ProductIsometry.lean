@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.Product
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+import DifferentialGeometry.Geometry.Curvature.Product
 import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 
 set_option autoImplicit false

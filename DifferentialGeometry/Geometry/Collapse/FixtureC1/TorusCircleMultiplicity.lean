@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
 set_option autoImplicit false
 

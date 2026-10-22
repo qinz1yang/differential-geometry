@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+import Mathlib.Topology.Algebra.MvPolynomial
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 
 set_option autoImplicit false
 noncomputable section

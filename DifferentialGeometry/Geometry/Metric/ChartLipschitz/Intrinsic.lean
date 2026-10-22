@@ -1,6 +1,6 @@
+import Mathlib.Topology.EMetricSpace.Lipschitz
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import Mathlib.Topology.EMetricSpace.Lipschitz
 
 noncomputable section
 

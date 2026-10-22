@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
 
 open DifferentialGeometry.Geometry.Curvature
 

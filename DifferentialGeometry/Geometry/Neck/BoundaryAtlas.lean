@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Geometry.Neck.Spatial
 
 noncomputable section
 open Set Manifold

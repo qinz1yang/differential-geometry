@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Choose
+import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
 
 set_option autoImplicit false
 

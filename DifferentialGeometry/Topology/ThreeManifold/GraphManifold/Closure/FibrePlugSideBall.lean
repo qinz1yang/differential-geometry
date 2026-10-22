@@ -1,6 +1,5 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapRadial
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugCapShell
-import DifferentialGeometry.Topology.Manifold.ClosedCellInterior
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 
 set_option autoImplicit false
 

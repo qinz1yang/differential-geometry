@@ -1,6 +1,6 @@
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 set_option autoImplicit false
 

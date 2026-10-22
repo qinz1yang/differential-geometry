@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
 
 set_option autoImplicit false
 noncomputable section

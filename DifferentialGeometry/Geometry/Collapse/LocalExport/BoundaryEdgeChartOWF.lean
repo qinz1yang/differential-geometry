@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOWF
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskCompositionOED
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChartOED
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskCompositionOED
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOWF
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 
 set_option autoImplicit false
 

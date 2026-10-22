@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Metric.EuclideanCone
 import DifferentialGeometry.Geometry.Metric.SpaceOfDirections
-import DifferentialGeometry.Geometry.Metric.EuclideanConeComplete
 
 set_option autoImplicit false
 

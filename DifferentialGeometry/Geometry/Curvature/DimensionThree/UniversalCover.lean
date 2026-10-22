@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
 set_option autoImplicit false
 

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.TransversePerturbation
-import DifferentialGeometry.Topology.Manifold.Coincidences
 import DifferentialGeometry.Topology.Compactness.Perturbation
 import DifferentialGeometry.Topology.LoopSpace.FamilyDerivatives
-import DifferentialGeometry.Topology.Manifold.AddCircle
+import DifferentialGeometry.Topology.Manifold.TransversePerturbation
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison
+import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
 
 set_option autoImplicit false
 

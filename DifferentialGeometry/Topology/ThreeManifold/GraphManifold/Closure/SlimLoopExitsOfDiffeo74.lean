@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimLoopModel74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransport74
 import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpaceOCX
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39CarrierTransport74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimLoopModel74
 
 set_option autoImplicit false
 

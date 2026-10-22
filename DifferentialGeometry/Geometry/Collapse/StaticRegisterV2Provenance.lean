@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2ValidityRows
-import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 
 set_option autoImplicit false
 

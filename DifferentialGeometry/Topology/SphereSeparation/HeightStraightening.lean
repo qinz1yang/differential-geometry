@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
-import DifferentialGeometry.Topology.Morse.CriticalSet
-import DifferentialGeometry.Topology.Morse.RegularLevel.Family
+import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 import DifferentialGeometry.Topology.Embedding.LevelFamily
 import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+import DifferentialGeometry.Topology.Morse.CriticalSet
+import DifferentialGeometry.Topology.Morse.RegularLevel.Family
+import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
 
 open Set Manifold
 open scoped ContDiff

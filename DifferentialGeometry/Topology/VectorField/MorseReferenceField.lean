@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Metric.Construction.Existence
 import DifferentialGeometry.Topology.Morse.EulerCharacteristic
 import DifferentialGeometry.Topology.VectorField.RiemannianGradientBoundary
 import DifferentialGeometry.Topology.VectorField.RiemannianGradientIndex
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
 
 set_option autoImplicit false
 noncomputable section

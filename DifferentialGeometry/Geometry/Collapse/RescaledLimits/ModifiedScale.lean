@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
 set_option autoImplicit false
 

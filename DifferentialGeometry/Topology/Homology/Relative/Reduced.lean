@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.Relative
-import DifferentialGeometry.Topology.Homology.Reduced
 import DifferentialGeometry.Topology.Homology.Algebra.Augment
+import DifferentialGeometry.Topology.Homology.Reduced
+import DifferentialGeometry.Topology.Homology.Relative
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

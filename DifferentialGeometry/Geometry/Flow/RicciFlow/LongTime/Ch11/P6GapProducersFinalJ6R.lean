@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProducersFinalJ16KFPV11
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6GapProducersFinalLocKFP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HclosGFCDextJ16
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HgapWireJ6P6HGW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6J11FHgapJ6R
 
 set_option autoImplicit false
 

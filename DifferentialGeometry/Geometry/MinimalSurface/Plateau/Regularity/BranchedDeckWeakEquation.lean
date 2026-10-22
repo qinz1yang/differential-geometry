@@ -3,11 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProjectionGraphHessian
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivityStructure
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivityStructure
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
+import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference
 
 set_option autoImplicit false
 noncomputable section

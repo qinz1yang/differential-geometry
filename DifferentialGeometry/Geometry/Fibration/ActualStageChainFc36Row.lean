@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Row
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBundleEFE
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimPiece
 
 set_option autoImplicit false
 

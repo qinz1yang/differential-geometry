@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Density
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Density
+import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.Intrinsic
+import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 
 set_option autoImplicit false
 

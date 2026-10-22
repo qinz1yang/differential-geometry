@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyFC42Final
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC41RowSFR
 
 set_option autoImplicit false

@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import DifferentialGeometry.Topology.Homology.PathCones
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.Homology.PathCones
+import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+import DifferentialGeometry.Topology.Simplex.CubeParametrization
 
 noncomputable section
 open CategoryTheory AlgebraicTopology ContinuousMap

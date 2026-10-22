@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 open Set Metric
 open scoped ContDiff Manifold

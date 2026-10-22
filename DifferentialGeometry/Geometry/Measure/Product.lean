@@ -1,13 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.MeasureTheory.Measure.Prod
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+import DifferentialGeometry.Geometry.Metric.Product
 
 noncomputable section
 

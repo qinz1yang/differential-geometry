@@ -1,7 +1,8 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEdgeSlab
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimEndCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySeamCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskSmale
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Edges
 
 set_option autoImplicit false
 

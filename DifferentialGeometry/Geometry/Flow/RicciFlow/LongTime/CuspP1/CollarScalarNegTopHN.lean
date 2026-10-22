@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CollarScalarNegHN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.TransportedBandSignIM6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HgammaScalarIM6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.MeridianTop
 
 set_option autoImplicit false
 noncomputable section

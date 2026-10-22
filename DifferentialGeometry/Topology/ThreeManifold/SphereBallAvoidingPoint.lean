@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
-import DifferentialGeometry.Topology.Manifold.StereographicChart
+import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 
 noncomputable section
 

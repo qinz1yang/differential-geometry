@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeApplications
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 
 set_option autoImplicit false

@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPinching
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 
 set_option autoImplicit false
 

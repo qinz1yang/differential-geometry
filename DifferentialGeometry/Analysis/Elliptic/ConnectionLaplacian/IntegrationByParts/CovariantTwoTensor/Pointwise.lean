@@ -1,4 +1,8 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices

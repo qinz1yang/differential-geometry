@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 
 noncomputable section
 open scoped Manifold ContDiff

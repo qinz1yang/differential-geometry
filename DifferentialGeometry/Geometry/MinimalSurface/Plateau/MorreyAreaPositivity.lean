@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.Metric.ZeroDerivative
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 
 set_option autoImplicit false
 

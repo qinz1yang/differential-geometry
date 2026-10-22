@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
 
 noncomputable section
 

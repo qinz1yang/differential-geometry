@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
+import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
 
 set_option autoImplicit false
 

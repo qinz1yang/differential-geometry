@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.ScaledPatch
 import DifferentialGeometry.Geometry.Neck.RegularEndpoints
+import DifferentialGeometry.Geometry.Neck.ScaledPatch
 import DifferentialGeometry.Topology.PartitionOfUnity.Locality
 
 noncomputable section

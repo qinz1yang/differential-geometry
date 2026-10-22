@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingAnnularBand
+import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34EssentialCircleAdjacency
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingGenerators
 
 open Set Topology
 

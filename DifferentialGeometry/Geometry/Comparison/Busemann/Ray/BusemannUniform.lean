@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveDrop
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
 
 set_option autoImplicit false
 

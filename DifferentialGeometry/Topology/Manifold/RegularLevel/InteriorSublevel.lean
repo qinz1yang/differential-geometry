@@ -1,8 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.ContMDiff.Interior
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
 
 set_option autoImplicit false
 noncomputable section

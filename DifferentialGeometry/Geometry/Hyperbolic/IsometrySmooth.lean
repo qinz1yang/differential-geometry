@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 

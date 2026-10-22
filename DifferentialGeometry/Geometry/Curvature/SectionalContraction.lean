@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
 
 noncomputable section
 

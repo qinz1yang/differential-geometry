@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.CollarStretch
+import Mathlib.Geometry.Manifold.Instances.Real
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapBoundary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
 
 noncomputable section
 

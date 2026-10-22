@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
+import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
 
 open Set Topology

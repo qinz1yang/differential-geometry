@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

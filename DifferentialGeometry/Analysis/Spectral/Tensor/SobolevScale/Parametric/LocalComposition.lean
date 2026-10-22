@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
-import DifferentialGeometry.Topology.MetricSpace.DenseExtension
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
 import DifferentialGeometry.Topology.ContinuousMap.CompactRange
+import DifferentialGeometry.Topology.MetricSpace.DenseExtension
 
 noncomputable section
 open Manifold Set

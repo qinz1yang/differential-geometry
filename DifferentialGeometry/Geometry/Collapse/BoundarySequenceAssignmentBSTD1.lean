@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOverBSTD1
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStagedBSTD1
+import DifferentialGeometry.Geometry.Collapse.BoundaryStagedRequestsBSTG
 
 set_option autoImplicit false
 

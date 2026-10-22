@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundary
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantSegmentFlow
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundary
 
 noncomputable section
 open Set

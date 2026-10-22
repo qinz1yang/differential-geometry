@@ -1,7 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
 import DifferentialGeometry.Analysis.Complex.Beltrami.CriticalCross
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
 
 section
 

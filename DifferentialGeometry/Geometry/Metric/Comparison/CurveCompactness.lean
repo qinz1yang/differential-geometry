@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian

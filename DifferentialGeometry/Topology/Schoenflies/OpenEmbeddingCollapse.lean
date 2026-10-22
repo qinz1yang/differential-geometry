@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Quotient.SameFibers
 import Mathlib.Topology.Compactification.OnePoint.Basic
+import DifferentialGeometry.Topology.Quotient.SameFibers
 
 namespace DifferentialGeometry.Topology
 

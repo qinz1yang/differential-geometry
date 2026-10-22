@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Geometry.Manifold.BumpFunction
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 
 noncomputable section
 

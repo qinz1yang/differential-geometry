@@ -4,10 +4,8 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Operator.LinearIsometry
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
 import Mathlib.Topology.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
 
 open Set Function Filter Bundle
 open scoped Topology ContDiff

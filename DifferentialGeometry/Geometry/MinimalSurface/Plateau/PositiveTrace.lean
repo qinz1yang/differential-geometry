@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
 noncomputable section
 

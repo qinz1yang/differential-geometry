@@ -1,11 +1,10 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.VectorField.Pullback
+import DifferentialGeometry.Topology.Flow.Circle
+import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
 import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
 import DifferentialGeometry.Topology.Manifold.OrientationCoverOriented
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Flow.Circle
 
 set_option autoImplicit false
 

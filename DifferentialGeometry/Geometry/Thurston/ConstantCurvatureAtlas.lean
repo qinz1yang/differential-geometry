@@ -1,14 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Cartan.Local
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
+import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
+import DifferentialGeometry.Geometry.Exponential.Cartan.Local
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
+import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 
 set_option autoImplicit false
 

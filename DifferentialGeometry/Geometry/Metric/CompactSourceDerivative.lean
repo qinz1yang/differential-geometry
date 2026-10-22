@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
 noncomputable section
 

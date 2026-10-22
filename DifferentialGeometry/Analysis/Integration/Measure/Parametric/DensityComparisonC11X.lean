@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 
 set_option autoImplicit false
 

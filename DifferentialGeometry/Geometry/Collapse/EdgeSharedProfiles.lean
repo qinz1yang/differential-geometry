@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeSharedSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
+import DifferentialGeometry.Geometry.Collapse.EdgeSharedSmoothing
 
 set_option autoImplicit false
 noncomputable section

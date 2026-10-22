@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
+import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 
 open DifferentialGeometry.TensorMetric
   (tensor0S_uncurry_cons_eval_orthonormal)

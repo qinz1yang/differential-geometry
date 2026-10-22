@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedCloudKernel
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
+import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
 
 set_option autoImplicit false
 

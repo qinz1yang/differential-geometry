@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Integration.L2Convergence
-import DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.L2Space
+import DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
+import DifferentialGeometry.Analysis.Integration.L2Convergence
 
 noncomputable section
 

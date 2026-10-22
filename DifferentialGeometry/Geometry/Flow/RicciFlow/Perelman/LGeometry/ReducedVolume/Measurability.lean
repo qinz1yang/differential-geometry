@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.UpperSemicontinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 
 noncomputable section
 

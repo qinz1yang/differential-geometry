@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSource
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 import DifferentialGeometry.Analysis.Sobolev.Tools.RestrictedDiffQuotLp
 
 noncomputable section

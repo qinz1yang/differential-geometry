@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 
 set_option autoImplicit false
 noncomputable section

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Connection.OpenTarget
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BallCollar_S82
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompleteGeodesic_S92
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CurveTransfer_S92

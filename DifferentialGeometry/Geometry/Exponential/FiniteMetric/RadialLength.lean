@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
-import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Topology.VectorBundle.Riemannian
+import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
 
 set_option autoImplicit false
 

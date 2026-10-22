@@ -1,9 +1,8 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.BallVolume
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
 
 set_option autoImplicit false
 

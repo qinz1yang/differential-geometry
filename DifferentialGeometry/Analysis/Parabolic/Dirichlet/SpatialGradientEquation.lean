@@ -1,9 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedWeakDerivative
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
+import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
 
 noncomputable section
 

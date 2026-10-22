@@ -1,12 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 noncomputable section
 

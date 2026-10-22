@@ -1,6 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Compat.Ch567.Geometry.Thurston.NonnegativeClassificationImport
+import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 
 set_option autoImplicit false
 

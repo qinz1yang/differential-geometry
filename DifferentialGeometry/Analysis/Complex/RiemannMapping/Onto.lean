@@ -1,6 +1,6 @@
-import DifferentialGeometry.External.RiemannMapping.RiemannMapExtremal
-import DifferentialGeometry.Analysis.Complex.Univalent
 import Mathlib.Analysis.Complex.Conformal
+import DifferentialGeometry.Analysis.Complex.Univalent
+import DifferentialGeometry.External.RiemannMapping.RiemannMapExtremal
 
 section
 

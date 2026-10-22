@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFieldR7E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
 import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate

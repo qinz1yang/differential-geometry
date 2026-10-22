@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
+import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 open DifferentialGeometry.Geometry.Curvature

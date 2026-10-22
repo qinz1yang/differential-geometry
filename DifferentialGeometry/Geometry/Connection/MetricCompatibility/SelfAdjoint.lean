@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Subbundle
 import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 
 set_option autoImplicit false
 

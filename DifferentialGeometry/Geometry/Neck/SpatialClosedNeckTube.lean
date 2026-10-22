@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
 import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
+import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
+import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
 
 set_option autoImplicit false
 noncomputable section

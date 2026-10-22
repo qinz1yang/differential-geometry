@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
 import DifferentialGeometry.Topology.Embedding.Lift
+import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
 set_option autoImplicit false
 noncomputable section

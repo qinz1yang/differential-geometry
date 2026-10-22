@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Covering.DeckGroup
 
 set_option autoImplicit false
 

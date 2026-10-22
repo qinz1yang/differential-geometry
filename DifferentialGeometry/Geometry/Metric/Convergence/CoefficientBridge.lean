@@ -1,15 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Locality
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+import DifferentialGeometry.Geometry.Metric.Convergence.Locality
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
+import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 section
 

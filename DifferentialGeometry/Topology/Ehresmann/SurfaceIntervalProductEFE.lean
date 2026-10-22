@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransportEFE
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransportEFE
+import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
+import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
 
 set_option autoImplicit false
 

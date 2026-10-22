@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Manifold.Orientation.SurfaceFrame
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
 
 set_option autoImplicit false

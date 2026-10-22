@@ -1,9 +1,8 @@
 import DifferentialGeometry.Geometry.Coordinates.StereographicDisk
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNormalization
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMapMetric
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNormalization
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlane
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundarySimilarity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
 
 noncomputable section
 

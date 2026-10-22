@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Compactness.UniformBounds
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Topology.Compactness.UniformBounds
 
 open Set Filter Topology
 

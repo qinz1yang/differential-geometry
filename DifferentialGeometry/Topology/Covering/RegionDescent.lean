@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
 import DifferentialGeometry.Topology.Connected.CoverBySides
+import DifferentialGeometry.Topology.Covering.DeckGroup
 
 section
 

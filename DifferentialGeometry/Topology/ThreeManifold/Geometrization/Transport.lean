@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
 
 set_option autoImplicit false
 noncomputable section

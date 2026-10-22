@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.CylinderBoundarySide
 import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+import DifferentialGeometry.Topology.CylinderBoundarySide
 
 set_option autoImplicit false
 

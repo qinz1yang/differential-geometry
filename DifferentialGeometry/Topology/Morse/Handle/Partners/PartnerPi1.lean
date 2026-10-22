@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerCircle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
 
 set_option autoImplicit false
 

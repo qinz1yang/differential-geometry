@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.EdgeLineSection
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import DifferentialGeometry.Analysis.Calculus.EdgeLineSection
 
 set_option autoImplicit false
 open Set

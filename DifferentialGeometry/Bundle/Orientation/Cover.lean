@@ -1,6 +1,6 @@
-import DifferentialGeometry.Bundle.Orientation.Transport
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Topology.Covering.Basic
+import DifferentialGeometry.Bundle.Orientation.Transport
 
 noncomputable section
 open Set Bundle

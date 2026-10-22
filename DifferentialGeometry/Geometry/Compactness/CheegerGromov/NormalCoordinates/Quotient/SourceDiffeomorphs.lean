@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Topology.Attachment.TransitionGluing.CollisionLimits
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Convergence
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceMaps
-import DifferentialGeometry.Topology.Compactness.EventualLocality
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Compactness.EventualInjectivity
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Smooth
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceMaps
+import DifferentialGeometry.Topology.Attachment.TransitionGluing.CollisionLimits
+import DifferentialGeometry.Topology.Compactness.EventualInjectivity
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Convergence
 
 section
 

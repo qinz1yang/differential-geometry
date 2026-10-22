@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.HemispherePacking
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
 import DifferentialGeometry.Geometry.Comparison.AngularObstruction
+import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
 
 set_option autoImplicit false
 

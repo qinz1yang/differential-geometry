@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 
 set_option autoImplicit false

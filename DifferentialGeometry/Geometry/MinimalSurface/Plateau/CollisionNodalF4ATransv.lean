@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AHeight
+import Mathlib
 
 set_option autoImplicit false
 

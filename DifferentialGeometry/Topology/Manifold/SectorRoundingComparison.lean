@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.SectorRounding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SectorRounding
 
 open Set
 open scoped ContDiff Manifold

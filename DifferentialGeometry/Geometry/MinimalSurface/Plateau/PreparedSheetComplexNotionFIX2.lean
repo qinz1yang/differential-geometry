@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodalFIX2
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSidesR10
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodalFIX2
 
 set_option autoImplicit false
 noncomputable section

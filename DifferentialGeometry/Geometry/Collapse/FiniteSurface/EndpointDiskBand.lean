@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelConsumers
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk

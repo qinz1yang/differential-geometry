@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Geometry.Euclidean.Projection
 
 set_option autoImplicit false
 noncomputable section

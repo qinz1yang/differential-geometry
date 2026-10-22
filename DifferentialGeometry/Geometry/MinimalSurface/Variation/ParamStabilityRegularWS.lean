@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalSecondDensityWS
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalMorreyWS
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
+import Mathlib
 import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalCompetitorWS
+import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalSecondDensityWS
+import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
 
 set_option autoImplicit false
 noncomputable section

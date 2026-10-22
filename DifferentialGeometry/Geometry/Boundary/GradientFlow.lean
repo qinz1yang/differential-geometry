@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.LocalFlow
-import DifferentialGeometry.Geometry.Boundary.InwardVector
 import DifferentialGeometry.Geometry.Boundary.Gradient
-import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Boundary.InwardVector
+import DifferentialGeometry.Geometry.Boundary.LocalFlow
 import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
 
 noncomputable section

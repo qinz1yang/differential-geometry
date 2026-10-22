@@ -3,15 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
-import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
 import Mathlib.Analysis.Complex.ReImTopology
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Prod
+import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
+import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
+import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
 
 noncomputable section
 

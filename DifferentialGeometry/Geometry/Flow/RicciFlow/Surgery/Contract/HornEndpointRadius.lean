@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCylinderEscape
-import DifferentialGeometry.Geometry.Metric.Distance.ConnectedLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+import DifferentialGeometry.Geometry.Metric.Distance.ConnectedLevel
 import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
 
 set_option autoImplicit false

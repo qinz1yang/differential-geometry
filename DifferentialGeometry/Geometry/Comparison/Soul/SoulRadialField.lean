@@ -1,7 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 import DifferentialGeometry.Geometry.Comparison.Soul.RadialFieldPatch
 import DifferentialGeometry.Geometry.Comparison.Soul.RadialNormalFlow
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 
 set_option autoImplicit false
 noncomputable section

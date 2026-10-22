@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeBicollar
 import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InnerTubeBicollar
 
 open Set Topology
 

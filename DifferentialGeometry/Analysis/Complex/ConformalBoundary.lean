@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 
 noncomputable section
 open Set Filter

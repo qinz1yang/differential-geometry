@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentLocalityBLOC
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentLocalityBLOC
 
 set_option autoImplicit false
 

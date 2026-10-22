@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChart
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChart
 
 set_option autoImplicit false
 noncomputable section

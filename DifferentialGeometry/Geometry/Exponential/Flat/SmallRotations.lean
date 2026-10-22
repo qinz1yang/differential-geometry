@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
 
 set_option autoImplicit false
 

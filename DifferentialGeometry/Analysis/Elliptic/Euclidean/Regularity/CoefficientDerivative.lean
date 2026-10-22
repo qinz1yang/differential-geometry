@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
 

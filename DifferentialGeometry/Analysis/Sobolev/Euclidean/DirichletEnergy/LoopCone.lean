@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
 
 noncomputable section
 

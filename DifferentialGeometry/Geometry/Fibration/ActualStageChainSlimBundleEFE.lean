@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainSlimBaseDomain
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf0507Slim
 import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProductEFE
 
 set_option autoImplicit false

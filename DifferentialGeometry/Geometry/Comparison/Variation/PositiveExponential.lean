@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
 import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
+import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
 import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 
 noncomputable section

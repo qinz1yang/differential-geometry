@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 noncomputable section
 open Set Metric Filter Topology

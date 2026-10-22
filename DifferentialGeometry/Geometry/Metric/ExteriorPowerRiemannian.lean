@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
-import DifferentialGeometry.Bundle.Equiv
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
 
 noncomputable section
 

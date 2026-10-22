@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
 

@@ -1,3 +1,4 @@
+import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHessian
 import DifferentialGeometry.Tensor.BilinearForm.Coordinates
 

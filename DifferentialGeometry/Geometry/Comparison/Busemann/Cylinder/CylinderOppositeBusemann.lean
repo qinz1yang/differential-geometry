@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannSupport
 import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimumUpperSupport
+import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannSupport
 
 set_option autoImplicit false
 noncomputable section

@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
 import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
 import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
 import DifferentialGeometry.Geometry.Operator.CutoffSupport
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 
 noncomputable section
 

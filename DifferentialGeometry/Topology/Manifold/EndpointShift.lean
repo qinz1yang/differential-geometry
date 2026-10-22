@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Topology.Order.ProjIcc
+import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 
 noncomputable section
 open Set Filter Topology

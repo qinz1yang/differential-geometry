@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterThinStatic_S35
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterThinCase1_S35
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationBallInputs_S29
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterThinStatic_S35
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterTransferRadius_S35
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationBallInputs_S29
 
 set_option autoImplicit false
 noncomputable section

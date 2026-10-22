@@ -6,12 +6,12 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Diffeomorph.Extension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Topology.Diffeomorph.Extension
 
 open scoped ContDiff Manifold Topology
 

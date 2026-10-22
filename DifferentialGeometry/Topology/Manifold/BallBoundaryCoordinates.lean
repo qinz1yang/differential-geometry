@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
 
 noncomputable section
 

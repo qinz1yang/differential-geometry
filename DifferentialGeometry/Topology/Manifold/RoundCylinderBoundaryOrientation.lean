@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
 import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
-import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
+import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 
 set_option autoImplicit false
 noncomputable section

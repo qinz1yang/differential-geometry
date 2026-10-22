@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Convex.DirectionalLocalIntegrability
 import Mathlib.MeasureTheory.Integral.Prod
+import DifferentialGeometry.Analysis.Convex.DirectionalLocalIntegrability
 
 noncomputable section
 

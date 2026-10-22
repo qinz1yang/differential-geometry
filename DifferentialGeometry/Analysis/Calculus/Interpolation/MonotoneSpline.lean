@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.UniformSpace.UniformConvergence
+import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
 
 noncomputable section
 

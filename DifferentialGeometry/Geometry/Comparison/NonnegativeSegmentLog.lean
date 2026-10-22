@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Metric.SegmentLog
-import DifferentialGeometry.Geometry.Comparison.FourPoint
 
 set_option autoImplicit false
 

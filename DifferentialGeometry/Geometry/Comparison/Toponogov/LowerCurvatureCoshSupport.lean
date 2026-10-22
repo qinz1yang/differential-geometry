@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
 
 noncomputable section
 open Bundle Filter Manifold Set

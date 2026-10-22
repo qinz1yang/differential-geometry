@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.Defs
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import DifferentialGeometry.Geometry.Exponential.Defs
 
 noncomputable section
 

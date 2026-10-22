@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Topology.ContinuousMap.Compact
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+import DifferentialGeometry.Topology.Homology.SphereGenerator
+import DifferentialGeometry.Topology.Homology.SphereHurewicz
+import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
 
 noncomputable section
 

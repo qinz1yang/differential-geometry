@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialDeformation
 
 noncomputable section

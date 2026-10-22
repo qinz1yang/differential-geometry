@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Assembly
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximation
 
 set_option autoImplicit false
 

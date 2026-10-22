@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.RayDistance
 import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+import DifferentialGeometry.Geometry.Metric.RayDistance
 
 set_option autoImplicit false
 

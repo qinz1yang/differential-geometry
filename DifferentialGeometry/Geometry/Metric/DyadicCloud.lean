@@ -1,5 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
 import Mathlib.Tactic
+import Mathlib.Geometry.Euclidean.Projection
+import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+import Mathlib.MeasureTheory.Covering.Vitali
 
 set_option autoImplicit false
 

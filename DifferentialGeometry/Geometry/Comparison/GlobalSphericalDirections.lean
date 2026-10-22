@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
-import DifferentialGeometry.Geometry.Comparison.TangentComparison
 import DifferentialGeometry.Geometry.Comparison.GlobalSphericalComparison
+import DifferentialGeometry.Geometry.Comparison.TangentComparison
 
 set_option autoImplicit false
 

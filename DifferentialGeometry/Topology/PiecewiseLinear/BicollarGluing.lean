@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
 import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
 open Set
 

@@ -1,11 +1,10 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
+import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+import DifferentialGeometry.Topology.Manifold.CurveExtension
 
 set_option autoImplicit false
 

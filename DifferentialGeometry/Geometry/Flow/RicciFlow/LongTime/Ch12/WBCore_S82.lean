@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S57
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HStep_S82
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LandauUniform_S82
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CkErrBridge_S57
 
 set_option autoImplicit false
 

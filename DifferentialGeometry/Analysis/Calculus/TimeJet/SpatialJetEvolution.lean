@@ -2,7 +2,6 @@ import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
 import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 import DifferentialGeometry.Analysis.Calculus.TimeJet.EvolutionJets
 import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 
 set_option autoImplicit false
 noncomputable section

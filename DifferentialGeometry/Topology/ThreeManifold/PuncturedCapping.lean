@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Attachment.Union
 import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
 import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
-import DifferentialGeometry.Topology.Attachment.Union
 
 set_option autoImplicit false
 noncomputable section

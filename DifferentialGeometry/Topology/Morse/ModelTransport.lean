@@ -1,8 +1,8 @@
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import DifferentialGeometry.Topology.Manifold.ContMDiff.Interior
-import DifferentialGeometry.Topology.Morse.InteriorRestriction
+import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 import DifferentialGeometry.Topology.Morse.CriticalPoint
 import DifferentialGeometry.Topology.Morse.HessianNaturality
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
 
 set_option autoImplicit false
 noncomputable section

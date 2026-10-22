@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Normed.Group.Completeness
 import Mathlib.Topology.Instances.NNReal.Lemmas
+import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
 
 noncomputable section
 

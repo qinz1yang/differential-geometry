@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskAnnulusSphere
 import DifferentialGeometry.Topology.Connected.DiskFaceCount
+import DifferentialGeometry.Topology.Surface.Recognition.DiskAnnulusSphere
 
 set_option autoImplicit false
 

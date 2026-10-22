@@ -1,4 +1,7 @@
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.RicciCoord
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ChartTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.TraceAlgebra
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
+import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise fiberNormSqComponent
   tensor00Scalar tensor00Scalar_apply tensor0SAsRS_apply tensor0SToTensorRS tensorInnerPointwise

@@ -1,5 +1,3 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Basic
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
@@ -7,6 +5,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Basic
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
 
 noncomputable section
 open Set Filter Topology

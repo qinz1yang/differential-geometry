@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCoverAtOCL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExitsAtOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtDRU74LND
 
 set_option autoImplicit false

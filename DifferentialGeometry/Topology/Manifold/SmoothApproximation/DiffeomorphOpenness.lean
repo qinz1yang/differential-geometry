@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.ChartConvergence
 
 set_option autoImplicit false
 

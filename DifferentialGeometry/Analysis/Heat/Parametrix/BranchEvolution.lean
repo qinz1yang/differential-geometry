@@ -1,7 +1,5 @@
 import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
 import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
 
 noncomputable section
 

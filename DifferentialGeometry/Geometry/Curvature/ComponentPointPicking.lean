@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Curvature.RescaledPointPicking
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import Mathlib.Topology.Maps.Proper.Basic
+import DifferentialGeometry.Geometry.Curvature.RescaledPointPicking
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 
 noncomputable section
 open Set Filter

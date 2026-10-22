@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter Topology DifferentialGeometry

@@ -1,14 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
-import DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.Topology.Order.LiminfLimsup
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
+import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
 
 noncomputable section
 

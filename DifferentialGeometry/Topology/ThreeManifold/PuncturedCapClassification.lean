@@ -1,12 +1,10 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapping
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
+import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
+import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapCover
 import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryBallHoles
 import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryProjectiveHoles
-import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
-import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
-import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapCoreCapping
 
 noncomputable section
 

@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-import DifferentialGeometry.Geometry.Thurston.Transport
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
 
 set_option autoImplicit false
 noncomputable section

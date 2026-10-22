@@ -1,16 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Pairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

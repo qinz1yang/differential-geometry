@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 import DifferentialGeometry.Geometry.Fibration.ActualEdgeWitnessSubsequence
-import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdpBlocks
 
 set_option autoImplicit false
 

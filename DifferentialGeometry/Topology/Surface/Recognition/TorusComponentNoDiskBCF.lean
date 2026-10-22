@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBaseBCF
 import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurveBCF
 
 set_option autoImplicit false

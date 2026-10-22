@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 import Mathlib.Analysis.Analytic.IteratedFDeriv
+import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
 set_option autoImplicit false
 

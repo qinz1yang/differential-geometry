@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeHomotopyRankOWF
-import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 
 set_option autoImplicit false
 

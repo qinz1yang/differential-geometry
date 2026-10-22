@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Morse.SublevelEuclidean
-import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
 
 set_option autoImplicit false
 

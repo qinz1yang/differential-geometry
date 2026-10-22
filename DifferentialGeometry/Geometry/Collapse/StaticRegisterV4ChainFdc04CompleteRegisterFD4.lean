@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcFacts74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdc04CompleteAtOCLFD4
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFdcFacts74
 
 set_option autoImplicit false
 

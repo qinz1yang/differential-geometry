@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionShell
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionChartBall
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionReroute
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionShell
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompressionTraceCarry
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceTorusCycle
 

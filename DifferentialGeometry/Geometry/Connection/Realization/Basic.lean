@@ -6,6 +6,8 @@ import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Geometry.Manifold.BumpFunction
+import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Tensor.RSTensor.Defs
 

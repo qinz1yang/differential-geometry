@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Metric.Approximation.LocalityPortHGI
 import DifferentialGeometry.Geometry.Metric.Distance.Closure
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 
 set_option autoImplicit false
 

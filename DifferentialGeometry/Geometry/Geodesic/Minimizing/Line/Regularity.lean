@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
 
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold

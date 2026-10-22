@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbeddingOBDd
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
+import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
 
 set_option autoImplicit false
 

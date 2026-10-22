@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.ModelInverse
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import DifferentialGeometry.Geometry.Boundary.ModelInverse
 
 noncomputable section
 open Set Filter Topology Manifold

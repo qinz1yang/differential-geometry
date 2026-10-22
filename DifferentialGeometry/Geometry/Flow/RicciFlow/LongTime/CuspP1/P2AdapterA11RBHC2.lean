@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterHP2AfterRBHC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.RestartBridge
 
 set_option autoImplicit false
 noncomputable section

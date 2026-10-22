@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusions
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeBuffer
+import DifferentialGeometry.Geometry.Fibration.ActualReplacementExclusions
 
 set_option autoImplicit false
 

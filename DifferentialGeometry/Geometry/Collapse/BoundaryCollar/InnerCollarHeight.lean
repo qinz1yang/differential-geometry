@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
 
 set_option autoImplicit false

@@ -1,4 +1,6 @@
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Application
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature

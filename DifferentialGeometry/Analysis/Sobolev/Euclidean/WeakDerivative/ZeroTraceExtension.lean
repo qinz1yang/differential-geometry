@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
 
 noncomputable section

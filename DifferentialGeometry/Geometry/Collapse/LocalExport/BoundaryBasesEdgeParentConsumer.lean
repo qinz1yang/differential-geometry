@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
 

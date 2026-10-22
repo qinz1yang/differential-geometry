@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreAssembly
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreMetric
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
+import DifferentialGeometry.Topology.Homotopy.SphereNaturality
+import DifferentialGeometry.Topology.LoopSpace.Family
 import DifferentialGeometry.Topology.LoopSpace.FiberNaturality
 import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
-import DifferentialGeometry.Topology.LoopSpace.Family
-import DifferentialGeometry.Topology.Homotopy.SphereNaturality
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricCurvature
 import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
 
 set_option autoImplicit false
 noncomputable section

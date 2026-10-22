@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEApplicationsBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreZeroFixBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 
 set_option autoImplicit false
 

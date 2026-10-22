@@ -1,5 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.Matrix
 import DifferentialGeometry.Topology.Manifold.BallChartScale
-import DifferentialGeometry.Topology.Manifold.AffineBallIsotopy
 
 set_option autoImplicit false
 noncomputable section

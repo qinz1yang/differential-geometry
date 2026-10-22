@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 

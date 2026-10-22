@@ -1,7 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.FiniteLimits
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.PointedLimits
 
 section

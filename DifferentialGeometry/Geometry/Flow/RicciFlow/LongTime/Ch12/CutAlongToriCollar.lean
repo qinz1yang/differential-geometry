@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ShortGeodesicDeepShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationLevel
 
 set_option autoImplicit false

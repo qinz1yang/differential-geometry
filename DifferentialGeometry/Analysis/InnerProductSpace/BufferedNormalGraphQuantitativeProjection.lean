@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphProjection
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphValue
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphRank
+import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphValue
 
 set_option autoImplicit false
 noncomputable section

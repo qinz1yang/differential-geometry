@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
 import DifferentialGeometry.Topology.Manifold.RegularDomain
+import DifferentialGeometry.Topology.Manifold.RegularNeighborhood
 
 noncomputable section
 

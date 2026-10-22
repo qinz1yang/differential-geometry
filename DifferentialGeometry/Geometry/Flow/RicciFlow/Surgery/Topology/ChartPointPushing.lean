@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionAssembly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalClassRealizationTransport
-import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
 import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 noncomputable section
 

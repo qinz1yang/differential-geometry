@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
 

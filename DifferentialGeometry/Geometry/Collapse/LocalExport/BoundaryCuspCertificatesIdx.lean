@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspTaylor
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequestIdx
 

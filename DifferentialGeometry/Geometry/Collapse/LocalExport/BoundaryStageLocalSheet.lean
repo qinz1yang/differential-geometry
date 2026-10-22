@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
 
 set_option autoImplicit false

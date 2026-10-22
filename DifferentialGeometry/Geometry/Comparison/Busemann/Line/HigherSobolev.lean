@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
 import DifferentialGeometry.Geometry.Comparison.Busemann.Line.WeakSolution
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
 set_option autoImplicit false
 

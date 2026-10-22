@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
 import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
 import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
 
 namespace DifferentialGeometry.MetricGeometry
 

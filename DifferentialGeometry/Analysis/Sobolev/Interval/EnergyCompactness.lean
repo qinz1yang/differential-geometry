@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
 
 section
 

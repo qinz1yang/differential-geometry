@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
 
 set_option autoImplicit false
 

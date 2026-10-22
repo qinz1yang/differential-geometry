@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 set_option autoImplicit false
 

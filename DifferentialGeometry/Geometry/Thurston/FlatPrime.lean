@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.Covering.SphericalBall
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
 import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-import DifferentialGeometry.Geometry.Exponential.RadialFlat
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
 
 set_option autoImplicit false
 

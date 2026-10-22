@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
 import DifferentialGeometry.Analysis.Calculus.Derivative.CompactSpatialBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
 noncomputable section

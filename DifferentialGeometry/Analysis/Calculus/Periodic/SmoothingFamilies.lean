@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.Deriv.Support
+import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 
 noncomputable section
 

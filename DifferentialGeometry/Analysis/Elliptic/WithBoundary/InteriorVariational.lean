@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.Analysis.InnerProductSpace.Dual
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
 
 noncomputable section
 

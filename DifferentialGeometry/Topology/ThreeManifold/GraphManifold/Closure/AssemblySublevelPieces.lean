@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
 
 set_option autoImplicit false
 

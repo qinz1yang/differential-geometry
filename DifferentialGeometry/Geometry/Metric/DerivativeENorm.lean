@@ -1,6 +1,6 @@
+import Mathlib.Basic.ENNReal.Real
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import Mathlib.Basic.ENNReal.Real
 
 set_option autoImplicit false
 noncomputable section

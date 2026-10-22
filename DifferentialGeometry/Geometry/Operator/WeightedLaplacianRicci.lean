@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 
 set_option autoImplicit false

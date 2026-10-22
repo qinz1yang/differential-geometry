@@ -1,8 +1,8 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugCut
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereCutRelPlugData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugConnected
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FibrePlugMarkedRestoration
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCollarGerm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.PlugComponentCapCharts
 
 set_option autoImplicit false
 

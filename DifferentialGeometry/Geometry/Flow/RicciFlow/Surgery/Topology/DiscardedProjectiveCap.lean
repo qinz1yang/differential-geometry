@@ -1,7 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
+import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 
 set_option autoImplicit false
 noncomputable section

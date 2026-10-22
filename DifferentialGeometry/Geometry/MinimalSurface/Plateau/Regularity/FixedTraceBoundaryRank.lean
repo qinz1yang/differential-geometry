@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
 set_option autoImplicit false
 

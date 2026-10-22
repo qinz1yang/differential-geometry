@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Geometry.Curvature.EuclideanQuadratic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import Mathlib.LinearAlgebra.Multilinear.Basis
+import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+import DifferentialGeometry.Geometry.Curvature.EuclideanQuadratic
+import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+import DifferentialGeometry.Tensor.SlotAlgebra
 
 noncomputable section
 

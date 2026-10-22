@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Topology.MetricSpace.Lipschitz
 
 noncomputable section
 

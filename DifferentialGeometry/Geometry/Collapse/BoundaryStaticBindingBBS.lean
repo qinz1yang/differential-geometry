@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentBSTD1
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentBSTD1
 
 set_option autoImplicit false
 

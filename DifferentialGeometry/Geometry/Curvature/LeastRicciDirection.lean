@@ -1,6 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenvectorAxisEstimate
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace

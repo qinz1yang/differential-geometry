@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageSmoothingRows
 import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
+import DifferentialGeometry.Geometry.Fibration.ActualStageSmoothingRows
 
 set_option autoImplicit false
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.MeasureTheory.Integral.IntegrableOn
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 
 set_option autoImplicit false
 noncomputable section

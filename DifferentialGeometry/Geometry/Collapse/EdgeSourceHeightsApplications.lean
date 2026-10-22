@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
-import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransferApplications
 
 set_option autoImplicit false
 

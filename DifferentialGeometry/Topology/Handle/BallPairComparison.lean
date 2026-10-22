@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Topology.Handle.BallPairExtension
 import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
 open Set Metric
 open scoped ContDiff Manifold

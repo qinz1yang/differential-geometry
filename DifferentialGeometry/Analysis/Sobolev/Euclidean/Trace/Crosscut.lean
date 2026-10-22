@@ -1,14 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.PolarArc
-import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
-import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+import DifferentialGeometry.Analysis.Complex.CircleArc
+import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.PolarArc
+import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
 
 noncomputable section
 

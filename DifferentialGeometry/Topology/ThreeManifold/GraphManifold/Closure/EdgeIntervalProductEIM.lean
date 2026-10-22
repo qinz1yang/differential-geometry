@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowEdgeHandle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeIntervalSublevelEIM
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeIntervalLiftEIM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.EdgeIntervalSublevelEIM
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowEdgeHandle
 
 set_option autoImplicit false
 

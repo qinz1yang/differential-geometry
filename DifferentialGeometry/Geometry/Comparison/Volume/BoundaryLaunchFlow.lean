@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
 
 set_option autoImplicit false
 

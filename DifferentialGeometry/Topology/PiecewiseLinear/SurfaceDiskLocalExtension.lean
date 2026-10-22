@@ -3,10 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
-import DifferentialGeometry.Topology.PlanarJordan.Transport
 import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Geometry.Manifold.ChartedSpace
+import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
+import DifferentialGeometry.Topology.PlanarJordan.Transport
 
 open Set Metric Topology Schoenflies
 

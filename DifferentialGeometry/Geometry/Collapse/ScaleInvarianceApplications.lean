@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
 set_option autoImplicit false

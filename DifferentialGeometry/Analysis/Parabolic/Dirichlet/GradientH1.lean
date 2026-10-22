@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
 
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set

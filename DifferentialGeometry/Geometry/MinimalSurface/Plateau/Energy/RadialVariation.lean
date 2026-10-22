@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Reparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
-import DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Reparametrization
 
 noncomputable section
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34RegularCylindricalCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurveHeightSides
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurveHeightSides
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34RegularCylindricalCrossings
 
 open Set
 

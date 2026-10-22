@@ -1,5 +1,5 @@
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.VectorField.Linearization
+import Mathlib.Analysis.Calculus.VectorField
 
 set_option autoImplicit false
 

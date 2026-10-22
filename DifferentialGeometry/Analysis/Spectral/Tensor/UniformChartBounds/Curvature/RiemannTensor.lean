@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.UniformChartCoefficients
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 
 open DifferentialGeometry.Analysis.Elliptic

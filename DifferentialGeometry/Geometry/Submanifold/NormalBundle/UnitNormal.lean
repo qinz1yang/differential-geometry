@@ -1,7 +1,7 @@
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import DifferentialGeometry.Bundle.Section
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 set_option autoImplicit false
 noncomputable section

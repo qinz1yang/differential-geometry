@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCloud
+import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
 
 set_option autoImplicit false
 

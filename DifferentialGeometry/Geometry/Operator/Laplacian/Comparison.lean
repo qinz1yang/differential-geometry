@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
 set_option autoImplicit false
 

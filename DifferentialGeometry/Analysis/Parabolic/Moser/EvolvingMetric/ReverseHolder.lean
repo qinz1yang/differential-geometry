@@ -1,5 +1,4 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.ReverseHolder
 
 noncomputable section
 

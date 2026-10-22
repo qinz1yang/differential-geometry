@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.TwoSided
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.TwoSided
 
 set_option autoImplicit false
 

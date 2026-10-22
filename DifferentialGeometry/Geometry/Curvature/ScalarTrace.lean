@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

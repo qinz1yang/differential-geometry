@@ -1,6 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Topology.Homeomorph.NormShift
 import DifferentialGeometry.Topology.Manifold.SectorRounding
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 open Set
 open scoped ContDiff Manifold

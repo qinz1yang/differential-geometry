@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereEdgeBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Regression
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereRecCertFields2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Regression
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereEdgeBase
 
 set_option autoImplicit false
 

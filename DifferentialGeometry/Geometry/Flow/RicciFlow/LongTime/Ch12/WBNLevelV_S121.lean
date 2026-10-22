@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevel_S98
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.ReferenceChange
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCollar_S92
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3Sqrt_S98
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.RefJetsU_S81
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.WBNLevelAux_S98
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalRecord
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 
 set_option autoImplicit false
 

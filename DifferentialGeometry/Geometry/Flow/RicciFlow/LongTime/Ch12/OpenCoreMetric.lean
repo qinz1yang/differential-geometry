@@ -1,4 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreGeometry
+import Mathlib
+import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 
 set_option autoImplicit false
 

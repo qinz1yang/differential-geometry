@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairBoundaryOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartTameNestedCells
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 open Set Filter
 open scoped Topology Manifold

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackModel
 import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartCorrection
+import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackModel
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 
 noncomputable section

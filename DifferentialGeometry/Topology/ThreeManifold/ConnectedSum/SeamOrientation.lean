@@ -1,8 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+import DifferentialGeometry.Topology.Manifold.SphereOrientation
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Module

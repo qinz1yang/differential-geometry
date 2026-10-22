@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Factorization
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Gluing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1ModelForm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Factorization
 
 set_option autoImplicit false
 

@@ -1,8 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardControl
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 
 set_option autoImplicit false

@@ -1,11 +1,8 @@
+import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+import DifferentialGeometry.Geometry.Measure.Area.Positivity
+import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamAreaCalculusWS
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalFamilyWS
 

@@ -1,9 +1,7 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import Mathlib.Analysis.Normed.Operator.Extend
+import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 
 noncomputable section
 

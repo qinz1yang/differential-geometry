@@ -1,10 +1,8 @@
-import DifferentialGeometry.Topology.Algebra.Group.FinitelyGeneratedFundamentalGroupRationalHurewicz
-import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 import Mathlib.AlgebraicTopology.SingularHomology.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import DifferentialGeometry.Topology.Algebra.Group.FinitelyGeneratedFundamentalGroupRationalHurewicz
+import DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
+import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
 
 set_option autoImplicit false
 

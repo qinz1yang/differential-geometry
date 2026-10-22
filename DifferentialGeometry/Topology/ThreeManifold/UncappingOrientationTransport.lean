@@ -1,7 +1,6 @@
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientation
 import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
 
 noncomputable section
 

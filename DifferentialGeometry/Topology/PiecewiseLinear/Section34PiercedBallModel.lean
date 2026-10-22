@@ -3,8 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallRoof
+import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
+import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallFrontiers
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallHeightMove
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallRoof
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingMarkerRoutes
 import DifferentialGeometry.Topology.PiecewiseLinear.SignedHeightCrossing
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 
 set_option autoImplicit false
 

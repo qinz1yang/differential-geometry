@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.LpIdentity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.FixedRadiusDisj_O44
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3Assembly_O41
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.S7Embed_S86
 
 set_option autoImplicit false

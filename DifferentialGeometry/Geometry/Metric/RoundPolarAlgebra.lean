@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Radial
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import DifferentialGeometry.Geometry.Metric.Radial
 
 open scoped InnerProductSpace
 

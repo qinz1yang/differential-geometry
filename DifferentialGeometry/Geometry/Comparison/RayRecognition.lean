@@ -1,6 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
 import DifferentialGeometry.Geometry.Comparison.RayCoordinate
 import DifferentialGeometry.Topology.MetricSpace.LineOrRayModel
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
+import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
 set_option autoImplicit false
 

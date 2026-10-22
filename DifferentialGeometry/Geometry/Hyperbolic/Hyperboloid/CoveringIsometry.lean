@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Lipschitz
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Homotopy.Lifting
+import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Lipschitz
 
 noncomputable section
 

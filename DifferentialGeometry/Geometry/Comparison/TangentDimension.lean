@@ -1,7 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
-import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
-import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
-import DifferentialGeometry.Topology.MetricSpace.LocalCurveDimension
 
 set_option autoImplicit false
 

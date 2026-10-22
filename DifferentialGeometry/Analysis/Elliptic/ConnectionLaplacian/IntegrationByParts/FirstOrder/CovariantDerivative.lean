@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.MixedCompatibility
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.MixedCompatibility
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise tensorInnerPointwise)
 open DifferentialGeometry.Geometry.Curvature

@@ -1,6 +1,6 @@
+import Mathlib.Analysis.Normed.Operator.Bilinear
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
 import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Analysis.Normed.Operator.Bilinear
 
 noncomputable section
 

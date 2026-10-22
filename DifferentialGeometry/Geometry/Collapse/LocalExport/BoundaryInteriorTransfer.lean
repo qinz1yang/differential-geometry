@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 
 set_option autoImplicit false

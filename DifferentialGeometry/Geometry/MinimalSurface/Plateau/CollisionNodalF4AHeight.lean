@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AChart
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
 
 set_option autoImplicit false
 

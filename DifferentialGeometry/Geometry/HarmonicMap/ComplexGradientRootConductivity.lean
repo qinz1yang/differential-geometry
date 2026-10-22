@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
-import DifferentialGeometry.Analysis.Complex.NormalizedGradient
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
 
 set_option autoImplicit false
 

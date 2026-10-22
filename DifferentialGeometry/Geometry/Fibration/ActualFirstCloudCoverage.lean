@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstCloudRank
-import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
-import DifferentialGeometry.Geometry.Fibration.ActualFullMarkerContributors
-import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
 import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
+import DifferentialGeometry.Geometry.Fibration.ActualFirstCloudRank
+import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
+import DifferentialGeometry.Geometry.Fibration.ActualInnerSections
+import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
 
 set_option autoImplicit false
 

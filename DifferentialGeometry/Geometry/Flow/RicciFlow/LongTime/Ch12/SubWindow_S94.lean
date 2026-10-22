@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubPoint_S94
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SubTrace_S87
 
 set_option autoImplicit false
 

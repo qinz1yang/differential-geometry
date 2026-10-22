@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 
 section
 

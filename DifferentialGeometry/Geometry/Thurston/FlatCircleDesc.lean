@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
 import Mathlib.Analysis.Normed.Affine.Isometry
+import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 set_option autoImplicit false
 

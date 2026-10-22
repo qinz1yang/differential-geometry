@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitAt2OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimExitRel2OCLConsumer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
 
 set_option autoImplicit false
 

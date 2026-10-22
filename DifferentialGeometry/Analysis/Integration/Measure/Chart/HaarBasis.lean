@@ -1,7 +1,7 @@
-import DifferentialGeometry.Tensor.BilinearForm
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import DifferentialGeometry.Tensor.BilinearForm
 
 noncomputable section
 

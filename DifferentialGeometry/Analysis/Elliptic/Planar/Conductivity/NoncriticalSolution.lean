@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformRescaling
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoefficient
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineDirichletPerturbation
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.CampanatoRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanatoGradient
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoefficient
 import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
+import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformRescaling
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanatoGradient
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
 
 set_option autoImplicit false

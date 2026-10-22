@@ -1,9 +1,3 @@
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerFrames
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.NormalFrame
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.Convex.GaugeRescale
@@ -12,6 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.TietzeExtension
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerFrames
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.NormalFrame
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

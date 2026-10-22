@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 
 noncomputable section

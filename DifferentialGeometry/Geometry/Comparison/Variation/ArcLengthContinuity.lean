@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
-import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 
 set_option autoImplicit false
 

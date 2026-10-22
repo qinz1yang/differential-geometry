@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentXBABSTD2
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsumersBSTD2
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentXBABSTD2
 
 set_option autoImplicit false
 

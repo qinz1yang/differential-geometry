@@ -1,7 +1,5 @@
 import DifferentialGeometry.Topology.SphereSeparation.CompactSide
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFillingClosedBall
 import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesBallFillingFrontier
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
 
 set_option autoImplicit false
 

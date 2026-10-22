@@ -1,9 +1,5 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
-import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
+import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
 
 noncomputable section
 

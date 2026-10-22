@@ -1,6 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.CutMetricBalls
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 

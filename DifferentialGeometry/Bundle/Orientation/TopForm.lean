@@ -1,6 +1,6 @@
-import DifferentialGeometry.Tensor.Alternating.Orientation
-import DifferentialGeometry.Bundle.Orientation.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import DifferentialGeometry.Bundle.Orientation.Basic
+import DifferentialGeometry.Tensor.Alternating.Orientation
 
 open Set Bundle Module DifferentialGeometry.ContinuousAlternatingMap
 open scoped Manifold ContDiff Topology

@@ -1,11 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Tensor.BilinearForm.PositiveSemidefinite
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+import DifferentialGeometry.Tensor.BilinearForm.PositiveSemidefinite
 
 noncomputable section
 

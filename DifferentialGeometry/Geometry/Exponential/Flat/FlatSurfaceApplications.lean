@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.SegmentShift
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
+import DifferentialGeometry.Geometry.Exponential.Flat.SegmentShift
 
 set_option autoImplicit false
 

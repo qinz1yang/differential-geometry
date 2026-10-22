@@ -1,8 +1,3 @@
-import DifferentialGeometry.Topology.Planar.CornerNormalization
-import DifferentialGeometry.Analysis.Convex.TriangleComplement
-import DifferentialGeometry.Analysis.Convex.SegmentSigns
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import DifferentialGeometry.Topology.Diffeomorph.Graph
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Topology.Order.IntermediateValue
@@ -13,22 +8,24 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import Mathlib.Analysis.Calculus.ContDiff.Basic
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
-import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
-import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
 import Mathlib.Analysis.Convex.Combination
-import DifferentialGeometry.External.Schoenflies.Graph.K33Land
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.Order.DenselyOrdered
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.Convex.SegmentSigns
+import DifferentialGeometry.Analysis.Convex.TriangleComplement
+import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
+import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
+import DifferentialGeometry.Topology.Diffeomorph.Graph
+import DifferentialGeometry.Topology.Planar.CornerNormalization
+import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
 

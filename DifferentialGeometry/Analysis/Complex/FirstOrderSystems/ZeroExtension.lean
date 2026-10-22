@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Group.Indicator
 import Mathlib.Topology.Piecewise
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroDomains74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsLink74
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZSelectedCores74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainExports74
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroDomains74
 
 set_option autoImplicit false
 

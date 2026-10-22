@@ -1,7 +1,5 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
 
 noncomputable section
 

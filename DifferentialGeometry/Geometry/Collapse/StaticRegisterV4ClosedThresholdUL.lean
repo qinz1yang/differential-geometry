@@ -1,7 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdA01
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawLiftAlongUL
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 
 set_option autoImplicit false
 noncomputable section

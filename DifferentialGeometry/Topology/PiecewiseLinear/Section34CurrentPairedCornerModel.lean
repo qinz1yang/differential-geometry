@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PairedCornerCollarModel
+import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingModelRegions
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CurrentFillingRegions
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelRegionTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34SolidTorusFilling
 
 open Set Topology
 

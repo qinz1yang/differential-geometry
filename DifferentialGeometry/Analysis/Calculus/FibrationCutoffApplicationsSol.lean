@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
-import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
-import DifferentialGeometry.Analysis.Calculus.NormalizedScale
 import DifferentialGeometry.Analysis.Calculus.FreezeScale
+import DifferentialGeometry.Analysis.Calculus.NormalizedScale
+import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
+import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 
 set_option autoImplicit false
 open Set Metric

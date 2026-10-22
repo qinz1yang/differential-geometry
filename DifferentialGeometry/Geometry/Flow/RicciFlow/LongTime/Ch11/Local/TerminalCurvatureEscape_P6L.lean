@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalScalarBall_P6L
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 
 set_option autoImplicit false
 

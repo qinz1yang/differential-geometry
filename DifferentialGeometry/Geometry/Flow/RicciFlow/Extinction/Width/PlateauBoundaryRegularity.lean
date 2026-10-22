@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
 
 noncomputable section

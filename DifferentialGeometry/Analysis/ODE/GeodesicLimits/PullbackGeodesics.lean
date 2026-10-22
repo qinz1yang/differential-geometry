@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricSpray
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+import DifferentialGeometry.Geometry.Geodesic.Naturality.CoordinateChange
 
 set_option autoImplicit false
 

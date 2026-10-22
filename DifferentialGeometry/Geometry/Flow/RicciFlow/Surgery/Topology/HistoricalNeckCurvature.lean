@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalNormBound
-import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
+import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
 
 noncomputable section
 open Set Manifold

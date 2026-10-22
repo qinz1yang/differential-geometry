@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyClosedModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyPieces
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
 
 set_option autoImplicit false
 

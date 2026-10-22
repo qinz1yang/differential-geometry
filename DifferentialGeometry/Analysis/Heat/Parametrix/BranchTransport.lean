@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
+import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
 import DifferentialGeometry.Geometry.Comparison.Volume.BranchDensityTransport
 
 noncomputable section

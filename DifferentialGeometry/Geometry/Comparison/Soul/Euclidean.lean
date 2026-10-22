@@ -1,11 +1,9 @@
 import Batteries.Tactic.Alias
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
 import DifferentialGeometry.Geometry.Comparison.Soul.Point
 import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Point
-import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
 
 set_option autoImplicit false
 

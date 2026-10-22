@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricRicciDifference
+import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 
 set_option autoImplicit false
 noncomputable section

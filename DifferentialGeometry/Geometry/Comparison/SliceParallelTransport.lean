@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 
 set_option autoImplicit false
 noncomputable section

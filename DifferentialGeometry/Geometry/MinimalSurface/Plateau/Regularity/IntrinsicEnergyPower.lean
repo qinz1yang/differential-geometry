@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
-import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryPower
 import DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicBoundaryPower
 
 section
 

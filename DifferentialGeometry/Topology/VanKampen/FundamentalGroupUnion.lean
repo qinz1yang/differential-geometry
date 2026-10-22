@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
 
 set_option autoImplicit false
 

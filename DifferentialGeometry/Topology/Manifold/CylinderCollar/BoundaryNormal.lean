@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.NormalCoorientation
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
 
 set_option autoImplicit false
 noncomputable section

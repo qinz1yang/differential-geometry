@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Rank
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 
 set_option autoImplicit false
 noncomputable section

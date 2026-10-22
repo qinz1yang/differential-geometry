@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.ActualOverlapBindingPacketProjected
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Fibration.ActualOverlapBindingPacketProjected
 
 set_option autoImplicit false
 

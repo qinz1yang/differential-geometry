@@ -1,7 +1,6 @@
 import DifferentialGeometry.Geometry.Analytic.ChristoffelBridgeF3A
 import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 set_option autoImplicit false
 

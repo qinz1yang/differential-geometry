@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FixedFactorComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.InitialDecomposition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryFreeFactors
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.InitialDecomposition
+import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FixedFactorComparison
 
 set_option autoImplicit false
 noncomputable section

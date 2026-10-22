@@ -1,9 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoverClassification
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
 
 set_option autoImplicit false
 noncomputable section

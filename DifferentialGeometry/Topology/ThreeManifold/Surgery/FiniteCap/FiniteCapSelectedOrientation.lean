@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.ClopenOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
-import DifferentialGeometry.Topology.Manifold.ClopenOrientation
 
 set_option autoImplicit false
 noncomputable section

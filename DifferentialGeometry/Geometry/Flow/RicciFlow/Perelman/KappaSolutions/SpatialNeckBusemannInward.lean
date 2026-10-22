@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckSideDistance
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasic
 import Mathlib.Topology.MetricSpace.Bounded
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckSideDistance
 
 set_option autoImplicit false
 

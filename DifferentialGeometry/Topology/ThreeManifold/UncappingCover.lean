@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
-import DifferentialGeometry.Topology.ThreeManifold.UncappingSeam
 
 set_option autoImplicit false
 

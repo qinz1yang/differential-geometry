@@ -1,6 +1,5 @@
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedSmoothCore74
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05DiscCoreEmbedding74
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnected74
 import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedSmoothCore74
+import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnected74
 
 set_option autoImplicit false
 

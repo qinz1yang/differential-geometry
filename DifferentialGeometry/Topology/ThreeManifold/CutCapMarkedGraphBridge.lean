@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.ThreeManifold.PartialGraphRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
 
 set_option autoImplicit false
 

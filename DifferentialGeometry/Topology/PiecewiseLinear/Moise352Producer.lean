@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.ApproximationManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise352OfOpen
 import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Endpoint
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34Terminal
 
 open scoped Manifold ContDiff

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PLSubcomplexExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.GeometricPolyhedralQuotient
+import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
 
 namespace DifferentialGeometry.Topology.Engulfing
 

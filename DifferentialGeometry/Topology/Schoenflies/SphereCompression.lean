@@ -1,6 +1,6 @@
+import Mathlib.Topology.Compactification.OnePoint.Basic
 import DifferentialGeometry.Topology.ClosedBall.RadialCompression
 import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
-import Mathlib.Topology.Compactification.OnePoint.Basic
 
 namespace DifferentialGeometry.Topology
 

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.Product
 import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+import DifferentialGeometry.Geometry.Connection.Product
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff

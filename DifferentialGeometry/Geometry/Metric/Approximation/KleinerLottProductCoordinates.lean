@@ -1,4 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
+import DifferentialGeometry.Geometry.Metric.Approximation.Bilipschitz
+import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedProductCoordinates
 
 set_option autoImplicit false
 

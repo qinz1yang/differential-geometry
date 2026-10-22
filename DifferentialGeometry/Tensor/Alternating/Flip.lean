@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import DifferentialGeometry.Tensor.Multilinear.Flip
 import Mathlib.Analysis.Normed.Module.Alternating.Basic
+import DifferentialGeometry.Tensor.Multilinear.Flip
 
 open ContinuousAlternatingMap
 

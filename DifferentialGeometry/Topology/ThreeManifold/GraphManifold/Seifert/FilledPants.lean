@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
 
 set_option autoImplicit false
 

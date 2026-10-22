@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
 
 set_option autoImplicit false
 noncomputable section

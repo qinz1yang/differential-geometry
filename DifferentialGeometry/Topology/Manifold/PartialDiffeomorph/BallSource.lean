@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Diffeomorph.Radial
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Diffeomorph.Radial
 
 noncomputable section
 

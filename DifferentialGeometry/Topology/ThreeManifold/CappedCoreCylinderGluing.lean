@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
 import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryCylinder
+import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
 
 noncomputable section
 

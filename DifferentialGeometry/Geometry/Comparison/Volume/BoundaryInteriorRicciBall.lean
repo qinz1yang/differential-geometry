@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 set_option autoImplicit false
 

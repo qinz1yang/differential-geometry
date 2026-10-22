@@ -1,5 +1,5 @@
+import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 
 open Set Filter Metric
 open scoped Topology

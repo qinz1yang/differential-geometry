@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 open scoped ContDiff Manifold
 

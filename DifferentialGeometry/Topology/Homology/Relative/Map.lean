@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.Homology.Relative
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import DifferentialGeometry.Topology.Homology.Relative
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology

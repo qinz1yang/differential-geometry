@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.MetricSpace.ModelSeparation
 import Mathlib.Data.List.Pairwise
+import DifferentialGeometry.Topology.MetricSpace.ModelSeparation
 
 set_option autoImplicit false
 

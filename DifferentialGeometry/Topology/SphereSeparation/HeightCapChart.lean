@@ -1,8 +1,8 @@
 import DifferentialGeometry.Topology.Diffeomorph.IsotopyInterpolation
+import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapExtension
 import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 import DifferentialGeometry.Topology.SphereSeparation.HeightCapRegion
 import DifferentialGeometry.Topology.SphereSeparation.HeightCapSaddleIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapExtension
 
 open Set Metric Manifold
 open Schoenflies (Plane)

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.Producer1AssemblyBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageLocalFacesDatumJN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GSeamFacesParams
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSign
 
 set_option autoImplicit false
 

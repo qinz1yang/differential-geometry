@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 
 noncomputable section
 

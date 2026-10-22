@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
-import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Neck.SphericalBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapBarrier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalAlternatives
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapBarrier
+import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
+import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
 
 noncomputable section
 

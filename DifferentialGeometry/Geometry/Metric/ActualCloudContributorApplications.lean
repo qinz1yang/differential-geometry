@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.ActualCloudContributorLocality
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Geometry.Metric.ActualCloudContributorLocality
 
 set_option autoImplicit false
 noncomputable section

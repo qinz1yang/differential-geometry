@@ -1,7 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 noncomputable section
 

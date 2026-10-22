@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Boundary.Normal.Outward
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
+import Mathlib.Algebra.Order.Chebyshev
+import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 
 open DifferentialGeometry.Geometry.Operator
 

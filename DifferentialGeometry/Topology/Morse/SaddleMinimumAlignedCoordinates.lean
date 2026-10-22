@@ -3,8 +3,8 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.SaddleMinimumHeightCoordinates
 import DifferentialGeometry.Topology.Manifold.CommonLevelCoordinates
+import DifferentialGeometry.Topology.Morse.SaddleMinimumHeightCoordinates
 
 open Set Filter Function Topology
 open scoped ContDiff Manifold

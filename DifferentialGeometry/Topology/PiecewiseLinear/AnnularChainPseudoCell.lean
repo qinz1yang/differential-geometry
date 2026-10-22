@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCell
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRim
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.IsTopologicalSphereImageSplitRim
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPair
 
 open Set Topology

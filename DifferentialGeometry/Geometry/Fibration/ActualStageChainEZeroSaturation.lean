@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEZeroDomains
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainZeroFaces
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEGaf07Circle
 
 set_option autoImplicit false
 

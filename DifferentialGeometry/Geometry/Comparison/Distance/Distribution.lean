@@ -1,8 +1,5 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
-import DifferentialGeometry.Geometry.Comparison.Distance.RadialPairing
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 
 set_option autoImplicit false
 

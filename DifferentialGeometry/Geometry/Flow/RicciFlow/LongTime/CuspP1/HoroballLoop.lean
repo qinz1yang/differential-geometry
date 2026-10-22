@@ -1,6 +1,3 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HoroballMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HoroballWarp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HoroballFlat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HoroballCusp
 
 set_option autoImplicit false

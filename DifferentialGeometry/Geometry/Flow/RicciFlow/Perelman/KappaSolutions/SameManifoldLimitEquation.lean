@@ -1,11 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Examples
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+import DifferentialGeometry.Geometry.Curvature.Line
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 
 set_option autoImplicit false
 

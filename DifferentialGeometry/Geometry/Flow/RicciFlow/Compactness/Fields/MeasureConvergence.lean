@@ -1,20 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.IntegralConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Mathlib.MeasureTheory.Measure.WithDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedCutoffs
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
-import DifferentialGeometry.Analysis.Integration.Measure.TightConvergence
 import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
+import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
+import DifferentialGeometry.Analysis.Integration.Measure.TightConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.IntegralConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedCutoffs
 
 section
 

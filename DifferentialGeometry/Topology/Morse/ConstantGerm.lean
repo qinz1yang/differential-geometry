@@ -1,6 +1,6 @@
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Morse.Defs
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 set_option autoImplicit false
 noncomputable section

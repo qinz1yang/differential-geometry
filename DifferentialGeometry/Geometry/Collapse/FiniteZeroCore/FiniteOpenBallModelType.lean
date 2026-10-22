@@ -1,7 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCollarTransfer
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteUniformCollarApplications
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 
 set_option autoImplicit false
 

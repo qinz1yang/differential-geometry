@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanLocalCk
+import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 
 set_option autoImplicit false
 

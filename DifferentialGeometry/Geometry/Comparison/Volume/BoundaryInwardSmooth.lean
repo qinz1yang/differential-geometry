@@ -1,5 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import Mathlib.Topology.Metrizable.ContinuousMap
+import Mathlib.Topology.Order.IsLocallyClosed
+import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
+import DifferentialGeometry.Geometry.Geodesic.Local
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
-import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinBoundaryCollar
+import Mathlib
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Topology.Manifold.HalfLine
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 
 set_option autoImplicit false

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContributorBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainBGR
 
 set_option autoImplicit false
 

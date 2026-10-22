@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
 import DifferentialGeometry.Geometry.Comparison.ModelSideExtension
+import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
 
 set_option autoImplicit false
 

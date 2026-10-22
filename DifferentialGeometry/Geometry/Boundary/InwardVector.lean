@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Boundary.Normal.Outward
-import DifferentialGeometry.Geometry.Metric.Basic
 
 noncomputable section
 open Set Function

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.BufferedSmoothHinge
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
 set_option autoImplicit false
 

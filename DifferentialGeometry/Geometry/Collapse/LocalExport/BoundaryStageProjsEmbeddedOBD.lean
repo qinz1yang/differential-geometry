@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjFromChartsEmbeddedOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 
 set_option autoImplicit false
 

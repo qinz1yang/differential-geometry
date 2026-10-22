@@ -3,13 +3,35 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestrictionE
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphMarkedPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedCellBase
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Dynamics.Flow
+import Mathlib.Geometry.Manifold.Instances.Quotient
+import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.GroupTheory.PushoutI
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.QuadraticForm.Real
+import Mathlib.LinearAlgebra.QuadraticForm.Signature
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
+import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 
 open Set
 

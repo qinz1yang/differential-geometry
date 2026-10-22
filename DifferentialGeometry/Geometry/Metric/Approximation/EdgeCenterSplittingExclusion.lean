@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
-import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
 import DifferentialGeometry.Geometry.Collapse.RankStrata
+import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
+import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
 
 set_option autoImplicit false
 

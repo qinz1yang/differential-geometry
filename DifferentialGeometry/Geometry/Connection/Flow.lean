@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
 open Bundle Manifold Set

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLinkValues74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainEZComplete
 
 set_option autoImplicit false
 

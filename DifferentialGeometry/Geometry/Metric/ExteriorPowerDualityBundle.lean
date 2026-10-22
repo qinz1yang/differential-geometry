@@ -1,3 +1,4 @@
+import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
 import DifferentialGeometry.Geometry.Metric.ExteriorPowerDuality
 
 noncomputable section

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GGlobalFacesExist
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0SphereGlobalFacesV2
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceSphere
 
 set_option autoImplicit false

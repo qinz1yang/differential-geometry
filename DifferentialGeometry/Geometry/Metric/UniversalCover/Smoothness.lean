@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
-import DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.ContMDiff.Defs
 import Mathlib.Topology.VectorBundle.Basic
+import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Topology.Covering.Smooth.Manifold
 
 open Set Function Filter Bundle
 open scoped Topology ContDiff Manifold

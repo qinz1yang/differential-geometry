@@ -1,12 +1,7 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5GaugeFlow
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Curvature.MetricPairing
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.HessianDivergence
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+import DifferentialGeometry.Geometry.Operator.HessianDivergence
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 
 set_option autoImplicit false

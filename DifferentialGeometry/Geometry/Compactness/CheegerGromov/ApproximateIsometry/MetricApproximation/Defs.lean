@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 open DifferentialGeometry.Geometry.Curvature
 

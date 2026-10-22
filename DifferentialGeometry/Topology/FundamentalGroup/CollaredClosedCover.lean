@@ -5,9 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Connected.CollaredCover
 import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 
 open Set
 open scoped ContinuousMap

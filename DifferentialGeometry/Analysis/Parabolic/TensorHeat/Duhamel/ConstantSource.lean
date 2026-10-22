@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Constant
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Affine
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Constant
 
 noncomputable section
 

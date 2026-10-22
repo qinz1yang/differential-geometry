@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+import Mathlib
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 
 open DifferentialGeometry.Geometry.Operator
 

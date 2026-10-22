@@ -1,8 +1,6 @@
+import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
 import DifferentialGeometry.Topology.Homology.SimplexBoundaryLocalClass
 import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
-import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
 
 noncomputable section
 

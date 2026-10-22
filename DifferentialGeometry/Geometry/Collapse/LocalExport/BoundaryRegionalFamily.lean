@@ -1,4 +1,6 @@
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdge
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 
 set_option autoImplicit false
 

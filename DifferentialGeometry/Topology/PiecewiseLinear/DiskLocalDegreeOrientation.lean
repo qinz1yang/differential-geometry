@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.LocalDegree.CompactSupportOrientation
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleLocalDegreeOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
 import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 
 open Set Metric

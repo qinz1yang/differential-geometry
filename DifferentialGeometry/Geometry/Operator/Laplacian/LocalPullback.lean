@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Operator.Pullback
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Bundle.SmoothScalarGerm
+import DifferentialGeometry.Geometry.Operator.Pullback
 
 noncomputable section
 

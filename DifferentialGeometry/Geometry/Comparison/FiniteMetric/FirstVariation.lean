@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 import Mathlib.Topology.MetricSpace.Sequences
-import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
+import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
 set_option autoImplicit false
 

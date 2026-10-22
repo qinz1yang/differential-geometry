@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Synthesis
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 
 noncomputable section
 

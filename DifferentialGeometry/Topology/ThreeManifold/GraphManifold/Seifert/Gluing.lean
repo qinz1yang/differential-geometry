@@ -1,9 +1,6 @@
+import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 
 set_option autoImplicit false
 

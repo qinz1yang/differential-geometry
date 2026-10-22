@@ -1,8 +1,8 @@
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
-import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
 import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
 import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
 import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
+import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
 
 set_option autoImplicit false
 

@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 import DifferentialGeometry.Geometry.Fibration.ActualSlimComparisonList
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
+import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 set_option autoImplicit false
 

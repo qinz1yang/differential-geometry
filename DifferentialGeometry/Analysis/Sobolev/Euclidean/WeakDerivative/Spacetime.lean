@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanCoordinates
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Measure.OpenPos
+import DifferentialGeometry.Analysis.Integration.Measure.EuclideanCoordinates
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
 
 noncomputable section
 

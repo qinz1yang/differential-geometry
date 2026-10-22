@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ActualStageStepApplications
 import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 
 set_option autoImplicit false
 

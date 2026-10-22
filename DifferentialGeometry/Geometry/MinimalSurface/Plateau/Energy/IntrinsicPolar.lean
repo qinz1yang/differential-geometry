@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import Mathlib.MeasureTheory.Integral.CircleIntegral
-import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
 import Mathlib.MeasureTheory.Integral.Average
+import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 
 section
 

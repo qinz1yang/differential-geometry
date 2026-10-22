@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 set_option autoImplicit false
 noncomputable section

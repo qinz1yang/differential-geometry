@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.NoEdgeOfSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
 
 set_option autoImplicit false
 

@@ -1,6 +1,7 @@
-import DifferentialGeometry.Topology.Homotopy.CubePrismImage
-import DifferentialGeometry.Topology.Homotopy.LoopTopology
 import Mathlib.Topology.Piecewise
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Topology.Instances.AddCircle.Real
+import DifferentialGeometry.Topology.Homotopy.CubePrismImage
 
 noncomputable section
 

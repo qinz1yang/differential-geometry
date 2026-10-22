@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp03RowEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeBaseExactApplicationsEDP23
 import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeInteriorInhabitant
+import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdp03RowEDP23
 
 set_option autoImplicit false
 

@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.HeightHalfDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSpanningDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 
 open Set
 

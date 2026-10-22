@@ -1,6 +1,5 @@
 import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiberTransport
 import DifferentialGeometry.Topology.Schoenflies.CollaredSphereMap
-import DifferentialGeometry.Topology.Cellular.CellularLocalization
 import DifferentialGeometry.Topology.Sphere.SphereHemispheres
 
 namespace DifferentialGeometry.Topology

@@ -1,4 +1,3 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveVariation
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
@@ -7,6 +6,7 @@ import Mathlib.Topology.UnitInterval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import DifferentialGeometry.Topology.MetricSpace.CurveVariation
 
 set_option autoImplicit false
 

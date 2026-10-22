@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Fibration.ActualEdgeHeightFactors
+import DifferentialGeometry.Geometry.Fibration.ActualReplacementEdgeBall
 
 set_option autoImplicit false
 

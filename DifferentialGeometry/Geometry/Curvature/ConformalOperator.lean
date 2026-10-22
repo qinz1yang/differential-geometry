@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import DifferentialGeometry.Geometry.Curvature.Conformal
+import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 
 set_option autoImplicit false
 noncomputable section

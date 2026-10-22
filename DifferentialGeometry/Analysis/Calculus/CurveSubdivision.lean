@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.FiniteSubdivision
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.UnitInterval
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import DifferentialGeometry.Topology.Compactness.Nonvanishing
+import DifferentialGeometry.Topology.FiniteSubdivision
 
 open Set
 

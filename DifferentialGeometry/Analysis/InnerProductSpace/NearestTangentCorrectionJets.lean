@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalEquationCorrectionJets
 import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
+import DifferentialGeometry.Analysis.InnerProductSpace.NormalEquationCorrectionJets
 import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 
 set_option autoImplicit false

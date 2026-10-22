@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
-import DifferentialGeometry.Geometry.Comparison.RescaleComparison
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
 import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
+import DifferentialGeometry.Geometry.Comparison.RescaleComparison
+import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
+import Mathlib.Topology.Connected.LocallyConnected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalDomain
 import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
-import Mathlib.Topology.Connected.LocallyConnected
 
 set_option autoImplicit false
 noncomputable section

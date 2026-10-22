@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CylinderExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderSmoothModels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedLine
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CylinderExclusion
 
 set_option autoImplicit false
 

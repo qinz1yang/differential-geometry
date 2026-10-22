@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
 import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
 import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
 
 set_option autoImplicit false
 

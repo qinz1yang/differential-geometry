@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Compactness.UniformBounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Topology.Compactness.UniformBounds
 
 noncomputable section
 open Set

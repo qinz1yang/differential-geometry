@@ -1,8 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
-import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientTautological
 
 set_option autoImplicit false

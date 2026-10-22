@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspMetric
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspMetric
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
-import DifferentialGeometry.Topology.Manifold.HalfLine
 
 set_option autoImplicit false
 

@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Topology.Manifold.BumpFunction.Nested
-import DifferentialGeometry.Geometry.Metric.Pullback.Localization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalWeakCompactness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+import DifferentialGeometry.Geometry.Metric.Pullback.Localization
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalWeakCompactness
 
 section
 

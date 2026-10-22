@@ -1,8 +1,6 @@
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
 import Mathlib.Analysis.MeanInequalities
+import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
+import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

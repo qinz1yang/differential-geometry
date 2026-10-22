@@ -1,9 +1,9 @@
+import Mathlib.Order.Interval.Set.OrdConnected
 import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Topology.Manifold.OrientedProductChart
+import DifferentialGeometry.Topology.Connected.EndpointCollarStrip
 import DifferentialGeometry.Topology.Embedding.GraphCollarCover
 import DifferentialGeometry.Topology.Embedding.ProductChartInwardSegment
-import DifferentialGeometry.Topology.Connected.EndpointCollarStrip
-import Mathlib.Order.Interval.Set.OrdConnected
+import DifferentialGeometry.Topology.Manifold.OrientedProductChart
 
 noncomputable section
 open Set Topology

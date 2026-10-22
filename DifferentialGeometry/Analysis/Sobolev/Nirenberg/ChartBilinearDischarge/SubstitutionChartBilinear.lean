@@ -1,6 +1,7 @@
+import DifferentialGeometry.Analysis.Sobolev.Approximation.WeakSolution.H1
+import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Substitution
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmoothChartBilinear
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-import DifferentialGeometry.Analysis.Sobolev.Approximation.WeakSolution.H1
 
 noncomputable section
 

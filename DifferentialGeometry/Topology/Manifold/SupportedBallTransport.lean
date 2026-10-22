@@ -1,6 +1,4 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
 
 set_option autoImplicit false
 noncomputable section

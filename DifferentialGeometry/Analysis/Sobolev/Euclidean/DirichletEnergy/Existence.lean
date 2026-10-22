@@ -1,7 +1,7 @@
+import Mathlib.Topology.Order.IsLUB
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Affine
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.WeakGradient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
-import Mathlib.Topology.Order.IsLUB
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
 
 noncomputable section

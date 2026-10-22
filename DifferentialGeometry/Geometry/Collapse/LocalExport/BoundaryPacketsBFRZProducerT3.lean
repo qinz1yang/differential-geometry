@@ -1,4 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZProducerT2
 
 set_option autoImplicit false

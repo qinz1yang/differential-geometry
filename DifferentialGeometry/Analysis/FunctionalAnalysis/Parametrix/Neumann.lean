@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Linear
 
 noncomputable section
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBallCollar
 import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SphereCapBallCollar
 
 set_option autoImplicit false
 

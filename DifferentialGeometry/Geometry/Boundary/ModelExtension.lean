@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
 
 noncomputable section
 open Set Filter Topology

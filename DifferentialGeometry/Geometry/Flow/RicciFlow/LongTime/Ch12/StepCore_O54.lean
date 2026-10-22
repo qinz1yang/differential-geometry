@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepIsotopy_O50
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Comparison_O46
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCX3ExtNoSpeed_S109
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BallCompact_S98
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HChartFinal_S112
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.Comparison_O46
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HCX3ExtV4_S120
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HChartFinal_S112
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.PatchCore_S61
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepIsotopy_O50
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.StepPieces_O40
 
 set_option autoImplicit false
 

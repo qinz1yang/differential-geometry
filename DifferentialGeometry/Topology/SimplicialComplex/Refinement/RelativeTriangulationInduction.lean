@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExistence
 import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
+import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExistence
 
 namespace DifferentialGeometry.Topology.Engulfing
 

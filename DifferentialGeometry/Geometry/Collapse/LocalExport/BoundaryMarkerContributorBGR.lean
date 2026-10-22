@@ -1,5 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupplyRows
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorBGR
 import DifferentialGeometry.Geometry.Metric.Cfs15BoundaryConstantsBLOC
 
 set_option autoImplicit false

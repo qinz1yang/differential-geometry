@@ -1,14 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
-import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
+import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
+import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
+import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
 
 set_option autoImplicit false
 noncomputable section

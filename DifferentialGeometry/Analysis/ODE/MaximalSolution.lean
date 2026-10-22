@@ -1,7 +1,7 @@
+import Mathlib.Order.Zorn
 import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
 import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Topology.Order.Interval
-import Mathlib.Order.Zorn
 
 noncomputable section
 

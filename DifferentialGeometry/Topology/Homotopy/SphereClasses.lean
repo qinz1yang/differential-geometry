@@ -1,3 +1,5 @@
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+import DifferentialGeometry.Topology.Homotopy.BasepointTransport
 import DifferentialGeometry.Topology.Homotopy.SphereTransport
 
 noncomputable section

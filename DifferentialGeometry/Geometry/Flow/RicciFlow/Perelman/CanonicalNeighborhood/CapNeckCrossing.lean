@@ -1,8 +1,7 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Neck.FrontierGraphAnnulus
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
+import DifferentialGeometry.Geometry.Neck.FrontierGraphAnnulus
+import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 
 noncomputable section
 

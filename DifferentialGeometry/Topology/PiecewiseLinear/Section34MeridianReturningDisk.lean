@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianBigonStrip
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CappedLateralAnnulus
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34MeridianBigonStrip
 
 open Set Topology
 

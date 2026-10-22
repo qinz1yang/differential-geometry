@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
 
 set_option autoImplicit false
 

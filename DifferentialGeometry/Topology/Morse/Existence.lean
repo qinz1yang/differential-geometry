@@ -1,7 +1,7 @@
+import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 import DifferentialGeometry.Topology.Morse.Perturbation
 import DifferentialGeometry.Topology.Morse.Stability
-import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 open Set Filter
 open scoped Topology Manifold ContDiff

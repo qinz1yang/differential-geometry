@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurveHom
 import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Connection.Subbundle
+import DifferentialGeometry.Geometry.Connection.AlongCurveHom
+import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
 
 noncomputable section
 

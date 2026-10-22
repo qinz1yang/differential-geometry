@@ -1,5 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGerm
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelGermSolid
 
 set_option autoImplicit false
 

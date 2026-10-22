@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.Connected.Sum
 import Mathlib.Topology.Homeomorph.Lemmas
+import DifferentialGeometry.Topology.Connected.Sum
+import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 
 noncomputable section
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
+import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
 
 noncomputable section
 

@@ -1,5 +1,5 @@
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Strong
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
 
 set_option autoImplicit false
 

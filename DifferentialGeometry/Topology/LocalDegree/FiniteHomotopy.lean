@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
 import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
+import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
 
 set_option autoImplicit false
 noncomputable section

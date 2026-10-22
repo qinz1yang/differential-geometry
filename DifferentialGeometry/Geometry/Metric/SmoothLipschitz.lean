@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+import DifferentialGeometry.Geometry.Metric.CompactDerivative
+import DifferentialGeometry.Geometry.Metric.LocalChartDistance
 
 noncomputable section
 

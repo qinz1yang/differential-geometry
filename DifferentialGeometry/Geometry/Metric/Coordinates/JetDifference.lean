@@ -1,6 +1,6 @@
+import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
-import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
 
 noncomputable section
 

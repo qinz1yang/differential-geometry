@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
 
 noncomputable section
 

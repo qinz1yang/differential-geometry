@@ -1,6 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 noncomputable section
 

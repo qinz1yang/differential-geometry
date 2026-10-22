@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
 import DifferentialGeometry.Analysis.Asymptotics.AffineContraction
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
 
 section
 

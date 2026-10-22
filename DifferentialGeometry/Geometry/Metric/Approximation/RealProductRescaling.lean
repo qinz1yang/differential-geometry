@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 import Mathlib.Topology.MetricSpace.Isometry
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
+import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 
 set_option autoImplicit false
 

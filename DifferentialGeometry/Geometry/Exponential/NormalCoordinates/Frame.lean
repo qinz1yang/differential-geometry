@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import Mathlib.Geometry.Manifold.Algebra.Structures
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
 set_option autoImplicit false
 

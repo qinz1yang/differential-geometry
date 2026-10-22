@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Ends.ComplementComponents
 import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
 import DifferentialGeometry.Topology.SphereSeparation.EuclideanComplementCompactSide
-import DifferentialGeometry.Topology.Ends.ComplementComponents
 
 noncomputable section
 

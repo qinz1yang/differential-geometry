@@ -1,8 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
-import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
-import DifferentialGeometry.Topology.Morse.SublevelInclusion
-import DifferentialGeometry.Topology.Morse.CriticalPoint
 import Mathlib.Geometry.Manifold.Instances.Icc
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 

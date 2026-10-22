@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
 import DifferentialGeometry.Analysis.ODE.StabilityRadiusIF
+import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityGE
 
 set_option autoImplicit false
 noncomputable section

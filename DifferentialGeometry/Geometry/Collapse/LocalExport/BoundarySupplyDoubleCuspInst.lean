@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyProducer
 
 set_option autoImplicit false
 

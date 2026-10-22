@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Radial
 import Mathlib.Analysis.Normed.Module.Normalize
+import DifferentialGeometry.Geometry.Metric.Radial
 
 noncomputable section
 

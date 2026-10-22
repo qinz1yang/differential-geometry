@@ -1,4 +1,3 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -8,6 +7,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
 
 set_option autoImplicit false
 

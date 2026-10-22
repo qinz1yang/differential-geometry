@@ -1,9 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 
 set_option autoImplicit false
 

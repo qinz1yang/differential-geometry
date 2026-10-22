@@ -1,10 +1,8 @@
+import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
 import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,8 @@
+import Mathlib.MeasureTheory.Integral.CircleIntegral
+import DifferentialGeometry.Geometry.Metric.SourceTangent
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 
 set_option autoImplicit false
 noncomputable section

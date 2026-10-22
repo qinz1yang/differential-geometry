@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.GreenLimit
 import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.GreenLimit
 
 noncomputable section
 

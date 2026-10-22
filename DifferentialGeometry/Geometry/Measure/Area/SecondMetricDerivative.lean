@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Measure.Area.ConformalMetricDerivative
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 
 noncomputable section
 

@@ -1,5 +1,6 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedRestart_S30
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.LateThinSide_O17
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BufferedRestartWiring_S32
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TruncationBallInputs_S29
 
 set_option autoImplicit false
 

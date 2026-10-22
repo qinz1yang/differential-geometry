@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdA01
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdFinalRM1
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdA01
 
 set_option autoImplicit false
 

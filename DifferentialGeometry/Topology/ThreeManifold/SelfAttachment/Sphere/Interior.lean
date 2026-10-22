@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Smooth
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderInterior
+import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Smooth
 
 set_option autoImplicit false
 noncomputable section

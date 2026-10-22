@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
-import DifferentialGeometry.Geometry.Metric.Family.TimeGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenCover
 
 set_option autoImplicit false
 

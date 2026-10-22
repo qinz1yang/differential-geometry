@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.SelfAdjointConjugate
 import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+import DifferentialGeometry.Geometry.Metric.SelfAdjointConjugate
 
 noncomputable section
 

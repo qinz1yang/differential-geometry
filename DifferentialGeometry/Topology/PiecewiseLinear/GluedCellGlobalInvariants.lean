@@ -3,15 +3,10 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 
 open Set Topology
 

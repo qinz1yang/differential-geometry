@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusCircleDichotomy
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnulusGeneratorBridge
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingEssentialTrace
 
 open Set Topology
 

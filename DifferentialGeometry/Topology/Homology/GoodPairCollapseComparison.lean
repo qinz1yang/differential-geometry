@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Homology.RelativeReducedCollapse
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
 import DifferentialGeometry.Topology.Homology.GoodPairQuotientIsomorphism
+import DifferentialGeometry.Topology.Homology.RelativeReducedCollapse
 
 set_option autoImplicit false
 

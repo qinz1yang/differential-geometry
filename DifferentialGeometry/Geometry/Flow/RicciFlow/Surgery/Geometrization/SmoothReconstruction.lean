@@ -1,7 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
-import DifferentialGeometry.Topology.Manifold.DisjointUnionComponent
-import DifferentialGeometry.Topology.ThreeManifold.CappedPoincareStandard
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
+import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
 import DifferentialGeometry.Topology.Manifold.SphereOrientationIsotopy
 import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
 
 section
 

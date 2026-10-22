@@ -1,11 +1,8 @@
+import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineGeodesicHessian
+import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SquaredDistanceCoordinate
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 import DifferentialGeometry.Geometry.Metric.L2ProductSegment
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
-import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineGeodesicHessian
 
 set_option autoImplicit false
 

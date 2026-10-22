@@ -1,9 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
 import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusTwist
 
 set_option autoImplicit false

@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Inclusion
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MeasureDecay
 import DifferentialGeometry.Geometry.Hyperbolic.ApproximationThinness
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Inclusion
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MeasureDecay
+import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 
 noncomputable section
 

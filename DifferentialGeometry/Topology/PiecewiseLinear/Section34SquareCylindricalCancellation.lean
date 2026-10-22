@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalBigonCancellation
 import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalBigonCancellation
 
 open Set Topology
 

@@ -1,5 +1,4 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateLines
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 
 set_option autoImplicit false
 

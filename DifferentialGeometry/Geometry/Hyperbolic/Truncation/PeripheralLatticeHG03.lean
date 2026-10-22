@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphericalGroups
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
 import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
 
 set_option autoImplicit false
 

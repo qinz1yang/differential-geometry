@@ -1,13 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
+import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
+import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
 
 open DifferentialGeometry.Geometry.Operator
 

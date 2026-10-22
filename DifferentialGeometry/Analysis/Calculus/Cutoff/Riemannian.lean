@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 import DifferentialGeometry.Analysis.Calculus.Manifold.LipschitzApproximation
+import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 
 noncomputable section
 

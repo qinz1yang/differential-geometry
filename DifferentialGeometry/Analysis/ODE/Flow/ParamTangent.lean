@@ -1,11 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
 import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
 
 set_option autoImplicit false
 

@@ -1,6 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteDerivativeBounds
 import DifferentialGeometry.Geometry.Collapse.CuspidalCutBallLocalization
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
 
 set_option autoImplicit false
 

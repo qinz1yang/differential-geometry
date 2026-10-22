@@ -1,3 +1,4 @@
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionMatching
 
 open Set Topology

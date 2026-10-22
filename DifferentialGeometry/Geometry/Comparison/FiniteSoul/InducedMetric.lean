@@ -1,8 +1,7 @@
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
 
 set_option autoImplicit false
 

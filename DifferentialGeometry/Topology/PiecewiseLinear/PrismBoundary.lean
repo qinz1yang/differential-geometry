@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
 
 open Set
 

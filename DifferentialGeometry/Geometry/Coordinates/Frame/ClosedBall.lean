@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import DifferentialGeometry.Topology.Handle.Manifold
 
 noncomputable section
 

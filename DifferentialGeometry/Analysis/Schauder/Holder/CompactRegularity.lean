@@ -1,6 +1,6 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
-import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
+import DifferentialGeometry.Analysis.Schauder.Holder.Composition
 
 noncomputable section
 

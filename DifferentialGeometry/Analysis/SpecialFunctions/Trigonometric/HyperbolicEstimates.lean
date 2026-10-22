@@ -1,7 +1,7 @@
-import DifferentialGeometry.Analysis.Convex.Hyperbolic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import DifferentialGeometry.Analysis.Convex.Hyperbolic
 
 set_option autoImplicit false
 

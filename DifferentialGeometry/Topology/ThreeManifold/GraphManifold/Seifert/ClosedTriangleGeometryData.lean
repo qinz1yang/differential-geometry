@@ -1,6 +1,6 @@
+import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 
 set_option autoImplicit false
 

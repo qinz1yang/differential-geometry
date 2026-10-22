@@ -1,6 +1,5 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import DifferentialGeometry.Tensor.RSTensor.Defs
 
 noncomputable section
 

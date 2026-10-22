@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Neck.RecenteringChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import Mathlib.Topology.Separation.Hausdorff
+import DifferentialGeometry.Geometry.Neck.RecenteringChart
 
 set_option autoImplicit false
 noncomputable section

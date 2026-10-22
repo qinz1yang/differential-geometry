@@ -4,11 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Homology.CompactChainSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.MayerVietorisSubcomplexDifference
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+import DifferentialGeometry.Topology.PiecewiseLinear.MayerVietorisSubcomplexDifference
 
 open Set Topology CategoryTheory
 

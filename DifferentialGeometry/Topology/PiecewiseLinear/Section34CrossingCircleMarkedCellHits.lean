@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleMarkedCellParameters
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorSurfaceCaps
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleSheets
+import DifferentialGeometry.Topology.PiecewiseLinear.Section34InteriorSurfaceCaps
 
 open Set
 

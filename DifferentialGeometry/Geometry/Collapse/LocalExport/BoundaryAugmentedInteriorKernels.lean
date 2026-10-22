@@ -1,7 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
 
 set_option autoImplicit false
 

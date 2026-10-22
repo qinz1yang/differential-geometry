@@ -1,6 +1,6 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import DifferentialGeometry.Topology.Manifold.InteriorChart
 
 set_option autoImplicit false
 noncomputable section

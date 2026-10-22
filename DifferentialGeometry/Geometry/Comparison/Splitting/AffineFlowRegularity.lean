@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionFlow
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
 import Mathlib.Geometry.Manifold.Diffeomorph
+import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
+import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionFlow
 
 set_option autoImplicit false
 

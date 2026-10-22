@@ -3,14 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 import Mathlib.Topology.Algebra.AffineSubspace
 import Mathlib.Topology.MetricSpace.Contracting
+import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
+import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
+import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 open Set Topology Metric
 

@@ -1,6 +1,3 @@
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.MetricDerivative
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 

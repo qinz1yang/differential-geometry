@@ -1,5 +1,3 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroStratumRiemannian
-import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerExplicit
 

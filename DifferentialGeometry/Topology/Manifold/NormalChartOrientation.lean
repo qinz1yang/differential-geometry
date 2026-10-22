@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothNormalAtlas
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import Mathlib.Analysis.Calculus.Deriv.Comp
+import DifferentialGeometry.Topology.Manifold.SmoothNormalAtlas
 
 open scoped Topology Manifold ContDiff
 

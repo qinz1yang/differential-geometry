@@ -1,6 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Bundle.TangentChart
+import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
 
 set_option autoImplicit false
 

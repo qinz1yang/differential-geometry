@@ -1,7 +1,6 @@
+import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
 import DifferentialGeometry.Geometry.Metric.FiniteGeodesicDirections
 import DifferentialGeometry.Geometry.Metric.TangentCone
-import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 

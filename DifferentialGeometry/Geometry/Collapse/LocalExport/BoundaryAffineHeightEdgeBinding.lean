@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 
 set_option autoImplicit false

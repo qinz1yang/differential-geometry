@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedLowDimensionalModel
 import DifferentialGeometry.Geometry.Metric.Approximation.CommonCoordinateCancellation
-import DifferentialGeometry.Geometry.Metric.Approximation.NonslimFactorEndpoint
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+import DifferentialGeometry.Geometry.Metric.Approximation.NonslimFactorEndpoint
+import DifferentialGeometry.Geometry.Metric.Approximation.PrescribedLowDimensionalModel
 
 set_option autoImplicit false
 open Set Metric

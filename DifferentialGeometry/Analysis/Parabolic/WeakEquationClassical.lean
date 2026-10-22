@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
 
 noncomputable section
 

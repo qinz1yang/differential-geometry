@@ -1,5 +1,6 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientBounds
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
 
 noncomputable section

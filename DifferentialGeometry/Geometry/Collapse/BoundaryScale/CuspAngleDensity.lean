@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAngleArea
+import Mathlib.Analysis.Matrix.Order
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.LinearAlgebra.Matrix.LoewnerDeterminant
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAngleArea
 
 set_option autoImplicit false
 

@@ -1,9 +1,8 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskOrientedIsotopy
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowEdgeHandle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChartKit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimRimChartRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GRimFlowEdgeHandle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GTraceTop
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyDiskOrientedIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1WSideRimProduct
 
 set_option autoImplicit false
 

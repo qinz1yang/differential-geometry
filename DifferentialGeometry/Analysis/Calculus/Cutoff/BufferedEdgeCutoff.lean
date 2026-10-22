@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 import Mathlib.Analysis.Calculus.MeanValue
+import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 
 set_option autoImplicit false
 

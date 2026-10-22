@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
+import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 
 set_option autoImplicit false
 noncomputable section

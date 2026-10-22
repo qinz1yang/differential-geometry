@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgetsApplications
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacketApplications
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeSupportLink
 import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
+import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgetsApplications
 
 set_option autoImplicit false
 

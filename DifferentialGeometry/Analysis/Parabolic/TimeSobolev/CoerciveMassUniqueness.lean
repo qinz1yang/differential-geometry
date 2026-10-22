@@ -1,4 +1,5 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+import Mathlib
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 
 noncomputable section
 

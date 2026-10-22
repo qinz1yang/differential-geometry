@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
-import DifferentialGeometry.Bundle.TangentChart
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
 set_option autoImplicit false
 

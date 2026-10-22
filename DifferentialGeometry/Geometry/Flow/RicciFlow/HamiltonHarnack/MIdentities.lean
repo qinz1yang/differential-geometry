@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PIdentities
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Defs
 
 set_option autoImplicit false
 

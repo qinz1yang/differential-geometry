@@ -1,7 +1,6 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.HomTrace
 import DifferentialGeometry.Geometry.Connection.Laplacian.Map
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
+import DifferentialGeometry.Geometry.Connection.TensorNabla.HomTrace
 
 noncomputable section
 

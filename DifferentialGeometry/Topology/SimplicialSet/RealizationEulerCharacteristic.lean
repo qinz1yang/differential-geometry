@@ -1,6 +1,5 @@
-import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
 import DifferentialGeometry.Topology.SimplicialSet.EulerCharacteristic
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
 
 set_option autoImplicit false
 

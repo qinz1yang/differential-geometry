@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuityIF
+import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrierDV
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountableDV
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuityIF
 
 set_option autoImplicit false
 noncomputable section

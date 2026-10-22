@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 noncomputable section
 

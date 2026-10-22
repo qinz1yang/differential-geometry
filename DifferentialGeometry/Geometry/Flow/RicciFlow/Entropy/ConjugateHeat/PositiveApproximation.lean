@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Convex.Integral
 import DifferentialGeometry.Analysis.Integration.EntropyMix
 import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.Analysis.SpecificLimits.Basic
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 open DifferentialGeometry.Geometry.Operator
 

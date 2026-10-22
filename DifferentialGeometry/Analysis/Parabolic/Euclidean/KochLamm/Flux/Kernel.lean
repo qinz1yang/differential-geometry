@@ -1,7 +1,7 @@
+import Mathlib.MeasureTheory.Integral.Prod
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.LpPower
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Exponents
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Kernel
-import Mathlib.MeasureTheory.Integral.Prod
 
 noncomputable section
 

@@ -1,7 +1,6 @@
+import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Topology.MetricSpace.Thickening
 
 section
 
