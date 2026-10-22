@@ -256,6 +256,18 @@ private theorem stage_value_V3_BAUGD_inactive {st : Fin 3} {Ξs cws : ℝ}
       positivity
     linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
 
+private theorem stage_value_V3_BAUGD_adjustmentMap_zero {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] {Q : Submodule ℝ H} [Q.HasOrthogonalProjection]
+    {P : H → H} {ψ : H → ℝ} {z : H} (h0 : ψ z = 0) :
+    adjustmentMap Q P ψ z = z := by
+  rw [adjustmentMap_apply, h0, zero_smul, add_zero]
+
+private theorem stage_value_V3_BAUGD_active_eq {st : Fin 3} {Ξs cws : ℝ}
+    (O : Cfs15StageOutput (gafStageDim st) Kj Ξs cws (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
+      (DP.toBoundaryAugmentedData.stageRadius st (Sg st)) (DP.toBoundaryAugmentedData.stagePlane st)) :
+    Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
+      BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) = adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) := rfl
+
 private theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
     (p : W.Carrier) (z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
@@ -264,36 +276,61 @@ private theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
     (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p))
     (O : Cfs15StageOutput (gafStageDim st) Kj Ξs cws (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
       (DP.toBoundaryAugmentedData.stageRadius st (Sg st)) (DP.toBoundaryAugmentedData.stagePlane st)) :
-    ‖Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
-      BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) z - z‖ ≤
+    ‖adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) z - z‖ ≤
         ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) := by
-
-    have hmap : Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
-        BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) =
-        adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y))
-          (Φ.cutoff st) := rfl
-    rw [hmap]
-    have hπ := Φ.starProjection_stageQ_BGR st
-    have hloc' : z ∈ tsupport (Φ.cutoff st) →
-        Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st := fun h => by
-      obtain ⟨-, -, hx⟩ := hloc h
-      exact hx
-    have hrx : z ∈ tsupport (Φ.cutoff st) →
-        3 / 5 * (Sg st * S.rho p) ≤
-            DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ∧
-          DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
-            5 / 3 * (Sg st * S.rho p) := fun h => by
-      obtain ⟨q, hq, hx⟩ := hloc h
-      have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
-      rw [hq] at hc
-      exact hc
-    have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
-      (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
-      (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
-      (0 : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-      (fun v _ => LinearMap.mem_ker.mpr rfl) (S.boundaryOriginalMap p) z 0 hloc' hrx hz
-      (fun _ y _ _ => ⟨rfl, fun v _ => LinearMap.mem_ker.mpr rfl⟩)
-    exact h.1
+  have hπ := Φ.starProjection_stageQ_BGR st
+  have hπu : (Φ.stageQ st).starProjection (S.boundaryOriginalMap p) =
+      Φ.stageProj st (S.boundaryOriginalMap p) := DFunLike.congr_fun hπ _
+  have hloc' : z ∈ tsupport (Φ.cutoff st) →
+      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st := fun h => by
+    obtain ⟨-, -, hx⟩ := hloc h
+    exact hx
+  have hrx : z ∈ tsupport (Φ.cutoff st) →
+      3 / 5 * (Sg st * S.rho p) ≤
+          DP.toBoundaryAugmentedData.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ∧
+        DP.toBoundaryAugmentedData.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
+          5 / 3 * (Sg st * S.rho p) := fun h => by
+    obtain ⟨q, hq, hx⟩ := hloc h
+    have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
+    rw [hq] at hc
+    exact hc
+  by_cases hz0 : z ∈ tsupport (Φ.cutoff st)
+  · have hx : Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st := hloc' hz0
+    have hxu : (Φ.stageQ st).starProjection (S.boundaryOriginalMap p) ∈ Φ.stageCloud st := by
+      rw [hπu]; exact hx
+    have hr1 : 3 / 5 * (Sg st * S.rho p) ≤
+        DP.toBoundaryAugmentedData.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) := (hrx hz0).1
+    have hr1' : 3 / 5 * (Sg st * S.rho p) ≤
+        DP.toBoundaryAugmentedData.stageRadius st (Sg st) ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p)) := by
+      rw [hπu]; exact hr1
+    have hdist : dist ((Φ.stageQ st).starProjection z)
+        ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p))
+        ≤ ‖z - S.boundaryOriginalMap p‖ := by
+      rw [dist_eq_norm, ← map_sub]
+      exact Submodule.norm_starProjection_apply_le _ _
+    have hw : (Φ.stageQ st).starProjection z ∈
+        ball ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p))
+          (DP.toBoundaryAugmentedData.stageRadius st (Sg st) ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p))) := by
+      rw [mem_ball]
+      exact lt_of_le_of_lt hdist (lt_of_lt_of_le hz hr1')
+    have hvalue := O.adjust_value_le_BGR (Φ.stageQ st) (Φ.cutoff st) hψ hxu hw
+    have hr2 : DP.toBoundaryAugmentedData.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤ 5 / 3 * (Sg st * S.rho p) :=
+      (hrx hz0).2
+    have hr2' : DP.toBoundaryAugmentedData.stageRadius st (Sg st) ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p)) ≤
+        5 / 3 * (Sg st * S.rho p) := by
+      rw [hπu]; exact hr2
+    have hε := O.eps_pos
+    have h2 : Ξs * DP.toBoundaryAugmentedData.stageRadius st (Sg st) ((Φ.stageQ st).starProjection (S.boundaryOriginalMap p))
+        ≤ Ξs * (5 / 3 * (Sg st * S.rho p)) := mul_le_mul_of_nonneg_left hr2' hε.le
+    linarith
+  · have h0 : Φ.cutoff st z = 0 := image_eq_zero_of_notMem_tsupport hz0
+    have hid : adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) z = z := stage_value_V3_BAUGD_adjustmentMap_zero h0
+    rw [hid]
+    simp only [sub_self, norm_zero]
+    have h1 : 0 ≤ Ξs * (5 / 3 * (Sg st * S.rho p)) := by
+      have := S.rho_pos p
+      positivity
+    linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
 
 /-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
 stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
@@ -311,7 +348,9 @@ theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
 
   cases sl with
   | inactive hcore henl => exact stage_value_V3_BAUGD_inactive hΞ hsg hψ p z hloc hz hcore henl
-  | active O => exact stage_value_V3_BAUGD_active hΞ hsg hψ p z hloc hz O
+  | active O =>
+    rw [stage_value_V3_BAUGD_active_eq O]
+    exact stage_value_V3_BAUGD_active hΞ hsg hψ p z hloc hz O
 
 /-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
 stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
