@@ -149,7 +149,39 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} {Γ Sg eg : Fin 3 → ℝ}
   {DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg} {Kj : ℕ}
 
-/-- Value conjunct of `stage_step_V3_BGR`, split out (same binders, same meaning). -/
+/-- The stage projection is a contraction: `dist (π z) x ≤ ‖z − u‖` when `x = π u`. -/
+private theorem stage_dist_le_V3_BGR {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [FiniteDimensional ℝ H] (Q : Submodule ℝ H) {x z u : H} (hx : x = Q.starProjection u) :
+    dist (Q.starProjection z) x ≤ ‖z - u‖ := by
+  subst hx
+  rw [dist_eq_norm, ← map_sub]
+  exact Submodule.norm_starProjection_apply_le _ _
+
+/-- Comparable stage radius at the projected anchor, from a cloud preimage. -/
+private theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier}
+    {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
+      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
+    (hz0 : z ∈ tsupport (Φ.cutoff st)) :
+    3 / 5 * (Sg st * S.rho p) ≤
+        DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ∧
+      DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
+        5 / 3 * (Sg st * S.rho p) := by
+  obtain ⟨q, hq, hx⟩ := hloc hz0
+  have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
+  rw [hq] at hc
+  exact hc
+
+/-- Vanishing cutoff makes the adjustment the identity. -/
+private theorem adjustmentMap_norm_sub_le_of_cutoff_eq_zero {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H) (ψ : H → ℝ) {z : H} {C : ℝ}
+    (h0 : ψ z = 0) (hC : 0 ≤ C) :
+    ‖adjustmentMap Q a ψ z - z‖ ≤ C := by
+  rw [adjustmentMap_apply, h0, zero_smul, add_zero, sub_self, norm_zero]
+  exact hC
+
+/-- Value conjunct of `stage_step_V3_BGR`, dispatched on the slot. -/
 private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
@@ -167,37 +199,46 @@ private theorem stage_step_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
       Φ.adjust_id st
     rw [hid]
     simp only [id, sub_self, norm_zero]
-    have h1 : 0 ≤ Ξs * (5 / 3 * (Sg st * S.rho p)) := by
-      have := S.rho_pos p
-      positivity
-    linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
+    exact add_nonneg (norm_nonneg (z - S.boundaryOriginalMap p))
+      (mul_nonneg hΞ.le (mul_nonneg (by norm_num : (0 : ℝ) ≤ 5 / 3)
+        (mul_nonneg hsg.le (S.rho_pos p).le)))
   | active O =>
     have hmap : Φ.adjust st (BoundaryStageSlot_BIF.map (.active O :
         BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) =
         adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y))
           (Φ.cutoff st) := rfl
     rw [hmap]
-    have hπ := Φ.starProjection_stageQ_BGR st
-    have hloc' : z ∈ tsupport (Φ.cutoff st) →
-        Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st := fun h => by
-      obtain ⟨-, -, hx⟩ := hloc h
-      exact hx
-    have hrx : z ∈ tsupport (Φ.cutoff st) →
-        3 / 5 * (Sg st * S.rho p) ≤
-            DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ∧
-          DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
-            5 / 3 * (Sg st * S.rho p) := fun h => by
-      obtain ⟨q, hq, hx⟩ := hloc h
-      have hc := DP.stageRadius_cmp_V3_BGR st hsg.le hx (q := q) (by rw [hq])
-      rw [hq] at hc
-      exact hc
-    have h := Cfs15StageOutput.stage_step_cmp_generic_BGR
-      (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) O (Φ.stageQ st)
-      (Φ.stageProj st) (fun v => DFunLike.congr_fun hπ v) (Φ.cutoff st) hψ
-      (0 : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)
-      (fun v _ => LinearMap.mem_ker.mpr rfl) (S.boundaryOriginalMap p) z 0 hloc' hrx hz
-      (fun _ y _ _ => ⟨rfl, fun v _ => LinearMap.mem_ker.mpr rfl⟩)
-    exact h.1
+    by_cases hz0 : z ∈ tsupport (Φ.cutoff st)
+    · have hx : Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st :=
+        (hloc hz0).choose_spec.2
+      have hb := stage_radius_bounds_V3_BGR (DP := DP) hsg hloc hz0
+      have hdist : dist ((Φ.stageQ st).starProjection z)
+          (Φ.stageProj st (S.boundaryOriginalMap p)) ≤ ‖z - S.boundaryOriginalMap p‖ :=
+        stage_dist_le_V3_BGR (Q := Φ.stageQ st)
+          (x := Φ.stageProj st (S.boundaryOriginalMap p)) (z := z)
+          (u := S.boundaryOriginalMap p)
+          (DFunLike.congr_fun (Φ.starProjection_stageQ_BGR st).symm (S.boundaryOriginalMap p))
+      have hw : (Φ.stageQ st).starProjection z ∈
+          ball (Φ.stageProj st (S.boundaryOriginalMap p))
+            (DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p))) :=
+        lt_of_le_of_lt hdist (lt_of_lt_of_le hz hb.1)
+      have hv := Cfs15StageOutput.adjust_value_le_BGR
+        (H := BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+        O (Φ.stageQ st) (Φ.cutoff st) hψ hx hw
+      have h2 : Ξs * DP.stageRadius st (Sg st) (Φ.stageProj st (S.boundaryOriginalMap p)) ≤
+          Ξs * (5 / 3 * (Sg st * S.rho p)) :=
+        mul_le_mul_of_nonneg_left hb.2 hΞ.le
+      linarith only [hv, h2, hdist]
+    · have h0 : Φ.cutoff st z = 0 := by
+        by_contra hne
+        exact hz0 (subset_tsupport (Φ.cutoff st) (Function.mem_support.mpr hne))
+      have hC : 0 ≤ ‖z - S.boundaryOriginalMap p‖ +
+          Ξs * (5 / 3 * (Sg st * S.rho p)) :=
+        add_nonneg (norm_nonneg (z - S.boundaryOriginalMap p))
+          (mul_nonneg hΞ.le (mul_nonneg (by norm_num : (0 : ℝ) ≤ 5 / 3)
+            (mul_nonneg hsg.le (S.rho_pos p).le)))
+      exact adjustmentMap_norm_sub_le_of_cutoff_eq_zero (Φ.stageQ st)
+        (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) h0 hC
 
 /-- Isolation conjunct of `stage_step_V3_BGR`, split out (same binders, same meaning). -/
 private theorem stage_step_iso_V3_BGR {st : Fin 3} {Ξs cws : ℝ}

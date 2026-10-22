@@ -528,10 +528,18 @@ private theorem stage_smooth_g2_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ 
   refine ⟨hx, stageRadius_of_mem_BAUGD D hΔ (Sg 1) hx, hz', ?_⟩
   have hscale := (hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩).1
   rw [sub_self, zero_smul, zero_add, one_smul] at hscale
+  -- Present the scale point in the `C.g₁ p` form the membership expects by rewriting the
+  -- pointwise identity, rather than asking the elaborator for a definitional equality between
+  -- `C.g₁ p` and the explicit adjustment under the continuous linear map `S.scaleMarker_BIF`
+  -- (that check unfolds the whole `PiLp`/`WithLp` coercion stack).
+  have hmem : C.g₁ p ∈ {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
+      0 < S.scaleMarker_BIF z} := by
+    rw [g₁_apply_BAUGD]
+    exact hscale
   have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
       0 < S.scaleMarker_BIF z} :=
     isOpen_lt continuous_const S.scaleMarker_BIF.continuous
-  exact hB.2.1.1.contDiffAt (hopen.mem_nhds hscale)
+  exact hB.2.1.1.contDiffAt (hopen.mem_nhds hmem)
 
 /-- `g₃ = E = Ψ₂ ∘ g₂` is smooth on the whole original carrier. -/
 private theorem stage_smooth_E_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
