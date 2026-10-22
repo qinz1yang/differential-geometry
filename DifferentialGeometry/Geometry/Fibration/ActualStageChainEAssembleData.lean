@@ -128,6 +128,115 @@ private theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   · exact (A₁.cfs15_inputs x₀).1
   · exact (A₂.cfs15_inputs x₀).1
 
+/-- Stage-1 test, first conjunct: the plane dimension and stage subspace membership (`Dim` conjunct of the test conclusion). -/
+private theorem test0Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0,
+        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 0 x) = gafStageDim 0 ∧
+          planeVec_GAFC A₀ A₁ A₂ 0 x ≤ gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0) := by
+  exact A₀.dimension
+
+/-- Stage-1 test, second conjunct: the hausdorff distance of the enlarged cloud and the plane section (`Cloudy` conjunct of the test conclusion). -/
+private theorem test0Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ sel' : BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) → X,
+        (∀ x ∈ gafCloudEnlarged P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0,
+          cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+            (gafStageTags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0) (sel' x) = x) →
+        ∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0,
+          hausdorffEDist (gafCloudEnlarged P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0 ∩
+              ball x (S 0 * ρ (sel' x) / Γ 0))
+            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 0 x) :
+                Set (BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²))) ∩
+              ball x (S 0 * ρ (sel' x) / Γ 0)) ≤ ENNReal.ofReal (Γ 0 * (S 0 * ρ (sel' x)))) := by
+  exact A₀.cloudy
+
+/-- Stage-1 test, third conjunct: the normal-graph surjectivity and the four graph bounds (`Normal` conjunct of the test conclusion). -/
+private theorem test0Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0,
+        ∃ i : P.toLocalChartPackets.toLocalChartFamily.circle.finite_centres.toFinset,
+        ∀ q, cgpGlobalMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero q = x →
+        let Pq := (planeVec_GAFC A₀ A₁ A₂ 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+          (cgpGlobalMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero) q)
+        Function.Surjective Pq ∧
+        (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero) q v -
+            (Pq v : BlockSpace _)‖ ≤ eg 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+        (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+          1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+        ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) := by
+  intro x hx
+  refine ⟨A₀.ref ⟨x, hx⟩, ?_⟩
+  intro q hq
+  rw [← tcpNormalSpec_PLN]
+  first | (with_reducible exact A₀.normal x hx q hq) | (exact A₀.normal x hx q hq)
+
+/-- Stage-1 test, fourth conjunct: the scale-tag marker orthogonality (`Scale` conjunct of the test conclusion). -/
+private theorem test0Scale_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0,
+        planeVec_GAFC A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
+          (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+          (cgpScaleTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
+  exact A₀.scale_zero
+
+/-- Stage-1 test, last conjunct: the small-marker orthogonality (`PP` conjunct of the test conclusion). -/
+private theorem test0PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0, ∀ q,
+        cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (gafStageTags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 0) q =
+          x →
+        ∀ a : CGPMarkerIndex P.toLocalChartPackets.toLocalChartFamily,
+          ρ (cgpMarkerCentre P.toLocalChartPackets.toLocalChartFamily a) < ρ q / 5 →
+          planeVec_GAFC A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
+            (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+            (cgpMarkerTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero a) :
+              BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
+  exact A₀.small_pp
+
 /-- The first-cloud test conclusion (FC27 with (PP) and the scale clause) of the stage-one plane
 witness, in the input form of `Gaf02Chain.ofOutputs` (plane vector `planeVec_GAFC`). -/
 private theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -180,7 +289,110 @@ private theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
             (cgpMarkerTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero a) :
               BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
-  gaf02_test0_of_planes_GAF8 A₀
+  ⟨test0Dim_GAFC Γ S eg A₀ A₁ A₂, test0Cloudy_GAFC Γ S eg A₀ A₁ A₂,
+    test0Normal_GAFC Γ S eg A₀ A₁ A₂, test0Scale_GAFC Γ S eg A₀ A₁ A₂,
+    test0PP_GAFC Γ S eg A₀ A₁ A₂⟩
+
+/-- Stage-2 test, first conjunct: the plane dimension and stage subspace membership (`Dim` conjunct of the test conclusion). -/
+private theorem test1Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1,
+        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 1 x) = gafStageDim 1 ∧
+          planeVec_GAFC A₀ A₁ A₂ 1 x ≤ gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1) := by
+  exact A₁.dimension
+
+/-- Stage-2 test, second conjunct: the hausdorff distance of the enlarged cloud and the plane section (`Cloudy` conjunct of the test conclusion). -/
+private theorem test1Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ sel' : BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) → X,
+        (∀ x ∈ gafCloudEnlarged P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1,
+          cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+            (gafStageTags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1) (sel' x) = x) →
+        ∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1,
+          hausdorffEDist (gafCloudEnlarged P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1 ∩
+              ball x (S 1 * ρ (sel' x) / Γ 1))
+            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 1 x) :
+                Set (BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²))) ∩
+              ball x (S 1 * ρ (sel' x) / Γ 1)) ≤ ENNReal.ofReal (Γ 1 * (S 1 * ρ (sel' x)))) := by
+  exact A₁.cloudy
+
+/-- Stage-2 test, third conjunct: the normal-graph surjectivity and the four graph bounds (`Normal` conjunct of the test conclusion). -/
+private theorem test1Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1, ∃ i ∈ P.edge.centres,
+        ∀ q : X,
+        cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (cgpQ2Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero) q = x →
+          (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
+            ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                (cgpQ2Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q w -
+              (planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+                ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                  (cgpQ2Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q w)‖ < eg 1) ∧
+          (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
+            ‖(planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+                ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                  (cgpQ2Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
+          (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
+            1 / 2 ≤ ‖(planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+                  (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                    (cgpQ2Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q w₀)‖) ∧
+          (∀ k ∈ planeVec_GAFC A₀ A₁ A₂ 1 x, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
+              (planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+                ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+                  (cgpQ2Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q w) = k)) := by
+  intro x hx
+  let i := A₁.ref ⟨x, hx⟩
+  refine ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2, ?_⟩
+  intro q hq
+  rw [← egpNormalSpec_PLN]
+  first | (with_reducible exact A₁.normal x hx q hq) | (exact A₁.normal x hx q hq)
+
+/-- Stage-2 test, last conjunct: the small-marker orthogonality (`PP` conjunct of the test conclusion). -/
+private theorem test1PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1, ∀ q,
+        cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (gafStageTags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 1) q =
+          x →
+        ∀ a : CGPMarkerIndex P.toLocalChartPackets.toLocalChartFamily,
+          ρ (cgpMarkerCentre P.toLocalChartPackets.toLocalChartFamily a) < ρ q / 5 →
+          planeVec_GAFC A₀ A₁ A₂ 1 x ≤ LinearMap.ker ((blockMarkerCLM
+            (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+            (cgpMarkerTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero a) :
+              BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
+  exact A₁.small_pp
 
 /-- The edge test conclusion of the stage-two plane witness, in the input form of
 `Gaf02Chain.ofOutputs` (plane vector `planeVec_GAFC`). -/
@@ -238,7 +450,101 @@ private theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
             (cgpMarkerTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero a) :
               BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
-  gaf02_test1_of_planes_GAF8 A₁
+  ⟨test1Dim_GAFC Γ S eg A₀ A₁ A₂, test1Cloudy_GAFC Γ S eg A₀ A₁ A₂,
+    test1Normal_GAFC Γ S eg A₀ A₁ A₂, test1PP_GAFC Γ S eg A₀ A₁ A₂⟩
+
+/-- Stage-3 test, first conjunct: the plane dimension and stage subspace membership (`Dim` conjunct of the test conclusion). -/
+private theorem test2Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2,
+        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 2 x) = gafStageDim 2 ∧
+          planeVec_GAFC A₀ A₁ A₂ 2 x ≤ gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2) := by
+  exact A₂.dimension
+
+/-- Stage-3 test, second conjunct: the hausdorff distance of the enlarged cloud and the plane section (`Cloudy` conjunct of the test conclusion). -/
+private theorem test2Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ sel' : BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) → X,
+        (∀ x ∈ gafCloudEnlarged P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2,
+          cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+            (gafStageTags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2) (sel' x) = x) →
+        ∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2,
+          hausdorffEDist (gafCloudEnlarged P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2 ∩
+              ball x (S 2 * ρ (sel' x) / Γ 2))
+            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 2 x) :
+                Set (BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²))) ∩
+              ball x (S 2 * ρ (sel' x) / Γ 2)) ≤ ENNReal.ofReal (Γ 2 * (S 2 * ρ (sel' x)))) := by
+  exact A₂.cloudy
+
+/-- Stage-3 test, third conjunct: the normal-graph surjectivity and the four graph bounds (`Normal` conjunct of the test conclusion). -/
+private theorem test2Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2,
+        ∃ i : P.toLocalChartPackets.toLocalChartFamily.slim.finite_centres.toFinset,
+        ∀ q, cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (cgpQ3Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero) q =
+          x →
+        let Pq := (planeVec_GAFC A₀ A₁ A₂ 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+          (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (cgpQ3Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q)
+        Function.Surjective Pq ∧
+        (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+            (cgpQ3Tags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+          eg 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+        (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+          1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+        ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) := by
+  intro x hx
+  refine ⟨A₂.ref ⟨x, hx⟩, ?_⟩
+  intro q hq
+  rw [← sgpNormalSpec_PLN]
+  first | (with_reducible exact A₂.normal x hx q hq) | (exact A₂.normal x hx q hq)
+
+/-- Stage-3 test, last conjunct: the small-marker orthogonality (`PP` conjunct of the test conclusion). -/
+private theorem test2PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+      εr e T V vs ζ Λz} (Γ S eg : Fin 3 → ℝ)
+    (A₀ : FirstStagePlanes_PLN P (Γ 0) (S 0) (eg 0))
+    (A₁ : EdgeStagePlanes_PLN P (Γ 1) (S 1) (eg 1))
+    (A₂ : SlimStagePlanes_PLN P (Γ 2) (S 2) (eg 2))  :
+  (∀ x ∈ gafCloud P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2, ∀ q,
+        cgpProjMap P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero (gafStageTags P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero 2) q =
+          x →
+        ∀ a : CGPMarkerIndex P.toLocalChartPackets.toLocalChartFamily,
+          ρ (cgpMarkerCentre P.toLocalChartPackets.toLocalChartFamily a) < ρ q / 5 →
+          planeVec_GAFC A₀ A₁ A₂ 2 x ≤ LinearMap.ker ((blockMarkerCLM
+            (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²)
+            (cgpMarkerTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero a) :
+              BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
+            BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
+  exact A₂.small_pp
+
 
 /-- The slim test conclusion of the stage-three plane witness, in the input form of
 `Gaf02Chain.ofOutputs` (plane vector `planeVec_GAFC`). -/
@@ -288,8 +594,8 @@ private theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
             (cgpMarkerTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero a) :
               BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
-  gaf02_test2_of_planes_GAF8 A₂
-
+  ⟨test2Dim_GAFC Γ S eg A₀ A₁ A₂, test2Cloudy_GAFC Γ S eg A₀ A₁ A₂,
+    test2Normal_GAFC Γ S eg A₀ A₁ A₂, test2PP_GAFC Γ S eg A₀ A₁ A₂⟩
 
 /-- The three native CFS15 outputs as the single stage-indexed output family consumed by
 `Gaf02Chain.ofOutputs` (the `O` slot of `Gaf02ChainE.ofOutputs_GAFC`, D71-1). -/
