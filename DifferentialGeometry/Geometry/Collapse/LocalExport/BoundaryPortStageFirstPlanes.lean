@@ -265,7 +265,7 @@ private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
     (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
     (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
-    
+
       hausdorffEDist (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero ''
           fc04Set_BAUGP P.toLocalPacketsOnB P.zero 8 ∩
           ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ))
@@ -366,7 +366,7 @@ private theorem tcp06_explicit_point_aux_scale_BAUGP
     (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
     (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
-    
+
       LinearMap.range (fderiv ℝ Φ (cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
               BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) ≤
@@ -403,7 +403,7 @@ private theorem tcp06_explicit_point_aux_marker_BAUGP
     (hηp : ‖cgpCircleCoord_BAUGP P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
     (hpx : cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero p = x) :
-    
+
       ∀ q, cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q = x →
         ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
           ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) < ρ q / 5 →
